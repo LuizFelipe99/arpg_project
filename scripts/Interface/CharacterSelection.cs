@@ -27,6 +27,7 @@ public partial class CharacterSelection : Control
     public override void _Ready()
     {
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
+        GameSettings.Apply();
         _catalog = new GameCatalog();
         foreach (var characterClass in _catalog.Classes)
         {

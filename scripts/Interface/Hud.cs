@@ -31,6 +31,7 @@ public partial class Hud : CanvasLayer
     [Export] private StashPanel _stashPanel = null!;
     [Export] private MerchantPanel _merchantPanel = null!;
     [Export] private RoomPanel _roomPanel = null!;
+    [Export] private GameMenu _gameMenu = null!;
     [Export] private ItemTooltip _itemTooltip = null!;
     [Export] private CharacterPanel _characterPanel = null!;
     [Export] private WorldMapPanel _worldMapPanel = null!;
@@ -51,6 +52,7 @@ public partial class Hud : CanvasLayer
     public event Action<DifficultyDefinition>? DifficultySelected;
     public event Action<ItemInstance>? ItemForged;
     public event Action? CharacterSwitchRequested;
+    public event Action? QuitRequested;
 
     public void Initialize(Player player, EnemyHorde horde, GameCatalog catalog, HudServices services)
     {
@@ -73,6 +75,8 @@ public partial class Hud : CanvasLayer
             _itemTooltip);
         _characterPanel.Initialize(player.Character, catalog);
         _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
+        _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
+        _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
         _worldMapPanel.Initialize(player.Character, catalog);
         _worldMapPanel.DestinationSelected += SelectDestination;
         _worldMapPanel.DifficultySelected += difficulty => DifficultySelected?.Invoke(difficulty);
@@ -175,6 +179,17 @@ public partial class Hud : CanvasLayer
 
     public override void _UnhandledInput(InputEvent inputEvent)
     {
+        if (inputEvent.IsActionPressed("close_windows"))
+        {
+            HandleEscape();
+            return;
+        }
+
+        if (_gameMenu.Visible)
+        {
+            return;
+        }
+
         foreach (var (toggleAction, window) in _windowsByAction)
         {
             if (inputEvent.IsActionPressed(toggleAction))
@@ -183,18 +198,35 @@ public partial class Hud : CanvasLayer
                 return;
             }
         }
+    }
 
-        if (!inputEvent.IsActionPressed("close_windows"))
+    private void HandleEscape()
+    {
+        if (_gameMenu.Visible)
         {
+            _gameMenu.Visible = false;
             return;
         }
 
-        CloseCounters();
-        _augmentPanel.Visible = false;
-        foreach (var window in _windowsByAction.Values)
+        var openWindows = FindOpenWindows();
+        if (openWindows.Count == 0)
+        {
+            _gameMenu.Visible = true;
+            return;
+        }
+
+        foreach (var window in openWindows)
         {
             window.Visible = false;
         }
+    }
+
+    private List<Control> FindOpenWindows()
+    {
+        return _windowsByAction.Values
+            .Concat([_forgePanel, _stashPanel, _merchantPanel, _augmentPanel])
+            .Where(window => window.Visible)
+            .ToList();
     }
 
     private void InitializeSkillWindows(Character character, GameCatalog catalog)
