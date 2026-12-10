@@ -103,6 +103,14 @@ public sealed class GameCatalog
 
     public ItemDefinition GetItem(string itemId) => _itemsById[itemId];
 
+    public ItemDefinition? FindWeapon(string itemId, CharacterClass characterClass)
+    {
+        return _itemsById.GetValueOrDefault(itemId) is { Slot: EquipmentSlot.Weapon } weapon
+            && (weapon.ClassId is null || weapon.ClassId == characterClass.Id)
+                ? weapon
+                : null;
+    }
+
     public RarityDefinition GetRarity(string rarityId) => _raritiesById[rarityId];
 
     public bool Recognizes(ItemInstance item)

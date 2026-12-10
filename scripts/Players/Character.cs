@@ -66,6 +66,8 @@ public sealed class Character
         ? _catalog.GetItem(weapon.DefinitionId)
         : null;
 
+    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon);
+
     public CharacterSave ToSave()
     {
         return new CharacterSave

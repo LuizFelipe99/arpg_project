@@ -1,0 +1,182 @@
+using ArpgBase.Core;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Online;
+
+public partial class TownPresence : Node
+{
+    private const int PhysicsFramesPerMotion = 3;
+    private const int MotionTransferChannel = 1;
+
+    private readonly Dictionary<int, CharacterSummary> _memberSummaries = [];
+    private readonly Dictionary<int, RemotePlayer> _remotePlayers = [];
+
+    [Export] private PackedScene _remotePlayerScene = null!;
+    [Export] private Node2D _actors = null!;
+
+    private GameRoom _room = null!;
+    private Player _player = null!;
+    private GameCatalog _catalog = null!;
+    private CharacterSummary _ownSummary = null!;
+
+    public void Initialize(GameRoom room, Player player, GameCatalog catalog)
+    {
+        _room = room;
+        _player = player;
+        _catalog = catalog;
+        _ownSummary = new CharacterSummary(player.Character.Look, string.Empty);
+        player.Character.Changed += () => UpdateOwnSummary(_ownSummary with { Look = player.Character.Look });
+        room.MemberJoined += SendSummary;
+        room.MemberLeft += ForgetMember;
+        room.Closing += ForgetEveryone;
+    }
+
+    public void EnterZone(ZoneDefinition zone)
+    {
+        UpdateOwnSummary(_ownSummary with { TownId = zone.IsTown ? zone.Id : string.Empty });
+        foreach (var memberId in _memberSummaries.Keys)
+        {
+            RefreshRemotePlayer(memberId);
+        }
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_remotePlayers.Count == 0 || Engine.GetPhysicsFrames() % PhysicsFramesPerMotion != 0)
+        {
+            return;
+        }
+
+        var motion = _player.Motion;
+        var sentSeconds = Time.GetTicksMsec() / 1000d;
+        foreach (var memberId in _remotePlayers.Keys)
+        {
+            RpcId(
+                memberId,
+                MethodName.ReceiveMotion,
+                sentSeconds,
+                motion.Position,
+                motion.AimAngle,
+                motion.LiftRatio,
+                motion.IsDashing,
+                motion.AttackCount);
+        }
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+    private void ReceiveSummary(int level, string classId, string skinId, string weaponId, string townId)
+    {
+        var memberId = Multiplayer.GetRemoteSenderId();
+        if (!_room.MemberNames.ContainsKey(memberId))
+        {
+            return;
+        }
+
+        var characterClass = _catalog.GetClassOrDefault(classId);
+        var look = new PlayerLook(
+            characterClass,
+            Math.Clamp(level, 1, Character.MaximumLevel),
+            _catalog.GetSkinOrDefault(skinId, characterClass),
+            _catalog.FindWeapon(weaponId, characterClass));
+        _memberSummaries[memberId] = new CharacterSummary(look, townId);
+        RefreshRemotePlayer(memberId);
+    }
+
+    [Rpc(
+        MultiplayerApi.RpcMode.AnyPeer,
+        TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered,
+        TransferChannel = MotionTransferChannel)]
+    private void ReceiveMotion(
+        double sentSeconds, Vector2 position, float aimAngle, float liftRatio, bool isDashing, int attackCount)
+    {
+        var isValid = double.IsFinite(sentSeconds) && position.IsFinite()
+            && float.IsFinite(aimAngle) && float.IsFinite(liftRatio);
+        if (!isValid || !_remotePlayers.TryGetValue(Multiplayer.GetRemoteSenderId(), out var remotePlayer))
+        {
+            return;
+        }
+
+        remotePlayer.Follow(
+            sentSeconds,
+            new PlayerMotion(position, aimAngle, Mathf.Clamp(liftRatio, 0f, 1f), isDashing, attackCount));
+    }
+
+    private void UpdateOwnSummary(CharacterSummary summary)
+    {
+        if (summary == _ownSummary)
+        {
+            return;
+        }
+
+        _ownSummary = summary;
+        foreach (var memberId in _room.MemberNames.Keys)
+        {
+            SendSummary(memberId);
+        }
+    }
+
+    private void SendSummary(int memberId)
+    {
+        var look = _ownSummary.Look;
+        RpcId(
+            memberId,
+            MethodName.ReceiveSummary,
+            look.Level,
+            look.Class.Id,
+            look.Skin.Id,
+            look.Weapon?.Id ?? string.Empty,
+            _ownSummary.TownId);
+    }
+
+    private void RefreshRemotePlayer(int memberId)
+    {
+        var summary = _memberSummaries[memberId];
+        if (!summary.IsInSameTownAs(_ownSummary))
+        {
+            RemoveRemotePlayer(memberId);
+            return;
+        }
+
+        if (_remotePlayers.TryGetValue(memberId, out var remotePlayer))
+        {
+            remotePlayer.Wear(summary.Look);
+            return;
+        }
+
+        _remotePlayers[memberId] = CreateRemotePlayer(_room.MemberNames[memberId], summary.Look);
+    }
+
+    private RemotePlayer CreateRemotePlayer(string memberName, PlayerLook look)
+    {
+        var remotePlayer = _remotePlayerScene.Instantiate<RemotePlayer>();
+        remotePlayer.Initialize(memberName, look);
+        _actors.AddChild(remotePlayer);
+        return remotePlayer;
+    }
+
+    private void RemoveRemotePlayer(int memberId)
+    {
+        if (!_remotePlayers.Remove(memberId, out var remotePlayer))
+        {
+            return;
+        }
+
+        remotePlayer.QueueFree();
+    }
+
+    private void ForgetMember(int memberId)
+    {
+        _memberSummaries.Remove(memberId);
+        RemoveRemotePlayer(memberId);
+    }
+
+    private void ForgetEveryone()
+    {
+        foreach (var memberId in _memberSummaries.Keys.ToList())
+        {
+            ForgetMember(memberId);
+        }
+    }
+}

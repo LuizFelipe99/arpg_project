@@ -1,0 +1,74 @@
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Online;
+
+public partial class RemotePlayer : Node2D
+{
+    private readonly MotionPlayback _playback = new();
+
+    private PlayerAppearance _appearance = null!;
+    private string _memberName = string.Empty;
+    private int _shownAttackCount;
+
+    public void Initialize(string memberName, PlayerLook look)
+    {
+        _memberName = memberName;
+        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look);
+        Visible = false;
+        Wear(look);
+    }
+
+    public void Wear(PlayerLook look)
+    {
+        _appearance.Wear(look);
+        GetNode<Label>("NameLabel").Text = $"{_memberName}\nNv. {look.Level} • {look.Class.Name}";
+    }
+
+    public void Follow(double sentSeconds, PlayerMotion motion)
+    {
+        if (!_playback.HasStarted)
+        {
+            _shownAttackCount = motion.AttackCount;
+        }
+
+        _playback.Add(sentSeconds, motion);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!_playback.HasStarted)
+        {
+            return;
+        }
+
+        _playback.Advance(delta);
+        var motion = _playback.Motion;
+        GlobalPosition = motion.Position;
+        ShowAttack(motion.AttackCount);
+        _appearance.Advance(
+            _playback.Velocity,
+            Vector2.FromAngle(motion.AimAngle),
+            motion.IsDashing ? Player.DashTint : Colors.White,
+            (float)delta);
+        _appearance.Lift(motion.LiftRatio);
+        Visible = true;
+    }
+
+    public override void _Draw()
+    {
+        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
+        DrawCircle(Vector2.Zero, 20f, new Color(0f, 0f, 0f, 0.4f));
+    }
+
+    private void ShowAttack(int attackCount)
+    {
+        if (attackCount == _shownAttackCount)
+        {
+            return;
+        }
+
+        _shownAttackCount = attackCount;
+        _appearance.Recoil();
+    }
+}

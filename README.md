@@ -50,7 +50,7 @@ Qualquer personagem encontra itens de todas as classes, mas só equipa os da pr�
 
 O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
 
-Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. A sala ainda não mostra os outros jogadores no mapa.
+Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. Quem está na sala e na mesma cidade aparece para os outros com nome, level, classe, aparência e arma. Fora da cidade cada um joga sozinho, e as magias dos outros ainda não aparecem. Só um resumo do personagem e o movimento passam pela rede, além dos itens oferecidos na troca. Todos precisam estar com a mesma versão do jogo.
 
 ## Ouro e mercadora
 
@@ -103,6 +103,7 @@ Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `sc
 | `scripts/Skills` | Árvores, passivas, aprimoramentos, atalhos e estimativa de DPS |
 | `scripts/Combat` | Projéteis, magias, dano e efeitos |
 | `scripts/Items` | Geração de loot, poções e coleta |
+| `scripts/Online` | Sala, jogadores na cidade e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
 | `scripts/Interface` | HUD, barra de ações e janelas |
 
