@@ -30,7 +30,7 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
 | P | Sala e troca de itens |
-| Esc | Fechar janelas |
+| Esc | Fecha as janelas abertas ou abre o menu (volume, tela cheia, trocar personagem e sair) |
 
 ## Progressão
 

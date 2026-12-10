@@ -42,6 +42,7 @@ public partial class Game : Node2D
     public override void _Ready()
     {
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
+        GameSettings.Apply();
         _catalog = new GameCatalog();
         _combatDirector.Initialize(_catalog, _random);
         InitializePlayer();
@@ -56,6 +57,7 @@ public partial class Game : Node2D
         _hud.DestinationSelected += zone => TravelTo(zone, true);
         _hud.CharacterSwitchRequested += () =>
             GetTree().ChangeSceneToFile(GameSession.CharacterSelectionScenePath);
+        _hud.QuitRequested += () => GetTree().Quit();
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
         _navigator.Initialize(_catalog, _player, _random);

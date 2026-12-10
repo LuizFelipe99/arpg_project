@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/Interface/StashPanel.cs" id="40"]
 [ext_resource type="Script" path="res://scripts/Interface/MerchantPanel.cs" id="42"]
+[ext_resource type="Script" path="res://scripts/Interface/GameMenu.cs" id="43"]
 [ext_resource type="Script" path="res://scripts/Interface/RoomPanel.cs" id="41"]
 [ext_resource type="Script" path="res://scripts/Interface/Hud.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/Interface/InventoryPanel.cs" id="2"]
@@ -61,7 +62,7 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_itemTooltip", "_characterPanel", "_worldMapPanel", "_skillTreePanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterPanel", "_worldMapPanel", "_skillTreePanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
 _healthBar = NodePath("Status/HealthBar")
 _healthLabel = NodePath("Status/HealthBar/HealthLabel")
@@ -79,6 +80,7 @@ _forgePanel = NodePath("ForgePanel")
 _stashPanel = NodePath("StashPanel")
 _merchantPanel = NodePath("MerchantPanel")
 _roomPanel = NodePath("RoomPanel")
+_gameMenu = NodePath("GameMenu")
 _itemTooltip = NodePath("ItemTooltip")
 _characterPanel = NodePath("CharacterPanel")
 _worldMapPanel = NodePath("WorldMapPanel")
@@ -188,7 +190,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 14
 text = "I inventário  •  C personagem  •  K magias
-M mundo  •  Tab mapa da área  •  P sala"
+M mundo  •  Tab área  •  P sala  •  Esc menu"
 
 [node name="Minimap" type="Control" parent="."]
 clip_contents = true
@@ -739,6 +741,31 @@ visible = false
 z_index = 20
 mouse_filter = 2
 script = ExtResource("22")
+
+[node name="GameMenu" type="Control" parent="." node_paths=PackedStringArray("_panel")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("43")
+_panel = NodePath("Center/Panel")
+
+[node name="Shade" type="ColorRect" parent="GameMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.02, 0.03, 0.6)
+
+[node name="Center" type="CenterContainer" parent="GameMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="GameMenu/Center"]
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
 
 [node name="TransitionCover" type="ColorRect" parent="."]
 modulate = Color(1, 1, 1, 0)
