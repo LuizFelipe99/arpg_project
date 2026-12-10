@@ -21,6 +21,7 @@ public partial class ZoneNavigator : Node
     [Export] private CombatEffects _effects = null!;
     [Export] private HazardField _hazards = null!;
 
+    private GameCatalog _catalog = null!;
     private Player _player = null!;
     private ZonePopulator _populator = null!;
     private Random _random = null!;
@@ -34,6 +35,7 @@ public partial class ZoneNavigator : Node
 
     public void Initialize(GameCatalog catalog, Player player, Random random)
     {
+        _catalog = catalog;
         _player = player;
         _random = random;
         _populator = new ZonePopulator(catalog, _horde, _hazards, random);
@@ -49,7 +51,7 @@ public partial class ZoneNavigator : Node
 
         var zone = _zoneScene.Instantiate<Zone>();
         _ground.AddChild(zone);
-        zone.Build(definition, _actors, _random);
+        zone.Build(definition, _catalog.FindScenery(definition), _actors, _random);
         Activate(zone);
         _populator.Populate(zone, _player.Character.World.Difficulty);
         ZoneBuilt?.Invoke(zone);

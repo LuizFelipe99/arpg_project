@@ -5,7 +5,7 @@
     "act": 1,
     "kind": "Town",
     "level": 1,
-    "tileTexturePath": "res://assets/tiles/village.png",
+    "tileTexturePath": "res://assets/tiles/oak_village.png",
     "ambientColor": "b8b4c8",
     "lightColor": "ffc27a",
     "nextZoneId": "act1_map1",
@@ -22,7 +22,8 @@
     "mapPosition": {
       "x": 0.06,
       "y": 0.7259
-    }
+    },
+    "sceneryId": "oak_village"
   },
   {
     "id": "act1_map1",
@@ -30,7 +31,7 @@
     "act": 1,
     "kind": "Hunt",
     "level": 1,
-    "tileTexturePath": "res://assets/tiles/forest.png",
+    "tileTexturePath": "res://assets/tiles/dark_grove.png",
     "ambientColor": "6c7a86",
     "lightColor": "9fe08a",
     "nextZoneId": "act1_map2",
@@ -45,18 +46,19 @@
     "eliteChance": 0.03,
     "enemies": [
       {
-        "enemyId": "crawler",
+        "enemyId": "orc_raider",
         "weight": 75
       },
       {
-        "enemyId": "stalker",
+        "enemyId": "orc_stalker",
         "weight": 25
       }
     ],
     "mapPosition": {
       "x": 0.115,
       "y": 0.5111
-    }
+    },
+    "sceneryId": "dark_grove"
   },
   {
     "id": "act1_map2",

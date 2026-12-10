@@ -250,5 +250,87 @@
     "dropChance": 0,
     "knockbackFactor": 0,
     "scale": 3
+  },
+  {
+    "id": "orc_raider",
+    "name": "Orc Saqueador",
+    "texturePath": "res://assets/pixel_crawler/orcs/raider.png",
+    "bloodColor": "a5323a",
+    "health": 24,
+    "damage": 6,
+    "speed": 105,
+    "attackRange": 34,
+    "attackInterval": 0.9,
+    "experience": 6,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.0,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/orcs/raider_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 28,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    }
+  },
+  {
+    "id": "orc_stalker",
+    "name": "Orc Espreitador",
+    "texturePath": "res://assets/pixel_crawler/orcs/stalker.png",
+    "bloodColor": "a5323a",
+    "health": 16,
+    "damage": 5,
+    "speed": 175,
+    "attackRange": 32,
+    "attackInterval": 0.7,
+    "experience": 8,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.3,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/orcs/stalker_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 28,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 15
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 18
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    }
   }
 ]

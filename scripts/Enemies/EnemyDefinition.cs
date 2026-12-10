@@ -20,7 +20,8 @@ public sealed record EnemyDefinition(
     float ProjectileSpeed = 0f,
     string ProjectileColor = "ffffff",
     float SlowOnHit = 0f,
-    float DeathBlastRadius = 0f)
+    float DeathBlastRadius = 0f,
+    EnemyAnimation? Animation = null)
 {
     public bool IsRanged => ProjectileSpeed > 0f;
 }

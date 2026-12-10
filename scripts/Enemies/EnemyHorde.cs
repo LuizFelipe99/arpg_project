@@ -150,6 +150,10 @@ public partial class EnemyHorde : Node2D
         }
 
         _enemies.Clear();
+        foreach (var fallenBody in GetChildren().OfType<FallenBody>())
+        {
+            fallenBody.QueueFree();
+        }
     }
 
     private void HandleEnemyDamaged(Enemy enemy, DamageHit hit)
@@ -166,6 +170,11 @@ public partial class EnemyHorde : Node2D
     {
         _enemies.Remove(enemy);
         EnemyDied?.Invoke(enemy, hit);
+        if (enemy.CreateFallenBody() is { } fallenBody)
+        {
+            CallDeferred(Node.MethodName.AddChild, fallenBody);
+        }
+
         if (enemy.Definition.DeathBlastRadius <= 0f)
         {
             return;

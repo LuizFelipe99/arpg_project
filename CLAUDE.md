@@ -64,7 +64,7 @@ Ajustes pequenos pedidos na conversa não precisam de issue.
 ## Regras do jogo
 
 - Conforto visual: câmera fixa no jogador, sem tremor e sem seguir o mouse. Evite giros rápidos e clarões fortes.
-- Arte original. Outros jogos servem só de inspiração.
+- Arte original ou de pacotes com licença que permita usar e alterar. Guarde os termos junto dos arquivos, registre o autor no `README.md` e inclua só o que for usado. Outros jogos servem só de inspiração.
 - Saves ficam fora do projeto, em `%APPDATA%\Godot\app_userdata\ARPG Base`. Nunca apague nem edite. Mudanças no formato precisam continuar abrindo os saves antigos.
 - O baú da conta é privado: nunca envie o conteúdo dele pela rede.
 - Se mudar as mensagens de rede em `scripts/Online`, aumente `ProtocolVersion` em `GameRoom`.

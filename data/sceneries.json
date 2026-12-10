@@ -1,0 +1,150 @@
+[
+  {
+    "id": "oak_village",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_village.png",
+    "detailChance": 0.07,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/oak_large.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/oak.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/oak_gold.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/bushes/bush_round.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/bushes/bush_small.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/bushes/bush_wide.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/rocks/boulder.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/details/clover.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/sprout.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/flower_white.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/flower_blue.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/flower_yellow.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/pebbles.png",
+        "weight": 1
+      }
+    ],
+    "houses": [
+      {
+        "texturePath": "res://assets/pixel_crawler/town/house_red.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/town/house_slate.png",
+        "weight": 2
+      }
+    ],
+    "workbenchTexturePath": "res://assets/pixel_crawler/town/workbench.png"
+  },
+  {
+    "id": "dark_grove",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_forest.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/pine_large.png",
+        "weight": 5
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/pine.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/oak_dark.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/trees/dead.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/bushes/bush_round_dark.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/bushes/bush_small_dark.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/bushes/bush_wide_dark.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/rocks/boulder.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/rocks/boulder_tall.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/details/fern.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/leaves.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/mushroom.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/clover.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/details/pebbles.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
+  }
+]
