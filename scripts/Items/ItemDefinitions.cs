@@ -73,6 +73,7 @@ public sealed record RarityDefinition(
     int AffixCount,
     float PowerMultiplier,
     float SaleValue,
-    float StockWeight);
+    float StockWeight,
+    bool IsSoldInBulk);
 
 public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId);
