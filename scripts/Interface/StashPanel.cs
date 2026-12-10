@@ -65,7 +65,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver
         for (var slotIndex = 0; slotIndex < AccountStash.Capacity; slotIndex++)
         {
             var slotButton = new ItemSlotButton();
-            slotButton.Initialize(SlotSize, 2f);
+            slotButton.Initialize(SlotSize);
             slotButton.PrimaryClicked += Withdraw;
             slotButton.Hovered += tooltip.Track;
             _slotButtons.Add(slotButton);

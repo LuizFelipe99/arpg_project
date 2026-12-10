@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daa7wr0s2vaa6"
-path="res://.godot/imported/amulet.png-2f95f19d26b3462795f0560856357df6.ctex"
+uid="uid://ckxx1of6xbxb1"
+path="res://.godot/imported/armor.png-634c7b4c6e2966f58bea8fddd441a288.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/amulet.png"
-dest_files=["res://.godot/imported/amulet.png-2f95f19d26b3462795f0560856357df6.ctex"]
+source_file="res://assets/items/armor.png"
+dest_files=["res://.godot/imported/armor.png-634c7b4c6e2966f58bea8fddd441a288.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

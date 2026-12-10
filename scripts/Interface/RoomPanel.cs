@@ -136,7 +136,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         for (var slotIndex = 0; slotIndex < TradeSession.MaximumOfferSize; slotIndex++)
         {
             var slotButton = new ItemSlotButton();
-            slotButton.Initialize(SlotSize, 2f);
+            slotButton.Initialize(SlotSize);
             slotButton.Hovered += tooltip.Track;
             slotButtons.Add(slotButton);
             grid.AddChild(slotButton);

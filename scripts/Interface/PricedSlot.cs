@@ -12,9 +12,9 @@ public partial class PricedSlot : VBoxContainer
     private readonly ItemSlotButton _slotButton = new();
     private readonly Label _priceLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
 
-    public void Initialize(Vector2 size, float iconScale, Action<ItemInstance> activate, ItemTooltip tooltip)
+    public void Initialize(Vector2 size, Action<ItemInstance> activate, ItemTooltip tooltip)
     {
-        _slotButton.Initialize(size, iconScale);
+        _slotButton.Initialize(size);
         _slotButton.PrimaryClicked += activate;
         _slotButton.Hovered += tooltip.Track;
         _priceLabel.AddThemeFontSizeOverride("font_size", 12);

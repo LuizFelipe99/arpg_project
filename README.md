@@ -121,3 +121,5 @@ Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).
 
 Cenário e orcs do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
+
+Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel e amuleto nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.

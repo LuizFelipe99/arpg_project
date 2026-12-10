@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfho2abu2385i"
-path="res://.godot/imported/armor.png-d4cb320a83a4ccf5692308371bf9f558.ctex"
+uid="uid://b6b8a2rvuoo42"
+path="res://.godot/imported/staff_poison.png-ad07cafd702c077eb06c302153d44474.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/armor.png"
-dest_files=["res://.godot/imported/armor.png-d4cb320a83a4ccf5692308371bf9f558.ctex"]
+source_file="res://assets/items/staff_poison.png"
+dest_files=["res://.godot/imported/staff_poison.png-ad07cafd702c077eb06c302153d44474.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

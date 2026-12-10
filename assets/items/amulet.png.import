@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgaxycqprd53y"
-path="res://.godot/imported/axe_iron.png-0f09a42c73afcd638e08401fe187c6c1.ctex"
+uid="uid://1ng4u3q4hjrj"
+path="res://.godot/imported/amulet.png-4c9fc20c24ae9f3f4d73ad33807688f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/axe_iron.png"
-dest_files=["res://.godot/imported/axe_iron.png-0f09a42c73afcd638e08401fe187c6c1.ctex"]
+source_file="res://assets/items/amulet.png"
+dest_files=["res://.godot/imported/amulet.png-4c9fc20c24ae9f3f4d73ad33807688f5.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

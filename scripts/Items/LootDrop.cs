@@ -6,6 +6,7 @@ namespace ArpgBase.Items;
 public partial class LootDrop : Pickup
 {
     private const float BeamHeight = 90f;
+    private const float IconSize = 42f;
 
     private Color _rarityColor;
     private bool _hasBeam;
@@ -16,7 +17,7 @@ public partial class LootDrop : Pickup
         var rarity = catalog.GetRarity(item.RarityId);
         _rarityColor = Color.FromHtml(rarity.ColorHex);
         _hasBeam = rarity.AffixCount > 1;
-        ShowIcon(definition.IconPath);
+        ShowDetailedIcon(definition.IconPath, IconSize);
 
         var nameLabel = GetNode<Label>("NameLabel");
         nameLabel.Text = definition.Name;

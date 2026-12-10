@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpbgtcaqpqemu"
-path="res://.godot/imported/ring.png-8a1a97f09c71e496b1c4f199bc5c3ab0.ctex"
+uid="uid://b3ilisnjbc03a"
+path="res://.godot/imported/wand_poison.png-c4ee7925fd57b020677d2347d3c03b15.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ring.png"
-dest_files=["res://.godot/imported/ring.png-8a1a97f09c71e496b1c4f199bc5c3ab0.ctex"]
+source_file="res://assets/items/wand_poison.png"
+dest_files=["res://.godot/imported/wand_poison.png-c4ee7925fd57b020677d2347d3c03b15.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
