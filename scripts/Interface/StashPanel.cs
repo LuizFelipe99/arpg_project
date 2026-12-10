@@ -45,7 +45,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver
     private void BuildContent(ItemTooltip tooltip)
     {
         var header = new PanelHeader();
-        header.Initialize("Baú da conta", () => Visible = false);
+        header.Initialize("Baú compartilhado", () => Visible = false);
         var sortButton = new Button { Text = "Organizar", FocusMode = FocusModeEnum.None };
         sortButton.Pressed += _stash.Sort;
         _statusLabel.AddThemeFontSizeOverride("font_size", 13);
