@@ -24,9 +24,23 @@ dotnet build ArpgBase.sln
 
 Se a pessoa pedir ajuste, continue na mesma branch.
 
+## Issues
+
+As tarefas ficam nas issues do GitHub. Quando a pessoa disser "faça a issue #12":
+
+1. Leia a issue inteira e confira se as tarefas em "Depende de" já foram fechadas. Se não foram, avise antes de começar.
+2. Veja em **Assignees** se ela está com outra pessoa. Se estiver, não comece. Se estiver livre, coloque a pessoa que pediu ou peça para ela se colocar.
+3. Cada pessoa fica com uma issue por vez.
+4. Use "Pronto quando" como lista do que entregar e testar.
+5. Escreva `Closes #12` na descrição do Pull Request, para a issue fechar no merge. Se o Pull Request entregar só uma parte, escreva `Parte de #12`.
+6. Se achar um problema fora da tarefa, sugira uma issue nova em vez de corrigir na mesma branch.
+
+Ajustes pequenos pedidos na conversa não precisam de issue.
+
 ## Permissões
 
 - Pode, sem perguntar: criar branch, commit, push na branch da tarefa e abrir Pull Request.
+- Só quando a pessoa pedir: criar, editar ou fechar issues.
 - Só quando a pessoa pedir, depois de testar: merge na `main`, com "Squash and merge", e apagar a branch.
 - Nunca: push direto na `main`, `push --force` ou mexer na branch do outro sem combinar.
 
