@@ -7,7 +7,8 @@
     "affixCount": 0,
     "powerMultiplier": 1.0,
     "saleValue": 4,
-    "stockWeight": 50
+    "stockWeight": 50,
+    "isSoldInBulk": true
   },
   {
     "id": "magic",
@@ -17,7 +18,8 @@
     "affixCount": 1,
     "powerMultiplier": 1.15,
     "saleValue": 10,
-    "stockWeight": 35
+    "stockWeight": 35,
+    "isSoldInBulk": true
   },
   {
     "id": "rare",
@@ -27,7 +29,8 @@
     "affixCount": 3,
     "powerMultiplier": 1.35,
     "saleValue": 35,
-    "stockWeight": 15
+    "stockWeight": 15,
+    "isSoldInBulk": false
   },
   {
     "id": "legendary",
@@ -37,7 +40,8 @@
     "affixCount": 4,
     "powerMultiplier": 1.7,
     "saleValue": 160,
-    "stockWeight": 0
+    "stockWeight": 0,
+    "isSoldInBulk": false
   },
   {
     "id": "profane",
@@ -47,6 +51,7 @@
     "affixCount": 5,
     "powerMultiplier": 2.1,
     "saleValue": 900,
-    "stockWeight": 0
+    "stockWeight": 0,
+    "isSoldInBulk": false
   }
 ]

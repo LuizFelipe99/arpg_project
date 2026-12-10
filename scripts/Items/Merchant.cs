@@ -12,7 +12,7 @@ public sealed class Merchant(
     Action saveCharacter,
     Random random)
 {
-    public const int RepurchaseCapacity = 8;
+    public const int RepurchaseCapacity = Character.InventoryCapacity;
 
     private readonly List<ItemInstance> _stock = [];
     private readonly List<ItemInstance> _soldItems = [];
@@ -65,17 +65,29 @@ public sealed class Merchant(
         return catalog.Economy.CalculatePotionPrice(potion, character.Level);
     }
 
-    public MerchantResult Sell(ItemInstance item)
+    public IReadOnlyList<ItemInstance> FindBulkItems()
     {
-        var price = GetSalePrice(item);
-        if (!character.Inventory.Contains(item) || !wallet.TryExchange(price))
+        return character.Inventory
+            .Where(item => catalog.GetRarity(item.RarityId).IsSoldInBulk && !_agreedPrices.ContainsKey(item.Id))
+            .ToList();
+    }
+
+    public MerchantResult Sell(IReadOnlyCollection<ItemInstance> items)
+    {
+        var pricesById = items.ToDictionary(item => item.Id, GetSalePrice);
+        var canSell = items.Count > 0 && items.All(character.Inventory.Contains);
+        if (!canSell || !wallet.TryExchange(pricesById.Values.Sum()))
         {
             return MerchantResult.Failed;
         }
 
-        _agreedPrices[item.Id] = price;
-        RememberSale(item);
-        character.Discard(item);
+        foreach (var item in items)
+        {
+            _agreedPrices[item.Id] = pricesById[item.Id];
+            RememberSale(item);
+        }
+
+        character.TryExchange(items, []);
         saveCharacter();
         Changed?.Invoke();
         return MerchantResult.Completed;

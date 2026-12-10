@@ -7,14 +7,17 @@ namespace ArpgBase.Interface;
 
 public partial class MerchantPanel : PanelContainer, IItemReceiver
 {
+    private const int SoldColumnCount = 8;
     private const string DefaultStatus = "Clique em um item para comprar. Clique na mochila para vender.";
 
     private static readonly Vector2 StockSlotSize = new(64f, 64f);
     private static readonly Vector2 SoldSlotSize = new(48f, 48f);
+    private static readonly Vector2 SoldAreaSize = new(0f, 74f);
 
     private readonly List<PricedSlot> _stockSlots = [];
     private readonly List<PricedSlot> _soldSlots = [];
     private readonly Dictionary<PotionDefinition, Button> _potionButtons = [];
+    private readonly Button _bulkSaleButton = new() { FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = CreateText(DefaultStatus);
 
     private Merchant _merchant = null!;
@@ -44,7 +47,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     public void Receive(ItemInstance item)
     {
         var price = _merchant.GetSalePrice(item);
-        ShowResult(_merchant.Sell(item), $"Vendido por {price:N0} de ouro.");
+        ShowResult(_merchant.Sell([item]), $"Vendido por {price:N0} de ouro.");
     }
 
     private static Label CreateText(string text)
@@ -62,26 +65,50 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         content.AddThemeConstantOverride("separation", 8);
         content.AddChild(header);
         content.AddChild(CreateText("À venda (muda quando você volta de um mapa)"));
-        content.AddChild(CreateSlotRow(_stockSlots, _catalog.Economy.StockSize, StockSlotSize, 3f));
+        content.AddChild(CreateStockRow());
         content.AddChild(CreatePotionRow());
+        content.AddChild(_bulkSaleButton);
         content.AddChild(CreateText("Vendidos nesta visita (clique para desfazer)"));
-        content.AddChild(CreateSlotRow(_soldSlots, Merchant.RepurchaseCapacity, SoldSlotSize, 2f));
+        content.AddChild(CreateSoldArea());
         content.AddChild(_statusLabel);
         AddChild(content);
+        _bulkSaleButton.Pressed += SellInBulk;
     }
 
-    private HBoxContainer CreateSlotRow(List<PricedSlot> slots, int slotCount, Vector2 slotSize, float iconScale)
+    private HBoxContainer CreateStockRow()
     {
         var row = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
+        FillWithSlots(row, _stockSlots, _catalog.Economy.StockSize, StockSlotSize, 3f);
+        return row;
+    }
+
+    private ScrollContainer CreateSoldArea()
+    {
+        var grid = new GridContainer { Columns = SoldColumnCount };
+        FillWithSlots(grid, _soldSlots, Merchant.RepurchaseCapacity, SoldSlotSize, 2f);
+        var scroll = new ScrollContainer
+        {
+            CustomMinimumSize = SoldAreaSize,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+        scroll.AddChild(grid);
+        return scroll;
+    }
+
+    private void FillWithSlots(
+        Container container,
+        List<PricedSlot> slots,
+        int slotCount,
+        Vector2 slotSize,
+        float iconScale)
+    {
         for (var slotIndex = 0; slotIndex < slotCount; slotIndex++)
         {
             var slot = new PricedSlot();
             slot.Initialize(slotSize, iconScale, Buy, _tooltip);
             slots.Add(slot);
-            row.AddChild(slot);
+            container.AddChild(slot);
         }
-
-        return row;
     }
 
     private HBoxContainer CreatePotionRow()
@@ -116,6 +143,22 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     {
         var price = _merchant.GetPotionPrice(potion);
         ShowResult(_merchant.BuyPotion(potion), $"{potion.Name} comprada por {price:N0} de ouro.");
+    }
+
+    private void SellInBulk()
+    {
+        var items = _merchant.FindBulkItems();
+        var total = items.Sum(_merchant.GetSalePrice);
+        ShowResult(_merchant.Sell(items), $"{items.Count} itens vendidos por {total:N0} de ouro.");
+    }
+
+    private void RefreshBulkSale()
+    {
+        var items = _merchant.FindBulkItems();
+        var rarityNames = _catalog.Rarities.Where(rarity => rarity.IsSoldInBulk).Select(rarity => rarity.Name);
+        _bulkSaleButton.Text = $"Vender tudo: {string.Join(" e ", rarityNames)}"
+            + $"  ({items.Count} itens, {items.Sum(_merchant.GetSalePrice):N0} de ouro)";
+        _bulkSaleButton.Disabled = items.Count == 0;
     }
 
     private void ShowResult(MerchantResult result, string completedStatus)
@@ -162,11 +205,22 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
 
         DisplayItems(_stockSlots, _merchant.Stock);
         DisplayItems(_soldSlots, _merchant.SoldItems);
+        DisplaySoldRows();
+        RefreshBulkSale();
         foreach (var (potion, potionButton) in _potionButtons)
         {
             var price = _merchant.GetPotionPrice(potion);
             potionButton.Text = $"{potion.Name}  {price:N0}";
             potionButton.Disabled = price > _wallet.Gold;
+        }
+    }
+
+    private void DisplaySoldRows()
+    {
+        var usedRowCount = Math.Max(1, Mathf.CeilToInt(_merchant.SoldItems.Count / (float)SoldColumnCount));
+        for (var slotIndex = 0; slotIndex < _soldSlots.Count; slotIndex++)
+        {
+            _soldSlots[slotIndex].Visible = slotIndex < usedRowCount * SoldColumnCount;
         }
     }
 
