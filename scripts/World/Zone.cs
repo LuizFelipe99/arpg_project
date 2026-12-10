@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.World;
@@ -27,6 +28,7 @@ public partial class Zone : Node2D
     private Node2D _actors = null!;
     private Node2D _standingProps = null!;
     private Random _random = null!;
+    private SceneryDefinition? _scenery;
 
     public ZoneDefinition Definition { get; private set; } = null!;
     public ZoneLayout Layout { get; private set; } = null!;
@@ -38,9 +40,12 @@ public partial class Zone : Node2D
     public Interactable? Workbench { get; private set; }
     public Interactable? Stash { get; private set; }
 
-    public void Build(ZoneDefinition definition, Node2D actors, Random random)
+    private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
+
+    public void Build(ZoneDefinition definition, SceneryDefinition? scenery, Node2D actors, Random random)
     {
         Definition = definition;
+        _scenery = scenery;
         _random = random;
         Layout = GenerateLayout(definition, random);
         Exploration = new ExplorationMap(Layout, definition.Kind != ZoneKind.Hunt);
@@ -48,6 +53,7 @@ public partial class Zone : Node2D
         _standingProps = new Node2D { YSortEnabled = true };
         actors.AddChild(_standingProps);
         BuildTiles();
+        PaintScenery();
         PlaceTorches();
         PlaceHouses();
         PlacePools();
@@ -106,13 +112,22 @@ public partial class Zone : Node2D
     private void BuildTiles()
     {
         var tileLayer = new TileMapLayer { TileSet = CreateTileSet() };
-        var paintedArea = new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
-        foreach (var cell in ZoneLayout.EnumerateCells(paintedArea))
+        foreach (var cell in ZoneLayout.EnumerateCells(PaintedArea))
         {
             tileLayer.SetCell(cell, 0, new Vector2I(SelectTile(cell), 0));
         }
 
         AddChild(tileLayer);
+    }
+
+    private void PaintScenery()
+    {
+        if (_scenery is null)
+        {
+            return;
+        }
+
+        new SceneryPainter(Layout, _scenery, _random).Paint(this, _standingProps, PaintedArea);
     }
 
     private TileSet CreateTileSet()
@@ -180,6 +195,7 @@ public partial class Zone : Node2D
             var frontCenter = new Vector2(house.Position.X + house.Size.X / 2f, house.End.Y) * ZoneLayout.CellSize;
             var houseNode = PlaceScene<Node2D>(_houseScene, _standingProps, frontCenter);
             ReplaceTexture(houseNode, Definition.HouseTexturePath);
+            ReplaceWithScenery(houseNode, SelectHouseTexture());
         }
     }
 
@@ -202,6 +218,27 @@ public partial class Zone : Node2D
         prop.GetNode<Sprite2D>("Body").Texture = GD.Load<Texture2D>(texturePath);
     }
 
+    private string? SelectHouseTexture()
+    {
+        return _scenery is { Houses.Count: > 0 }
+            ? _random.PickWeighted(_scenery.Houses, house => house.Weight).TexturePath
+            : null;
+    }
+
+    private void ReplaceWithScenery(Node2D prop, string? texturePath)
+    {
+        if (_scenery is null || texturePath is null)
+        {
+            return;
+        }
+
+        var body = prop.GetNode<Sprite2D>("Body");
+        var bottom = body.Position.Y + body.Texture.GetHeight() * body.Scale.Y / 2f;
+        body.Texture = GD.Load<Texture2D>(texturePath);
+        body.Scale = Vector2.One * _scenery.PropScale;
+        body.Position = new Vector2(body.Position.X, bottom - body.Texture.GetHeight() * body.Scale.Y / 2f);
+    }
+
     private void PlaceLandmarks()
     {
         if (Layout.WaypointCell is { } waypointCell)
@@ -218,6 +255,7 @@ public partial class Zone : Node2D
         {
             Workbench = PlaceScene<Interactable>(
                 _workbenchScene, _standingProps, ZoneLayout.ToPosition(workbenchCell));
+            ReplaceWithScenery(Workbench, _scenery?.WorkbenchTexturePath);
         }
 
         if (Layout.FountainCell is { } fountainCell)

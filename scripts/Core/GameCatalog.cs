@@ -51,7 +51,13 @@ public sealed class GameCatalog
         LoadTable<DifficultyDefinition>("difficulties");
 
     public ZoneDefinition FinalLair => Zones.Last(zone => zone.Kind == ZoneKind.Boss);
+    public IReadOnlyList<SceneryDefinition> Sceneries { get; } = LoadTable<SceneryDefinition>("sceneries");
     public IReadOnlyList<ZoneDefinition> Zones { get; } = LoadTable<ZoneDefinition>("zones");
+
+    public SceneryDefinition? FindScenery(ZoneDefinition zone)
+    {
+        return Sceneries.SingleOrDefault(scenery => scenery.Id == zone.SceneryId);
+    }
 
     public EnemyDefinition GetEnemy(string enemyId) => _enemiesById[enemyId];
 

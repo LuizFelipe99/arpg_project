@@ -18,6 +18,8 @@ public partial class Enemy : CharacterBody2D
     private const float FlashDuration = 0.08f;
     private const float HopSpeed = 10f;
     private const float HopHeight = 5f;
+    private const float MinimumRunningSpeed = 20f;
+    private const float BodyLift = 0.85f;
 
     private static readonly Color EliteTint = new(1f, 0.78f, 0.35f);
     private static readonly Color FrozenTint = new(0.45f, 0.8f, 1.5f);
@@ -28,6 +30,7 @@ public partial class Enemy : CharacterBody2D
     private static readonly Color CursedTint = new(0.85f, 0.6f, 1.25f);
 
     private Sprite2D _body = null!;
+    private EnemyAnimator? _animator;
     private Color _baseTint = Colors.White;
     private Vector2 _bodyRestPosition;
     private Vector2 _knockback;
@@ -62,6 +65,8 @@ public partial class Enemy : CharacterBody2D
         * Difficulty.ExperienceMultiplier
         * (IsElite ? EliteExperienceMultiplier : 1f);
 
+    private bool HasEliteTexture => IsElite && Definition.Animation?.EliteTexturePath is not null;
+
     protected virtual bool ResistsControl => Definition.Speed <= 0f;
     protected virtual float HealthGrowthPerLevel => 0.38f;
     protected virtual float HealthMultiplier => Difficulty.HealthMultiplier;
@@ -77,7 +82,7 @@ public partial class Enemy : CharacterBody2D
         Position = spawn.Position;
         Status = new StatusEffects(ResistsControl);
         _scaleMultiplier = IsElite ? EliteScaleMultiplier : 1f;
-        _baseTint = IsElite ? EliteTint : Colors.White;
+        _baseTint = IsElite && !HasEliteTexture ? EliteTint : Colors.White;
         MaximumHealth = Definition.Health
             * (1f + HealthGrowthPerLevel * (Level - 1))
             * HealthMultiplier
@@ -134,6 +139,13 @@ public partial class Enemy : CharacterBody2D
     public void Execute(Player source, Element element)
     {
         TakeDamage(new DamageHit(Health, true, Vector2.Zero, source, element));
+    }
+
+    public FallenBody? CreateFallenBody()
+    {
+        return Definition.Animation is { } animation
+            ? FallenBody.Create(Position, _body, animation.Death)
+            : null;
     }
 
     public void Drag(Vector2 destination, float speed)
@@ -195,10 +207,11 @@ public partial class Enemy : CharacterBody2D
     {
         _hopTime += elapsedSeconds * HopSpeed * Status.SpeedMultiplier;
         _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
-        var hopHeight = Definition.Speed > 0f ? HopHeight : 0f;
+        var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
         _body.Position = _bodyRestPosition + Vector2.Up * Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight;
         _body.Modulate = _flashTimeLeft > 0f ? HitTint : _baseTint * GetStatusTint();
         _body.FlipH = target.GlobalPosition.X < GlobalPosition.X;
+        _animator?.UpdateMovement(Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }
 
     private Color GetStatusTint()
@@ -260,19 +273,36 @@ public partial class Enemy : CharacterBody2D
     private void ConfigureBody()
     {
         var visualScale = Definition.Scale * _scaleMultiplier;
-        var texture = GD.Load<Texture2D>(Definition.TexturePath);
-        _halfSize = texture.GetHeight() / 2f * visualScale;
+        var texture = GD.Load<Texture2D>(
+            HasEliteTexture ? Definition.Animation!.EliteTexturePath : Definition.TexturePath);
+        var bodyHeight = Definition.Animation?.BodyHeight ?? texture.GetHeight();
+        _halfSize = bodyHeight / 2f * visualScale;
         _body = GetNode<Sprite2D>("Body");
         _body.Texture = texture;
         _body.Scale = Vector2.One * visualScale;
         _body.Modulate = _baseTint;
-        _bodyRestPosition = Vector2.Up * _halfSize * 0.85f;
+        _bodyRestPosition = Vector2.Up * _halfSize * BodyLift;
         _body.Position = _bodyRestPosition;
+        ConfigureAnimation(bodyHeight);
 
         HurtRadius = _halfSize * 0.85f;
         var hurtShape = GetNode<CollisionShape2D>("Hurtbox/Shape");
         hurtShape.Shape = new CircleShape2D { Radius = HurtRadius };
         hurtShape.Position = _bodyRestPosition * 0.8f;
+    }
+
+    private void ConfigureAnimation(int bodyHeight)
+    {
+        if (Definition.Animation is not { } animation)
+        {
+            return;
+        }
+
+        var frameHeight = _body.Texture.GetHeight() / animation.RowCount;
+        _body.Offset = Vector2.Up * (frameHeight - bodyHeight * BodyLift) / 2f;
+        _animator = new EnemyAnimator();
+        _animator.Initialize(_body, animation);
+        AddChild(_animator);
     }
 
     private float GetAttackReach()
@@ -305,6 +335,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         _attackCooldown = Definition.AttackInterval;
+        _animator?.PlayAttack();
         if (Definition.IsRanged)
         {
             ShotFired?.Invoke(this, Center.DirectionTo(target.GlobalPosition));

@@ -34,7 +34,8 @@ public sealed record ZoneDefinition(
     IReadOnlyList<ZoneEnemy> Enemies,
     string? EntranceTexturePath = null,
     string? HouseTexturePath = null,
-    string? PoolTexturePath = null)
+    string? PoolTexturePath = null,
+    string? SceneryId = null)
 {
     public bool IsTown => Kind == ZoneKind.Town;
 }

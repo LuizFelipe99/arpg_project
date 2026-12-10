@@ -100,6 +100,14 @@ Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `sc
 
 No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
 
+## Cenário e animações
+
+`data/sceneries.json` define árvores, arbustos, pedras, detalhes, casas e bancada de um lugar. Uma zona usa um cenário pelo campo `sceneryId`; sem ele, continua com as paredes em blocos. Os sprites do pacote ficam em escala 2x.
+
+Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma linha para cada ação: parado, correndo, atacando e morrendo. `eliteTexturePath` troca o visual dos elites.
+
 ## Créditos
 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).
+
+Cenário e orcs do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
