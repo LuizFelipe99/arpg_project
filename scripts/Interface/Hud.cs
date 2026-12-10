@@ -29,6 +29,7 @@ public partial class Hud : CanvasLayer
     [Export] private InventoryPanel _inventoryPanel = null!;
     [Export] private ForgePanel _forgePanel = null!;
     [Export] private StashPanel _stashPanel = null!;
+    [Export] private MerchantPanel _merchantPanel = null!;
     [Export] private RoomPanel _roomPanel = null!;
     [Export] private ItemTooltip _itemTooltip = null!;
     [Export] private CharacterPanel _characterPanel = null!;
@@ -60,11 +61,16 @@ public partial class Hud : CanvasLayer
         _forgePanel.VisibilityChanged += () => _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible;
         _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
         _stashPanel.Initialize(player.Character, catalog, services.Stash, _itemTooltip);
+        _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, _itemTooltip);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;
         services.Room.Notified += AnnounceRoomMessage;
         _inventoryPanel.Initialize(
-            player.Character, catalog, [_forgePanel, _stashPanel, _roomPanel], _itemTooltip);
+            player.Character,
+            catalog,
+            services.Wallet,
+            [_forgePanel, _stashPanel, _merchantPanel, _roomPanel],
+            _itemTooltip);
         _characterPanel.Initialize(player.Character, catalog);
         _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _worldMapPanel.Initialize(player.Character, catalog);
@@ -119,6 +125,11 @@ public partial class Hud : CanvasLayer
         OpenCounter(_forgePanel);
     }
 
+    public void OpenMerchant()
+    {
+        OpenCounter(_merchantPanel);
+    }
+
     public void OpenStash()
     {
         OpenCounter(_stashPanel);
@@ -128,6 +139,7 @@ public partial class Hud : CanvasLayer
     {
         _forgePanel.Visible = false;
         _stashPanel.Visible = false;
+        _merchantPanel.Visible = false;
     }
 
     public void PlayTransition(Action changeZone)

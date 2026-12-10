@@ -1,6 +1,7 @@
 using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
+using ArpgBase.Persistence;
 using ArpgBase.Players;
 using Godot;
 
@@ -10,18 +11,22 @@ public partial class LootSpawner : Node2D
 {
     private const float ScatterDistance = 34f;
     private const float BossRewardDistance = 110f;
+    private const string GoldColorHex = "ffd466";
 
     [Export] private PackedScene _lootDropScene = null!;
     [Export] private PackedScene _potionDropScene = null!;
+    [Export] private PackedScene _goldDropScene = null!;
     [Export] private CombatEffects _effects = null!;
 
     private GameCatalog _catalog = null!;
     private LootGenerator _lootGenerator = null!;
+    private AccountWallet _wallet = null!;
     private Random _random = null!;
 
-    public void Initialize(GameCatalog catalog, LootGenerator lootGenerator, Random random)
+    public void Initialize(GameCatalog catalog, LootGenerator lootGenerator, AccountWallet wallet, Random random)
     {
         _catalog = catalog;
+        _wallet = wallet;
         _random = random;
         _lootGenerator = lootGenerator;
     }
@@ -38,9 +43,18 @@ public partial class LootSpawner : Node2D
 
         foreach (var potion in _catalog.Potions.Where(potion => _random.NextSingle() < potion.DropChance))
         {
-            var scatter = Vector2.FromAngle(_random.NextSingle() * Mathf.Tau) * ScatterDistance;
-            Callable.From(() => SpawnPotion(potion, position + scatter)).CallDeferred();
+            var potionPosition = position + CalculateScatter();
+            Callable.From(() => SpawnPotion(potion, potionPosition)).CallDeferred();
         }
+
+        if (!_catalog.Economy.IsDroppingGold(enemy, _random))
+        {
+            return;
+        }
+
+        var gold = _catalog.Economy.CalculateGold(enemy, _random);
+        var goldPosition = position + CalculateScatter();
+        Callable.From(() => SpawnGold(gold, goldPosition)).CallDeferred();
     }
 
     public void DropBossReward(Boss boss)
@@ -98,6 +112,26 @@ public partial class LootSpawner : Node2D
         potionDrop.Initialize(potion);
         potionDrop.PlayerTouched += player => CollectPotion(potionDrop, potion, player);
         AddChild(potionDrop);
+    }
+
+    private Vector2 CalculateScatter()
+    {
+        return Vector2.FromAngle(_random.NextSingle() * Mathf.Tau) * ScatterDistance;
+    }
+
+    private void SpawnGold(long amount, Vector2 position)
+    {
+        var goldDrop = _goldDropScene.Instantiate<GoldDrop>();
+        goldDrop.Position = position;
+        goldDrop.PlayerTouched += player => CollectGold(goldDrop, amount, player);
+        AddChild(goldDrop);
+    }
+
+    private void CollectGold(GoldDrop goldDrop, long amount, Player player)
+    {
+        _wallet.Earn(amount);
+        ShowCollected(player, $"+{amount:N0} ouro", GoldColorHex);
+        goldDrop.QueueFree();
     }
 
     private void CollectItem(LootDrop lootDrop, ItemInstance item, Player player)

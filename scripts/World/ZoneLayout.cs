@@ -19,6 +19,7 @@ public sealed class ZoneLayout(int width, int height)
     public Vector2I? FountainCell { get; set; }
     public Vector2I? WorkbenchCell { get; set; }
     public Vector2I? StashCell { get; set; }
+    public Vector2I? MerchantCell { get; set; }
     public Vector2I? TrainingCell { get; set; }
     public HashSet<Vector2I> PavedCells { get; } = [];
     public HashSet<Vector2I> HiddenBlockedCells { get; } = [];

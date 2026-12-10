@@ -20,6 +20,7 @@ public partial class Zone : Node2D
     [Export] private PackedScene _fountainScene = null!;
     [Export] private PackedScene _workbenchScene = null!;
     [Export] private PackedScene _stashScene = null!;
+    [Export] private PackedScene _merchantScene = null!;
     [Export] private PackedScene _waypointScene = null!;
     [Export] private PackedScene _portalScene = null!;
     [Export] private PackedScene _townPortalScene = null!;
@@ -39,6 +40,7 @@ public partial class Zone : Node2D
     public Fountain? Fountain { get; private set; }
     public Interactable? Workbench { get; private set; }
     public Interactable? Stash { get; private set; }
+    public Interactable? MerchantStand { get; private set; }
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 
@@ -249,6 +251,12 @@ public partial class Zone : Node2D
         if (Layout.StashCell is { } stashCell)
         {
             Stash = PlaceScene<Interactable>(_stashScene, _standingProps, ZoneLayout.ToPosition(stashCell));
+        }
+
+        if (Layout.MerchantCell is { } merchantCell)
+        {
+            MerchantStand = PlaceScene<Interactable>(
+                _merchantScene, _standingProps, ZoneLayout.ToPosition(merchantCell));
         }
 
         if (Layout.WorkbenchCell is { } workbenchCell)

@@ -71,6 +71,8 @@ public sealed record RarityDefinition(
     string ColorHex,
     float Weight,
     int AffixCount,
-    float PowerMultiplier);
+    float PowerMultiplier,
+    float SaleValue,
+    float StockWeight);
 
 public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId);

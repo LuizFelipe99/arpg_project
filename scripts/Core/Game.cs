@@ -35,6 +35,9 @@ public partial class Game : Node2D
     [Export] private Hud _hud = null!;
 
     private GameCatalog _catalog = null!;
+    private AccountWallet _wallet = null!;
+    private Merchant _merchant = null!;
+    private bool _hasLeftTown = true;
 
     public override void _Ready()
     {
@@ -43,7 +46,11 @@ public partial class Game : Node2D
         _combatDirector.Initialize(_catalog, _random);
         InitializePlayer();
         var lootGenerator = new LootGenerator(_catalog, _random);
-        _lootSpawner.Initialize(_catalog, lootGenerator, _random);
+        _wallet = new AccountWallet(GameSession.AccountDirectory);
+        _autosave.Saving += _wallet.SavePendingChanges;
+        _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random);
+        _merchant = new Merchant(
+            _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
         _hud.ItemForged += CelebrateForge;
         _hud.DestinationSelected += zone => TravelTo(zone, true);
@@ -64,6 +71,8 @@ public partial class Game : Node2D
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
             new AccountStash(GameSession.AccountDirectory, _catalog, _autosave.SavePendingChanges),
+            _wallet,
+            _merchant,
             _room);
     }
 
@@ -113,10 +122,23 @@ public partial class Game : Node2D
         _hud.ShowZone(zone);
         if (!zone.Definition.IsTown)
         {
+            _hasLeftTown = true;
             return;
         }
 
         _player.Character.World.SettleIn(zone.Definition);
+        RestockMerchant();
+    }
+
+    private void RestockMerchant()
+    {
+        if (!_hasLeftTown)
+        {
+            return;
+        }
+
+        _hasLeftTown = false;
+        _merchant.Restock();
     }
 
     private void ConnectZone(Zone zone)
@@ -157,6 +179,8 @@ public partial class Game : Node2D
         town.Workbench.PlayerLeft += _hud.CloseCounters;
         town.Stash!.Interacted += _hud.OpenStash;
         town.Stash.PlayerLeft += _hud.CloseCounters;
+        town.MerchantStand!.Interacted += _hud.OpenMerchant;
+        town.MerchantStand.PlayerLeft += _hud.CloseCounters;
         if (_navigator.SuspendedDefinition is not { } suspendedDefinition)
         {
             return;

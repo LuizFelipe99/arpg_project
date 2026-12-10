@@ -8,7 +8,8 @@
     "cooldown": 1.5,
     "dropChance": 0.045,
     "capacity": 10,
-    "townRefill": 5
+    "townRefill": 5,
+    "price": 12
   },
   {
     "type": "Mana",
@@ -19,6 +20,7 @@
     "cooldown": 1.5,
     "dropChance": 0.02,
     "capacity": 10,
-    "townRefill": 5
+    "townRefill": 5,
+    "price": 12
   }
 ]

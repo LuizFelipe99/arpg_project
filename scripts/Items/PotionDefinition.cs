@@ -15,4 +15,5 @@ public sealed record PotionDefinition(
     float Cooldown,
     float DropChance,
     int Capacity,
-    int TownRefill);
+    int TownRefill,
+    float Price);
