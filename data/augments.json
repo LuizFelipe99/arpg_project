@@ -1,4642 +1,4642 @@
 [
   {
-	"id": "fireball_cluster_root",
-	"skillId": "fireball",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "fireball_cluster",
-	"skillId": "fireball",
-	"name": "Erupção Vulcânica",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_cluster.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 4
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "Cluster",
-	"description": "A explosão arremessa brasas nos inimigos próximos, e cada uma explode de novo."
-  },
-  {
-	"id": "fireball_cluster_1",
-	"skillId": "fireball",
-	"name": "Mais Brasas",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "fireball_cluster_2",
-	"skillId": "fireball",
-	"name": "Brasas Violentas",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "fireball_ricochet_root",
-	"skillId": "fireball",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "fireball_ricochet",
-	"skillId": "fireball",
-	"name": "Fogo Ricochete",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ricochet.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 4
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.35
-	  }
-	],
-	"transformation": "Ricochet",
-	"description": "Não explode mais: queima um alvo e salta de inimigo em inimigo."
-  },
-  {
-	"id": "fireball_ricochet_1",
-	"skillId": "fireball",
-	"name": "Salto Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "fireball_ricochet_2",
-	"skillId": "fireball",
-	"name": "Fogo Crescente",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "fireball_scorched_ground_root",
-	"skillId": "fireball",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "fireball_scorched_ground",
-	"skillId": "fireball",
-	"name": "Rastro Infernal",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_scorched_ground.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 6
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.07
-	  }
-	],
-	"transformation": "ScorchedGround",
-	"description": "Onde a bola explode, o chão continua em chamas."
-  },
-  {
-	"id": "fireball_scorched_ground_1",
-	"skillId": "fireball",
-	"name": "Chão Teimoso",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "fireball_scorched_ground_2",
-	"skillId": "fireball",
-	"name": "Solo Faminto",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.01
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_final_eruption_root",
-	"skillId": "burning_ground",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_final_eruption",
-	"skillId": "burning_ground",
-	"name": "Gêiser",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_final_eruption.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 4
-	  }
-	],
-	"transformation": "FinalEruption",
-	"description": "Quando o fogo acaba, o chão entra em erupção."
-  },
-  {
-	"id": "burning_ground_final_eruption_1",
-	"skillId": "burning_ground",
-	"name": "Pressão",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 1.2
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_final_eruption_2",
-	"skillId": "burning_ground",
-	"name": "Cratera Larga",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_seeking_root",
-	"skillId": "burning_ground",
-	"name": "Persistência",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_seeking",
-	"skillId": "burning_ground",
-	"name": "Fogo Andarilho",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_seeking.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Seeking",
-	"description": "O fogo se arrasta sozinho atrás dos inimigos."
-  },
-  {
-	"id": "burning_ground_seeking_1",
-	"skillId": "burning_ground",
-	"name": "Fome de Caça",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_seeking_2",
-	"skillId": "burning_ground",
-	"name": "Trilha Larga",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_slowing_root",
-	"skillId": "burning_ground",
-	"name": "Economia",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "ManaCost",
-		"valuePerRank": -0.1
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_slowing",
-	"skillId": "burning_ground",
-	"name": "Piche Ardente",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_slowing.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Slowing",
-	"description": "Quem pisa no fogo fica preso no piche e anda devagar."
-  },
-  {
-	"id": "burning_ground_slowing_1",
-	"skillId": "burning_ground",
-	"name": "Piche Espesso",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "burning_ground_slowing_2",
-	"skillId": "burning_ground",
-	"name": "Terra Faminta",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.001
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_final_eruption_root",
-	"skillId": "flame_mantle",
-	"name": "Persistência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_final_eruption",
-	"skillId": "flame_mantle",
-	"name": "Supernova",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_final_eruption.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 7
-	  }
-	],
-	"transformation": "FinalEruption",
-	"description": "O manto termina em uma grande explosão ao seu redor."
-  },
-  {
-	"id": "flame_mantle_final_eruption_1",
-	"skillId": "flame_mantle",
-	"name": "Núcleo Instável",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_final_eruption_2",
-	"skillId": "flame_mantle",
-	"name": "Onda Larga",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_hunting_sparks_root",
-	"skillId": "flame_mantle",
-	"name": "Brasa Viva",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "EffectPower",
-		"valuePerRank": 0.15
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_hunting_sparks",
-	"skillId": "flame_mantle",
-	"name": "Labaredas Caçadoras",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_hunting_sparks.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "HuntingSparks",
-	"description": "O manto dispara labaredas em inimigos distantes."
-  },
-  {
-	"id": "flame_mantle_hunting_sparks_1",
-	"skillId": "flame_mantle",
-	"name": "Mais Labaredas",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_hunting_sparks_2",
-	"skillId": "flame_mantle",
-	"name": "Labaredas Vorazes",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_ward_root",
-	"skillId": "flame_mantle",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_ward",
-	"skillId": "flame_mantle",
-	"name": "Manto Protetor",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ward.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Ward",
-	"description": "Enquanto o manto arde, você recebe menos dano."
-  },
-  {
-	"id": "flame_mantle_ward_1",
-	"skillId": "flame_mantle",
-	"name": "Casca de Brasa",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "flame_mantle_ward_2",
-	"skillId": "flame_mantle",
-	"name": "Calor Vital",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.001
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_colossal_root",
-	"skillId": "meteor_rain",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_colossal",
-	"skillId": "meteor_rain",
-	"name": "Meteoro Colossal",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_colossal.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1.1
-	  }
-	],
-	"transformation": "Colossal",
-	"description": "Todos os meteoros se fundem em um só, gigante."
-  },
-  {
-	"id": "meteor_rain_colossal_1",
-	"skillId": "meteor_rain",
-	"name": "Massa Crítica",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_colossal_2",
-	"skillId": "meteor_rain",
-	"name": "Impacto Largo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_bouncing_impact_root",
-	"skillId": "meteor_rain",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_bouncing_impact",
-	"skillId": "meteor_rain",
-	"name": "Meteoros Saltitantes",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_bouncing_impact.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "BouncingImpact",
-	"description": "Cada meteoro quica do impacto para outro inimigo."
-  },
-  {
-	"id": "meteor_rain_bouncing_impact_1",
-	"skillId": "meteor_rain",
-	"name": "Quique Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_bouncing_impact_2",
-	"skillId": "meteor_rain",
-	"name": "Quique Pesado",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_scorched_ground_root",
-	"skillId": "meteor_rain",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_scorched_ground",
-	"skillId": "meteor_rain",
-	"name": "Crateras em Chamas",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_scorched_ground.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 4
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	],
-	"transformation": "ScorchedGround",
-	"description": "Cada impacto deixa uma cratera em chamas."
-  },
-  {
-	"id": "meteor_rain_scorched_ground_1",
-	"skillId": "meteor_rain",
-	"name": "Crateras Vivas",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "meteor_rain_scorched_ground_2",
-	"skillId": "meteor_rain",
-	"name": "Magma",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.03
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_focused_root",
-	"skillId": "dragon_breath",
-	"name": "Precisão",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_focused",
-	"skillId": "dragon_breath",
-	"name": "Jato Concentrado",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_focused.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.7
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.45
-	  }
-	],
-	"transformation": "Focused",
-	"description": "O cone vira um jato fino, longo e muito mais forte."
-  },
-  {
-	"id": "dragon_breath_focused_1",
-	"skillId": "dragon_breath",
-	"name": "Pressão do Jato",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_focused_2",
-	"skillId": "dragon_breath",
-	"name": "Jato Longo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_full_circle_root",
-	"skillId": "dragon_breath",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_full_circle",
-	"skillId": "dragon_breath",
-	"name": "Anel Dracônico",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_full_circle.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": -0.1
-	  }
-	],
-	"transformation": "FullCircle",
-	"description": "O sopro sai em todas as direções ao seu redor."
-  },
-  {
-	"id": "dragon_breath_full_circle_1",
-	"skillId": "dragon_breath",
-	"name": "Anel Largo",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_full_circle_2",
-	"skillId": "dragon_breath",
-	"name": "Sede do Dragão",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.003
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_bursting_targets_root",
-	"skillId": "dragon_breath",
-	"name": "Economia",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "ManaCost",
-		"valuePerRank": -0.1
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_bursting_targets",
-	"skillId": "dragon_breath",
-	"name": "Carne em Brasa",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_bursting_targets.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "BurstingTargets",
-	"description": "Cada inimigo atingido explode e fere os vizinhos."
-  },
-  {
-	"id": "dragon_breath_bursting_targets_1",
-	"skillId": "dragon_breath",
-	"name": "Estouro Forte",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "dragon_breath_bursting_targets_2",
-	"skillId": "dragon_breath",
-	"name": "Fôlego Curto",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_pulling_root",
-	"skillId": "dying_sun",
-	"name": "Persistência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_pulling",
-	"skillId": "dying_sun",
-	"name": "Buraco Negro",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_pulling.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1
-	  }
-	],
-	"transformation": "Pulling",
-	"description": "O sol suga os inimigos para o centro."
-  },
-  {
-	"id": "dying_sun_pulling_1",
-	"skillId": "dying_sun",
-	"name": "Gravidade",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  },
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_pulling_2",
-	"skillId": "dying_sun",
-	"name": "Colapso",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_hunting_sparks_root",
-	"skillId": "dying_sun",
-	"name": "Brasa Viva",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "EffectPower",
-		"valuePerRank": 0.15
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_hunting_sparks",
-	"skillId": "dying_sun",
-	"name": "Erupções Solares",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_hunting_sparks.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 3
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "HuntingSparks",
-	"description": "O sol dispara labaredas em inimigos fora do alcance."
-  },
-  {
-	"id": "dying_sun_hunting_sparks_1",
-	"skillId": "dying_sun",
-	"name": "Mais Erupções",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_hunting_sparks_2",
-	"skillId": "dying_sun",
-	"name": "Erupção Forte",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_companion_root",
-	"skillId": "dying_sun",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_companion",
-	"skillId": "dying_sun",
-	"name": "Sol Companheiro",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_companion.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Companion",
-	"description": "O sol acompanha você em vez de ficar parado."
-  },
-  {
-	"id": "dying_sun_companion_1",
-	"skillId": "dying_sun",
-	"name": "Órbita Longa",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "dying_sun_companion_2",
-	"skillId": "dying_sun",
-	"name": "Calor Amigo",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.001
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_split_root",
-	"skillId": "ice_lance",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_split",
-	"skillId": "ice_lance",
-	"name": "Lança Estilhaçante",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_split.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 5
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.55
-	  }
-	],
-	"transformation": "Split",
-	"description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
-  },
-  {
-	"id": "ice_lance_split_1",
-	"skillId": "ice_lance",
-	"name": "Mais Estilhaços",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_split_2",
-	"skillId": "ice_lance",
-	"name": "Estilhaços Afiados",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_ricochet_root",
-	"skillId": "ice_lance",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_ricochet",
-	"skillId": "ice_lance",
-	"name": "Lança Ricochete",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ricochet.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 4
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Ricochet",
-	"description": "Não atravessa mais: salta de inimigo em inimigo."
-  },
-  {
-	"id": "ice_lance_ricochet_1",
-	"skillId": "ice_lance",
-	"name": "Salto Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_ricochet_2",
-	"skillId": "ice_lance",
-	"name": "Gelo Crescente",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_returning_root",
-	"skillId": "ice_lance",
-	"name": "Frio Profundo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "EffectPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_returning",
-	"skillId": "ice_lance",
-	"name": "Lança Bumerangue",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_returning.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Returning",
-	"description": "A lança volta para você e fere todos de novo no caminho."
-  },
-  {
-	"id": "ice_lance_returning_1",
-	"skillId": "ice_lance",
-	"name": "Volta Cruel",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ice_lance_returning_2",
-	"skillId": "ice_lance",
-	"name": "Ponta Congelante",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_freeze.png",
-	"effects": [
-	  {
-		"modifier": "FreezeSeconds",
-		"valuePerRank": 0.15
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_bursting_targets_root",
-	"skillId": "chain_lightning",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_bursting_targets",
-	"skillId": "chain_lightning",
-	"name": "Sobrecarga",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_bursting_targets.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "BurstingTargets",
-	"description": "Cada inimigo atingido solta uma descarga em área."
-  },
-  {
-	"id": "chain_lightning_bursting_targets_1",
-	"skillId": "chain_lightning",
-	"name": "Descarga Forte",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_bursting_targets_2",
-	"skillId": "chain_lightning",
-	"name": "Condutor",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "Count",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_fork_root",
-	"skillId": "chain_lightning",
-	"name": "Condução",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "Count",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_fork",
-	"skillId": "chain_lightning",
-	"name": "Bifurcação",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_fork.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 5
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Fork",
-	"description": "O raio se divide em dois a cada inimigo e atinge muito mais alvos."
-  },
-  {
-	"id": "chain_lightning_fork_1",
-	"skillId": "chain_lightning",
-	"name": "Mais Galhos",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_fork_2",
-	"skillId": "chain_lightning",
-	"name": "Galhos Cruéis",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalDamage",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_single_target_root",
-	"skillId": "chain_lightning",
-	"name": "Crueldade",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalDamage",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_single_target",
-	"skillId": "chain_lightning",
-	"name": "Raio Concentrado",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_single_target.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.35
-	  }
-	],
-	"transformation": "SingleTarget",
-	"description": "Não salta mais: golpeia o mesmo alvo várias vezes."
-  },
-  {
-	"id": "chain_lightning_single_target_1",
-	"skillId": "chain_lightning",
-	"name": "Voltagem",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "chain_lightning_single_target_2",
-	"skillId": "chain_lightning",
-	"name": "Descarga Veloz",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.05
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_echo_root",
-	"skillId": "frost_nova",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_echo",
-	"skillId": "frost_nova",
-	"name": "Nova Dupla",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_echo.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Echo",
-	"description": "Uma segunda onda sai logo depois da primeira."
-  },
-  {
-	"id": "frost_nova_echo_1",
-	"skillId": "frost_nova",
-	"name": "Onda Extra",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_echo_2",
-	"skillId": "frost_nova",
-	"name": "Eco Forte",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_targeted_root",
-	"skillId": "frost_nova",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_targeted",
-	"skillId": "frost_nova",
-	"name": "Nova Distante",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_targeted.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Targeted",
-	"description": "A nova explode no cursor, longe de você."
-  },
-  {
-	"id": "frost_nova_targeted_1",
-	"skillId": "frost_nova",
-	"name": "Zero Absoluto",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_freeze.png",
-	"effects": [
-	  {
-		"modifier": "FreezeSeconds",
-		"valuePerRank": 0.3
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_targeted_2",
-	"skillId": "frost_nova",
-	"name": "Inverno Súbito",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_radial_shards_root",
-	"skillId": "frost_nova",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_radial_shards",
-	"skillId": "frost_nova",
-	"name": "Coroa de Estacas",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_radial_shards.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 10
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "RadialShards",
-	"description": "A nova lança estacas de gelo em todas as direções."
-  },
-  {
-	"id": "frost_nova_radial_shards_1",
-	"skillId": "frost_nova",
-	"name": "Mais Estacas",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "frost_nova_radial_shards_2",
-	"skillId": "frost_nova",
-	"name": "Estacas Afiadas",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "blizzard_colossal_root",
-	"skillId": "blizzard",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "blizzard_colossal",
-	"skillId": "blizzard",
-	"name": "Geleira Colossal",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_colossal.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1.1
-	  }
-	],
-	"transformation": "Colossal",
-	"description": "Todas as estacas se fundem em uma geleira."
-  },
-  {
-	"id": "blizzard_colossal_1",
-	"skillId": "blizzard",
-	"name": "Massa de Gelo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "blizzard_colossal_2",
-	"skillId": "blizzard",
-	"name": "Queda Larga",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "blizzard_split_root",
-	"skillId": "blizzard",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "blizzard_split",
-	"skillId": "blizzard",
-	"name": "Estacas Estilhaçantes",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_split.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 3
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Split",
-	"description": "Cada impacto lança estilhaços em outros inimigos."
-  },
-  {
-	"id": "blizzard_split_1",
-	"skillId": "blizzard",
-	"name": "Mais Estilhaços",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "blizzard_split_2",
-	"skillId": "blizzard",
-	"name": "Estilhaços Afiados",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "blizzard_around_caster_root",
-	"skillId": "blizzard",
-	"name": "Frio Profundo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "EffectPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "blizzard_around_caster",
-	"skillId": "blizzard",
-	"name": "Olho da Nevasca",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_around_caster.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.8
-	  },
-	  {
-		"modifier": "Count",
-		"valuePerRank": 3
-	  }
-	],
-	"transformation": "AroundCaster",
-	"description": "A nevasca acompanha você e dura mais."
-  },
-  {
-	"id": "blizzard_around_caster_1",
-	"skillId": "blizzard",
-	"name": "Nevasca Densa",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "Count",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "blizzard_around_caster_2",
-	"skillId": "blizzard",
-	"name": "Inverno Sem Fim",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.05
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_single_target_root",
-	"skillId": "wrath_of_heaven",
-	"name": "Crueldade",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalDamage",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_single_target",
-	"skillId": "wrath_of_heaven",
-	"name": "Julgamento",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_single_target.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 3
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.35
-	  }
-	],
-	"transformation": "SingleTarget",
-	"description": "Todos os raios caem sobre o inimigo mais forte."
-  },
-  {
-	"id": "wrath_of_heaven_single_target_1",
-	"skillId": "wrath_of_heaven",
-	"name": "Veredito",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_single_target_2",
-	"skillId": "wrath_of_heaven",
-	"name": "Sentença",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_execution.png",
-	"effects": [
-	  {
-		"modifier": "Execution",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_chaining_targets_root",
-	"skillId": "wrath_of_heaven",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_chaining_targets",
-	"skillId": "wrath_of_heaven",
-	"name": "Céu em Cadeia",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_chaining_targets.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "ChainingTargets",
-	"description": "Cada relâmpago ainda salta para inimigos vizinhos."
-  },
-  {
-	"id": "wrath_of_heaven_chaining_targets_1",
-	"skillId": "wrath_of_heaven",
-	"name": "Salto Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_chaining_targets_2",
-	"skillId": "wrath_of_heaven",
-	"name": "Corrente Forte",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_echo_root",
-	"skillId": "wrath_of_heaven",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_echo",
-	"skillId": "wrath_of_heaven",
-	"name": "Trovoada",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_echo.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Echo",
-	"description": "Os relâmpagos caem em ondas repetidas."
-  },
-  {
-	"id": "wrath_of_heaven_echo_1",
-	"skillId": "wrath_of_heaven",
-	"name": "Onda Extra",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "wrath_of_heaven_echo_2",
-	"skillId": "wrath_of_heaven",
-	"name": "Trovão Forte",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.03
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_pulling_root",
-	"skillId": "storm_orb",
-	"name": "Persistência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_pulling",
-	"skillId": "storm_orb",
-	"name": "Vórtice",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_pulling.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1
-	  }
-	],
-	"transformation": "Pulling",
-	"description": "O orbe puxa os inimigos para o centro."
-  },
-  {
-	"id": "storm_orb_pulling_1",
-	"skillId": "storm_orb",
-	"name": "Sucção",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  },
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_pulling_2",
-	"skillId": "storm_orb",
-	"name": "Detonação",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_hunting_sparks_root",
-	"skillId": "storm_orb",
-	"name": "Crueldade",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalDamage",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_hunting_sparks",
-	"skillId": "storm_orb",
-	"name": "Arcos Distantes",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_hunting_sparks.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 3
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "HuntingSparks",
-	"description": "O orbe lança raios em inimigos fora do alcance."
-  },
-  {
-	"id": "storm_orb_hunting_sparks_1",
-	"skillId": "storm_orb",
-	"name": "Mais Arcos",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_hunting_sparks_2",
-	"skillId": "storm_orb",
-	"name": "Arco Forte",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_companion_root",
-	"skillId": "storm_orb",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_companion",
-	"skillId": "storm_orb",
-	"name": "Orbe Companheiro",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_companion.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Companion",
-	"description": "O orbe acompanha você em vez de ficar parado."
-  },
-  {
-	"id": "storm_orb_companion_1",
-	"skillId": "storm_orb",
-	"name": "Órbita Longa",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "storm_orb_companion_2",
-	"skillId": "storm_orb",
-	"name": "Campo Afiado",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "cleave_focused_root",
-	"skillId": "cleave",
-	"name": "Precisão",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "cleave_focused",
-	"skillId": "cleave",
-	"name": "Estocada",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_focused.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.6
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Focused",
-	"description": "Concentra o golpe em uma linha longa e muito mais forte."
-  },
-  {
-	"id": "cleave_focused_1",
-	"skillId": "cleave",
-	"name": "Estocada Funda",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "cleave_focused_2",
-	"skillId": "cleave",
-	"name": "Alcance Longo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "cleave_full_circle_root",
-	"skillId": "cleave",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "cleave_full_circle",
-	"skillId": "cleave",
-	"name": "Giro Mortal",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_full_circle.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": -0.1
-	  }
-	],
-	"transformation": "FullCircle",
-	"description": "O golpe acerta todos ao seu redor."
-  },
-  {
-	"id": "cleave_full_circle_1",
-	"skillId": "cleave",
-	"name": "Giro Largo",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "cleave_full_circle_2",
-	"skillId": "cleave",
-	"name": "Sangue por Sangue",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.003
-	  }
-	]
-  },
-  {
-	"id": "cleave_bursting_targets_root",
-	"skillId": "cleave",
-	"name": "Corte Fundo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "EffectPower",
-		"valuePerRank": 0.15
-	  }
-	]
-  },
-  {
-	"id": "cleave_bursting_targets",
-	"skillId": "cleave",
-	"name": "Carnificina",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_bursting_targets.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "BurstingTargets",
-	"description": "Cada inimigo cortado espirra lascas que ferem os vizinhos."
-  },
-  {
-	"id": "cleave_bursting_targets_1",
-	"skillId": "cleave",
-	"name": "Estouro Forte",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "cleave_bursting_targets_2",
-	"skillId": "cleave",
-	"name": "Braço Rápido",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.05
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_echo_root",
-	"skillId": "leap_slam",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_echo",
-	"skillId": "leap_slam",
-	"name": "Tremor Secundário",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_echo.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "Echo",
-	"description": "O chão treme de novo depois do impacto."
-  },
-  {
-	"id": "leap_slam_echo_1",
-	"skillId": "leap_slam",
-	"name": "Onda Extra",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_echo_2",
-	"skillId": "leap_slam",
-	"name": "Eco Forte",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_radial_shards_root",
-	"skillId": "leap_slam",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_radial_shards",
-	"skillId": "leap_slam",
-	"name": "Lascas de Pedra",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_radial_shards.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 8
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "RadialShards",
-	"description": "O impacto lança pedras em todas as direções."
-  },
-  {
-	"id": "leap_slam_radial_shards_1",
-	"skillId": "leap_slam",
-	"name": "Mais Pedras",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_radial_shards_2",
-	"skillId": "leap_slam",
-	"name": "Pedras Pesadas",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_ward_root",
-	"skillId": "leap_slam",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_ward",
-	"skillId": "leap_slam",
-	"name": "Pouso Firme",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ward.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Ward",
-	"description": "Depois de cair, você recebe menos dano por alguns segundos."
-  },
-  {
-	"id": "leap_slam_ward_1",
-	"skillId": "leap_slam",
-	"name": "Couraça",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "leap_slam_ward_2",
-	"skillId": "leap_slam",
-	"name": "Atordoar",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_freeze.png",
-	"effects": [
-	  {
-		"modifier": "FreezeSeconds",
-		"valuePerRank": 0.2
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_final_eruption_root",
-	"skillId": "whirlwind",
-	"name": "Persistência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_final_eruption",
-	"skillId": "whirlwind",
-	"name": "Golpe Final",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_final_eruption.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 4
-	  }
-	],
-	"transformation": "FinalEruption",
-	"description": "O redemoinho termina em um golpe devastador."
-  },
-  {
-	"id": "whirlwind_final_eruption_1",
-	"skillId": "whirlwind",
-	"name": "Peso Total",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 1.2
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_final_eruption_2",
-	"skillId": "whirlwind",
-	"name": "Arco Largo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_hunting_sparks_root",
-	"skillId": "whirlwind",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_hunting_sparks",
-	"skillId": "whirlwind",
-	"name": "Machados Caçadores",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_hunting_sparks.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "HuntingSparks",
-	"description": "O redemoinho arremessa machados em inimigos distantes."
-  },
-  {
-	"id": "whirlwind_hunting_sparks_1",
-	"skillId": "whirlwind",
-	"name": "Mais Machados",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_hunting_sparks_2",
-	"skillId": "whirlwind",
-	"name": "Machados Pesados",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_ward_root",
-	"skillId": "whirlwind",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_ward",
-	"skillId": "whirlwind",
-	"name": "Olho do Furacão",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ward.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Ward",
-	"description": "Enquanto os machados giram, você recebe menos dano."
-  },
-  {
-	"id": "whirlwind_ward_1",
-	"skillId": "whirlwind",
-	"name": "Guarda de Aço",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "whirlwind_ward_2",
-	"skillId": "whirlwind",
-	"name": "Sede",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.002
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_colossal_root",
-	"skillId": "axe_storm",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_colossal",
-	"skillId": "axe_storm",
-	"name": "Machado do Gigante",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_colossal.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1.1
-	  }
-	],
-	"transformation": "Colossal",
-	"description": "Todos os machados se fundem em um só, gigante."
-  },
-  {
-	"id": "axe_storm_colossal_1",
-	"skillId": "axe_storm",
-	"name": "Peso do Gigante",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_colossal_2",
-	"skillId": "axe_storm",
-	"name": "Impacto Largo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_bouncing_impact_root",
-	"skillId": "axe_storm",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_bouncing_impact",
-	"skillId": "axe_storm",
-	"name": "Machados Saltitantes",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_bouncing_impact.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "BouncingImpact",
-	"description": "Cada machado quica para outro inimigo."
-  },
-  {
-	"id": "axe_storm_bouncing_impact_1",
-	"skillId": "axe_storm",
-	"name": "Quique Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_bouncing_impact_2",
-	"skillId": "axe_storm",
-	"name": "Quique Pesado",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_around_caster_root",
-	"skillId": "axe_storm",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_around_caster",
-	"skillId": "axe_storm",
-	"name": "Escolta de Aço",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_around_caster.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.8
-	  },
-	  {
-		"modifier": "Count",
-		"valuePerRank": 2
-	  }
-	],
-	"transformation": "AroundCaster",
-	"description": "Os machados caem ao seu redor enquanto você anda."
-  },
-  {
-	"id": "axe_storm_around_caster_1",
-	"skillId": "axe_storm",
-	"name": "Mais Machados",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "Count",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "axe_storm_around_caster_2",
-	"skillId": "axe_storm",
-	"name": "Fôlego",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.05
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_echo_root",
-	"skillId": "ground_rupture",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_echo",
-	"skillId": "ground_rupture",
-	"name": "Réplica",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_echo.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Echo",
-	"description": "A terra racha outra vez logo depois."
-  },
-  {
-	"id": "ground_rupture_echo_1",
-	"skillId": "ground_rupture",
-	"name": "Onda Extra",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_echo_2",
-	"skillId": "ground_rupture",
-	"name": "Eco Forte",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_targeted_root",
-	"skillId": "ground_rupture",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_targeted",
-	"skillId": "ground_rupture",
-	"name": "Falha Distante",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_targeted.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Targeted",
-	"description": "A ruptura acontece no cursor."
-  },
-  {
-	"id": "ground_rupture_targeted_1",
-	"skillId": "ground_rupture",
-	"name": "Abalo",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_freeze.png",
-	"effects": [
-	  {
-		"modifier": "FreezeSeconds",
-		"valuePerRank": 0.25
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_targeted_2",
-	"skillId": "ground_rupture",
-	"name": "Força Bruta",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_radial_shards_root",
-	"skillId": "ground_rupture",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_radial_shards",
-	"skillId": "ground_rupture",
-	"name": "Estilhaços da Terra",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_radial_shards.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 10
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "RadialShards",
-	"description": "A ruptura lança pedras em todas as direções."
-  },
-  {
-	"id": "ground_rupture_radial_shards_1",
-	"skillId": "ground_rupture",
-	"name": "Mais Pedras",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "ground_rupture_radial_shards_2",
-	"skillId": "ground_rupture",
-	"name": "Pedras Pesadas",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_final_eruption_root",
-	"skillId": "ragnarok",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_final_eruption",
-	"skillId": "ragnarok",
-	"name": "Fim dos Tempos",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_final_eruption.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 6
-	  }
-	],
-	"transformation": "FinalEruption",
-	"description": "A explosão final fica muito maior."
-  },
-  {
-	"id": "ragnarok_final_eruption_1",
-	"skillId": "ragnarok",
-	"name": "Apocalipse",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_final_eruption_2",
-	"skillId": "ragnarok",
-	"name": "Abismo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_seeking_root",
-	"skillId": "ragnarok",
-	"name": "Persistência",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_seeking",
-	"skillId": "ragnarok",
-	"name": "Fenda Faminta",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_seeking.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Seeking",
-	"description": "A fenda se arrasta atrás dos inimigos."
-  },
-  {
-	"id": "ragnarok_seeking_1",
-	"skillId": "ragnarok",
-	"name": "Fome",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_seeking_2",
-	"skillId": "ragnarok",
-	"name": "Fenda Larga",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_slowing_root",
-	"skillId": "ragnarok",
-	"name": "Economia",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "ManaCost",
-		"valuePerRank": -0.1
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_slowing",
-	"skillId": "ragnarok",
-	"name": "Lama Profunda",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_slowing.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Slowing",
-	"description": "Quem pisa na fenda anda devagar."
-  },
-  {
-	"id": "ragnarok_slowing_1",
-	"skillId": "ragnarok",
-	"name": "Atoleiro",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ragnarok_slowing_2",
-	"skillId": "ragnarok",
-	"name": "Oferenda",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.001
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_focused_root",
-	"skillId": "shield_bash",
-	"name": "Precisão",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_focused",
-	"skillId": "shield_bash",
-	"name": "Aríete",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_focused.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.6
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.35
-	  }
-	],
-	"transformation": "Focused",
-	"description": "A pancada vira uma investida longa e forte."
-  },
-  {
-	"id": "shield_bash_focused_1",
-	"skillId": "shield_bash",
-	"name": "Peso do Escudo",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_focused_2",
-	"skillId": "shield_bash",
-	"name": "Investida Longa",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_full_circle_root",
-	"skillId": "shield_bash",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_full_circle",
-	"skillId": "shield_bash",
-	"name": "Giro do Escudo",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_full_circle.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": -0.1
-	  }
-	],
-	"transformation": "FullCircle",
-	"description": "A pancada acerta todos ao seu redor."
-  },
-  {
-	"id": "shield_bash_full_circle_1",
-	"skillId": "shield_bash",
-	"name": "Giro Largo",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_full_circle_2",
-	"skillId": "shield_bash",
-	"name": "Atordoar",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_freeze.png",
-	"effects": [
-	  {
-		"modifier": "FreezeSeconds",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_bursting_targets_root",
-	"skillId": "shield_bash",
-	"name": "Economia",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "ManaCost",
-		"valuePerRank": -0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_bursting_targets",
-	"skillId": "shield_bash",
-	"name": "Onda de Choque",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_bursting_targets.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "BurstingTargets",
-	"description": "Cada inimigo atingido empurra o impacto para os vizinhos."
-  },
-  {
-	"id": "shield_bash_bursting_targets_1",
-	"skillId": "shield_bash",
-	"name": "Choque Forte",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "shield_bash_bursting_targets_2",
-	"skillId": "shield_bash",
-	"name": "Muro Vivo",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.003
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_split_root",
-	"skillId": "shield_throw",
-	"name": "Potência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_split",
-	"skillId": "shield_throw",
-	"name": "Escudo Partido",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_split.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 5
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.55
-	  }
-	],
-	"transformation": "Split",
-	"description": "Não atravessa mais: quebra no alvo e espalha lascas de aço."
-  },
-  {
-	"id": "shield_throw_split_1",
-	"skillId": "shield_throw",
-	"name": "Mais Lascas",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_split_2",
-	"skillId": "shield_throw",
-	"name": "Lascas Afiadas",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_ricochet_root",
-	"skillId": "shield_throw",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_ricochet",
-	"skillId": "shield_throw",
-	"name": "Escudo Ricochete",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ricochet.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 4
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1
-	  },
-	  {
-		"modifier": "Damage",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Ricochet",
-	"description": "Não atravessa mais: salta de inimigo em inimigo."
-  },
-  {
-	"id": "shield_throw_ricochet_1",
-	"skillId": "shield_throw",
-	"name": "Salto Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_ricochet_2",
-	"skillId": "shield_throw",
-	"name": "Embalo",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_returning_root",
-	"skillId": "shield_throw",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_returning",
-	"skillId": "shield_throw",
-	"name": "Escudo Bumerangue",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_returning.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "Returning",
-	"description": "O escudo volta para você e fere todos de novo."
-  },
-  {
-	"id": "shield_throw_returning_1",
-	"skillId": "shield_throw",
-	"name": "Volta Cruel",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "shield_throw_returning_2",
-	"skillId": "shield_throw",
-	"name": "Atordoar",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_freeze.png",
-	"effects": [
-	  {
-		"modifier": "FreezeSeconds",
-		"valuePerRank": 0.15
-	  }
-	]
-  },
-  {
-	"id": "war_cry_echo_root",
-	"skillId": "war_cry",
-	"name": "Alcance",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "war_cry_echo",
-	"skillId": "war_cry",
-	"name": "Coro de Guerra",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_echo.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "Echo",
-	"description": "O grito ecoa e fere de novo."
-  },
-  {
-	"id": "war_cry_echo_1",
-	"skillId": "war_cry",
-	"name": "Onda Extra",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "war_cry_echo_2",
-	"skillId": "war_cry",
-	"name": "Eco Forte",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "war_cry_ward_root",
-	"skillId": "war_cry",
-	"name": "Persistência",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "war_cry_ward",
-	"skillId": "war_cry",
-	"name": "Grito Inabalável",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ward.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	],
-	"transformation": "Ward",
-	"description": "O grito protege ainda mais."
-  },
-  {
-	"id": "war_cry_ward_1",
-	"skillId": "war_cry",
-	"name": "Vontade de Ferro",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "war_cry_ward_2",
-	"skillId": "war_cry",
-	"name": "Fôlego Longo",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "war_cry_slowing_root",
-	"skillId": "war_cry",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "war_cry_slowing",
-	"skillId": "war_cry",
-	"name": "Grito Aterrador",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_slowing.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.4
-	  }
-	],
-	"transformation": "Slowing",
-	"description": "Quem ouve o grito fica lento de medo."
-  },
-  {
-	"id": "war_cry_slowing_1",
-	"skillId": "war_cry",
-	"name": "Pavor",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_effect.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "war_cry_slowing_2",
-	"skillId": "war_cry",
-	"name": "Garganta de Aço",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_final_eruption_root",
-	"skillId": "shield_wall",
-	"name": "Persistência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_final_eruption",
-	"skillId": "shield_wall",
-	"name": "Romper a Muralha",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_final_eruption.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 7
-	  }
-	],
-	"transformation": "FinalEruption",
-	"description": "Os escudos explodem no fim."
-  },
-  {
-	"id": "shield_wall_final_eruption_1",
-	"skillId": "shield_wall",
-	"name": "Ruptura de Aço",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_final_eruption_2",
-	"skillId": "shield_wall",
-	"name": "Muralha Larga",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_hunting_sparks_root",
-	"skillId": "shield_wall",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_hunting_sparks",
-	"skillId": "shield_wall",
-	"name": "Escudos Voadores",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_hunting_sparks.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.6
-	  }
-	],
-	"transformation": "HuntingSparks",
-	"description": "A muralha arremessa escudos em inimigos distantes."
-  },
-  {
-	"id": "shield_wall_hunting_sparks_1",
-	"skillId": "shield_wall",
-	"name": "Mais Escudos",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_hunting_sparks_2",
-	"skillId": "shield_wall",
-	"name": "Escudos Pesados",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_ward_root",
-	"skillId": "shield_wall",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_ward",
-	"skillId": "shield_wall",
-	"name": "Formação Fechada",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_ward.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Ward",
-	"description": "Com a muralha ativa, você recebe menos dano."
-  },
-  {
-	"id": "shield_wall_ward_1",
-	"skillId": "shield_wall",
-	"name": "Fileira Dupla",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_mana.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "shield_wall_ward_2",
-	"skillId": "shield_wall",
-	"name": "Irmãos de Escudo",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.001
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_single_target_root",
-	"skillId": "ancestor_judgement",
-	"name": "Crueldade",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalDamage",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_single_target",
-	"skillId": "ancestor_judgement",
-	"name": "Sentença",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_single_target.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 3
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.35
-	  }
-	],
-	"transformation": "SingleTarget",
-	"description": "Todos os martelos caem sobre o inimigo mais forte."
-  },
-  {
-	"id": "ancestor_judgement_single_target_1",
-	"skillId": "ancestor_judgement",
-	"name": "Veredito",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.08
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_single_target_2",
-	"skillId": "ancestor_judgement",
-	"name": "Execução",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_execution.png",
-	"effects": [
-	  {
-		"modifier": "Execution",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_chaining_targets_root",
-	"skillId": "ancestor_judgement",
-	"name": "Alcance",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.07
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_chaining_targets",
-	"skillId": "ancestor_judgement",
-	"name": "Martelo Saltador",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_chaining_targets.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "ChainingTargets",
-	"description": "Cada martelo ainda salta para inimigos vizinhos."
-  },
-  {
-	"id": "ancestor_judgement_chaining_targets_1",
-	"skillId": "ancestor_judgement",
-	"name": "Salto Extra",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_chaining_targets_2",
-	"skillId": "ancestor_judgement",
-	"name": "Salto Pesado",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_echo_root",
-	"skillId": "ancestor_judgement",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_echo",
-	"skillId": "ancestor_judgement",
-	"name": "Conselho dos Mortos",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_echo.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 2
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  }
-	],
-	"transformation": "Echo",
-	"description": "Os martelos caem em ondas repetidas."
-  },
-  {
-	"id": "ancestor_judgement_echo_1",
-	"skillId": "ancestor_judgement",
-	"name": "Onda Extra",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "ancestor_judgement_echo_2",
-	"skillId": "ancestor_judgement",
-	"name": "Eco Forte",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.03
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_pulling_root",
-	"skillId": "ancestral_totem",
-	"name": "Persistência",
-	"branch": 0,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_pulling",
-	"skillId": "ancestral_totem",
-	"name": "Chamado do Totem",
-	"branch": 0,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_pulling.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 1
-	  }
-	],
-	"transformation": "Pulling",
-	"description": "O totem puxa os inimigos para perto."
-  },
-  {
-	"id": "ancestral_totem_pulling_1",
-	"skillId": "ancestral_totem",
-	"name": "Chamado Forte",
-	"branch": 0,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_radius.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.2
-	  },
-	  {
-		"modifier": "Radius",
-		"valuePerRank": 0.05
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_pulling_2",
-	"skillId": "ancestral_totem",
-	"name": "Queda do Totem",
-	"branch": 0,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "FinalBlast",
-		"valuePerRank": 2
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_hunting_sparks_root",
-	"skillId": "ancestral_totem",
-	"name": "Precisão",
-	"branch": 1,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_critical.png",
-	"effects": [
-	  {
-		"modifier": "CriticalChance",
-		"valuePerRank": 0.04
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_hunting_sparks",
-	"skillId": "ancestral_totem",
-	"name": "Olhos do Totem",
-	"branch": 1,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_hunting_sparks.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 3
-	  },
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.5
-	  }
-	],
-	"transformation": "HuntingSparks",
-	"description": "O totem dispara em inimigos fora do alcance."
-  },
-  {
-	"id": "ancestral_totem_hunting_sparks_1",
-	"skillId": "ancestral_totem",
-	"name": "Mais Disparos",
-	"branch": 1,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_count.png",
-	"effects": [
-	  {
-		"modifier": "TransformationCount",
-		"valuePerRank": 1
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_hunting_sparks_2",
-	"skillId": "ancestral_totem",
-	"name": "Disparo Forte",
-	"branch": 1,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_damage.png",
-	"effects": [
-	  {
-		"modifier": "TransformationPower",
-		"valuePerRank": 0.1
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_companion_root",
-	"skillId": "ancestral_totem",
-	"name": "Fluxo",
-	"branch": 2,
-	"tier": 0,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_cooldown.png",
-	"effects": [
-	  {
-		"modifier": "Cooldown",
-		"valuePerRank": -0.06
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_companion",
-	"skillId": "ancestral_totem",
-	"name": "Espírito Guardião",
-	"branch": 2,
-	"tier": 1,
-	"lane": 0,
-	"iconPath": "res://assets/skills/path_companion.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.25
-	  }
-	],
-	"transformation": "Companion",
-	"description": "O totem acompanha você."
-  },
-  {
-	"id": "ancestral_totem_companion_1",
-	"skillId": "ancestral_totem",
-	"name": "Vigília Longa",
-	"branch": 2,
-	"tier": 2,
-	"lane": 0,
-	"iconPath": "res://assets/skills/augment_duration.png",
-	"effects": [
-	  {
-		"modifier": "Duration",
-		"valuePerRank": 0.12
-	  }
-	]
-  },
-  {
-	"id": "ancestral_totem_companion_2",
-	"skillId": "ancestral_totem",
-	"name": "Bênção",
-	"branch": 2,
-	"tier": 2,
-	"lane": 1,
-	"iconPath": "res://assets/skills/augment_healing.png",
-	"effects": [
-	  {
-		"modifier": "Healing",
-		"valuePerRank": 0.001
-	  }
-	]
+    "id": "fireball_cluster_root",
+    "skillId": "fireball",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "fireball_cluster",
+    "skillId": "fireball",
+    "name": "Erupção Vulcânica",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_cluster.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Cluster",
+    "description": "A explosão arremessa brasas nos inimigos próximos, e cada uma explode de novo."
+  },
+  {
+    "id": "fireball_cluster_1",
+    "skillId": "fireball",
+    "name": "Mais Brasas",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "fireball_cluster_2",
+    "skillId": "fireball",
+    "name": "Brasas Violentas",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "fireball_ricochet_root",
+    "skillId": "fireball",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "fireball_ricochet",
+    "skillId": "fireball",
+    "name": "Fogo Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não explode mais: queima um alvo e salta de inimigo em inimigo."
+  },
+  {
+    "id": "fireball_ricochet_1",
+    "skillId": "fireball",
+    "name": "Salto Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "fireball_ricochet_2",
+    "skillId": "fireball",
+    "name": "Fogo Crescente",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "fireball_scorched_ground_root",
+    "skillId": "fireball",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "fireball_scorched_ground",
+    "skillId": "fireball",
+    "name": "Rastro Infernal",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_scorched_ground.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 6
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.07
+      }
+    ],
+    "transformation": "ScorchedGround",
+    "description": "Onde a bola explode, o chão continua em chamas."
+  },
+  {
+    "id": "fireball_scorched_ground_1",
+    "skillId": "fireball",
+    "name": "Chão Teimoso",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "fireball_scorched_ground_2",
+    "skillId": "fireball",
+    "name": "Solo Faminto",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.01
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_final_eruption_root",
+    "skillId": "burning_ground",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_final_eruption",
+    "skillId": "burning_ground",
+    "name": "Gêiser",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 4
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "Quando o fogo acaba, o chão entra em erupção."
+  },
+  {
+    "id": "burning_ground_final_eruption_1",
+    "skillId": "burning_ground",
+    "name": "Pressão",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 1.2
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_final_eruption_2",
+    "skillId": "burning_ground",
+    "name": "Cratera Larga",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_seeking_root",
+    "skillId": "burning_ground",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_seeking",
+    "skillId": "burning_ground",
+    "name": "Fogo Andarilho",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_seeking.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Seeking",
+    "description": "O fogo se arrasta sozinho atrás dos inimigos."
+  },
+  {
+    "id": "burning_ground_seeking_1",
+    "skillId": "burning_ground",
+    "name": "Fome de Caça",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_seeking_2",
+    "skillId": "burning_ground",
+    "name": "Trilha Larga",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_slowing_root",
+    "skillId": "burning_ground",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_slowing",
+    "skillId": "burning_ground",
+    "name": "Piche Ardente",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem pisa no fogo fica preso no piche e anda devagar."
+  },
+  {
+    "id": "burning_ground_slowing_1",
+    "skillId": "burning_ground",
+    "name": "Piche Espesso",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "burning_ground_slowing_2",
+    "skillId": "burning_ground",
+    "name": "Terra Faminta",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_final_eruption_root",
+    "skillId": "flame_mantle",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_final_eruption",
+    "skillId": "flame_mantle",
+    "name": "Supernova",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 7
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "O manto termina em uma grande explosão ao seu redor."
+  },
+  {
+    "id": "flame_mantle_final_eruption_1",
+    "skillId": "flame_mantle",
+    "name": "Núcleo Instável",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_final_eruption_2",
+    "skillId": "flame_mantle",
+    "name": "Onda Larga",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_hunting_sparks_root",
+    "skillId": "flame_mantle",
+    "name": "Brasa Viva",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_hunting_sparks",
+    "skillId": "flame_mantle",
+    "name": "Labaredas Caçadoras",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "O manto dispara labaredas em inimigos distantes."
+  },
+  {
+    "id": "flame_mantle_hunting_sparks_1",
+    "skillId": "flame_mantle",
+    "name": "Mais Labaredas",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_hunting_sparks_2",
+    "skillId": "flame_mantle",
+    "name": "Labaredas Vorazes",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_ward_root",
+    "skillId": "flame_mantle",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_ward",
+    "skillId": "flame_mantle",
+    "name": "Manto Protetor",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Enquanto o manto arde, você recebe menos dano."
+  },
+  {
+    "id": "flame_mantle_ward_1",
+    "skillId": "flame_mantle",
+    "name": "Casca de Brasa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_ward_2",
+    "skillId": "flame_mantle",
+    "name": "Calor Vital",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_colossal_root",
+    "skillId": "meteor_rain",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_colossal",
+    "skillId": "meteor_rain",
+    "name": "Meteoro Colossal",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Todos os meteoros se fundem em um só, gigante."
+  },
+  {
+    "id": "meteor_rain_colossal_1",
+    "skillId": "meteor_rain",
+    "name": "Massa Crítica",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_colossal_2",
+    "skillId": "meteor_rain",
+    "name": "Impacto Largo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_bouncing_impact_root",
+    "skillId": "meteor_rain",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_bouncing_impact",
+    "skillId": "meteor_rain",
+    "name": "Meteoros Saltitantes",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada meteoro quica do impacto para outro inimigo."
+  },
+  {
+    "id": "meteor_rain_bouncing_impact_1",
+    "skillId": "meteor_rain",
+    "name": "Quique Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_bouncing_impact_2",
+    "skillId": "meteor_rain",
+    "name": "Quique Pesado",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_scorched_ground_root",
+    "skillId": "meteor_rain",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_scorched_ground",
+    "skillId": "meteor_rain",
+    "name": "Crateras em Chamas",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_scorched_ground.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ],
+    "transformation": "ScorchedGround",
+    "description": "Cada impacto deixa uma cratera em chamas."
+  },
+  {
+    "id": "meteor_rain_scorched_ground_1",
+    "skillId": "meteor_rain",
+    "name": "Crateras Vivas",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "meteor_rain_scorched_ground_2",
+    "skillId": "meteor_rain",
+    "name": "Magma",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_focused_root",
+    "skillId": "dragon_breath",
+    "name": "Precisão",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_focused",
+    "skillId": "dragon_breath",
+    "name": "Jato Concentrado",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_focused.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.7
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.45
+      }
+    ],
+    "transformation": "Focused",
+    "description": "O cone vira um jato fino, longo e muito mais forte."
+  },
+  {
+    "id": "dragon_breath_focused_1",
+    "skillId": "dragon_breath",
+    "name": "Pressão do Jato",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_focused_2",
+    "skillId": "dragon_breath",
+    "name": "Jato Longo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_full_circle_root",
+    "skillId": "dragon_breath",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_full_circle",
+    "skillId": "dragon_breath",
+    "name": "Anel Dracônico",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_full_circle.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": -0.1
+      }
+    ],
+    "transformation": "FullCircle",
+    "description": "O sopro sai em todas as direções ao seu redor."
+  },
+  {
+    "id": "dragon_breath_full_circle_1",
+    "skillId": "dragon_breath",
+    "name": "Anel Largo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_full_circle_2",
+    "skillId": "dragon_breath",
+    "name": "Sede do Dragão",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.003
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_bursting_targets_root",
+    "skillId": "dragon_breath",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_bursting_targets",
+    "skillId": "dragon_breath",
+    "name": "Carne em Brasa",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido explode e fere os vizinhos."
+  },
+  {
+    "id": "dragon_breath_bursting_targets_1",
+    "skillId": "dragon_breath",
+    "name": "Estouro Forte",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "dragon_breath_bursting_targets_2",
+    "skillId": "dragon_breath",
+    "name": "Fôlego Curto",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_pulling_root",
+    "skillId": "dying_sun",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_pulling",
+    "skillId": "dying_sun",
+    "name": "Buraco Negro",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_pulling.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "Pulling",
+    "description": "O sol suga os inimigos para o centro."
+  },
+  {
+    "id": "dying_sun_pulling_1",
+    "skillId": "dying_sun",
+    "name": "Gravidade",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      },
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_pulling_2",
+    "skillId": "dying_sun",
+    "name": "Colapso",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_hunting_sparks_root",
+    "skillId": "dying_sun",
+    "name": "Brasa Viva",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_hunting_sparks",
+    "skillId": "dying_sun",
+    "name": "Erupções Solares",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "O sol dispara labaredas em inimigos fora do alcance."
+  },
+  {
+    "id": "dying_sun_hunting_sparks_1",
+    "skillId": "dying_sun",
+    "name": "Mais Erupções",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_hunting_sparks_2",
+    "skillId": "dying_sun",
+    "name": "Erupção Forte",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_companion_root",
+    "skillId": "dying_sun",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_companion",
+    "skillId": "dying_sun",
+    "name": "Sol Companheiro",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_companion.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Companion",
+    "description": "O sol acompanha você em vez de ficar parado."
+  },
+  {
+    "id": "dying_sun_companion_1",
+    "skillId": "dying_sun",
+    "name": "Órbita Longa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "dying_sun_companion_2",
+    "skillId": "dying_sun",
+    "name": "Calor Amigo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_split_root",
+    "skillId": "ice_lance",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_split",
+    "skillId": "ice_lance",
+    "name": "Lança Estilhaçante",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "ice_lance_split_1",
+    "skillId": "ice_lance",
+    "name": "Mais Estilhaços",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_split_2",
+    "skillId": "ice_lance",
+    "name": "Estilhaços Afiados",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_ricochet_root",
+    "skillId": "ice_lance",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_ricochet",
+    "skillId": "ice_lance",
+    "name": "Lança Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "ice_lance_ricochet_1",
+    "skillId": "ice_lance",
+    "name": "Salto Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_ricochet_2",
+    "skillId": "ice_lance",
+    "name": "Gelo Crescente",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_returning_root",
+    "skillId": "ice_lance",
+    "name": "Frio Profundo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_returning",
+    "skillId": "ice_lance",
+    "name": "Lança Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "A lança volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "ice_lance_returning_1",
+    "skillId": "ice_lance",
+    "name": "Volta Cruel",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ice_lance_returning_2",
+    "skillId": "ice_lance",
+    "name": "Ponta Congelante",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_bursting_targets_root",
+    "skillId": "chain_lightning",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_bursting_targets",
+    "skillId": "chain_lightning",
+    "name": "Sobrecarga",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido solta uma descarga em área."
+  },
+  {
+    "id": "chain_lightning_bursting_targets_1",
+    "skillId": "chain_lightning",
+    "name": "Descarga Forte",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_bursting_targets_2",
+    "skillId": "chain_lightning",
+    "name": "Condutor",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_fork_root",
+    "skillId": "chain_lightning",
+    "name": "Condução",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_fork",
+    "skillId": "chain_lightning",
+    "name": "Bifurcação",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_fork.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Fork",
+    "description": "O raio se divide em dois a cada inimigo e atinge muito mais alvos."
+  },
+  {
+    "id": "chain_lightning_fork_1",
+    "skillId": "chain_lightning",
+    "name": "Mais Galhos",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_fork_2",
+    "skillId": "chain_lightning",
+    "name": "Galhos Cruéis",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_single_target_root",
+    "skillId": "chain_lightning",
+    "name": "Crueldade",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_single_target",
+    "skillId": "chain_lightning",
+    "name": "Raio Concentrado",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Não salta mais: golpeia o mesmo alvo várias vezes."
+  },
+  {
+    "id": "chain_lightning_single_target_1",
+    "skillId": "chain_lightning",
+    "name": "Voltagem",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "chain_lightning_single_target_2",
+    "skillId": "chain_lightning",
+    "name": "Descarga Veloz",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_echo_root",
+    "skillId": "frost_nova",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_echo",
+    "skillId": "frost_nova",
+    "name": "Nova Dupla",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Uma segunda onda sai logo depois da primeira."
+  },
+  {
+    "id": "frost_nova_echo_1",
+    "skillId": "frost_nova",
+    "name": "Onda Extra",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_echo_2",
+    "skillId": "frost_nova",
+    "name": "Eco Forte",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_targeted_root",
+    "skillId": "frost_nova",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_targeted",
+    "skillId": "frost_nova",
+    "name": "Nova Distante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_targeted.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Targeted",
+    "description": "A nova explode no cursor, longe de você."
+  },
+  {
+    "id": "frost_nova_targeted_1",
+    "skillId": "frost_nova",
+    "name": "Zero Absoluto",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.3
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_targeted_2",
+    "skillId": "frost_nova",
+    "name": "Inverno Súbito",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_radial_shards_root",
+    "skillId": "frost_nova",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_radial_shards",
+    "skillId": "frost_nova",
+    "name": "Coroa de Estacas",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 10
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "A nova lança estacas de gelo em todas as direções."
+  },
+  {
+    "id": "frost_nova_radial_shards_1",
+    "skillId": "frost_nova",
+    "name": "Mais Estacas",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "frost_nova_radial_shards_2",
+    "skillId": "frost_nova",
+    "name": "Estacas Afiadas",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "blizzard_colossal_root",
+    "skillId": "blizzard",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "blizzard_colossal",
+    "skillId": "blizzard",
+    "name": "Geleira Colossal",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Todas as estacas se fundem em uma geleira."
+  },
+  {
+    "id": "blizzard_colossal_1",
+    "skillId": "blizzard",
+    "name": "Massa de Gelo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "blizzard_colossal_2",
+    "skillId": "blizzard",
+    "name": "Queda Larga",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "blizzard_split_root",
+    "skillId": "blizzard",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "blizzard_split",
+    "skillId": "blizzard",
+    "name": "Estacas Estilhaçantes",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Split",
+    "description": "Cada impacto lança estilhaços em outros inimigos."
+  },
+  {
+    "id": "blizzard_split_1",
+    "skillId": "blizzard",
+    "name": "Mais Estilhaços",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "blizzard_split_2",
+    "skillId": "blizzard",
+    "name": "Estilhaços Afiados",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "blizzard_around_caster_root",
+    "skillId": "blizzard",
+    "name": "Frio Profundo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "blizzard_around_caster",
+    "skillId": "blizzard",
+    "name": "Olho da Nevasca",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 3
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "A nevasca acompanha você e dura mais."
+  },
+  {
+    "id": "blizzard_around_caster_1",
+    "skillId": "blizzard",
+    "name": "Nevasca Densa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "blizzard_around_caster_2",
+    "skillId": "blizzard",
+    "name": "Inverno Sem Fim",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_single_target_root",
+    "skillId": "wrath_of_heaven",
+    "name": "Crueldade",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_single_target",
+    "skillId": "wrath_of_heaven",
+    "name": "Julgamento",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os raios caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "wrath_of_heaven_single_target_1",
+    "skillId": "wrath_of_heaven",
+    "name": "Veredito",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_single_target_2",
+    "skillId": "wrath_of_heaven",
+    "name": "Sentença",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_chaining_targets_root",
+    "skillId": "wrath_of_heaven",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_chaining_targets",
+    "skillId": "wrath_of_heaven",
+    "name": "Céu em Cadeia",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada relâmpago ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "wrath_of_heaven_chaining_targets_1",
+    "skillId": "wrath_of_heaven",
+    "name": "Salto Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_chaining_targets_2",
+    "skillId": "wrath_of_heaven",
+    "name": "Corrente Forte",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_echo_root",
+    "skillId": "wrath_of_heaven",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_echo",
+    "skillId": "wrath_of_heaven",
+    "name": "Trovoada",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Os relâmpagos caem em ondas repetidas."
+  },
+  {
+    "id": "wrath_of_heaven_echo_1",
+    "skillId": "wrath_of_heaven",
+    "name": "Onda Extra",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "wrath_of_heaven_echo_2",
+    "skillId": "wrath_of_heaven",
+    "name": "Trovão Forte",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_pulling_root",
+    "skillId": "storm_orb",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_pulling",
+    "skillId": "storm_orb",
+    "name": "Vórtice",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_pulling.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "Pulling",
+    "description": "O orbe puxa os inimigos para o centro."
+  },
+  {
+    "id": "storm_orb_pulling_1",
+    "skillId": "storm_orb",
+    "name": "Sucção",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      },
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_pulling_2",
+    "skillId": "storm_orb",
+    "name": "Detonação",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_hunting_sparks_root",
+    "skillId": "storm_orb",
+    "name": "Crueldade",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_hunting_sparks",
+    "skillId": "storm_orb",
+    "name": "Arcos Distantes",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "O orbe lança raios em inimigos fora do alcance."
+  },
+  {
+    "id": "storm_orb_hunting_sparks_1",
+    "skillId": "storm_orb",
+    "name": "Mais Arcos",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_hunting_sparks_2",
+    "skillId": "storm_orb",
+    "name": "Arco Forte",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_companion_root",
+    "skillId": "storm_orb",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_companion",
+    "skillId": "storm_orb",
+    "name": "Orbe Companheiro",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_companion.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Companion",
+    "description": "O orbe acompanha você em vez de ficar parado."
+  },
+  {
+    "id": "storm_orb_companion_1",
+    "skillId": "storm_orb",
+    "name": "Órbita Longa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "storm_orb_companion_2",
+    "skillId": "storm_orb",
+    "name": "Campo Afiado",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "cleave_focused_root",
+    "skillId": "cleave",
+    "name": "Precisão",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "cleave_focused",
+    "skillId": "cleave",
+    "name": "Estocada",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_focused.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.6
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Focused",
+    "description": "Concentra o golpe em uma linha longa e muito mais forte."
+  },
+  {
+    "id": "cleave_focused_1",
+    "skillId": "cleave",
+    "name": "Estocada Funda",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "cleave_focused_2",
+    "skillId": "cleave",
+    "name": "Alcance Longo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "cleave_full_circle_root",
+    "skillId": "cleave",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "cleave_full_circle",
+    "skillId": "cleave",
+    "name": "Giro Mortal",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_full_circle.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": -0.1
+      }
+    ],
+    "transformation": "FullCircle",
+    "description": "O golpe acerta todos ao seu redor."
+  },
+  {
+    "id": "cleave_full_circle_1",
+    "skillId": "cleave",
+    "name": "Giro Largo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "cleave_full_circle_2",
+    "skillId": "cleave",
+    "name": "Sangue por Sangue",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.003
+      }
+    ]
+  },
+  {
+    "id": "cleave_bursting_targets_root",
+    "skillId": "cleave",
+    "name": "Corte Fundo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "cleave_bursting_targets",
+    "skillId": "cleave",
+    "name": "Carnificina",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo cortado espirra lascas que ferem os vizinhos."
+  },
+  {
+    "id": "cleave_bursting_targets_1",
+    "skillId": "cleave",
+    "name": "Estouro Forte",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "cleave_bursting_targets_2",
+    "skillId": "cleave",
+    "name": "Braço Rápido",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_echo_root",
+    "skillId": "leap_slam",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_echo",
+    "skillId": "leap_slam",
+    "name": "Tremor Secundário",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "O chão treme de novo depois do impacto."
+  },
+  {
+    "id": "leap_slam_echo_1",
+    "skillId": "leap_slam",
+    "name": "Onda Extra",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_echo_2",
+    "skillId": "leap_slam",
+    "name": "Eco Forte",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_radial_shards_root",
+    "skillId": "leap_slam",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_radial_shards",
+    "skillId": "leap_slam",
+    "name": "Lascas de Pedra",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "O impacto lança pedras em todas as direções."
+  },
+  {
+    "id": "leap_slam_radial_shards_1",
+    "skillId": "leap_slam",
+    "name": "Mais Pedras",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_radial_shards_2",
+    "skillId": "leap_slam",
+    "name": "Pedras Pesadas",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_ward_root",
+    "skillId": "leap_slam",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_ward",
+    "skillId": "leap_slam",
+    "name": "Pouso Firme",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois de cair, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "leap_slam_ward_1",
+    "skillId": "leap_slam",
+    "name": "Couraça",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "leap_slam_ward_2",
+    "skillId": "leap_slam",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_final_eruption_root",
+    "skillId": "whirlwind",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_final_eruption",
+    "skillId": "whirlwind",
+    "name": "Golpe Final",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 4
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "O redemoinho termina em um golpe devastador."
+  },
+  {
+    "id": "whirlwind_final_eruption_1",
+    "skillId": "whirlwind",
+    "name": "Peso Total",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 1.2
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_final_eruption_2",
+    "skillId": "whirlwind",
+    "name": "Arco Largo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_hunting_sparks_root",
+    "skillId": "whirlwind",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_hunting_sparks",
+    "skillId": "whirlwind",
+    "name": "Machados Caçadores",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "O redemoinho arremessa machados em inimigos distantes."
+  },
+  {
+    "id": "whirlwind_hunting_sparks_1",
+    "skillId": "whirlwind",
+    "name": "Mais Machados",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_hunting_sparks_2",
+    "skillId": "whirlwind",
+    "name": "Machados Pesados",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_ward_root",
+    "skillId": "whirlwind",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_ward",
+    "skillId": "whirlwind",
+    "name": "Olho do Furacão",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Enquanto os machados giram, você recebe menos dano."
+  },
+  {
+    "id": "whirlwind_ward_1",
+    "skillId": "whirlwind",
+    "name": "Guarda de Aço",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "whirlwind_ward_2",
+    "skillId": "whirlwind",
+    "name": "Sede",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.002
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_colossal_root",
+    "skillId": "axe_storm",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_colossal",
+    "skillId": "axe_storm",
+    "name": "Machado do Gigante",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Todos os machados se fundem em um só, gigante."
+  },
+  {
+    "id": "axe_storm_colossal_1",
+    "skillId": "axe_storm",
+    "name": "Peso do Gigante",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_colossal_2",
+    "skillId": "axe_storm",
+    "name": "Impacto Largo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_bouncing_impact_root",
+    "skillId": "axe_storm",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_bouncing_impact",
+    "skillId": "axe_storm",
+    "name": "Machados Saltitantes",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada machado quica para outro inimigo."
+  },
+  {
+    "id": "axe_storm_bouncing_impact_1",
+    "skillId": "axe_storm",
+    "name": "Quique Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_bouncing_impact_2",
+    "skillId": "axe_storm",
+    "name": "Quique Pesado",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_around_caster_root",
+    "skillId": "axe_storm",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_around_caster",
+    "skillId": "axe_storm",
+    "name": "Escolta de Aço",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "Os machados caem ao seu redor enquanto você anda."
+  },
+  {
+    "id": "axe_storm_around_caster_1",
+    "skillId": "axe_storm",
+    "name": "Mais Machados",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "axe_storm_around_caster_2",
+    "skillId": "axe_storm",
+    "name": "Fôlego",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_echo_root",
+    "skillId": "ground_rupture",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_echo",
+    "skillId": "ground_rupture",
+    "name": "Réplica",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Echo",
+    "description": "A terra racha outra vez logo depois."
+  },
+  {
+    "id": "ground_rupture_echo_1",
+    "skillId": "ground_rupture",
+    "name": "Onda Extra",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_echo_2",
+    "skillId": "ground_rupture",
+    "name": "Eco Forte",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_targeted_root",
+    "skillId": "ground_rupture",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_targeted",
+    "skillId": "ground_rupture",
+    "name": "Falha Distante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_targeted.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Targeted",
+    "description": "A ruptura acontece no cursor."
+  },
+  {
+    "id": "ground_rupture_targeted_1",
+    "skillId": "ground_rupture",
+    "name": "Abalo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.25
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_targeted_2",
+    "skillId": "ground_rupture",
+    "name": "Força Bruta",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_radial_shards_root",
+    "skillId": "ground_rupture",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_radial_shards",
+    "skillId": "ground_rupture",
+    "name": "Estilhaços da Terra",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 10
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "A ruptura lança pedras em todas as direções."
+  },
+  {
+    "id": "ground_rupture_radial_shards_1",
+    "skillId": "ground_rupture",
+    "name": "Mais Pedras",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "ground_rupture_radial_shards_2",
+    "skillId": "ground_rupture",
+    "name": "Pedras Pesadas",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_final_eruption_root",
+    "skillId": "ragnarok",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_final_eruption",
+    "skillId": "ragnarok",
+    "name": "Fim dos Tempos",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 6
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "A explosão final fica muito maior."
+  },
+  {
+    "id": "ragnarok_final_eruption_1",
+    "skillId": "ragnarok",
+    "name": "Apocalipse",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_final_eruption_2",
+    "skillId": "ragnarok",
+    "name": "Abismo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_seeking_root",
+    "skillId": "ragnarok",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_seeking",
+    "skillId": "ragnarok",
+    "name": "Fenda Faminta",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_seeking.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Seeking",
+    "description": "A fenda se arrasta atrás dos inimigos."
+  },
+  {
+    "id": "ragnarok_seeking_1",
+    "skillId": "ragnarok",
+    "name": "Fome",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_seeking_2",
+    "skillId": "ragnarok",
+    "name": "Fenda Larga",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_slowing_root",
+    "skillId": "ragnarok",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_slowing",
+    "skillId": "ragnarok",
+    "name": "Lama Profunda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem pisa na fenda anda devagar."
+  },
+  {
+    "id": "ragnarok_slowing_1",
+    "skillId": "ragnarok",
+    "name": "Atoleiro",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ragnarok_slowing_2",
+    "skillId": "ragnarok",
+    "name": "Oferenda",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_focused_root",
+    "skillId": "shield_bash",
+    "name": "Precisão",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_focused",
+    "skillId": "shield_bash",
+    "name": "Aríete",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_focused.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.6
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "Focused",
+    "description": "A pancada vira uma investida longa e forte."
+  },
+  {
+    "id": "shield_bash_focused_1",
+    "skillId": "shield_bash",
+    "name": "Peso do Escudo",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_focused_2",
+    "skillId": "shield_bash",
+    "name": "Investida Longa",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_full_circle_root",
+    "skillId": "shield_bash",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_full_circle",
+    "skillId": "shield_bash",
+    "name": "Giro do Escudo",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_full_circle.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": -0.1
+      }
+    ],
+    "transformation": "FullCircle",
+    "description": "A pancada acerta todos ao seu redor."
+  },
+  {
+    "id": "shield_bash_full_circle_1",
+    "skillId": "shield_bash",
+    "name": "Giro Largo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_full_circle_2",
+    "skillId": "shield_bash",
+    "name": "Atordoar",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_bursting_targets_root",
+    "skillId": "shield_bash",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_bursting_targets",
+    "skillId": "shield_bash",
+    "name": "Onda de Choque",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido empurra o impacto para os vizinhos."
+  },
+  {
+    "id": "shield_bash_bursting_targets_1",
+    "skillId": "shield_bash",
+    "name": "Choque Forte",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "shield_bash_bursting_targets_2",
+    "skillId": "shield_bash",
+    "name": "Muro Vivo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.003
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_split_root",
+    "skillId": "shield_throw",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_split",
+    "skillId": "shield_throw",
+    "name": "Escudo Partido",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no alvo e espalha lascas de aço."
+  },
+  {
+    "id": "shield_throw_split_1",
+    "skillId": "shield_throw",
+    "name": "Mais Lascas",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_split_2",
+    "skillId": "shield_throw",
+    "name": "Lascas Afiadas",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_ricochet_root",
+    "skillId": "shield_throw",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_ricochet",
+    "skillId": "shield_throw",
+    "name": "Escudo Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "shield_throw_ricochet_1",
+    "skillId": "shield_throw",
+    "name": "Salto Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_ricochet_2",
+    "skillId": "shield_throw",
+    "name": "Embalo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_returning_root",
+    "skillId": "shield_throw",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_returning",
+    "skillId": "shield_throw",
+    "name": "Escudo Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Returning",
+    "description": "O escudo volta para você e fere todos de novo."
+  },
+  {
+    "id": "shield_throw_returning_1",
+    "skillId": "shield_throw",
+    "name": "Volta Cruel",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shield_throw_returning_2",
+    "skillId": "shield_throw",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "war_cry_echo_root",
+    "skillId": "war_cry",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "war_cry_echo",
+    "skillId": "war_cry",
+    "name": "Coro de Guerra",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "O grito ecoa e fere de novo."
+  },
+  {
+    "id": "war_cry_echo_1",
+    "skillId": "war_cry",
+    "name": "Onda Extra",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "war_cry_echo_2",
+    "skillId": "war_cry",
+    "name": "Eco Forte",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "war_cry_ward_root",
+    "skillId": "war_cry",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "war_cry_ward",
+    "skillId": "war_cry",
+    "name": "Grito Inabalável",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ],
+    "transformation": "Ward",
+    "description": "O grito protege ainda mais."
+  },
+  {
+    "id": "war_cry_ward_1",
+    "skillId": "war_cry",
+    "name": "Vontade de Ferro",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "war_cry_ward_2",
+    "skillId": "war_cry",
+    "name": "Fôlego Longo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "war_cry_slowing_root",
+    "skillId": "war_cry",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "war_cry_slowing",
+    "skillId": "war_cry",
+    "name": "Grito Aterrador",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem ouve o grito fica lento de medo."
+  },
+  {
+    "id": "war_cry_slowing_1",
+    "skillId": "war_cry",
+    "name": "Pavor",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "war_cry_slowing_2",
+    "skillId": "war_cry",
+    "name": "Garganta de Aço",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_final_eruption_root",
+    "skillId": "shield_wall",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_final_eruption",
+    "skillId": "shield_wall",
+    "name": "Romper a Muralha",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 7
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "Os escudos explodem no fim."
+  },
+  {
+    "id": "shield_wall_final_eruption_1",
+    "skillId": "shield_wall",
+    "name": "Ruptura de Aço",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_final_eruption_2",
+    "skillId": "shield_wall",
+    "name": "Muralha Larga",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_hunting_sparks_root",
+    "skillId": "shield_wall",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_hunting_sparks",
+    "skillId": "shield_wall",
+    "name": "Escudos Voadores",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "A muralha arremessa escudos em inimigos distantes."
+  },
+  {
+    "id": "shield_wall_hunting_sparks_1",
+    "skillId": "shield_wall",
+    "name": "Mais Escudos",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_hunting_sparks_2",
+    "skillId": "shield_wall",
+    "name": "Escudos Pesados",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_ward_root",
+    "skillId": "shield_wall",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_ward",
+    "skillId": "shield_wall",
+    "name": "Formação Fechada",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Com a muralha ativa, você recebe menos dano."
+  },
+  {
+    "id": "shield_wall_ward_1",
+    "skillId": "shield_wall",
+    "name": "Fileira Dupla",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "shield_wall_ward_2",
+    "skillId": "shield_wall",
+    "name": "Irmãos de Escudo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_single_target_root",
+    "skillId": "ancestor_judgement",
+    "name": "Crueldade",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_single_target",
+    "skillId": "ancestor_judgement",
+    "name": "Sentença",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os martelos caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "ancestor_judgement_single_target_1",
+    "skillId": "ancestor_judgement",
+    "name": "Veredito",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_single_target_2",
+    "skillId": "ancestor_judgement",
+    "name": "Execução",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_chaining_targets_root",
+    "skillId": "ancestor_judgement",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_chaining_targets",
+    "skillId": "ancestor_judgement",
+    "name": "Martelo Saltador",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada martelo ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "ancestor_judgement_chaining_targets_1",
+    "skillId": "ancestor_judgement",
+    "name": "Salto Extra",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_chaining_targets_2",
+    "skillId": "ancestor_judgement",
+    "name": "Salto Pesado",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_echo_root",
+    "skillId": "ancestor_judgement",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_echo",
+    "skillId": "ancestor_judgement",
+    "name": "Conselho dos Mortos",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Os martelos caem em ondas repetidas."
+  },
+  {
+    "id": "ancestor_judgement_echo_1",
+    "skillId": "ancestor_judgement",
+    "name": "Onda Extra",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ancestor_judgement_echo_2",
+    "skillId": "ancestor_judgement",
+    "name": "Eco Forte",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_pulling_root",
+    "skillId": "ancestral_totem",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_pulling",
+    "skillId": "ancestral_totem",
+    "name": "Chamado do Totem",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_pulling.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "Pulling",
+    "description": "O totem puxa os inimigos para perto."
+  },
+  {
+    "id": "ancestral_totem_pulling_1",
+    "skillId": "ancestral_totem",
+    "name": "Chamado Forte",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      },
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_pulling_2",
+    "skillId": "ancestral_totem",
+    "name": "Queda do Totem",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_hunting_sparks_root",
+    "skillId": "ancestral_totem",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_hunting_sparks",
+    "skillId": "ancestral_totem",
+    "name": "Olhos do Totem",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "O totem dispara em inimigos fora do alcance."
+  },
+  {
+    "id": "ancestral_totem_hunting_sparks_1",
+    "skillId": "ancestral_totem",
+    "name": "Mais Disparos",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_hunting_sparks_2",
+    "skillId": "ancestral_totem",
+    "name": "Disparo Forte",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_companion_root",
+    "skillId": "ancestral_totem",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_companion",
+    "skillId": "ancestral_totem",
+    "name": "Espírito Guardião",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_companion.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Companion",
+    "description": "O totem acompanha você."
+  },
+  {
+    "id": "ancestral_totem_companion_1",
+    "skillId": "ancestral_totem",
+    "name": "Vigília Longa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ancestral_totem_companion_2",
+    "skillId": "ancestral_totem",
+    "name": "Bênção",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
   }
 ]
