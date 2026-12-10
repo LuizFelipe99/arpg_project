@@ -11,6 +11,8 @@ Protótipo de ARPG 2D em Godot 4.7.2 (.NET) com C#.
 
 Importe `project.godot` no Godot e pressione F5.
 
+O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (`.github/workflows/build.yml`).
+
 ## Controles
 
 | Tecla | Ação |
