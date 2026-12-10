@@ -1,0 +1,317 @@
+[
+  {
+    "id": "ember_staff",
+    "name": "Cajado de Brasa",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/staff_fire.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Fire",
+    "isTwoHanded": true,
+    "classId": "arcanist"
+  },
+  {
+    "id": "fire_wand",
+    "name": "Varinha de Brasa",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/wand_fire.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Fire",
+    "isTwoHanded": false,
+    "classId": "arcanist"
+  },
+  {
+    "id": "ice_staff",
+    "name": "Cajado de Gelo",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/staff_ice.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Ice",
+    "isTwoHanded": true,
+    "classId": "arcanist"
+  },
+  {
+    "id": "ice_wand",
+    "name": "Varinha de Gelo",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/wand_ice.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Ice",
+    "isTwoHanded": false,
+    "classId": "arcanist"
+  },
+  {
+    "id": "lightning_staff",
+    "name": "Cajado de Trovão",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/staff_lightning.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Lightning",
+    "isTwoHanded": true,
+    "classId": "arcanist"
+  },
+  {
+    "id": "lightning_wand",
+    "name": "Varinha de Trovão",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/wand_lightning.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Lightning",
+    "isTwoHanded": false,
+    "classId": "arcanist"
+  },
+  {
+    "id": "death_staff",
+    "name": "Cajado de Ossos",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/staff_death.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Death",
+    "isTwoHanded": true,
+    "classId": "arcanist"
+  },
+  {
+    "id": "death_wand",
+    "name": "Varinha de Ossos",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/wand_death.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Death",
+    "isTwoHanded": false,
+    "classId": "arcanist"
+  },
+  {
+    "id": "poison_staff",
+    "name": "Cajado de Peçonha",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/staff_poison.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Poison",
+    "isTwoHanded": true,
+    "classId": "arcanist"
+  },
+  {
+    "id": "poison_wand",
+    "name": "Varinha de Peçonha",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/wand_poison.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Poison",
+    "isTwoHanded": false,
+    "classId": "arcanist"
+  },
+  {
+    "id": "oak_shield",
+    "name": "Escudo de Carvalho",
+    "slot": "Shield",
+    "iconPath": "res://assets/sprites/shield.png",
+    "baseStat": {
+      "stat": "BlockChance",
+      "minimum": 0.08,
+      "maximum": 0.15,
+      "scalesWithLevel": false
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "iron_helmet",
+    "name": "Elmo de Ferro",
+    "slot": "Helmet",
+    "iconPath": "res://assets/sprites/helmet.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 5,
+      "maximum": 9,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "leather_armor",
+    "name": "Couraça Remendada",
+    "slot": "Armor",
+    "iconPath": "res://assets/sprites/armor.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 14,
+      "maximum": 26,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "hide_pants",
+    "name": "Calça de Couro",
+    "slot": "Pants",
+    "iconPath": "res://assets/sprites/pants.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 5,
+      "maximum": 9,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "traveler_boots",
+    "name": "Botas do Viajante",
+    "slot": "Boots",
+    "iconPath": "res://assets/sprites/boots.png",
+    "baseStat": {
+      "stat": "MoveSpeed",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "moon_amulet",
+    "name": "Amuleto Lunar",
+    "slot": "Amulet",
+    "iconPath": "res://assets/sprites/amulet.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 10,
+      "maximum": 20,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "bone_ring",
+    "name": "Anel de Osso",
+    "slot": "Ring",
+    "iconPath": "res://assets/sprites/ring.png",
+    "baseStat": {
+      "stat": "CriticalChance",
+      "minimum": 0.02,
+      "maximum": 0.05,
+      "scalesWithLevel": false
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "iron_axe",
+    "name": "Machado de Ferro",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/axe_iron.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 7,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": false,
+    "classId": "viking"
+  },
+  {
+    "id": "north_sword",
+    "name": "Espada do Norte",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/sword_north.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 4,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": false,
+    "classId": "viking"
+  },
+  {
+    "id": "great_axe",
+    "name": "Machado de Guerra",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/greataxe.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 11,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": true,
+    "classId": "viking"
+  },
+  {
+    "id": "war_hammer",
+    "name": "Martelo Rúnico",
+    "slot": "Weapon",
+    "iconPath": "res://assets/sprites/warhammer.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 7,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": true,
+    "classId": "viking"
+  }
+]

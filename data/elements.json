@@ -1,0 +1,72 @@
+[
+  {
+    "element": "Arcane",
+    "name": "Arcano",
+    "colorHex": "d8d4ff",
+    "effectName": "Nenhum",
+    "effectDescription": "Sem efeito especial.",
+    "effectPower": 0,
+    "edgeColorHex": "8a86c8",
+    "coreColorHex": "ffffff"
+  },
+  {
+    "element": "Fire",
+    "name": "Fogo",
+    "colorHex": "ff8a3c",
+    "effectName": "Queimadura",
+    "effectDescription": "Incendeia o alvo por 3 s.",
+    "effectPower": 0.22,
+    "edgeColorHex": "d2430f",
+    "coreColorHex": "ffee8c"
+  },
+  {
+    "element": "Ice",
+    "name": "Gelo",
+    "colorHex": "7fd8ff",
+    "effectName": "Congelamento",
+    "effectDescription": "Deixa o alvo lento por 2 s.",
+    "effectPower": 0.3,
+    "edgeColorHex": "2f8fd8",
+    "coreColorHex": "e8faff"
+  },
+  {
+    "element": "Lightning",
+    "name": "Raio",
+    "colorHex": "ffe95c",
+    "effectName": "Corrente",
+    "effectDescription": "O raio salta para um inimigo próximo.",
+    "effectPower": 0.4,
+    "edgeColorHex": "d89a1c",
+    "coreColorHex": "ffffe0"
+  },
+  {
+    "element": "Death",
+    "name": "Morte",
+    "colorHex": "b06cff",
+    "effectName": "Maldição",
+    "effectDescription": "O alvo recebe mais dano por 4 s.",
+    "effectPower": 0.15,
+    "edgeColorHex": "5a26a0",
+    "coreColorHex": "ecd8ff"
+  },
+  {
+    "element": "Poison",
+    "name": "Veneno",
+    "colorHex": "86e04a",
+    "effectName": "Intoxicação",
+    "effectDescription": "Acumula até 5 doses que corroem o alvo.",
+    "effectPower": 0.07,
+    "edgeColorHex": "3c8a22",
+    "coreColorHex": "e6ffb0"
+  },
+  {
+    "element": "Physical",
+    "name": "Físico",
+    "colorHex": "f2d3a8",
+    "edgeColorHex": "7a2018",
+    "coreColorHex": "ffffff",
+    "effectName": "Sangramento",
+    "effectDescription": "O alvo sangra por 3 s.",
+    "effectPower": 0.2
+  }
+]

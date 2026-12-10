@@ -1,0 +1,105 @@
+# ARPG Base
+
+Protótipo de ARPG 2D em Godot 4.7.2 (.NET) com C#.
+
+## Requisitos
+
+- Godot 4.7.2, versão **.NET**
+- .NET SDK 10
+
+## Rodar
+
+Importe `project.godot` no Godot e pressione F5.
+
+## Controles
+
+| Tecla | Ação |
+|---|---|
+| WASD | Mover |
+| Botão esquerdo | Atirar (segurar) |
+| Botão direito e 1 a 4 | Magias (segurar) |
+| Q / E | Poção de vida / poção de mana |
+| Espaço | Esquiva com invulnerabilidade |
+| T | Abrir portal para a cidade do ato |
+| F ou clique | Usar waypoint, portal ou caverna |
+| I | Inventário |
+| C | Personagem |
+| K | Árvores de magia e aprimoramentos |
+| M | Mapa do mundo |
+| Tab | Mapa da área atual |
+| P | Sala e troca de itens |
+| Esc | Fechar janelas |
+
+## Progressão
+
+A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquear a próxima, encontre a saída do mapa atual e chegue ao waypoint do mapa seguinte. A saída do terceiro mapa é uma caverna com o chefe do ato. Derrotá-lo abre o portal para a cidade do próximo ato.
+
+## Dificuldades
+
+`data/difficulties.json` define Normal, Pesadelo e Inferno: nível somado aos inimigos, vida, dano, experiência e chance de itens raros. Derrotar o último chefe libera a seguinte, escolhida no mapa do mundo perto de um waypoint. O progresso dos mapas é separado por dificuldade.
+
+## Bancada de Forja
+
+Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
+
+## Itens, baú e troca
+
+Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
+
+O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
+
+Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. A sala ainda não mostra os outros jogadores no mapa.
+
+## Classes e atributos
+
+`data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.
+
+Para criar outra classe, acrescente linhas em `classes.json`, `items.json`, `skins.json`, `skill_trees.json`, `skills.json`, `passives.json` e `augments.json`.
+
+## Personagens
+
+O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomeia o arquivo para `.json.excluido`, então dá para recuperar.
+
+## Magias
+
+`data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
+
+`data/augment_tiers.json` define em que nível do personagem cada ponto de aprimoramento libera, pela posição do nó: 5, 10 e 15 no primeiro, 20 no caminho, 30, 60 e 90 nas pontas. A regra vale para toda magia, inclusive as novas.
+
+Cada `SkillKind` tem um conjurador em `scripts/Combat/Spells`. `DamageFormula` é usada tanto pelo dano real quanto pelo DPS das dicas.
+
+## Boneco de treino
+
+Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e o DPS somado do grupo. A medição zera após 10 s sem receber dano. Na cidade as magias não gastam mana.
+
+## Aparências
+
+`data/skins.json` lista as aparências e as cores de elemento de cada uma, que valem para magias, ataque e ícones. A troca fica na janela de personagem (C).
+
+## Chefes
+
+Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências e chefes |
+| `scenes/` | Cenas do Godot |
+| `scripts/Core` | Orquestração, catálogo, viagem entre zonas e autosave |
+| `scripts/World` | Geração de mapas, cidade, waypoint, portal e navegação |
+| `scripts/Players` | Personagem, atributos, vida e mana, comandos e câmera |
+| `scripts/Enemies` | Inimigos, horda, povoamento dos mapas e ações do chefe |
+| `scripts/Skills` | Árvores, passivas, aprimoramentos, atalhos e estimativa de DPS |
+| `scripts/Combat` | Projéteis, magias, dano e efeitos |
+| `scripts/Items` | Geração de loot, poções e coleta |
+| `scripts/Persistence` | Contrato de save e implementação em JSON |
+| `scripts/Interface` | HUD, barra de ações e janelas |
+
+## Save
+
+No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
+
+## Créditos
+
+Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).

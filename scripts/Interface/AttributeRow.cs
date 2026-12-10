@@ -1,0 +1,53 @@
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class AttributeRow : HBoxContainer
+{
+    private const int FastInvestmentPoints = 5;
+
+    private static readonly Color PrimaryColor = new(0.94f, 0.81f, 0.53f);
+    private static readonly Color ImprovedColor = new(0.5f, 0.85f, 0.55f);
+
+    private readonly Button _investButton = new();
+    private readonly Label _valueLabel = new();
+
+    private AttributeDefinition _attribute = null!;
+
+    public event Action<CharacterAttribute, int>? InvestRequested;
+
+    public void Initialize(AttributeDefinition attribute, bool isPrimary)
+    {
+        _attribute = attribute;
+        MouseFilter = MouseFilterEnum.Pass;
+        _investButton.Text = "+";
+        _investButton.CustomMinimumSize = new Vector2(34f, 32f);
+        _investButton.FocusMode = FocusModeEnum.None;
+        _investButton.MouseFilter = MouseFilterEnum.Pass;
+        _investButton.Pressed += RequestInvestment;
+        AddChild(_investButton);
+        AddChild(new Label
+        {
+            Text = isPrimary ? $"{attribute.Name} ★" : attribute.Name,
+            Modulate = isPrimary ? PrimaryColor : Colors.White,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill
+        });
+        AddChild(_valueLabel);
+    }
+
+    public void Refresh(Character character, bool hasAvailablePoints)
+    {
+        var totalValue = character.Stats.GetAttributeValue(_attribute.Attribute);
+        var isImprovedByItems = totalValue > character.Attributes.GetValue(_attribute.Attribute);
+        _investButton.Disabled = !hasAvailablePoints;
+        _valueLabel.Text = totalValue.ToString();
+        _valueLabel.Modulate = isImprovedByItems ? ImprovedColor : Colors.White;
+    }
+
+    private void RequestInvestment()
+    {
+        var points = Input.IsKeyPressed(Key.Shift) ? FastInvestmentPoints : 1;
+        InvestRequested?.Invoke(_attribute.Attribute, points);
+    }
+}

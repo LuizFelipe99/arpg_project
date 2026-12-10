@@ -1,0 +1,12 @@
+namespace ArpgBase.Combat;
+
+public readonly record struct HitPower(Element Element, float Multiplier)
+{
+    public float CriticalChanceBonus { get; init; }
+    public float CriticalDamageBonus { get; init; }
+    public float EffectBonus { get; init; }
+    public float FreezeSeconds { get; init; }
+    public float HealingFraction { get; init; }
+    public float ExecutionThreshold { get; init; }
+    public bool SkipsEffect { get; init; }
+}

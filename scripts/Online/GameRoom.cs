@@ -1,0 +1,147 @@
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Online;
+
+public partial class GameRoom : Node
+{
+    private const int Port = 24545;
+    private const int ProtocolVersion = 1;
+    private const int MaximumGuestCount = 3;
+    private const int MaximumNameLength = 16;
+
+    private readonly Dictionary<int, string> _memberNames = [];
+
+    private Character _character = null!;
+
+    public event Action? Changed;
+    public event Action<string>? Notified;
+    public event Action<int>? MemberLeft;
+    public event Action? Closing;
+
+    public bool IsOpen { get; private set; }
+    public bool IsHost => IsOpen && Multiplayer.IsServer();
+    public IReadOnlyDictionary<int, string> MemberNames => _memberNames;
+
+    [Export] public TradeChannel Trading { get; private set; } = null!;
+
+    public void Initialize(Character character)
+    {
+        _character = character;
+        Multiplayer.PeerConnected += GreetMember;
+        Multiplayer.PeerDisconnected += ForgetMember;
+        Multiplayer.ConnectedToServer += HandleConnection;
+        Multiplayer.ConnectionFailed += HandleConnectionFailure;
+        Multiplayer.ServerDisconnected += HandleHostDeparture;
+    }
+
+    public override void _ExitTree()
+    {
+        Multiplayer.PeerConnected -= GreetMember;
+        Multiplayer.PeerDisconnected -= ForgetMember;
+        Multiplayer.ConnectedToServer -= HandleConnection;
+        Multiplayer.ConnectionFailed -= HandleConnectionFailure;
+        Multiplayer.ServerDisconnected -= HandleHostDeparture;
+        Closing?.Invoke();
+        Disconnect();
+    }
+
+    public void Host()
+    {
+        Disconnect();
+        var peer = new ENetMultiplayerPeer();
+        if (peer.CreateServer(Port, MaximumGuestCount) != Error.Ok)
+        {
+            Notify($"Não foi possível abrir a sala. A porta {Port} já está em uso?");
+            return;
+        }
+
+        Multiplayer.MultiplayerPeer = peer;
+        IsOpen = true;
+        Notify("Sala aberta. Passe um dos seus endereços para os amigos.");
+    }
+
+    public void Join(string address)
+    {
+        Disconnect();
+        var peer = new ENetMultiplayerPeer();
+        if (address.Length == 0 || peer.CreateClient(address, Port) != Error.Ok)
+        {
+            Notify("Endereço inválido.");
+            return;
+        }
+
+        Multiplayer.MultiplayerPeer = peer;
+        Notify("Conectando...");
+    }
+
+    public void Leave()
+    {
+        Close("Você saiu da sala.");
+    }
+
+    public void Notify(string message)
+    {
+        Notified?.Invoke(message);
+        Changed?.Invoke();
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+    private void ReceiveIntroduction(string memberName, int protocolVersion)
+    {
+        if (protocolVersion != ProtocolVersion)
+        {
+            Notify("Um jogador da sala está com outra versão do jogo.");
+            return;
+        }
+
+        var memberId = Multiplayer.GetRemoteSenderId();
+        _memberNames[memberId] = memberName.Left(MaximumNameLength);
+        Notify($"{_memberNames[memberId]} está na sala.");
+    }
+
+    private void GreetMember(long memberId)
+    {
+        RpcId(memberId, MethodName.ReceiveIntroduction, _character.Name, ProtocolVersion);
+    }
+
+    private void ForgetMember(long memberId)
+    {
+        MemberLeft?.Invoke((int)memberId);
+        if (_memberNames.Remove((int)memberId, out var memberName))
+        {
+            Notify($"{memberName} saiu da sala.");
+        }
+    }
+
+    private void HandleConnection()
+    {
+        IsOpen = true;
+        Notify("Você entrou na sala.");
+    }
+
+    private void HandleConnectionFailure()
+    {
+        Close("Não foi possível conectar. Confira o endereço e se a sala está aberta.");
+    }
+
+    private void HandleHostDeparture()
+    {
+        Close("A sala foi fechada.");
+    }
+
+    private void Close(string message)
+    {
+        Closing?.Invoke();
+        IsOpen = false;
+        _memberNames.Clear();
+        Disconnect();
+        Notify(message);
+    }
+
+    private void Disconnect()
+    {
+        Multiplayer.MultiplayerPeer?.Close();
+        Multiplayer.MultiplayerPeer = null;
+    }
+}

@@ -1,0 +1,118 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using ArpgBase.Combat;
+using ArpgBase.Enemies;
+using ArpgBase.Items;
+using ArpgBase.Players;
+using ArpgBase.Skills;
+using ArpgBase.World;
+using FileAccess = Godot.FileAccess;
+
+namespace ArpgBase.Core;
+
+public sealed class GameCatalog
+{
+    private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    private readonly Dictionary<string, EnemyDefinition> _enemiesById =
+        LoadTable<EnemyDefinition>("enemies").ToDictionary(enemy => enemy.Id);
+
+    private readonly Dictionary<string, ItemDefinition> _itemsById;
+    private readonly Dictionary<string, RarityDefinition> _raritiesById;
+    private readonly Dictionary<string, SkillDefinition> _skillsById;
+    private readonly Dictionary<string, ZoneDefinition> _zonesById;
+
+    public GameCatalog()
+    {
+        _itemsById = Items.ToDictionary(item => item.Id);
+        _raritiesById = Rarities.ToDictionary(rarity => rarity.Id);
+        _skillsById = Skills.ToDictionary(skill => skill.Id);
+        _zonesById = Zones.ToDictionary(zone => zone.Id);
+    }
+
+    public IReadOnlyList<ItemDefinition> Items { get; } = LoadTable<ItemDefinition>("items");
+    public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
+    public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");
+    public IReadOnlyList<PotionDefinition> Potions { get; } = LoadTable<PotionDefinition>("potions");
+    public IReadOnlyList<SkillDefinition> Skills { get; } = LoadTable<SkillDefinition>("skills");
+    public IReadOnlyList<ElementDefinition> Elements { get; } = LoadTable<ElementDefinition>("elements");
+    public IReadOnlyList<PassiveDefinition> Passives { get; } = LoadTable<PassiveDefinition>("passives");
+    public IReadOnlyList<SkillTreeDefinition> SkillTrees { get; } = LoadTable<SkillTreeDefinition>("skill_trees");
+    public IReadOnlyList<AugmentDefinition> Augments { get; } = LoadTable<AugmentDefinition>("augments");
+    public IReadOnlyList<AugmentTier> AugmentTiers { get; } = LoadTable<AugmentTier>("augment_tiers");
+    public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
+    public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
+    public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
+    public IReadOnlyList<BossDefinition> Bosses { get; } = LoadTable<BossDefinition>("bosses");
+    public IReadOnlyList<DifficultyDefinition> Difficulties { get; } =
+        LoadTable<DifficultyDefinition>("difficulties");
+
+    public ZoneDefinition FinalLair => Zones.Last(zone => zone.Kind == ZoneKind.Boss);
+    public IReadOnlyList<ZoneDefinition> Zones { get; } = LoadTable<ZoneDefinition>("zones");
+
+    public EnemyDefinition GetEnemy(string enemyId) => _enemiesById[enemyId];
+
+    public PotionDefinition GetPotion(PotionType type) => Potions.Single(potion => potion.Type == type);
+
+    public ElementDefinition GetElement(Element element) => Elements.Single(entry => entry.Element == element);
+
+    public SkillDefinition GetSkill(string skillId) => _skillsById[skillId];
+
+    public SkillDefinition? FindSkill(string nodeId) => _skillsById.GetValueOrDefault(nodeId);
+
+    public PassiveDefinition GetPassive(string passiveId) => Passives.Single(passive => passive.Id == passiveId);
+
+    public SkinDefinition GetSkinOrDefault(string? skinId, CharacterClass characterClass)
+    {
+        var classSkins = Skins.Where(skin => skin.ClassId == characterClass.Id).ToList();
+        return classSkins.Find(skin => skin.Id == skinId)
+            ?? classSkins.Single(skin => skin.Id == characterClass.TitleSkinId);
+    }
+
+    public CharacterClass GetClassOrDefault(string? classId)
+    {
+        return Classes.FirstOrDefault(characterClass => characterClass.Id == classId) ?? Classes[0];
+    }
+
+    public BossDefinition GetBoss(string enemyId) => Bosses.Single(boss => boss.EnemyId == enemyId);
+
+    public DifficultyDefinition GetDifficultyOrDefault(string? difficultyId)
+    {
+        return Difficulties.FirstOrDefault(difficulty => difficulty.Id == difficultyId) ?? Difficulties[0];
+    }
+
+    public ZoneDefinition GetTownOfAct(int act) => Zones.First(zone => zone.IsTown && zone.Act == act);
+
+    public ZoneDefinition GetZone(string zoneId) => _zonesById[zoneId];
+
+    public ZoneDefinition GetTownOrDefault(string? zoneId)
+    {
+        var requestedZone = zoneId is null ? null : _zonesById.GetValueOrDefault(zoneId);
+        return requestedZone is { IsTown: true } ? requestedZone : Zones.First(zone => zone.IsTown);
+    }
+
+    public ItemDefinition GetItem(string itemId) => _itemsById[itemId];
+
+    public RarityDefinition GetRarity(string rarityId) => _raritiesById[rarityId];
+
+    public bool Recognizes(ItemInstance item)
+    {
+        return _itemsById.ContainsKey(item.DefinitionId) && _raritiesById.ContainsKey(item.RarityId);
+    }
+
+    private static List<TDefinition> LoadTable<TDefinition>(string tableName)
+    {
+        var tablePath = $"res://data/{tableName}.json";
+        var tableContent = FileAccess.GetFileAsString(tablePath);
+        if (string.IsNullOrEmpty(tableContent))
+        {
+            throw new InvalidOperationException($"Tabela vazia ou ausente: {tablePath}");
+        }
+
+        return JsonSerializer.Deserialize<List<TDefinition>>(tableContent, SerializerOptions)
+            ?? throw new InvalidOperationException($"Tabela inválida: {tablePath}");
+    }
+}

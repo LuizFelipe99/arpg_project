@@ -1,0 +1,279 @@
+using ArpgBase.Combat;
+using ArpgBase.Combat.Hazards;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Enemies;
+
+public partial class EnemyHorde : Node2D
+{
+    private const float SeparationDistance = 40f;
+    private const float SeparationStrength = 130f;
+    private const float BodyClearance = 15f;
+    private const float AlertRadius = 260f;
+    private const float DeathBlastDelay = 0.9f;
+    private const float DeathBlastDamageMultiplier = 1.5f;
+    private const int AwakeningDistance = 9;
+    private const int PursuitDistance = 30;
+
+    private readonly List<Enemy> _enemies = [];
+    private readonly List<Player> _targets = [];
+    private readonly Dictionary<Vector2I, List<Enemy>> _enemiesByCell = [];
+
+    [Export] private PackedScene _enemyScene = null!;
+    [Export] private PackedScene _bossScene = null!;
+    [Export] private PackedScene _trainingDummyScene = null!;
+    [Export] private HazardField _hazards = null!;
+
+    private ZoneLayout _layout = null!;
+    private FlowField _flowField = null!;
+    private List<Vector2I> _lastTargetCells = [];
+
+    public event Action<Enemy, DamageHit>? EnemyDamaged;
+    public event Action<Enemy, DamageHit>? EnemyDied;
+
+    public IReadOnlyList<Enemy> Enemies => _enemies;
+    public Boss? Boss => _enemies.OfType<Boss>().FirstOrDefault();
+
+    public void RegisterTarget(Player player)
+    {
+        _targets.Add(player);
+    }
+
+    public void EnterZone(ZoneLayout layout)
+    {
+        Clear();
+        _layout = layout;
+        _flowField = new FlowField(layout);
+        _lastTargetCells = [];
+    }
+
+    public List<Enemy> DetachEnemies()
+    {
+        var detachedEnemies = _enemies.ToList();
+        foreach (var enemy in detachedEnemies)
+        {
+            RemoveChild(enemy);
+        }
+
+        _enemies.Clear();
+        return detachedEnemies;
+    }
+
+    public void AttachEnemies(IEnumerable<Enemy> enemies)
+    {
+        foreach (var enemy in enemies)
+        {
+            _enemies.Add(enemy);
+            AddChild(enemy);
+        }
+    }
+
+    public Enemy Spawn(EnemySpawn spawn)
+    {
+        return Add(_enemyScene.Instantiate<Enemy>(), spawn);
+    }
+
+    public Boss SpawnBoss(EnemySpawn spawn)
+    {
+        return Add(_bossScene.Instantiate<Boss>(), spawn);
+    }
+
+    public TrainingDummy SpawnTrainingDummy(EnemySpawn spawn)
+    {
+        return Add(_trainingDummyScene.Instantiate<TrainingDummy>(), spawn);
+    }
+
+    public void ClearMinions()
+    {
+        var boss = Boss;
+        foreach (var enemy in _enemies.Where(enemy => enemy != boss).ToList())
+        {
+            _enemies.Remove(enemy);
+            enemy.QueueFree();
+        }
+    }
+
+    public List<Enemy> FindWithin(Vector2 position, float radius)
+    {
+        return _enemies.Where(enemy => enemy.Center.DistanceTo(position) <= radius + enemy.HurtRadius).ToList();
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        var aliveTargets = _targets.Where(target => target.IsAlive).ToList();
+        if (_enemies.Count == 0 || aliveTargets.Count == 0)
+        {
+            return;
+        }
+
+        RefreshFlowField(aliveTargets);
+        AdvanceStatuses((float)delta);
+        GroupAwakeEnemies();
+        foreach (var enemy in _enemies.Where(enemy => enemy.IsAwake).ToList())
+        {
+            var target = aliveTargets.MinBy(player => player.GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition))!;
+            enemy.Advance(target, CalculateSteering(enemy, target), (float)delta);
+        }
+    }
+
+    private TEnemy Add<TEnemy>(TEnemy enemy, EnemySpawn spawn) where TEnemy : Enemy
+    {
+        enemy.Initialize(spawn);
+        enemy.Damaged += HandleEnemyDamaged;
+        enemy.Died += HandleEnemyDeath;
+        enemy.ShotFired += LaunchOrb;
+        _enemies.Add(enemy);
+        AddChild(enemy);
+        return enemy;
+    }
+
+    private void AdvanceStatuses(float elapsedSeconds)
+    {
+        foreach (var enemy in _enemies.Where(enemy => enemy.IsAwake).ToList())
+        {
+            enemy.AdvanceStatus(elapsedSeconds);
+        }
+    }
+
+    private static Vector2I GetSeparationCell(Vector2 position)
+    {
+        return (Vector2I)(position / SeparationDistance).Floor();
+    }
+
+    private void Clear()
+    {
+        foreach (var enemy in _enemies)
+        {
+            enemy.QueueFree();
+        }
+
+        _enemies.Clear();
+    }
+
+    private void HandleEnemyDamaged(Enemy enemy, DamageHit hit)
+    {
+        foreach (var ally in FindWithin(enemy.Center, AlertRadius))
+        {
+            ally.IsAwake = true;
+        }
+
+        EnemyDamaged?.Invoke(enemy, hit);
+    }
+
+    private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
+    {
+        _enemies.Remove(enemy);
+        EnemyDied?.Invoke(enemy, hit);
+        if (enemy.Definition.DeathBlastRadius <= 0f)
+        {
+            return;
+        }
+
+        _hazards.Add(new BlastHazard(
+            enemy.GlobalPosition,
+            enemy.Definition.DeathBlastRadius,
+            DeathBlastDelay,
+            enemy.AttackDamage * DeathBlastDamageMultiplier));
+    }
+
+    private void LaunchOrb(Enemy enemy, Vector2 direction)
+    {
+        _hazards.Add(new OrbHazard(
+            enemy.GlobalPosition,
+            direction * enemy.Definition.ProjectileSpeed,
+            enemy.AttackDamage,
+            enemy.Definition.SlowOnHit,
+            Color.FromHtml(enemy.Definition.ProjectileColor)));
+    }
+
+    private void RefreshFlowField(IEnumerable<Player> aliveTargets)
+    {
+        var targetCells = aliveTargets.Select(target => ZoneLayout.ToCell(target.GlobalPosition)).ToList();
+        if (targetCells.SequenceEqual(_lastTargetCells))
+        {
+            return;
+        }
+
+        _lastTargetCells = targetCells;
+        _flowField.Rebuild(targetCells, PursuitDistance);
+        foreach (var enemy in _enemies)
+        {
+            enemy.IsAwake = ShouldStayAwake(enemy);
+        }
+    }
+
+    private bool ShouldStayAwake(Enemy enemy)
+    {
+        var distance = _flowField.GetDistance(ZoneLayout.ToCell(enemy.GlobalPosition));
+        return distance <= AwakeningDistance || (enemy.IsAwake && distance != FlowField.Unreachable);
+    }
+
+    private EnemySteering CalculateSteering(Enemy enemy, Player target)
+    {
+        var enemyPosition = enemy.GlobalPosition;
+        var separation = CalculateSeparation(enemy);
+        if (_layout.HasClearPath(enemyPosition, target.GlobalPosition, BodyClearance))
+        {
+            return new EnemySteering(enemyPosition.DirectionTo(target.GlobalPosition), separation, true);
+        }
+
+        var nextCell = _flowField.GetNextCell(ZoneLayout.ToCell(enemyPosition));
+        return new EnemySteering(enemyPosition.DirectionTo(ZoneLayout.ToPosition(nextCell)), separation, false);
+    }
+
+    private void GroupAwakeEnemies()
+    {
+        _enemiesByCell.Clear();
+        foreach (var enemy in _enemies.Where(enemy => enemy.IsAwake))
+        {
+            var cell = GetSeparationCell(enemy.GlobalPosition);
+            if (!_enemiesByCell.TryGetValue(cell, out var cellEnemies))
+            {
+                cellEnemies = [];
+                _enemiesByCell[cell] = cellEnemies;
+            }
+
+            cellEnemies.Add(enemy);
+        }
+    }
+
+    private Vector2 CalculateSeparation(Enemy enemy)
+    {
+        var separation = Vector2.Zero;
+        var centerCell = GetSeparationCell(enemy.GlobalPosition);
+        for (var columnOffset = -1; columnOffset <= 1; columnOffset++)
+        {
+            for (var rowOffset = -1; rowOffset <= 1; rowOffset++)
+            {
+                separation += CalculateCellRepulsion(enemy, centerCell + new Vector2I(columnOffset, rowOffset));
+            }
+        }
+
+        return separation.LimitLength(1f) * SeparationStrength;
+    }
+
+    private Vector2 CalculateCellRepulsion(Enemy enemy, Vector2I cell)
+    {
+        if (!_enemiesByCell.TryGetValue(cell, out var neighbors))
+        {
+            return Vector2.Zero;
+        }
+
+        var repulsion = Vector2.Zero;
+        foreach (var neighbor in neighbors)
+        {
+            var offset = enemy.GlobalPosition - neighbor.GlobalPosition;
+            var distance = offset.Length();
+            if (neighbor == enemy || distance is <= 0.01f or >= SeparationDistance)
+            {
+                continue;
+            }
+
+            repulsion += offset / distance * (1f - distance / SeparationDistance);
+        }
+
+        return repulsion;
+    }
+}

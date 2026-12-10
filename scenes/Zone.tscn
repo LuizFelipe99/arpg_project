@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Stash.tscn" id="30"]
+[ext_resource type="Script" path="res://scripts/World/Zone.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/Torch.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/House.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/Pool.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/Fountain.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/Waypoint.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/Portal.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/TownPortal.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/CaveEntrance.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/Workbench.tscn" id="20"]
+
+[node name="Zone" type="Node2D"]
+script = ExtResource("1")
+_torchScene = ExtResource("2")
+_houseScene = ExtResource("3")
+_poolScene = ExtResource("21")
+_fountainScene = ExtResource("4")
+_waypointScene = ExtResource("5")
+_portalScene = ExtResource("6")
+_townPortalScene = ExtResource("7")
+_caveEntranceScene = ExtResource("8")
+_workbenchScene = ExtResource("20")
+_stashScene = ExtResource("30")

@@ -1,0 +1,36 @@
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Items;
+
+public partial class Pickup : Area2D
+{
+    private const float BobAmplitude = 4f;
+    private const float BobSpeed = 4f;
+
+    private Sprite2D _icon = null!;
+    private Vector2 _iconRestPosition;
+    private float _elapsedSeconds;
+
+    public event Action<Player>? PlayerTouched;
+
+    protected void ShowIcon(string iconPath)
+    {
+        _icon = GetNode<Sprite2D>("Icon");
+        _icon.Texture = GD.Load<Texture2D>(iconPath);
+        _iconRestPosition = _icon.Position;
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        _elapsedSeconds += (float)delta;
+        _icon.Position = _iconRestPosition + Vector2.Up * Mathf.Sin(_elapsedSeconds * BobSpeed) * BobAmplitude;
+        var touchingPlayer = GetOverlappingBodies().OfType<Player>().FirstOrDefault(player => player.IsAlive);
+        if (touchingPlayer is null || IsQueuedForDeletion())
+        {
+            return;
+        }
+
+        PlayerTouched?.Invoke(touchingPlayer);
+    }
+}

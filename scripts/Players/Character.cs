@@ -1,0 +1,322 @@
+using ArpgBase.Combat;
+using ArpgBase.Core;
+using ArpgBase.Items;
+using ArpgBase.Persistence;
+using ArpgBase.Skills;
+
+namespace ArpgBase.Players;
+
+public sealed class Character
+{
+    public const int InventoryCapacity = 64;
+    public const int MaximumLevel = 100;
+
+    private const float BaseExperienceToLevel = 95f;
+    private const float ExperienceGrowthExponent = 1.6f;
+
+    private readonly List<ItemInstance> _inventory;
+    private readonly Dictionary<EquipmentSlot, ItemInstance> _equipment;
+    private readonly Dictionary<PotionType, int> _potions;
+    private readonly Dictionary<Element, ElementPalette> _palettes = [];
+
+    private readonly GameCatalog _catalog;
+
+    public Character(CharacterSave save, GameCatalog catalog)
+    {
+        _catalog = catalog;
+        Class = catalog.GetClassOrDefault(save.ClassId);
+        Attributes = new AttributeAllocation(Class, save.AttributePoints, save.Level);
+        Id = save.Id;
+        Name = save.Name;
+        Level = save.Level;
+        Experience = save.Experience;
+        _inventory = [.. save.Inventory];
+        _equipment = new Dictionary<EquipmentSlot, ItemInstance>(save.Equipment);
+        _potions = new Dictionary<PotionType, int>(save.Potions);
+        World = new WorldProgress(catalog, save);
+        World.Changed += NotifyChange;
+        Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
+        Skills = new CharacterSkills(catalog, Class, save, () => Level);
+        Skills.Changed += NotifyChange;
+        Stats = CalculateStats();
+    }
+
+    public event Action? Changed;
+    public event Action? LeveledUp;
+
+    public Guid Id { get; }
+    public string Name { get; }
+    public int Level { get; private set; }
+    public float Experience { get; private set; }
+    public WorldProgress World { get; }
+    public CharacterStats Stats { get; private set; }
+    public CharacterClass Class { get; }
+    public AttributeAllocation Attributes { get; }
+    public CharacterSkills Skills { get; }
+    public SkinDefinition Skin { get; private set; }
+    public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
+    public IReadOnlyList<ItemInstance> Inventory => _inventory;
+    public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipment => _equipment;
+    public bool IsInventoryFull => _inventory.Count >= InventoryCapacity;
+    public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
+
+    public Element AttackElement => EquippedWeapon?.Element ?? Class.DefaultElement;
+
+    public ItemDefinition? EquippedWeapon => _equipment.TryGetValue(EquipmentSlot.Weapon, out var weapon)
+        ? _catalog.GetItem(weapon.DefinitionId)
+        : null;
+
+    public CharacterSave ToSave()
+    {
+        return new CharacterSave
+        {
+            Id = Id,
+            Name = Name,
+            Level = Level,
+            Experience = Experience,
+            HomeTownId = World.HomeTownId,
+            DifficultyId = World.Difficulty.Id,
+            ClearedDifficultyIds = [.. World.ClearedDifficultyIds],
+            ClassId = Class.Id,
+            AttributePoints = new Dictionary<CharacterAttribute, int>(Attributes.InvestedPoints),
+            SkillRanks = new Dictionary<string, int>(Skills.Book.Ranks),
+            AugmentRanks = new Dictionary<string, int>(Skills.Augments.Ranks),
+            SkillSlots = [.. Skills.Loadout.SkillIds],
+            SkinId = Skin.Id,
+            UnlockedZoneIds = [.. World.UnlockedZoneKeys],
+            Potions = new Dictionary<PotionType, int>(_potions),
+            Inventory = [.. _inventory],
+            Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment)
+        };
+    }
+
+    public void GainExperience(float amount)
+    {
+        if (Level >= MaximumLevel)
+        {
+            return;
+        }
+
+        Experience += amount;
+        var previousLevel = Level;
+        while (Experience >= ExperienceToNextLevel && Level < MaximumLevel)
+        {
+            Experience -= ExperienceToNextLevel;
+            Level++;
+        }
+
+        NotifyChange();
+        if (Level > previousLevel)
+        {
+            LeveledUp?.Invoke();
+        }
+    }
+
+    public int CountPotions(PotionType type) => _potions.GetValueOrDefault(type);
+
+    public bool TryAddPotion(PotionDefinition potion)
+    {
+        if (CountPotions(potion.Type) >= potion.Capacity)
+        {
+            return false;
+        }
+
+        _potions[potion.Type] = CountPotions(potion.Type) + 1;
+        NotifyChange();
+        return true;
+    }
+
+    public bool TryConsumePotion(PotionType type)
+    {
+        if (CountPotions(type) == 0)
+        {
+            return false;
+        }
+
+        _potions[type]--;
+        NotifyChange();
+        return true;
+    }
+
+    public void RefillPotion(PotionDefinition potion)
+    {
+        if (CountPotions(potion.Type) >= potion.TownRefill)
+        {
+            return;
+        }
+
+        _potions[potion.Type] = potion.TownRefill;
+        NotifyChange();
+    }
+
+    public bool TryCollect(ItemInstance item)
+    {
+        if (IsInventoryFull)
+        {
+            return false;
+        }
+
+        _inventory.Add(item);
+        NotifyChange();
+        return true;
+    }
+
+    public bool CanUse(ItemInstance item)
+    {
+        var requiredClassId = _catalog.GetItem(item.DefinitionId).ClassId;
+        return requiredClassId is null || requiredClassId == Class.Id;
+    }
+
+    public bool TryEquip(ItemInstance item)
+    {
+        if (!CanUse(item))
+        {
+            return false;
+        }
+
+        var definition = _catalog.GetItem(item.DefinitionId);
+        var replacedSlots = FindReplacedSlots(definition).Where(_equipment.ContainsKey).ToList();
+        var inventoryIndex = _inventory.IndexOf(item);
+        var hasRoomForReplacedItems = _inventory.Count - 1 + replacedSlots.Count <= InventoryCapacity;
+        if (inventoryIndex < 0 || !hasRoomForReplacedItems)
+        {
+            return false;
+        }
+
+        _inventory.RemoveAt(inventoryIndex);
+        foreach (var replacedSlot in replacedSlots)
+        {
+            _equipment.Remove(replacedSlot, out var replacedItem);
+            _inventory.Insert(inventoryIndex, replacedItem!);
+        }
+
+        _equipment[definition.Slot] = item;
+        NotifyChange();
+        return true;
+    }
+
+    public IReadOnlyList<ItemInstance> FindReplacedItems(ItemInstance item)
+    {
+        return FindReplacedSlots(_catalog.GetItem(item.DefinitionId))
+            .Where(_equipment.ContainsKey)
+            .Select(slot => _equipment[slot])
+            .ToList();
+    }
+
+    public bool CanExchange(IReadOnlyCollection<ItemInstance> consumedItems, int receivedCount)
+    {
+        return consumedItems.All(_inventory.Contains)
+            && _inventory.Count - consumedItems.Count + receivedCount <= InventoryCapacity;
+    }
+
+    public void ReceiveTradedItems(IReadOnlyCollection<ItemInstance> items)
+    {
+        _inventory.AddRange(items);
+        NotifyChange();
+    }
+
+    public bool TryExchange(
+        IReadOnlyCollection<ItemInstance> consumedItems,
+        IReadOnlyCollection<ItemInstance> receivedItems)
+    {
+        if (!CanExchange(consumedItems, receivedItems.Count))
+        {
+            return false;
+        }
+
+        _inventory.RemoveAll(consumedItems.Contains);
+        _inventory.AddRange(receivedItems);
+        NotifyChange();
+        return true;
+    }
+
+    public void SortInventory()
+    {
+        var sortedItems = ItemSorting.Sort(_inventory, _catalog);
+        _inventory.Clear();
+        _inventory.AddRange(sortedItems);
+        NotifyChange();
+    }
+
+    public void InvestAttribute(CharacterAttribute attribute, int points)
+    {
+        if (!Attributes.TryInvest(attribute, points, Level))
+        {
+            return;
+        }
+
+        NotifyChange();
+    }
+
+    public void ResetAttributes()
+    {
+        Attributes.Reset();
+        NotifyChange();
+    }
+
+    public ElementPalette GetPalette(Element element)
+    {
+        if (_palettes.TryGetValue(element, out var knownPalette))
+        {
+            return knownPalette;
+        }
+
+        var colors = Skin.ElementColors.GetValueOrDefault(element) ?? _catalog.GetElement(element).Colors;
+        return _palettes[element] = ElementPalette.Create(colors);
+    }
+
+    public void WearNextSkin()
+    {
+        var skins = _catalog.Skins.Where(skin => skin.ClassId == Class.Id).ToList();
+        var currentIndex = skins.TakeWhile(skin => skin != Skin).Count();
+        Skin = skins[(currentIndex + 1) % skins.Count];
+        _palettes.Clear();
+        NotifyChange();
+    }
+
+    public void Unequip(EquipmentSlot slot)
+    {
+        if (IsInventoryFull || !_equipment.Remove(slot, out var removedItem))
+        {
+            return;
+        }
+
+        _inventory.Add(removedItem);
+        NotifyChange();
+    }
+
+    public void Discard(ItemInstance item)
+    {
+        if (!_inventory.Remove(item))
+        {
+            return;
+        }
+
+        NotifyChange();
+    }
+
+    private IEnumerable<EquipmentSlot> FindReplacedSlots(ItemDefinition definition)
+    {
+        yield return definition.Slot;
+        if (definition is { Slot: EquipmentSlot.Weapon, IsTwoHanded: true })
+        {
+            yield return EquipmentSlot.Shield;
+        }
+
+        if (definition.Slot == EquipmentSlot.Shield && EquippedWeapon is { IsTwoHanded: true })
+        {
+            yield return EquipmentSlot.Weapon;
+        }
+    }
+
+    private CharacterStats CalculateStats()
+    {
+        return new CharacterStats(Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes);
+    }
+
+    private void NotifyChange()
+    {
+        Stats = CalculateStats();
+        Changed?.Invoke();
+    }
+}

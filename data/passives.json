@@ -1,0 +1,230 @@
+[
+  {
+    "id": "ember_heart",
+    "name": "Coração em Brasa",
+    "description": "Seu fogo queima mais forte e por dentro.",
+    "iconPath": "res://assets/skills/ember_heart.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Fire",
+        "stat": null
+      },
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.02,
+        "element": "Fire",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "combustion",
+    "name": "Combustão",
+    "description": "Inimigos que morrem queimando explodem e ferem quem estiver perto.",
+    "iconPath": "res://assets/skills/combustion.png",
+    "effects": [
+      {
+        "kind": "Combustion",
+        "valuePerRank": 0.06,
+        "element": null,
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "ash_skin",
+    "name": "Pele de Cinza",
+    "description": "As cinzas endurecem sobre você.",
+    "iconPath": "res://assets/skills/ash_skin.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 8,
+        "element": null,
+        "stat": "MaximumHealth"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 4,
+        "element": null,
+        "stat": "Armor"
+      }
+    ]
+  },
+  {
+    "id": "cold_blood",
+    "name": "Sangue Gelado",
+    "description": "Domínio sobre o gelo e o raio.",
+    "iconPath": "res://assets/skills/cold_blood.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Ice",
+        "stat": null
+      },
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Lightning",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "shatter",
+    "name": "Estilhaçar",
+    "description": "Inimigos lentos ou congelados recebem mais dano seu.",
+    "iconPath": "res://assets/skills/shatter.png",
+    "effects": [
+      {
+        "kind": "Shatter",
+        "valuePerRank": 0.02,
+        "element": null,
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "storm_mind",
+    "name": "Mente da Tempestade",
+    "description": "Sua mana cresce e volta mais depressa.",
+    "iconPath": "res://assets/skills/storm_mind.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 3,
+        "element": null,
+        "stat": "MaximumMana"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.2,
+        "element": null,
+        "stat": "ManaRegeneration"
+      }
+    ]
+  },
+  {
+    "id": "blood_thirst",
+    "name": "Sede de Sangue",
+    "description": "Seus golpes ferem mais e sangram mais.",
+    "iconPath": "res://assets/skills/blood_thirst.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Physical",
+        "stat": null
+      },
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.02,
+        "element": "Physical",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "killer_instinct",
+    "name": "Instinto Assassino",
+    "description": "Você encontra o ponto fraco.",
+    "iconPath": "res://assets/skills/killer_instinct.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.004,
+        "element": null,
+        "stat": "CriticalChance"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.015,
+        "element": null,
+        "stat": "CriticalDamage"
+      }
+    ]
+  },
+  {
+    "id": "battle_frenzy",
+    "name": "Frenesi",
+    "description": "Ataca mais rápido e se cura a cada abate.",
+    "iconPath": "res://assets/skills/battle_frenzy.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.01,
+        "element": null,
+        "stat": "AttackSpeed"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 1,
+        "element": null,
+        "stat": "LifeOnKill"
+      }
+    ]
+  },
+  {
+    "id": "bear_hide",
+    "name": "Couro de Urso",
+    "description": "Seu corpo aguenta mais.",
+    "iconPath": "res://assets/skills/bear_hide.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 12,
+        "element": null,
+        "stat": "MaximumHealth"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 6,
+        "element": null,
+        "stat": "Armor"
+      }
+    ]
+  },
+  {
+    "id": "steady_defense",
+    "name": "Defesa Firme",
+    "description": "Bloqueia mais e castiga quem está atordoado.",
+    "iconPath": "res://assets/skills/steady_defense.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.006,
+        "element": null,
+        "stat": "BlockChance"
+      },
+      {
+        "kind": "Shatter",
+        "valuePerRank": 0.015,
+        "element": null,
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "endurance",
+    "name": "Vigor",
+    "description": "Vida e mana voltam mais depressa.",
+    "iconPath": "res://assets/skills/endurance.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.6,
+        "element": null,
+        "stat": "HealthRegeneration"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.15,
+        "element": null,
+        "stat": "ManaRegeneration"
+      }
+    ]
+  }
+]

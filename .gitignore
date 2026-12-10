@@ -1,0 +1,9 @@
+.godot/
+.vs/
+.vscode/
+.idea/
+bin/
+obj/
+build/
+*.user
+*.translation

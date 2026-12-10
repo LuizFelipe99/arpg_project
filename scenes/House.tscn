@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/house.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(172, 92)
+
+[node name="House" type="StaticBody2D"]
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("shape")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -84)
+scale = Vector2(3, 3)
+texture = ExtResource("1")

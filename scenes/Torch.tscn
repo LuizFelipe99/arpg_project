@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/torch.png" id="1"]
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="gradient"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.35, 0.35, 0.35, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("gradient")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Torch" type="Node2D"]
+
+[node name="Body" type="Sprite2D" parent="."]
+material = SubResource("unshaded")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, 14)
+texture = SubResource("light")
+texture_scale = 2.4

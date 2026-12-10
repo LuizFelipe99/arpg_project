@@ -1,0 +1,76 @@
+using ArpgBase.Combat;
+
+namespace ArpgBase.Items;
+
+public enum EquipmentSlot
+{
+    Weapon,
+    Shield,
+    Helmet,
+    Armor,
+    Pants,
+    Boots,
+    Amulet,
+    Ring
+}
+
+public enum StatType
+{
+    Damage,
+    AttackSpeed,
+    CriticalChance,
+    MaximumHealth,
+    MoveSpeed,
+    LifeOnKill,
+    ProjectileCount,
+    MaximumMana,
+    ManaRegeneration,
+    Armor,
+    BlockChance,
+    FireDamage,
+    IceDamage,
+    LightningDamage,
+    DeathDamage,
+    PoisonDamage,
+    Strength,
+    Dexterity,
+    Intelligence,
+    Energy,
+    Vitality,
+    SkillDamage,
+    CriticalDamage,
+    HealthRegeneration,
+    PhysicalDamage
+}
+
+public enum LootQuality
+{
+    Normal,
+    Elite,
+    Boss
+}
+
+public sealed record StatRange(StatType Stat, float Minimum, float Maximum, bool ScalesWithLevel);
+
+public sealed record ItemDefinition(
+    string Id,
+    string Name,
+    EquipmentSlot Slot,
+    string IconPath,
+    StatRange BaseStat,
+    Element? Element,
+    bool IsTwoHanded,
+    string? ClassId)
+{
+    public bool IsSameTypeAs(ItemDefinition other) => Slot == other.Slot && IsTwoHanded == other.IsTwoHanded;
+}
+
+public sealed record RarityDefinition(
+    string Id,
+    string Name,
+    string ColorHex,
+    float Weight,
+    int AffixCount,
+    float PowerMultiplier);
+
+public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId);

@@ -1,0 +1,333 @@
+using ArpgBase.Combat;
+using ArpgBase.Core;
+using ArpgBase.Items;
+using ArpgBase.Skills;
+using Godot;
+
+namespace ArpgBase.Players;
+
+public partial class Player : CharacterBody2D
+{
+    private const float DashSpeed = 820f;
+    private const float DashDuration = 0.16f;
+    private const float DashCooldownSeconds = 0.9f;
+    private const float DamageImmunityDuration = 0.18f;
+    private const float SlowSeconds = 1.3f;
+    private const float MessageInterval = 0.8f;
+    private const float MinimumLeapSeconds = 0.15f;
+    private const float Acceleration = 14f;
+
+    private static readonly Vector2 HandPosition = new(0f, -16f);
+    private static readonly Color DashTint = new(0.6f, 0.85f, 1f, 0.7f);
+    private static readonly Color SlowedTint = new(0.55f, 0.8f, 1.3f);
+
+    private readonly Cooldown _attackCooldown = new();
+    private readonly Cooldown _dashDuration = new();
+    private readonly Cooldown _damageImmunity = new();
+    private readonly Cooldown _messageCooldown = new();
+    private readonly Cooldown _slowDuration = new();
+    private readonly Cooldown _wardDuration = new();
+    private readonly Cooldown _leapDuration = new();
+    private readonly Dictionary<string, Cooldown> _skillCooldowns = [];
+
+    private IPlayerCommandSource _commandSource = null!;
+    private GameCatalog _catalog = null!;
+    private PlayerAppearance _appearance = null!;
+    private Vector2 _dashDirection = Vector2.Right;
+    private Vector2 _pullVelocity;
+    private float _slow;
+    private float _wardFraction;
+    private Vector2 _leapVelocity;
+    private Action? _land;
+
+    public event Action<ShotRequest>? ShotRequested;
+    public event Action<SkillCast>? SkillCast;
+    public event Action<Player>? Damaged;
+    public event Action<Player>? Died;
+    public event Action<string>? MessageRaised;
+    public event Action<Player>? PortalRequested;
+
+    public Character Character { get; private set; } = null!;
+    public PlayerVitals Vitals { get; private set; } = null!;
+    public PlayerCamera Camera { get; private set; } = null!;
+    public Cooldown DashCooldown { get; } = new();
+    public IReadOnlyDictionary<PotionType, Cooldown> PotionCooldowns { get; } =
+        Enum.GetValues<PotionType>().ToDictionary(type => type, _ => new Cooldown());
+
+    public bool IsAlive => Vitals.IsAlive;
+    public bool IsInTown { get; set; }
+    public bool IsTraveling { get; set; }
+
+    public void Initialize(Character character, GameCatalog catalog, IPlayerCommandSource commandSource)
+    {
+        Character = character;
+        Vitals = new PlayerVitals(character);
+        Camera = GetNode<PlayerCamera>("Camera");
+        _catalog = catalog;
+        _commandSource = commandSource;
+        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), character);
+        foreach (var skill in catalog.Skills)
+        {
+            _skillCooldowns[skill.Id] = new Cooldown();
+        }
+    }
+
+    public Cooldown GetCooldown(SkillDefinition skill) => _skillCooldowns[skill.Id];
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!IsAlive || IsTraveling)
+        {
+            return;
+        }
+
+        var elapsedSeconds = (float)delta;
+        var command = _commandSource.ReadCommand(this);
+        var aimDirection = ToGlobal(HandPosition).DirectionTo(command.AimPosition);
+        AdvanceTimers(elapsedSeconds);
+        Vitals.Regenerate(elapsedSeconds);
+        UpdateMovement(command, elapsedSeconds);
+        UsePotions(command);
+        UpdateCombat(command, aimDirection);
+        _appearance.Advance(Velocity, aimDirection, GetBodyTint(), elapsedSeconds);
+        _appearance.Lift(_leapDuration.IsReady ? 0f : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi));
+    }
+
+    public override void _Draw()
+    {
+        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
+        DrawCircle(Vector2.Zero, 20f, new Color(0f, 0f, 0f, 0.4f));
+    }
+
+    public void TakeDamage(float amount, float slow = 0f)
+    {
+        if (!IsAlive || IsTraveling || !_damageImmunity.IsReady)
+        {
+            return;
+        }
+
+        _damageImmunity.Start(DamageImmunityDuration);
+        if (GD.Randf() < Character.Stats.BlockChance)
+        {
+            MessageRaised?.Invoke("Bloqueado!");
+            return;
+        }
+
+        var wardMultiplier = _wardDuration.IsReady ? 1f : 1f - _wardFraction;
+        Vitals.LoseHealth(amount * (1f - Character.Stats.DamageReduction) * wardMultiplier);
+        if (slow > 0f)
+        {
+            _slow = slow;
+            _slowDuration.Start(SlowSeconds);
+        }
+
+        Damaged?.Invoke(this);
+        if (IsAlive)
+        {
+            return;
+        }
+
+        Visible = false;
+        Died?.Invoke(this);
+    }
+
+    public void Ward(float fraction, float seconds)
+    {
+        _wardFraction = fraction;
+        _wardDuration.Start(seconds);
+    }
+
+    public void Leap(Vector2 offset, float speed, Action land)
+    {
+        var leapSeconds = Mathf.Max(MinimumLeapSeconds, offset.Length() / speed);
+        _leapVelocity = offset / leapSeconds;
+        _land = land;
+        _leapDuration.Start(leapSeconds);
+        _damageImmunity.Start(leapSeconds);
+    }
+
+    public void Pull(Vector2 velocity)
+    {
+        _pullVelocity = velocity;
+    }
+
+    public void ArriveAt(Vector2 position)
+    {
+        GlobalPosition = position;
+        Velocity = Vector2.Zero;
+        _land = null;
+        _leapDuration.Start(0f);
+        ResetPhysicsInterpolation();
+        if (IsAlive)
+        {
+            return;
+        }
+
+        Vitals.RestoreAll();
+        Visible = true;
+    }
+
+    private void AdvanceTimers(float elapsedSeconds)
+    {
+        _attackCooldown.Advance(elapsedSeconds);
+        _dashDuration.Advance(elapsedSeconds);
+        _damageImmunity.Advance(elapsedSeconds);
+        _messageCooldown.Advance(elapsedSeconds);
+        _slowDuration.Advance(elapsedSeconds);
+        _wardDuration.Advance(elapsedSeconds);
+        _leapDuration.Advance(elapsedSeconds);
+        DashCooldown.Advance(elapsedSeconds);
+        foreach (var skillCooldown in _skillCooldowns.Values)
+        {
+            skillCooldown.Advance(elapsedSeconds);
+        }
+
+        foreach (var potionCooldown in PotionCooldowns.Values)
+        {
+            potionCooldown.Advance(elapsedSeconds);
+        }
+    }
+
+    private void UpdateMovement(PlayerCommand command, float elapsedSeconds)
+    {
+        if (!_leapDuration.IsReady)
+        {
+            Velocity = _leapVelocity;
+            MoveAndSlide();
+            return;
+        }
+
+        Land();
+        if (command.IsDashRequested && DashCooldown.IsReady)
+        {
+            StartDash(command);
+        }
+
+        var slowMultiplier = _slowDuration.IsReady ? 1f : 1f - _slow;
+        var targetVelocity = command.MoveDirection * Character.Stats.MoveSpeed * slowMultiplier + _pullVelocity;
+        _pullVelocity = Vector2.Zero;
+        Velocity = _dashDuration.IsReady
+            ? Velocity.Lerp(targetVelocity, Mathf.Min(1f, Acceleration * elapsedSeconds))
+            : _dashDirection * DashSpeed;
+        MoveAndSlide();
+    }
+
+    private void Land()
+    {
+        var land = _land;
+        _land = null;
+        land?.Invoke();
+    }
+
+    private void StartDash(PlayerCommand command)
+    {
+        var isMoving = command.MoveDirection.LengthSquared() > 0f;
+        _dashDirection = isMoving
+            ? command.MoveDirection.Normalized()
+            : GlobalPosition.DirectionTo(command.AimPosition);
+        _dashDuration.Start(DashDuration);
+        _damageImmunity.Start(DashDuration);
+        DashCooldown.Start(DashCooldownSeconds);
+    }
+
+    private void UsePotions(PlayerCommand command)
+    {
+        if (command.IsHealthPotionRequested)
+        {
+            DrinkPotion(PotionType.Health, Vitals.IsHealthFull, Character.Stats.MaximumHealth, Vitals.Heal);
+        }
+
+        if (command.IsManaPotionRequested)
+        {
+            DrinkPotion(PotionType.Mana, Vitals.IsManaFull, Character.Stats.MaximumMana, Vitals.RestoreMana);
+        }
+    }
+
+    private void DrinkPotion(PotionType type, bool isResourceFull, float maximumResource, Action<float> restore)
+    {
+        if (isResourceFull || !PotionCooldowns[type].IsReady)
+        {
+            return;
+        }
+
+        var potion = _catalog.GetPotion(type);
+        if (!Character.TryConsumePotion(type))
+        {
+            RaiseMessage($"Sem {potion.Name}");
+            return;
+        }
+
+        var restoredAmount = maximumResource * potion.RestoredFraction;
+        restore(restoredAmount);
+        PotionCooldowns[type].Start(potion.Cooldown);
+        MessageRaised?.Invoke($"+{restoredAmount:0}");
+    }
+
+    private void UpdateCombat(PlayerCommand command, Vector2 aimDirection)
+    {
+        if (command.IsPortalRequested && !IsInTown)
+        {
+            PortalRequested?.Invoke(this);
+        }
+
+        foreach (var slotIndex in command.RequestedSkillSlots)
+        {
+            TryCastSkill(slotIndex, command.AimPosition, aimDirection);
+        }
+
+        if (!command.IsAttacking || !_attackCooldown.IsReady)
+        {
+            return;
+        }
+
+        _attackCooldown.Start(1f / Character.Stats.AttacksPerSecond);
+        _appearance.Recoil();
+        ShotRequested?.Invoke(new ShotRequest(this, ToGlobal(HandPosition), aimDirection));
+    }
+
+    private void TryCastSkill(int slotIndex, Vector2 aimPosition, Vector2 aimDirection)
+    {
+        if (Character.Skills.FindInSlot(slotIndex) is not { } profile)
+        {
+            RaiseMessage("Espaço vazio: aprenda magias na árvore (K)");
+            return;
+        }
+
+        var skillCooldown = GetCooldown(profile.Skill);
+        if (!skillCooldown.IsReady)
+        {
+            return;
+        }
+
+        if (!IsInTown && !Vitals.TrySpendMana(profile.ManaCost))
+        {
+            RaiseMessage("Mana insuficiente");
+            return;
+        }
+
+        skillCooldown.Start(profile.Cooldown);
+        _appearance.Recoil();
+        SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), aimDirection, aimPosition));
+    }
+
+    private Color GetBodyTint()
+    {
+        if (!_dashDuration.IsReady)
+        {
+            return DashTint;
+        }
+
+        return _slowDuration.IsReady ? Colors.White : SlowedTint;
+    }
+
+    public void RaiseMessage(string message)
+    {
+        if (!_messageCooldown.IsReady)
+        {
+            return;
+        }
+
+        _messageCooldown.Start(MessageInterval);
+        MessageRaised?.Invoke(message);
+    }
+}

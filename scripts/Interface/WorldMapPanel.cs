@@ -1,0 +1,168 @@
+using ArpgBase.Core;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class WorldMapPanel : PanelContainer
+{
+    private const string TravelHint = "Clique em uma área descoberta para viajar.";
+    private const string ViewOnlyHint = "Chegue perto de um waypoint para viajar pelo mapa.";
+    private const string ZoneTravelHint = "Clique para viajar.";
+    private const string ZoneViewOnlyHint = "Vá a um waypoint para viajar.";
+
+    private static readonly Color LockedDifficultyColor = new(0.45f, 0.43f, 0.5f);
+
+    [Export] private WorldMapView _mapView = null!;
+    [Export] private Label _detailsLabel = null!;
+    [Export] private Button _closeButton = null!;
+    [Export] private HBoxContainer _actRow = null!;
+    [Export] private HBoxContainer _difficultyRow = null!;
+
+    private readonly Dictionary<DifficultyDefinition, Button> _difficultyButtons = [];
+
+    private GameCatalog _catalog = null!;
+    private WorldProgress _progress = null!;
+
+    public event Action<ZoneDefinition>? DestinationSelected;
+    public event Action<DifficultyDefinition>? DifficultySelected;
+
+    public bool IsTravelAllowed { get; set; }
+
+    public void Initialize(Character character, GameCatalog catalog)
+    {
+        _catalog = catalog;
+        _progress = character.World;
+        _mapView.Initialize(character, catalog);
+        _mapView.ZoneClicked += SelectZone;
+        _closeButton.Pressed += () => Visible = false;
+        VisibilityChanged += FocusOnCurrentAct;
+        foreach (var difficulty in catalog.Difficulties)
+        {
+            AddDifficultyButton(difficulty);
+        }
+
+        foreach (var act in catalog.Zones.GroupBy(zone => zone.Act))
+        {
+            var actButton = new Button
+            {
+                Text = $"Ato {act.Key}",
+                FocusMode = FocusModeEnum.None,
+                CustomMinimumSize = new Vector2(90f, 0f)
+            };
+            actButton.Pressed += () => _mapView.FocusOn(act.ToList());
+            _actRow.AddChild(actButton);
+        }
+    }
+
+    public void ShowZone(ZoneDefinition currentZone)
+    {
+        _mapView.CurrentZone = currentZone;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!Visible)
+        {
+            return;
+        }
+
+        RefreshDifficultyButtons();
+        _detailsLabel.Text = _mapView.HoveredZone is { } hoveredZone
+            ? DescribeZone(hoveredZone, _mapView.GetState(hoveredZone))
+            : DescribeHoveredDifficulty() ?? (IsTravelAllowed ? TravelHint : ViewOnlyHint);
+    }
+
+    private void AddDifficultyButton(DifficultyDefinition difficulty)
+    {
+        var difficultyButton = new Button
+        {
+            Text = difficulty.Name,
+            FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(96f, 0f)
+        };
+        difficultyButton.Pressed += () => DifficultySelected?.Invoke(difficulty);
+        _difficultyButtons[difficulty] = difficultyButton;
+        _difficultyRow.AddChild(difficultyButton);
+    }
+
+    private void RefreshDifficultyButtons()
+    {
+        foreach (var (difficulty, button) in _difficultyButtons)
+        {
+            var isCurrent = difficulty == _progress.Difficulty;
+            button.Disabled = isCurrent || !IsTravelAllowed || !_progress.HasUnlocked(difficulty);
+            button.AddThemeColorOverride("font_color", Color.FromHtml(difficulty.ColorHex));
+            button.AddThemeColorOverride(
+                "font_disabled_color", isCurrent ? Color.FromHtml(difficulty.ColorHex) : LockedDifficultyColor);
+        }
+    }
+
+    private string? DescribeHoveredDifficulty()
+    {
+        var hoveredDifficulty = _difficultyButtons
+            .FirstOrDefault(entry => entry.Value.GetGlobalRect().HasPoint(GetGlobalMousePosition()))
+            .Key;
+        if (hoveredDifficulty is null)
+        {
+            return null;
+        }
+
+        if (hoveredDifficulty == _progress.Difficulty)
+        {
+            return $"Você está na dificuldade {hoveredDifficulty.Name}.";
+        }
+
+        if (!_progress.HasUnlocked(hoveredDifficulty))
+        {
+            var lairGuardian = _catalog.GetEnemy(_catalog.FinalLair.Enemies[0].EnemyId);
+            return $"Derrote {lairGuardian.Name} na dificuldade {_progress.FindPrevious(hoveredDifficulty)!.Name}.";
+        }
+
+        var summary = $"Inimigos a partir do nível {hoveredDifficulty.LevelBonus + 1}. O progresso é separado.";
+        return IsTravelAllowed ? summary : $"{summary} Vá a um waypoint para trocar.";
+    }
+
+    private void FocusOnCurrentAct()
+    {
+        if (!Visible || _mapView.CurrentZone is not { } currentZone)
+        {
+            return;
+        }
+
+        _mapView.FocusOn(_catalog.Zones.Where(zone => zone.Act == currentZone.Act).ToList());
+    }
+
+    private void SelectZone(ZoneDefinition zone)
+    {
+        if (!IsTravelAllowed || _mapView.GetState(zone) != MapZoneState.Available)
+        {
+            return;
+        }
+
+        DestinationSelected?.Invoke(zone);
+    }
+
+    private string DescribeZone(ZoneDefinition zone, MapZoneState state)
+    {
+        return state switch
+        {
+            MapZoneState.Hidden => "Área desconhecida. Ache a saída da área anterior para chegar até aqui.",
+            MapZoneState.Current => $"{zone.Name}: você está aqui.",
+            MapZoneState.BossLair => $"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé.",
+            _ => $"{DescribeAvailableZone(zone)} {(IsTravelAllowed ? ZoneTravelHint : ZoneViewOnlyHint)}"
+        };
+    }
+
+    private string DescribeAvailableZone(ZoneDefinition zone)
+    {
+        if (zone.IsTown)
+        {
+            return $"{zone.Name}: cidade do Ato {zone.Act}.";
+        }
+
+        var enemyNames = zone.Enemies.Select(enemy => _catalog.GetEnemy(enemy.EnemyId).Name);
+        return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)}).";
+    }
+}

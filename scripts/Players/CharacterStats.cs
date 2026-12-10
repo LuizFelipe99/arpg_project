@@ -1,0 +1,95 @@
+using ArpgBase.Combat;
+using ArpgBase.Items;
+using ArpgBase.Skills;
+
+namespace ArpgBase.Players;
+
+public sealed class CharacterStats
+{
+    private const float BaseArmorForHalfDamage = 100f;
+    private const float ArmorForHalfDamagePerLevel = 12f;
+    private const float MaximumBlockChance = 0.5f;
+
+    private readonly Dictionary<StatType, float> _itemBonuses;
+    private readonly Dictionary<StatType, float> _attributeBonuses;
+    private readonly Dictionary<CharacterAttribute, int> _attributeValues;
+    private readonly SkillBook _skillBook;
+    private readonly float _armorForHalfDamage;
+
+    public CharacterStats(
+        CharacterClass characterClass,
+        int level,
+        IEnumerable<ItemInstance> equippedItems,
+        SkillBook skillBook,
+        AttributeAllocation allocation,
+        IReadOnlyList<AttributeDefinition> attributes)
+    {
+        _skillBook = skillBook;
+        _itemBonuses = equippedItems
+            .SelectMany(item => item.Stats)
+            .GroupBy(roll => roll.Stat)
+            .ToDictionary(group => group.Key, group => group.Sum(roll => roll.Value));
+        _attributeValues = attributes.ToDictionary(
+            attribute => attribute.Attribute,
+            attribute => allocation.GetValue(attribute.Attribute) + (int)GetItemBonus(attribute.Stat));
+        _attributeBonuses = attributes
+            .SelectMany(attribute => attribute.Effects.Select(effect =>
+                (effect.Stat, Value: effect.ValuePerPoint * _attributeValues[attribute.Attribute])))
+            .GroupBy(bonus => bonus.Stat)
+            .ToDictionary(group => group.Key, group => group.Sum(bonus => bonus.Value));
+        _armorForHalfDamage = BaseArmorForHalfDamage + ArmorForHalfDamagePerLevel * level;
+
+        var gainedLevels = level - 1;
+        var primaryPoints = _attributeValues[characterClass.PrimaryAttribute];
+        Damage = (characterClass.BaseDamage + characterClass.DamagePerLevel * gainedLevels + GetBonus(StatType.Damage))
+            * (1f + characterClass.DamagePerPrimaryPoint * primaryPoints);
+        AttacksPerSecond = characterClass.AttacksPerSecond * (1f + GetBonus(StatType.AttackSpeed));
+        CriticalChance = Math.Min(1f, characterClass.CriticalChance + GetBonus(StatType.CriticalChance));
+        CriticalDamageMultiplier = characterClass.CriticalDamage + GetBonus(StatType.CriticalDamage);
+        MaximumHealth = characterClass.BaseHealth
+            + characterClass.HealthPerLevel * gainedLevels
+            + GetBonus(StatType.MaximumHealth);
+        MaximumMana = characterClass.BaseMana
+            + characterClass.ManaPerLevel * gainedLevels
+            + GetBonus(StatType.MaximumMana);
+        ManaRegeneration = characterClass.ManaRegeneration + GetBonus(StatType.ManaRegeneration);
+        MoveSpeed = characterClass.MoveSpeed * (1f + GetBonus(StatType.MoveSpeed));
+        ProjectileCount = characterClass.ProjectileCount + (int)GetBonus(StatType.ProjectileCount);
+    }
+
+    public float Damage { get; }
+    public float AttacksPerSecond { get; }
+    public float CriticalChance { get; }
+    public float CriticalDamageMultiplier { get; }
+    public float MaximumHealth { get; }
+    public float MaximumMana { get; }
+    public float ManaRegeneration { get; }
+    public float MoveSpeed { get; }
+    public int ProjectileCount { get; }
+    public float SkillDamageBonus => GetBonus(StatType.SkillDamage);
+    public float HealthRegeneration => GetBonus(StatType.HealthRegeneration);
+    public float LifeOnKill => GetBonus(StatType.LifeOnKill);
+    public float Armor => GetBonus(StatType.Armor);
+    public float DamageReduction => Armor / (Armor + _armorForHalfDamage);
+    public float BlockChance => Math.Min(MaximumBlockChance, GetBonus(StatType.BlockChance));
+
+    public int GetAttributeValue(CharacterAttribute attribute) => _attributeValues[attribute];
+
+    public float GetItemBonus(StatType stat) => _itemBonuses.GetValueOrDefault(stat);
+
+    public float GetBonus(StatType stat) => GetItemBonus(stat)
+        + _attributeBonuses.GetValueOrDefault(stat)
+        + _skillBook.GetStatBonus(stat);
+
+    public float GetEffectBonus(Element element)
+    {
+        return _skillBook.GetPassiveBonus(PassiveEffectKind.EffectPower, element);
+    }
+
+    public float GetElementBonus(Element element)
+    {
+        return ElementStats.FindDamageStat(element) is { } damageStat
+            ? GetItemBonus(damageStat) + _skillBook.GetPassiveBonus(PassiveEffectKind.ElementDamage, element)
+            : 0f;
+    }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "attribute": "Strength",
+    "stat": "Strength",
+    "name": "Força",
+    "description": "Golpes críticos mais pesados e corpo mais resistente.",
+    "effects": [
+      {
+        "stat": "CriticalDamage",
+        "valuePerPoint": 0.006
+      },
+      {
+        "stat": "Armor",
+        "valuePerPoint": 1.2
+      }
+    ]
+  },
+  {
+    "attribute": "Dexterity",
+    "stat": "Dexterity",
+    "name": "Destreza",
+    "description": "Ataca mais rápido e acerta mais críticos.",
+    "effects": [
+      {
+        "stat": "AttackSpeed",
+        "valuePerPoint": 0.003
+      },
+      {
+        "stat": "CriticalChance",
+        "valuePerPoint": 0.0012
+      }
+    ]
+  },
+  {
+    "attribute": "Intelligence",
+    "stat": "Intelligence",
+    "name": "Inteligência",
+    "description": "Fortalece as habilidades.",
+    "effects": [
+      {
+        "stat": "SkillDamage",
+        "valuePerPoint": 0.0025
+      }
+    ]
+  },
+  {
+    "attribute": "Energy",
+    "stat": "Energy",
+    "name": "Energia",
+    "description": "Mais mana, que volta mais depressa.",
+    "effects": [
+      {
+        "stat": "MaximumMana",
+        "valuePerPoint": 3
+      },
+      {
+        "stat": "ManaRegeneration",
+        "valuePerPoint": 0.1
+      }
+    ]
+  },
+  {
+    "attribute": "Vitality",
+    "stat": "Vitality",
+    "name": "Vitalidade",
+    "description": "Mais vida, que se recupera sozinha.",
+    "effects": [
+      {
+        "stat": "MaximumHealth",
+        "valuePerPoint": 5
+      },
+      {
+        "stat": "HealthRegeneration",
+        "valuePerPoint": 0.06
+      }
+    ]
+  }
+]

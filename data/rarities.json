@@ -1,0 +1,42 @@
+[
+  {
+    "id": "common",
+    "name": "Comum",
+    "colorHex": "c9c9d1",
+    "weight": 62,
+    "affixCount": 0,
+    "powerMultiplier": 1.0
+  },
+  {
+    "id": "magic",
+    "name": "Mágico",
+    "colorHex": "5b9dff",
+    "weight": 26,
+    "affixCount": 1,
+    "powerMultiplier": 1.15
+  },
+  {
+    "id": "rare",
+    "name": "Raro",
+    "colorHex": "ffd54a",
+    "weight": 10,
+    "affixCount": 3,
+    "powerMultiplier": 1.35
+  },
+  {
+    "id": "legendary",
+    "name": "Lendário",
+    "colorHex": "ff7a2f",
+    "weight": 2,
+    "affixCount": 4,
+    "powerMultiplier": 1.7
+  },
+  {
+    "id": "profane",
+    "name": "Profano",
+    "colorHex": "ff2438",
+    "weight": 0.12,
+    "affixCount": 5,
+    "powerMultiplier": 2.1
+  }
+]

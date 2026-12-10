@@ -1,0 +1,140 @@
+using ArpgBase.Core;
+using ArpgBase.Enemies;
+using ArpgBase.Players;
+using ArpgBase.Skills;
+using Godot;
+
+namespace ArpgBase.Combat;
+
+public readonly record struct ChainPath(int TargetCount, int Width = 1);
+
+public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEffects effects, Random random)
+{
+    private const float ChainRange = 190f;
+    private const float CombustionRadius = 95f;
+
+    public void Strike(Enemy enemy, Player source, Vector2 direction, HitPower power)
+    {
+        if (!enemy.IsAlive)
+        {
+            return;
+        }
+
+        enemy.TakeDamage(RollHit(enemy, source, direction, power));
+        source.Vitals.Heal(source.Character.Stats.MaximumHealth * power.HealingFraction);
+        if (!enemy.IsAlive)
+        {
+            return;
+        }
+
+        if (enemy.CanBeExecuted(power.ExecutionThreshold))
+        {
+            enemy.Execute(source, power.Element);
+            return;
+        }
+
+        Immobilize(enemy, power);
+        ApplyEffect(enemy, source, power);
+    }
+
+    public IReadOnlyCollection<Enemy> ChainFrom(Enemy firstEnemy, Player source, ChainPath path, HitPower power)
+    {
+        var palette = source.Character.GetPalette(power.Element);
+        var struckEnemies = new HashSet<Enemy> { firstEnemy };
+        var pendingEnemies = new Queue<Enemy>([firstEnemy]);
+        while (pendingEnemies.TryDequeue(out var currentEnemy) && struckEnemies.Count <= path.TargetCount)
+        {
+            var origin = currentEnemy.Center;
+            var nextEnemies = horde.FindWithin(origin, ChainRange)
+                .Where(enemy => !struckEnemies.Contains(enemy))
+                .OrderBy(enemy => enemy.Center.DistanceSquaredTo(origin))
+                .Take(Math.Min(path.Width, path.TargetCount + 1 - struckEnemies.Count))
+                .ToList();
+            foreach (var nextEnemy in nextEnemies)
+            {
+                struckEnemies.Add(nextEnemy);
+                pendingEnemies.Enqueue(nextEnemy);
+                effects.ShowBolt(origin, nextEnemy.Center, palette);
+                Strike(nextEnemy, source, origin.DirectionTo(nextEnemy.Center), power);
+            }
+        }
+
+        return struckEnemies;
+    }
+
+    public float GetEffectPower(Player source, HitPower power)
+    {
+        return DamageFormula.CalculateEffectPower(
+            source.Character, catalog.GetElement(power.Element), power.EffectBonus);
+    }
+
+    public void TriggerDeathEffects(Enemy enemy, Player source)
+    {
+        var combustionMultiplier = source.Character.Skills.Book.GetPassiveBonus(PassiveEffectKind.Combustion);
+        if (!enemy.Status.IsBurning || combustionMultiplier <= 0f)
+        {
+            return;
+        }
+
+        var power = new HitPower(Element.Fire, combustionMultiplier) { SkipsEffect = true };
+        effects.ShowExplosion(enemy.Center, CombustionRadius, source.Character.GetPalette(Element.Fire));
+        foreach (var neighbor in horde.FindWithin(enemy.Center, CombustionRadius))
+        {
+            Strike(neighbor, source, enemy.Center.DirectionTo(neighbor.Center), power);
+        }
+    }
+
+    private DamageHit RollHit(Enemy enemy, Player source, Vector2 direction, HitPower power)
+    {
+        var stats = source.Character.Stats;
+        var isCritical = random.NextSingle() < DamageFormula.CalculateCriticalChance(stats, power);
+        var variation = Mathf.Lerp(
+            DamageFormula.MinimumVariation, DamageFormula.MaximumVariation, random.NextSingle());
+        var criticalMultiplier = isCritical ? DamageFormula.CalculateCriticalMultiplier(stats, power) : 1f;
+        var shatterBonus = enemy.Status.IsChilled
+            ? source.Character.Skills.Book.GetPassiveBonus(PassiveEffectKind.Shatter)
+            : 0f;
+        var damage = DamageFormula.CalculateBase(stats, power) * variation * criticalMultiplier * (1f + shatterBonus);
+        return new DamageHit(damage, isCritical, direction, source, power.Element);
+    }
+
+    private static void Immobilize(Enemy enemy, HitPower power)
+    {
+        if (power.Element == Element.Physical)
+        {
+            enemy.Status.Stun(power.FreezeSeconds);
+            return;
+        }
+
+        enemy.Status.Freeze(power.FreezeSeconds);
+    }
+
+    private void ApplyEffect(Enemy enemy, Player source, HitPower power)
+    {
+        if (power.SkipsEffect)
+        {
+            return;
+        }
+
+        var effectPower = GetEffectPower(source, power);
+        var averageDamage = DamageFormula.CalculateAverage(source.Character.Stats, power);
+        switch (power.Element)
+        {
+            case Element.Fire:
+                enemy.Status.Ignite(averageDamage * effectPower);
+                return;
+            case Element.Physical:
+                enemy.Status.Bleed(averageDamage * effectPower);
+                return;
+            case Element.Ice:
+                enemy.Status.Chill(effectPower);
+                return;
+            case Element.Death:
+                enemy.Status.Curse(effectPower);
+                return;
+            case Element.Poison:
+                enemy.Status.AddPoison(averageDamage * effectPower);
+                return;
+        }
+    }
+}

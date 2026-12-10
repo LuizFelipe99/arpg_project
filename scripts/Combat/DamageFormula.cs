@@ -1,0 +1,35 @@
+using ArpgBase.Players;
+
+namespace ArpgBase.Combat;
+
+public static class DamageFormula
+{
+    public const float MinimumVariation = 0.85f;
+    public const float MaximumVariation = 1.15f;
+
+    public static float CalculateBase(CharacterStats stats, HitPower power)
+    {
+        return stats.Damage * (1f + stats.GetElementBonus(power.Element)) * power.Multiplier;
+    }
+
+    public static float CalculateCriticalChance(CharacterStats stats, HitPower power)
+    {
+        return Math.Min(1f, stats.CriticalChance + power.CriticalChanceBonus);
+    }
+
+    public static float CalculateCriticalMultiplier(CharacterStats stats, HitPower power)
+    {
+        return stats.CriticalDamageMultiplier + power.CriticalDamageBonus;
+    }
+
+    public static float CalculateAverage(CharacterStats stats, HitPower power)
+    {
+        var criticalGain = CalculateCriticalMultiplier(stats, power) - 1f;
+        return CalculateBase(stats, power) * (1f + CalculateCriticalChance(stats, power) * criticalGain);
+    }
+
+    public static float CalculateEffectPower(Character character, ElementDefinition element, float effectBonus)
+    {
+        return element.EffectPower * (1f + character.Stats.GetEffectBonus(element.Element) + effectBonus);
+    }
+}

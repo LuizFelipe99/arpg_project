@@ -1,0 +1,41 @@
+using ArpgBase.Combat;
+
+namespace ArpgBase.Skills;
+
+public enum SkillKind
+{
+    ExplosiveProjectile,
+    PiercingProjectile,
+    Chain,
+    Nova,
+    Cone,
+    Smite,
+    Rain,
+    Ground,
+    Aura,
+    Orb,
+    Leap,
+    Shout
+}
+
+public sealed record SkillDefinition(
+    string Id,
+    string Name,
+    string Description,
+    Element Element,
+    string IconPath,
+    SkillKind Kind,
+    float ManaCost,
+    float Cooldown,
+    float DamageMultiplier,
+    float DamagePerRank,
+    float Radius,
+    int Count = 1,
+    float Duration = 0f,
+    float PulseInterval = 0f,
+    float ProjectileSpeed = 0f,
+    float ProjectileLifetime = 0f,
+    float ProjectileScale = 1f,
+    float FreezeSeconds = 0f,
+    float FinalBlast = 0f,
+    float WardFraction = 0f);

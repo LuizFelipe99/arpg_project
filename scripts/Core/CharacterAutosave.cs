@@ -1,0 +1,71 @@
+using ArpgBase.Persistence;
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Core;
+
+public partial class CharacterAutosave : Node
+{
+    private const double SaveIntervalSeconds = 5d;
+
+    private readonly string _slotName = GameSession.SlotName;
+    private readonly ICharacterRepository _repository = GameSession.CreateRepository();
+
+    private Character? _character;
+    private bool _hasPendingChanges;
+    private double _secondsSinceLastSave;
+
+    public Character LoadCharacter(GameCatalog catalog)
+    {
+        var save = _repository.Find(_slotName) ?? new CharacterSave();
+        _character = new Character(RemoveUnknownItems(save, catalog), catalog);
+        _character.Changed += () => _hasPendingChanges = true;
+        return _character;
+    }
+
+    public override void _Process(double delta)
+    {
+        _secondsSinceLastSave += delta;
+        if (_secondsSinceLastSave < SaveIntervalSeconds)
+        {
+            return;
+        }
+
+        _secondsSinceLastSave = 0d;
+        SavePendingChanges();
+    }
+
+    public override void _ExitTree()
+    {
+        SavePendingChanges();
+    }
+
+    public void SavePendingChanges()
+    {
+        if (!_hasPendingChanges || _character is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _repository.Store(_slotName, _character.ToSave());
+            _hasPendingChanges = false;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            GD.PushError($"Não foi possível salvar o personagem: {exception.Message}");
+        }
+    }
+
+    private static CharacterSave RemoveUnknownItems(CharacterSave save, GameCatalog catalog)
+    {
+        return save with
+        {
+            Inventory = save.Inventory.Where(catalog.Recognizes).ToList(),
+            Equipment = save.Equipment
+                .Where(entry => catalog.Recognizes(entry.Value))
+                .ToDictionary(entry => entry.Key, entry => entry.Value)
+        };
+    }
+}

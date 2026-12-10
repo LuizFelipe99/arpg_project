@@ -1,0 +1,35 @@
+[
+  {
+    "id": "normal",
+    "name": "Normal",
+    "colorHex": "e6e0f0",
+    "levelBonus": 0,
+    "healthMultiplier": 1.5,
+    "damageMultiplier": 1.45,
+    "experienceMultiplier": 1,
+    "rarityBonus": 0,
+    "bossHealthMultiplier": 0.8
+  },
+  {
+    "id": "nightmare",
+    "name": "Pesadelo",
+    "colorHex": "c78bff",
+    "levelBonus": 30,
+    "healthMultiplier": 3,
+    "damageMultiplier": 2,
+    "experienceMultiplier": 1.3,
+    "rarityBonus": 0.35,
+    "bossHealthMultiplier": 2
+  },
+  {
+    "id": "hell",
+    "name": "Inferno",
+    "colorHex": "ff6a4a",
+    "levelBonus": 60,
+    "healthMultiplier": 8,
+    "damageMultiplier": 2.8,
+    "experienceMultiplier": 1.7,
+    "rarityBonus": 0.8,
+    "bossHealthMultiplier": 4
+  }
+]

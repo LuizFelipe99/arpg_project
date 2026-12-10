@@ -1,0 +1,174 @@
+using ArpgBase.Combat.Spells;
+using ArpgBase.Core;
+using ArpgBase.Enemies;
+using ArpgBase.Items;
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Combat;
+
+public partial class CombatDirector : Node2D
+{
+    private const float ShotSpeed = 760f;
+    private const float ShotLifetime = 1.1f;
+    private const float ShotSpreadRadians = 0.14f;
+    private const int AttackChainCount = 1;
+    private const float SwingHalfAngle = 0.95f;
+
+    private static readonly Color CriticalColor = new(1f, 0.82f, 0.25f);
+    private static readonly Color DangerColor = new(1f, 0.35f, 0.35f);
+    private static readonly Color ImmuneColor = new(0.6f, 0.6f, 0.66f);
+    private static readonly Color MessageColor = new(0.8f, 0.85f, 1f);
+
+    private static readonly CanvasItemMaterial UnshadedMaterial = new()
+    {
+        LightMode = CanvasItemMaterial.LightModeEnum.Unshaded
+    };
+
+    [Export] private PackedScene _projectileScene = null!;
+    [Export] private EnemyHorde _horde = null!;
+    [Export] private CombatEffects _effects = null!;
+    [Export] private LootSpawner _lootSpawner = null!;
+
+    private DamageDealer _damageDealer = null!;
+    private SpellCaster _spellCaster = null!;
+
+    public void Initialize(GameCatalog catalog, Random random)
+    {
+        _damageDealer = new DamageDealer(catalog, _horde, _effects, random);
+        _spellCaster = new SpellCaster(new SpellToolkit(
+            _damageDealer, _horde, _effects, random, LaunchProjectile, AddArea));
+        _horde.EnemyDamaged += ShowEnemyDamage;
+        _horde.EnemyDied += HandleEnemyDeath;
+    }
+
+    public void RegisterPlayer(Player player)
+    {
+        player.ShotRequested += Attack;
+        player.SkillCast += _spellCaster.Cast;
+        player.Damaged += ShowPlayerDamage;
+        player.MessageRaised += message =>
+            _effects.ShowText(player.GlobalPosition + Vector2.Up * 70f, message, MessageColor, 16);
+    }
+
+    public void Clear()
+    {
+        foreach (var projectile in GetChildren())
+        {
+            projectile.QueueFree();
+        }
+    }
+
+    private void Attack(ShotRequest request)
+    {
+        if (request.Shooter.Character.Class.IsMelee)
+        {
+            SwingWeapon(request);
+            return;
+        }
+
+        FireShots(request);
+    }
+
+    private void SwingWeapon(ShotRequest request)
+    {
+        var attacker = request.Shooter;
+        var element = attacker.Character.AttackElement;
+        var shape = new ConeShape(
+            request.Origin, request.Direction, attacker.Character.Class.AttackRange, SwingHalfAngle);
+        _effects.ShowSlash(shape, attacker.Character.GetPalette(element));
+        foreach (var enemy in _horde.FindWithin(shape.Origin, shape.Range).Where(enemy => shape.Contains(enemy)))
+        {
+            _damageDealer.Strike(enemy, attacker, request.Direction, new HitPower(element, 1f));
+        }
+    }
+
+    private void FireShots(ShotRequest request)
+    {
+        var shooter = request.Shooter;
+        var element = shooter.Character.AttackElement;
+        var palette = shooter.Character.GetPalette(element);
+        var projectileCount = shooter.Character.Stats.ProjectileCount;
+        var firstAngle = -ShotSpreadRadians * (projectileCount - 1) / 2f;
+        for (var projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++)
+        {
+            var direction = request.Direction.Rotated(firstAngle + ShotSpreadRadians * projectileIndex);
+            var projectile = LaunchProjectile(
+                new ProjectileSpec(request.Origin, direction, ShotSpeed, ShotLifetime, 1f, palette));
+            projectile.Impacted += (position, enemy) =>
+            {
+                _effects.EmitBurst(position, palette.Main, 5, 170f);
+                HitWithShot(enemy, shooter, direction, element);
+            };
+        }
+    }
+
+    private void HitWithShot(Enemy? enemy, Player shooter, Vector2 direction, Element element)
+    {
+        if (enemy is null)
+        {
+            return;
+        }
+
+        var power = new HitPower(element, 1f);
+        _damageDealer.Strike(enemy, shooter, direction, power);
+        if (element != Element.Lightning)
+        {
+            return;
+        }
+
+        var chainPower = power with { Multiplier = _damageDealer.GetEffectPower(shooter, power) };
+        _damageDealer.ChainFrom(enemy, shooter, new ChainPath(AttackChainCount), chainPower);
+    }
+
+    private Projectile LaunchProjectile(ProjectileSpec spec)
+    {
+        var projectile = _projectileScene.Instantiate<Projectile>();
+        projectile.Initialize(spec);
+        CallDeferred(Node.MethodName.AddChild, projectile);
+        return projectile;
+    }
+
+    private void AddArea(Node2D area)
+    {
+        area.Material = UnshadedMaterial;
+        AddChild(area);
+    }
+
+    private void ShowEnemyDamage(Enemy enemy, DamageHit hit)
+    {
+        var position = enemy.Center + Vector2.Up * 30f;
+        var elementColor = hit.Source.Character.GetPalette(hit.Element).Main;
+        if (hit.Amount < 0.5f)
+        {
+            _effects.ShowText(position, "Imune", ImmuneColor, 13);
+            return;
+        }
+
+        if (hit.IsPeriodic)
+        {
+            _effects.ShowText(position, $"{hit.Amount:0}", elementColor, 13);
+            return;
+        }
+
+        var color = hit.IsCritical ? CriticalColor : elementColor.Lightened(0.55f);
+        _effects.ShowText(position, $"{hit.Amount:0}", color, hit.IsCritical ? 28 : 18);
+    }
+
+    private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
+    {
+        var particleCount = enemy.IsElite ? 50 : 16;
+        _effects.EmitBurst(enemy.Center, Color.FromHtml(enemy.Definition.BloodColor), particleCount, 300f);
+        var character = hit.Source.Character;
+        character.GainExperience(
+            enemy.ExperienceReward * ExperienceScaling.CalculateRatio(character.Level, enemy.Level));
+        hit.Source.Vitals.Heal(character.Stats.LifeOnKill);
+        _lootSpawner.DropFrom(enemy);
+        _damageDealer.TriggerDeathEffects(enemy, hit.Source);
+    }
+
+    private void ShowPlayerDamage(Player player)
+    {
+        _effects.EmitBurst(player.GlobalPosition + Vector2.Up * 20f, DangerColor, 8, 200f);
+    }
+}

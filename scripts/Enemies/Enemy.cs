@@ -1,0 +1,316 @@
+using ArpgBase.Combat;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Enemies;
+
+public partial class Enemy : CharacterBody2D
+{
+    private const float DamageGrowthPerLevel = 0.13f;
+    private const float ExperienceGrowthPerLevel = 0.15f;
+    private const float EliteHealthMultiplier = 5f;
+    private const float EliteDamageMultiplier = 1.6f;
+    private const float EliteExperienceMultiplier = 6f;
+    private const float EliteScaleMultiplier = 1.45f;
+    private const float KnockbackSpeed = 230f;
+    private const float KnockbackDecay = 9f;
+    private const float FlashDuration = 0.08f;
+    private const float HopSpeed = 10f;
+    private const float HopHeight = 5f;
+
+    private static readonly Color EliteTint = new(1f, 0.78f, 0.35f);
+    private static readonly Color FrozenTint = new(0.45f, 0.8f, 1.5f);
+    private static readonly Color StunnedTint = new(0.75f, 0.72f, 0.62f);
+    private static readonly Color BleedingTint = new(1.2f, 0.72f, 0.7f);
+    private static readonly Color ChilledTint = new(0.7f, 0.9f, 1.25f);
+    private static readonly Color PoisonedTint = new(0.65f, 1.25f, 0.55f);
+    private static readonly Color CursedTint = new(0.85f, 0.6f, 1.25f);
+
+    private Sprite2D _body = null!;
+    private Color _baseTint = Colors.White;
+    private Vector2 _bodyRestPosition;
+    private Vector2 _knockback;
+    private float _damage;
+    private float _attackCooldown;
+    private float _flashTimeLeft;
+    private float _hopTime;
+    private float _halfSize;
+    private float _scaleMultiplier = 1f;
+
+    public event Action<Enemy, DamageHit>? Damaged;
+    public event Action<Enemy, DamageHit>? Died;
+    public event Action<Enemy, Vector2>? ShotFired;
+
+    public EnemyDefinition Definition { get; private set; } = null!;
+    public DifficultyDefinition Difficulty { get; private set; } = null!;
+    public StatusEffects Status { get; private set; } = null!;
+    public Player? LastAttacker { get; set; }
+    public int Level { get; private set; }
+    public bool IsElite { get; private set; }
+    public bool IsAwake { get; set; }
+    public float Health { get; private set; }
+    public float MaximumHealth { get; private set; }
+    public float HurtRadius { get; private set; }
+    public float AttackDamage => _damage;
+    public bool IsAlive => Health > 0f;
+    public float HealthRatio => Health / MaximumHealth;
+    public Vector2 Center => GlobalPosition + _bodyRestPosition;
+
+    public float ExperienceReward => Definition.Experience
+        * (1f + ExperienceGrowthPerLevel * (Level - 1))
+        * Difficulty.ExperienceMultiplier
+        * (IsElite ? EliteExperienceMultiplier : 1f);
+
+    protected virtual bool ResistsControl => Definition.Speed <= 0f;
+    protected virtual float HealthGrowthPerLevel => 0.38f;
+    protected virtual float HealthMultiplier => Difficulty.HealthMultiplier;
+    protected virtual bool ShowsHealthBar => true;
+    protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
+
+    public void Initialize(EnemySpawn spawn)
+    {
+        Definition = spawn.Definition;
+        Level = spawn.Level;
+        Difficulty = spawn.Difficulty;
+        IsElite = spawn.IsElite;
+        Position = spawn.Position;
+        Status = new StatusEffects(ResistsControl);
+        _scaleMultiplier = IsElite ? EliteScaleMultiplier : 1f;
+        _baseTint = IsElite ? EliteTint : Colors.White;
+        MaximumHealth = Definition.Health
+            * (1f + HealthGrowthPerLevel * (Level - 1))
+            * HealthMultiplier
+            * (IsElite ? EliteHealthMultiplier : 1f);
+        Health = MaximumHealth;
+        _damage = Definition.Damage
+            * CalculateDamageGrowth(Level)
+            * Difficulty.DamageMultiplier
+            * (IsElite ? EliteDamageMultiplier : 1f);
+        _hopTime = GD.Randf() * Mathf.Tau;
+        ConfigureBody();
+    }
+
+    public static float CalculateDamageGrowth(int level) => 1f + DamageGrowthPerLevel * (level - 1);
+
+    public void AdvanceStatus(float elapsedSeconds)
+    {
+        Status.Advance(elapsedSeconds, TakePeriodicDamage);
+    }
+
+    public virtual void Advance(Player target, EnemySteering steering, float elapsedSeconds)
+    {
+        Pursue(target, steering, elapsedSeconds);
+        UpdateAppearance(target, elapsedSeconds);
+    }
+
+    public void TakeDamage(DamageHit hit)
+    {
+        if (!IsAlive)
+        {
+            return;
+        }
+
+        var finalHit = hit with { Amount = LimitDamage(hit.Amount * Status.DamageTakenMultiplier) };
+        LoseHealth(finalHit.Amount);
+        LastAttacker = hit.Source;
+        QueueRedraw();
+        ReactToHit(finalHit);
+        Damaged?.Invoke(this, finalHit);
+        if (IsAlive)
+        {
+            return;
+        }
+
+        Died?.Invoke(this, finalHit);
+        QueueFree();
+    }
+
+    public bool CanBeExecuted(float healthThreshold)
+    {
+        return IsAlive && !ResistsControl && HealthRatio <= healthThreshold;
+    }
+
+    public void Execute(Player source, Element element)
+    {
+        TakeDamage(new DamageHit(Health, true, Vector2.Zero, source, element));
+    }
+
+    public void Drag(Vector2 destination, float speed)
+    {
+        if (ResistsControl)
+        {
+            return;
+        }
+
+        var offset = destination - Center;
+        _knockback = offset.Normalized() * Mathf.Min(speed, offset.Length() * KnockbackDecay);
+    }
+
+    public override void _Draw()
+    {
+        var shadowRadius = _halfSize * 0.8f;
+        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
+        DrawCircle(Vector2.Zero, shadowRadius, new Color(0f, 0f, 0f, 0.4f));
+        if (IsElite)
+        {
+            DrawArc(Vector2.Zero, shadowRadius + 5f, 0f, Mathf.Tau, 28, EliteTint, 3f);
+        }
+
+        DrawSetTransform(Vector2.Zero);
+        if (!ShowsHealthBar || Health >= MaximumHealth)
+        {
+            return;
+        }
+
+        var barWidth = shadowRadius * 2f;
+        var barPosition = new Vector2(-shadowRadius, _bodyRestPosition.Y * 2f - 10f);
+        DrawRect(new Rect2(barPosition, new Vector2(barWidth, 5f)), new Color(0f, 0f, 0f, 0.7f));
+        DrawRect(
+            new Rect2(barPosition, new Vector2(barWidth * Mathf.Max(0f, HealthRatio), 5f)),
+            new Color(0.95f, 0.25f, 0.25f));
+    }
+
+    protected virtual float LimitDamage(float amount) => amount;
+
+    protected virtual void LoseHealth(float amount)
+    {
+        Health -= amount;
+    }
+
+    protected void Pursue(Player target, EnemySteering steering, float elapsedSeconds)
+    {
+        _attackCooldown = Mathf.Max(0f, _attackCooldown - elapsedSeconds);
+        _knockback = _knockback.Lerp(Vector2.Zero, Mathf.Min(1f, KnockbackDecay * elapsedSeconds));
+        Velocity = (CalculatePursuit(target, steering) + steering.Separation) * Status.SpeedMultiplier + _knockback;
+        if (Definition.Speed > 0f)
+        {
+            MoveAndSlide();
+        }
+
+        TryAttack(target, steering.HasClearPath);
+    }
+
+    protected void UpdateAppearance(Player target, float elapsedSeconds)
+    {
+        _hopTime += elapsedSeconds * HopSpeed * Status.SpeedMultiplier;
+        _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
+        var hopHeight = Definition.Speed > 0f ? HopHeight : 0f;
+        _body.Position = _bodyRestPosition + Vector2.Up * Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight;
+        _body.Modulate = _flashTimeLeft > 0f ? HitTint : _baseTint * GetStatusTint();
+        _body.FlipH = target.GlobalPosition.X < GlobalPosition.X;
+    }
+
+    private Color GetStatusTint()
+    {
+        if (Status.IsFrozen)
+        {
+            return FrozenTint;
+        }
+
+        if (Status.IsStunned)
+        {
+            return StunnedTint;
+        }
+
+        if (Status.IsBleeding)
+        {
+            return BleedingTint;
+        }
+
+        if (Status.IsCursed)
+        {
+            return CursedTint;
+        }
+
+        if (Status.IsPoisoned)
+        {
+            return PoisonedTint;
+        }
+
+        if (Status.IsBurning)
+        {
+            return LastAttacker!.Character.GetPalette(Element.Fire).BodyTint;
+        }
+
+        return Status.IsChilled ? ChilledTint : Colors.White;
+    }
+
+    private void TakePeriodicDamage(float amount, Element element)
+    {
+        if (LastAttacker is null)
+        {
+            return;
+        }
+
+        TakeDamage(new DamageHit(amount, false, Vector2.Zero, LastAttacker, element, true));
+    }
+
+    private void ReactToHit(DamageHit hit)
+    {
+        if (hit.IsPeriodic)
+        {
+            return;
+        }
+
+        _flashTimeLeft = FlashDuration;
+        _knockback = hit.Direction * KnockbackSpeed * Definition.KnockbackFactor / _scaleMultiplier;
+    }
+
+    private void ConfigureBody()
+    {
+        var visualScale = Definition.Scale * _scaleMultiplier;
+        var texture = GD.Load<Texture2D>(Definition.TexturePath);
+        _halfSize = texture.GetHeight() / 2f * visualScale;
+        _body = GetNode<Sprite2D>("Body");
+        _body.Texture = texture;
+        _body.Scale = Vector2.One * visualScale;
+        _body.Modulate = _baseTint;
+        _bodyRestPosition = Vector2.Up * _halfSize * 0.85f;
+        _body.Position = _bodyRestPosition;
+
+        HurtRadius = _halfSize * 0.85f;
+        var hurtShape = GetNode<CollisionShape2D>("Hurtbox/Shape");
+        hurtShape.Shape = new CircleShape2D { Radius = HurtRadius };
+        hurtShape.Position = _bodyRestPosition * 0.8f;
+    }
+
+    private float GetAttackReach()
+    {
+        return Definition.IsRanged ? Definition.AttackRange : Definition.AttackRange * _scaleMultiplier;
+    }
+
+    private Vector2 CalculatePursuit(Player target, EnemySteering steering)
+    {
+        var isWithinReach = GlobalPosition.DistanceTo(target.GlobalPosition) < GetAttackReach() * 0.8f;
+        if (isWithinReach && steering.HasClearPath)
+        {
+            return Vector2.Zero;
+        }
+
+        return steering.PursuitDirection * Definition.Speed;
+    }
+
+    private void TryAttack(Player target, bool hasClearPath)
+    {
+        if (_attackCooldown > 0f || _damage <= 0f || Status.IsImmobilized)
+        {
+            return;
+        }
+
+        var isOutOfReach = GlobalPosition.DistanceTo(target.GlobalPosition) > GetAttackReach();
+        if (isOutOfReach || (Definition.IsRanged && !hasClearPath))
+        {
+            return;
+        }
+
+        _attackCooldown = Definition.AttackInterval;
+        if (Definition.IsRanged)
+        {
+            ShotFired?.Invoke(this, Center.DirectionTo(target.GlobalPosition));
+            return;
+        }
+
+        target.TakeDamage(_damage, Definition.SlowOnHit);
+    }
+}

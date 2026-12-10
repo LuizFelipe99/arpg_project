@@ -1,0 +1,49 @@
+using ArpgBase.Combat;
+using ArpgBase.Items;
+
+namespace ArpgBase.Players;
+
+public enum CharacterAttribute
+{
+    Strength,
+    Dexterity,
+    Intelligence,
+    Energy,
+    Vitality
+}
+
+public sealed record AttributeEffect(StatType Stat, float ValuePerPoint);
+
+public sealed record AttributeDefinition(
+    CharacterAttribute Attribute,
+    StatType Stat,
+    string Name,
+    string Description,
+    IReadOnlyList<AttributeEffect> Effects);
+
+public sealed record CharacterClass(
+    string Id,
+    string Name,
+    string Description,
+    CharacterAttribute PrimaryAttribute,
+    float DamagePerPrimaryPoint,
+    IReadOnlyDictionary<CharacterAttribute, int> StartingAttributes,
+    float BaseDamage,
+    float DamagePerLevel,
+    float AttacksPerSecond,
+    float CriticalChance,
+    float CriticalDamage,
+    float BaseHealth,
+    float HealthPerLevel,
+    float BaseMana,
+    float ManaPerLevel,
+    float ManaRegeneration,
+    float MoveSpeed,
+    int ProjectileCount,
+    Element DefaultElement,
+    float AttackRange,
+    string StartingItemId,
+    string TitleSkinId)
+{
+    public bool IsMelee => AttackRange > 0f;
+}

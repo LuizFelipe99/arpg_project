@@ -1,0 +1,121 @@
+using ArpgBase.Core;
+using ArpgBase.Items;
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class ItemTooltip : HBoxContainer
+{
+    private const int MaximumCardCount = 3;
+    private const float WindowDistance = 10f;
+    private const float ScreenMargin = 8f;
+
+    private readonly List<TooltipCard> _cards = [];
+
+    private Character _character = null!;
+    private GameCatalog _catalog = null!;
+    private ItemDescriber _describer = null!;
+    private ItemSlotButton? _trackedSlot;
+    private ItemInstance? _displayedItem;
+
+    public bool IsComparisonEnabled { get; set; } = true;
+
+    public void Initialize(Character character, GameCatalog catalog)
+    {
+        _character = character;
+        _catalog = catalog;
+        _describer = new ItemDescriber(catalog);
+        for (var cardIndex = 0; cardIndex < MaximumCardCount; cardIndex++)
+        {
+            var card = new TooltipCard();
+            _cards.Add(card);
+            AddChild(card);
+        }
+    }
+
+    public void Track(ItemSlotButton slot)
+    {
+        _trackedSlot = slot;
+        _displayedItem = null;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_trackedSlot is not { Item: { } item } slot || !slot.IsVisibleInTree() || !slot.IsHovered())
+        {
+            Visible = false;
+            _displayedItem = null;
+            return;
+        }
+
+        if (item != _displayedItem)
+        {
+            DisplayItem(item);
+            return;
+        }
+
+        PlaceBeside(slot);
+    }
+
+    private void DisplayItem(ItemInstance item)
+    {
+        var isEquipped = _character.Equipment.Values.Contains(item);
+        var isComparable = IsComparisonEnabled && !isEquipped && _character.CanUse(item);
+        var replacedItems = isComparable ? _character.FindReplacedItems(item) : [];
+        var difference = replacedItems.Count > 0 ? _describer.DescribeDifference(item, replacedItems) : string.Empty;
+        _displayedItem = item;
+        _cards[^1].Display(
+            isEquipped ? "EQUIPADO" : string.Empty, _describer.Describe(item) + difference, GetRarityColor(item));
+        for (var cardIndex = 0; cardIndex < MaximumCardCount - 1; cardIndex++)
+        {
+            DisplayReplacedItem(_cards[cardIndex], replacedItems.ElementAtOrDefault(cardIndex));
+        }
+
+        Visible = true;
+        Modulate = Colors.Transparent;
+        ResetSize();
+    }
+
+    private void DisplayReplacedItem(TooltipCard card, ItemInstance? replacedItem)
+    {
+        card.Visible = replacedItem is not null;
+        if (replacedItem is null)
+        {
+            return;
+        }
+
+        card.Display("EQUIPADO AGORA", _describer.Describe(replacedItem), GetRarityColor(replacedItem));
+    }
+
+    private Color GetRarityColor(ItemInstance item)
+    {
+        return Color.FromHtml(_catalog.GetRarity(item.RarityId).ColorHex);
+    }
+
+    private static Control FindWindow(Control slot)
+    {
+        var ancestor = slot.GetParentControl();
+        while (ancestor is not null and not PanelContainer)
+        {
+            ancestor = ancestor.GetParentControl();
+        }
+
+        return ancestor ?? slot;
+    }
+
+    private void PlaceBeside(ItemSlotButton slot)
+    {
+        ResetSize();
+        var slotArea = slot.GetGlobalRect();
+        var windowArea = FindWindow(slot).GetGlobalRect();
+        var screenSize = GetViewportRect().Size;
+        var leftPosition = windowArea.Position.X - Size.X - WindowDistance;
+        var horizontalPosition = leftPosition >= ScreenMargin ? leftPosition : windowArea.End.X + WindowDistance;
+        var lowestPosition = Mathf.Max(ScreenMargin, screenSize.Y - Size.Y - ScreenMargin);
+        GlobalPosition = new Vector2(
+            Mathf.Min(horizontalPosition, screenSize.X - Size.X - ScreenMargin),
+            Mathf.Clamp(slotArea.Position.Y, ScreenMargin, lowestPosition));
+        Modulate = Colors.White;
+    }
+}

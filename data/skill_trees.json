@@ -1,0 +1,290 @@
+[
+  {
+    "id": "pyromancer",
+    "classId": "arcanist",
+    "name": "Piromante",
+    "description": "Fogo em área e queimadura constante",
+    "nodes": [
+      {
+        "id": "fireball",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "burning_ground",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "fireball"
+      },
+      {
+        "id": "ember_heart",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "fireball"
+      },
+      {
+        "id": "flame_mantle",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "burning_ground"
+      },
+      {
+        "id": "meteor_rain",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "fireball"
+      },
+      {
+        "id": "combustion",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "ember_heart"
+      },
+      {
+        "id": "dragon_breath",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 18,
+        "requiredNodeId": "meteor_rain"
+      },
+      {
+        "id": "ash_skin",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 12,
+        "requiredNodeId": "combustion"
+      },
+      {
+        "id": "dying_sun",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "dragon_breath"
+      }
+    ],
+    "element": "Fire"
+  },
+  {
+    "id": "stormcaller",
+    "classId": "arcanist",
+    "name": "Tempestário",
+    "description": "Gelo que controla, raio que executa",
+    "nodes": [
+      {
+        "id": "ice_lance",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "chain_lightning",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "ice_lance"
+      },
+      {
+        "id": "cold_blood",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "ice_lance"
+      },
+      {
+        "id": "frost_nova",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "chain_lightning"
+      },
+      {
+        "id": "blizzard",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "ice_lance"
+      },
+      {
+        "id": "shatter",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "cold_blood"
+      },
+      {
+        "id": "wrath_of_heaven",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 18,
+        "requiredNodeId": "blizzard"
+      },
+      {
+        "id": "storm_mind",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 12,
+        "requiredNodeId": "shatter"
+      },
+      {
+        "id": "storm_orb",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "wrath_of_heaven"
+      }
+    ],
+    "element": "Ice"
+  },
+  {
+    "id": "berserker",
+    "classId": "viking",
+    "name": "Fúria do Norte",
+    "description": "Dano alto, salto e sangramento",
+    "nodes": [
+      {
+        "id": "cleave",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "leap_slam",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "cleave"
+      },
+      {
+        "id": "blood_thirst",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "cleave"
+      },
+      {
+        "id": "whirlwind",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "leap_slam"
+      },
+      {
+        "id": "axe_storm",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "cleave"
+      },
+      {
+        "id": "killer_instinct",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "blood_thirst"
+      },
+      {
+        "id": "ground_rupture",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 18,
+        "requiredNodeId": "axe_storm"
+      },
+      {
+        "id": "battle_frenzy",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 12,
+        "requiredNodeId": "killer_instinct"
+      },
+      {
+        "id": "ragnarok",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "ground_rupture"
+      }
+    ],
+    "element": "Physical"
+  },
+  {
+    "id": "guardian",
+    "classId": "viking",
+    "name": "Muralha de Ferro",
+    "description": "Escudo, atordoamento e resistência",
+    "nodes": [
+      {
+        "id": "shield_bash",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "shield_throw",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "shield_bash"
+      },
+      {
+        "id": "bear_hide",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "shield_bash"
+      },
+      {
+        "id": "war_cry",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "shield_throw"
+      },
+      {
+        "id": "shield_wall",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "shield_bash"
+      },
+      {
+        "id": "steady_defense",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "bear_hide"
+      },
+      {
+        "id": "ancestor_judgement",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 18,
+        "requiredNodeId": "shield_wall"
+      },
+      {
+        "id": "endurance",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 12,
+        "requiredNodeId": "steady_defense"
+      },
+      {
+        "id": "ancestral_totem",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "ancestor_judgement"
+      }
+    ],
+    "element": "Physical"
+  }
+]

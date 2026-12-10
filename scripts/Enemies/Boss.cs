@@ -1,0 +1,160 @@
+using ArpgBase.Combat;
+using ArpgBase.Enemies.BossActions;
+using ArpgBase.Enemies.BossPatterns;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Enemies;
+
+public partial class Boss : Enemy
+{
+    public const int FinalPhase = 3;
+
+    private const float VulnerableDamageMultiplier = 1.5f;
+
+    private static readonly Dictionary<BossPatternKind, IBossPattern> Patterns = new()
+    {
+        [BossPatternKind.Ember] = new EmberPattern(),
+        [BossPatternKind.Tide] = new TidePattern(),
+        [BossPatternKind.Winter] = new WinterPattern()
+    };
+
+    private readonly Queue<IBossAction> _plannedActions = [];
+
+    private IBossAction? _currentAction;
+    private Func<Vector2, Enemy> _spawnMinion = null!;
+    private int _rotationIndex;
+
+    public event Action<string>? Announced;
+
+    public BossDefinition Traits { get; private set; } = null!;
+    public HazardField Hazards { get; private set; } = null!;
+    public ZoneLayout Layout { get; private set; } = null!;
+    public Random Random { get; private set; } = null!;
+    public Color SignatureColor { get; private set; }
+    public int Phase { get; private set; } = 1;
+    public bool IsShielded { get; set; }
+    public bool IsVulnerable { get; set; }
+
+    protected override bool ResistsControl => true;
+    protected override bool ShowsHealthBar => false;
+    protected override float HealthGrowthPerLevel => 0.22f;
+    protected override float HealthMultiplier => Difficulty.BossHealthMultiplier;
+    protected override Color HitTint => new(1.35f, 1.3f, 1.3f);
+
+    private float NextPhaseThreshold => Phase >= FinalPhase ? 0f : 1f - Phase / (float)FinalPhase;
+
+    public void Prepare(
+        BossDefinition traits,
+        HazardField hazards,
+        ZoneLayout layout,
+        Func<Vector2, Enemy> spawnMinion,
+        Random random)
+    {
+        Traits = traits;
+        SignatureColor = Color.FromHtml(traits.ColorHex);
+        Hazards = hazards;
+        Layout = layout;
+        Random = random;
+        _spawnMinion = spawnMinion;
+    }
+
+    public override void Advance(Player target, EnemySteering steering, float elapsedSeconds)
+    {
+        _currentAction ??= SelectNextAction();
+        if (_currentAction.Advance(this, target, elapsedSeconds))
+        {
+            _currentAction = null;
+        }
+
+        UpdateAppearance(target, elapsedSeconds);
+        QueueRedraw();
+    }
+
+    public void Chase(Player target, float elapsedSeconds)
+    {
+        var pursuitDirection = GlobalPosition.DirectionTo(target.GlobalPosition);
+        Pursue(target, new EnemySteering(pursuitDirection, Vector2.Zero, true), elapsedSeconds);
+    }
+
+    public void PlanAction(IBossAction action)
+    {
+        _plannedActions.Enqueue(action);
+    }
+
+    public KinematicCollision2D? Move(Vector2 velocity)
+    {
+        Velocity = velocity * Status.SpeedMultiplier;
+        MoveAndSlide();
+        return GetSlideCollisionCount() > 0 ? GetLastSlideCollision() : null;
+    }
+
+    public List<Enemy> SummonMinions()
+    {
+        return Layout.CrystalCells
+            .Take(Traits.MinionCount)
+            .Select(cell => _spawnMinion(ZoneLayout.ToPosition(cell)))
+            .ToList();
+    }
+
+    public void Announce(string message)
+    {
+        Announced?.Invoke(message);
+    }
+
+    public override void _Draw()
+    {
+        base._Draw();
+        if (!IsShielded)
+        {
+            return;
+        }
+
+        var shieldCenter = Center - GlobalPosition;
+        DrawCircle(shieldCenter, HurtRadius * 1.25f, new Color(SignatureColor, 0.22f));
+        DrawArc(shieldCenter, HurtRadius * 1.25f, 0f, Mathf.Tau, 48, SignatureColor, 5f);
+    }
+
+    protected override float LimitDamage(float amount)
+    {
+        if (IsShielded)
+        {
+            return 0f;
+        }
+
+        var damage = IsVulnerable ? amount * VulnerableDamageMultiplier : amount;
+        var healthAboveThreshold = Health - MaximumHealth * NextPhaseThreshold;
+        return Phase >= FinalPhase ? damage : Mathf.Clamp(damage, 0f, Mathf.Max(0f, healthAboveThreshold));
+    }
+
+    private IBossAction SelectNextAction()
+    {
+        if (_plannedActions.TryDequeue(out var plannedAction))
+        {
+            return plannedAction;
+        }
+
+        if (Phase < FinalPhase && HealthRatio <= NextPhaseThreshold + 0.001f)
+        {
+            return StartNextPhase();
+        }
+
+        _rotationIndex++;
+        if (_rotationIndex % 2 == 1)
+        {
+            return new PursueAction(Phase);
+        }
+
+        var attacks = Patterns[Traits.Pattern].CreateAttacks(Phase);
+        return attacks[_rotationIndex / 2 % attacks.Count];
+    }
+
+    private IBossAction StartNextPhase()
+    {
+        Phase++;
+        _rotationIndex = 0;
+        IsVulnerable = false;
+        return Patterns[Traits.Pattern].CreatePhaseOpening(Phase);
+    }
+}

@@ -1,0 +1,87 @@
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public readonly record struct RankButtonState(
+    int Rank,
+    int MaximumRank,
+    bool IsUnlocked,
+    string Badge,
+    string IconPath,
+    Color AccentColor);
+
+public partial class RankButton : Button
+{
+    private const int LabelFontSize = 12;
+
+    private static readonly Color LockedColor = new(0.27f, 0.25f, 0.33f);
+    private static readonly Color LockedTint = new(0.3f, 0.3f, 0.34f);
+    private static readonly Color BackgroundColor = new(0.09f, 0.08f, 0.12f);
+    private static readonly Color BadgeColor = new(1f, 0.85f, 0.4f);
+
+    private int _cornerRadius;
+    private Label _rankLabel = null!;
+    private Label _badgeLabel = null!;
+
+    public void Initialize(float size, bool isRound)
+    {
+        _cornerRadius = isRound ? (int)(size / 2f) : 8;
+        CustomMinimumSize = Vector2.One * size;
+        Size = CustomMinimumSize;
+        FocusMode = FocusModeEnum.None;
+        ExpandIcon = true;
+        IconAlignment = HorizontalAlignment.Center;
+        TextureFilter = TextureFilterEnum.LinearWithMipmaps;
+        _rankLabel = AddLabel(HorizontalAlignment.Right, VerticalAlignment.Bottom, Colors.White);
+        _badgeLabel = AddLabel(HorizontalAlignment.Left, VerticalAlignment.Top, BadgeColor);
+    }
+
+    public void Refresh(RankButtonState state)
+    {
+        var borderColor = state.Rank > 0
+            ? state.AccentColor
+            : state.IsUnlocked ? state.AccentColor.Darkened(0.5f) : LockedColor;
+        Icon = GD.Load<Texture2D>(state.IconPath);
+        _rankLabel.Text = $"{state.Rank}/{state.MaximumRank}";
+        _badgeLabel.Text = state.Badge;
+        ApplyIconColor(state.IsUnlocked ? Colors.White : LockedTint);
+        foreach (var styleName in new[] { "normal", "hover", "pressed" })
+        {
+            AddThemeStyleboxOverride(styleName, CreateStyle(borderColor, state.Rank >= state.MaximumRank ? 4 : 2));
+        }
+    }
+
+    private Label AddLabel(HorizontalAlignment horizontal, VerticalAlignment vertical, Color color)
+    {
+        var label = new Label
+        {
+            HorizontalAlignment = horizontal,
+            VerticalAlignment = vertical,
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        label.AddThemeFontSizeOverride("font_size", LabelFontSize);
+        label.AddThemeConstantOverride("outline_size", 6);
+        label.AddThemeColorOverride("font_color", color);
+        label.AddThemeColorOverride("font_outline_color", Colors.Black);
+        AddChild(label);
+        label.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect, margin: 1);
+        return label;
+    }
+
+    private StyleBoxFlat CreateStyle(Color borderColor, int borderWidth)
+    {
+        var style = new StyleBoxFlat { BgColor = BackgroundColor, BorderColor = borderColor };
+        style.SetBorderWidthAll(borderWidth);
+        style.SetCornerRadiusAll(_cornerRadius);
+        style.SetContentMarginAll(_cornerRadius > 8 ? 12f : 4f);
+        return style;
+    }
+
+    private void ApplyIconColor(Color color)
+    {
+        AddThemeColorOverride("icon_normal_color", color);
+        AddThemeColorOverride("icon_hover_color", color.Lightened(0.15f));
+        AddThemeColorOverride("icon_pressed_color", color);
+        AddThemeColorOverride("icon_hover_pressed_color", color);
+    }
+}

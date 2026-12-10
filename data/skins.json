@@ -1,0 +1,94 @@
+[
+  {
+    "id": "archmage",
+    "name": "Arquimago Rubro",
+    "bodyTexturePath": "res://assets/skins/archmage/body.png",
+    "bodyScale": 0.3,
+    "bodyHeight": 37,
+    "idleFrameCount": 8,
+    "idleFramesPerSecond": 6,
+    "walkFrameCount": 8,
+    "walkFramesPerSecond": 13,
+    "bobHeight": 0,
+    "handHeight": 24,
+    "weaponFolder": "res://assets/skins/archmage",
+    "weaponScale": 0.42,
+    "brightness": 0.8,
+    "isSmooth": true,
+    "skillFolder": "res://assets/skins/archmage/skills",
+    "elementColors": {
+      "Fire": {
+        "edgeColorHex": "040806",
+        "colorHex": "35e05a",
+        "coreColorHex": "d2ffa0"
+      }
+    },
+    "classId": "arcanist"
+  },
+  {
+    "id": "classic",
+    "name": "Aprendiz Clássico",
+    "bodyTexturePath": "res://assets/sprites/hero.png",
+    "bodyScale": 3,
+    "bodyHeight": 22,
+    "idleFrameCount": 1,
+    "idleFramesPerSecond": 0,
+    "walkFrameCount": 1,
+    "walkFramesPerSecond": 0,
+    "bobHeight": 4,
+    "handHeight": 16,
+    "weaponFolder": "res://assets/sprites",
+    "weaponScale": 2.5,
+    "brightness": 1,
+    "isSmooth": false,
+    "skillFolder": null,
+    "elementColors": {},
+    "classId": "arcanist"
+  },
+  {
+    "id": "viking_raider",
+    "name": "Saqueador",
+    "bodyTexturePath": "res://assets/skins/viking_raider/body.png",
+    "bodyScale": 0.31,
+    "bodyHeight": 38,
+    "idleFrameCount": 8,
+    "idleFramesPerSecond": 6,
+    "walkFrameCount": 8,
+    "walkFramesPerSecond": 13,
+    "bobHeight": 0,
+    "handHeight": 24,
+    "weaponFolder": "res://assets/skins/viking_weapons",
+    "weaponScale": 0.46,
+    "brightness": 0.85,
+    "isSmooth": true,
+    "skillFolder": null,
+    "elementColors": {},
+    "classId": "viking"
+  },
+  {
+    "id": "viking_frost",
+    "name": "Filho da Geada",
+    "bodyTexturePath": "res://assets/skins/viking_frost/body.png",
+    "bodyScale": 0.31,
+    "bodyHeight": 38,
+    "idleFrameCount": 8,
+    "idleFramesPerSecond": 6,
+    "walkFrameCount": 8,
+    "walkFramesPerSecond": 13,
+    "bobHeight": 0,
+    "handHeight": 24,
+    "weaponFolder": "res://assets/skins/viking_weapons",
+    "weaponScale": 0.46,
+    "brightness": 0.85,
+    "isSmooth": true,
+    "skillFolder": null,
+    "elementColors": {
+      "Physical": {
+        "edgeColorHex": "1c4a78",
+        "colorHex": "9fdcff",
+        "coreColorHex": "ffffff"
+      }
+    },
+    "classId": "viking"
+  }
+]

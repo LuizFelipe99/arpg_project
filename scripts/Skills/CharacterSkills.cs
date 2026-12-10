@@ -1,0 +1,125 @@
+using ArpgBase.Core;
+using ArpgBase.Persistence;
+using ArpgBase.Players;
+
+namespace ArpgBase.Skills;
+
+public sealed class CharacterSkills
+{
+    private readonly GameCatalog _catalog;
+    private readonly Func<int> _readLevel;
+
+    public CharacterSkills(
+        GameCatalog catalog,
+        CharacterClass characterClass,
+        CharacterSave save,
+        Func<int> readLevel)
+    {
+        _catalog = catalog;
+        _readLevel = readLevel;
+        Trees = catalog.SkillTrees.Where(tree => tree.ClassId == characterClass.Id).ToList();
+        Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
+        Augments = new AugmentBook(catalog.Augments, catalog.AugmentTiers, save.AugmentRanks, save.Level);
+        Loadout = new SkillLoadout(save.SkillSlots);
+    }
+
+    public event Action? Changed;
+
+    public IReadOnlyList<SkillTreeDefinition> Trees { get; }
+    public SkillBook Book { get; }
+    public AugmentBook Augments { get; }
+    public SkillLoadout Loadout { get; }
+    public int AvailableSkillPoints => Book.CountAvailablePoints(_readLevel());
+    public int AvailableAugmentPoints => Augments.CountAvailablePoints(_readLevel());
+
+    public bool CanInvestSkillPoint()
+    {
+        return AvailableSkillPoints > 0 && Trees.SelectMany(tree => tree.Nodes).Any(HasRoom);
+    }
+
+    public bool CanInvestAugmentPoint()
+    {
+        return AvailableAugmentPoints > 0
+            && _catalog.Skills.Where(skill => IsLearned(skill.Id)).Any(HasAugmentRoom);
+    }
+
+    public bool HasAugmentRoom(SkillDefinition skill)
+    {
+        var activePath = Augments.FindActivePath(skill);
+        return Augments.FindBySkill(skill)
+            .Where(augment => augment.Transformation is null || activePath is null)
+            .Any(augment => Augments.HasRoom(augment, _readLevel()));
+    }
+
+    public bool IsLearned(string nodeId) => Book.GetRank(nodeId) > 0;
+
+    public bool IsUnlocked(SkillTreeNode node) => Book.IsUnlocked(node, _readLevel());
+
+    private bool HasRoom(SkillTreeNode node)
+    {
+        return IsUnlocked(node) && Book.GetRank(node.Id) < SkillBook.GetRankLimit(_readLevel());
+    }
+
+    public SkillProfile? FindInSlot(int slotIndex)
+    {
+        return Loadout.SkillIds[slotIndex] is { } skillId && IsLearned(skillId)
+            ? CreateProfile(_catalog.GetSkill(skillId))
+            : null;
+    }
+
+    public SkillProfile CreateProfile(SkillDefinition skill, int additionalRanks = 0)
+    {
+        var rank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
+        var transformation = Augments.FindActivePath(skill)?.Transformation;
+        return SkillProfile.Create(skill, rank, Augments.SumModifiers(skill), transformation);
+    }
+
+    public void Invest(SkillTreeNode node, int points)
+    {
+        if (!Book.TryInvest(node, points, _readLevel()))
+        {
+            return;
+        }
+
+        if (_catalog.FindSkill(node.Id) is not null)
+        {
+            Loadout.AssignToFreeSlot(node.Id, IsLearned);
+        }
+
+        Changed?.Invoke();
+    }
+
+    public void Invest(AugmentDefinition augment)
+    {
+        if (!IsLearned(augment.SkillId) || !Augments.TryInvest(augment, _readLevel()))
+        {
+            return;
+        }
+
+        Changed?.Invoke();
+    }
+
+    public void Assign(int slotIndex, SkillDefinition skill)
+    {
+        if (!IsLearned(skill.Id))
+        {
+            return;
+        }
+
+        Loadout.Assign(slotIndex, skill.Id);
+        Changed?.Invoke();
+    }
+
+    public void Reset()
+    {
+        Book.Reset();
+        Augments.Reset();
+        Changed?.Invoke();
+    }
+
+    public void ResetAugments(SkillDefinition skill)
+    {
+        Augments.Reset(skill);
+        Changed?.Invoke();
+    }
+}

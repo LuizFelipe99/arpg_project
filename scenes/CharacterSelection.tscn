@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Interface/CharacterSelection.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/window.png" id="2"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/maps/world.png" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("2")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[node name="CharacterSelection" type="Control" node_paths=PackedStringArray("_characterList", "_classRow", "_classDescriptionLabel", "_nameField", "_createButton", "_statusLabel")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("3")
+script = ExtResource("1")
+_characterList = NodePath("Center/Columns/CharactersPanel/Content/Scroll/CharacterList")
+_classRow = NodePath("Center/Columns/CreationPanel/Content/ClassRow")
+_classDescriptionLabel = NodePath("Center/Columns/CreationPanel/Content/ClassDescriptionLabel")
+_nameField = NodePath("Center/Columns/CreationPanel/Content/NameField")
+_createButton = NodePath("Center/Columns/CreationPanel/Content/CreateButton")
+_statusLabel = NodePath("Center/Columns/CreationPanel/Content/StatusLabel")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.34, 0.31, 0.4, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Columns" type="HBoxContainer" parent="Center"]
+theme_override_constants/separation = 18
+
+[node name="CharactersPanel" type="PanelContainer" parent="Center/Columns"]
+custom_minimum_size = Vector2(600, 560)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Content" type="VBoxContainer" parent="Center/Columns/CharactersPanel"]
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Center/Columns/CharactersPanel/Content"]
+theme_type_variation = &"WindowTitle"
+text = "Seus personagens"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Columns/CharactersPanel/Content"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CharacterList" type="VBoxContainer" parent="Center/Columns/CharactersPanel/Content/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CreationPanel" type="PanelContainer" parent="Center/Columns"]
+custom_minimum_size = Vector2(450, 560)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Content" type="VBoxContainer" parent="Center/Columns/CreationPanel"]
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Center/Columns/CreationPanel/Content"]
+theme_type_variation = &"WindowTitle"
+text = "Novo personagem"
+horizontal_alignment = 1
+
+[node name="ClassRow" type="HBoxContainer" parent="Center/Columns/CreationPanel/Content"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ClassDescriptionLabel" type="Label" parent="Center/Columns/CreationPanel/Content"]
+custom_minimum_size = Vector2(400, 48)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NameField" type="LineEdit" parent="Center/Columns/CreationPanel/Content"]
+custom_minimum_size = Vector2(0, 42)
+placeholder_text = "Nome do personagem"
+alignment = 1
+max_length = 16
+
+[node name="CreateButton" type="Button" parent="Center/Columns/CreationPanel/Content"]
+custom_minimum_size = Vector2(0, 46)
+theme_override_font_sizes/font_size = 18
+text = "Criar e jogar"
+
+[node name="StatusLabel" type="Label" parent="Center/Columns/CreationPanel/Content"]
+modulate = Color(1, 0.85, 0.4, 1)
+horizontal_alignment = 1
+

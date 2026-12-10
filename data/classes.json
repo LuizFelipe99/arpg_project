@@ -1,0 +1,62 @@
+[
+  {
+    "id": "arcanist",
+    "name": "Arcanista",
+    "description": "Ataca de longe com magias de fogo, gelo e raio.",
+    "primaryAttribute": "Intelligence",
+    "damagePerPrimaryPoint": 0.004,
+    "startingAttributes": {
+      "Strength": 4,
+      "Dexterity": 6,
+      "Intelligence": 12,
+      "Energy": 10,
+      "Vitality": 8
+    },
+    "baseDamage": 9.5,
+    "damagePerLevel": 2,
+    "attacksPerSecond": 3.95,
+    "criticalChance": 0.043,
+    "criticalDamage": 1.98,
+    "baseHealth": 70,
+    "healthPerLevel": 12,
+    "baseMana": 25,
+    "manaPerLevel": 5,
+    "manaRegeneration": 2.8,
+    "moveSpeed": 250,
+    "projectileCount": 1,
+    "defaultElement": "Arcane",
+    "attackRange": 0,
+    "startingItemId": "fire_wand",
+    "titleSkinId": "archmage"
+  },
+  {
+    "id": "viking",
+    "name": "Viking",
+    "description": "Luta corpo a corpo. Resiste na linha de frente ou se entrega à fúria.",
+    "primaryAttribute": "Strength",
+    "damagePerPrimaryPoint": 0.006,
+    "startingAttributes": {
+      "Strength": 12,
+      "Dexterity": 7,
+      "Intelligence": 3,
+      "Energy": 8,
+      "Vitality": 12
+    },
+    "baseDamage": 15,
+    "damagePerLevel": 2.8,
+    "attacksPerSecond": 2,
+    "criticalChance": 0.05,
+    "criticalDamage": 1.95,
+    "baseHealth": 100,
+    "healthPerLevel": 17,
+    "baseMana": 25,
+    "manaPerLevel": 5,
+    "manaRegeneration": 2.8,
+    "moveSpeed": 255,
+    "projectileCount": 1,
+    "defaultElement": "Physical",
+    "attackRange": 112,
+    "startingItemId": "iron_axe",
+    "titleSkinId": "viking_raider"
+  }
+]

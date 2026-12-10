@@ -1,0 +1,287 @@
+using ArpgBase.Core;
+using ArpgBase.Enemies;
+using ArpgBase.Items;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class Hud : CanvasLayer
+{
+    private const double AnnouncementSeconds = 1.8;
+    private const double TransitionSeconds = 0.25;
+    private const float DamageFlashOpacity = 0.28f;
+
+    private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
+
+    [Export] private ProgressBar _healthBar = null!;
+    [Export] private Label _healthLabel = null!;
+    [Export] private ProgressBar _manaBar = null!;
+    [Export] private Label _manaLabel = null!;
+    [Export] private ProgressBar _experienceBar = null!;
+    [Export] private Label _levelLabel = null!;
+    [Export] private Label _zoneLabel = null!;
+    [Export] private Label _announcementLabel = null!;
+    [Export] private ColorRect _damageFlash = null!;
+    [Export] private ColorRect _transitionCover = null!;
+    [Export] private ActionBar _actionBar = null!;
+    [Export] private InventoryPanel _inventoryPanel = null!;
+    [Export] private ForgePanel _forgePanel = null!;
+    [Export] private StashPanel _stashPanel = null!;
+    [Export] private RoomPanel _roomPanel = null!;
+    [Export] private ItemTooltip _itemTooltip = null!;
+    [Export] private CharacterPanel _characterPanel = null!;
+    [Export] private WorldMapPanel _worldMapPanel = null!;
+    [Export] private SkillTreePanel _skillTreePanel = null!;
+    [Export] private AugmentPanel _augmentPanel = null!;
+    [Export] private SkillTooltip _skillTooltip = null!;
+    [Export] private Label _pointsHintLabel = null!;
+    [Export] private MinimapView _minimap = null!;
+    [Export] private MinimapView _areaMap = null!;
+    [Export] private BossBar _bossBar = null!;
+
+    private Dictionary<string, Control> _windowsByAction = [];
+    private Player _player = null!;
+    private Tween? _announcementTween;
+    private Tween? _damageFlashTween;
+
+    public event Action<ZoneDefinition>? DestinationSelected;
+    public event Action<DifficultyDefinition>? DifficultySelected;
+    public event Action<ItemInstance>? ItemForged;
+    public event Action? CharacterSwitchRequested;
+
+    public void Initialize(Player player, EnemyHorde horde, GameCatalog catalog, HudServices services)
+    {
+        _player = player;
+        _actionBar.Initialize(player, catalog, _skillTooltip);
+        _itemTooltip.Initialize(player.Character, catalog);
+        _forgePanel.Initialize(player.Character, catalog, services.ItemForge, _itemTooltip);
+        _forgePanel.VisibilityChanged += () => _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible;
+        _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
+        _stashPanel.Initialize(player.Character, catalog, services.Stash, _itemTooltip);
+        _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
+        _roomPanel.VisibilityChanged += ArrangeRoom;
+        services.Room.Notified += AnnounceRoomMessage;
+        _inventoryPanel.Initialize(
+            player.Character, catalog, [_forgePanel, _stashPanel, _roomPanel], _itemTooltip);
+        _characterPanel.Initialize(player.Character, catalog);
+        _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
+        _worldMapPanel.Initialize(player.Character, catalog);
+        _worldMapPanel.DestinationSelected += SelectDestination;
+        _worldMapPanel.DifficultySelected += difficulty => DifficultySelected?.Invoke(difficulty);
+        InitializeSkillWindows(player.Character, catalog);
+        _minimap.Initialize(player, horde);
+        _areaMap.Initialize(player, horde);
+        _bossBar.Initialize(horde);
+        _windowsByAction = new Dictionary<string, Control>
+        {
+            ["toggle_inventory"] = _inventoryPanel,
+            ["toggle_character"] = _characterPanel,
+            ["toggle_skills"] = _skillTreePanel,
+            ["toggle_room"] = _roomPanel,
+            ["toggle_map"] = _worldMapPanel,
+            ["toggle_area_map"] = _areaMap
+        };
+        player.Character.Changed += RefreshPointsHint;
+        RefreshPointsHint();
+        player.Damaged += _ => FlashDamage();
+    }
+
+    public void ShowZone(Zone zone)
+    {
+        _minimap.ShowZone(zone);
+        _areaMap.ShowZone(zone);
+        _worldMapPanel.ShowZone(zone.Definition);
+        var difficulty = _player.Character.World.Difficulty;
+        _zoneLabel.Text = $"{difficulty.Name}  •  {DescribeZone(zone.Definition, difficulty)}";
+        Announce(zone.Definition.Name, Colors.White);
+    }
+
+    public void AllowTravel()
+    {
+        _worldMapPanel.IsTravelAllowed = true;
+    }
+
+    public void OpenWorldMap()
+    {
+        _worldMapPanel.Visible = true;
+    }
+
+    public void ForbidTravel()
+    {
+        _worldMapPanel.IsTravelAllowed = false;
+        _worldMapPanel.Visible = false;
+    }
+
+    public void OpenForge()
+    {
+        OpenCounter(_forgePanel);
+    }
+
+    public void OpenStash()
+    {
+        OpenCounter(_stashPanel);
+    }
+
+    public void CloseCounters()
+    {
+        _forgePanel.Visible = false;
+        _stashPanel.Visible = false;
+    }
+
+    public void PlayTransition(Action changeZone)
+    {
+        ForbidTravel();
+        CloseCounters();
+        var transitionTween = CreateTween();
+        transitionTween.TweenProperty(_transitionCover, "modulate:a", 1f, TransitionSeconds);
+        transitionTween.TweenCallback(Callable.From(changeZone));
+        transitionTween.TweenInterval(0.1);
+        transitionTween.TweenProperty(_transitionCover, "modulate:a", 0f, TransitionSeconds);
+    }
+
+    public void Announce(string message, Color color)
+    {
+        _announcementLabel.Text = message;
+        _announcementLabel.Modulate = color;
+        _announcementTween?.Kill();
+        _announcementTween = CreateTween();
+        _announcementTween.TweenInterval(AnnouncementSeconds);
+        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, 0.5);
+    }
+
+    public override void _Process(double delta)
+    {
+        var character = _player.Character;
+        ShowResource(_healthBar, _healthLabel, _player.Vitals.Health, character.Stats.MaximumHealth);
+        ShowResource(_manaBar, _manaLabel, _player.Vitals.Mana, character.Stats.MaximumMana);
+        _experienceBar.MaxValue = character.ExperienceToNextLevel;
+        _experienceBar.Value = character.Experience;
+        _levelLabel.Text = $"{character.Name}  •  Nível {character.Level}";
+    }
+
+    public override void _UnhandledInput(InputEvent inputEvent)
+    {
+        foreach (var (toggleAction, window) in _windowsByAction)
+        {
+            if (inputEvent.IsActionPressed(toggleAction))
+            {
+                window.Visible = !window.Visible;
+                return;
+            }
+        }
+
+        if (!inputEvent.IsActionPressed("close_windows"))
+        {
+            return;
+        }
+
+        CloseCounters();
+        _augmentPanel.Visible = false;
+        foreach (var window in _windowsByAction.Values)
+        {
+            window.Visible = false;
+        }
+    }
+
+    private void InitializeSkillWindows(Character character, GameCatalog catalog)
+    {
+        _skillTreePanel.Initialize(character, catalog, _skillTooltip);
+        _augmentPanel.Initialize(character, catalog, _skillTooltip);
+        _skillTreePanel.AugmentsRequested += skill =>
+        {
+            _skillTreePanel.Visible = false;
+            _augmentPanel.Open(skill);
+        };
+        _skillTreePanel.VisibilityChanged += () => _augmentPanel.Visible &= !_skillTreePanel.Visible;
+        _augmentPanel.BackRequested += () => _skillTreePanel.Visible = true;
+    }
+
+    private void OpenCounter(Control counter)
+    {
+        CloseCounters();
+        _characterPanel.Visible = false;
+        _roomPanel.Visible = false;
+        counter.Visible = true;
+        _inventoryPanel.Visible = true;
+    }
+
+    private void ArrangeRoom()
+    {
+        if (!_roomPanel.Visible)
+        {
+            return;
+        }
+
+        CloseCounters();
+        _characterPanel.Visible = false;
+        _inventoryPanel.Visible = true;
+    }
+
+    private void AnnounceRoomMessage(string message)
+    {
+        if (_roomPanel.Visible)
+        {
+            return;
+        }
+
+        Announce(message, RoomMessageColor);
+    }
+
+    private void RefreshPointsHint()
+    {
+        _pointsHintLabel.Text = DescribeAvailablePoints(_player.Character);
+    }
+
+    private static string DescribeAvailablePoints(Character character)
+    {
+        var hints = new List<string>();
+        if (character.AvailableAttributePoints > 0)
+        {
+            hints.Add($"{character.AvailableAttributePoints} pontos de atributo [C]");
+        }
+
+        if (character.Skills.CanInvestSkillPoint())
+        {
+            hints.Add($"{character.Skills.AvailableSkillPoints} pontos de magia [K]");
+        }
+
+        if (character.Skills.CanInvestAugmentPoint())
+        {
+            hints.Add($"{character.Skills.AvailableAugmentPoints} de aprimoramento [K]");
+        }
+
+        return string.Join("   •   ", hints);
+    }
+
+    private static string DescribeZone(ZoneDefinition zone, DifficultyDefinition difficulty)
+    {
+        return zone.Kind switch
+        {
+            ZoneKind.Town => $"Ato {zone.Act}  •  {zone.Name}\nÁrea segura",
+            ZoneKind.Boss => $"Ato {zone.Act}  •  {zone.Name}\nChefe nível {difficulty.GetLevel(zone)}",
+            _ => $"Ato {zone.Act}  •  {zone.Name}\nInimigos nível {difficulty.GetLevel(zone)}  •  ache a saída"
+        };
+    }
+
+    private static void ShowResource(ProgressBar bar, Label label, float currentValue, float maximumValue)
+    {
+        bar.MaxValue = maximumValue;
+        bar.Value = currentValue;
+        label.Text = $"{Mathf.CeilToInt(currentValue)} / {Mathf.CeilToInt(maximumValue)}";
+    }
+
+    private void SelectDestination(ZoneDefinition zone)
+    {
+        DestinationSelected?.Invoke(zone);
+    }
+
+    private void FlashDamage()
+    {
+        _damageFlash.Modulate = new Color(1f, 1f, 1f, DamageFlashOpacity);
+        _damageFlashTween?.Kill();
+        _damageFlashTween = CreateTween();
+        _damageFlashTween.TweenProperty(_damageFlash, "modulate:a", 0f, 0.25);
+    }
+}

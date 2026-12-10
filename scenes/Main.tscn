@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Online/GameRoom.cs" id="40"]
+[ext_resource type="Script" path="res://scripts/Online/TradeChannel.cs" id="41"]
+[ext_resource type="Script" path="res://scripts/Core/Game.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/Items/LootSpawner.cs" id="2"]
+[ext_resource type="Script" path="res://scripts/Enemies/EnemyHorde.cs" id="3"]
+[ext_resource type="Script" path="res://scripts/Combat/CombatEffects.cs" id="4"]
+[ext_resource type="Script" path="res://scripts/Combat/CombatDirector.cs" id="5"]
+[ext_resource type="Script" path="res://scripts/Core/CharacterAutosave.cs" id="6"]
+[ext_resource type="Script" path="res://scripts/Core/ZoneNavigator.cs" id="7"]
+[ext_resource type="Script" path="res://scripts/Combat/HazardField.cs" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/Boss.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/TrainingDummy.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/Projectile.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/LootDrop.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/PotionDrop.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/Zone.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="16"]
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[node name="Game" type="Node2D" node_paths=PackedStringArray("_navigator", "_lootSpawner", "_horde", "_player", "_combatDirector", "_effects", "_hazards", "_autosave", "_room", "_hud")]
+script = ExtResource("1")
+_navigator = NodePath("ZoneNavigator")
+_lootSpawner = NodePath("LootSpawner")
+_horde = NodePath("Actors/EnemyHorde")
+_player = NodePath("Actors/Player")
+_combatDirector = NodePath("CombatDirector")
+_effects = NodePath("CombatEffects")
+_hazards = NodePath("HazardField")
+_autosave = NodePath("CharacterAutosave")
+_room = NodePath("GameRoom")
+_hud = NodePath("Hud")
+
+[node name="AmbientLight" type="CanvasModulate" parent="."]
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="HazardField" type="Node2D" parent="." node_paths=PackedStringArray("_effects")]
+material = SubResource("unshaded")
+script = ExtResource("8")
+_effects = NodePath("../CombatEffects")
+
+[node name="LootSpawner" type="Node2D" parent="." node_paths=PackedStringArray("_effects")]
+script = ExtResource("2")
+_lootDropScene = ExtResource("13")
+_potionDropScene = ExtResource("14")
+_effects = NodePath("../CombatEffects")
+
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="EnemyHorde" type="Node2D" parent="Actors" node_paths=PackedStringArray("_hazards")]
+y_sort_enabled = true
+script = ExtResource("3")
+_enemyScene = ExtResource("10")
+_bossScene = ExtResource("11")
+_trainingDummyScene = ExtResource("17")
+_hazards = NodePath("../../HazardField")
+
+[node name="Player" parent="Actors" instance=ExtResource("9")]
+
+[node name="CombatDirector" type="Node2D" parent="." node_paths=PackedStringArray("_horde", "_effects", "_lootSpawner")]
+script = ExtResource("5")
+_projectileScene = ExtResource("12")
+_horde = NodePath("../Actors/EnemyHorde")
+_effects = NodePath("../CombatEffects")
+_lootSpawner = NodePath("../LootSpawner")
+
+[node name="CombatEffects" type="Node2D" parent="."]
+material = SubResource("unshaded")
+script = ExtResource("4")
+
+[node name="ZoneNavigator" type="Node" parent="." node_paths=PackedStringArray("_ground", "_actors", "_ambientLight", "_lootSpawner", "_horde", "_combatDirector", "_effects", "_hazards")]
+script = ExtResource("7")
+_zoneScene = ExtResource("15")
+_ground = NodePath("../Ground")
+_actors = NodePath("../Actors")
+_ambientLight = NodePath("../AmbientLight")
+_lootSpawner = NodePath("../LootSpawner")
+_horde = NodePath("../Actors/EnemyHorde")
+_combatDirector = NodePath("../CombatDirector")
+_effects = NodePath("../CombatEffects")
+_hazards = NodePath("../HazardField")
+
+[node name="CharacterAutosave" type="Node" parent="."]
+script = ExtResource("6")
+
+[node name="GameRoom" type="Node" parent="." node_paths=PackedStringArray("Trading")]
+script = ExtResource("40")
+Trading = NodePath("TradeChannel")
+
+[node name="TradeChannel" type="Node" parent="GameRoom"]
+script = ExtResource("41")
+
+[node name="Hud" parent="." instance=ExtResource("16")]

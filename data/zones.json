@@ -1,0 +1,530 @@
+[
+  {
+    "id": "act1_town",
+    "name": "Vila do Carvalho",
+    "act": 1,
+    "kind": "Town",
+    "level": 1,
+    "tileTexturePath": "res://assets/tiles/village.png",
+    "ambientColor": "b8b4c8",
+    "lightColor": "ffc27a",
+    "nextZoneId": "act1_map1",
+    "isInitiallyUnlocked": true,
+    "width": 44,
+    "height": 40,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [],
+    "mapPosition": {
+      "x": 0.06,
+      "y": 0.7259
+    }
+  },
+  {
+    "id": "act1_map1",
+    "name": "Bosque Sombrio",
+    "act": 1,
+    "kind": "Hunt",
+    "level": 1,
+    "tileTexturePath": "res://assets/tiles/forest.png",
+    "ambientColor": "6c7a86",
+    "lightColor": "9fe08a",
+    "nextZoneId": "act1_map2",
+    "isInitiallyUnlocked": true,
+    "width": 76,
+    "height": 54,
+    "roomCount": 9,
+    "roughness": 0.45,
+    "packCount": 16,
+    "minimumPackSize": 5,
+    "maximumPackSize": 9,
+    "eliteChance": 0.03,
+    "enemies": [
+      {
+        "enemyId": "crawler",
+        "weight": 75
+      },
+      {
+        "enemyId": "stalker",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.115,
+      "y": 0.5111
+    }
+  },
+  {
+    "id": "act1_map2",
+    "name": "Catacumbas Esquecidas",
+    "act": 1,
+    "kind": "Hunt",
+    "level": 4,
+    "tileTexturePath": "res://assets/tiles/crypt.png",
+    "ambientColor": "6b668a",
+    "lightColor": "ffa050",
+    "nextZoneId": "act1_map3",
+    "isInitiallyUnlocked": false,
+    "width": 84,
+    "height": 60,
+    "roomCount": 11,
+    "roughness": 0,
+    "packCount": 20,
+    "minimumPackSize": 6,
+    "maximumPackSize": 11,
+    "eliteChance": 0.04,
+    "enemies": [
+      {
+        "enemyId": "crawler",
+        "weight": 50
+      },
+      {
+        "enemyId": "stalker",
+        "weight": 35
+      },
+      {
+        "enemyId": "brute",
+        "weight": 15
+      }
+    ],
+    "mapPosition": {
+      "x": 0.1766,
+      "y": 0.7037
+    }
+  },
+  {
+    "id": "act1_map3",
+    "name": "Fenda das Brasas",
+    "act": 1,
+    "kind": "Hunt",
+    "level": 7,
+    "tileTexturePath": "res://assets/tiles/ember.png",
+    "ambientColor": "8a6058",
+    "lightColor": "ff6a30",
+    "nextZoneId": "act1_boss",
+    "isInitiallyUnlocked": false,
+    "width": 90,
+    "height": 64,
+    "roomCount": 13,
+    "roughness": 0.35,
+    "packCount": 24,
+    "minimumPackSize": 7,
+    "maximumPackSize": 13,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "crawler",
+        "weight": 35
+      },
+      {
+        "enemyId": "stalker",
+        "weight": 40
+      },
+      {
+        "enemyId": "brute",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.23,
+      "y": 0.4519
+    }
+  },
+  {
+    "id": "act1_boss",
+    "name": "Covil do Devorador",
+    "act": 1,
+    "kind": "Boss",
+    "level": 9,
+    "tileTexturePath": "res://assets/tiles/ember.png",
+    "ambientColor": "7a4c48",
+    "lightColor": "ff6a30",
+    "nextZoneId": "act2_town",
+    "isInitiallyUnlocked": false,
+    "width": 40,
+    "height": 32,
+    "roomCount": 0,
+    "roughness": 0.35,
+    "packCount": 0,
+    "minimumPackSize": 7,
+    "maximumPackSize": 13,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "ember_devourer",
+        "weight": 1
+      }
+    ],
+    "mapPosition": {
+      "x": 0.27,
+      "y": 0.3185
+    }
+  },
+  {
+    "id": "act2_town",
+    "name": "Porto Cinzento",
+    "act": 2,
+    "kind": "Town",
+    "level": 1,
+    "tileTexturePath": "res://assets/tiles/harbor.png",
+    "ambientColor": "a4b2c8",
+    "lightColor": "8fd0ff",
+    "nextZoneId": "act2_map1",
+    "isInitiallyUnlocked": false,
+    "width": 44,
+    "height": 40,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [],
+    "mapPosition": {
+      "x": 0.3283,
+      "y": 0.6222
+    }
+  },
+  {
+    "id": "act2_map1",
+    "name": "Praia dos Naufrágios",
+    "act": 2,
+    "kind": "Hunt",
+    "level": 11,
+    "tileTexturePath": "res://assets/tiles/beach.png",
+    "ambientColor": "a89a9c",
+    "lightColor": "ffd08a",
+    "nextZoneId": "act2_map2",
+    "isInitiallyUnlocked": false,
+    "width": 84,
+    "height": 58,
+    "roomCount": 11,
+    "roughness": 0.5,
+    "packCount": 20,
+    "minimumPackSize": 6,
+    "maximumPackSize": 10,
+    "eliteChance": 0.04,
+    "enemies": [
+      {
+        "enemyId": "drowned",
+        "weight": 60
+      },
+      {
+        "enemyId": "shell_crab",
+        "weight": 40
+      }
+    ],
+    "mapPosition": {
+      "x": 0.3866,
+      "y": 0.7926
+    }
+  },
+  {
+    "id": "act2_map2",
+    "name": "Pântano Submerso",
+    "act": 2,
+    "kind": "Hunt",
+    "level": 14,
+    "tileTexturePath": "res://assets/tiles/swamp.png",
+    "ambientColor": "6e8278",
+    "lightColor": "b8f07a",
+    "nextZoneId": "act2_map3",
+    "isInitiallyUnlocked": false,
+    "width": 88,
+    "height": 62,
+    "roomCount": 12,
+    "roughness": 0.45,
+    "packCount": 23,
+    "minimumPackSize": 6,
+    "maximumPackSize": 11,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "drowned",
+        "weight": 45
+      },
+      {
+        "enemyId": "bog_spitter",
+        "weight": 35
+      },
+      {
+        "enemyId": "shell_crab",
+        "weight": 20
+      }
+    ],
+    "mapPosition": {
+      "x": 0.4566,
+      "y": 0.563
+    }
+  },
+  {
+    "id": "act2_map3",
+    "name": "Templo Afogado",
+    "act": 2,
+    "kind": "Hunt",
+    "level": 17,
+    "tileTexturePath": "res://assets/tiles/temple.png",
+    "ambientColor": "668a98",
+    "lightColor": "5ae8d8",
+    "nextZoneId": "act2_boss",
+    "isInitiallyUnlocked": false,
+    "width": 92,
+    "height": 66,
+    "roomCount": 13,
+    "roughness": 0,
+    "packCount": 25,
+    "minimumPackSize": 7,
+    "maximumPackSize": 12,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "drowned",
+        "weight": 35
+      },
+      {
+        "enemyId": "bog_spitter",
+        "weight": 30
+      },
+      {
+        "enemyId": "shell_crab",
+        "weight": 35
+      }
+    ],
+    "mapPosition": {
+      "x": 0.5166,
+      "y": 0.763
+    }
+  },
+  {
+    "id": "act2_boss",
+    "name": "Abismo das Marés",
+    "act": 2,
+    "kind": "Boss",
+    "level": 19,
+    "tileTexturePath": "res://assets/tiles/abyss.png",
+    "ambientColor": "5c8494",
+    "lightColor": "4ad8e0",
+    "nextZoneId": "act3_town",
+    "isInitiallyUnlocked": false,
+    "width": 40,
+    "height": 32,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [
+      {
+        "enemyId": "tide_mother",
+        "weight": 1
+      }
+    ],
+    "entranceTexturePath": "res://assets/sprites/gate_temple.png",
+    "mapPosition": {
+      "x": 0.5634,
+      "y": 0.5407
+    }
+  },
+  {
+    "id": "act3_town",
+    "name": "Refúgio da Geada",
+    "act": 3,
+    "kind": "Town",
+    "level": 1,
+    "tileTexturePath": "res://assets/tiles/snowtown.png",
+    "ambientColor": "98a4c4",
+    "lightColor": "ffb870",
+    "nextZoneId": "act3_map1",
+    "isInitiallyUnlocked": false,
+    "width": 44,
+    "height": 40,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [],
+    "mapPosition": {
+      "x": 0.6117,
+      "y": 0.7333
+    }
+  },
+  {
+    "id": "act3_map1",
+    "name": "Tundra Uivante",
+    "act": 3,
+    "kind": "Hunt",
+    "level": 21,
+    "tileTexturePath": "res://assets/tiles/tundra.png",
+    "ambientColor": "7c8cb0",
+    "lightColor": "ffc890",
+    "nextZoneId": "act3_map2",
+    "isInitiallyUnlocked": false,
+    "width": 90,
+    "height": 62,
+    "roomCount": 12,
+    "roughness": 0.5,
+    "packCount": 24,
+    "minimumPackSize": 7,
+    "maximumPackSize": 12,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "frost_wolf",
+        "weight": 75
+      },
+      {
+        "enemyId": "ice_golem",
+        "weight": 10
+      },
+      {
+        "enemyId": "ice_wraith",
+        "weight": 15
+      }
+    ],
+    "mapPosition": {
+      "x": 0.65,
+      "y": 0.437
+    }
+  },
+  {
+    "id": "act3_map2",
+    "name": "Lago Congelado",
+    "act": 3,
+    "kind": "Hunt",
+    "level": 24,
+    "tileTexturePath": "res://assets/tiles/frozen_lake.png",
+    "ambientColor": "7090b4",
+    "lightColor": "9cecff",
+    "nextZoneId": "act3_map3",
+    "isInitiallyUnlocked": false,
+    "width": 92,
+    "height": 66,
+    "roomCount": 13,
+    "roughness": 0.4,
+    "packCount": 26,
+    "minimumPackSize": 7,
+    "maximumPackSize": 12,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "frost_wolf",
+        "weight": 45
+      },
+      {
+        "enemyId": "ice_wraith",
+        "weight": 35
+      },
+      {
+        "enemyId": "ice_golem",
+        "weight": 20
+      }
+    ],
+    "mapPosition": {
+      "x": 0.705,
+      "y": 0.6889
+    }
+  },
+  {
+    "id": "act3_map3",
+    "name": "Cidadela de Gelo",
+    "act": 3,
+    "kind": "Hunt",
+    "level": 27,
+    "tileTexturePath": "res://assets/tiles/citadel.png",
+    "ambientColor": "6c80b4",
+    "lightColor": "a8d8ff",
+    "nextZoneId": "act3_boss",
+    "isInitiallyUnlocked": false,
+    "width": 96,
+    "height": 68,
+    "roomCount": 14,
+    "roughness": 0,
+    "packCount": 28,
+    "minimumPackSize": 8,
+    "maximumPackSize": 13,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "frost_wolf",
+        "weight": 30
+      },
+      {
+        "enemyId": "ice_wraith",
+        "weight": 40
+      },
+      {
+        "enemyId": "ice_golem",
+        "weight": 30
+      }
+    ],
+    "mapPosition": {
+      "x": 0.7517,
+      "y": 0.4444
+    }
+  },
+  {
+    "id": "act3_boss",
+    "name": "Trono do Inverno",
+    "act": 3,
+    "kind": "Boss",
+    "level": 29,
+    "tileTexturePath": "res://assets/tiles/citadel.png",
+    "ambientColor": "7088c0",
+    "lightColor": "c8f4ff",
+    "nextZoneId": "act4_town",
+    "isInitiallyUnlocked": false,
+    "width": 40,
+    "height": 32,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [
+      {
+        "enemyId": "winter_queen",
+        "weight": 1
+      }
+    ],
+    "entranceTexturePath": "res://assets/sprites/gate_citadel.png",
+    "mapPosition": {
+      "x": 0.705,
+      "y": 0.2222
+    }
+  },
+  {
+    "id": "act4_town",
+    "name": "Bastião das Brasas",
+    "act": 4,
+    "kind": "Town",
+    "level": 1,
+    "tileTexturePath": "res://assets/tiles/cindertown.png",
+    "ambientColor": "a88c8c",
+    "lightColor": "ff8a3c",
+    "nextZoneId": null,
+    "isInitiallyUnlocked": false,
+    "width": 44,
+    "height": 40,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [],
+    "mapPosition": {
+      "x": 0.8367,
+      "y": 0.7037
+    },
+    "houseTexturePath": "res://assets/sprites/house_basalt.png",
+    "poolTexturePath": "res://assets/sprites/lava_pool.png"
+  }
+]

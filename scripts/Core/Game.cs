@@ -1,0 +1,285 @@
+using System.Globalization;
+using ArpgBase.Combat;
+using ArpgBase.Enemies;
+using ArpgBase.Interface;
+using ArpgBase.Items;
+using ArpgBase.Online;
+using ArpgBase.Persistence;
+using ArpgBase.Players;
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Core;
+
+public partial class Game : Node2D
+{
+    private const double RespawnDelaySeconds = 1.6d;
+
+    private static readonly Vector2 ReturnPortalOffset = new(0f, 190f);
+    private static readonly Vector2 TownPortalOffset = new(0f, -30f);
+    private static readonly Color DangerColor = new(1f, 0.35f, 0.35f);
+    private static readonly Color RewardColor = new(0.55f, 0.9f, 1f);
+    private static readonly Color BossColor = new(1f, 0.62f, 0.25f);
+
+    private readonly Random _random = new();
+
+    [Export] private ZoneNavigator _navigator = null!;
+    [Export] private LootSpawner _lootSpawner = null!;
+    [Export] private EnemyHorde _horde = null!;
+    [Export] private Player _player = null!;
+    [Export] private CombatDirector _combatDirector = null!;
+    [Export] private CombatEffects _effects = null!;
+    [Export] private HazardField _hazards = null!;
+    [Export] private CharacterAutosave _autosave = null!;
+    [Export] private GameRoom _room = null!;
+    [Export] private Hud _hud = null!;
+
+    private GameCatalog _catalog = null!;
+
+    public override void _Ready()
+    {
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
+        _catalog = new GameCatalog();
+        _combatDirector.Initialize(_catalog, _random);
+        InitializePlayer();
+        var lootGenerator = new LootGenerator(_catalog, _random);
+        _lootSpawner.Initialize(_catalog, lootGenerator, _random);
+        _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
+        _hud.ItemForged += CelebrateForge;
+        _hud.DestinationSelected += zone => TravelTo(zone, true);
+        _hud.CharacterSwitchRequested += () =>
+            GetTree().ChangeSceneToFile(GameSession.CharacterSelectionScenePath);
+        _hud.DifficultySelected += ChangeDifficulty;
+        _horde.EnemyDied += HandleEnemyDeath;
+        _navigator.Initialize(_catalog, _player, _random);
+        _navigator.ZoneBuilt += ConnectZone;
+        _navigator.ZoneEntered += HandleZoneEntered;
+        _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
+    }
+
+    private HudServices CreateHudServices(LootGenerator lootGenerator)
+    {
+        _room.Initialize(_player.Character);
+        _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
+        return new HudServices(
+            new ItemForge(_catalog, lootGenerator, _random),
+            new AccountStash(GameSession.AccountDirectory, _catalog, _autosave.SavePendingChanges),
+            _room);
+    }
+
+    private void InitializePlayer()
+    {
+        var character = _autosave.LoadCharacter(_catalog);
+        _player.Initialize(character, _catalog, new LocalPlayerInput());
+        _player.Died += HandlePlayerDeath;
+        _player.PortalRequested += OpenTownPortal;
+        _horde.RegisterTarget(_player);
+        _hazards.RegisterPlayer(_player);
+        _combatDirector.RegisterPlayer(_player);
+        character.LeveledUp += CelebrateLevel;
+    }
+
+    private void TravelTo(ZoneDefinition destination, bool isArrivingAtWaypoint)
+    {
+        Travel(() => _navigator.Enter(destination, isArrivingAtWaypoint));
+    }
+
+    private void ChangeDifficulty(DifficultyDefinition difficulty)
+    {
+        Travel(() =>
+        {
+            _navigator.DiscardSuspendedZone();
+            _navigator.Enter(_player.Character.World.SelectDifficulty(difficulty), true);
+        });
+    }
+
+    private void Travel(Action changeZone)
+    {
+        if (_player.IsTraveling)
+        {
+            return;
+        }
+
+        _player.IsTraveling = true;
+        _hud.PlayTransition(() =>
+        {
+            changeZone();
+            _player.IsTraveling = false;
+        });
+    }
+
+    private void HandleZoneEntered(Zone zone)
+    {
+        _hud.ShowZone(zone);
+        if (!zone.Definition.IsTown)
+        {
+            return;
+        }
+
+        _player.Character.World.SettleIn(zone.Definition);
+    }
+
+    private void ConnectZone(Zone zone)
+    {
+        ConnectWaypoint(zone);
+        switch (zone.Definition.Kind)
+        {
+            case ZoneKind.Town:
+                ConnectTown(zone);
+                return;
+            case ZoneKind.Hunt:
+                OpenExit(zone);
+                return;
+            case ZoneKind.Boss:
+                _horde.Boss!.Announced += message => _hud.Announce(message, BossColor);
+                return;
+        }
+    }
+
+    private void ConnectWaypoint(Zone zone)
+    {
+        if (zone.Waypoint is not { } waypoint)
+        {
+            return;
+        }
+
+        waypoint.SetActive(_player.Character.World.HasUnlocked(zone.Definition));
+        waypoint.PlayerApproached += player => ActivateWaypoint(zone.Definition, waypoint, player);
+        waypoint.PlayerApproached += _ => _hud.AllowTravel();
+        waypoint.PlayerLeft += _hud.ForbidTravel;
+        waypoint.Interacted += _hud.OpenWorldMap;
+    }
+
+    private void ConnectTown(Zone town)
+    {
+        town.Fountain!.PlayerApproached += RestAtFountain;
+        town.Workbench!.Interacted += _hud.OpenForge;
+        town.Workbench.PlayerLeft += _hud.CloseCounters;
+        town.Stash!.Interacted += _hud.OpenStash;
+        town.Stash.PlayerLeft += _hud.CloseCounters;
+        if (_navigator.SuspendedDefinition is not { } suspendedDefinition)
+        {
+            return;
+        }
+
+        var portalPosition = ZoneLayout.ToPosition(town.Layout.WaypointCell!.Value) + ReturnPortalOffset;
+        var returnPortal = town.OpenTownPortal(portalPosition);
+        returnPortal.SetPrompt($"[F] Voltar para {suspendedDefinition.Name}");
+        returnPortal.Interacted += () => Travel(_navigator.ReturnThroughPortal);
+    }
+
+    private void OpenExit(Zone zone)
+    {
+        var nextZone = FindNextZone(zone.Definition);
+        var exit = zone.OpenExit(nextZone);
+        exit.SetPrompt($"[F] Ir para {nextZone.Name}");
+        exit.Interacted += () => TravelTo(nextZone, false);
+    }
+
+    private ZoneDefinition FindNextZone(ZoneDefinition definition)
+    {
+        return definition.NextZoneId is null
+            ? _catalog.GetTownOfAct(definition.Act)
+            : _catalog.GetZone(definition.NextZoneId);
+    }
+
+    private void OpenTownPortal(Player player)
+    {
+        if (_horde.Boss is { IsAwake: true })
+        {
+            player.RaiseMessage("O portal não abre durante a luta");
+            return;
+        }
+
+        var zone = _navigator.CurrentZone;
+        var town = _catalog.GetTownOfAct(zone.Definition.Act);
+        var townPortal = zone.OpenTownPortal(player.GlobalPosition + TownPortalOffset);
+        townPortal.SetPrompt($"[F] Voltar para {town.Name}");
+        townPortal.Interacted += () => Travel(() => _navigator.EnterTownThroughPortal(town));
+        _effects.EmitBurst(player.GlobalPosition, RewardColor, 30, 300f);
+    }
+
+    private void ActivateWaypoint(ZoneDefinition definition, Waypoint waypoint, Player player)
+    {
+        if (!player.Character.World.TryUnlock(definition))
+        {
+            return;
+        }
+
+        waypoint.SetActive(true);
+        _effects.EmitBurst(waypoint.GlobalPosition, RewardColor, 50, 380f);
+        _hud.Announce($"Waypoint ativado: {definition.Name}", RewardColor);
+    }
+
+    private void RestAtFountain(Player player)
+    {
+        player.Vitals.RestoreAll();
+        foreach (var potion in _catalog.Potions)
+        {
+            player.Character.RefillPotion(potion);
+        }
+
+        _effects.ShowText(
+            player.GlobalPosition + Vector2.Up * 70f, "Vida, mana e poções restauradas", RewardColor, 18);
+    }
+
+    private void CelebrateForge(ItemInstance forgedItem)
+    {
+        var rarityColor = Color.FromHtml(_catalog.GetRarity(forgedItem.RarityId).ColorHex);
+        _effects.EmitBurst(_navigator.CurrentZone.Workbench!.GlobalPosition, rarityColor, 45, 340f);
+    }
+
+    private void CelebrateLevel()
+    {
+        _effects.EmitBurst(_player.GlobalPosition, RewardColor, 40, 380f);
+        _hud.Announce($"Nível {_player.Character.Level}!{DescribeNewSkills()}", RewardColor);
+    }
+
+    private string DescribeNewSkills()
+    {
+        var newSkillNames = _player.Character.Skills.Trees
+            .SelectMany(tree => tree.Nodes)
+            .Where(node => node.RequiredLevel == _player.Character.Level)
+            .Select(node => _catalog.FindSkill(node.Id)?.Name)
+            .OfType<string>()
+            .ToList();
+        return newSkillNames.Count == 0 ? string.Empty : $"\nNova magia: {string.Join(" ou ", newSkillNames)}";
+    }
+
+    private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
+    {
+        if (enemy is not Boss boss)
+        {
+            return;
+        }
+
+        var zone = _navigator.CurrentZone;
+        _hazards.Clear();
+        _lootSpawner.DropBossReward(boss);
+        _hud.Announce($"{boss.Definition.Name}: vitória!\n{CompleteLair(zone.Definition)}", BossColor);
+        Callable.From(() =>
+        {
+            _horde.ClearMinions();
+            OpenExit(zone);
+        }).CallDeferred();
+    }
+
+    private string CompleteLair(ZoneDefinition lair)
+    {
+        if (lair != _catalog.FinalLair)
+        {
+            return $"O caminho para o Ato {lair.Act + 1} está aberto";
+        }
+
+        return _player.Character.World.ClearDifficulty() is { } nextDifficulty
+            ? $"Dificuldade {nextDifficulty.Name} liberada no mapa do mundo"
+            : $"Você venceu a dificuldade {_player.Character.World.Difficulty.Name}";
+    }
+
+    private void HandlePlayerDeath(Player player)
+    {
+        _hud.Announce("Você morreu", DangerColor);
+        GetTree().CreateTimer(RespawnDelaySeconds).Timeout += () =>
+            TravelTo(_catalog.GetTownOfAct(_navigator.CurrentZone.Definition.Act), false);
+    }
+}

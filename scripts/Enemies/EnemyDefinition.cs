@@ -1,0 +1,35 @@
+using ArpgBase.World;
+using Godot;
+
+namespace ArpgBase.Enemies;
+
+public sealed record EnemyDefinition(
+    string Id,
+    string Name,
+    string TexturePath,
+    string BloodColor,
+    float Health,
+    float Damage,
+    float Speed,
+    float AttackRange,
+    float AttackInterval,
+    float Experience,
+    float DropChance,
+    float KnockbackFactor,
+    float Scale,
+    float ProjectileSpeed = 0f,
+    string ProjectileColor = "ffffff",
+    float SlowOnHit = 0f,
+    float DeathBlastRadius = 0f)
+{
+    public bool IsRanged => ProjectileSpeed > 0f;
+}
+
+public readonly record struct EnemySteering(Vector2 PursuitDirection, Vector2 Separation, bool HasClearPath);
+
+public readonly record struct EnemySpawn(
+    EnemyDefinition Definition,
+    int Level,
+    bool IsElite,
+    Vector2 Position,
+    DifficultyDefinition Difficulty);

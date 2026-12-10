@@ -1,0 +1,24 @@
+[
+  {
+    "type": "Health",
+    "name": "Poção de Vida",
+    "iconPath": "res://assets/sprites/potion_health.png",
+    "colorHex": "ff5a5f",
+    "restoredFraction": 0.4,
+    "cooldown": 1.5,
+    "dropChance": 0.045,
+    "capacity": 10,
+    "townRefill": 5
+  },
+  {
+    "type": "Mana",
+    "name": "Poção de Mana",
+    "iconPath": "res://assets/sprites/potion_mana.png",
+    "colorHex": "5aa2ff",
+    "restoredFraction": 0.4,
+    "cooldown": 1.5,
+    "dropChance": 0.02,
+    "capacity": 10,
+    "townRefill": 5
+  }
+]

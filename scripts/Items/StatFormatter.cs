@@ -1,0 +1,51 @@
+using System.Globalization;
+
+namespace ArpgBase.Items;
+
+public static class StatFormatter
+{
+    private static readonly CultureInfo DisplayCulture = CultureInfo.GetCultureInfo("pt-BR");
+
+    private static readonly Dictionary<StatType, (string Label, bool IsPercentage)> Formats = new()
+    {
+        [StatType.Damage] = ("Dano", false),
+        [StatType.AttackSpeed] = ("Velocidade de ataque", true),
+        [StatType.CriticalChance] = ("Chance crítica", true),
+        [StatType.MaximumHealth] = ("Vida máxima", false),
+        [StatType.MoveSpeed] = ("Velocidade de movimento", true),
+        [StatType.LifeOnKill] = ("Vida por abate", false),
+        [StatType.ProjectileCount] = ("Projéteis", false),
+        [StatType.MaximumMana] = ("Mana máxima", false),
+        [StatType.ManaRegeneration] = ("Mana por segundo", false),
+        [StatType.Armor] = ("Armadura", false),
+        [StatType.BlockChance] = ("Chance de bloqueio", true),
+        [StatType.FireDamage] = ("Dano de Fogo", true),
+        [StatType.IceDamage] = ("Dano de Gelo", true),
+        [StatType.LightningDamage] = ("Dano de Raio", true),
+        [StatType.DeathDamage] = ("Dano de Morte", true),
+        [StatType.PoisonDamage] = ("Dano de Veneno", true),
+        [StatType.Strength] = ("Força", false),
+        [StatType.Dexterity] = ("Destreza", false),
+        [StatType.Intelligence] = ("Inteligência", false),
+        [StatType.Energy] = ("Energia", false),
+        [StatType.Vitality] = ("Vitalidade", false),
+        [StatType.SkillDamage] = ("Dano de habilidade", true),
+        [StatType.CriticalDamage] = ("Dano crítico", true),
+        [StatType.HealthRegeneration] = ("Vida por segundo", false),
+        [StatType.PhysicalDamage] = ("Dano Físico", true)
+    };
+
+    public static string Describe(StatRoll roll)
+    {
+        return $"{DescribeBonus(roll.Stat, roll.Value)} {Formats[roll.Stat].Label}";
+    }
+
+    public static string DescribeBonus(StatType stat, float value)
+    {
+        var sign = value < 0f ? "-" : "+";
+        var magnitude = Math.Abs(value);
+        return Formats[stat].IsPercentage
+            ? $"{sign}{(magnitude * 100f).ToString("0.##", DisplayCulture)}%"
+            : $"{sign}{magnitude.ToString("0.##", DisplayCulture)}";
+    }
+}

@@ -1,0 +1,35 @@
+using ArpgBase.Items;
+using ArpgBase.Players;
+
+namespace ArpgBase.Persistence;
+
+public sealed record CharacterSave
+{
+    public const int CurrentSchemaVersion = 6;
+
+    private const int InitialPotionCount = 5;
+
+    public int SchemaVersion { get; init; } = CurrentSchemaVersion;
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public string Name { get; init; } = "Herói";
+    public int Level { get; init; } = 1;
+    public float Experience { get; init; }
+    public string? HomeTownId { get; init; }
+    public string? DifficultyId { get; init; }
+    public List<string> ClearedDifficultyIds { get; init; } = [];
+    public List<string> UnlockedZoneIds { get; init; } = [];
+    public Dictionary<string, int> SkillRanks { get; init; } = [];
+    public Dictionary<string, int> AugmentRanks { get; init; } = [];
+    public List<string?> SkillSlots { get; init; } = [];
+    public string? ClassId { get; init; }
+    public Dictionary<CharacterAttribute, int> AttributePoints { get; init; } = [];
+    public string? SkinId { get; init; }
+    public List<ItemInstance> Inventory { get; init; } = [];
+    public Dictionary<EquipmentSlot, ItemInstance> Equipment { get; init; } = [];
+
+    public Dictionary<PotionType, int> Potions { get; init; } = new()
+    {
+        [PotionType.Health] = InitialPotionCount,
+        [PotionType.Mana] = InitialPotionCount
+    };
+}

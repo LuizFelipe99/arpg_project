@@ -1,0 +1,730 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Interface/StashPanel.cs" id="40"]
+[ext_resource type="Script" path="res://scripts/Interface/RoomPanel.cs" id="41"]
+[ext_resource type="Script" path="res://scripts/Interface/Hud.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/Interface/InventoryPanel.cs" id="2"]
+[ext_resource type="Script" path="res://scripts/Interface/ActionBar.cs" id="3"]
+[ext_resource type="Script" path="res://scripts/Interface/CharacterPanel.cs" id="4"]
+[ext_resource type="Script" path="res://scripts/Interface/WorldMapPanel.cs" id="5"]
+[ext_resource type="Script" path="res://scripts/Interface/WorldMapView.cs" id="9"]
+[ext_resource type="Texture2D" path="res://assets/maps/world.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/maps/fog.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/maps/town_marker.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skill_death.png" id="13"]
+[ext_resource type="Script" path="res://scripts/Interface/SkillTreePanel.cs" id="6"]
+[ext_resource type="Script" path="res://scripts/Interface/AugmentPanel.cs" id="20"]
+[ext_resource type="Script" path="res://scripts/Interface/AugmentTreeView.cs" id="21"]
+[ext_resource type="Script" path="res://scripts/Interface/SkillTooltip.cs" id="22"]
+[ext_resource type="Script" path="res://scripts/Interface/MinimapView.cs" id="7"]
+[ext_resource type="Script" path="res://scripts/Interface/BossBar.cs" id="8"]
+[ext_resource type="Script" path="res://scripts/Interface/ForgePanel.cs" id="14"]
+[ext_resource type="Script" path="res://scripts/Interface/ItemTooltip.cs" id="15"]
+[ext_resource type="Texture2D" path="res://assets/ui/window.png" id="16"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="19"]
+[ext_resource type="Texture2D" path="res://assets/ui/equipment_background.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/ui/forge_arrow.png" id="18"]
+
+[sub_resource type="StyleBoxFlat" id="bar_background"]
+bg_color = Color(0.05, 0.045, 0.07, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="health_fill"]
+bg_color = Color(0.78, 0.17, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="experience_fill"]
+bg_color = Color(0.93, 0.72, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="mana_fill"]
+bg_color = Color(0.2, 0.4, 0.82, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("16")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_stashPanel", "_roomPanel", "_itemTooltip", "_characterPanel", "_worldMapPanel", "_skillTreePanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
+script = ExtResource("1")
+_healthBar = NodePath("Status/HealthBar")
+_healthLabel = NodePath("Status/HealthBar/HealthLabel")
+_manaBar = NodePath("Status/ManaBar")
+_manaLabel = NodePath("Status/ManaBar/ManaLabel")
+_experienceBar = NodePath("Status/ExperienceBar")
+_levelLabel = NodePath("Status/LevelLabel")
+_zoneLabel = NodePath("ZoneLabel")
+_announcementLabel = NodePath("AnnouncementLabel")
+_damageFlash = NodePath("DamageFlash")
+_transitionCover = NodePath("TransitionCover")
+_actionBar = NodePath("ActionBar")
+_inventoryPanel = NodePath("InventoryPanel")
+_forgePanel = NodePath("ForgePanel")
+_stashPanel = NodePath("StashPanel")
+_roomPanel = NodePath("RoomPanel")
+_itemTooltip = NodePath("ItemTooltip")
+_characterPanel = NodePath("CharacterPanel")
+_worldMapPanel = NodePath("WorldMapPanel")
+_skillTreePanel = NodePath("SkillTreePanel")
+_augmentPanel = NodePath("AugmentPanel")
+_skillTooltip = NodePath("SkillTooltip")
+_pointsHintLabel = NodePath("PointsHintLabel")
+_minimap = NodePath("Minimap")
+_areaMap = NodePath("AreaMap")
+_bossBar = NodePath("BossBar")
+
+[node name="DamageFlash" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0.05, 0.08, 1)
+
+[node name="Status" type="VBoxContainer" parent="."]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="LevelLabel" type="Label" parent="Status"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+
+[node name="HealthBar" type="ProgressBar" parent="Status"]
+custom_minimum_size = Vector2(300, 26)
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("health_fill")
+step = 0.01
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Status/HealthBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ManaBar" type="ProgressBar" parent="Status"]
+custom_minimum_size = Vector2(300, 20)
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("mana_fill")
+step = 0.01
+show_percentage = false
+
+[node name="ManaLabel" type="Label" parent="Status/ManaBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExperienceBar" type="ProgressBar" parent="Status"]
+custom_minimum_size = Vector2(300, 8)
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("experience_fill")
+step = 0.01
+show_percentage = false
+
+[node name="ZoneLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 176.0
+offset_right = -20.0
+offset_bottom = 226.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+
+[node name="AnnouncementLabel" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.2
+anchor_right = 0.5
+anchor_bottom = 0.2
+offset_left = -450.0
+offset_right = 450.0
+offset_bottom = 60.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.65)
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -50.0
+offset_right = 440.0
+offset_bottom = -14.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "I inventário  •  C personagem  •  K magias
+M mundo  •  Tab mapa da área  •  P sala"
+
+[node name="Minimap" type="Control" parent="."]
+clip_contents = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 170.0
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="AreaMap" type="Control" parent="."]
+visible = false
+clip_contents = true
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -290.0
+offset_right = 380.0
+offset_bottom = 260.0
+mouse_filter = 2
+script = ExtResource("7")
+_pixelsPerCell = 8.0
+_isCenteredOnPlayer = false
+
+[node name="BossBar" type="VBoxContainer" parent="." node_paths=PackedStringArray("_nameLabel", "_healthBar")]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -270.0
+offset_top = 14.0
+offset_right = 270.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("8")
+_nameLabel = NodePath("NameLabel")
+_healthBar = NodePath("HealthBar")
+
+[node name="NameLabel" type="Label" parent="BossBar"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="BossBar"]
+custom_minimum_size = Vector2(540, 20)
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_background")
+theme_override_styles/fill = SubResource("health_fill")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="PointsHintLabel" type="Label" parent="."]
+modulate = Color(1, 0.85, 0.4, 1)
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -114.0
+offset_right = 300.0
+offset_bottom = -90.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="ActionBar" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -78.0
+offset_right = 304.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("3")
+
+[node name="CharacterPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_titleLabel", "_experienceLabel", "_pointsLabel", "_attributeList", "_attributeDetailsLabel", "_switchButton", "_skinButton", "_resetButton", "_closeButton", "_offensiveGrid", "_defensiveGrid")]
+visible = false
+offset_left = 8.0
+offset_top = 130.0
+offset_right = 800.0
+offset_bottom = 560.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("4")
+_titleLabel = NodePath("Content/Header/TitleLabel")
+_experienceLabel = NodePath("Content/ExperienceLabel")
+_pointsLabel = NodePath("Content/Body/Attributes/PointsLabel")
+_attributeList = NodePath("Content/Body/Attributes/AttributeList")
+_attributeDetailsLabel = NodePath("Content/Body/Attributes/DetailsLabel")
+_switchButton = NodePath("Content/Header/SwitchButton")
+_skinButton = NodePath("Content/Header/SkinButton")
+_resetButton = NodePath("Content/Body/Attributes/ResetButton")
+_closeButton = NodePath("Content/Header/CloseButton")
+_offensiveGrid = NodePath("Content/Body/OffensiveGrid")
+_defensiveGrid = NodePath("Content/Body/DefensiveGrid")
+
+[node name="Content" type="VBoxContainer" parent="CharacterPanel"]
+
+[node name="Header" type="HBoxContainer" parent="CharacterPanel/Content"]
+
+[node name="TitleLabel" type="Label" parent="CharacterPanel/Content/Header"]
+size_flags_horizontal = 3
+theme_type_variation = &"WindowTitle"
+
+[node name="SwitchButton" type="Button" parent="CharacterPanel/Content/Header"]
+custom_minimum_size = Vector2(170, 30)
+focus_mode = 0
+text = "Trocar personagem"
+
+[node name="SkinButton" type="Button" parent="CharacterPanel/Content/Header"]
+custom_minimum_size = Vector2(250, 30)
+focus_mode = 0
+
+[node name="CloseButton" type="Button" parent="CharacterPanel/Content/Header"]
+custom_minimum_size = Vector2(34, 30)
+focus_mode = 0
+text = "X"
+
+[node name="ExperienceLabel" type="Label" parent="CharacterPanel/Content"]
+modulate = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 13
+
+[node name="Body" type="HBoxContainer" parent="CharacterPanel/Content"]
+theme_override_constants/separation = 26
+
+[node name="Attributes" type="VBoxContainer" parent="CharacterPanel/Content/Body"]
+custom_minimum_size = Vector2(210, 0)
+
+[node name="PointsLabel" type="Label" parent="CharacterPanel/Content/Body/Attributes"]
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+
+[node name="AttributeList" type="VBoxContainer" parent="CharacterPanel/Content/Body/Attributes"]
+
+[node name="DetailsLabel" type="Label" parent="CharacterPanel/Content/Body/Attributes"]
+custom_minimum_size = Vector2(210, 122)
+theme_override_colors/font_color = Color(0.76, 0.73, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "Passe o mouse em um atributo para ver o efeito. Shift + clique investe 5 pontos."
+autowrap_mode = 3
+
+[node name="ResetButton" type="Button" parent="CharacterPanel/Content/Body/Attributes"]
+focus_mode = 0
+text = "Redistribuir atributos"
+
+[node name="OffensiveGrid" type="GridContainer" parent="CharacterPanel/Content/Body"]
+size_flags_vertical = 0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 2
+columns = 3
+
+[node name="DefensiveGrid" type="GridContainer" parent="CharacterPanel/Content/Body"]
+size_flags_vertical = 0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 2
+columns = 3
+
+[node name="SkillTreePanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_pointsLabel", "_treeRow", "_resetButton", "_closeButton")]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -350.0
+offset_right = 460.0
+offset_bottom = 290.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("6")
+_pointsLabel = NodePath("Content/PointsLabel")
+_treeRow = NodePath("Content/TreeRow")
+_resetButton = NodePath("Content/ButtonRow/ResetButton")
+_closeButton = NodePath("Content/ButtonRow/CloseButton")
+
+[node name="Content" type="VBoxContainer" parent="SkillTreePanel"]
+theme_override_constants/separation = 6
+
+[node name="PointsLabel" type="Label" parent="SkillTreePanel/Content"]
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="TreeRow" type="HBoxContainer" parent="SkillTreePanel/Content"]
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="HintLabel" type="Label" parent="SkillTreePanel/Content"]
+modulate = Color(1, 1, 1, 0.65)
+theme_override_font_sizes/font_size = 13
+text = "Clique investe 1 ponto, Shift + clique investe 5. Botão direito ou 1 a 4 sobre a magia define o atalho."
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="SkillTreePanel/Content"]
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="ResetButton" type="Button" parent="SkillTreePanel/Content/ButtonRow"]
+custom_minimum_size = Vector2(190, 32)
+focus_mode = 0
+text = "Redistribuir tudo"
+
+[node name="CloseButton" type="Button" parent="SkillTreePanel/Content/ButtonRow"]
+custom_minimum_size = Vector2(190, 32)
+focus_mode = 0
+text = "Fechar"
+
+[node name="AugmentPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_titleLabel", "_pointsLabel", "_treeView", "_summaryLabel", "_resetButton", "_backButton")]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -320.0
+offset_right = 500.0
+offset_bottom = 260.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("20")
+_titleLabel = NodePath("Content/TitleLabel")
+_pointsLabel = NodePath("Content/PointsLabel")
+_treeView = NodePath("Content/Body/TreeView")
+_summaryLabel = NodePath("Content/Body/SummaryLabel")
+_resetButton = NodePath("Content/ButtonRow/ResetButton")
+_backButton = NodePath("Content/ButtonRow/BackButton")
+
+[node name="Content" type="VBoxContainer" parent="AugmentPanel"]
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="AugmentPanel/Content"]
+theme_type_variation = &"WindowTitle"
+horizontal_alignment = 1
+
+[node name="PointsLabel" type="Label" parent="AugmentPanel/Content"]
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="AugmentPanel/Content"]
+modulate = Color(1, 1, 1, 0.65)
+theme_override_font_sizes/font_size = 13
+text = "Cada magia segue um só caminho. Clicar em outro caminho troca na hora e devolve os pontos."
+horizontal_alignment = 1
+
+[node name="Body" type="HBoxContainer" parent="AugmentPanel/Content"]
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="TreeView" type="Control" parent="AugmentPanel/Content/Body"]
+custom_minimum_size = Vector2(660, 448)
+script = ExtResource("21")
+
+[node name="SummaryLabel" type="RichTextLabel" parent="AugmentPanel/Content/Body"]
+custom_minimum_size = Vector2(270, 0)
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+scroll_active = false
+
+[node name="ButtonRow" type="HBoxContainer" parent="AugmentPanel/Content"]
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="ResetButton" type="Button" parent="AugmentPanel/Content/ButtonRow"]
+custom_minimum_size = Vector2(230, 32)
+focus_mode = 0
+text = "Redistribuir esta magia"
+
+[node name="BackButton" type="Button" parent="AugmentPanel/Content/ButtonRow"]
+custom_minimum_size = Vector2(190, 32)
+focus_mode = 0
+text = "Voltar à árvore"
+
+[node name="WorldMapPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_mapView", "_detailsLabel", "_closeButton", "_actRow", "_difficultyRow")]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -498.0
+offset_top = -332.0
+offset_right = 498.0
+offset_bottom = 332.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("5")
+_mapView = NodePath("Content/MapView")
+_actRow = NodePath("Content/Header/ActRow")
+_difficultyRow = NodePath("Content/Header/DifficultyRow")
+_detailsLabel = NodePath("Content/Footer/DetailsLabel")
+_closeButton = NodePath("Content/Footer/CloseButton")
+
+[node name="Content" type="VBoxContainer" parent="WorldMapPanel"]
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="WorldMapPanel/Content"]
+
+[node name="TitleLabel" type="Label" parent="WorldMapPanel/Content/Header"]
+size_flags_horizontal = 3
+theme_type_variation = &"WindowTitle"
+text = "Mapa do mundo"
+
+[node name="DifficultyRow" type="HBoxContainer" parent="WorldMapPanel/Content/Header"]
+theme_override_constants/separation = 6
+
+[node name="Divider" type="VSeparator" parent="WorldMapPanel/Content/Header"]
+
+[node name="ActRow" type="HBoxContainer" parent="WorldMapPanel/Content/Header"]
+theme_override_constants/separation = 6
+
+[node name="MapView" type="Control" parent="WorldMapPanel/Content"]
+clip_contents = true
+custom_minimum_size = Vector2(960, 540)
+script = ExtResource("9")
+_mapTexture = ExtResource("10")
+_fogTexture = ExtResource("11")
+_townTexture = ExtResource("12")
+_bossTexture = ExtResource("13")
+
+[node name="Footer" type="HBoxContainer" parent="WorldMapPanel/Content"]
+
+[node name="DetailsLabel" type="Label" parent="WorldMapPanel/Content/Footer"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+clip_text = true
+
+[node name="CloseButton" type="Button" parent="WorldMapPanel/Content/Footer"]
+custom_minimum_size = Vector2(120, 30)
+focus_mode = 0
+text = "Fechar"
+
+[node name="InventoryPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_equipmentArea", "_inventoryGrid", "_capacityLabel", "_attackLabel", "_defenseLabel", "_hintLabel", "_sortButton", "_closeButton")]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -472.0
+offset_top = 6.0
+offset_right = -4.0
+offset_bottom = 714.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("2")
+_equipmentArea = NodePath("Content/EquipmentArea")
+_inventoryGrid = NodePath("Content/InventoryScroll/InventoryGrid")
+_capacityLabel = NodePath("Content/BagRow/CapacityLabel")
+_attackLabel = NodePath("Content/EquipmentArea/AttackLabel")
+_defenseLabel = NodePath("Content/EquipmentArea/DefenseLabel")
+_hintLabel = NodePath("Content/HintLabel")
+_sortButton = NodePath("Content/BagRow/SortButton")
+_closeButton = NodePath("Content/Header/CloseButton")
+
+[node name="Content" type="VBoxContainer" parent="InventoryPanel"]
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="InventoryPanel/Content"]
+
+[node name="Balance" type="Control" parent="InventoryPanel/Content/Header"]
+custom_minimum_size = Vector2(34, 0)
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="InventoryPanel/Content/Header"]
+size_flags_horizontal = 3
+theme_type_variation = &"WindowTitle"
+text = "Inventário"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="InventoryPanel/Content/Header"]
+custom_minimum_size = Vector2(34, 30)
+focus_mode = 0
+text = "X"
+
+[node name="EquipmentArea" type="TextureRect" parent="InventoryPanel/Content"]
+custom_minimum_size = Vector2(428, 280)
+mouse_filter = 1
+texture = ExtResource("17")
+
+[node name="AttackLabel" type="Label" parent="InventoryPanel/Content/EquipmentArea"]
+offset_left = 14.0
+offset_top = 208.0
+offset_right = 134.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 12
+
+[node name="DefenseLabel" type="Label" parent="InventoryPanel/Content/EquipmentArea"]
+offset_left = 294.0
+offset_top = 208.0
+offset_right = 414.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="BagRow" type="HBoxContainer" parent="InventoryPanel/Content"]
+
+[node name="CapacityLabel" type="Label" parent="InventoryPanel/Content/BagRow"]
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.81, 0.53, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="SortButton" type="Button" parent="InventoryPanel/Content/BagRow"]
+custom_minimum_size = Vector2(110, 0)
+focus_mode = 0
+text = "Organizar"
+
+[node name="InventoryScroll" type="ScrollContainer" parent="InventoryPanel/Content"]
+custom_minimum_size = Vector2(0, 298)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="InventoryGrid" type="GridContainer" parent="InventoryPanel/Content/InventoryScroll"]
+size_flags_horizontal = 6
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 8
+
+[node name="HintLabel" type="Label" parent="InventoryPanel/Content"]
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="StashPanel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(470, 0)
+offset_left = 14.0
+offset_top = 130.0
+offset_right = 484.0
+offset_bottom = 590.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("40")
+
+[node name="RoomPanel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(470, 0)
+offset_left = 14.0
+offset_top = 130.0
+offset_right = 484.0
+offset_bottom = 330.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("41")
+
+[node name="ForgePanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_ingredientRow", "_resultHolder", "_fillRow", "_statusLabel", "_forgeButton", "_closeButton")]
+visible = false
+offset_left = 14.0
+offset_top = 130.0
+offset_right = 484.0
+offset_bottom = 480.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("14")
+_ingredientRow = NodePath("Content/ForgeRow/IngredientRow")
+_resultHolder = NodePath("Content/ForgeRow/ResultHolder")
+_fillRow = NodePath("Content/FillRow")
+_statusLabel = NodePath("Content/StatusLabel")
+_forgeButton = NodePath("Content/ForgeButton")
+_closeButton = NodePath("Content/Header/CloseButton")
+
+[node name="Content" type="VBoxContainer" parent="ForgePanel"]
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="ForgePanel/Content"]
+
+[node name="Balance" type="Control" parent="ForgePanel/Content/Header"]
+custom_minimum_size = Vector2(34, 0)
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="ForgePanel/Content/Header"]
+size_flags_horizontal = 3
+theme_type_variation = &"WindowTitle"
+text = "Bancada de Forja"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="ForgePanel/Content/Header"]
+custom_minimum_size = Vector2(34, 30)
+focus_mode = 0
+text = "X"
+
+[node name="ForgeRow" type="HBoxContainer" parent="ForgePanel/Content"]
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="IngredientRow" type="HBoxContainer" parent="ForgePanel/Content/ForgeRow"]
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Arrow" type="TextureRect" parent="ForgePanel/Content/ForgeRow"]
+size_flags_vertical = 4
+texture = ExtResource("18")
+
+[node name="ResultHolder" type="CenterContainer" parent="ForgePanel/Content/ForgeRow"]
+
+[node name="StatusLabel" type="Label" parent="ForgePanel/Content"]
+custom_minimum_size = Vector2(420, 62)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FillLabel" type="Label" parent="ForgePanel/Content"]
+modulate = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "Preencher com os de menor nível:"
+
+[node name="FillRow" type="HBoxContainer" parent="ForgePanel/Content"]
+theme_override_constants/separation = 8
+
+[node name="ForgeButton" type="Button" parent="ForgePanel/Content"]
+custom_minimum_size = Vector2(0, 40)
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "Forjar"
+
+[node name="ItemTooltip" type="HBoxContainer" parent="."]
+visible = false
+z_index = 20
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("15")
+
+[node name="SkillTooltip" type="PanelContainer" parent="."]
+visible = false
+z_index = 20
+mouse_filter = 2
+script = ExtResource("22")
+
+[node name="TransitionCover" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
