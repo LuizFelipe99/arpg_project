@@ -18,7 +18,8 @@ public partial class Player : CharacterBody2D
     private const float Acceleration = 14f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
-    private static readonly Color DashTint = new(0.6f, 0.85f, 1f, 0.7f);
+    public static readonly Color DashTint = new(0.6f, 0.85f, 1f, 0.7f);
+
     private static readonly Color SlowedTint = new(0.55f, 0.8f, 1.3f);
 
     private readonly Cooldown _attackCooldown = new();
@@ -39,6 +40,8 @@ public partial class Player : CharacterBody2D
     private float _wardFraction;
     private Vector2 _leapVelocity;
     private Action? _land;
+    private float _aimAngle;
+    private int _attackCount;
 
     public event Action<ShotRequest>? ShotRequested;
     public event Action<SkillCast>? SkillCast;
@@ -57,6 +60,9 @@ public partial class Player : CharacterBody2D
     public bool IsAlive => Vitals.IsAlive;
     public bool IsInTown { get; set; }
     public bool IsTraveling { get; set; }
+    public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);
+
+    private float LiftRatio => _leapDuration.IsReady ? 0f : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi);
 
     public void Initialize(Character character, GameCatalog catalog, IPlayerCommandSource commandSource)
     {
@@ -65,7 +71,8 @@ public partial class Player : CharacterBody2D
         Camera = GetNode<PlayerCamera>("Camera");
         _catalog = catalog;
         _commandSource = commandSource;
-        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), character);
+        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), character.Look);
+        character.Changed += () => _appearance.Wear(character.Look);
         foreach (var skill in catalog.Skills)
         {
             _skillCooldowns[skill.Id] = new Cooldown();
@@ -84,13 +91,14 @@ public partial class Player : CharacterBody2D
         var elapsedSeconds = (float)delta;
         var command = _commandSource.ReadCommand(this);
         var aimDirection = ToGlobal(HandPosition).DirectionTo(command.AimPosition);
+        _aimAngle = aimDirection.Angle();
         AdvanceTimers(elapsedSeconds);
         Vitals.Regenerate(elapsedSeconds);
         UpdateMovement(command, elapsedSeconds);
         UsePotions(command);
         UpdateCombat(command, aimDirection);
         _appearance.Advance(Velocity, aimDirection, GetBodyTint(), elapsedSeconds);
-        _appearance.Lift(_leapDuration.IsReady ? 0f : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi));
+        _appearance.Lift(LiftRatio);
     }
 
     public override void _Draw()
@@ -281,7 +289,7 @@ public partial class Player : CharacterBody2D
         }
 
         _attackCooldown.Start(1f / Character.Stats.AttacksPerSecond);
-        _appearance.Recoil();
+        ShowAttack();
         ShotRequested?.Invoke(new ShotRequest(this, ToGlobal(HandPosition), aimDirection));
     }
 
@@ -306,8 +314,14 @@ public partial class Player : CharacterBody2D
         }
 
         skillCooldown.Start(profile.Cooldown);
-        _appearance.Recoil();
+        ShowAttack();
         SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), aimDirection, aimPosition));
+    }
+
+    private void ShowAttack()
+    {
+        _attackCount++;
+        _appearance.Recoil();
     }
 
     private Color GetBodyTint()

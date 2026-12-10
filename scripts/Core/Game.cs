@@ -69,6 +69,7 @@ public partial class Game : Node2D
     private HudServices CreateHudServices(LootGenerator lootGenerator)
     {
         _room.Initialize(_player.Character);
+        _room.Presence.Initialize(_room, _player, _catalog);
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
@@ -122,6 +123,7 @@ public partial class Game : Node2D
     private void HandleZoneEntered(Zone zone)
     {
         _hud.ShowZone(zone);
+        _room.Presence.EnterZone(zone.Definition);
         if (!zone.Definition.IsTown)
         {
             _hasLeftTown = true;

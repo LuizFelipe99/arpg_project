@@ -17,23 +17,30 @@ public sealed class PlayerAppearance
 
     private readonly Sprite2D _body;
     private readonly Sprite2D _weapon;
-    private readonly Character _character;
 
     private SkinDefinition _skin = null!;
+    private bool _isSwinging;
     private float _animationSeconds;
     private float _recoil;
     private bool _isWalking;
 
-    public PlayerAppearance(Sprite2D body, Sprite2D weapon, Character character)
+    public PlayerAppearance(Sprite2D body, Sprite2D weapon, PlayerLook look)
     {
         _body = body;
         _weapon = weapon;
-        _character = character;
-        character.Changed += Refresh;
-        Refresh();
+        Wear(look);
     }
 
-    private bool IsSwinging => _character.Class.IsMelee;
+    public void Wear(PlayerLook look)
+    {
+        _isSwinging = look.Class.IsMelee;
+        if (look.Skin != _skin)
+        {
+            WearSkin(look.Skin);
+        }
+
+        ShowWeapon(look.Weapon);
+    }
 
     public void Lift(float heightRatio)
     {
@@ -48,17 +55,17 @@ public sealed class PlayerAppearance
 
     public void Advance(Vector2 velocity, Vector2 aimDirection, Color tint, float elapsedSeconds)
     {
-        _recoil = Mathf.MoveToward(_recoil, 0f, elapsedSeconds * (IsSwinging ? SwingRecovery : RecoilRecovery));
+        _recoil = Mathf.MoveToward(_recoil, 0f, elapsedSeconds * (_isSwinging ? SwingRecovery : RecoilRecovery));
         AdvanceBody(velocity.LengthSquared() > WalkingSpeedSquared, elapsedSeconds);
         _body.FlipH = aimDirection.X < 0f;
         _body.Modulate = new Color(tint * _skin.Brightness, tint.A);
-        if (IsSwinging)
+        if (_isSwinging)
         {
             aimDirection = aimDirection.Rotated(CalculateSwingAngle(aimDirection));
         }
 
         _weapon.Position = Vector2.Up * _skin.HandHeight
-            + aimDirection * (WeaponDistance - (IsSwinging ? 0f : _recoil * RecoilDistance));
+            + aimDirection * (WeaponDistance - (_isSwinging ? 0f : _recoil * RecoilDistance));
         _weapon.Rotation = aimDirection.Angle() + WeaponArtAngle;
         _weapon.ShowBehindParent = aimDirection.Y < 0f;
     }
@@ -84,16 +91,6 @@ public sealed class PlayerAppearance
         var framesPerSecond = isWalking ? _skin.WalkFramesPerSecond : _skin.IdleFramesPerSecond;
         var frameIndex = (int)(_animationSeconds * framesPerSecond) % frameCount;
         _body.FrameCoords = new Vector2I(frameIndex, isWalking ? 1 : 0);
-    }
-
-    private void Refresh()
-    {
-        if (_character.Skin != _skin)
-        {
-            WearSkin(_character.Skin);
-        }
-
-        ShowWeapon(_character.EquippedWeapon);
     }
 
     private void WearSkin(SkinDefinition skin)

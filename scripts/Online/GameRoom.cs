@@ -6,7 +6,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 1;
+    private const int ProtocolVersion = 2;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -16,6 +16,7 @@ public partial class GameRoom : Node
 
     public event Action? Changed;
     public event Action<string>? Notified;
+    public event Action<int>? MemberJoined;
     public event Action<int>? MemberLeft;
     public event Action? Closing;
 
@@ -24,6 +25,7 @@ public partial class GameRoom : Node
     public IReadOnlyDictionary<int, string> MemberNames => _memberNames;
 
     [Export] public TradeChannel Trading { get; private set; } = null!;
+    [Export] public TownPresence Presence { get; private set; } = null!;
 
     public void Initialize(Character character)
     {
@@ -97,6 +99,7 @@ public partial class GameRoom : Node
 
         var memberId = Multiplayer.GetRemoteSenderId();
         _memberNames[memberId] = memberName.Left(MaximumNameLength);
+        MemberJoined?.Invoke(memberId);
         Notify($"{_memberNames[memberId]} está na sala.");
     }
 
