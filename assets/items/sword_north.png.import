@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdhkg5s5jpe6q"
-path="res://.godot/imported/boots.png-7284b3f64f5c1a232d79ba8f82f0edd7.ctex"
+uid="uid://da3os2sejetlh"
+path="res://.godot/imported/sword_north.png-cb9c5ea53e7ff41d9b5be2fa0f08ca27.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/boots.png"
-dest_files=["res://.godot/imported/boots.png-7284b3f64f5c1a232d79ba8f82f0edd7.ctex"]
+source_file="res://assets/items/sword_north.png"
+dest_files=["res://.godot/imported/sword_north.png-cb9c5ea53e7ff41d9b5be2fa0f08ca27.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

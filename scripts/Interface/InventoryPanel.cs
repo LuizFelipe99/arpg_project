@@ -18,14 +18,14 @@ public partial class InventoryPanel : PanelContainer
 
     private static readonly EquipmentSlotLayout[] EquipmentLayouts =
     [
-        new(EquipmentSlot.Weapon, new Rect2(24f, 60f, 92f, 140f), 5f, "wand_fire"),
-        new(EquipmentSlot.Shield, new Rect2(312f, 60f, 92f, 140f), 5f, "shield"),
-        new(EquipmentSlot.Helmet, new Rect2(180f, 14f, 68f, 68f), 3f, "helmet"),
-        new(EquipmentSlot.Armor, new Rect2(172f, 90f, 84f, 92f), 4f, "armor"),
-        new(EquipmentSlot.Pants, new Rect2(142f, 190f, 68f, 76f), 3f, "pants"),
-        new(EquipmentSlot.Boots, new Rect2(218f, 190f, 68f, 76f), 3f, "boots"),
-        new(EquipmentSlot.Ring, new Rect2(124f, 26f, 48f, 48f), 2f, "ring"),
-        new(EquipmentSlot.Amulet, new Rect2(256f, 26f, 48f, 48f), 2f, "amulet")
+        new(EquipmentSlot.Weapon, new Rect2(24f, 60f, 92f, 140f), "wand_fire"),
+        new(EquipmentSlot.Shield, new Rect2(312f, 60f, 92f, 140f), "shield"),
+        new(EquipmentSlot.Helmet, new Rect2(180f, 14f, 68f, 68f), "helmet"),
+        new(EquipmentSlot.Armor, new Rect2(172f, 90f, 84f, 92f), "armor"),
+        new(EquipmentSlot.Pants, new Rect2(142f, 190f, 68f, 76f), "pants"),
+        new(EquipmentSlot.Boots, new Rect2(218f, 190f, 68f, 76f), "boots"),
+        new(EquipmentSlot.Ring, new Rect2(124f, 26f, 48f, 48f), "ring"),
+        new(EquipmentSlot.Amulet, new Rect2(256f, 26f, 48f, 48f), "amulet")
     ];
 
     private readonly Dictionary<EquipmentSlot, ItemSlotButton> _equipmentButtons = [];
@@ -77,7 +77,7 @@ public partial class InventoryPanel : PanelContainer
         foreach (var layout in EquipmentLayouts)
         {
             var slotButton = new ItemSlotButton();
-            slotButton.Initialize(layout.Area.Size, layout.IconScale, $"res://assets/sprites/{layout.GhostIcon}.png");
+            slotButton.Initialize(layout.Area.Size, $"res://assets/items/{layout.GhostIcon}.png");
             slotButton.Position = layout.Area.Position;
             slotButton.PrimaryClicked += _ => _character.Unequip(layout.Slot);
             slotButton.Hovered += tooltip.Track;
@@ -91,7 +91,7 @@ public partial class InventoryPanel : PanelContainer
         for (var buttonIndex = 0; buttonIndex < Character.InventoryCapacity; buttonIndex++)
         {
             var inventoryButton = new ItemSlotButton();
-            inventoryButton.Initialize(InventorySlotSize, 2f);
+            inventoryButton.Initialize(InventorySlotSize);
             inventoryButton.PrimaryClicked += Activate;
             inventoryButton.SecondaryClicked += Discard;
             inventoryButton.Hovered += tooltip.Track;
@@ -180,5 +180,5 @@ public partial class InventoryPanel : PanelContainer
         _hintLabel.Modulate = color;
     }
 
-    private sealed record EquipmentSlotLayout(EquipmentSlot Slot, Rect2 Area, float IconScale, string GhostIcon);
+    private sealed record EquipmentSlotLayout(EquipmentSlot Slot, Rect2 Area, string GhostIcon);
 }

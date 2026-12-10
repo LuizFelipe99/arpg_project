@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bys2xs21mjnv"
-path="res://.godot/imported/pants.png-481a17a351fedbd054161aab98311168.ctex"
+uid="uid://cqds2hjprf22o"
+path="res://.godot/imported/wand_ice.png-17a7f5563c15ee555be2e77a3f4c5b79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/pants.png"
-dest_files=["res://.godot/imported/pants.png-481a17a351fedbd054161aab98311168.ctex"]
+source_file="res://assets/items/wand_ice.png"
+dest_files=["res://.godot/imported/wand_ice.png-17a7f5563c15ee555be2e77a3f4c5b79.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

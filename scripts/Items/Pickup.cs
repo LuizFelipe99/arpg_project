@@ -21,6 +21,13 @@ public partial class Pickup : Area2D
         _iconRestPosition = _icon.Position;
     }
 
+    protected void ShowDetailedIcon(string iconPath, float displaySize)
+    {
+        ShowIcon(iconPath);
+        _icon.TextureFilter = TextureFilterEnum.LinearWithMipmaps;
+        _icon.Scale = Vector2.One * displaySize / _icon.Texture.GetHeight();
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         _elapsedSeconds += (float)delta;

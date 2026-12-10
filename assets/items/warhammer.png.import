@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmwkc4ijnr3ui"
-path="res://.godot/imported/greataxe.png-8cb6aa478a3869e73e05d8ae7553b21e.ctex"
+uid="uid://bttcbxkm4502o"
+path="res://.godot/imported/warhammer.png-6f52fc6079f83dd23340d70fc5431166.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/greataxe.png"
-dest_files=["res://.godot/imported/greataxe.png-8cb6aa478a3869e73e05d8ae7553b21e.ctex"]
+source_file="res://assets/items/warhammer.png"
+dest_files=["res://.godot/imported/warhammer.png-6f52fc6079f83dd23340d70fc5431166.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

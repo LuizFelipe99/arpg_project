@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwyb7drfofrrm"
-path="res://.godot/imported/helmet.png-deb4ac63ba85a6036b9108aff184351d.ctex"
+uid="uid://cresl0lx8kttb"
+path="res://.godot/imported/wand_lightning.png-d1083d523092f5f8a9db705156c293b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/helmet.png"
-dest_files=["res://.godot/imported/helmet.png-deb4ac63ba85a6036b9108aff184351d.ctex"]
+source_file="res://assets/items/wand_lightning.png"
+dest_files=["res://.godot/imported/wand_lightning.png-d1083d523092f5f8a9db705156c293b2.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

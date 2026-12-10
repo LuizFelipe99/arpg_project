@@ -78,14 +78,14 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private HBoxContainer CreateStockRow()
     {
         var row = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-        FillWithSlots(row, _stockSlots, _catalog.Economy.StockSize, StockSlotSize, 3f);
+        FillWithSlots(row, _stockSlots, _catalog.Economy.StockSize, StockSlotSize);
         return row;
     }
 
     private ScrollContainer CreateSoldArea()
     {
         var grid = new GridContainer { Columns = SoldColumnCount };
-        FillWithSlots(grid, _soldSlots, Merchant.RepurchaseCapacity, SoldSlotSize, 2f);
+        FillWithSlots(grid, _soldSlots, Merchant.RepurchaseCapacity, SoldSlotSize);
         var scroll = new ScrollContainer
         {
             CustomMinimumSize = SoldAreaSize,
@@ -99,13 +99,12 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         Container container,
         List<PricedSlot> slots,
         int slotCount,
-        Vector2 slotSize,
-        float iconScale)
+        Vector2 slotSize)
     {
         for (var slotIndex = 0; slotIndex < slotCount; slotIndex++)
         {
             var slot = new PricedSlot();
-            slot.Initialize(slotSize, iconScale, Buy, _tooltip);
+            slot.Initialize(slotSize, Buy, _tooltip);
             slots.Add(slot);
             container.AddChild(slot);
         }

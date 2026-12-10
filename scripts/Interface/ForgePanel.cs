@@ -76,14 +76,14 @@ public partial class ForgePanel : PanelContainer, IItemReceiver
         for (var slotIndex = 0; slotIndex < ItemForge.IngredientCount; slotIndex++)
         {
             var ingredientButton = new ItemSlotButton();
-            ingredientButton.Initialize(IngredientSlotSize, 3f);
+            ingredientButton.Initialize(IngredientSlotSize);
             ingredientButton.PrimaryClicked += Receive;
             ingredientButton.Hovered += tooltip.Track;
             _ingredientButtons.Add(ingredientButton);
             _ingredientRow.AddChild(ingredientButton);
         }
 
-        _resultButton.Initialize(ResultSlotSize, 4f);
+        _resultButton.Initialize(ResultSlotSize);
         _resultButton.Hovered += tooltip.Track;
         _resultHolder.AddChild(_resultButton);
     }

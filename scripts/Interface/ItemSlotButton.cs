@@ -9,6 +9,7 @@ public partial class ItemSlotButton : Button
     private const string NormalTexturePath = "res://assets/ui/slot.png";
     private const string HoverTexturePath = "res://assets/ui/slot_hover.png";
     private const float TextureMargin = 6f;
+    private const float IconFillRatio = 0.84f;
 
     private static readonly Color EmptyTint = new(0.36f, 0.34f, 0.46f);
     private static readonly Color GhostTint = new(0f, 0f, 0f, 0.42f);
@@ -19,7 +20,6 @@ public partial class ItemSlotButton : Button
     private Texture2D? _ghostIcon;
     private Texture2D? _itemIcon;
     private Texture2D? _occupyingIcon;
-    private float _iconScale = 2f;
     private bool _isReserved;
 
     public event Action<ItemInstance>? PrimaryClicked;
@@ -28,9 +28,9 @@ public partial class ItemSlotButton : Button
 
     public ItemInstance? Item { get; private set; }
 
-    public void Initialize(Vector2 size, float iconScale, string? ghostIconPath = null)
+    public void Initialize(Vector2 size, string? ghostIconPath = null)
     {
-        _iconScale = iconScale;
+        TextureFilter = TextureFilterEnum.LinearWithMipmaps;
         _ghostIcon = ghostIconPath is null ? null : GD.Load<Texture2D>(ghostIconPath);
         CustomMinimumSize = size;
         Size = size;
@@ -98,7 +98,7 @@ public partial class ItemSlotButton : Button
 
     private void DrawIcon(Texture2D icon, Color tint)
     {
-        var iconSize = icon.GetSize() * _iconScale;
+        var iconSize = Vector2.One * Mathf.Round(Mathf.Min(Size.X, Size.Y) * IconFillRatio);
         DrawTextureRect(icon, new Rect2(((Size - iconSize) / 2f).Round(), iconSize), false, tint);
     }
 

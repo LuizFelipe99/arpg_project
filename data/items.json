@@ -3,7 +3,7 @@
     "id": "ember_staff",
     "name": "Cajado de Brasa",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/staff_fire.png",
+    "iconPath": "res://assets/items/staff_fire.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 6,
@@ -18,7 +18,7 @@
     "id": "fire_wand",
     "name": "Varinha de Brasa",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/wand_fire.png",
+    "iconPath": "res://assets/items/wand_fire.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 3,
@@ -33,7 +33,7 @@
     "id": "ice_staff",
     "name": "Cajado de Gelo",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/staff_ice.png",
+    "iconPath": "res://assets/items/staff_ice.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 6,
@@ -48,7 +48,7 @@
     "id": "ice_wand",
     "name": "Varinha de Gelo",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/wand_ice.png",
+    "iconPath": "res://assets/items/wand_ice.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 3,
@@ -63,7 +63,7 @@
     "id": "lightning_staff",
     "name": "Cajado de Trovão",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/staff_lightning.png",
+    "iconPath": "res://assets/items/staff_lightning.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 6,
@@ -78,7 +78,7 @@
     "id": "lightning_wand",
     "name": "Varinha de Trovão",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/wand_lightning.png",
+    "iconPath": "res://assets/items/wand_lightning.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 3,
@@ -93,7 +93,7 @@
     "id": "death_staff",
     "name": "Cajado de Ossos",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/staff_death.png",
+    "iconPath": "res://assets/items/staff_death.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 6,
@@ -108,7 +108,7 @@
     "id": "death_wand",
     "name": "Varinha de Ossos",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/wand_death.png",
+    "iconPath": "res://assets/items/wand_death.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 3,
@@ -123,7 +123,7 @@
     "id": "poison_staff",
     "name": "Cajado de Peçonha",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/staff_poison.png",
+    "iconPath": "res://assets/items/staff_poison.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 6,
@@ -138,7 +138,7 @@
     "id": "poison_wand",
     "name": "Varinha de Peçonha",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/wand_poison.png",
+    "iconPath": "res://assets/items/wand_poison.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 3,
@@ -153,7 +153,7 @@
     "id": "oak_shield",
     "name": "Escudo de Carvalho",
     "slot": "Shield",
-    "iconPath": "res://assets/sprites/shield.png",
+    "iconPath": "res://assets/items/shield.png",
     "baseStat": {
       "stat": "BlockChance",
       "minimum": 0.08,
@@ -168,7 +168,7 @@
     "id": "iron_helmet",
     "name": "Elmo de Ferro",
     "slot": "Helmet",
-    "iconPath": "res://assets/sprites/helmet.png",
+    "iconPath": "res://assets/items/helmet.png",
     "baseStat": {
       "stat": "Armor",
       "minimum": 5,
@@ -183,7 +183,7 @@
     "id": "leather_armor",
     "name": "Couraça Remendada",
     "slot": "Armor",
-    "iconPath": "res://assets/sprites/armor.png",
+    "iconPath": "res://assets/items/armor.png",
     "baseStat": {
       "stat": "MaximumHealth",
       "minimum": 14,
@@ -198,7 +198,7 @@
     "id": "hide_pants",
     "name": "Calça de Couro",
     "slot": "Pants",
-    "iconPath": "res://assets/sprites/pants.png",
+    "iconPath": "res://assets/items/pants.png",
     "baseStat": {
       "stat": "Armor",
       "minimum": 5,
@@ -213,7 +213,7 @@
     "id": "traveler_boots",
     "name": "Botas do Viajante",
     "slot": "Boots",
-    "iconPath": "res://assets/sprites/boots.png",
+    "iconPath": "res://assets/items/boots.png",
     "baseStat": {
       "stat": "MoveSpeed",
       "minimum": 0.03,
@@ -228,7 +228,7 @@
     "id": "moon_amulet",
     "name": "Amuleto Lunar",
     "slot": "Amulet",
-    "iconPath": "res://assets/sprites/amulet.png",
+    "iconPath": "res://assets/items/amulet.png",
     "baseStat": {
       "stat": "MaximumMana",
       "minimum": 10,
@@ -243,7 +243,7 @@
     "id": "bone_ring",
     "name": "Anel de Osso",
     "slot": "Ring",
-    "iconPath": "res://assets/sprites/ring.png",
+    "iconPath": "res://assets/items/ring.png",
     "baseStat": {
       "stat": "CriticalChance",
       "minimum": 0.02,
@@ -258,7 +258,7 @@
     "id": "iron_axe",
     "name": "Machado de Ferro",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/axe_iron.png",
+    "iconPath": "res://assets/items/axe_iron.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 3,
@@ -273,7 +273,7 @@
     "id": "north_sword",
     "name": "Espada do Norte",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/sword_north.png",
+    "iconPath": "res://assets/items/sword_north.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 4,
@@ -288,7 +288,7 @@
     "id": "great_axe",
     "name": "Machado de Guerra",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/greataxe.png",
+    "iconPath": "res://assets/items/greataxe.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 6,
@@ -303,7 +303,7 @@
     "id": "war_hammer",
     "name": "Martelo Rúnico",
     "slot": "Weapon",
-    "iconPath": "res://assets/sprites/warhammer.png",
+    "iconPath": "res://assets/items/warhammer.png",
     "baseStat": {
       "stat": "Damage",
       "minimum": 7,
