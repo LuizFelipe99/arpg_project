@@ -5,7 +5,9 @@
     "colorHex": "c9c9d1",
     "weight": 62,
     "affixCount": 0,
-    "powerMultiplier": 1.0
+    "powerMultiplier": 1.0,
+    "saleValue": 4,
+    "stockWeight": 50
   },
   {
     "id": "magic",
@@ -13,7 +15,9 @@
     "colorHex": "5b9dff",
     "weight": 26,
     "affixCount": 1,
-    "powerMultiplier": 1.15
+    "powerMultiplier": 1.15,
+    "saleValue": 10,
+    "stockWeight": 35
   },
   {
     "id": "rare",
@@ -21,7 +25,9 @@
     "colorHex": "ffd54a",
     "weight": 10,
     "affixCount": 3,
-    "powerMultiplier": 1.35
+    "powerMultiplier": 1.35,
+    "saleValue": 35,
+    "stockWeight": 15
   },
   {
     "id": "legendary",
@@ -29,7 +35,9 @@
     "colorHex": "ff7a2f",
     "weight": 2,
     "affixCount": 4,
-    "powerMultiplier": 1.7
+    "powerMultiplier": 1.7,
+    "saleValue": 160,
+    "stockWeight": 0
   },
   {
     "id": "profane",
@@ -37,6 +45,8 @@
     "colorHex": "ff2438",
     "weight": 0.12,
     "affixCount": 5,
-    "powerMultiplier": 2.1
+    "powerMultiplier": 2.1,
+    "saleValue": 900,
+    "stockWeight": 0
   }
 ]

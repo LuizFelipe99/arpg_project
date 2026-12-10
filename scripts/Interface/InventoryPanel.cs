@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Persistence;
 using ArpgBase.Players;
 using Godot;
 
@@ -33,6 +34,7 @@ public partial class InventoryPanel : PanelContainer
     [Export] private Control _equipmentArea = null!;
     [Export] private GridContainer _inventoryGrid = null!;
     [Export] private Label _capacityLabel = null!;
+    [Export] private Label _goldLabel = null!;
     [Export] private Label _attackLabel = null!;
     [Export] private Label _defenseLabel = null!;
     [Export] private Label _hintLabel = null!;
@@ -41,6 +43,7 @@ public partial class InventoryPanel : PanelContainer
 
     private Character _character = null!;
     private GameCatalog _catalog = null!;
+    private AccountWallet _wallet = null!;
     private IReadOnlyList<IItemReceiver> _itemReceivers = [];
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
@@ -48,17 +51,20 @@ public partial class InventoryPanel : PanelContainer
     public void Initialize(
         Character character,
         GameCatalog catalog,
+        AccountWallet wallet,
         IReadOnlyList<IItemReceiver> itemReceivers,
         ItemTooltip tooltip)
     {
         _character = character;
         _catalog = catalog;
+        _wallet = wallet;
         _itemReceivers = itemReceivers;
         CreateEquipmentButtons(tooltip);
         CreateInventoryButtons(tooltip);
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
+        wallet.Changed += RefreshWhenVisible;
         VisibilityChanged += RefreshWhenVisible;
         foreach (var receiver in itemReceivers)
         {
@@ -137,6 +143,7 @@ public partial class InventoryPanel : PanelContainer
         }
 
         _capacityLabel.Text = $"Mochila  {_character.Inventory.Count}/{Character.InventoryCapacity}";
+        _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         ShowHint(receiver?.InventoryHint ?? EquipHint, HintColor);
         RefreshStats();
     }

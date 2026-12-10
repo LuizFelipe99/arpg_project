@@ -50,6 +50,14 @@ O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesm
 
 Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. A sala ainda não mostra os outros jogadores no mapa.
 
+## Ouro e mercadora
+
+Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derrubam. O total é da conta, vale para todos os personagens do computador e fica em `user://account/wallet.json`.
+
+A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos da classe e do level do personagem, até Raro, além de poções acima das que a fonte repõe. O estoque muda quando o personagem volta de um mapa. Enquanto a janela está aberta, os últimos 8 itens vendidos podem ser recuperados pelo mesmo preço, e um item comprado pode ser devolvido pelo que custou.
+
+`data/economy.json` controla ouro e preços, `saleValue` e `stockWeight` em `data/rarities.json` definem valor e chance no estoque, e `price` em `data/potions.json` define o preço das poções. Ouro ainda não entra na troca entre jogadores.
+
 ## Classes e atributos
 
 `data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.

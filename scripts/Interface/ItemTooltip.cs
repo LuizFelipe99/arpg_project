@@ -10,6 +10,7 @@ public partial class ItemTooltip : HBoxContainer
     private const int MaximumCardCount = 3;
     private const float WindowDistance = 10f;
     private const float ScreenMargin = 8f;
+    private const string PriceColorHex = "ffd466";
 
     private readonly List<TooltipCard> _cards = [];
 
@@ -20,6 +21,7 @@ public partial class ItemTooltip : HBoxContainer
     private ItemInstance? _displayedItem;
 
     public bool IsComparisonEnabled { get; set; } = true;
+    public Func<ItemInstance, string>? DescribePrice { get; set; }
 
     public void Initialize(Character character, GameCatalog catalog)
     {
@@ -66,7 +68,9 @@ public partial class ItemTooltip : HBoxContainer
         var difference = replacedItems.Count > 0 ? _describer.DescribeDifference(item, replacedItems) : string.Empty;
         _displayedItem = item;
         _cards[^1].Display(
-            isEquipped ? "EQUIPADO" : string.Empty, _describer.Describe(item) + difference, GetRarityColor(item));
+            isEquipped ? "EQUIPADO" : string.Empty,
+            _describer.Describe(item) + difference + DescribeMarkedPrice(item),
+            GetRarityColor(item));
         for (var cardIndex = 0; cardIndex < MaximumCardCount - 1; cardIndex++)
         {
             DisplayReplacedItem(_cards[cardIndex], replacedItems.ElementAtOrDefault(cardIndex));
@@ -75,6 +79,12 @@ public partial class ItemTooltip : HBoxContainer
         Visible = true;
         Modulate = Colors.Transparent;
         ResetSize();
+    }
+
+    private string DescribeMarkedPrice(ItemInstance item)
+    {
+        var isPriced = DescribePrice is not null && !_character.Equipment.Values.Contains(item);
+        return isPriced ? $"\n\n[color=#{PriceColorHex}]{DescribePrice!(item)}[/color]" : string.Empty;
     }
 
     private void DisplayReplacedItem(TooltipCard card, ItemInstance? replacedItem)

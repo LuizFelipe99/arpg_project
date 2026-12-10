@@ -33,6 +33,7 @@ public sealed class GameCatalog
         _zonesById = Zones.ToDictionary(zone => zone.Id);
     }
 
+    public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
     public IReadOnlyList<ItemDefinition> Items { get; } = LoadTable<ItemDefinition>("items");
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");
@@ -111,6 +112,11 @@ public sealed class GameCatalog
 
     private static List<TDefinition> LoadTable<TDefinition>(string tableName)
     {
+        return Load<List<TDefinition>>(tableName);
+    }
+
+    private static TContent Load<TContent>(string tableName)
+    {
         var tablePath = $"res://data/{tableName}.json";
         var tableContent = FileAccess.GetFileAsString(tablePath);
         if (string.IsNullOrEmpty(tableContent))
@@ -118,7 +124,7 @@ public sealed class GameCatalog
             throw new InvalidOperationException($"Tabela vazia ou ausente: {tablePath}");
         }
 
-        return JsonSerializer.Deserialize<List<TDefinition>>(tableContent, SerializerOptions)
+        return JsonSerializer.Deserialize<TContent>(tableContent, SerializerOptions)
             ?? throw new InvalidOperationException($"Tabela inválida: {tablePath}");
     }
 }

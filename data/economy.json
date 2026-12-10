@@ -1,0 +1,10 @@
+{
+  "goldDropChance": 0.3,
+  "goldPerDrop": 4,
+  "goldVariation": 0.35,
+  "growthPerLevel": 0.12,
+  "eliteGoldMultiplier": 6,
+  "bossGoldMultiplier": 45,
+  "purchaseMultiplier": 8,
+  "stockSize": 6
+}

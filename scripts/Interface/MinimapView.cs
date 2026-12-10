@@ -14,6 +14,7 @@ public partial class MinimapView : Control
     private static readonly Color WaypointColor = new(0.3f, 0.85f, 1f);
     private static readonly Color ExitColor = new(0.85f, 0.45f, 1f);
     private static readonly Color TownPortalColor = new(0.35f, 0.6f, 1f);
+    private static readonly Color MerchantColor = new(0.5f, 0.95f, 0.6f);
     private static readonly Color StashColor = new(1f, 0.9f, 0.5f);
     private static readonly Color WorkbenchColor = new(1f, 0.66f, 0.25f);
     private static readonly Color FountainColor = new(0.4f, 1f, 0.75f);
@@ -83,6 +84,7 @@ public partial class MinimapView : Control
         DrawLandmark(zone, zone.Fountain, FountainColor);
         DrawLandmark(zone, zone.Workbench, WorkbenchColor);
         DrawLandmark(zone, zone.Stash, StashColor);
+        DrawLandmark(zone, zone.MerchantStand, MerchantColor);
         DrawLandmark(zone, zone.TownPortal, TownPortalColor);
     }
 

@@ -15,6 +15,8 @@ public partial class CharacterAutosave : Node
     private bool _hasPendingChanges;
     private double _secondsSinceLastSave;
 
+    public event Action? Saving;
+
     public Character LoadCharacter(GameCatalog catalog)
     {
         var save = _repository.Find(_slotName) ?? new CharacterSave();
@@ -32,12 +34,12 @@ public partial class CharacterAutosave : Node
         }
 
         _secondsSinceLastSave = 0d;
-        SavePendingChanges();
+        SaveEverything();
     }
 
     public override void _ExitTree()
     {
-        SavePendingChanges();
+        SaveEverything();
     }
 
     public void SavePendingChanges()
@@ -56,6 +58,12 @@ public partial class CharacterAutosave : Node
         {
             GD.PushError($"Não foi possível salvar o personagem: {exception.Message}");
         }
+    }
+
+    private void SaveEverything()
+    {
+        SavePendingChanges();
+        Saving?.Invoke();
     }
 
     private static CharacterSave RemoveUnknownItems(CharacterSave save, GameCatalog catalog)

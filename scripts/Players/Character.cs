@@ -161,10 +161,11 @@ public sealed class Character
         return true;
     }
 
-    public bool CanUse(ItemInstance item)
+    public bool CanUse(ItemInstance item) => CanUse(_catalog.GetItem(item.DefinitionId));
+
+    public bool CanUse(ItemDefinition definition)
     {
-        var requiredClassId = _catalog.GetItem(item.DefinitionId).ClassId;
-        return requiredClassId is null || requiredClassId == Class.Id;
+        return definition.ClassId is null || definition.ClassId == Class.Id;
     }
 
     public bool TryEquip(ItemInstance item)

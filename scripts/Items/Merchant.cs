@@ -1,0 +1,156 @@
+using ArpgBase.Core;
+using ArpgBase.Persistence;
+using ArpgBase.Players;
+
+namespace ArpgBase.Items;
+
+public sealed class Merchant(
+    GameCatalog catalog,
+    LootGenerator lootGenerator,
+    AccountWallet wallet,
+    Character character,
+    Action saveCharacter,
+    Random random)
+{
+    public const int RepurchaseCapacity = 8;
+
+    private readonly List<ItemInstance> _stock = [];
+    private readonly List<ItemInstance> _soldItems = [];
+    private readonly Dictionary<Guid, long> _agreedPrices = [];
+
+    public event Action? Changed;
+
+    public IReadOnlyList<ItemInstance> Stock => _stock;
+    public IReadOnlyList<ItemInstance> SoldItems => _soldItems;
+
+    public void Restock()
+    {
+        _stock.Clear();
+        var offeredGroups = catalog.Items
+            .Where(character.CanUse)
+            .GroupBy(definition => definition.Slot)
+            .OrderBy(_ => random.Next())
+            .Take(catalog.Economy.StockSize);
+        foreach (var group in offeredGroups)
+        {
+            _stock.Add(CreateOffer(group.ToList()));
+        }
+
+        Changed?.Invoke();
+    }
+
+    public void EndVisit()
+    {
+        _soldItems.Clear();
+        _agreedPrices.Clear();
+        Changed?.Invoke();
+    }
+
+    public long GetSalePrice(ItemInstance item)
+    {
+        return _agreedPrices.TryGetValue(item.Id, out var agreedPrice)
+            ? agreedPrice
+            : catalog.Economy.CalculateSalePrice(catalog.GetRarity(item.RarityId), item.ItemLevel);
+    }
+
+    public long GetPurchasePrice(ItemInstance item)
+    {
+        return _agreedPrices.TryGetValue(item.Id, out var agreedPrice)
+            ? agreedPrice
+            : catalog.Economy.CalculatePurchasePrice(catalog.GetRarity(item.RarityId), item.ItemLevel);
+    }
+
+    public long GetPotionPrice(PotionDefinition potion)
+    {
+        return catalog.Economy.CalculatePotionPrice(potion, character.Level);
+    }
+
+    public MerchantResult Sell(ItemInstance item)
+    {
+        var price = GetSalePrice(item);
+        if (!character.Inventory.Contains(item) || !wallet.TryExchange(price))
+        {
+            return MerchantResult.Failed;
+        }
+
+        _agreedPrices[item.Id] = price;
+        RememberSale(item);
+        character.Discard(item);
+        saveCharacter();
+        Changed?.Invoke();
+        return MerchantResult.Completed;
+    }
+
+    public MerchantResult Buy(ItemInstance item)
+    {
+        var origin = _soldItems.Contains(item) ? _soldItems : _stock;
+        var price = GetPurchasePrice(item);
+        if (!origin.Contains(item))
+        {
+            return MerchantResult.Failed;
+        }
+
+        if (wallet.Gold < price)
+        {
+            return MerchantResult.NotEnoughGold;
+        }
+
+        if (!character.TryCollect(item))
+        {
+            return MerchantResult.NoRoom;
+        }
+
+        if (!wallet.TryExchange(-price))
+        {
+            character.Discard(item);
+            return MerchantResult.Failed;
+        }
+
+        _agreedPrices[item.Id] = price;
+        origin.Remove(item);
+        saveCharacter();
+        Changed?.Invoke();
+        return MerchantResult.Completed;
+    }
+
+    public MerchantResult BuyPotion(PotionDefinition potion)
+    {
+        if (character.CountPotions(potion.Type) >= potion.Capacity)
+        {
+            return MerchantResult.NoRoom;
+        }
+
+        var price = GetPotionPrice(potion);
+        if (wallet.Gold < price)
+        {
+            return MerchantResult.NotEnoughGold;
+        }
+
+        if (!wallet.TryExchange(-price))
+        {
+            return MerchantResult.Failed;
+        }
+
+        character.TryAddPotion(potion);
+        saveCharacter();
+        Changed?.Invoke();
+        return MerchantResult.Completed;
+    }
+
+    private ItemInstance CreateOffer(List<ItemDefinition> definitions)
+    {
+        var rarity = random.PickWeighted(catalog.Rarities, candidate => candidate.StockWeight);
+        return lootGenerator.Create(definitions[random.Next(definitions.Count)], rarity, character.Level);
+    }
+
+    private void RememberSale(ItemInstance item)
+    {
+        _soldItems.Insert(0, item);
+        if (_soldItems.Count <= RepurchaseCapacity)
+        {
+            return;
+        }
+
+        _soldItems.RemoveAt(RepurchaseCapacity);
+    }
+}

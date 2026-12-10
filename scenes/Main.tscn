@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Projectile.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/LootDrop.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://scenes/PotionDrop.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/GoldDrop.tscn" id="42"]
 [ext_resource type="PackedScene" path="res://scenes/Zone.tscn" id="15"]
 [ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="16"]
 
@@ -49,6 +50,7 @@ _effects = NodePath("../CombatEffects")
 script = ExtResource("2")
 _lootDropScene = ExtResource("13")
 _potionDropScene = ExtResource("14")
+_goldDropScene = ExtResource("42")
 _effects = NodePath("../CombatEffects")
 
 [node name="Actors" type="Node2D" parent="."]
