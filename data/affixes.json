@@ -1,420 +1,420 @@
 [
   {
-	"range": {
-	  "stat": "Damage",
-	  "minimum": 2,
-	  "maximum": 4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Weapon",
+    "range": {
+      "stat": "Damage",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon",
       "Ring"
-	],
-	"weight": 30,
-	"classId": null
+    ],
+    "weight": 30,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "AttackSpeed",
-	  "minimum": 0.06,
-	  "maximum": 0.14,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
+    "range": {
+      "stat": "AttackSpeed",
+      "minimum": 0.06,
+      "maximum": 0.14,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
       "Ring"
-	],
-	"weight": 25,
-	"classId": null
+    ],
+    "weight": 25,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "CriticalChance",
-	  "minimum": 0.03,
-	  "maximum": 0.07,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Ring",
+    "range": {
+      "stat": "CriticalChance",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Ring",
       "Amulet"
-	],
-	"weight": 20,
-	"classId": null
+    ],
+    "weight": 20,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "MaximumHealth",
-	  "minimum": 8,
-	  "maximum": 18,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Armor",
-	  "Ring",
-	  "Helmet",
-	  "Pants",
-	  "Shield",
+    "range": {
+      "stat": "MaximumHealth",
+      "minimum": 8,
+      "maximum": 18,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Armor",
+      "Ring",
+      "Helmet",
+      "Pants",
+      "Shield",
       "Amulet"
-	],
-	"weight": 30,
-	"classId": null
+    ],
+    "weight": 30,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "MoveSpeed",
-	  "minimum": 0.03,
-	  "maximum": 0.08,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Armor",
+    "range": {
+      "stat": "MoveSpeed",
+      "minimum": 0.03,
+      "maximum": 0.08,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Armor",
       "Ring"
-	],
-	"weight": 12,
-	"classId": null
+    ],
+    "weight": 12,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "LifeOnKill",
-	  "minimum": 1,
-	  "maximum": 2,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Weapon",
-	  "Armor",
+    "range": {
+      "stat": "LifeOnKill",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon",
+      "Armor",
       "Ring"
-	],
-	"weight": 20,
-	"classId": null
+    ],
+    "weight": 20,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "AttackSpeed",
-	  "minimum": 0.03,
-	  "maximum": 0.07,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Armor",
+    "range": {
+      "stat": "AttackSpeed",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Armor",
       "Boots"
-	],
-	"weight": 10,
-	"classId": null
+    ],
+    "weight": 10,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "Damage",
-	  "minimum": 1,
-	  "maximum": 2,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Armor",
-	  "Helmet",
+    "range": {
+      "stat": "Damage",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Armor",
+      "Helmet",
       "Amulet"
-	],
-	"weight": 12,
-	"classId": null
+    ],
+    "weight": 12,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "ProjectileCount",
-	  "minimum": 1,
-	  "maximum": 1,
-	  "scalesWithLevel": false
-	},
-	"slots": [
+    "range": {
+      "stat": "ProjectileCount",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
       "Weapon"
-	],
-	"weight": 8,
-	"classId": "arcanist"
+    ],
+    "weight": 8,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "MaximumMana",
-	  "minimum": 5,
-	  "maximum": 10,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Weapon",
-	  "Helmet",
-	  "Armor",
-	  "Pants",
+    "range": {
+      "stat": "MaximumMana",
+      "minimum": 5,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon",
+      "Helmet",
+      "Armor",
+      "Pants",
       "Ring"
-	],
-	"weight": 18,
-	"classId": null
+    ],
+    "weight": 18,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "ManaRegeneration",
-	  "minimum": 0.4,
-	  "maximum": 1.0,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Ring",
-	  "Helmet",
+    "range": {
+      "stat": "ManaRegeneration",
+      "minimum": 0.4,
+      "maximum": 1.0,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Ring",
+      "Helmet",
       "Amulet"
-	],
-	"weight": 15,
-	"classId": null
+    ],
+    "weight": 15,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "Armor",
-	  "minimum": 3,
-	  "maximum": 6,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Shield",
-	  "Helmet",
-	  "Armor",
-	  "Pants",
+    "range": {
+      "stat": "Armor",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Shield",
+      "Helmet",
+      "Armor",
+      "Pants",
       "Boots"
-	],
-	"weight": 30,
-	"classId": null
+    ],
+    "weight": 30,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "BlockChance",
-	  "minimum": 0.02,
-	  "maximum": 0.04,
-	  "scalesWithLevel": false
-	},
-	"slots": [
+    "range": {
+      "stat": "BlockChance",
+      "minimum": 0.02,
+      "maximum": 0.04,
+      "scalesWithLevel": false
+    },
+    "slots": [
       "Shield"
-	],
-	"weight": 20,
-	"classId": null
+    ],
+    "weight": 20,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "FireDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
-	  "Helmet",
+    "range": {
+      "stat": "FireDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
       "Shield"
-	],
-	"weight": 9,
-	"classId": "arcanist"
+    ],
+    "weight": 9,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "IceDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
-	  "Helmet",
+    "range": {
+      "stat": "IceDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
       "Shield"
-	],
-	"weight": 9,
-	"classId": "arcanist"
+    ],
+    "weight": 9,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "LightningDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
-	  "Helmet",
+    "range": {
+      "stat": "LightningDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
       "Shield"
-	],
-	"weight": 9,
-	"classId": "arcanist"
+    ],
+    "weight": 9,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "DeathDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
-	  "Helmet",
+    "range": {
+      "stat": "DeathDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
       "Shield"
-	],
-	"weight": 9,
-	"classId": "arcanist"
+    ],
+    "weight": 9,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "PoisonDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
-	  "Helmet",
+    "range": {
+      "stat": "PoisonDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
       "Shield"
-	],
-	"weight": 9,
-	"classId": "arcanist"
+    ],
+    "weight": 9,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "Strength",
-	  "minimum": 2,
-	  "maximum": 4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Shield",
-	  "Armor",
-	  "Pants",
+    "range": {
+      "stat": "Strength",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Shield",
+      "Armor",
+      "Pants",
       "Ring"
-	],
-	"weight": 12,
-	"classId": null
+    ],
+    "weight": 12,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "Dexterity",
-	  "minimum": 2,
-	  "maximum": 4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Boots",
-	  "Pants",
-	  "Ring",
+    "range": {
+      "stat": "Dexterity",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Boots",
+      "Pants",
+      "Ring",
       "Weapon"
-	],
-	"weight": 12,
-	"classId": null
+    ],
+    "weight": 12,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "Intelligence",
-	  "minimum": 2,
-	  "maximum": 4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Weapon",
-	  "Helmet",
-	  "Amulet",
+    "range": {
+      "stat": "Intelligence",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon",
+      "Helmet",
+      "Amulet",
       "Ring"
-	],
-	"weight": 12,
-	"classId": "arcanist"
+    ],
+    "weight": 12,
+    "classId": "arcanist"
   },
   {
-	"range": {
-	  "stat": "Energy",
-	  "minimum": 2,
-	  "maximum": 4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Helmet",
-	  "Amulet",
-	  "Weapon",
+    "range": {
+      "stat": "Energy",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Helmet",
+      "Amulet",
+      "Weapon",
       "Boots"
-	],
-	"weight": 12,
-	"classId": null
+    ],
+    "weight": 12,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "Vitality",
-	  "minimum": 2,
-	  "maximum": 4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Armor",
-	  "Pants",
-	  "Shield",
-	  "Boots",
+    "range": {
+      "stat": "Vitality",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Armor",
+      "Pants",
+      "Shield",
+      "Boots",
       "Helmet"
-	],
-	"weight": 12,
-	"classId": null
+    ],
+    "weight": 12,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "SkillDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
+    "range": {
+      "stat": "SkillDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
       "Helmet"
-	],
-	"weight": 14,
-	"classId": null
+    ],
+    "weight": 14,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "CriticalDamage",
-	  "minimum": 0.08,
-	  "maximum": 0.2,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Ring",
+    "range": {
+      "stat": "CriticalDamage",
+      "minimum": 0.08,
+      "maximum": 0.2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Ring",
       "Amulet"
-	],
-	"weight": 14,
-	"classId": null
+    ],
+    "weight": 14,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "HealthRegeneration",
-	  "minimum": 0.6,
-	  "maximum": 1.4,
-	  "scalesWithLevel": true
-	},
-	"slots": [
-	  "Armor",
-	  "Ring",
-	  "Shield",
+    "range": {
+      "stat": "HealthRegeneration",
+      "minimum": 0.6,
+      "maximum": 1.4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Armor",
+      "Ring",
+      "Shield",
       "Amulet"
-	],
-	"weight": 14,
-	"classId": null
+    ],
+    "weight": 14,
+    "classId": null
   },
   {
-	"range": {
-	  "stat": "PhysicalDamage",
-	  "minimum": 0.05,
-	  "maximum": 0.12,
-	  "scalesWithLevel": false
-	},
-	"slots": [
-	  "Weapon",
-	  "Amulet",
-	  "Helmet",
+    "range": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
       "Shield"
-	],
-	"weight": 18,
-	"classId": "viking"
+    ],
+    "weight": 18,
+    "classId": "viking"
   }
 ]
