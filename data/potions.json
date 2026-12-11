@@ -9,7 +9,9 @@
     "dropChance": 0.045,
     "capacity": 10,
     "townRefill": 5,
-    "price": 12
+    "price": 12,
+    "restorationStat": "HealthPotionHealing",
+    "capacityStat": "HealthPotionCapacity"
   },
   {
     "type": "Mana",
@@ -21,6 +23,8 @@
     "dropChance": 0.02,
     "capacity": 10,
     "townRefill": 5,
-    "price": 12
+    "price": 12,
+    "restorationStat": "ManaPotionHealing",
+    "capacityStat": "ManaPotionCapacity"
   }
 ]

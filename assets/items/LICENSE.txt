@@ -7,4 +7,4 @@ Não permitido: revender, redistribuir ou compartilhar os arquivos de imagem sol
 
 O autor informa que os ícones foram gerados com IA e refinados à mão. Lojas como a Steam pedem que isso seja declarado.
 
-Cajados e varinhas foram recoloridos para cada elemento. Os arquivos ring.png e amulet.png são nossos.
+Cajados e varinhas foram recoloridos para cada elemento. Os arquivos ring.png, amulet.png, belt_cloth.png, belt_leather.png e belt_iron.png são nossos.

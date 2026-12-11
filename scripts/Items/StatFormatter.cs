@@ -35,7 +35,11 @@ public static class StatFormatter
         [StatType.PhysicalDamage] = ("Dano Físico", true),
         [StatType.CastSpeed] = ("Velocidade de conjuração", true),
         [StatType.ClassSpeed] = ("Velocidade da classe", true),
-        [StatType.LifeOnHit] = ("Vida por acerto", false)
+        [StatType.LifeOnHit] = ("Vida por acerto", false),
+        [StatType.HealthPotionHealing] = ("Cura das poções de vida", true),
+        [StatType.ManaPotionHealing] = ("Mana das poções de mana", true),
+        [StatType.HealthPotionCapacity] = ("Poções de vida carregadas", false),
+        [StatType.ManaPotionCapacity] = ("Poções de mana carregadas", false)
     };
 
     public static string Describe(StatRoll roll)

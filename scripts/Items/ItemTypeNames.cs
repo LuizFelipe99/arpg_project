@@ -11,7 +11,8 @@ public static class ItemTypeNames
         [EquipmentSlot.Pants] = "Calça",
         [EquipmentSlot.Boots] = "Botas",
         [EquipmentSlot.Amulet] = "Amuleto",
-        [EquipmentSlot.Ring] = "Anel"
+        [EquipmentSlot.Ring] = "Anel",
+        [EquipmentSlot.Belt] = "Cinto"
     };
 
     public static string Describe(ItemDefinition definition)
