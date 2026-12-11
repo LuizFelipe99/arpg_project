@@ -79,6 +79,8 @@ O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomei
 
 `data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
 
+Cada magia tem `pace` em `skills.json`: `Quick` (Rápida) ou `Powerful` (Poderosa). Nas Rápidas, a velocidade da classe encurta a recarga: `recarga / (1 + velocidade)`, com bônus de até 100%, então a recarga cai no máximo pela metade. As Poderosas não aceleram. A conta fica em `SkillProfile` e vale para a recarga real, a barra de ações e o DPS das dicas. Conjurar mais rápido também gasta mana mais rápido.
+
 Uma passiva pode ter `maximumRank` menor que 20. Cada efeito de passiva soma `baseValue` com `valuePerRank` vezes o nível, até `maximumValue`. Ao carregar o save, pontos acima do nível máximo de uma passiva, ou numa passiva que agora exige nível maior que o do personagem, voltam para o personagem.
 
 A Combustão exige nível 30 e tem 4 níveis: 5% de chance de explodir por nível, até o teto de 40%, sempre com 100% do dano do jogador. O teto vale para os níveis que vierem de bônus de item. A explosão não gera outra explosão em cadeia, e o DPS das dicas não conta com ela.
