@@ -31,7 +31,9 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | Tab | Mapa da área atual |
 | P | Sala de amigos e troca de itens |
 | Alt | Mostra a faixa de cada atributo na descrição do item |
-| Esc | Fecha as janelas abertas ou abre o menu (volume, tela cheia, trocar personagem e sair) |
+| Esc | Fecha as janelas abertas ou abre o menu (configurações, trocar personagem e sair) |
+
+O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
 
 ## Progressão
 

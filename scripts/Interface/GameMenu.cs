@@ -1,4 +1,3 @@
-using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -7,7 +6,8 @@ public partial class GameMenu : Control
 {
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
-    private readonly Label _volumeLabel = new();
+    private readonly VBoxContainer _mainPage = new();
+    private readonly SettingsPage _settingsPage = new();
 
     [Export] private PanelContainer _panel = null!;
 
@@ -18,17 +18,17 @@ public partial class GameMenu : Control
     {
         var header = new PanelHeader();
         header.Initialize("Menu", Hide);
-        var content = new VBoxContainer();
-        content.AddThemeConstantOverride("separation", 12);
-        content.AddChild(header);
-        content.AddChild(CreateButton("Continuar", Hide));
-        content.AddChild(_volumeLabel);
-        content.AddChild(CreateVolumeSlider());
-        content.AddChild(CreateFullscreenToggle());
-        content.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
-        content.AddChild(CreateButton("Salvar e sair do jogo", () => QuitRequested?.Invoke()));
-        _panel.AddChild(content);
-        ShowVolume();
+        _mainPage.AddThemeConstantOverride("separation", 12);
+        _mainPage.AddChild(header);
+        _mainPage.AddChild(CreateButton("Continuar", Hide));
+        _mainPage.AddChild(CreateButton("Configurações", ShowSettings));
+        _mainPage.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
+        _mainPage.AddChild(CreateButton("Salvar e sair do jogo", () => QuitRequested?.Invoke()));
+        _settingsPage.Initialize(ShowMainPage);
+        _panel.AddChild(_mainPage);
+        _panel.AddChild(_settingsPage);
+        ShowMainPage();
+        VisibilityChanged += ShowMainPage;
     }
 
     private static Button CreateButton(string text, Action press)
@@ -38,40 +38,15 @@ public partial class GameMenu : Control
         return button;
     }
 
-    private static CheckButton CreateFullscreenToggle()
+    private void ShowSettings()
     {
-        var toggle = new CheckButton
-        {
-            Text = "Tela cheia",
-            ButtonPressed = GameSettings.IsFullscreen,
-            FocusMode = FocusModeEnum.None
-        };
-        toggle.Toggled += GameSettings.ChangeWindowMode;
-        return toggle;
+        _mainPage.Visible = false;
+        _settingsPage.Visible = true;
     }
 
-    private HSlider CreateVolumeSlider()
+    private void ShowMainPage()
     {
-        var slider = new HSlider
-        {
-            MaxValue = 1d,
-            Step = 0.05d,
-            Value = GameSettings.Volume,
-            Scrollable = false,
-            FocusMode = FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(0f, 24f)
-        };
-        slider.ValueChanged += volume =>
-        {
-            GameSettings.ChangeVolume((float)volume);
-            ShowVolume();
-        };
-        slider.DragEnded += _ => GameSettings.Save();
-        return slider;
-    }
-
-    private void ShowVolume()
-    {
-        _volumeLabel.Text = $"Volume  {GameSettings.Volume * 100f:0}%";
+        _mainPage.Visible = true;
+        _settingsPage.Visible = false;
     }
 }
