@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/Interface/StashPanel.cs" id="40"]
+[ext_resource type="Script" path="res://scripts/Interface/EssencePanel.cs" id="essence_panel"]
+[ext_resource type="Script" path="res://scripts/Interface/EssenceCounterRow.cs" id="essence_counter_row"]
 [ext_resource type="Script" path="res://scripts/Interface/MerchantPanel.cs" id="42"]
 [ext_resource type="Script" path="res://scripts/Interface/GameMenu.cs" id="43"]
 [ext_resource type="Script" path="res://scripts/Interface/RoomPanel.cs" id="41"]
@@ -62,7 +64,7 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterPanel", "_worldMapPanel", "_skillTreePanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterPanel", "_worldMapPanel", "_skillTreePanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
 _healthBar = NodePath("Status/HealthBar")
 _healthLabel = NodePath("Status/HealthBar/HealthLabel")
@@ -77,6 +79,7 @@ _transitionCover = NodePath("TransitionCover")
 _actionBar = NodePath("ActionBar")
 _inventoryPanel = NodePath("InventoryPanel")
 _forgePanel = NodePath("ForgePanel")
+_essencePanel = NodePath("EssencePanel")
 _stashPanel = NodePath("StashPanel")
 _merchantPanel = NodePath("MerchantPanel")
 _roomPanel = NodePath("RoomPanel")
@@ -532,7 +535,7 @@ custom_minimum_size = Vector2(120, 30)
 focus_mode = 0
 text = "Fechar"
 
-[node name="InventoryPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_equipmentArea", "_inventoryGrid", "_capacityLabel", "_goldLabel", "_attackLabel", "_defenseLabel", "_hintLabel", "_sortButton", "_closeButton")]
+[node name="InventoryPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_equipmentArea", "_inventoryGrid", "_capacityLabel", "_goldLabel", "_essenceRow", "_attackLabel", "_defenseLabel", "_hintLabel", "_sortButton", "_closeButton")]
 visible = false
 anchor_left = 1.0
 anchor_right = 1.0
@@ -547,6 +550,7 @@ _equipmentArea = NodePath("Content/EquipmentArea")
 _inventoryGrid = NodePath("Content/InventoryScroll/InventoryGrid")
 _capacityLabel = NodePath("Content/BagRow/CapacityLabel")
 _goldLabel = NodePath("Content/BagRow/GoldLabel")
+_essenceRow = NodePath("Content/EssenceRow")
 _attackLabel = NodePath("Content/EquipmentArea/AttackLabel")
 _defenseLabel = NodePath("Content/EquipmentArea/DefenseLabel")
 _hintLabel = NodePath("Content/HintLabel")
@@ -610,8 +614,11 @@ custom_minimum_size = Vector2(110, 0)
 focus_mode = 0
 text = "Organizar"
 
+[node name="EssenceRow" type="HBoxContainer" parent="InventoryPanel/Content"]
+script = ExtResource("essence_counter_row")
+
 [node name="InventoryScroll" type="ScrollContainer" parent="InventoryPanel/Content"]
-custom_minimum_size = Vector2(0, 298)
+custom_minimum_size = Vector2(0, 262)
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
@@ -728,6 +735,17 @@ custom_minimum_size = Vector2(0, 40)
 focus_mode = 0
 theme_override_font_sizes/font_size = 17
 text = "Forjar"
+
+[node name="EssencePanel" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(470, 0)
+offset_left = 14.0
+offset_top = 70.0
+offset_right = 484.0
+offset_bottom = 640.0
+theme = ExtResource("19")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("essence_panel")
 
 [node name="ItemTooltip" type="HBoxContainer" parent="."]
 visible = false

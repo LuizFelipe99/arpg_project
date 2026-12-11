@@ -45,6 +45,11 @@ public sealed record EconomyDefinition(
         return RoundPrice(potion.Price * CalculateGrowth(characterLevel));
     }
 
+    public long CalculateEssenceCost(EssenceDefinition essence, int itemLevel)
+    {
+        return RoundPrice(essence.GoldCost * CalculateGrowth(itemLevel));
+    }
+
     private static long RoundPrice(float price) => Math.Max(1L, (long)MathF.Round(price));
 
     private float GetMultiplier(Enemy enemy)

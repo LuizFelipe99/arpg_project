@@ -47,6 +47,17 @@ A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquea
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
 
+A aba Essências da bancada muda um item da mochila. Itens equipados precisam ser tirados antes.
+
+| Essência | O que faz |
+|---|---|
+| do Caos | Sorteia de novo todos os bônus do item, inclusive quais são |
+| da Perfeição | Mantém os bônus e sorteia de novo os valores, dentro da faixa de cada um |
+
+O atributo base, a raridade e o nível nunca mudam. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam essências, e uma essência que não serve para o item fica desativada com o motivo. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+
+As essências caem de elites e chefes, ficam fora dos 64 espaços da mochila, aparecem no inventário e são salvas no personagem. `data/essences.json` define nome, efeito, ícone, custo em ouro, chance de drop de elite e de chefe e o limite da pilha. Ícones próprios, em `assets/essences`.
+
 ## Itens, baú e troca
 
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
@@ -56,6 +67,8 @@ Um item novo nunca repete atributo: o sorteio dos afixos ignora o atributo base 
 Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do valor que saiu: vermelha é fraca, verde é boa, azul é quase máxima e dourada é o máximo, com o atributo também em dourado. Segurar Alt mostra a faixa possível, como `+12 Dano (8–14)`. A faixa vem do tipo do item, da raridade e do nível, pela mesma conta do sorteio, em `StatScaling`. A qualidade do item, de 0% a 100%, é a média dos atributos. Atributos de valor fixo não entram na média. Se uma tabela mudar e um item antigo ficar fora da faixa nova, ele conta como mínimo ou máximo, sem mudar o valor.
 
 O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
+
+O baú tem duas abas. **Itens** é a de 120 espaços. **Moedas** tem um lugar fixo para cada essência, com a quantidade guardada, sem ocupar os espaços dos itens. Com o baú aberto, clique numa essência do inventário para guardar 1, ou Shift + clique para guardar todas. No baú, clique tira 1 e Shift + clique tira tudo que couber no personagem. Os lugares vêm de `data/stash_currencies.json`: moedas novas, como as gemas, entram como uma linha nova. As quantidades ficam em `user://account/stash_currencies.json`. Cada troca fica registrada no baú e no personagem até os dois arquivos serem salvos, e o jogo termina a troca pendente ao abrir, então fechar no meio não perde nem duplica. O conteúdo do baú nunca vai pela rede.
 
 Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. Quem está na sala e no mesmo lugar aparece para os outros com nome, level, classe, aparência e arma. Quem abriu a sala escolhe o mapa: ele, a dificuldade e a semente da geração vão para os outros, que montam o mesmo mapa. Quem estiver no mapa com ele segue junto pelas saídas e pelo waypoint, e quem estiver na cidade usa Ir até o grupo na sala (P) e chega ao lado dele. Convidados não abrem mapas sozinhos. Se quem abriu a sala sair do mapa, sem ser pelo portal da cidade, os outros voltam para a cidade. Waypoints e progresso de dificuldade só contam na dificuldade do próprio jogador. Nos mapas de caça, o grupo luta contra os mesmos monstros. Quem abriu a sala gera os monstros e, enquanto está no mapa, controla posição, vida, morte e efeitos de estado; os outros mostram cópias. Se ele voltar para a cidade pelo portal, o controle passa para um amigo que ficou no mapa, e os monstros continuam andando e atacando. Na volta, ele recebe o estado atual e retoma o controle. Quem controla os monstros recebe o dano dos outros: cada um calcula o dano dos próprios golpes e magias, inclusive os efeitos de estado, e quem controla aplica no monstro e avisa quando ele morre. Os monstros perseguem e atacam qualquer jogador do mapa. Na morte, cada jogador no mapa ganha a experiência e os próprios drops. Ataques, magias, tiros dos monstros e explosões aparecem para todos, mas cada jogo só conta o dano no próprio herói. Para mostrar as magias dos amigos do jeito certo, cada jogo recebe o equipamento, as magias e os atributos dos outros; mochila e baú não passam pela rede. O chefe e a caverna continuam separados em cada jogo. Todos precisam estar com a mesma versão do jogo.
 

@@ -1,0 +1,2 @@
+Ícones das essências: arte própria do projeto, desenhada por código para este jogo.
+Pode usar e alterar livremente dentro do projeto.

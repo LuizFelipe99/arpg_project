@@ -45,19 +45,26 @@ public partial class CharacterAutosave : Node
 
     public void SavePendingChanges()
     {
+        TrySavePendingChanges();
+    }
+
+    public bool TrySavePendingChanges()
+    {
         if (!_hasPendingChanges || _character is null)
         {
-            return;
+            return true;
         }
 
         try
         {
             _repository.Store(_slotName, _character.ToSave());
             _hasPendingChanges = false;
+            return true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             GD.PushError($"Não foi possível salvar o personagem: {exception.Message}");
+            return false;
         }
     }
 
