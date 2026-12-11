@@ -76,7 +76,8 @@ public partial class Game : Node2D
     {
         _room.Initialize(_player.Character);
         _room.Presence.Initialize(_room, _player, _catalog);
-        _room.Horde.Initialize(_room, _horde, _catalog, _player);
+        _room.Horde.Initialize(_room, _horde, _navigator, _catalog, _player);
+        _room.Echoes.Initialize(_room, _player, _catalog, _combatDirector);
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
