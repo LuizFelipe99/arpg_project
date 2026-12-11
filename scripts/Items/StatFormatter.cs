@@ -34,7 +34,8 @@ public static class StatFormatter
         [StatType.HealthRegeneration] = ("Vida por segundo", false),
         [StatType.PhysicalDamage] = ("Dano Físico", true),
         [StatType.CastSpeed] = ("Velocidade de conjuração", true),
-        [StatType.ClassSpeed] = ("Velocidade da classe", true)
+        [StatType.ClassSpeed] = ("Velocidade da classe", true),
+        [StatType.LifeOnHit] = ("Vida por acerto", false)
     };
 
     public static string Describe(StatRoll roll)
