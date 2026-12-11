@@ -12,6 +12,8 @@ public partial class LootSpawner : Node2D
     private const float ScatterDistance = 34f;
     private const float BossRewardDistance = 110f;
     private const string GoldColorHex = "ffd466";
+    private const float InteractReach = 70f;
+    private const float WalkReach = 36f;
 
     [Export] private PackedScene _lootDropScene = null!;
     [Export] private PackedScene _potionDropScene = null!;
@@ -22,13 +24,31 @@ public partial class LootSpawner : Node2D
     private LootGenerator _lootGenerator = null!;
     private AccountWallet _wallet = null!;
     private Random _random = null!;
+    private Player _player = null!;
 
-    public void Initialize(GameCatalog catalog, LootGenerator lootGenerator, AccountWallet wallet, Random random)
+    public void Initialize(
+        GameCatalog catalog,
+        LootGenerator lootGenerator,
+        AccountWallet wallet,
+        Random random,
+        Player player)
     {
+        _player = player;
         _catalog = catalog;
         _wallet = wallet;
         _random = random;
         _lootGenerator = lootGenerator;
+    }
+
+    public override void _UnhandledInput(InputEvent inputEvent)
+    {
+        if (!inputEvent.IsActionPressed("interact") || !_player.IsAlive || FindNearestItem() is not { } lootDrop)
+        {
+            return;
+        }
+
+        GetViewport().SetInputAsHandled();
+        CollectItem(lootDrop, _player);
     }
 
     public void DropFrom(Enemy enemy)
@@ -101,8 +121,18 @@ public partial class LootSpawner : Node2D
         var lootDrop = _lootDropScene.Instantiate<LootDrop>();
         lootDrop.Position = position;
         lootDrop.Initialize(item, _catalog);
-        lootDrop.PlayerTouched += player => CollectItem(lootDrop, item, player);
+        lootDrop.Clicked += () => _player.WalkTo(lootDrop, WalkReach, () => CollectItem(lootDrop, _player));
         AddChild(lootDrop);
+    }
+
+    private LootDrop? FindNearestItem()
+    {
+        var playerPosition = _player.GlobalPosition;
+        return GetChildren()
+            .OfType<LootDrop>()
+            .Where(lootDrop => !lootDrop.IsQueuedForDeletion())
+            .Where(lootDrop => lootDrop.GlobalPosition.DistanceTo(playerPosition) <= InteractReach)
+            .MinBy(lootDrop => lootDrop.GlobalPosition.DistanceSquaredTo(playerPosition));
     }
 
     private void SpawnPotion(PotionDefinition potion, Vector2 position)
@@ -134,10 +164,12 @@ public partial class LootSpawner : Node2D
         goldDrop.QueueFree();
     }
 
-    private void CollectItem(LootDrop lootDrop, ItemInstance item, Player player)
+    private void CollectItem(LootDrop lootDrop, Player player)
     {
+        var item = lootDrop.Item;
         if (!player.Character.TryCollect(item))
         {
+            player.RaiseMessage("Mochila cheia");
             return;
         }
 

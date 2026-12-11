@@ -57,6 +57,8 @@ Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 2
 
 ## Ouro e mercadora
 
+Equipamentos no chão só são coletados com clique no nome, e o herói anda até o item, ou com F perto dele, que pega o mais próximo. Andar, atacar, usar magia ou esquiva cancela a ida até o item. Com a mochila cheia, o item fica no chão e aparece o aviso "Mochila cheia". Ouro e poções continuam coletados ao passar perto.
+
 Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derrubam. O total é da conta, vale para todos os personagens do computador e fica em `user://account/wallet.json`.
 
 A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos da classe e do level do personagem, até Raro, além de poções acima das que a fonte repõe. O estoque muda quando o personagem volta de um mapa. Um botão vende de uma vez os itens das raridades com `isSoldInBulk` em `data/rarities.json`, menos os comprados ou recuperados na mesma visita. Enquanto a janela está aberta, os últimos 64 itens vendidos podem ser recuperados pelo mesmo preço, e um item comprado pode ser devolvido pelo que custou.
