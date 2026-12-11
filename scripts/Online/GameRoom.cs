@@ -29,6 +29,7 @@ public partial class GameRoom : Node
     [Export] public TownPresence Presence { get; private set; } = null!;
     [Export] public ExpeditionChannel Expedition { get; private set; } = null!;
     [Export] public HordeChannel Horde { get; private set; } = null!;
+    [Export] public CombatEchoChannel Echoes { get; private set; } = null!;
 
     public void Initialize(Character character)
     {

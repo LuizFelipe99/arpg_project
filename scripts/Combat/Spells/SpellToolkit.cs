@@ -68,6 +68,11 @@ public sealed class SpellToolkit(
 
     public void SlowWithin(Vector2 position, SkillCast cast)
     {
+        if (cast.Caster.IsEcho)
+        {
+            return;
+        }
+
         foreach (var enemy in horde.FindWithin(position, cast.Profile.Radius))
         {
             enemy.Status.Chill(cast.Profile.TransformationPower);

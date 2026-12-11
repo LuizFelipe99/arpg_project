@@ -15,7 +15,7 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
 
     public void Strike(Enemy enemy, Player source, Vector2 direction, HitPower power)
     {
-        if (!enemy.IsAlive)
+        if (!enemy.IsAlive || source.IsEcho)
         {
             return;
         }

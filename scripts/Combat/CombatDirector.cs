@@ -51,6 +51,16 @@ public partial class CombatDirector : Node2D
             _effects.ShowText(player.GlobalPosition + Vector2.Up * 70f, message, MessageColor, 16);
     }
 
+    public void Replay(ShotRequest request)
+    {
+        Attack(request);
+    }
+
+    public void Replay(SkillCast cast)
+    {
+        _spellCaster.Cast(cast);
+    }
+
     public void Clear()
     {
         foreach (var projectile in GetChildren())
