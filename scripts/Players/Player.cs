@@ -1,12 +1,13 @@
 using ArpgBase.Combat;
 using ArpgBase.Core;
+using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Players;
 
-public partial class Player : CharacterBody2D
+public partial class Player : CharacterBody2D, IEnemyTarget
 {
     private const float DashSpeed = 820f;
     private const float DashDuration = 0.16f;
@@ -59,6 +60,7 @@ public partial class Player : CharacterBody2D
         Enum.GetValues<PotionType>().ToDictionary(type => type, _ => new Cooldown());
 
     public bool IsAlive => Vitals.IsAlive;
+    public bool CanBeTargeted => IsAlive;
     public bool IsInTown { get; set; }
     public bool IsTraveling { get; set; }
     public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);

@@ -20,7 +20,8 @@ public readonly record struct DamageHit(
     Player Source,
     Element Element,
     bool IsPeriodic = false,
-    bool IsDeathEffect = false);
+    bool IsDeathEffect = false,
+    bool IsFromAlly = false);
 
 public readonly record struct ProjectileSpec(
     Vector2 Origin,

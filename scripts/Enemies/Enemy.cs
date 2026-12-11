@@ -20,6 +20,9 @@ public partial class Enemy : CharacterBody2D
     private const float HopHeight = 5f;
     private const float MinimumRunningSpeed = 20f;
     private const float BodyLift = 0.85f;
+    private const float ReplicaSmoothing = 14f;
+    private const float ReplicaTeleportDistance = 260f;
+    private const float MinimumReplicaHealth = 1f;
 
     private static readonly Color EliteTint = new(1f, 0.78f, 0.35f);
     private static readonly Color FrozenTint = new(0.45f, 0.8f, 1.5f);
@@ -40,16 +43,22 @@ public partial class Enemy : CharacterBody2D
     private float _hopTime;
     private float _halfSize;
     private float _scaleMultiplier = 1f;
+    private Vector2 _mirroredPosition;
+    private bool _facesLeft;
 
     public event Action<Enemy, DamageHit>? Damaged;
     public event Action<Enemy, DamageHit>? Died;
     public event Action<Enemy, Vector2>? ShotFired;
+    public event Action<Enemy, DamageHit>? HitReported;
 
     public EnemyDefinition Definition { get; private set; } = null!;
     public DifficultyDefinition Difficulty { get; private set; } = null!;
     public StatusEffects Status { get; private set; } = null!;
     public Player? LastAttacker { get; set; }
     public int Level { get; private set; }
+    public int NetworkId { get; set; }
+    public int AttackCount { get; private set; }
+    public bool IsReplica { get; private set; }
     public bool IsElite { get; private set; }
     public bool IsAwake { get; set; }
     public float Health { get; private set; }
@@ -103,7 +112,7 @@ public partial class Enemy : CharacterBody2D
         Status.Advance(elapsedSeconds, TakePeriodicDamage);
     }
 
-    public virtual void Advance(Player target, EnemySteering steering, float elapsedSeconds)
+    public virtual void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
         Pursue(target, steering, elapsedSeconds);
         UpdateAppearance(target, elapsedSeconds);
@@ -116,19 +125,88 @@ public partial class Enemy : CharacterBody2D
             return;
         }
 
-        var finalHit = hit with { Amount = LimitDamage(hit.Amount * Status.DamageTakenMultiplier) };
-        LoseHealth(finalHit.Amount);
-        LastAttacker = hit.Source;
+        var damageTakenMultiplier = hit.IsFromAlly ? 1f : Status.DamageTakenMultiplier;
+        var finalHit = hit with { Amount = LimitDamage(hit.Amount * damageTakenMultiplier) };
+        if (!IsReplica)
+        {
+            LoseHealth(finalHit.Amount);
+        }
+
+        RememberAttacker(hit);
         QueueRedraw();
         ReactToHit(finalHit);
         Damaged?.Invoke(this, finalHit);
+        if (IsReplica)
+        {
+            HitReported?.Invoke(this, finalHit);
+            return;
+        }
+
         if (IsAlive)
         {
             return;
         }
 
-        Died?.Invoke(this, finalHit);
+        Collapse(finalHit);
+    }
+
+    public void Collapse(DamageHit hit)
+    {
+        if (IsQueuedForDeletion())
+        {
+            return;
+        }
+
+        Health = 0f;
+        Died?.Invoke(this, hit);
         QueueFree();
+    }
+
+    public void BecomeReplica(int networkId)
+    {
+        NetworkId = networkId;
+        IsReplica = true;
+        _mirroredPosition = GlobalPosition;
+    }
+
+    public void ClaimAuthority()
+    {
+        IsReplica = false;
+    }
+
+    public void Mirror(EnemyReplicaState state)
+    {
+        _mirroredPosition = state.Position;
+        Health = Mathf.Clamp(state.Health, MinimumReplicaHealth, MaximumHealth);
+        QueueRedraw();
+        if (state.AttackCount == AttackCount)
+        {
+            return;
+        }
+
+        AttackCount = state.AttackCount;
+        _animator?.PlayAttack();
+    }
+
+    public void SettleMirroredAttacks(int attackCount)
+    {
+        AttackCount = attackCount;
+    }
+
+    public void AdvanceReplica(float elapsedSeconds)
+    {
+        var previousPosition = GlobalPosition;
+        var offset = _mirroredPosition - GlobalPosition;
+        GlobalPosition = offset.Length() > ReplicaTeleportDistance
+            ? _mirroredPosition
+            : GlobalPosition.Lerp(_mirroredPosition, Mathf.Min(1f, ReplicaSmoothing * elapsedSeconds));
+        Velocity = elapsedSeconds > 0f ? (GlobalPosition - previousPosition) / elapsedSeconds : Vector2.Zero;
+        if (Mathf.Abs(Velocity.X) > MinimumRunningSpeed)
+        {
+            _facesLeft = Velocity.X < 0f;
+        }
+
+        UpdateAppearance(_facesLeft, elapsedSeconds);
     }
 
     public bool CanBeExecuted(float healthThreshold)
@@ -190,7 +268,7 @@ public partial class Enemy : CharacterBody2D
         Health -= amount;
     }
 
-    protected void Pursue(Player target, EnemySteering steering, float elapsedSeconds)
+    protected void Pursue(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
         _attackCooldown = Mathf.Max(0f, _attackCooldown - elapsedSeconds);
         _knockback = _knockback.Lerp(Vector2.Zero, Mathf.Min(1f, KnockbackDecay * elapsedSeconds));
@@ -203,14 +281,19 @@ public partial class Enemy : CharacterBody2D
         TryAttack(target, steering.HasClearPath);
     }
 
-    protected void UpdateAppearance(Player target, float elapsedSeconds)
+    protected void UpdateAppearance(IEnemyTarget target, float elapsedSeconds)
+    {
+        UpdateAppearance(target.GlobalPosition.X < GlobalPosition.X, elapsedSeconds);
+    }
+
+    private void UpdateAppearance(bool facesLeft, float elapsedSeconds)
     {
         _hopTime += elapsedSeconds * HopSpeed * Status.SpeedMultiplier;
         _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
         var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
         _body.Position = _bodyRestPosition + Vector2.Up * Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight;
         _body.Modulate = _flashTimeLeft > 0f ? HitTint : _baseTint * GetStatusTint();
-        _body.FlipH = target.GlobalPosition.X < GlobalPosition.X;
+        _body.FlipH = facesLeft;
         _animator?.UpdateMovement(Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }
 
@@ -257,6 +340,16 @@ public partial class Enemy : CharacterBody2D
         }
 
         TakeDamage(new DamageHit(amount, false, Vector2.Zero, LastAttacker, element, true));
+    }
+
+    private void RememberAttacker(DamageHit hit)
+    {
+        if (hit.IsFromAlly)
+        {
+            return;
+        }
+
+        LastAttacker = hit.Source;
     }
 
     private void ReactToHit(DamageHit hit)
@@ -310,7 +403,7 @@ public partial class Enemy : CharacterBody2D
         return Definition.IsRanged ? Definition.AttackRange : Definition.AttackRange * _scaleMultiplier;
     }
 
-    private Vector2 CalculatePursuit(Player target, EnemySteering steering)
+    private Vector2 CalculatePursuit(IEnemyTarget target, EnemySteering steering)
     {
         var isWithinReach = GlobalPosition.DistanceTo(target.GlobalPosition) < GetAttackReach() * 0.8f;
         if (isWithinReach && steering.HasClearPath)
@@ -321,7 +414,7 @@ public partial class Enemy : CharacterBody2D
         return steering.PursuitDirection * Definition.Speed;
     }
 
-    private void TryAttack(Player target, bool hasClearPath)
+    private void TryAttack(IEnemyTarget target, bool hasClearPath)
     {
         if (_attackCooldown > 0f || _damage <= 0f || Status.IsImmobilized)
         {
@@ -335,6 +428,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         _attackCooldown = Definition.AttackInterval;
+        AttackCount++;
         _animator?.PlayAttack();
         if (Definition.IsRanged)
         {

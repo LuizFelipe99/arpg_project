@@ -60,15 +60,20 @@ public partial class Boss : Enemy
         _spawnMinion = spawnMinion;
     }
 
-    public override void Advance(Player target, EnemySteering steering, float elapsedSeconds)
+    public override void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
+        if (target is not Player player)
+        {
+            return;
+        }
+
         _currentAction ??= SelectNextAction();
-        if (_currentAction.Advance(this, target, elapsedSeconds))
+        if (_currentAction.Advance(this, player, elapsedSeconds))
         {
             _currentAction = null;
         }
 
-        UpdateAppearance(target, elapsedSeconds);
+        UpdateAppearance(player, elapsedSeconds);
         QueueRedraw();
     }
 

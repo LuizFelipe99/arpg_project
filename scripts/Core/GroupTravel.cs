@@ -57,6 +57,7 @@ public sealed class GroupTravel(
         }
 
         room.Presence.EnterPlace(DescribePlace(zone));
+        room.Horde.EnterZone(DescribeHordeRole(zone), Expedition.ActiveId ?? 0, navigator.CurrentVisit.Difficulty);
     }
 
     private Vector2 LocateLeader()
@@ -121,6 +122,21 @@ public sealed class GroupTravel(
         return IsInExpedition && Expedition.ActiveId is { } expeditionId ? MapPlacePrefix + expeditionId : string.Empty;
     }
 
+    private HordeRole DescribeHordeRole(Zone zone)
+    {
+        if (zone.Definition.Kind != ZoneKind.Hunt || !IsInExpedition)
+        {
+            return HordeRole.Local;
+        }
+
+        if (room.IsGuest)
+        {
+            return HordeRole.Replica;
+        }
+
+        return room.IsHost ? HordeRole.Host : HordeRole.Local;
+    }
+
     private void HandleExpeditionStarted(Expedition expedition, int previousId, Vector2 leaderPosition)
     {
         if (IsInExpedition && Expedition.JoinedId == previousId)
@@ -141,7 +157,8 @@ public sealed class GroupTravel(
             return;
         }
 
-        var visit = new ZoneVisit(expedition.Seed, catalog.GetDifficultyOrDefault(expedition.DifficultyId));
+        var visit = new ZoneVisit(
+            expedition.Seed, catalog.GetDifficultyOrDefault(expedition.DifficultyId), HasHostMonsters: true);
         travel(() =>
         {
             _isJoining = true;

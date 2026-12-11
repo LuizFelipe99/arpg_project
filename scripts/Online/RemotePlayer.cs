@@ -1,15 +1,20 @@
+using ArpgBase.Enemies;
 using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Online;
 
-public partial class RemotePlayer : Node2D
+public partial class RemotePlayer : Node2D, IEnemyTarget
 {
     private readonly MotionPlayback _playback = new();
 
     private PlayerAppearance _appearance = null!;
     private string _memberName = string.Empty;
     private int _shownAttackCount;
+
+    public event Action<float, float>? Struck;
+
+    public bool CanBeTargeted => _playback.HasStarted;
 
     public void Initialize(string memberName, PlayerLook look)
     {
@@ -23,6 +28,11 @@ public partial class RemotePlayer : Node2D
     {
         _appearance.Wear(look);
         GetNode<Label>("NameLabel").Text = $"{_memberName}\nNv. {look.Level} • {look.Class.Name}";
+    }
+
+    public void TakeDamage(float amount, float slow = 0f)
+    {
+        Struck?.Invoke(amount, slow);
     }
 
     public void Follow(double sentSeconds, PlayerMotion motion)

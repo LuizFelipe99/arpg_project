@@ -137,6 +137,11 @@ public partial class CombatDirector : Node2D
 
     private void ShowEnemyDamage(Enemy enemy, DamageHit hit)
     {
+        if (hit.IsFromAlly)
+        {
+            return;
+        }
+
         var position = enemy.Center + Vector2.Up * 30f;
         var elementColor = hit.Source.Character.GetPalette(hit.Element).Main;
         if (hit.Amount < 0.5f)
@@ -162,8 +167,13 @@ public partial class CombatDirector : Node2D
         var character = hit.Source.Character;
         character.GainExperience(
             enemy.ExperienceReward * ExperienceScaling.CalculateRatio(character.Level, enemy.Level));
-        hit.Source.Vitals.Heal(character.Stats.LifeOnKill);
         _lootSpawner.DropFrom(enemy);
+        if (hit.IsFromAlly)
+        {
+            return;
+        }
+
+        hit.Source.Vitals.Heal(character.Stats.LifeOnKill);
         if (!hit.IsDeathEffect)
         {
             _damageDealer.TriggerDeathEffects(enemy, hit.Source);
