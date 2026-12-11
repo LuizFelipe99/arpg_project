@@ -17,6 +17,7 @@ public sealed class WorldProgress
         _clearedDifficultyIds = [.. save.ClearedDifficultyIds];
         Difficulty = catalog.GetDifficultyOrDefault(save.DifficultyId);
         HomeTownId = save.HomeTownId;
+        RecoverHomeTown();
         if (HasPassedFinalLair())
         {
             _clearedDifficultyIds.Add(Difficulty.Id);
@@ -89,6 +90,23 @@ public sealed class WorldProgress
     public DifficultyDefinition? FindPrevious(DifficultyDefinition difficulty)
     {
         return _catalog.Difficulties.TakeWhile(candidate => candidate != difficulty).LastOrDefault();
+    }
+
+    private void RecoverHomeTown()
+    {
+        var homeTown = _catalog.Zones.FirstOrDefault(zone => zone.IsTown && zone.Id == HomeTownId);
+        if (homeTown is null || HasUnlocked(homeTown) || !HasReachedLairBefore(homeTown))
+        {
+            return;
+        }
+
+        _unlockedZoneKeys.Add(CreateKey(homeTown));
+    }
+
+    private bool HasReachedLairBefore(ZoneDefinition town)
+    {
+        return _catalog.Zones.Any(lair => lair.NextZoneId == town.Id
+            && _catalog.Zones.Any(zone => zone.NextZoneId == lair.Id && HasUnlocked(zone)));
     }
 
     private bool HasPassedFinalLair()

@@ -215,7 +215,7 @@ public partial class Game : Node2D
         var nextZone = FindNextZone(zone.Definition);
         var exit = zone.OpenExit(nextZone);
         exit.SetPrompt($"[F] Ir para {nextZone.Name}");
-        exit.Interacted += () => TravelOnOwn(nextZone, false);
+        exit.Interacted += () => TravelOnOwn(nextZone, nextZone.IsTown);
     }
 
     private ZoneDefinition FindNextZone(ZoneDefinition definition)
@@ -299,6 +299,7 @@ public partial class Game : Node2D
         _hazards.Clear();
         _lootSpawner.DropBossReward(boss);
         _hud.Announce($"{boss.Definition.Name}: vitória!\n{CompleteLair(zone.Definition)}", BossColor);
+        _autosave.SavePendingChanges();
         Callable.From(() =>
         {
             _horde.ClearMinions();
@@ -313,6 +314,7 @@ public partial class Game : Node2D
             return "Vitória em outra dificuldade: seu progresso não muda";
         }
 
+        UnlockNextTown(lair);
         if (lair != _catalog.FinalLair)
         {
             return $"O caminho para o Ato {lair.Act + 1} está aberto";
@@ -321,6 +323,16 @@ public partial class Game : Node2D
         return _player.Character.World.ClearDifficulty() is { } nextDifficulty
             ? $"Dificuldade {nextDifficulty.Name} liberada no mapa do mundo"
             : $"Você venceu a dificuldade {_player.Character.World.Difficulty.Name}";
+    }
+
+    private void UnlockNextTown(ZoneDefinition lair)
+    {
+        if (lair.NextZoneId is not { } nextTownId)
+        {
+            return;
+        }
+
+        _player.Character.World.TryUnlock(_catalog.GetZone(nextTownId));
     }
 
     private void HandlePlayerDeath(Player player)

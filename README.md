@@ -37,7 +37,7 @@ O botão Configurações do menu reúne volume, tela cheia e as barras sobre o h
 
 ## Progressão
 
-A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquear a próxima, encontre a saída do mapa atual e chegue ao waypoint do mapa seguinte. A saída do terceiro mapa é uma caverna com o chefe do ato. Derrotá-lo abre o portal para a cidade do próximo ato.
+A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquear a próxima, encontre a saída do mapa atual e chegue ao waypoint do mapa seguinte. A saída do terceiro mapa é uma caverna com o chefe do ato. Derrotá-lo libera na hora o waypoint da cidade do próximo ato, já salvo, e abre o portal que leva até ao lado dele. Saves antigos de quem chegou à cidade sem tocar no waypoint voltam a tê-la liberada ao abrir.
 
 ## Dificuldades
 
