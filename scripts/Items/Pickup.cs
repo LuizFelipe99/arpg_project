@@ -14,6 +14,8 @@ public partial class Pickup : Area2D
 
     public event Action<Player>? PlayerTouched;
 
+    protected virtual bool IsCollectedOnTouch => true;
+
     protected void ShowIcon(string iconPath)
     {
         _icon = GetNode<Sprite2D>("Icon");
@@ -32,6 +34,11 @@ public partial class Pickup : Area2D
     {
         _elapsedSeconds += (float)delta;
         _icon.Position = _iconRestPosition + Vector2.Up * Mathf.Sin(_elapsedSeconds * BobSpeed) * BobAmplitude;
+        if (!IsCollectedOnTouch)
+        {
+            return;
+        }
+
         var touchingPlayer = GetOverlappingBodies().OfType<Player>().FirstOrDefault(player => player.IsAlive);
         if (touchingPlayer is null || IsQueuedForDeletion())
         {

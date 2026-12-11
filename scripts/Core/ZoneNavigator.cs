@@ -32,6 +32,9 @@ public partial class ZoneNavigator : Node
 
     public Zone CurrentZone { get; private set; } = null!;
     public ZoneDefinition? SuspendedDefinition => _suspendedZone?.Zone.Definition;
+    public Zone? ZoneBehindPortal => _suspendedZone?.Zone;
+    public Vector2? SuspendedPlayerPosition => _suspendedZone?.PlayerPosition;
+    public ZoneVisit CurrentVisit { get; private set; } = null!;
 
     public void Initialize(GameCatalog catalog, Player player, Random random)
     {
@@ -41,7 +44,11 @@ public partial class ZoneNavigator : Node
         _populator = new ZonePopulator(catalog, _horde, _hazards, random);
     }
 
-    public void Enter(ZoneDefinition definition, bool isArrivingAtWaypoint)
+    public void Enter(
+        ZoneDefinition definition,
+        bool isArrivingAtWaypoint,
+        ZoneVisit? visit = null,
+        Vector2? arrivalPosition = null)
     {
         LeaveCurrentZone();
         if (!definition.IsTown)
@@ -49,19 +56,20 @@ public partial class ZoneNavigator : Node
             DiscardSuspendedZone();
         }
 
+        CurrentVisit = visit ?? new ZoneVisit(_random.Next(), _player.Character.World.Difficulty);
         var zone = _zoneScene.Instantiate<Zone>();
         _ground.AddChild(zone);
-        zone.Build(definition, _catalog.FindScenery(definition), _actors, _random);
+        zone.Build(definition, _catalog.FindScenery(definition), _actors, new Random(CurrentVisit.Seed));
         Activate(zone);
-        _populator.Populate(zone, _player.Character.World.Difficulty);
+        _populator.Populate(zone, CurrentVisit.Difficulty);
         ZoneBuilt?.Invoke(zone);
-        PlacePlayer(zone, FindArrivalPosition(zone.Layout, isArrivingAtWaypoint));
+        PlacePlayer(zone, arrivalPosition ?? FindArrivalPosition(zone.Layout, isArrivingAtWaypoint));
     }
 
     public void EnterTownThroughPortal(ZoneDefinition town)
     {
         _suspendedZone = new SuspendedZone(
-            CurrentZone, _horde.DetachEnemies(), _lootSpawner.DetachPickups(), _player.GlobalPosition);
+            CurrentZone, CurrentVisit, _horde.DetachEnemies(), _lootSpawner.DetachPickups(), _player.GlobalPosition);
         CurrentZone.Detach();
         Enter(town, true);
     }
@@ -77,6 +85,7 @@ public partial class ZoneNavigator : Node
         LeaveCurrentZone();
         suspendedZone.Zone.Reattach(_ground);
         suspendedZone.Zone.CloseTownPortal();
+        CurrentVisit = suspendedZone.Visit;
         Activate(suspendedZone.Zone);
         _horde.AttachEnemies(suspendedZone.Enemies);
         _lootSpawner.AttachPickups(suspendedZone.Pickups);
@@ -141,6 +150,7 @@ public partial class ZoneNavigator : Node
 
     private sealed record SuspendedZone(
         Zone Zone,
+        ZoneVisit Visit,
         IReadOnlyList<Enemy> Enemies,
         IReadOnlyList<Node> Pickups,
         Vector2 PlayerPosition);

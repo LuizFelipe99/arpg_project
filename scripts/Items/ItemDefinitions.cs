@@ -42,7 +42,8 @@ public enum StatType
     HealthRegeneration,
     PhysicalDamage,
     CastSpeed,
-    ClassSpeed
+    ClassSpeed,
+    LifeOnHit
 }
 
 public enum LootQuality

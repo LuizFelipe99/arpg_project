@@ -30,6 +30,7 @@ public partial class Player : CharacterBody2D
     private readonly Cooldown _wardDuration = new();
     private readonly Cooldown _leapDuration = new();
     private readonly Dictionary<string, Cooldown> _skillCooldowns = [];
+    private readonly WalkOrder _walkOrder = new();
 
     private IPlayerCommandSource _commandSource = null!;
     private GameCatalog _catalog = null!;
@@ -90,7 +91,7 @@ public partial class Player : CharacterBody2D
         }
 
         var elapsedSeconds = (float)delta;
-        var command = _commandSource.ReadCommand(this);
+        var command = _walkOrder.Steer(_commandSource.ReadCommand(this), GlobalPosition);
         var aimDirection = ToGlobal(HandPosition).DirectionTo(command.AimPosition);
         _aimAngle = aimDirection.Angle();
         AdvanceTimers(elapsedSeconds);
@@ -155,6 +156,11 @@ public partial class Player : CharacterBody2D
         _damageImmunity.Start(leapSeconds);
     }
 
+    public void WalkTo(Node2D target, float reachDistance, Action reached)
+    {
+        _walkOrder.Start(target, reachDistance, reached);
+    }
+
     private void AddOverheadBars()
     {
         var overheadBars = new OverheadBars();
@@ -170,6 +176,7 @@ public partial class Player : CharacterBody2D
     public void ArriveAt(Vector2 position)
     {
         GlobalPosition = position;
+        _walkOrder.Cancel();
         Velocity = Vector2.Zero;
         _land = null;
         _leapDuration.Start(0f);

@@ -44,7 +44,10 @@ public sealed record CharacterClass(
     float AttackRange,
     string StartingItemId,
     string TitleSkinId,
-    StatType SpeedStat = StatType.AttackSpeed)
+    StatType SpeedStat = StatType.AttackSpeed,
+    float BaseDamageReduction = 0f,
+    float LifeOnHit = 0f,
+    float LifeOnHitPerLevel = 0f)
 {
     public bool IsMelee => AttackRange > 0f;
 

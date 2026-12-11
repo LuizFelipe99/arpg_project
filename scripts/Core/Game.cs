@@ -38,6 +38,7 @@ public partial class Game : Node2D
     private AccountWallet _wallet = null!;
     private Merchant _merchant = null!;
     private bool _hasLeftTown = true;
+    private GroupTravel _groupTravel = null!;
 
     public override void _Ready()
     {
@@ -49,18 +50,21 @@ public partial class Game : Node2D
         var lootGenerator = new LootGenerator(_catalog, _random);
         _wallet = new AccountWallet(GameSession.AccountDirectory);
         _autosave.Saving += _wallet.SavePendingChanges;
-        _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random);
+        _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _merchant = new Merchant(
             _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
         _hud.ItemForged += CelebrateForge;
-        _hud.DestinationSelected += zone => TravelTo(zone, true);
+        _hud.DestinationSelected += zone => TravelOnOwn(zone, true);
         _hud.CharacterSwitchRequested += () =>
             GetTree().ChangeSceneToFile(GameSession.CharacterSelectionScenePath);
         _hud.QuitRequested += () => GetTree().Quit();
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
         _navigator.Initialize(_catalog, _player, _random);
+        _groupTravel = new GroupTravel(
+            _catalog, _navigator, _room, _player, Travel, message => _hud.Announce(message, RewardColor));
+        _groupTravel.Initialize();
         _navigator.ZoneBuilt += ConnectZone;
         _navigator.ZoneEntered += HandleZoneEntered;
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
@@ -89,6 +93,16 @@ public partial class Game : Node2D
         _hazards.RegisterPlayer(_player);
         _combatDirector.RegisterPlayer(_player);
         character.LeveledUp += CelebrateLevel;
+    }
+
+    private void TravelOnOwn(ZoneDefinition destination, bool isArrivingAtWaypoint)
+    {
+        if (!_groupTravel.CanEnterOnOwn(destination))
+        {
+            return;
+        }
+
+        TravelTo(destination, isArrivingAtWaypoint);
     }
 
     private void TravelTo(ZoneDefinition destination, bool isArrivingAtWaypoint)
@@ -123,7 +137,7 @@ public partial class Game : Node2D
     private void HandleZoneEntered(Zone zone)
     {
         _hud.ShowZone(zone);
-        _room.Presence.EnterZone(zone.Definition);
+        _groupTravel.HandleZoneEntered(zone);
         if (!zone.Definition.IsTown)
         {
             _hasLeftTown = true;
@@ -201,7 +215,7 @@ public partial class Game : Node2D
         var nextZone = FindNextZone(zone.Definition);
         var exit = zone.OpenExit(nextZone);
         exit.SetPrompt($"[F] Ir para {nextZone.Name}");
-        exit.Interacted += () => TravelTo(nextZone, false);
+        exit.Interacted += () => TravelOnOwn(nextZone, false);
     }
 
     private ZoneDefinition FindNextZone(ZoneDefinition definition)
@@ -229,7 +243,7 @@ public partial class Game : Node2D
 
     private void ActivateWaypoint(ZoneDefinition definition, Waypoint waypoint, Player player)
     {
-        if (!player.Character.World.TryUnlock(definition))
+        if (!_groupTravel.IsAtOwnDifficulty || !player.Character.World.TryUnlock(definition))
         {
             return;
         }
@@ -294,6 +308,11 @@ public partial class Game : Node2D
 
     private string CompleteLair(ZoneDefinition lair)
     {
+        if (!_groupTravel.IsAtOwnDifficulty)
+        {
+            return "Vitória em outra dificuldade: seu progresso não muda";
+        }
+
         if (lair != _catalog.FinalLair)
         {
             return $"O caminho para o Ato {lair.Act + 1} está aberto";

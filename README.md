@@ -55,9 +55,11 @@ Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do 
 
 O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
 
-Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. Quem está na sala e na mesma cidade aparece para os outros com nome, level, classe, aparência e arma. Fora da cidade cada um joga sozinho, e as magias dos outros ainda não aparecem. Só um resumo do personagem e o movimento passam pela rede, além dos itens oferecidos na troca. Todos precisam estar com a mesma versão do jogo.
+Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 24545). A troca só acontece quando os dois confirmam a mesma oferta. Quem está na sala e no mesmo lugar aparece para os outros com nome, level, classe, aparência e arma. Quem abriu a sala escolhe o mapa: ele, a dificuldade e a semente da geração vão para os outros, que montam o mesmo mapa. Quem estiver no mapa com ele segue junto pelas saídas e pelo waypoint, e quem estiver na cidade usa Ir até o grupo na sala (P) e chega ao lado dele. Convidados não abrem mapas sozinhos. Se quem abriu a sala sair do mapa, sem ser pelo portal da cidade, os outros voltam para a cidade. Waypoints e progresso de dificuldade só contam na dificuldade do próprio jogador. Por enquanto, cada jogo ainda tem os próprios monstros (#7). Só um resumo do personagem e o movimento passam pela rede, além dos itens oferecidos na troca. Todos precisam estar com a mesma versão do jogo.
 
 ## Ouro e mercadora
+
+Equipamentos no chão só são coletados com clique no nome, e o herói anda até o item, ou com F perto dele, que pega o mais próximo. Andar, atacar, usar magia ou esquiva cancela a ida até o item. Com a mochila cheia, o item fica no chão e aparece o aviso "Mochila cheia". Ouro e poções continuam coletados ao passar perto.
 
 Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derrubam. O total é da conta, vale para todos os personagens do computador e fica em `user://account/wallet.json`.
 
@@ -68,6 +70,8 @@ A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos 
 ## Classes e atributos
 
 `data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.
+
+`baseDamageReduction` em `classes.json` reduz todo dano recebido antes da armadura: as duas reduções se multiplicam. `lifeOnHit` e `lifeOnHitPerLevel` curam a cada inimigo atingido por golpe ou magia, sem contar dano contínuo. Hoje só o Viking tem os dois: 10% de redução e 1 de vida por acerto, mais 0,15 por nível.
 
 `speedStat` em `classes.json` diz qual velocidade a classe usa: o Arcanista usa velocidade de conjuração e o Viking, velocidade de ataque. Só essa velocidade acelera o ataque básico e as magias Rápidas. A outra, vinda de qualquer item, não tem efeito e não aparece como melhora na comparação. Armas de classe só sorteiam a velocidade da própria classe. Anéis, amuletos e outros itens gerais podem ter as duas. A Destreza usa `ClassSpeed` em `attributes.json`, que vira a velocidade da classe. Cajados e varinhas salvos com velocidade de ataque passam a ter velocidade de conjuração ao carregar o save ou o baú.
 
@@ -80,6 +84,8 @@ O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomei
 ## Magias
 
 `data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
+
+Cada magia tem `pace` em `skills.json`: `Quick` (Rápida) ou `Powerful` (Poderosa). Nas Rápidas, a velocidade da classe encurta a recarga: `recarga / (1 + velocidade)`, com bônus de até 100%, então a recarga cai no máximo pela metade. As Poderosas não aceleram. A conta fica em `SkillProfile` e vale para a recarga real, a barra de ações e o DPS das dicas. Conjurar mais rápido também gasta mana mais rápido.
 
 Uma passiva pode ter `maximumRank` menor que 20. Cada efeito de passiva soma `baseValue` com `valuePerRank` vezes o nível, até `maximumValue`. Ao carregar o save, pontos acima do nível máximo de uma passiva, ou numa passiva que agora exige nível maior que o do personagem, voltam para o personagem.
 
@@ -114,7 +120,7 @@ Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `sc
 | `scripts/Skills` | Árvores, passivas, aprimoramentos, atalhos e estimativa de DPS |
 | `scripts/Combat` | Projéteis, magias, dano e efeitos |
 | `scripts/Items` | Geração de loot, poções e coleta |
-| `scripts/Online` | Sala, jogadores na cidade e troca de itens |
+| `scripts/Online` | Sala, jogadores juntos na cidade e nos mapas, e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
 | `scripts/Interface` | HUD, barra de ações e janelas |
 
