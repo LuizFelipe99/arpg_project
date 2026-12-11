@@ -83,10 +83,19 @@ public partial class Game : Node2D
             new ItemForge(_catalog, lootGenerator, _random),
             new EssenceCrafter(_catalog, lootGenerator),
             new AccountStash(GameSession.AccountDirectory, _catalog, _autosave.SavePendingChanges),
+            CreateCurrencyStash(),
             _wallet,
             _merchant,
             _room,
             _autosave.SavePendingChanges);
+    }
+
+    private AccountCurrencyStash CreateCurrencyStash()
+    {
+        var currencyStash = new AccountCurrencyStash(
+            GameSession.AccountDirectory, _catalog, _autosave.TrySavePendingChanges);
+        currencyStash.Reload(_player.Character);
+        return currencyStash;
     }
 
     private void InitializePlayer()
