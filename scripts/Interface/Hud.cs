@@ -62,7 +62,7 @@ public partial class Hud : CanvasLayer
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
         InitializeWorkbench(player.Character, catalog, services);
-        _stashPanel.Initialize(player.Character, catalog, services.Stash, _itemTooltip);
+        _stashPanel.Initialize(player.Character, catalog, services.Stash, services.CurrencyStash, _itemTooltip);
         _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, _itemTooltip);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;

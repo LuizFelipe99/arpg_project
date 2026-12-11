@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "Essence",
+    "currencyId": "chaos"
+  },
+  {
+    "kind": "Essence",
+    "currencyId": "perfection"
+  }
+]

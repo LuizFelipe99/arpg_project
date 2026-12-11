@@ -27,6 +27,7 @@ public sealed record CharacterSave
     public List<ItemInstance> Inventory { get; init; } = [];
     public Dictionary<EquipmentSlot, ItemInstance> Equipment { get; init; } = [];
     public Dictionary<string, int> Essences { get; init; } = [];
+    public List<Guid> AppliedStashTransferIds { get; init; } = [];
 
     public Dictionary<PotionType, int> Potions { get; init; } = new()
     {
