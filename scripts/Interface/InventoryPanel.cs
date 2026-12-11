@@ -8,7 +8,7 @@ namespace ArpgBase.Interface;
 
 public partial class InventoryPanel : PanelContainer
 {
-    private const string EquipHint = "Clique: equipar ou remover   •   Botão direito: descartar";
+    private const string EquipHint = "Clique: equipar ou remover   •   Botão direito: jogar no chão";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
 
@@ -93,7 +93,7 @@ public partial class InventoryPanel : PanelContainer
             var inventoryButton = new ItemSlotButton();
             inventoryButton.Initialize(InventorySlotSize);
             inventoryButton.PrimaryClicked += Activate;
-            inventoryButton.SecondaryClicked += Discard;
+            inventoryButton.SecondaryClicked += DropOnGround;
             inventoryButton.Hovered += tooltip.Track;
             _inventoryButtons.Add(inventoryButton);
             _inventoryGrid.AddChild(inventoryButton);
@@ -116,14 +116,14 @@ public partial class InventoryPanel : PanelContainer
         ShowHint(_character.CanUse(item) ? FullInventoryHint : OtherClassHint, WarningColor);
     }
 
-    private void Discard(ItemInstance item)
+    private void DropOnGround(ItemInstance item)
     {
         if (ActiveReceiver is not null)
         {
             return;
         }
 
-        _character.Discard(item);
+        _character.Drop(item);
     }
 
     private void RefreshWhenVisible()

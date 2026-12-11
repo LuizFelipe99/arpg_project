@@ -51,6 +51,8 @@ public partial class Game : Node2D
         _wallet = new AccountWallet(GameSession.AccountDirectory);
         _autosave.Saving += _wallet.SavePendingChanges;
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
+        _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
+        _player.Character.ItemDropped += DropNearPlayer;
         _merchant = new Merchant(
             _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
@@ -74,7 +76,8 @@ public partial class Game : Node2D
     {
         _room.Initialize(_player.Character);
         _room.Presence.Initialize(_room, _player, _catalog);
-        _room.Horde.Initialize(_room, _horde, _catalog, _player);
+        _room.Horde.Initialize(_room, _horde, _navigator, _catalog, _player);
+        _room.Echoes.Initialize(_room, _player, _catalog, _combatDirector);
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
@@ -109,6 +112,12 @@ public partial class Game : Node2D
     private void TravelTo(ZoneDefinition destination, bool isArrivingAtWaypoint)
     {
         Travel(() => _navigator.Enter(destination, isArrivingAtWaypoint));
+    }
+
+    private void DropNearPlayer(ItemInstance item)
+    {
+        _lootSpawner.DropNear(_player, item);
+        _autosave.SavePendingChanges();
     }
 
     private void ChangeDifficulty(DifficultyDefinition difficulty)

@@ -35,6 +35,7 @@ public partial class ZoneNavigator : Node
     public Zone? ZoneBehindPortal => _suspendedZone?.Zone;
     public Vector2? SuspendedPlayerPosition => _suspendedZone?.PlayerPosition;
     public ZoneVisit CurrentVisit { get; private set; } = null!;
+    public IReadOnlyList<Enemy> SuspendedEnemies => _suspendedZone?.Enemies ?? [];
 
     public void Initialize(GameCatalog catalog, Player player, Random random)
     {
@@ -90,6 +91,16 @@ public partial class ZoneNavigator : Node
         _horde.AttachEnemies(suspendedZone.Enemies);
         _lootSpawner.AttachPickups(suspendedZone.Pickups);
         PlacePlayer(suspendedZone.Zone, suspendedZone.PlayerPosition);
+    }
+
+    public void DismissSuspendedEnemy(Enemy enemy)
+    {
+        if (_suspendedZone?.Enemies.Remove(enemy) != true)
+        {
+            return;
+        }
+
+        enemy.QueueFree();
     }
 
     public override void _ExitTree()
@@ -161,7 +172,7 @@ public partial class ZoneNavigator : Node
     private sealed record SuspendedZone(
         Zone Zone,
         ZoneVisit Visit,
-        IReadOnlyList<Enemy> Enemies,
+        List<Enemy> Enemies,
         IReadOnlyList<Node> Pickups,
         Vector2 PlayerPosition);
 }

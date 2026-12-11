@@ -14,6 +14,10 @@ public partial class LootSpawner : Node2D
     private const string GoldColorHex = "ffd466";
     private const float InteractReach = 70f;
     private const float WalkReach = 36f;
+    private const float MinimumDropDistance = 40f;
+    private const float MaximumDropDistance = 75f;
+    private const double DroppedItemLifetimeSeconds = 600d;
+    private const string DroppedItemWarning = "Itens no chão somem em 10 minutos, ao sair do mapa ou ao fechar o jogo";
 
     [Export] private PackedScene _lootDropScene = null!;
     [Export] private PackedScene _potionDropScene = null!;
@@ -25,6 +29,9 @@ public partial class LootSpawner : Node2D
     private AccountWallet _wallet = null!;
     private Random _random = null!;
     private Player _player = null!;
+    private bool _hasWarnedAboutDroppedItems;
+
+    public event Action? ItemCollected;
 
     public void Initialize(
         GameCatalog catalog,
@@ -89,6 +96,14 @@ public partial class LootSpawner : Node2D
         }
     }
 
+    public void DropNear(Player player, ItemInstance item)
+    {
+        var distance = Mathf.Lerp(MinimumDropDistance, MaximumDropDistance, _random.NextSingle());
+        var position = player.GlobalPosition + Vector2.FromAngle(_random.NextSingle() * Mathf.Tau) * distance;
+        CreateItemDrop(item, position).ExpireAfter(DroppedItemLifetimeSeconds);
+        WarnAboutDroppedItems(player);
+    }
+
     public List<Node> DetachPickups()
     {
         var pickups = GetChildren().ToList();
@@ -118,11 +133,17 @@ public partial class LootSpawner : Node2D
 
     private void SpawnItem(ItemInstance item, Vector2 position)
     {
+        CreateItemDrop(item, position);
+    }
+
+    private LootDrop CreateItemDrop(ItemInstance item, Vector2 position)
+    {
         var lootDrop = _lootDropScene.Instantiate<LootDrop>();
         lootDrop.Position = position;
         lootDrop.Initialize(item, _catalog);
         lootDrop.Clicked += () => _player.WalkTo(lootDrop, WalkReach, () => CollectItem(lootDrop, _player));
         AddChild(lootDrop);
+        return lootDrop;
     }
 
     private LootDrop? FindNearestItem()
@@ -176,6 +197,7 @@ public partial class LootSpawner : Node2D
         var rarity = _catalog.GetRarity(item.RarityId);
         ShowCollected(player, _catalog.GetItem(item.DefinitionId).Name, rarity.ColorHex);
         lootDrop.QueueFree();
+        ItemCollected?.Invoke();
     }
 
     private void CollectPotion(PotionDrop potionDrop, PotionDefinition potion, Player player)
@@ -187,6 +209,17 @@ public partial class LootSpawner : Node2D
 
         ShowCollected(player, $"+1 {potion.Name}", potion.ColorHex);
         potionDrop.QueueFree();
+    }
+
+    private void WarnAboutDroppedItems(Player player)
+    {
+        if (_hasWarnedAboutDroppedItems)
+        {
+            return;
+        }
+
+        _hasWarnedAboutDroppedItems = true;
+        _effects.ShowText(player.GlobalPosition + Vector2.Up * 96f, DroppedItemWarning, Colors.White, 16);
     }
 
     private void ShowCollected(Player player, string text, string colorHex)

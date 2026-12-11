@@ -31,6 +31,8 @@ public partial class Enemy : CharacterBody2D
     private static readonly Color ChilledTint = new(0.7f, 0.9f, 1.25f);
     private static readonly Color PoisonedTint = new(0.65f, 1.25f, 0.55f);
     private static readonly Color CursedTint = new(0.85f, 0.6f, 1.25f);
+    private static readonly Color FallbackBurningTint = new(1.35f, 0.85f, 0.55f);
+    private static readonly Action<float, Element> IgnorePeriodicDamage = (_, _) => { };
 
     private Sprite2D _body = null!;
     private EnemyAnimator? _animator;
@@ -45,11 +47,14 @@ public partial class Enemy : CharacterBody2D
     private float _scaleMultiplier = 1f;
     private Vector2 _mirroredPosition;
     private bool _facesLeft;
+    private Player? _allyPeriodicSource;
 
     public event Action<Enemy, DamageHit>? Damaged;
     public event Action<Enemy, DamageHit>? Died;
     public event Action<Enemy, Vector2>? ShotFired;
     public event Action<Enemy, DamageHit>? HitReported;
+    public event Action<Enemy, StatusApplication>? StatusReported;
+    public event Action<Enemy, Vector2, float>? DragReported;
 
     public EnemyDefinition Definition { get; private set; } = null!;
     public DifficultyDefinition Difficulty { get; private set; } = null!;
@@ -74,6 +79,8 @@ public partial class Enemy : CharacterBody2D
         * Difficulty.ExperienceMultiplier
         * (IsElite ? EliteExperienceMultiplier : 1f);
 
+    private Player? PeriodicSource => LastAttacker ?? _allyPeriodicSource;
+
     private bool HasEliteTexture => IsElite && Definition.Animation?.EliteTexturePath is not null;
 
     protected virtual bool ResistsControl => Definition.Speed <= 0f;
@@ -90,6 +97,7 @@ public partial class Enemy : CharacterBody2D
         IsElite = spawn.IsElite;
         Position = spawn.Position;
         Status = new StatusEffects(ResistsControl);
+        Status.Applied += ReportStatus;
         _scaleMultiplier = IsElite ? EliteScaleMultiplier : 1f;
         _baseTint = IsElite && !HasEliteTexture ? EliteTint : Colors.White;
         MaximumHealth = Definition.Health
@@ -109,7 +117,7 @@ public partial class Enemy : CharacterBody2D
 
     public void AdvanceStatus(float elapsedSeconds)
     {
-        Status.Advance(elapsedSeconds, TakePeriodicDamage);
+        Status.Advance(elapsedSeconds, IsReplica ? IgnorePeriodicDamage : TakePeriodicDamage);
     }
 
     public virtual void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
@@ -125,7 +133,7 @@ public partial class Enemy : CharacterBody2D
             return;
         }
 
-        var damageTakenMultiplier = hit.IsFromAlly ? 1f : Status.DamageTakenMultiplier;
+        var damageTakenMultiplier = IsReplica ? 1f : Status.DamageTakenMultiplier;
         var finalHit = hit with { Amount = LimitDamage(hit.Amount * damageTakenMultiplier) };
         if (!IsReplica)
         {
@@ -162,9 +170,8 @@ public partial class Enemy : CharacterBody2D
         QueueFree();
     }
 
-    public void BecomeReplica(int networkId)
+    public void BecomeReplica()
     {
-        NetworkId = networkId;
         IsReplica = true;
         _mirroredPosition = GlobalPosition;
     }
@@ -178,6 +185,7 @@ public partial class Enemy : CharacterBody2D
     {
         _mirroredPosition = state.Position;
         Health = Mathf.Clamp(state.Health, MinimumReplicaHealth, MaximumHealth);
+        Status.Mirror(state.Statuses);
         QueueRedraw();
         if (state.AttackCount == AttackCount)
         {
@@ -206,7 +214,13 @@ public partial class Enemy : CharacterBody2D
             _facesLeft = Velocity.X < 0f;
         }
 
-        UpdateAppearance(_facesLeft, elapsedSeconds);
+        RefreshAppearance(_facesLeft, elapsedSeconds);
+    }
+
+    public void ApplyAllyStatus(StatusApplication application, Player localPlayer)
+    {
+        _allyPeriodicSource = localPlayer;
+        Status.Apply(application);
     }
 
     public bool CanBeExecuted(float healthThreshold)
@@ -230,6 +244,12 @@ public partial class Enemy : CharacterBody2D
     {
         if (ResistsControl)
         {
+            return;
+        }
+
+        if (IsReplica)
+        {
+            DragReported?.Invoke(this, destination, speed);
             return;
         }
 
@@ -283,10 +303,10 @@ public partial class Enemy : CharacterBody2D
 
     protected void UpdateAppearance(IEnemyTarget target, float elapsedSeconds)
     {
-        UpdateAppearance(target.GlobalPosition.X < GlobalPosition.X, elapsedSeconds);
+        RefreshAppearance(target.GlobalPosition.X < GlobalPosition.X, elapsedSeconds);
     }
 
-    private void UpdateAppearance(bool facesLeft, float elapsedSeconds)
+    private void RefreshAppearance(bool facesLeft, float elapsedSeconds)
     {
         _hopTime += elapsedSeconds * HopSpeed * Status.SpeedMultiplier;
         _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
@@ -326,7 +346,7 @@ public partial class Enemy : CharacterBody2D
 
         if (Status.IsBurning)
         {
-            return LastAttacker!.Character.GetPalette(Element.Fire).BodyTint;
+            return PeriodicSource?.Character.GetPalette(Element.Fire).BodyTint ?? FallbackBurningTint;
         }
 
         return Status.IsChilled ? ChilledTint : Colors.White;
@@ -334,12 +354,23 @@ public partial class Enemy : CharacterBody2D
 
     private void TakePeriodicDamage(float amount, Element element)
     {
-        if (LastAttacker is null)
+        if (PeriodicSource is not { } source)
         {
             return;
         }
 
-        TakeDamage(new DamageHit(amount, false, Vector2.Zero, LastAttacker, element, true));
+        var isFromAlly = LastAttacker is null;
+        TakeDamage(new DamageHit(amount, false, Vector2.Zero, source, element, true, IsFromAlly: isFromAlly));
+    }
+
+    private void ReportStatus(StatusApplication application)
+    {
+        if (!IsReplica)
+        {
+            return;
+        }
+
+        StatusReported?.Invoke(this, application);
     }
 
     private void RememberAttacker(DamageHit hit)

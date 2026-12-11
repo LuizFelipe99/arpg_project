@@ -25,6 +25,13 @@ public partial class LootDrop : Pickup
 
     protected override bool IsCollectedOnTouch => false;
 
+    public void ExpireAfter(double seconds)
+    {
+        var timer = new Godot.Timer { WaitTime = seconds, OneShot = true, Autostart = true };
+        timer.Timeout += QueueFree;
+        AddChild(timer);
+    }
+
     public void Initialize(ItemInstance item, GameCatalog catalog)
     {
         Item = item;

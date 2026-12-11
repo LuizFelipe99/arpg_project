@@ -22,8 +22,16 @@ public partial class TownPresence : Node
 
     public event Action<int, RemotePlayer>? RemotePlayerArrived;
     public event Action<int, RemotePlayer>? RemotePlayerDeparted;
+    public event Action? MemberPlacesChanged;
 
     public IReadOnlyDictionary<int, RemotePlayer> NearbyPlayers => _remotePlayers;
+
+    public IEnumerable<int> FindMembersAt(string placeKey)
+    {
+        return _memberSummaries
+            .Where(entry => placeKey.Length > 0 && entry.Value.PlaceKey == placeKey)
+            .Select(entry => entry.Key);
+    }
 
     public void Initialize(GameRoom room, Player player, GameCatalog catalog)
     {
@@ -86,6 +94,7 @@ public partial class TownPresence : Node
             _catalog.FindWeapon(weaponId, characterClass));
         _memberSummaries[memberId] = new CharacterSummary(look, placeKey);
         RefreshRemotePlayer(memberId);
+        MemberPlacesChanged?.Invoke();
     }
 
     [Rpc(
@@ -177,6 +186,7 @@ public partial class TownPresence : Node
     {
         _memberSummaries.Remove(memberId);
         RemoveRemotePlayer(memberId);
+        MemberPlacesChanged?.Invoke();
     }
 
     private void ForgetEveryone()

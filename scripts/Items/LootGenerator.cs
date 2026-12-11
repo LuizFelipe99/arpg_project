@@ -40,14 +40,13 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     private IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
         var availableAffixes = catalog.Affixes
-            .Where(affix => affix.CanRollOn(definition))
+            .Where(affix => affix.CanRollOn(definition) && affix.Range.Stat != definition.BaseStat.Stat)
             .ToList();
-        var affixCount = Math.Min(rarity.AffixCount, availableAffixes.Count);
 
-        for (var affixIndex = 0; affixIndex < affixCount; affixIndex++)
+        for (var affixIndex = 0; affixIndex < rarity.AffixCount && availableAffixes.Count > 0; affixIndex++)
         {
             var selectedAffix = random.PickWeighted(availableAffixes, affix => affix.Weight);
-            availableAffixes.Remove(selectedAffix);
+            availableAffixes.RemoveAll(affix => affix.Range.Stat == selectedAffix.Range.Stat);
             yield return RollStat(selectedAffix.Range, rarity, itemLevel);
         }
     }
