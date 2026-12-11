@@ -324,13 +324,30 @@ public partial class HordeChannel : Node
         var isLeaderInMap = IsInSharedMap && _expeditionId == expedition.Id;
         var currentId = _authority.ExpeditionId == expedition.Id ? _authority.AuthorityId : 0;
         var electedId = HordeAuthority.Elect(isLeaderInMap, currentId, membersInMap);
-        if (electedId == currentId && _authority.ExpeditionId == expedition.Id)
+        if (electedId != currentId || _authority.ExpeditionId != expedition.Id)
+        {
+            var isPreviousLive = IsPresentInMap(currentId, isLeaderInMap, membersInMap);
+            Proclaim(new HordeAuthority(expedition.Id, electedId, currentId, isPreviousLive));
+            return;
+        }
+
+        var hasLostPrevious = _authority.IsPreviousLive
+            && !IsPresentInMap(_authority.PreviousId, isLeaderInMap, membersInMap);
+        if (!hasLostPrevious)
         {
             return;
         }
 
-        var isPreviousLive = currentId == HordeAuthority.Leader ? isLeaderInMap : membersInMap.Contains(currentId);
-        var authority = new HordeAuthority(expedition.Id, electedId, currentId, isPreviousLive);
+        Proclaim(_authority with { IsPreviousLive = false });
+    }
+
+    private static bool IsPresentInMap(int peerId, bool isLeaderInMap, IReadOnlyCollection<int> membersInMap)
+    {
+        return peerId == HordeAuthority.Leader ? isLeaderInMap : membersInMap.Contains(peerId);
+    }
+
+    private void Proclaim(HordeAuthority authority)
+    {
         foreach (var memberId in _room.MemberNames.Keys)
         {
             SendAuthority(memberId, authority);
