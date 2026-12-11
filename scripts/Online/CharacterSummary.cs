@@ -2,7 +2,7 @@ using ArpgBase.Players;
 
 namespace ArpgBase.Online;
 
-public sealed record CharacterSummary(PlayerLook Look, string TownId)
+public sealed record CharacterSummary(PlayerLook Look, string PlaceKey)
 {
-    public bool IsInSameTownAs(CharacterSummary other) => TownId.Length > 0 && TownId == other.TownId;
+    public bool IsInSamePlaceAs(CharacterSummary other) => PlaceKey.Length > 0 && PlaceKey == other.PlaceKey;
 }

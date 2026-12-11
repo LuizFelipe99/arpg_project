@@ -1,6 +1,5 @@
 using ArpgBase.Core;
 using ArpgBase.Players;
-using ArpgBase.World;
 using Godot;
 
 namespace ArpgBase.Online;
@@ -33,9 +32,9 @@ public partial class TownPresence : Node
         room.Closing += ForgetEveryone;
     }
 
-    public void EnterZone(ZoneDefinition zone)
+    public void EnterPlace(string placeKey)
     {
-        UpdateOwnSummary(_ownSummary with { TownId = zone.IsTown ? zone.Id : string.Empty });
+        UpdateOwnSummary(_ownSummary with { PlaceKey = placeKey });
         foreach (var memberId in _memberSummaries.Keys)
         {
             RefreshRemotePlayer(memberId);
@@ -66,7 +65,7 @@ public partial class TownPresence : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveSummary(int level, string classId, string skinId, string weaponId, string townId)
+    private void ReceiveSummary(int level, string classId, string skinId, string weaponId, string placeKey)
     {
         var memberId = Multiplayer.GetRemoteSenderId();
         if (!_room.MemberNames.ContainsKey(memberId))
@@ -80,7 +79,7 @@ public partial class TownPresence : Node
             Math.Clamp(level, 1, Character.MaximumLevel),
             _catalog.GetSkinOrDefault(skinId, characterClass),
             _catalog.FindWeapon(weaponId, characterClass));
-        _memberSummaries[memberId] = new CharacterSummary(look, townId);
+        _memberSummaries[memberId] = new CharacterSummary(look, placeKey);
         RefreshRemotePlayer(memberId);
     }
 
@@ -127,13 +126,13 @@ public partial class TownPresence : Node
             look.Class.Id,
             look.Skin.Id,
             look.Weapon?.Id ?? string.Empty,
-            _ownSummary.TownId);
+            _ownSummary.PlaceKey);
     }
 
     private void RefreshRemotePlayer(int memberId)
     {
         var summary = _memberSummaries[memberId];
-        if (!summary.IsInSameTownAs(_ownSummary))
+        if (!summary.IsInSamePlaceAs(_ownSummary))
         {
             RemoveRemotePlayer(memberId);
             return;

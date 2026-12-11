@@ -95,6 +95,8 @@ public sealed class GameCatalog
 
     public ZoneDefinition GetZone(string zoneId) => _zonesById[zoneId];
 
+    public ZoneDefinition? FindZone(string zoneId) => _zonesById.GetValueOrDefault(zoneId);
+
     public ZoneDefinition GetTownOrDefault(string? zoneId)
     {
         var requestedZone = zoneId is null ? null : _zonesById.GetValueOrDefault(zoneId);
