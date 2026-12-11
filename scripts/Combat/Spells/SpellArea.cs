@@ -76,6 +76,12 @@ public partial class SpellArea : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (HasLostFollowedNode())
+        {
+            QueueFree();
+            return;
+        }
+
         var elapsedSeconds = (float)delta;
         _elapsedSeconds += elapsedSeconds;
         QueueRedraw();
@@ -120,6 +126,11 @@ public partial class SpellArea : Node2D
         }
 
         DrawFlames(opacity);
+    }
+
+    private bool HasLostFollowedNode()
+    {
+        return _followedNode is not null && !IsInstanceValid(_followedNode);
     }
 
     private void Move(float elapsedSeconds)

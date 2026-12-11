@@ -13,6 +13,7 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
     {
         var loadout = character.ToSave() with
         {
+            Experience = 0f,
             Inventory = [],
             UnlockedZoneIds = [],
             ClearedDifficultyIds = [],
