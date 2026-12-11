@@ -25,7 +25,21 @@
       "Ring"
     ],
     "weight": 25,
-    "classId": null
+    "classId": "viking"
+  },
+  {
+    "range": {
+      "stat": "CastSpeed",
+      "minimum": 0.06,
+      "maximum": 0.14,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Ring"
+    ],
+    "weight": 25,
+    "classId": "arcanist"
   },
   {
     "range": {
@@ -92,6 +106,20 @@
   {
     "range": {
       "stat": "AttackSpeed",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Armor",
+      "Boots"
+    ],
+    "weight": 10,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "CastSpeed",
       "minimum": 0.03,
       "maximum": 0.07,
       "scalesWithLevel": false

@@ -167,7 +167,7 @@ public partial class InventoryPanel : PanelContainer
     {
         var stats = _character.Stats;
         _attackLabel.Text = $"Dano  {stats.Damage:0}\n"
-            + $"Ataques/s  {stats.AttacksPerSecond:0.0}\n"
+            + $"{SpeedTexts.DescribeShortRate(stats.SpeedStat)}  {stats.AttacksPerSecond:0.0}\n"
             + $"Crítico  {stats.CriticalChance * 100f:0.#}%";
         _defenseLabel.Text = $"Vida  {stats.MaximumHealth:0}\n"
             + $"Armadura  {stats.Armor:0}\n"

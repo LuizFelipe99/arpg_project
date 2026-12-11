@@ -18,6 +18,12 @@ public enum SkillKind
     Shout
 }
 
+public enum SkillPace
+{
+    Quick,
+    Powerful
+}
+
 public sealed record SkillDefinition(
     string Id,
     string Name,
@@ -38,4 +44,8 @@ public sealed record SkillDefinition(
     float ProjectileScale = 1f,
     float FreezeSeconds = 0f,
     float FinalBlast = 0f,
-    float WardFraction = 0f);
+    float WardFraction = 0f,
+    SkillPace Pace = SkillPace.Powerful)
+{
+    public bool IsQuick => Pace == SkillPace.Quick;
+}

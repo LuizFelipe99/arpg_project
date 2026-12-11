@@ -82,7 +82,9 @@ public partial class ItemTooltip : HBoxContainer
         var isEquipped = _character.Equipment.Values.Contains(item);
         var isComparable = IsComparisonEnabled && !isEquipped && _character.CanUse(item);
         var replacedItems = isComparable ? _character.FindReplacedItems(item) : [];
-        var difference = replacedItems.Count > 0 ? _describer.DescribeDifference(item, replacedItems) : string.Empty;
+        var difference = replacedItems.Count > 0
+            ? _describer.DescribeDifference(item, replacedItems, _character.Class)
+            : string.Empty;
         _cards[^1].Display(
             isEquipped ? "EQUIPADO" : string.Empty,
             _describer.Describe(item, showsRanges) + difference + DescribeMarkedPrice(item),

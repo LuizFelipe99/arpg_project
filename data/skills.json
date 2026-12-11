@@ -13,7 +13,8 @@
     "radius": 110,
     "projectileSpeed": 560,
     "projectileLifetime": 1.1,
-    "projectileScale": 2.4
+    "projectileScale": 2.4,
+    "pace": "Quick"
   },
   {
     "id": "burning_ground",
@@ -28,7 +29,8 @@
     "damagePerRank": 0.035,
     "radius": 125,
     "duration": 4,
-    "pulseInterval": 0.5
+    "pulseInterval": 0.5,
+    "pace": "Powerful"
   },
   {
     "id": "flame_mantle",
@@ -43,7 +45,8 @@
     "damagePerRank": 0.025,
     "radius": 130,
     "duration": 8,
-    "pulseInterval": 0.5
+    "pulseInterval": 0.5,
+    "pace": "Powerful"
   },
   {
     "id": "meteor_rain",
@@ -58,7 +61,8 @@
     "damagePerRank": 0.08,
     "radius": 85,
     "count": 6,
-    "duration": 1.8
+    "duration": 1.8,
+    "pace": "Powerful"
   },
   {
     "id": "dragon_breath",
@@ -71,7 +75,8 @@
     "cooldown": 2.2,
     "damageMultiplier": 2.6,
     "damagePerRank": 0.2,
-    "radius": 270
+    "radius": 270,
+    "pace": "Quick"
   },
   {
     "id": "dying_sun",
@@ -88,7 +93,8 @@
     "duration": 4,
     "pulseInterval": 0.4,
     "projectileSpeed": 420,
-    "finalBlast": 5
+    "finalBlast": 5,
+    "pace": "Powerful"
   },
   {
     "id": "ice_lance",
@@ -104,7 +110,8 @@
     "radius": 0,
     "projectileSpeed": 820,
     "projectileLifetime": 0.9,
-    "projectileScale": 1.6
+    "projectileScale": 1.6,
+    "pace": "Quick"
   },
   {
     "id": "chain_lightning",
@@ -118,7 +125,8 @@
     "damageMultiplier": 1.8,
     "damagePerRank": 0.13,
     "radius": 260,
-    "count": 7
+    "count": 7,
+    "pace": "Quick"
   },
   {
     "id": "frost_nova",
@@ -132,7 +140,8 @@
     "damageMultiplier": 1.9,
     "damagePerRank": 0.14,
     "radius": 200,
-    "freezeSeconds": 1.5
+    "freezeSeconds": 1.5,
+    "pace": "Powerful"
   },
   {
     "id": "blizzard",
@@ -147,7 +156,8 @@
     "damagePerRank": 0.06,
     "radius": 80,
     "count": 8,
-    "duration": 2.2
+    "duration": 2.2,
+    "pace": "Powerful"
   },
   {
     "id": "wrath_of_heaven",
@@ -161,7 +171,8 @@
     "damageMultiplier": 3,
     "damagePerRank": 0.22,
     "radius": 360,
-    "count": 10
+    "count": 10,
+    "pace": "Powerful"
   },
   {
     "id": "storm_orb",
@@ -178,7 +189,8 @@
     "duration": 4.8,
     "pulseInterval": 0.4,
     "projectileSpeed": 420,
-    "finalBlast": 4
+    "finalBlast": 4,
+    "pace": "Powerful"
   },
   {
     "id": "cleave",
@@ -191,7 +203,8 @@
     "cooldown": 0.8,
     "damageMultiplier": 1.3,
     "damagePerRank": 0.1,
-    "radius": 150
+    "radius": 150,
+    "pace": "Quick"
   },
   {
     "id": "leap_slam",
@@ -206,7 +219,8 @@
     "damagePerRank": 0.14,
     "radius": 125,
     "projectileSpeed": 760,
-    "freezeSeconds": 0.4
+    "freezeSeconds": 0.4,
+    "pace": "Powerful"
   },
   {
     "id": "whirlwind",
@@ -221,7 +235,8 @@
     "damagePerRank": 0.03,
     "radius": 135,
     "duration": 3.2,
-    "pulseInterval": 0.4
+    "pulseInterval": 0.4,
+    "pace": "Powerful"
   },
   {
     "id": "axe_storm",
@@ -236,7 +251,8 @@
     "damagePerRank": 0.075,
     "radius": 85,
     "count": 7,
-    "duration": 1.8
+    "duration": 1.8,
+    "pace": "Powerful"
   },
   {
     "id": "ground_rupture",
@@ -250,7 +266,8 @@
     "damageMultiplier": 2.4,
     "damagePerRank": 0.18,
     "radius": 210,
-    "freezeSeconds": 1.2
+    "freezeSeconds": 1.2,
+    "pace": "Powerful"
   },
   {
     "id": "ragnarok",
@@ -266,7 +283,8 @@
     "radius": 190,
     "duration": 5,
     "pulseInterval": 0.4,
-    "finalBlast": 5
+    "finalBlast": 5,
+    "pace": "Powerful"
   },
   {
     "id": "shield_bash",
@@ -280,7 +298,8 @@
     "damageMultiplier": 1.3,
     "damagePerRank": 0.095,
     "radius": 125,
-    "freezeSeconds": 0.35
+    "freezeSeconds": 0.35,
+    "pace": "Quick"
   },
   {
     "id": "shield_throw",
@@ -296,7 +315,8 @@
     "radius": 0,
     "projectileSpeed": 700,
     "projectileLifetime": 0.75,
-    "projectileScale": 2.4
+    "projectileScale": 2.4,
+    "pace": "Quick"
   },
   {
     "id": "war_cry",
@@ -311,7 +331,8 @@
     "damagePerRank": 0.1,
     "radius": 230,
     "duration": 7,
-    "wardFraction": 0.25
+    "wardFraction": 0.25,
+    "pace": "Powerful"
   },
   {
     "id": "shield_wall",
@@ -326,7 +347,8 @@
     "damagePerRank": 0.032,
     "radius": 130,
     "duration": 8,
-    "pulseInterval": 0.5
+    "pulseInterval": 0.5,
+    "pace": "Powerful"
   },
   {
     "id": "ancestor_judgement",
@@ -340,7 +362,8 @@
     "damageMultiplier": 2.8,
     "damagePerRank": 0.2,
     "radius": 320,
-    "count": 10
+    "count": 10,
+    "pace": "Powerful"
   },
   {
     "id": "ancestral_totem",
@@ -357,6 +380,7 @@
     "duration": 5.2,
     "pulseInterval": 0.4,
     "projectileSpeed": 520,
-    "finalBlast": 5
+    "finalBlast": 5,
+    "pace": "Powerful"
   }
 ]

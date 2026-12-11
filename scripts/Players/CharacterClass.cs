@@ -43,7 +43,15 @@ public sealed record CharacterClass(
     Element DefaultElement,
     float AttackRange,
     string StartingItemId,
-    string TitleSkinId)
+    string TitleSkinId,
+    StatType SpeedStat = StatType.AttackSpeed)
 {
     public bool IsMelee => AttackRange > 0f;
+
+    public StatType ResolveStat(StatType stat) => stat == StatType.ClassSpeed ? SpeedStat : stat;
+
+    public bool BenefitsFrom(StatType stat)
+    {
+        return stat is not (StatType.AttackSpeed or StatType.CastSpeed) || stat == SpeedStat;
+    }
 }

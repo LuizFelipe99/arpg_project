@@ -36,7 +36,7 @@ public sealed class Character
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
-        Skills = new CharacterSkills(catalog, Class, save, () => Level);
+        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillSpeedBonus);
         Skills.Changed += NotifyChange;
         Stats = CalculateStats();
     }
@@ -311,6 +311,8 @@ public sealed class Character
             yield return EquipmentSlot.Weapon;
         }
     }
+
+    private float ReadSkillSpeedBonus() => Stats.SkillSpeedBonus;
 
     private CharacterStats CalculateStats()
     {
