@@ -67,6 +67,8 @@ A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos 
 
 `data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.
 
+`baseDamageReduction` em `classes.json` reduz todo dano recebido antes da armadura: as duas reduções se multiplicam. `lifeOnHit` e `lifeOnHitPerLevel` curam a cada inimigo atingido por golpe ou magia, sem contar dano contínuo. Hoje só o Viking tem os dois: 10% de redução e 1 de vida por acerto, mais 0,15 por nível.
+
 `speedStat` em `classes.json` diz qual velocidade a classe usa: o Arcanista usa velocidade de conjuração e o Viking, velocidade de ataque. Só essa velocidade acelera o ataque básico e as magias Rápidas. A outra, vinda de qualquer item, não tem efeito e não aparece como melhora na comparação. Armas de classe só sorteiam a velocidade da própria classe. Anéis, amuletos e outros itens gerais podem ter as duas. A Destreza usa `ClassSpeed` em `attributes.json`, que vira a velocidade da classe. Cajados e varinhas salvos com velocidade de ataque passam a ter velocidade de conjuração ao carregar o save ou o baú.
 
 Para criar outra classe, acrescente linhas em `classes.json`, `items.json`, `skins.json`, `skill_trees.json`, `skills.json`, `passives.json` e `augments.json`.

@@ -16,6 +16,7 @@ public sealed class CharacterStats
     private readonly Dictionary<CharacterAttribute, int> _attributeValues;
     private readonly SkillBook _skillBook;
     private readonly float _armorForHalfDamage;
+    private readonly float _baseDamageReduction;
 
     public CharacterStats(
         CharacterClass characterClass,
@@ -40,6 +41,7 @@ public sealed class CharacterStats
             .GroupBy(bonus => bonus.Stat)
             .ToDictionary(group => group.Key, group => group.Sum(bonus => bonus.Value));
         _armorForHalfDamage = BaseArmorForHalfDamage + ArmorForHalfDamagePerLevel * level;
+        _baseDamageReduction = characterClass.BaseDamageReduction;
 
         var gainedLevels = level - 1;
         var primaryPoints = _attributeValues[characterClass.PrimaryAttribute];
@@ -60,6 +62,9 @@ public sealed class CharacterStats
         ManaRegeneration = characterClass.ManaRegeneration + GetBonus(StatType.ManaRegeneration);
         MoveSpeed = characterClass.MoveSpeed * (1f + GetBonus(StatType.MoveSpeed));
         ProjectileCount = characterClass.ProjectileCount + (int)GetBonus(StatType.ProjectileCount);
+        LifeOnHit = characterClass.LifeOnHit
+            + characterClass.LifeOnHitPerLevel * gainedLevels
+            + GetBonus(StatType.LifeOnHit);
     }
 
     public float Damage { get; }
@@ -73,11 +78,13 @@ public sealed class CharacterStats
     public float ManaRegeneration { get; }
     public float MoveSpeed { get; }
     public int ProjectileCount { get; }
+    public float LifeOnHit { get; }
     public float SkillDamageBonus => GetBonus(StatType.SkillDamage);
     public float HealthRegeneration => GetBonus(StatType.HealthRegeneration);
     public float LifeOnKill => GetBonus(StatType.LifeOnKill);
     public float Armor => GetBonus(StatType.Armor);
-    public float DamageReduction => Armor / (Armor + _armorForHalfDamage);
+    public float ArmorDamageReduction => Armor / (Armor + _armorForHalfDamage);
+    public float DamageReduction => 1f - (1f - _baseDamageReduction) * (1f - ArmorDamageReduction);
     public float BlockChance => Math.Min(MaximumBlockChance, GetBonus(StatType.BlockChance));
 
     public int GetAttributeValue(CharacterAttribute attribute) => _attributeValues[attribute];

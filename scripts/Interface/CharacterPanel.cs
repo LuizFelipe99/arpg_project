@@ -43,7 +43,9 @@ public partial class CharacterPanel : PanelContainer
             new("Vida máxima", stats => $"{stats.MaximumHealth:0}", StatType.MaximumHealth),
             new("Vida por segundo", stats => $"{stats.HealthRegeneration:0.0}", StatType.HealthRegeneration),
             new("Vida por abate", stats => $"{stats.LifeOnKill:0.#}", StatType.LifeOnKill),
-            new("Armadura", stats => $"{stats.Armor:0} (-{stats.DamageReduction * 100f:0}%)", StatType.Armor),
+            new("Vida por acerto", stats => $"{stats.LifeOnHit:0.#}", StatType.LifeOnHit),
+            new("Armadura", stats => $"{stats.Armor:0} (-{stats.ArmorDamageReduction * 100f:0}%)", StatType.Armor),
+            new("Redução de dano", stats => $"{stats.DamageReduction * 100f:0}%", null),
             new("Chance de bloqueio", stats => $"{stats.BlockChance * 100f:0.#}%", StatType.BlockChance)
         ]),
         new("Mana",
