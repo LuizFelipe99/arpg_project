@@ -72,6 +72,7 @@ public partial class Player : CharacterBody2D
         _catalog = catalog;
         _commandSource = commandSource;
         _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), character.Look);
+        AddOverheadBars();
         character.Changed += () => _appearance.Wear(character.Look);
         foreach (var skill in catalog.Skills)
         {
@@ -152,6 +153,13 @@ public partial class Player : CharacterBody2D
         _land = land;
         _leapDuration.Start(leapSeconds);
         _damageImmunity.Start(leapSeconds);
+    }
+
+    private void AddOverheadBars()
+    {
+        var overheadBars = new OverheadBars();
+        overheadBars.Initialize(Vitals, Character);
+        AddChild(overheadBars);
     }
 
     public void Pull(Vector2 velocity)

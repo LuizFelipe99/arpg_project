@@ -14,6 +14,8 @@ public static class GameSettings
 
     public static float Volume => Current.Volume;
     public static bool IsFullscreen => Current.IsFullscreen;
+    public static bool ShowsHealthBar => Current.ShowsHealthBar;
+    public static bool ShowsManaBar => Current.ShowsManaBar;
 
     private static SettingsSave Current =>
         _current ??= SafeJsonFile.Read<SettingsSave>(SettingsPath, BackupPath) ?? new SettingsSave();
@@ -34,6 +36,18 @@ public static class GameSettings
     {
         _current = Current with { IsFullscreen = isFullscreen };
         ApplyWindowMode();
+        Save();
+    }
+
+    public static void ChangeHealthBar(bool showsHealthBar)
+    {
+        _current = Current with { ShowsHealthBar = showsHealthBar };
+        Save();
+    }
+
+    public static void ChangeManaBar(bool showsManaBar)
+    {
+        _current = Current with { ShowsManaBar = showsManaBar };
         Save();
     }
 
@@ -66,5 +80,9 @@ public static class GameSettings
             IsFullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
     }
 
-    private sealed record SettingsSave(float Volume = 0.8f, bool IsFullscreen = false);
+    private sealed record SettingsSave(
+        float Volume = 0.8f,
+        bool IsFullscreen = false,
+        bool ShowsHealthBar = true,
+        bool ShowsManaBar = false);
 }
