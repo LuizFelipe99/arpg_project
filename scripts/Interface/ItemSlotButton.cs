@@ -10,23 +10,36 @@ public partial class ItemSlotButton : Button
     private const string HoverTexturePath = "res://assets/ui/slot_hover.png";
     private const float TextureMargin = 6f;
     private const float IconFillRatio = 0.84f;
+    private const float GlowSeconds = 0.25f;
+    private const float GlowFillOpacity = 0.22f;
+    private const float GlowBorderOpacity = 0.55f;
+    private const float ShakeStepSeconds = 0.04f;
 
     private static readonly Color EmptyTint = new(0.36f, 0.34f, 0.46f);
     private static readonly Color GhostTint = new(0f, 0f, 0f, 0.42f);
     private static readonly Color OccupiedTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
     private static readonly Color ReservedBorderColor = new(0.35f, 0.95f, 0.95f);
+    private static readonly float[] ShakeOffsets = [3f, -3f, 2f, -2f, 1f, 0f];
 
     private Texture2D? _ghostIcon;
     private Texture2D? _itemIcon;
     private Texture2D? _occupyingIcon;
     private bool _isReserved;
+    private ItemInstance? _concealedItem;
+    private Color _glowColor;
+    private float _glowStrength;
+    private Tween? _glowTween;
+    private Tween? _shakeTween;
+    private Vector2 _restingPosition;
 
     public event Action<ItemInstance>? PrimaryClicked;
     public event Action<ItemInstance>? SecondaryClicked;
     public event Action<ItemSlotButton>? Hovered;
 
     public ItemInstance? Item { get; private set; }
+
+    private bool IsItemConcealed => _concealedItem is not null && _concealedItem == Item;
 
     public void Initialize(Vector2 size, string? ghostIconPath = null)
     {
@@ -73,21 +86,57 @@ public partial class ItemSlotButton : Button
         ApplyTint(rarity is null ? EmptyTint : Color.FromHtml(rarity.ColorHex).Darkened(0.35f));
     }
 
-    public override void _Draw()
+    public Rect2 GetGlobalIconRect()
     {
-        if (_itemIcon is not null)
+        var iconRect = CalculateIconRect();
+        return iconRect with { Position = GlobalPosition + iconRect.Position };
+    }
+
+    public void Conceal(ItemInstance item)
+    {
+        _concealedItem = item;
+        QueueRedraw();
+    }
+
+    public void Reveal(ItemInstance item)
+    {
+        if (_concealedItem != item)
         {
-            DrawIcon(_itemIcon, _isReserved ? ReservedTint : Colors.White);
-        }
-        else if (_occupyingIcon is not null)
-        {
-            DrawIcon(_occupyingIcon, OccupiedTint);
-        }
-        else if (_ghostIcon is not null)
-        {
-            DrawIcon(_ghostIcon, GhostTint);
+            return;
         }
 
+        _concealedItem = null;
+        QueueRedraw();
+    }
+
+    public void Glow(Color color)
+    {
+        _glowColor = color;
+        _glowTween?.Kill();
+        _glowTween = CreateTween();
+        _glowTween.TweenMethod(Callable.From<float>(ShowGlow), 1f, 0f, GlowSeconds)
+            .SetEase(Tween.EaseType.In)
+            .SetTrans(Tween.TransitionType.Sine);
+    }
+
+    public void Shake()
+    {
+        StopShaking();
+        _restingPosition = Position;
+        _shakeTween = CreateTween();
+        foreach (var shakeOffset in ShakeOffsets)
+        {
+            _shakeTween.TweenProperty(this, "position:x", _restingPosition.X + shakeOffset, ShakeStepSeconds);
+        }
+
+        _shakeTween.TweenCallback(Callable.From(StopShaking));
+    }
+
+    public override void _Draw()
+    {
+        DrawGlowFill();
+        DrawContent();
+        DrawGlowBorder();
         if (!_isReserved)
         {
             return;
@@ -96,10 +145,77 @@ public partial class ItemSlotButton : Button
         DrawRect(new Rect2(Vector2.Zero, Size).Grow(-3f), ReservedBorderColor, false, 2f);
     }
 
+    private void DrawContent()
+    {
+        if (_itemIcon is not null && !IsItemConcealed)
+        {
+            DrawIcon(_itemIcon, _isReserved ? ReservedTint : Colors.White);
+            return;
+        }
+
+        if (_occupyingIcon is not null)
+        {
+            DrawIcon(_occupyingIcon, OccupiedTint);
+            return;
+        }
+
+        if (_ghostIcon is null)
+        {
+            return;
+        }
+
+        DrawIcon(_ghostIcon, GhostTint);
+    }
+
+    private void DrawGlowFill()
+    {
+        if (_glowStrength <= 0f)
+        {
+            return;
+        }
+
+        DrawRect(GlowArea(), _glowColor with { A = GlowFillOpacity * _glowStrength });
+    }
+
+    private void DrawGlowBorder()
+    {
+        if (_glowStrength <= 0f)
+        {
+            return;
+        }
+
+        DrawRect(GlowArea(), _glowColor with { A = GlowBorderOpacity * _glowStrength }, false, 2f);
+    }
+
+    private Rect2 GlowArea() => new Rect2(Vector2.Zero, Size).Grow(-TextureMargin / 2f);
+
+    private void ShowGlow(float strength)
+    {
+        _glowStrength = strength;
+        QueueRedraw();
+    }
+
+    private void StopShaking()
+    {
+        if (_shakeTween is null)
+        {
+            return;
+        }
+
+        _shakeTween.Kill();
+        _shakeTween = null;
+        Position = _restingPosition;
+    }
+
     private void DrawIcon(Texture2D icon, Color tint)
     {
+        DrawTextureRect(icon, CalculateIconRect(), false, tint);
+    }
+
+    private Rect2 CalculateIconRect()
+    {
         var iconSize = Vector2.One * Mathf.Round(Mathf.Min(Size.X, Size.Y) * IconFillRatio);
-        DrawTextureRect(icon, new Rect2(((Size - iconSize) / 2f).Round(), iconSize), false, tint);
+        return new Rect2(((Size - iconSize) / 2f).Round(), iconSize);
     }
 
     private void ApplyTint(Color tint)

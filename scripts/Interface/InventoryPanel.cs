@@ -11,6 +11,7 @@ public partial class InventoryPanel : PanelContainer
     private const string EquipHint = "Clique: equipar ou remover   •   Botão direito: jogar no chão";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
+    private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
@@ -47,6 +48,10 @@ public partial class InventoryPanel : PanelContainer
     private GameCatalog _catalog = null!;
     private AccountWallet _wallet = null!;
     private IReadOnlyList<IItemReceiver> _itemReceivers = [];
+    private ItemFlightLayer _flightLayer = null!;
+    private EquipmentTransitionAnimator _transitionAnimator = null!;
+    private StatReadout _attackReadout = null!;
+    private StatReadout _defenseReadout = null!;
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
 
@@ -63,13 +68,14 @@ public partial class InventoryPanel : PanelContainer
         _itemReceivers = itemReceivers;
         CreateEquipmentButtons(tooltip);
         CreateInventoryButtons(tooltip);
+        CreateTransitionEffects();
         _essenceRow.Initialize("Essências", catalog.Essences);
         _essenceRow.EssenceClicked += SendEssence;
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
         wallet.Changed += RefreshWhenVisible;
-        VisibilityChanged += RefreshWhenVisible;
+        VisibilityChanged += HandleVisibilityChanged;
         foreach (var receiver in itemReceivers)
         {
             receiver.ReservationsChanged += RefreshWhenVisible;
@@ -83,7 +89,7 @@ public partial class InventoryPanel : PanelContainer
             var slotButton = new ItemSlotButton();
             slotButton.Initialize(layout.Area.Size, $"res://assets/items/{layout.GhostIcon}.png");
             slotButton.Position = layout.Area.Position;
-            slotButton.PrimaryClicked += _ => _character.Unequip(layout.Slot);
+            slotButton.PrimaryClicked += item => Unequip(layout.Slot, item);
             slotButton.Hovered += tooltip.Track;
             _equipmentButtons[layout.Slot] = slotButton;
             _equipmentArea.AddChild(slotButton);
@@ -96,7 +102,7 @@ public partial class InventoryPanel : PanelContainer
         {
             var inventoryButton = new ItemSlotButton();
             inventoryButton.Initialize(InventorySlotSize);
-            inventoryButton.PrimaryClicked += Activate;
+            inventoryButton.PrimaryClicked += item => Activate(inventoryButton, item);
             inventoryButton.SecondaryClicked += DropOnGround;
             inventoryButton.Hovered += tooltip.Track;
             _inventoryButtons.Add(inventoryButton);
@@ -104,7 +110,21 @@ public partial class InventoryPanel : PanelContainer
         }
     }
 
-    private void Activate(ItemInstance item)
+    private void CreateTransitionEffects()
+    {
+        _flightLayer = new ItemFlightLayer();
+        AddChild(_flightLayer);
+        _transitionAnimator = new EquipmentTransitionAnimator(
+            _flightLayer,
+            _equipmentButtons,
+            _inventoryButtons,
+            _inventoryGrid.GetParent<Control>(),
+            _catalog);
+        _attackReadout = StatReadout.ReplacePlaceholder(_attackLabel);
+        _defenseReadout = StatReadout.ReplacePlaceholder(_defenseLabel);
+    }
+
+    private void Activate(ItemSlotButton sourceButton, ItemInstance item)
     {
         if (ActiveReceiver is { } receiver)
         {
@@ -112,12 +132,40 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
+        var equippedItem = new ItemDeparture(item, sourceButton.GetGlobalIconRect());
+        var replacedItems = DescribeReplacedItems(item);
         if (_character.TryEquip(item))
         {
+            _transitionAnimator.AnimateEquip(equippedItem, replacedItems);
             return;
         }
 
+        sourceButton.Shake();
         ShowHint(_character.CanUse(item) ? FullInventoryHint : OtherClassHint, WarningColor);
+    }
+
+    private List<ItemDeparture> DescribeReplacedItems(ItemInstance item)
+    {
+        var replacedItems = _character.FindReplacedItems(item);
+        return _character.Equipment
+            .Where(equipped => replacedItems.Contains(equipped.Value))
+            .Select(equipped => new ItemDeparture(equipped.Value, _equipmentButtons[equipped.Key].GetGlobalIconRect()))
+            .ToList();
+    }
+
+    private void Unequip(EquipmentSlot slot, ItemInstance item)
+    {
+        var slotButton = _equipmentButtons[slot];
+        var unequippedItem = new ItemDeparture(item, slotButton.GetGlobalIconRect());
+        _character.Unequip(slot);
+        if (_character.Equipment.GetValueOrDefault(slot) != item)
+        {
+            _transitionAnimator.AnimateReturnToInventory(unequippedItem);
+            return;
+        }
+
+        slotButton.Shake();
+        ShowHint(NoRoomToUnequipHint, WarningColor);
     }
 
     private void DropOnGround(ItemInstance item)
@@ -138,6 +186,19 @@ public partial class InventoryPanel : PanelContainer
         }
 
         essenceReceiver.ReceiveEssence(essence, isMovingAll);
+    }
+
+    private void HandleVisibilityChanged()
+    {
+        if (Visible)
+        {
+            RefreshWhenVisible();
+            return;
+        }
+
+        _flightLayer.LandAll();
+        _attackReadout.ForgetShownValues();
+        _defenseReadout.ForgetShownValues();
     }
 
     private void RefreshWhenVisible()
@@ -181,12 +242,18 @@ public partial class InventoryPanel : PanelContainer
     private void RefreshStats()
     {
         var stats = _character.Stats;
-        _attackLabel.Text = $"Dano  {stats.Damage:0}\n"
-            + $"{SpeedTexts.DescribeShortRate(stats.SpeedStat)}  {stats.AttacksPerSecond:0.0}\n"
-            + $"Crítico  {stats.CriticalChance * 100f:0.#}%";
-        _defenseLabel.Text = $"Vida  {stats.MaximumHealth:0}\n"
-            + $"Armadura  {stats.Armor:0}\n"
-            + $"Bloqueio  {stats.BlockChance * 100f:0.#}%";
+        _attackReadout.Display(
+        [
+            new StatReading("Dano", stats.Damage, $"{stats.Damage:0}"),
+            new StatReading(SpeedTexts.DescribeShortRate(stats.SpeedStat), stats.AttacksPerSecond, $"{stats.AttacksPerSecond:0.0}"),
+            new StatReading("Crítico", stats.CriticalChance, $"{stats.CriticalChance * 100f:0.#}%")
+        ]);
+        _defenseReadout.Display(
+        [
+            new StatReading("Vida", stats.MaximumHealth, $"{stats.MaximumHealth:0}"),
+            new StatReading("Armadura", stats.Armor, $"{stats.Armor:0}"),
+            new StatReading("Bloqueio", stats.BlockChance, $"{stats.BlockChance * 100f:0.#}%")
+        ]);
     }
 
     private void ShowHint(string hint, Color color)
