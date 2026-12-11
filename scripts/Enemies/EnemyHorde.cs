@@ -1,6 +1,5 @@
 using ArpgBase.Combat;
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
 
@@ -18,7 +17,7 @@ public partial class EnemyHorde : Node2D
     private const int PursuitDistance = 30;
 
     private readonly List<Enemy> _enemies = [];
-    private readonly List<Player> _targets = [];
+    private readonly List<IEnemyTarget> _targets = [];
     private readonly Dictionary<Vector2I, List<Enemy>> _enemiesByCell = [];
 
     [Export] private PackedScene _enemyScene = null!;
@@ -29,16 +28,71 @@ public partial class EnemyHorde : Node2D
     private ZoneLayout _layout = null!;
     private FlowField _flowField = null!;
     private List<Vector2I> _lastTargetCells = [];
+    private int _lastNetworkId;
 
     public event Action<Enemy, DamageHit>? EnemyDamaged;
     public event Action<Enemy, DamageHit>? EnemyDied;
+    public event Action<Enemy, DamageHit>? EnemyHitReported;
+    public event Action<Enemy, Vector2>? EnemyShot;
 
     public IReadOnlyList<Enemy> Enemies => _enemies;
     public Boss? Boss => _enemies.OfType<Boss>().FirstOrDefault();
+    public bool IsMirroringHost { get; private set; }
 
-    public void RegisterTarget(Player player)
+    public void RegisterTarget(IEnemyTarget target)
     {
-        _targets.Add(player);
+        if (_targets.Contains(target))
+        {
+            return;
+        }
+
+        _targets.Add(target);
+    }
+
+    public void UnregisterTarget(IEnemyTarget target)
+    {
+        _targets.Remove(target);
+    }
+
+    public void MirrorHost()
+    {
+        IsMirroringHost = true;
+    }
+
+    public void ClaimAuthority()
+    {
+        IsMirroringHost = false;
+        foreach (var enemy in _enemies)
+        {
+            enemy.ClaimAuthority();
+        }
+    }
+
+    public Enemy? FindByNetworkId(int networkId)
+    {
+        return _enemies.FirstOrDefault(enemy => enemy.NetworkId == networkId);
+    }
+
+    public Enemy SpawnReplica(EnemySpawn spawn, int networkId)
+    {
+        var enemy = Spawn(spawn);
+        enemy.BecomeReplica(networkId);
+        return enemy;
+    }
+
+    public void Dismiss(Enemy enemy)
+    {
+        if (!_enemies.Remove(enemy))
+        {
+            return;
+        }
+
+        enemy.QueueFree();
+    }
+
+    public void ReplayShot(Enemy enemy, Vector2 direction)
+    {
+        AddOrb(enemy, direction);
     }
 
     public void EnterZone(ZoneLayout layout)
@@ -102,7 +156,13 @@ public partial class EnemyHorde : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
-        var aliveTargets = _targets.Where(target => target.IsAlive).ToList();
+        if (IsMirroringHost)
+        {
+            AdvanceReplicas((float)delta);
+            return;
+        }
+
+        var aliveTargets = _targets.Where(target => target.CanBeTargeted).ToList();
         if (_enemies.Count == 0 || aliveTargets.Count == 0)
         {
             return;
@@ -121,12 +181,23 @@ public partial class EnemyHorde : Node2D
     private TEnemy Add<TEnemy>(TEnemy enemy, EnemySpawn spawn) where TEnemy : Enemy
     {
         enemy.Initialize(spawn);
+        enemy.NetworkId = ++_lastNetworkId;
         enemy.Damaged += HandleEnemyDamaged;
         enemy.Died += HandleEnemyDeath;
         enemy.ShotFired += LaunchOrb;
+        enemy.HitReported += (damagedEnemy, hit) => EnemyHitReported?.Invoke(damagedEnemy, hit);
         _enemies.Add(enemy);
         AddChild(enemy);
         return enemy;
+    }
+
+    private void AdvanceReplicas(float elapsedSeconds)
+    {
+        foreach (var enemy in _enemies.ToList())
+        {
+            enemy.AdvanceStatus(elapsedSeconds);
+            enemy.AdvanceReplica(elapsedSeconds);
+        }
     }
 
     private void AdvanceStatuses(float elapsedSeconds)
@@ -189,6 +260,12 @@ public partial class EnemyHorde : Node2D
 
     private void LaunchOrb(Enemy enemy, Vector2 direction)
     {
+        AddOrb(enemy, direction);
+        EnemyShot?.Invoke(enemy, direction);
+    }
+
+    private void AddOrb(Enemy enemy, Vector2 direction)
+    {
         _hazards.Add(new OrbHazard(
             enemy.GlobalPosition,
             direction * enemy.Definition.ProjectileSpeed,
@@ -197,7 +274,7 @@ public partial class EnemyHorde : Node2D
             Color.FromHtml(enemy.Definition.ProjectileColor)));
     }
 
-    private void RefreshFlowField(IEnumerable<Player> aliveTargets)
+    private void RefreshFlowField(IEnumerable<IEnemyTarget> aliveTargets)
     {
         var targetCells = aliveTargets.Select(target => ZoneLayout.ToCell(target.GlobalPosition)).ToList();
         if (targetCells.SequenceEqual(_lastTargetCells))
@@ -219,7 +296,7 @@ public partial class EnemyHorde : Node2D
         return distance <= AwakeningDistance || (enemy.IsAwake && distance != FlowField.Unreachable);
     }
 
-    private EnemySteering CalculateSteering(Enemy enemy, Player target)
+    private EnemySteering CalculateSteering(Enemy enemy, IEnemyTarget target)
     {
         var enemyPosition = enemy.GlobalPosition;
         var separation = CalculateSeparation(enemy);

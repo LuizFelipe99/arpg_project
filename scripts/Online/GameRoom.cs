@@ -6,7 +6,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 4;
+    private const int ProtocolVersion = 5;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -28,6 +28,7 @@ public partial class GameRoom : Node
     [Export] public TradeChannel Trading { get; private set; } = null!;
     [Export] public TownPresence Presence { get; private set; } = null!;
     [Export] public ExpeditionChannel Expedition { get; private set; } = null!;
+    [Export] public HordeChannel Horde { get; private set; } = null!;
 
     public void Initialize(Character character)
     {

@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/Online/TownPresence.cs" id="43"]
 [ext_resource type="PackedScene" path="res://scenes/RemotePlayer.tscn" id="44"]
 [ext_resource type="Script" path="res://scripts/Online/ExpeditionChannel.cs" id="45"]
+[ext_resource type="Script" path="res://scripts/Online/HordeChannel.cs" id="46"]
 [ext_resource type="Script" path="res://scripts/Core/Game.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/Items/LootSpawner.cs" id="2"]
 [ext_resource type="Script" path="res://scripts/Enemies/EnemyHorde.cs" id="3"]
@@ -95,11 +96,12 @@ _hazards = NodePath("../HazardField")
 [node name="CharacterAutosave" type="Node" parent="."]
 script = ExtResource("6")
 
-[node name="GameRoom" type="Node" parent="." node_paths=PackedStringArray("Trading", "Presence", "Expedition")]
+[node name="GameRoom" type="Node" parent="." node_paths=PackedStringArray("Trading", "Presence", "Expedition", "Horde")]
 script = ExtResource("40")
 Trading = NodePath("TradeChannel")
 Presence = NodePath("TownPresence")
 Expedition = NodePath("ExpeditionChannel")
+Horde = NodePath("HordeChannel")
 
 [node name="TradeChannel" type="Node" parent="GameRoom"]
 script = ExtResource("41")
@@ -111,5 +113,8 @@ _actors = NodePath("../../Actors")
 
 [node name="ExpeditionChannel" type="Node" parent="GameRoom"]
 script = ExtResource("45")
+
+[node name="HordeChannel" type="Node" parent="GameRoom"]
+script = ExtResource("46")
 
 [node name="Hud" parent="." instance=ExtResource("16")]

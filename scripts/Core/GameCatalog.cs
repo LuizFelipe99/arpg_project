@@ -62,6 +62,8 @@ public sealed class GameCatalog
 
     public EnemyDefinition GetEnemy(string enemyId) => _enemiesById[enemyId];
 
+    public EnemyDefinition? FindEnemy(string enemyId) => _enemiesById.GetValueOrDefault(enemyId);
+
     public PotionDefinition GetPotion(PotionType type) => Potions.Single(potion => potion.Type == type);
 
     public ElementDefinition GetElement(Element element) => Elements.Single(entry => entry.Element == element);

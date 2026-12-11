@@ -1,4 +1,3 @@
-using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Enemies;
@@ -28,7 +27,7 @@ public partial class TrainingDummy : Enemy
         _showsGroupTotal = showsGroupTotal;
     }
 
-    public override void Advance(Player target, EnemySteering steering, float elapsedSeconds)
+    public override void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
         _meter.Advance(elapsedSeconds);
         if (_showsGroupTotal)

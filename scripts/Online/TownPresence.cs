@@ -20,6 +20,11 @@ public partial class TownPresence : Node
     private GameCatalog _catalog = null!;
     private CharacterSummary _ownSummary = null!;
 
+    public event Action<int, RemotePlayer>? RemotePlayerArrived;
+    public event Action<int, RemotePlayer>? RemotePlayerDeparted;
+
+    public IReadOnlyDictionary<int, RemotePlayer> NearbyPlayers => _remotePlayers;
+
     public void Initialize(GameRoom room, Player player, GameCatalog catalog)
     {
         _room = room;
@@ -144,7 +149,9 @@ public partial class TownPresence : Node
             return;
         }
 
-        _remotePlayers[memberId] = CreateRemotePlayer(_room.MemberNames[memberId], summary.Look);
+        var arrivedPlayer = CreateRemotePlayer(_room.MemberNames[memberId], summary.Look);
+        _remotePlayers[memberId] = arrivedPlayer;
+        RemotePlayerArrived?.Invoke(memberId, arrivedPlayer);
     }
 
     private RemotePlayer CreateRemotePlayer(string memberName, PlayerLook look)
@@ -162,6 +169,7 @@ public partial class TownPresence : Node
             return;
         }
 
+        RemotePlayerDeparted?.Invoke(memberId, remotePlayer);
         remotePlayer.QueueFree();
     }
 

@@ -61,7 +61,7 @@ public partial class ZoneNavigator : Node
         _ground.AddChild(zone);
         zone.Build(definition, _catalog.FindScenery(definition), _actors, new Random(CurrentVisit.Seed));
         Activate(zone);
-        _populator.Populate(zone, CurrentVisit.Difficulty);
+        PopulateUnlessMirrored(zone);
         ZoneBuilt?.Invoke(zone);
         PlacePlayer(zone, arrivalPosition ?? FindArrivalPosition(zone.Layout, isArrivingAtWaypoint));
     }
@@ -110,6 +110,16 @@ public partial class ZoneNavigator : Node
         _ambientLight.Color = Color.FromHtml(zone.Definition.AmbientColor);
         _horde.EnterZone(zone.Layout);
         _hazards.EnterZone(zone.Layout);
+    }
+
+    private void PopulateUnlessMirrored(Zone zone)
+    {
+        if (!CurrentVisit.ShouldPopulate(zone.Definition))
+        {
+            return;
+        }
+
+        _populator.Populate(zone, CurrentVisit.Difficulty);
     }
 
     private void PlacePlayer(Zone zone, Vector2 position)
