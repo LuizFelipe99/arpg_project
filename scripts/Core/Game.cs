@@ -49,7 +49,7 @@ public partial class Game : Node2D
         var lootGenerator = new LootGenerator(_catalog, _random);
         _wallet = new AccountWallet(GameSession.AccountDirectory);
         _autosave.Saving += _wallet.SavePendingChanges;
-        _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random);
+        _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _merchant = new Merchant(
             _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));

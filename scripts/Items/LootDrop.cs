@@ -7,12 +7,20 @@ public partial class LootDrop : Pickup
 {
     private const float BeamHeight = 90f;
     private const float IconSize = 42f;
+    private const float NameDistance = 20f;
 
     private Color _rarityColor;
     private bool _hasBeam;
 
+    public event Action? Clicked;
+
+    public ItemInstance Item { get; private set; } = null!;
+
+    protected override bool IsCollectedOnTouch => false;
+
     public void Initialize(ItemInstance item, GameCatalog catalog)
     {
+        Item = item;
         var definition = catalog.GetItem(item.DefinitionId);
         var rarity = catalog.GetRarity(item.RarityId);
         _rarityColor = Color.FromHtml(rarity.ColorHex);
@@ -22,6 +30,27 @@ public partial class LootDrop : Pickup
         var nameLabel = GetNode<Label>("NameLabel");
         nameLabel.Text = definition.Name;
         nameLabel.Modulate = _rarityColor;
+        nameLabel.MouseFilter = Control.MouseFilterEnum.Stop;
+        nameLabel.MouseDefaultCursorShape = Control.CursorShape.PointingHand;
+        nameLabel.GuiInput += HandleNameInput;
+    }
+
+    public override void _Ready()
+    {
+        var nameLabel = GetNode<Label>("NameLabel");
+        nameLabel.Size = nameLabel.GetMinimumSize();
+        nameLabel.Position = new Vector2(-nameLabel.Size.X / 2f, NameDistance);
+    }
+
+    private void HandleNameInput(InputEvent inputEvent)
+    {
+        if (!inputEvent.IsActionPressed("attack"))
+        {
+            return;
+        }
+
+        GetViewport().SetInputAsHandled();
+        Clicked?.Invoke();
     }
 
     public override void _Draw()
