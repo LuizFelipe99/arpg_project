@@ -25,7 +25,7 @@ public partial class LootFilterPage : VBoxContainer
         AddChild(header);
         AddChild(CreateHint("Raridades que aparecem no chão"));
         AddChild(CreateRarityGrid(catalog));
-        AddChild(CreateHint("Ou atributos que fazem o item aparecer"));
+        AddChild(CreateHint("E que tenham um destes atributos (opcional)"));
         AddChild(_qualityLabel);
         AddChild(CreateQualitySlider());
         AddChild(CreateStatSearchField());
