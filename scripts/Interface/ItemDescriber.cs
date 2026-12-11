@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Players;
 
 namespace ArpgBase.Interface;
 
@@ -23,12 +24,16 @@ public sealed class ItemDescriber(GameCatalog catalog)
             + string.Join("\n", statLines);
     }
 
-    public string DescribeDifference(ItemInstance item, IReadOnlyCollection<ItemInstance> replacedItems)
+    public string DescribeDifference(
+        ItemInstance item,
+        IReadOnlyCollection<ItemInstance> replacedItems,
+        CharacterClass characterClass)
     {
         var replacedStats = replacedItems.SelectMany(replaced => replaced.Stats)
             .Select(roll => roll with { Value = -roll.Value });
         var differenceLines = item.Stats
             .Concat(replacedStats)
+            .Where(roll => characterClass.BenefitsFrom(roll.Stat))
             .GroupBy(roll => roll.Stat)
             .Select(group => new StatRoll(group.Key, group.Sum(roll => roll.Value)))
             .Where(roll => Math.Abs(roll.Value) > 0.0005f)

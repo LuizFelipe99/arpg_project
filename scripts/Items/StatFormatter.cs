@@ -32,13 +32,17 @@ public static class StatFormatter
         [StatType.SkillDamage] = ("Dano de habilidade", true),
         [StatType.CriticalDamage] = ("Dano crítico", true),
         [StatType.HealthRegeneration] = ("Vida por segundo", false),
-        [StatType.PhysicalDamage] = ("Dano Físico", true)
+        [StatType.PhysicalDamage] = ("Dano Físico", true),
+        [StatType.CastSpeed] = ("Velocidade de conjuração", true),
+        [StatType.ClassSpeed] = ("Velocidade da classe", true)
     };
 
     public static string Describe(StatRoll roll)
     {
         return $"{DescribeBonus(roll.Stat, roll.Value)} {Formats[roll.Stat].Label}";
     }
+
+    public static string GetLabel(StatType stat) => Formats[stat].Label;
 
     public static string DescribeBonus(StatType stat, float value)
     {

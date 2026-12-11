@@ -36,7 +36,7 @@ public sealed class Character
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
-        Skills = new CharacterSkills(catalog, Class, save, () => Level);
+        Skills = new CharacterSkills(catalog, Class, save, () => Level, () => Stats.SkillSpeedBonus);
         Skills.Changed += NotifyChange;
         Stats = CalculateStats();
     }

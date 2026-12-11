@@ -67,6 +67,8 @@ A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos 
 
 `data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.
 
+`speedStat` em `classes.json` diz qual velocidade a classe usa: o Arcanista usa velocidade de conjuração e o Viking, velocidade de ataque. Só essa velocidade acelera o ataque básico e as magias Rápidas. A outra, vinda de qualquer item, não tem efeito e não aparece como melhora na comparação. Armas de classe só sorteiam a velocidade da própria classe. Anéis, amuletos e outros itens gerais podem ter as duas. A Destreza usa `ClassSpeed` em `attributes.json`, que vira a velocidade da classe. Cajados e varinhas salvos com velocidade de ataque passam a ter velocidade de conjuração ao carregar o save ou o baú.
+
 Para criar outra classe, acrescente linhas em `classes.json`, `items.json`, `skins.json`, `skill_trees.json`, `skills.json`, `passives.json` e `augments.json`.
 
 ## Personagens
@@ -76,6 +78,8 @@ O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomei
 ## Magias
 
 `data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
+
+Cada magia tem `pace` em `skills.json`: `Quick` (Rápida) ou `Powerful` (Poderosa). Nas Rápidas, a velocidade da classe encurta a recarga: `recarga / (1 + velocidade)`, com bônus de até 100%, então a recarga cai no máximo pela metade. As Poderosas não aceleram. A conta fica em `SkillProfile` e vale para a recarga real, a barra de ações e o DPS das dicas. Conjurar mais rápido também gasta mana mais rápido.
 
 `data/augment_tiers.json` define em que nível do personagem cada ponto de aprimoramento libera, pela posição do nó: 5, 10 e 15 no primeiro, 20 no caminho, 30, 60 e 90 nas pontas. A regra vale para toda magia, inclusive as novas.
 

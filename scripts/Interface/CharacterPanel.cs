@@ -19,7 +19,7 @@ public partial class CharacterPanel : PanelContainer
         new("Ataque",
         [
             new("Dano", stats => $"{stats.Damage:0}", StatType.Damage),
-            new("Ataques por segundo", stats => $"{stats.AttacksPerSecond:0.00}", StatType.AttackSpeed),
+            new("Velocidade", stats => $"{stats.AttacksPerSecond:0.00}", StatType.ClassSpeed),
             new("Chance crítica", stats => $"{stats.CriticalChance * 100f:0.#}%", StatType.CriticalChance),
             new("Dano crítico", stats => $"{stats.CriticalDamageMultiplier * 100f:0}%", StatType.CriticalDamage),
             new("Dano de habilidade", stats => $"+{stats.SkillDamageBonus * 100f:0.#}%", StatType.SkillDamage),
@@ -115,7 +115,8 @@ public partial class CharacterPanel : PanelContainer
     private void DescribeAttribute(AttributeDefinition attribute)
     {
         var effectLines = attribute.Effects
-            .Select(effect => StatFormatter.Describe(new StatRoll(effect.Stat, effect.ValuePerPoint)));
+            .Select(effect => StatFormatter.Describe(
+                new StatRoll(_character.Class.ResolveStat(effect.Stat), effect.ValuePerPoint)));
         var description = $"{attribute.Name}: {attribute.Description}\nPor ponto:\n{string.Join("\n", effectLines)}";
         var characterClass = _character.Class;
         _attributeDetailsLabel.Text = attribute.Attribute == characterClass.PrimaryAttribute
@@ -131,9 +132,21 @@ public partial class CharacterPanel : PanelContainer
             AddRow(grid, new RowTexts(section.Title, "", ""), HeadingColor);
             foreach (var row in section.Rows)
             {
-                _labelsByRow[row] = AddRow(grid, new RowTexts(row.Label, "", ""), Colors.White);
+                var classRow = ResolveClassRow(row);
+                _labelsByRow[classRow] = AddRow(grid, new RowTexts(classRow.Label, "", ""), Colors.White);
             }
         }
+    }
+
+    private StatRow ResolveClassRow(StatRow row)
+    {
+        if (row.BonusStat != StatType.ClassSpeed)
+        {
+            return row;
+        }
+
+        var speedStat = _character.Class.SpeedStat;
+        return row with { Label = SpeedTexts.DescribeRate(speedStat), BonusStat = speedStat };
     }
 
     private static (Label Total, Label Bonus) AddRow(GridContainer grid, RowTexts texts, Color nameColor)

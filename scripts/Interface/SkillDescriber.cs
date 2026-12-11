@@ -68,7 +68,9 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var description = new StringBuilder();
         AppendHeading(description, "Ataque básico", element, "Sem custo de mana");
         AppendEstimate(description, _estimator.EstimateAttack(), element);
-        description.Append($"\n[color=#{MutedColor}]{character.Stats.AttacksPerSecond:0.00} ataques por segundo[/color]");
+        var stats = character.Stats;
+        var rate = SpeedTexts.DescribeRate(stats.SpeedStat).ToLowerInvariant();
+        description.Append($"\n[color=#{MutedColor}]{stats.AttacksPerSecond:0.00} {rate}[/color]");
         return description.ToString();
     }
 
@@ -88,6 +90,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         description.Append('\n');
         AppendEstimate(description, _estimator.EstimateSkill(profile), element);
         description.Append($"\n[color=#{MutedColor}]{DescribeCosts(profile)}[/color]");
+        description.Append($"\n[color=#{MutedColor}]{DescribePace(skill)}[/color]");
         if (rank is > 0 and < SkillBook.MaximumRank)
         {
             var nextEstimate = _estimator.EstimateSkill(character.Skills.CreateProfile(skill, 1));
@@ -242,6 +245,17 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         {
             text.Append($"\n{element.EffectName}: {estimate.PeriodicDamagePerSecond:N0}/s (já no DPS)");
         }
+    }
+
+    private string DescribePace(SkillDefinition skill)
+    {
+        if (!skill.IsQuick)
+        {
+            return "Poderosa: a velocidade não reduz a recarga";
+        }
+
+        var speedName = StatFormatter.GetLabel(character.Class.SpeedStat).ToLowerInvariant();
+        return $"Rápida: a {speedName} reduz a recarga";
     }
 
     private static string DescribeCosts(SkillProfile profile)
