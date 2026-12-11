@@ -94,6 +94,17 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         Camera.Enabled = false;
     }
 
+    public void AdoptEchoCharacter(Character character)
+    {
+        if (!IsEcho)
+        {
+            return;
+        }
+
+        Character = character;
+        Vitals = new PlayerVitals(character);
+    }
+
     public void Shadow(Vector2 position)
     {
         if (!_leapDuration.IsReady)

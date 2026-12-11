@@ -69,7 +69,12 @@ public partial class CombatEchoChannel : Node
         }
 
         _loadouts[SenderId] = loadout;
-        RemoveEcho(SenderId);
+        if (_echoes.TryGetValue(SenderId, out var echo))
+        {
+            echo.AdoptEchoCharacter(new Character(loadout, _catalog));
+            return;
+        }
+
         RefreshEcho(SenderId);
     }
 
