@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -8,25 +9,29 @@ public partial class GameMenu : Control
 
     private readonly VBoxContainer _mainPage = new();
     private readonly SettingsPage _settingsPage = new();
+    private readonly LootFilterPage _lootFilterPage = new();
 
     [Export] private PanelContainer _panel = null!;
 
     public event Action? CharacterSwitchRequested;
     public event Action? QuitRequested;
 
-    public override void _Ready()
+    public void Initialize(GameCatalog catalog)
     {
         var header = new PanelHeader();
         header.Initialize("Menu", Hide);
         _mainPage.AddThemeConstantOverride("separation", 12);
         _mainPage.AddChild(header);
         _mainPage.AddChild(CreateButton("Continuar", Hide));
-        _mainPage.AddChild(CreateButton("Configurações", ShowSettings));
+        _mainPage.AddChild(CreateButton("Configurações", () => ShowPage(_settingsPage)));
+        _mainPage.AddChild(CreateButton("Filtro de loot", () => ShowPage(_lootFilterPage)));
         _mainPage.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
         _mainPage.AddChild(CreateButton("Salvar e sair do jogo", () => QuitRequested?.Invoke()));
         _settingsPage.Initialize(ShowMainPage);
+        _lootFilterPage.Initialize(catalog, ShowMainPage);
         _panel.AddChild(_mainPage);
         _panel.AddChild(_settingsPage);
+        _panel.AddChild(_lootFilterPage);
         ShowMainPage();
         VisibilityChanged += ShowMainPage;
     }
@@ -38,15 +43,16 @@ public partial class GameMenu : Control
         return button;
     }
 
-    private void ShowSettings()
-    {
-        _mainPage.Visible = false;
-        _settingsPage.Visible = true;
-    }
-
     private void ShowMainPage()
     {
-        _mainPage.Visible = true;
-        _settingsPage.Visible = false;
+        ShowPage(_mainPage);
+    }
+
+    private void ShowPage(Control visiblePage)
+    {
+        foreach (var page in new Control[] { _mainPage, _settingsPage, _lootFilterPage })
+        {
+            page.Visible = page == visiblePage;
+        }
     }
 }

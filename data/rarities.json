@@ -52,6 +52,7 @@
     "powerMultiplier": 2.1,
     "saleValue": 900,
     "stockWeight": 0,
-    "isSoldInBulk": false
+    "isSoldInBulk": false,
+    "isAlwaysShownOnGround": true
   }
 ]

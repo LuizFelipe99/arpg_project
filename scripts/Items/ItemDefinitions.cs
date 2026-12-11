@@ -77,7 +77,8 @@ public sealed record RarityDefinition(
     float PowerMultiplier,
     float SaleValue,
     float StockWeight,
-    bool IsSoldInBulk);
+    bool IsSoldInBulk,
+    bool IsAlwaysShownOnGround = false);
 
 public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId)
 {

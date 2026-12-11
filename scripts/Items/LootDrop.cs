@@ -8,13 +8,20 @@ public partial class LootDrop : Pickup
     private const float BeamHeight = 90f;
     private const float IconSize = 42f;
     private const float NameDistance = 20f;
+    private const float HiddenIconOpacity = 0.55f;
+    private const string RevealAction = "reveal_loot";
 
     private Color _rarityColor;
     private bool _hasBeam;
+    private RarityDefinition _rarity = null!;
+    private IReadOnlyList<MeasuredStat> _measuredStats = [];
+    private bool _isAllowedByFilter = true;
 
     public event Action? Clicked;
 
     public ItemInstance Item { get; private set; } = null!;
+
+    public bool IsRevealed { get; private set; } = true;
 
     protected override bool IsCollectedOnTouch => false;
 
@@ -40,6 +47,24 @@ public partial class LootDrop : Pickup
         nameLabel.MouseFilter = Control.MouseFilterEnum.Stop;
         nameLabel.MouseDefaultCursorShape = Control.CursorShape.PointingHand;
         nameLabel.GuiInput += HandleNameInput;
+        _rarity = rarity;
+        _measuredStats = new ItemStatMeasurer(catalog).Measure(item);
+    }
+
+    public override void _EnterTree()
+    {
+        GameSettings.LootFilterChanged += ApplyLootFilter;
+        ApplyLootFilter();
+    }
+
+    public override void _ExitTree()
+    {
+        GameSettings.LootFilterChanged -= ApplyLootFilter;
+    }
+
+    public override void _Process(double delta)
+    {
+        RefreshReveal();
     }
 
     public override void _Ready()
@@ -47,6 +72,26 @@ public partial class LootDrop : Pickup
         var nameLabel = GetNode<Label>("NameLabel");
         nameLabel.Size = nameLabel.GetMinimumSize();
         nameLabel.Position = new Vector2(-nameLabel.Size.X / 2f, NameDistance);
+    }
+
+    private void ApplyLootFilter()
+    {
+        _isAllowedByFilter = GameSettings.LootFilter.Allows(_rarity, _measuredStats);
+        RefreshReveal();
+    }
+
+    private void RefreshReveal()
+    {
+        var isRevealed = _isAllowedByFilter || Input.IsActionPressed(RevealAction);
+        if (IsRevealed == isRevealed)
+        {
+            return;
+        }
+
+        IsRevealed = isRevealed;
+        GetNode<Label>("NameLabel").Visible = isRevealed;
+        GetNode<Sprite2D>("Icon").Modulate = new Color(Colors.White, isRevealed ? 1f : HiddenIconOpacity);
+        QueueRedraw();
     }
 
     private void HandleNameInput(InputEvent inputEvent)
@@ -62,6 +107,11 @@ public partial class LootDrop : Pickup
 
     public override void _Draw()
     {
+        if (!IsRevealed)
+        {
+            return;
+        }
+
         DrawCircle(Vector2.Zero, 20f, new Color(_rarityColor, 0.16f));
         DrawArc(Vector2.Zero, 20f, 0f, Mathf.Tau, 24, new Color(_rarityColor, 0.7f), 2f);
         if (!_hasBeam)
