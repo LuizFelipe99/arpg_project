@@ -43,9 +43,9 @@
       {
         "id": "combustion",
         "column": 2,
-        "row": 2,
-        "requiredLevel": 8,
-        "requiredNodeId": "ember_heart"
+        "row": 4,
+        "requiredLevel": 30,
+        "requiredNodeId": "ash_skin"
       },
       {
         "id": "dragon_breath",
@@ -57,9 +57,9 @@
       {
         "id": "ash_skin",
         "column": 2,
-        "row": 3,
+        "row": 2,
         "requiredLevel": 12,
-        "requiredNodeId": "combustion"
+        "requiredNodeId": "ember_heart"
       },
       {
         "id": "dying_sun",

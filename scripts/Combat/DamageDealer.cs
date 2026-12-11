@@ -70,13 +70,15 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
 
     public void TriggerDeathEffects(Enemy enemy, Player source)
     {
-        var combustionMultiplier = source.Character.Skills.Book.GetPassiveBonus(PassiveEffectKind.Combustion);
-        if (!enemy.Status.IsBurning || combustionMultiplier <= 0f)
+        var skillBook = source.Character.Skills.Book;
+        var combustionChance = skillBook.GetPassiveBonus(PassiveEffectKind.CombustionChance);
+        if (!enemy.Status.IsBurning || random.NextSingle() >= combustionChance)
         {
             return;
         }
 
-        var power = new HitPower(Element.Fire, combustionMultiplier) { SkipsEffect = true };
+        var combustionMultiplier = skillBook.GetPassiveBonus(PassiveEffectKind.Combustion);
+        var power = new HitPower(Element.Fire, combustionMultiplier) { SkipsEffect = true, IsDeathEffect = true };
         effects.ShowExplosion(enemy.Center, CombustionRadius, source.Character.GetPalette(Element.Fire));
         foreach (var neighbor in horde.FindWithin(enemy.Center, CombustionRadius))
         {
@@ -95,7 +97,7 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
             ? source.Character.Skills.Book.GetPassiveBonus(PassiveEffectKind.Shatter)
             : 0f;
         var damage = DamageFormula.CalculateBase(stats, power) * variation * criticalMultiplier * (1f + shatterBonus);
-        return new DamageHit(damage, isCritical, direction, source, power.Element);
+        return new DamageHit(damage, isCritical, direction, source, power.Element, IsDeathEffect: power.IsDeathEffect);
     }
 
     private static void Immobilize(Enemy enemy, HitPower power)
