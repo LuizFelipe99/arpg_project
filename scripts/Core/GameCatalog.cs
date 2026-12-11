@@ -20,6 +20,7 @@ public sealed class GameCatalog
     private readonly Dictionary<string, EnemyDefinition> _enemiesById =
         LoadTable<EnemyDefinition>("enemies").ToDictionary(enemy => enemy.Id);
 
+    private readonly Dictionary<string, EssenceDefinition> _essencesById;
     private readonly Dictionary<string, ItemDefinition> _itemsById;
     private readonly Dictionary<string, RarityDefinition> _raritiesById;
     private readonly Dictionary<string, SkillDefinition> _skillsById;
@@ -27,6 +28,7 @@ public sealed class GameCatalog
 
     public GameCatalog()
     {
+        _essencesById = Essences.ToDictionary(essence => essence.Id);
         _itemsById = Items.ToDictionary(item => item.Id);
         _raritiesById = Rarities.ToDictionary(rarity => rarity.Id);
         _skillsById = Skills.ToDictionary(skill => skill.Id);
@@ -38,6 +40,9 @@ public sealed class GameCatalog
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");
     public IReadOnlyList<PotionDefinition> Potions { get; } = LoadTable<PotionDefinition>("potions");
+    public IReadOnlyList<EssenceDefinition> Essences { get; } = LoadTable<EssenceDefinition>("essences");
+    public IReadOnlyList<StashCurrencySlot> StashCurrencySlots { get; } =
+        LoadTable<StashCurrencySlot>("stash_currencies");
     public IReadOnlyList<SkillDefinition> Skills { get; } = LoadTable<SkillDefinition>("skills");
     public IReadOnlyList<ElementDefinition> Elements { get; } = LoadTable<ElementDefinition>("elements");
     public IReadOnlyList<PassiveDefinition> Passives { get; } = LoadTable<PassiveDefinition>("passives");
@@ -106,6 +111,10 @@ public sealed class GameCatalog
     }
 
     public ItemDefinition GetItem(string itemId) => _itemsById[itemId];
+
+    public EssenceDefinition GetEssence(string essenceId) => _essencesById[essenceId];
+
+    public EssenceDefinition? FindEssence(string essenceId) => _essencesById.GetValueOrDefault(essenceId);
 
     public ItemDefinition? FindWeapon(string itemId, CharacterClass characterClass)
     {

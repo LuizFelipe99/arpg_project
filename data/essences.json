@@ -1,0 +1,26 @@
+[
+  {
+    "id": "chaos",
+    "name": "Essência do Caos",
+    "effect": "RerollAffixes",
+    "description": "Sorteia de novo todos os bônus do item, inclusive quais são.",
+    "iconPath": "res://assets/essences/essence_chaos.png",
+    "colorHex": "b866ff",
+    "goldCost": 25,
+    "eliteDropChance": 0.12,
+    "bossDropChance": 0.75,
+    "stackLimit": 999
+  },
+  {
+    "id": "perfection",
+    "name": "Essência da Perfeição",
+    "effect": "RerollValues",
+    "description": "Mantém os bônus e sorteia de novo os valores, entre o mínimo e o máximo.",
+    "iconPath": "res://assets/essences/essence_perfection.png",
+    "colorHex": "ffd466",
+    "goldCost": 60,
+    "eliteDropChance": 0.04,
+    "bossDropChance": 0.35,
+    "stackLimit": 999
+  }
+]

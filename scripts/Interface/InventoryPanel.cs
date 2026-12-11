@@ -36,6 +36,7 @@ public partial class InventoryPanel : PanelContainer
     [Export] private GridContainer _inventoryGrid = null!;
     [Export] private Label _capacityLabel = null!;
     [Export] private Label _goldLabel = null!;
+    [Export] private EssenceCounterRow _essenceRow = null!;
     [Export] private Label _attackLabel = null!;
     [Export] private Label _defenseLabel = null!;
     [Export] private Label _hintLabel = null!;
@@ -67,6 +68,8 @@ public partial class InventoryPanel : PanelContainer
         CreateEquipmentButtons(tooltip);
         CreateInventoryButtons(tooltip);
         CreateTransitionEffects();
+        _essenceRow.Initialize("Essências", catalog.Essences);
+        _essenceRow.EssenceClicked += SendEssence;
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
@@ -174,6 +177,16 @@ public partial class InventoryPanel : PanelContainer
         _character.Drop(item);
     }
 
+    private void SendEssence(EssenceDefinition essence, bool isMovingAll)
+    {
+        if (ActiveReceiver is not IEssenceReceiver essenceReceiver)
+        {
+            return;
+        }
+
+        essenceReceiver.ReceiveEssence(essence, isMovingAll);
+    }
+
     private void HandleVisibilityChanged()
     {
         if (Visible)
@@ -205,6 +218,7 @@ public partial class InventoryPanel : PanelContainer
 
         _capacityLabel.Text = $"Mochila  {_character.Inventory.Count}/{Character.InventoryCapacity}";
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
+        _essenceRow.Display(_character.Essences.Count, (receiver as IEssenceReceiver)?.EssenceHint ?? string.Empty);
         ShowHint(receiver?.InventoryHint ?? EquipHint, HintColor);
         RefreshStats();
     }

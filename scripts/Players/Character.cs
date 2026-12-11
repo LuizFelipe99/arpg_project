@@ -38,6 +38,9 @@ public sealed class Character
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillSpeedBonus);
         Skills.Changed += NotifyChange;
+        Essences = new EssencePouch(save.Essences, catalog);
+        Essences.Changed += NotifyChange;
+        StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
         Stats = CalculateStats();
     }
 
@@ -55,6 +58,8 @@ public sealed class Character
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
+    public EssencePouch Essences { get; }
+    public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipment => _equipment;
@@ -89,7 +94,9 @@ public sealed class Character
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             Potions = new Dictionary<PotionType, int>(_potions),
             Inventory = [.. _inventory],
-            Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment)
+            Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),
+            Essences = new Dictionary<string, int>(Essences.Counts),
+            AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds]
         };
     }
 
@@ -298,6 +305,39 @@ public sealed class Character
 
         NotifyChange();
         ItemDropped?.Invoke(item);
+    }
+
+    public bool TryApplyEssence(ItemInstance originalItem, ItemInstance modifiedItem, string essenceId)
+    {
+        var inventoryIndex = _inventory.IndexOf(originalItem);
+        if (inventoryIndex < 0 || !Essences.TryRemove(essenceId, 1))
+        {
+            return false;
+        }
+
+        _inventory[inventoryIndex] = modifiedItem;
+        NotifyChange();
+        return true;
+    }
+
+    public bool TryApplyStashTransfer(CurrencyTransfer transfer)
+    {
+        if (StashTransfers.HasApplied(transfer.Id))
+        {
+            return true;
+        }
+
+        var isApplied = transfer.CharacterChange >= 0
+            ? Essences.TryAdd(transfer.EssenceId, transfer.CharacterChange)
+            : Essences.TryRemove(transfer.EssenceId, -transfer.CharacterChange);
+        if (!isApplied)
+        {
+            return false;
+        }
+
+        StashTransfers.Record(transfer.Id);
+        NotifyChange();
+        return true;
     }
 
     public void Discard(ItemInstance item)

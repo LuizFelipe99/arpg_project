@@ -6,7 +6,10 @@ namespace ArpgBase.Interface;
 
 public sealed record HudServices(
     ItemForge ItemForge,
+    EssenceCrafter EssenceCrafter,
     AccountStash Stash,
+    AccountCurrencyStash CurrencyStash,
     AccountWallet Wallet,
     Merchant Merchant,
-    GameRoom Room);
+    GameRoom Room,
+    Action SaveCharacter);
