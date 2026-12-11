@@ -19,6 +19,7 @@ public partial class ItemTooltip : HBoxContainer
     private ItemDescriber _describer = null!;
     private ItemSlotButton? _trackedSlot;
     private ItemInstance? _displayedItem;
+    private bool _showsRanges;
 
     public bool IsComparisonEnabled { get; set; } = true;
     public Func<ItemInstance, string>? DescribePrice { get; set; }
@@ -51,34 +52,45 @@ public partial class ItemTooltip : HBoxContainer
             return;
         }
 
+        var showsRanges = Input.IsKeyPressed(Key.Alt);
         if (item != _displayedItem)
         {
-            DisplayItem(item);
+            DisplayItem(item, showsRanges);
             return;
+        }
+
+        if (showsRanges != _showsRanges)
+        {
+            FillCards(item, showsRanges);
         }
 
         PlaceBeside(slot);
     }
 
-    private void DisplayItem(ItemInstance item)
+    private void DisplayItem(ItemInstance item, bool showsRanges)
     {
+        _displayedItem = item;
+        FillCards(item, showsRanges);
+        Visible = true;
+        Modulate = Colors.Transparent;
+        ResetSize();
+    }
+
+    private void FillCards(ItemInstance item, bool showsRanges)
+    {
+        _showsRanges = showsRanges;
         var isEquipped = _character.Equipment.Values.Contains(item);
         var isComparable = IsComparisonEnabled && !isEquipped && _character.CanUse(item);
         var replacedItems = isComparable ? _character.FindReplacedItems(item) : [];
         var difference = replacedItems.Count > 0 ? _describer.DescribeDifference(item, replacedItems) : string.Empty;
-        _displayedItem = item;
         _cards[^1].Display(
             isEquipped ? "EQUIPADO" : string.Empty,
-            _describer.Describe(item) + difference + DescribeMarkedPrice(item),
+            _describer.Describe(item, showsRanges) + difference + DescribeMarkedPrice(item),
             GetRarityColor(item));
         for (var cardIndex = 0; cardIndex < MaximumCardCount - 1; cardIndex++)
         {
-            DisplayReplacedItem(_cards[cardIndex], replacedItems.ElementAtOrDefault(cardIndex));
+            DisplayReplacedItem(_cards[cardIndex], replacedItems.ElementAtOrDefault(cardIndex), showsRanges);
         }
-
-        Visible = true;
-        Modulate = Colors.Transparent;
-        ResetSize();
     }
 
     private string DescribeMarkedPrice(ItemInstance item)
@@ -87,7 +99,7 @@ public partial class ItemTooltip : HBoxContainer
         return isPriced ? $"\n\n[color=#{PriceColorHex}]{DescribePrice!(item)}[/color]" : string.Empty;
     }
 
-    private void DisplayReplacedItem(TooltipCard card, ItemInstance? replacedItem)
+    private void DisplayReplacedItem(TooltipCard card, ItemInstance? replacedItem, bool showsRanges)
     {
         card.Visible = replacedItem is not null;
         if (replacedItem is null)
@@ -95,7 +107,7 @@ public partial class ItemTooltip : HBoxContainer
             return;
         }
 
-        card.Display("EQUIPADO AGORA", _describer.Describe(replacedItem), GetRarityColor(replacedItem));
+        card.Display("EQUIPADO AGORA", _describer.Describe(replacedItem, showsRanges), GetRarityColor(replacedItem));
     }
 
     private Color GetRarityColor(ItemInstance item)

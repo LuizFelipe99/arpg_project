@@ -1,0 +1,50 @@
+using ArpgBase.Items;
+
+namespace ArpgBase.Interface;
+
+public static class StatLineDescriber
+{
+    private const float WeakQualityLimit = 0.34f;
+    private const float NearMaximumQualityLimit = 0.85f;
+    private const string QualityMark = "•";
+    private const string RangeColorHex = "9c95a8";
+    private const string WeakColorHex = "a8665d";
+    private const string GoodColorHex = "8fb879";
+    private const string NearMaximumColorHex = "6cc4e8";
+    private const string MaximumColorHex = "ffd466";
+
+    public static string Describe(MeasuredStat measured, bool showsRange)
+    {
+        var text = StatFormatter.Describe(measured.Roll);
+        if (measured.Bounds is not { HasSpread: true } bounds)
+        {
+            return text;
+        }
+
+        var value = measured.Roll.Value;
+        var range = showsRange
+            ? $" [color=#{RangeColorHex}]{StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}[/color]"
+            : string.Empty;
+        var colorHex = SelectColorHex(bounds, value);
+        var mark = $" [color=#{colorHex}]{QualityMark}[/color]";
+        return bounds.IsMaximum(value)
+            ? $"[color=#{MaximumColorHex}]{text}[/color]{range}{mark}"
+            : $"{text}{range}{mark}";
+    }
+
+    private static string SelectColorHex(StatBounds bounds, float value)
+    {
+        var quality = bounds.MeasureQuality(value);
+        if (bounds.IsMaximum(value))
+        {
+            return MaximumColorHex;
+        }
+
+        if (quality >= NearMaximumQualityLimit)
+        {
+            return NearMaximumColorHex;
+        }
+
+        return quality < WeakQualityLimit ? WeakColorHex : GoodColorHex;
+    }
+}

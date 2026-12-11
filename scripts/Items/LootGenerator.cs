@@ -4,7 +4,6 @@ namespace ArpgBase.Items;
 
 public sealed class LootGenerator(GameCatalog catalog, Random random)
 {
-    private const float PowerGrowthPerLevel = 0.12f;
     private const float EliteRarityWeightMultiplier = 4f;
     private const int MinimumBossAffixCount = 3;
 
@@ -27,11 +26,6 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls);
     }
 
-    private static bool IsCompatible(AffixDefinition affix, ItemDefinition definition)
-    {
-        return affix.ClassId is null || definition.ClassId is null || affix.ClassId == definition.ClassId;
-    }
-
     private static float CalculateRarityWeight(RarityDefinition rarity, LootQuality quality, float rarityBonus)
     {
         var weight = rarity.Weight * (1f + rarityBonus * rarity.AffixCount);
@@ -46,7 +40,7 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     private IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
         var availableAffixes = catalog.Affixes
-            .Where(affix => affix.Slots.Contains(definition.Slot) && IsCompatible(affix, definition))
+            .Where(affix => affix.CanRollOn(definition))
             .ToList();
         var affixCount = Math.Min(rarity.AffixCount, availableAffixes.Count);
 
@@ -61,13 +55,6 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     private StatRoll RollStat(StatRange range, RarityDefinition rarity, int itemLevel)
     {
         var rolledValue = range.Minimum + (range.Maximum - range.Minimum) * random.NextSingle();
-        if (!range.ScalesWithLevel)
-        {
-            return new StatRoll(range.Stat, MathF.Round(rolledValue, 3));
-        }
-
-        var levelMultiplier = 1f + PowerGrowthPerLevel * (itemLevel - 1);
-        var scaledValue = rolledValue * levelMultiplier * rarity.PowerMultiplier;
-        return new StatRoll(range.Stat, MathF.Max(1f, MathF.Round(scaledValue)));
+        return new StatRoll(range.Stat, StatScaling.Scale(range, rarity, itemLevel, rolledValue));
     }
 }

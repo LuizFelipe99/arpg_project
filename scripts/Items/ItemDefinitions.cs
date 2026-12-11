@@ -76,4 +76,11 @@ public sealed record RarityDefinition(
     float StockWeight,
     bool IsSoldInBulk);
 
-public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId);
+public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId)
+{
+    public bool CanRollOn(ItemDefinition definition)
+    {
+        return Slots.Contains(definition.Slot)
+            && (ClassId is null || definition.ClassId is null || ClassId == definition.ClassId);
+    }
+}
