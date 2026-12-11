@@ -1,3 +1,4 @@
+using ArpgBase.Items;
 using ArpgBase.Persistence;
 using Godot;
 
@@ -12,10 +13,13 @@ public static class GameSettings
 
     private static SettingsSave? _current;
 
+    public static event Action? LootFilterChanged;
+
     public static float Volume => Current.Volume;
     public static bool IsFullscreen => Current.IsFullscreen;
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
+    public static LootFilterRules LootFilter => Current.LootFilter ?? LootFilterRules.ShowEverything;
 
     private static SettingsSave Current =>
         _current ??= SafeJsonFile.Read<SettingsSave>(SettingsPath, BackupPath) ?? new SettingsSave();
@@ -51,6 +55,12 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeLootFilter(LootFilterRules lootFilter)
+    {
+        _current = Current with { LootFilter = lootFilter };
+        LootFilterChanged?.Invoke();
+    }
+
     public static void Save()
     {
         try
@@ -84,5 +94,6 @@ public static class GameSettings
         float Volume = 0.8f,
         bool IsFullscreen = false,
         bool ShowsHealthBar = true,
-        bool ShowsManaBar = false);
+        bool ShowsManaBar = false,
+        LootFilterRules? LootFilter = null);
 }

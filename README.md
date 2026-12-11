@@ -30,8 +30,8 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
 | P | Sala de amigos e troca de itens |
-| Alt | Mostra a faixa de cada atributo na descrição do item |
-| Esc | Fecha as janelas abertas ou abre o menu (configurações, trocar personagem e sair) |
+| Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
+| Esc | Fecha as janelas abertas ou abre o menu (configurações, filtro de loot, trocar personagem e sair) |
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
 
@@ -60,6 +60,8 @@ Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 2
 ## Ouro e mercadora
 
 Equipamentos no chão só são coletados com clique no nome, e o herói anda até o item, ou com F perto dele, que pega o mais próximo. Andar, atacar, usar magia ou esquiva cancela a ida até o item. Com a mochila cheia, o item fica no chão e aparece o aviso "Mochila cheia". Ouro e poções continuam coletados ao passar perto.
+
+O botão Filtro de loot do menu (Esc) esconde equipamentos no chão. O item aparece se a raridade estiver marcada **ou** se tiver um atributo marcado com qualidade igual ou acima da mínima escolhida, a mesma qualidade de 0% a 100% da descrição do item. A busca de atributos ignora acento, maiúsculas e a terminação o/a, então "critico" acha Chance crítica e Dano crítico. O item escondido continua no chão, sem nome nem brilho e com o ícone apagado; não é pego com F nem com clique, e segurar Alt mostra todos de novo. Raridades com `isAlwaysShownOnGround` em `data/rarities.json` sempre aparecem; hoje só o Profano. O filtro vale na hora, inclusive para itens que já estão no chão, fica em `user://settings.json` para todos os personagens e começa mostrando tudo. Voltar ao padrão também mostra tudo. Em grupo, cada jogador usa o próprio filtro.
 
 Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derrubam. O total é da conta, vale para todos os personagens do computador e fica em `user://account/wallet.json`.
 

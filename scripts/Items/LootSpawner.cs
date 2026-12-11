@@ -130,7 +130,7 @@ public partial class LootSpawner : Node2D
         var playerPosition = _player.GlobalPosition;
         return GetChildren()
             .OfType<LootDrop>()
-            .Where(lootDrop => !lootDrop.IsQueuedForDeletion())
+            .Where(lootDrop => !lootDrop.IsQueuedForDeletion() && lootDrop.IsRevealed)
             .Where(lootDrop => lootDrop.GlobalPosition.DistanceTo(playerPosition) <= InteractReach)
             .MinBy(lootDrop => lootDrop.GlobalPosition.DistanceSquaredTo(playerPosition));
     }

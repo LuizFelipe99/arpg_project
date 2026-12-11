@@ -75,6 +75,7 @@ public partial class Hud : CanvasLayer
             _itemTooltip);
         _characterPanel.Initialize(player.Character, catalog);
         _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
+        _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
         _worldMapPanel.Initialize(player.Character, catalog);
