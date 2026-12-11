@@ -62,6 +62,8 @@ As essências caem de elites e chefes, ficam fora dos 64 espaços da mochila, ap
 
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
 
+O personagem tem 9 espaços de equipamento: arma, escudo, capacete, armadura, cinto, calça, botas, anel e amuleto. O cinto serve para todas as classes e tem três modelos: Faixa de Tecido (mana), Cinto de Couro (vida) e Cinturão de Ferro (armadura). Além de vida, mana, armadura, regeneração, Vitalidade e Energia, ele é o único item que sorteia bônus de poção: mais cura das poções de vida, mais mana das poções de mana e +2 poções de vida ou de mana carregadas. O stat de cada poção fica em `restorationStat` e `capacityStat` de `data/potions.json`. Tirar ou trocar um cinto que aumenta o limite não apaga as poções que sobraram: só impede pegar ou comprar mais até ficar abaixo do novo limite. Saves antigos abrem com o espaço de cinto vazio.
+
 Um item novo nunca repete atributo: o sorteio dos afixos ignora o atributo base do item e, depois de cada afixo, os outros do mesmo atributo. Isso vale para o drop, a forja e a mercadora. Itens antigos com atributo repetido continuam como estão.
 
 Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do valor que saiu: vermelha é fraca, verde é boa, azul é quase máxima e dourada é o máximo, com o atributo também em dourado. Segurar Alt mostra a faixa possível, como `+12 Dano (8–14)`. A faixa vem do tipo do item, da raridade e do nível, pela mesma conta do sorteio, em `StatScaling`. A qualidade do item, de 0% a 100%, é a média dos atributos. Atributos de valor fixo não entram na média. Se uma tabela mudar e um item antigo ficar fora da faixa nova, ele conta como mínimo ou máximo, sem mudar o valor.
@@ -82,7 +84,7 @@ O botão Filtro de loot do menu (Esc) esconde equipamentos no chão. O item apar
 
 Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derrubam. O total é da conta, vale para todos os personagens do computador e fica em `user://account/wallet.json`.
 
-A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos da classe e do level do personagem, até Raro, além de poções acima das que a fonte repõe. O estoque muda quando o personagem volta de um mapa. Um botão vende de uma vez os itens das raridades com `isSoldInBulk` em `data/rarities.json`, menos os comprados ou recuperados na mesma visita. Enquanto a janela está aberta, os últimos 64 itens vendidos podem ser recuperados pelo mesmo preço, e um item comprado pode ser devolvido pelo que custou.
+A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos da classe e do level do personagem, até Raro, além de poções acima das que a fonte repõe, até o limite que o personagem carrega; o botão mostra quantas ele tem e o limite. O estoque muda quando o personagem volta de um mapa. Um botão vende de uma vez os itens das raridades com `isSoldInBulk` em `data/rarities.json`, menos os comprados ou recuperados na mesma visita. Enquanto a janela está aberta, os últimos 64 itens vendidos podem ser recuperados pelo mesmo preço, e um item comprado pode ser devolvido pelo que custou.
 
 `data/economy.json` controla ouro e preços, `saleValue` e `stockWeight` em `data/rarities.json` definem valor e chance no estoque, e `price` em `data/potions.json` define o preço das poções. Ouro ainda não entra na troca entre jogadores.
 
@@ -159,4 +161,4 @@ Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LI
 
 Cenário e orcs do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
 
-Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel e amuleto nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.
+Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel, amuleto e os três cintos nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.

@@ -314,7 +314,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
-        var restoredAmount = maximumResource * potion.RestoredFraction;
+        var restoredAmount = Character.GetPotionRestoration(potion, maximumResource);
         restore(restoredAmount);
         PotionCooldowns[type].Start(potion.Cooldown);
         MessageRaised?.Invoke($"+{restoredAmount:0}");

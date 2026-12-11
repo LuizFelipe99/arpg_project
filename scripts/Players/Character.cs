@@ -124,9 +124,21 @@ public sealed class Character
 
     public int CountPotions(PotionType type) => _potions.GetValueOrDefault(type);
 
+    public int GetPotionCapacity(PotionDefinition potion)
+    {
+        return potion.Capacity + (int)MathF.Round(Stats.GetBonus(potion.CapacityStat));
+    }
+
+    public float GetPotionRestoration(PotionDefinition potion, float maximumResource)
+    {
+        return maximumResource * potion.RestoredFraction * (1f + Stats.GetBonus(potion.RestorationStat));
+    }
+
+    public bool IsPotionPouchFull(PotionDefinition potion) => CountPotions(potion.Type) >= GetPotionCapacity(potion);
+
     public bool TryAddPotion(PotionDefinition potion)
     {
-        if (CountPotions(potion.Type) >= potion.Capacity)
+        if (IsPotionPouchFull(potion))
         {
             return false;
         }

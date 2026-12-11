@@ -38,6 +38,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         _tooltip = tooltip;
         BuildContent();
         merchant.Changed += Refresh;
+        merchant.CustomerChanged += Refresh;
         wallet.Changed += Refresh;
         VisibilityChanged += HandleVisibility;
     }
@@ -209,8 +210,9 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         foreach (var (potion, potionButton) in _potionButtons)
         {
             var price = _merchant.GetPotionPrice(potion);
-            potionButton.Text = $"{potion.Name}  {price:N0}";
-            potionButton.Disabled = price > _wallet.Gold;
+            var carried = $"{_merchant.CountPotions(potion)}/{_merchant.GetPotionCapacity(potion)}";
+            potionButton.Text = $"{potion.Name}  {carried}  ·  {price:N0}";
+            potionButton.Disabled = price > _wallet.Gold || !_merchant.CanCarryMore(potion);
         }
     }
 

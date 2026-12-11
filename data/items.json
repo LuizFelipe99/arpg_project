@@ -255,6 +255,51 @@
     "classId": null
   },
   {
+    "id": "cloth_sash",
+    "name": "Faixa de Tecido",
+    "slot": "Belt",
+    "iconPath": "res://assets/items/belt_cloth.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 8,
+      "maximum": 14,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "leather_belt",
+    "name": "Cinto de Couro",
+    "slot": "Belt",
+    "iconPath": "res://assets/items/belt_leather.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 9,
+      "maximum": 17,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
+    "id": "iron_girdle",
+    "name": "Cinturão de Ferro",
+    "slot": "Belt",
+    "iconPath": "res://assets/items/belt_iron.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 4,
+      "maximum": 7,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null
+  },
+  {
     "id": "iron_axe",
     "name": "Machado de Ferro",
     "slot": "Weapon",

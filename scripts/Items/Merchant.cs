@@ -20,6 +20,12 @@ public sealed class Merchant(
 
     public event Action? Changed;
 
+    public event Action? CustomerChanged
+    {
+        add => character.Changed += value;
+        remove => character.Changed -= value;
+    }
+
     public IReadOnlyList<ItemInstance> Stock => _stock;
     public IReadOnlyList<ItemInstance> SoldItems => _soldItems;
 
@@ -59,6 +65,12 @@ public sealed class Merchant(
             ? agreedPrice
             : catalog.Economy.CalculatePurchasePrice(catalog.GetRarity(item.RarityId), item.ItemLevel);
     }
+
+    public int CountPotions(PotionDefinition potion) => character.CountPotions(potion.Type);
+
+    public int GetPotionCapacity(PotionDefinition potion) => character.GetPotionCapacity(potion);
+
+    public bool CanCarryMore(PotionDefinition potion) => !character.IsPotionPouchFull(potion);
 
     public long GetPotionPrice(PotionDefinition potion)
     {
@@ -127,7 +139,7 @@ public sealed class Merchant(
 
     public MerchantResult BuyPotion(PotionDefinition potion)
     {
-        if (character.CountPotions(potion.Type) >= potion.Capacity)
+        if (character.IsPotionPouchFull(potion))
         {
             return MerchantResult.NoRoom;
         }

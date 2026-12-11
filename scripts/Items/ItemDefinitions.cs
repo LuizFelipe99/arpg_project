@@ -11,7 +11,8 @@ public enum EquipmentSlot
     Pants,
     Boots,
     Amulet,
-    Ring
+    Ring,
+    Belt
 }
 
 public enum StatType
@@ -43,7 +44,11 @@ public enum StatType
     PhysicalDamage,
     CastSpeed,
     ClassSpeed,
-    LifeOnHit
+    LifeOnHit,
+    HealthPotionHealing,
+    ManaPotionHealing,
+    HealthPotionCapacity,
+    ManaPotionCapacity
 }
 
 public enum LootQuality

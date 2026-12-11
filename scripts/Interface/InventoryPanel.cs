@@ -20,12 +20,13 @@ public partial class InventoryPanel : PanelContainer
     [
         new(EquipmentSlot.Weapon, new Rect2(24f, 60f, 92f, 140f), "wand_fire"),
         new(EquipmentSlot.Shield, new Rect2(312f, 60f, 92f, 140f), "shield"),
-        new(EquipmentSlot.Helmet, new Rect2(180f, 14f, 68f, 68f), "helmet"),
-        new(EquipmentSlot.Armor, new Rect2(172f, 90f, 84f, 92f), "armor"),
-        new(EquipmentSlot.Pants, new Rect2(142f, 190f, 68f, 76f), "pants"),
-        new(EquipmentSlot.Boots, new Rect2(218f, 190f, 68f, 76f), "boots"),
-        new(EquipmentSlot.Ring, new Rect2(124f, 26f, 48f, 48f), "ring"),
-        new(EquipmentSlot.Amulet, new Rect2(256f, 26f, 48f, 48f), "amulet")
+        new(EquipmentSlot.Helmet, new Rect2(182f, 6f, 64f, 64f), "helmet"),
+        new(EquipmentSlot.Armor, new Rect2(174f, 76f, 80f, 80f), "armor"),
+        new(EquipmentSlot.Belt, new Rect2(174f, 162f, 80f, 42f), "belt_leather"),
+        new(EquipmentSlot.Pants, new Rect2(144f, 210f, 64f, 62f), "pants"),
+        new(EquipmentSlot.Boots, new Rect2(220f, 210f, 64f, 62f), "boots"),
+        new(EquipmentSlot.Ring, new Rect2(124f, 20f, 48f, 48f), "ring"),
+        new(EquipmentSlot.Amulet, new Rect2(256f, 20f, 48f, 48f), "amulet")
     ];
 
     private readonly Dictionary<EquipmentSlot, ItemSlotButton> _equipmentButtons = [];

@@ -69,7 +69,8 @@
       "Helmet",
       "Pants",
       "Shield",
-      "Amulet"
+      "Amulet",
+      "Belt"
     ],
     "weight": 30,
     "classId": null
@@ -171,7 +172,8 @@
       "Helmet",
       "Armor",
       "Pants",
-      "Ring"
+      "Ring",
+      "Belt"
     ],
     "weight": 18,
     "classId": null
@@ -187,7 +189,8 @@
       "Weapon",
       "Ring",
       "Helmet",
-      "Amulet"
+      "Amulet",
+      "Belt"
     ],
     "weight": 15,
     "classId": null
@@ -204,7 +207,8 @@
       "Helmet",
       "Armor",
       "Pants",
-      "Boots"
+      "Boots",
+      "Belt"
     ],
     "weight": 30,
     "classId": null
@@ -361,7 +365,8 @@
       "Helmet",
       "Amulet",
       "Weapon",
-      "Boots"
+      "Boots",
+      "Belt"
     ],
     "weight": 12,
     "classId": null
@@ -378,7 +383,8 @@
       "Pants",
       "Shield",
       "Boots",
-      "Helmet"
+      "Helmet",
+      "Belt"
     ],
     "weight": 12,
     "classId": null
@@ -424,7 +430,8 @@
       "Armor",
       "Ring",
       "Shield",
-      "Amulet"
+      "Amulet",
+      "Belt"
     ],
     "weight": 14,
     "classId": null
@@ -444,5 +451,57 @@
     ],
     "weight": 18,
     "classId": "viking"
+  },
+  {
+    "range": {
+      "stat": "HealthPotionHealing",
+      "minimum": 0.1,
+      "maximum": 0.25,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Belt"
+    ],
+    "weight": 20,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "ManaPotionHealing",
+      "minimum": 0.1,
+      "maximum": 0.25,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Belt"
+    ],
+    "weight": 20,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "HealthPotionCapacity",
+      "minimum": 2,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Belt"
+    ],
+    "weight": 12,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "ManaPotionCapacity",
+      "minimum": 2,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Belt"
+    ],
+    "weight": 12,
+    "classId": null
   }
 ]
