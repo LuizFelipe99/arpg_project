@@ -20,7 +20,7 @@ public partial class LootDrop : Pickup
 
     public void ExpireAfter(double seconds)
     {
-        var timer = new Timer { WaitTime = seconds, OneShot = true, Autostart = true };
+        var timer = new Godot.Timer { WaitTime = seconds, OneShot = true, Autostart = true };
         timer.Timeout += QueueFree;
         AddChild(timer);
     }
