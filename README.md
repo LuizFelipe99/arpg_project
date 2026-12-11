@@ -51,6 +51,8 @@ Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade se
 
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
 
+Um item novo nunca repete atributo: o sorteio dos afixos ignora o atributo base do item e, depois de cada afixo, os outros do mesmo atributo. Isso vale para o drop, a forja e a mercadora. Itens antigos com atributo repetido continuam como estão.
+
 Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do valor que saiu: vermelha é fraca, verde é boa, azul é quase máxima e dourada é o máximo, com o atributo também em dourado. Segurar Alt mostra a faixa possível, como `+12 Dano (8–14)`. A faixa vem do tipo do item, da raridade e do nível, pela mesma conta do sorteio, em `StatScaling`. A qualidade do item, de 0% a 100%, é a média dos atributos. Atributos de valor fixo não entram na média. Se uma tabela mudar e um item antigo ficar fora da faixa nova, ele conta como mínimo ou máximo, sem mudar o valor.
 
 O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
