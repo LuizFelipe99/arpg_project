@@ -102,13 +102,14 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var rank = character.Skills.Book.GetRank(passive.Id);
         var description = new StringBuilder();
         description.Append($"[font_size=17]{passive.Name}[/font_size]\n");
-        description.Append($"[color=#{MutedColor}]Passiva  •  {DescribeRank(rank)}[/color]\n{passive.Description}");
+        description.Append($"[color=#{MutedColor}]Passiva  •  {DescribeRank(rank, passive.MaximumRank)}[/color]\n");
+        description.Append(passive.Description);
         foreach (var effect in passive.Effects)
         {
             description.Append($"\n[color=#{HighlightColor}]{DescribeEffect(effect, Math.Max(1, rank))}[/color]");
         }
 
-        if (rank is 0 or SkillBook.MaximumRank)
+        if (rank == 0 || rank >= passive.MaximumRank)
         {
             return description.ToString();
         }
@@ -123,7 +124,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var skills = character.Skills;
         if (skills.IsUnlocked(node))
         {
-            return DescribeRankLimit(skills.Book.GetRank(node.Id));
+            return DescribeRankLimit(skills.Book.GetRank(node.Id), skills.Book.GetMaximumRank(node.Id));
         }
 
         var requirements = new List<string>();
@@ -179,16 +180,16 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
 
     private static string Warn(string message) => $"\n[color=#{WarningColor}]{message}[/color]";
 
-    private string DescribeRankLimit(int rank)
+    private string DescribeRankLimit(int rank, int maximumRank)
     {
-        return rank < SkillBook.MaximumRank && rank >= SkillBook.GetRankLimit(character.Level)
+        return rank < maximumRank && rank >= SkillBook.GetRankLimit(character.Level)
             ? Warn($"O nível {rank + 1} exige personagem nível {SkillBook.GetLevelForRank(rank + 1)}")
             : string.Empty;
     }
 
-    private static string DescribeRank(int rank)
+    private static string DescribeRank(int rank, int maximumRank = SkillBook.MaximumRank)
     {
-        return rank == 0 ? "Não aprendida (valores do nível 1)" : $"Nível {rank}/{SkillBook.MaximumRank}";
+        return rank == 0 ? "Não aprendida (valores do nível 1)" : $"Nível {rank}/{maximumRank}";
     }
 
     private static string DescribeModifier(
@@ -271,12 +272,13 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
 
     private string DescribeEffect(PassiveEffect effect, int rank)
     {
-        var value = effect.ValuePerRank * rank;
+        var value = effect.CalculateValue(rank);
         return effect.Kind switch
         {
             PassiveEffectKind.ElementDamage => $"+{value:P1} de dano de {catalog.GetElement(effect.Element!.Value).Name}",
             PassiveEffectKind.EffectPower => $"+{value:P0} de {catalog.GetElement(effect.Element!.Value).EffectName}",
             PassiveEffectKind.Combustion => $"Explosão com {value:P0} do seu dano",
+            PassiveEffectKind.CombustionChance => $"{value:P0} de chance de explodir",
             PassiveEffectKind.Shatter => $"+{value:P0} de dano contra eles",
             _ => StatFormatter.Describe(new StatRoll(effect.Stat!.Value, value))
         };

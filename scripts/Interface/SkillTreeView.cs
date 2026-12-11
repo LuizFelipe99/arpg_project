@@ -57,7 +57,7 @@ public partial class SkillTreeView : Control
         {
             button.Refresh(new RankButtonState(
                 _character.Skills.Book.GetRank(node.Id),
-                SkillBook.MaximumRank,
+                _character.Skills.Book.GetMaximumRank(node.Id),
                 _character.Skills.IsUnlocked(node),
                 FindBadge(node),
                 FindIconPath(node),

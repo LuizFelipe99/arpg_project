@@ -22,12 +22,23 @@
   {
     "id": "combustion",
     "name": "Combustão",
-    "description": "Inimigos que morrem queimando explodem e ferem quem estiver perto.",
+    "description": "Inimigos que morrem queimando podem explodir e ferir quem estiver perto.",
     "iconPath": "res://assets/skills/combustion.png",
+    "maximumRank": 4,
     "effects": [
       {
+        "kind": "CombustionChance",
+        "valuePerRank": 0.05,
+        "baseValue": 0,
+        "maximumValue": 0.4,
+        "element": null,
+        "stat": null
+      },
+      {
         "kind": "Combustion",
-        "valuePerRank": 0.06,
+        "valuePerRank": 0,
+        "baseValue": 1,
+        "maximumValue": null,
         "element": null,
         "stat": null
       }

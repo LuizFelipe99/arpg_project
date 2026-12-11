@@ -164,7 +164,10 @@ public partial class CombatDirector : Node2D
             enemy.ExperienceReward * ExperienceScaling.CalculateRatio(character.Level, enemy.Level));
         hit.Source.Vitals.Heal(character.Stats.LifeOnKill);
         _lootSpawner.DropFrom(enemy);
-        _damageDealer.TriggerDeathEffects(enemy, hit.Source);
+        if (!hit.IsDeathEffect)
+        {
+            _damageDealer.TriggerDeathEffects(enemy, hit.Source);
+        }
     }
 
     private void ShowPlayerDamage(Player player)

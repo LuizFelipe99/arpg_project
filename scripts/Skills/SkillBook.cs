@@ -13,6 +13,7 @@ public sealed class SkillBook
 
     private readonly Dictionary<string, SkillTreeNode> _nodesById;
     private readonly IReadOnlyList<PassiveDefinition> _passives;
+    private readonly Dictionary<string, int> _maximumRanksByNode;
     private readonly Dictionary<string, int> _ranks;
 
     public SkillBook(
@@ -23,9 +24,10 @@ public sealed class SkillBook
     {
         _nodesById = trees.SelectMany(tree => tree.Nodes).ToDictionary(node => node.Id);
         _passives = passives.Where(passive => _nodesById.ContainsKey(passive.Id)).ToList();
+        _maximumRanksByNode = _passives.ToDictionary(passive => passive.Id, passive => passive.MaximumRank);
         _ranks = savedRanks
-            .Where(entry => _nodesById.ContainsKey(entry.Key))
-            .ToDictionary(entry => entry.Key, entry => Math.Clamp(entry.Value, 0, MaximumRank));
+            .Where(entry => _nodesById.TryGetValue(entry.Key, out var node) && level >= node.RequiredLevel)
+            .ToDictionary(entry => entry.Key, entry => Math.Clamp(entry.Value, 0, GetMaximumRank(entry.Key)));
         var isOverLimit = _ranks.Values.Any(rank => rank > GetRankLimit(level));
         if (isOverLimit || _ranks.Values.Sum() > PointsPerLevel * level)
         {
@@ -47,6 +49,10 @@ public sealed class SkillBook
 
     public int GetRank(string nodeId) => _ranks.GetValueOrDefault(nodeId);
 
+    public int GetMaximumRank(string nodeId) => _maximumRanksByNode.GetValueOrDefault(nodeId, MaximumRank);
+
+    public int GetRankLimit(SkillTreeNode node, int level) => Math.Min(GetRankLimit(level), GetMaximumRank(node.Id));
+
     public SkillTreeNode GetNode(string nodeId) => _nodesById[nodeId];
 
     public int CountAvailablePoints(int level) => Math.Max(0, PointsPerLevel * level - _ranks.Values.Sum());
@@ -59,7 +65,7 @@ public sealed class SkillBook
     public bool TryInvest(SkillTreeNode node, int points, int level)
     {
         var currentRank = GetRank(node.Id);
-        var investedPoints = Math.Min(points, Math.Min(CountAvailablePoints(level), GetRankLimit(level) - currentRank));
+        var investedPoints = Math.Min(points, Math.Min(CountAvailablePoints(level), GetRankLimit(node, level) - currentRank));
         if (investedPoints <= 0 || !IsUnlocked(node, level))
         {
             return false;
@@ -84,6 +90,6 @@ public sealed class SkillBook
     private float SumEffects(Func<PassiveEffect, bool> isRelevant)
     {
         return _passives.Sum(passive =>
-            GetRank(passive.Id) * passive.Effects.Where(isRelevant).Sum(effect => effect.ValuePerRank));
+            passive.Effects.Where(isRelevant).Sum(effect => effect.CalculateValue(GetRank(passive.Id))));
     }
 }

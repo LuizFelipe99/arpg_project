@@ -57,7 +57,7 @@ public sealed class CharacterSkills
 
     private bool HasRoom(SkillTreeNode node)
     {
-        return IsUnlocked(node) && Book.GetRank(node.Id) < SkillBook.GetRankLimit(_readLevel());
+        return IsUnlocked(node) && Book.GetRank(node.Id) < Book.GetRankLimit(node, _readLevel());
     }
 
     public SkillProfile? FindInSlot(int slotIndex)

@@ -9,4 +9,5 @@ public readonly record struct HitPower(Element Element, float Multiplier)
     public float HealingFraction { get; init; }
     public float ExecutionThreshold { get; init; }
     public bool SkipsEffect { get; init; }
+    public bool IsDeathEffect { get; init; }
 }
