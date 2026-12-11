@@ -27,6 +27,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
     private readonly Label _partnerLabel = CreateText(string.Empty);
 
     private Button _confirmButton = null!;
+    private Button _groupButton = null!;
     private GameRoom _room = null!;
     private GameCatalog _catalog = null!;
 
@@ -103,6 +104,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         var header = new PanelHeader();
         header.Initialize("Sala de amigos", () => Visible = false);
         _confirmButton = CreateButton("Confirmar troca", _room.Trading.Confirm);
+        _groupButton = CreateButton(string.Empty, _room.Expedition.RequestJoin);
 
         _entrance.AddChild(CreateButton("Abrir minha sala", _room.Host));
         _entrance.AddChild(_addressField);
@@ -118,6 +120,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         _tradeArea.AddChild(CreateButton("Cancelar troca", _room.Trading.Stop));
 
         _lobby.AddChild(_addressLabel);
+        _lobby.AddChild(_groupButton);
         _lobby.AddChild(_memberRow);
         _lobby.AddChild(_tradeArea);
         _lobby.AddChild(CreateButton("Sair da sala", _room.Leave));
@@ -167,10 +170,24 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         _lobby.Visible = _room.IsOpen;
         _addressLabel.Visible = _room.IsHost;
         _addressLabel.Text = _room.IsHost ? DescribeAddresses() : string.Empty;
+        RefreshGroupButton();
         RefreshMembers();
         RefreshTrade();
         CallDeferred(Control.MethodName.ResetSize);
         ReservationsChanged?.Invoke();
+    }
+
+    private void RefreshGroupButton()
+    {
+        _groupButton.Visible = _room.Expedition.CanJoin;
+        if (_room.Expedition.Current is not { } expedition)
+        {
+            return;
+        }
+
+        var zoneName = _catalog.FindZone(expedition.ZoneId)?.Name ?? "mapa";
+        var difficultyName = _catalog.GetDifficultyOrDefault(expedition.DifficultyId).Name;
+        _groupButton.Text = $"Ir até o grupo: {zoneName} ({difficultyName})";
     }
 
     private void RefreshMembers()

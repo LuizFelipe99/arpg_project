@@ -6,7 +6,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 3;
+    private const int ProtocolVersion = 4;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -22,10 +22,12 @@ public partial class GameRoom : Node
 
     public bool IsOpen { get; private set; }
     public bool IsHost => IsOpen && Multiplayer.IsServer();
+    public bool IsGuest => IsOpen && !Multiplayer.IsServer();
     public IReadOnlyDictionary<int, string> MemberNames => _memberNames;
 
     [Export] public TradeChannel Trading { get; private set; } = null!;
     [Export] public TownPresence Presence { get; private set; } = null!;
+    [Export] public ExpeditionChannel Expedition { get; private set; } = null!;
 
     public void Initialize(Character character)
     {
@@ -80,6 +82,11 @@ public partial class GameRoom : Node
     public void Leave()
     {
         Close("Você saiu da sala.");
+    }
+
+    public void Refresh()
+    {
+        Changed?.Invoke();
     }
 
     public void Notify(string message)
