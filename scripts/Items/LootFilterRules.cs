@@ -15,7 +15,17 @@ public sealed record LootFilterRules(
 
     public bool Allows(RarityDefinition rarity, IEnumerable<MeasuredStat> measuredStats)
     {
-        if (rarity.IsAlwaysShownOnGround || IsShowingRarity(rarity.Id))
+        if (rarity.IsAlwaysShownOnGround)
+        {
+            return true;
+        }
+
+        if (!IsShowingRarity(rarity.Id))
+        {
+            return false;
+        }
+
+        if (WantedStats.Count == 0)
         {
             return true;
         }
