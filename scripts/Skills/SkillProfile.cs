@@ -34,7 +34,8 @@ public sealed record SkillProfile(
         SkillDefinition skill,
         int rank,
         IReadOnlyDictionary<SkillModifier, float> modifiers,
-        SkillTransformation? transformation)
+        SkillTransformation? transformation,
+        float speedBonus)
     {
         var profile = new SkillProfile(
             skill,
@@ -42,7 +43,9 @@ public sealed record SkillProfile(
             Read(SkillModifier.CriticalChance),
             Read(SkillModifier.CriticalDamage),
             skill.Radius * Scale(SkillModifier.Radius),
-            skill.Cooldown * Math.Max(MinimumCostRatio, Scale(SkillModifier.Cooldown)),
+            skill.Cooldown
+                * Math.Max(MinimumCostRatio, Scale(SkillModifier.Cooldown))
+                / CalculateSpeedDivisor(skill, speedBonus),
             skill.ManaCost
                 * (1f + ManaCostGrowthPerRank * (rank - 1))
                 * Math.Max(MinimumCostRatio, Scale(SkillModifier.ManaCost)),
@@ -61,6 +64,11 @@ public sealed record SkillProfile(
         float Read(SkillModifier modifier) => modifiers.GetValueOrDefault(modifier);
 
         float Scale(SkillModifier modifier) => 1f + Read(modifier);
+    }
+
+    private static float CalculateSpeedDivisor(SkillDefinition skill, float speedBonus)
+    {
+        return skill.IsQuick ? 1f + speedBonus : 1f;
     }
 
     private SkillProfile Reshape()

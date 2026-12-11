@@ -9,6 +9,7 @@ public sealed class CharacterStats
     private const float BaseArmorForHalfDamage = 100f;
     private const float ArmorForHalfDamagePerLevel = 12f;
     private const float MaximumBlockChance = 0.5f;
+    private const float MaximumSkillSpeedBonus = 1f;
 
     private readonly Dictionary<StatType, float> _itemBonuses;
     private readonly Dictionary<StatType, float> _attributeBonuses;
@@ -33,8 +34,9 @@ public sealed class CharacterStats
             attribute => attribute.Attribute,
             attribute => allocation.GetValue(attribute.Attribute) + (int)GetItemBonus(attribute.Stat));
         _attributeBonuses = attributes
-            .SelectMany(attribute => attribute.Effects.Select(effect =>
-                (effect.Stat, Value: effect.ValuePerPoint * _attributeValues[attribute.Attribute])))
+            .SelectMany(attribute => attribute.Effects.Select(effect => (
+                Stat: characterClass.ResolveStat(effect.Stat),
+                Value: effect.ValuePerPoint * _attributeValues[attribute.Attribute])))
             .GroupBy(bonus => bonus.Stat)
             .ToDictionary(group => group.Key, group => group.Sum(bonus => bonus.Value));
         _armorForHalfDamage = BaseArmorForHalfDamage + ArmorForHalfDamagePerLevel * level;
@@ -43,7 +45,10 @@ public sealed class CharacterStats
         var primaryPoints = _attributeValues[characterClass.PrimaryAttribute];
         Damage = (characterClass.BaseDamage + characterClass.DamagePerLevel * gainedLevels + GetBonus(StatType.Damage))
             * (1f + characterClass.DamagePerPrimaryPoint * primaryPoints);
-        AttacksPerSecond = characterClass.AttacksPerSecond * (1f + GetBonus(StatType.AttackSpeed));
+        SpeedStat = characterClass.SpeedStat;
+        var speedBonus = GetBonus(SpeedStat);
+        AttacksPerSecond = characterClass.AttacksPerSecond * (1f + speedBonus);
+        SkillSpeedBonus = Math.Min(MaximumSkillSpeedBonus, speedBonus);
         CriticalChance = Math.Min(1f, characterClass.CriticalChance + GetBonus(StatType.CriticalChance));
         CriticalDamageMultiplier = characterClass.CriticalDamage + GetBonus(StatType.CriticalDamage);
         MaximumHealth = characterClass.BaseHealth
@@ -58,7 +63,9 @@ public sealed class CharacterStats
     }
 
     public float Damage { get; }
+    public StatType SpeedStat { get; }
     public float AttacksPerSecond { get; }
+    public float SkillSpeedBonus { get; }
     public float CriticalChance { get; }
     public float CriticalDamageMultiplier { get; }
     public float MaximumHealth { get; }

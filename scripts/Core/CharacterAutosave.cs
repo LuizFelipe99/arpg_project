@@ -1,3 +1,4 @@
+using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
 using Godot;
@@ -20,7 +21,7 @@ public partial class CharacterAutosave : Node
     public Character LoadCharacter(GameCatalog catalog)
     {
         var save = _repository.Find(_slotName) ?? new CharacterSave();
-        _character = new Character(RemoveUnknownItems(save, catalog), catalog);
+        _character = new Character(PrepareSavedItems(save, catalog), catalog);
         _character.Changed += () => _hasPendingChanges = true;
         return _character;
     }
@@ -66,14 +67,15 @@ public partial class CharacterAutosave : Node
         Saving?.Invoke();
     }
 
-    private static CharacterSave RemoveUnknownItems(CharacterSave save, GameCatalog catalog)
+    private static CharacterSave PrepareSavedItems(CharacterSave save, GameCatalog catalog)
     {
+        var upgrader = new LegacyItemUpgrader(catalog);
         return save with
         {
-            Inventory = save.Inventory.Where(catalog.Recognizes).ToList(),
+            Inventory = save.Inventory.Where(catalog.Recognizes).Select(upgrader.Upgrade).ToList(),
             Equipment = save.Equipment
                 .Where(entry => catalog.Recognizes(entry.Value))
-                .ToDictionary(entry => entry.Key, entry => entry.Value)
+                .ToDictionary(entry => entry.Key, entry => upgrader.Upgrade(entry.Value))
         };
     }
 }

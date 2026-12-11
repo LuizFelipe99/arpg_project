@@ -21,6 +21,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
     {
         _items = (SafeJsonFile.Read<List<ItemInstance>>(_path, _backupPath) ?? [])
             .Where(catalog.Recognizes)
+            .Select(new LegacyItemUpgrader(catalog).Upgrade)
             .ToList();
         Changed?.Invoke();
     }
