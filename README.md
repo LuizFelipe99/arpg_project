@@ -47,6 +47,17 @@ A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquea
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
 
+A aba Essências da bancada muda um item da mochila. Itens equipados precisam ser tirados antes.
+
+| Essência | O que faz |
+|---|---|
+| do Caos | Sorteia de novo todos os bônus do item, inclusive quais são |
+| da Perfeição | Mantém os bônus e sorteia de novo os valores, dentro da faixa de cada um |
+
+O atributo base, a raridade e o nível nunca mudam. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam essências, e uma essência que não serve para o item fica desativada com o motivo. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+
+As essências caem de elites e chefes, ficam fora dos 64 espaços da mochila, aparecem no inventário e são salvas no personagem. `data/essences.json` define nome, efeito, ícone, custo em ouro, chance de drop de elite e de chefe e o limite da pilha. Ícones próprios, em `assets/essences`.
+
 ## Itens, baú e troca
 
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.

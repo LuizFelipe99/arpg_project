@@ -26,22 +26,9 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls);
     }
 
-    private static float CalculateRarityWeight(RarityDefinition rarity, LootQuality quality, float rarityBonus)
+    public IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
-        var weight = rarity.Weight * (1f + rarityBonus * rarity.AffixCount);
-        return quality switch
-        {
-            LootQuality.Boss => rarity.AffixCount >= MinimumBossAffixCount ? weight : 0f,
-            LootQuality.Elite when rarity.AffixCount > 0 => weight * EliteRarityWeightMultiplier,
-            _ => weight
-        };
-    }
-
-    private IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
-    {
-        var availableAffixes = catalog.Affixes
-            .Where(affix => affix.CanRollOn(definition) && affix.Range.Stat != definition.BaseStat.Stat)
-            .ToList();
+        var availableAffixes = ListAvailableAffixes(definition);
 
         for (var affixIndex = 0; affixIndex < rarity.AffixCount && availableAffixes.Count > 0; affixIndex++)
         {
@@ -51,9 +38,27 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         }
     }
 
-    private StatRoll RollStat(StatRange range, RarityDefinition rarity, int itemLevel)
+    public List<AffixDefinition> ListAvailableAffixes(ItemDefinition definition)
+    {
+        return catalog.Affixes
+            .Where(affix => affix.CanRollOn(definition) && affix.Range.Stat != definition.BaseStat.Stat)
+            .ToList();
+    }
+
+    public StatRoll RollStat(StatRange range, RarityDefinition rarity, int itemLevel)
     {
         var rolledValue = range.Minimum + (range.Maximum - range.Minimum) * random.NextSingle();
         return new StatRoll(range.Stat, StatScaling.Scale(range, rarity, itemLevel, rolledValue));
+    }
+
+    private static float CalculateRarityWeight(RarityDefinition rarity, LootQuality quality, float rarityBonus)
+    {
+        var weight = rarity.Weight * (1f + rarityBonus * rarity.AffixCount);
+        return quality switch
+        {
+            LootQuality.Boss => rarity.AffixCount >= MinimumBossAffixCount ? weight : 0f,
+            LootQuality.Elite when rarity.AffixCount > 0 => weight * EliteRarityWeightMultiplier,
+            _ => weight
+        };
     }
 }

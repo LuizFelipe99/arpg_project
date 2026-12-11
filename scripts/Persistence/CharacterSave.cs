@@ -26,6 +26,7 @@ public sealed record CharacterSave
     public string? SkinId { get; init; }
     public List<ItemInstance> Inventory { get; init; } = [];
     public Dictionary<EquipmentSlot, ItemInstance> Equipment { get; init; } = [];
+    public Dictionary<string, int> Essences { get; init; } = [];
 
     public Dictionary<PotionType, int> Potions { get; init; } = new()
     {

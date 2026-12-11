@@ -17,6 +17,7 @@ public partial class LootSpawner : Node2D
     private const float MinimumDropDistance = 40f;
     private const float MaximumDropDistance = 75f;
     private const double DroppedItemLifetimeSeconds = 600d;
+    private const string EssenceDropScenePath = "res://scenes/EssenceDrop.tscn";
     private const string DroppedItemWarning = "Itens no chão somem em 10 minutos, ao sair do mapa ou ao fechar o jogo";
 
     [Export] private PackedScene _lootDropScene = null!;
@@ -29,6 +30,7 @@ public partial class LootSpawner : Node2D
     private AccountWallet _wallet = null!;
     private Random _random = null!;
     private Player _player = null!;
+    private PackedScene _essenceDropScene = null!;
     private bool _hasWarnedAboutDroppedItems;
 
     public event Action? ItemCollected;
@@ -45,6 +47,7 @@ public partial class LootSpawner : Node2D
         _wallet = wallet;
         _random = random;
         _lootGenerator = lootGenerator;
+        _essenceDropScene = GD.Load<PackedScene>(EssenceDropScenePath);
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
@@ -74,6 +77,7 @@ public partial class LootSpawner : Node2D
             Callable.From(() => SpawnPotion(potion, potionPosition)).CallDeferred();
         }
 
+        DropEssences(position, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal);
         if (!_catalog.Economy.IsDroppingGold(enemy, _random))
         {
             return;
@@ -94,6 +98,8 @@ public partial class LootSpawner : Node2D
             var item = _lootGenerator.Generate(boss.Level, LootQuality.Boss, boss.Difficulty.RarityBonus);
             Callable.From(() => SpawnItem(item, position + offset)).CallDeferred();
         }
+
+        DropEssences(position, LootQuality.Boss);
     }
 
     public void DropNear(Player player, ItemInstance item)
@@ -156,6 +162,27 @@ public partial class LootSpawner : Node2D
             .MinBy(lootDrop => lootDrop.GlobalPosition.DistanceSquaredTo(playerPosition));
     }
 
+    private void DropEssences(Vector2 position, LootQuality quality)
+    {
+        var droppedEssences = _catalog.Essences
+            .Where(essence => _random.NextSingle() < essence.GetDropChance(quality))
+            .ToList();
+        foreach (var essence in droppedEssences)
+        {
+            var essencePosition = position + CalculateScatter();
+            Callable.From(() => SpawnEssence(essence, essencePosition)).CallDeferred();
+        }
+    }
+
+    private void SpawnEssence(EssenceDefinition essence, Vector2 position)
+    {
+        var essenceDrop = _essenceDropScene.Instantiate<EssenceDrop>();
+        essenceDrop.Position = position;
+        essenceDrop.Initialize(essence);
+        essenceDrop.PlayerTouched += player => CollectEssence(essenceDrop, essence, player);
+        AddChild(essenceDrop);
+    }
+
     private void SpawnPotion(PotionDefinition potion, Vector2 position)
     {
         var potionDrop = _potionDropScene.Instantiate<PotionDrop>();
@@ -209,6 +236,18 @@ public partial class LootSpawner : Node2D
 
         ShowCollected(player, $"+1 {potion.Name}", potion.ColorHex);
         potionDrop.QueueFree();
+    }
+
+    private void CollectEssence(EssenceDrop essenceDrop, EssenceDefinition essence, Player player)
+    {
+        if (!player.Character.Essences.TryAdd(essence.Id, 1))
+        {
+            return;
+        }
+
+        ShowCollected(player, $"+1 {essence.Name}", essence.ColorHex);
+        essenceDrop.QueueFree();
+        ItemCollected?.Invoke();
     }
 
     private void WarnAboutDroppedItems(Player player)

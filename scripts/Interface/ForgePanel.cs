@@ -53,6 +53,13 @@ public partial class ForgePanel : PanelContainer, IItemReceiver
 
     public bool Reserves(ItemInstance item) => _ingredients.Contains(item);
 
+    public void AttachTabs(PanelTabs tabs)
+    {
+        var content = _forgeButton.GetParent();
+        content.AddChild(tabs);
+        content.MoveChild(tabs, 1);
+    }
+
     public void Receive(ItemInstance item)
     {
         if (_ingredients.Remove(item))

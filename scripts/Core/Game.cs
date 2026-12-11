@@ -81,10 +81,12 @@ public partial class Game : Node2D
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
+            new EssenceCrafter(_catalog, lootGenerator),
             new AccountStash(GameSession.AccountDirectory, _catalog, _autosave.SavePendingChanges),
             _wallet,
             _merchant,
-            _room);
+            _room,
+            _autosave.SavePendingChanges);
     }
 
     private void InitializePlayer()

@@ -2,7 +2,7 @@ using ArpgBase.Core;
 
 namespace ArpgBase.Items;
 
-public sealed record MeasuredStat(StatRoll Roll, StatBounds? Bounds);
+public sealed record MeasuredStat(StatRoll Roll, StatRange? Range, StatBounds? Bounds);
 
 public sealed class ItemStatMeasurer(GameCatalog catalog)
 {
@@ -19,7 +19,7 @@ public sealed class ItemStatMeasurer(GameCatalog catalog)
                 ? definition.BaseStat
                 : TakeAffixRange(unusedAffixes, roll.Stat);
             var bounds = range is null ? null : StatScaling.CalculateBounds(range, rarity, item.ItemLevel);
-            measuredStats.Add(new MeasuredStat(roll, bounds));
+            measuredStats.Add(new MeasuredStat(roll, range, bounds));
         }
 
         return measuredStats;

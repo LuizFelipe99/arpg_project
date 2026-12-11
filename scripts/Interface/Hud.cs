@@ -14,6 +14,7 @@ public partial class Hud : CanvasLayer
     private const float DamageFlashOpacity = 0.28f;
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
+    private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências"];
 
     [Export] private ProgressBar _healthBar = null!;
     [Export] private Label _healthLabel = null!;
@@ -28,6 +29,7 @@ public partial class Hud : CanvasLayer
     [Export] private ActionBar _actionBar = null!;
     [Export] private InventoryPanel _inventoryPanel = null!;
     [Export] private ForgePanel _forgePanel = null!;
+    [Export] private EssencePanel _essencePanel = null!;
     [Export] private StashPanel _stashPanel = null!;
     [Export] private MerchantPanel _merchantPanel = null!;
     [Export] private RoomPanel _roomPanel = null!;
@@ -59,9 +61,7 @@ public partial class Hud : CanvasLayer
         _player = player;
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
-        _forgePanel.Initialize(player.Character, catalog, services.ItemForge, _itemTooltip);
-        _forgePanel.VisibilityChanged += () => _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible;
-        _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
+        InitializeWorkbench(player.Character, catalog, services);
         _stashPanel.Initialize(player.Character, catalog, services.Stash, _itemTooltip);
         _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, _itemTooltip);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
@@ -71,7 +71,7 @@ public partial class Hud : CanvasLayer
             player.Character,
             catalog,
             services.Wallet,
-            [_forgePanel, _stashPanel, _merchantPanel, _roomPanel],
+            [_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _roomPanel],
             _itemTooltip);
         _characterPanel.Initialize(player.Character, catalog);
         _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
@@ -143,6 +143,7 @@ public partial class Hud : CanvasLayer
     public void CloseCounters()
     {
         _forgePanel.Visible = false;
+        _essencePanel.Visible = false;
         _stashPanel.Visible = false;
         _merchantPanel.Visible = false;
     }
@@ -225,9 +226,40 @@ public partial class Hud : CanvasLayer
     private List<Control> FindOpenWindows()
     {
         return _windowsByAction.Values
-            .Concat([_forgePanel, _stashPanel, _merchantPanel, _augmentPanel])
+            .Concat([_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _augmentPanel])
             .Where(window => window.Visible)
             .ToList();
+    }
+
+    private void InitializeWorkbench(Character character, GameCatalog catalog, HudServices services)
+    {
+        _forgePanel.Initialize(character, catalog, services.ItemForge, _itemTooltip);
+        _forgePanel.AttachTabs(CreateWorkbenchTabs(0));
+        _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
+        _essencePanel.Initialize(
+            character,
+            catalog,
+            services.EssenceCrafter,
+            services.Wallet,
+            services.SaveCharacter,
+            _itemTooltip,
+            CreateWorkbenchTabs(1));
+        _essencePanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
+        _forgePanel.VisibilityChanged += UpdateItemComparison;
+        _essencePanel.VisibilityChanged += UpdateItemComparison;
+    }
+
+    private PanelTabs CreateWorkbenchTabs(int activeIndex)
+    {
+        var tabs = new PanelTabs();
+        tabs.Initialize(WorkbenchTabTitles, activeIndex);
+        tabs.TabSelected += tabIndex => OpenCounter(tabIndex == 0 ? _forgePanel : _essencePanel);
+        return tabs;
+    }
+
+    private void UpdateItemComparison()
+    {
+        _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible;
     }
 
     private void InitializeSkillWindows(Character character, GameCatalog catalog)
