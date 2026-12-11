@@ -101,7 +101,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
     private void BuildContent(ItemTooltip tooltip)
     {
         var header = new PanelHeader();
-        header.Initialize("Sala", () => Visible = false);
+        header.Initialize("Sala de amigos", () => Visible = false);
         _confirmButton = CreateButton("Confirmar troca", _room.Trading.Confirm);
 
         _entrance.AddChild(CreateButton("Abrir minha sala", _room.Host));

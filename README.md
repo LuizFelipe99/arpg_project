@@ -29,7 +29,7 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | K | Árvores de magia e aprimoramentos |
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
-| P | Sala e troca de itens |
+| P | Sala de amigos e troca de itens |
 | Esc | Fecha as janelas abertas ou abre o menu (volume, tela cheia, trocar personagem e sair) |
 
 ## Progressão
