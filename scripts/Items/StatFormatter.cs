@@ -43,9 +43,19 @@ public static class StatFormatter
     public static string DescribeBonus(StatType stat, float value)
     {
         var sign = value < 0f ? "-" : "+";
-        var magnitude = Math.Abs(value);
-        return Formats[stat].IsPercentage
-            ? $"{sign}{(magnitude * 100f).ToString("0.##", DisplayCulture)}%"
-            : $"{sign}{magnitude.ToString("0.##", DisplayCulture)}";
+        return $"{sign}{FormatMagnitude(stat, value)}{GetUnit(stat)}";
     }
+
+    public static string DescribeRange(StatType stat, StatBounds bounds)
+    {
+        return $"({FormatMagnitude(stat, bounds.Minimum)}–{FormatMagnitude(stat, bounds.Maximum)}{GetUnit(stat)})";
+    }
+
+    private static string FormatMagnitude(StatType stat, float value)
+    {
+        var displayedValue = Formats[stat].IsPercentage ? value * 100f : value;
+        return Math.Abs(displayedValue).ToString("0.##", DisplayCulture);
+    }
+
+    private static string GetUnit(StatType stat) => Formats[stat].IsPercentage ? "%" : string.Empty;
 }

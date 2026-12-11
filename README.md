@@ -30,6 +30,7 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
 | P | Sala de amigos e troca de itens |
+| Alt | Mostra a faixa de cada atributo na descrição do item |
 | Esc | Fecha as janelas abertas ou abre o menu (volume, tela cheia, trocar personagem e sair) |
 
 ## Progressão
@@ -47,6 +48,8 @@ Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade se
 ## Itens, baú e troca
 
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
+
+Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do valor que saiu: vermelha é fraca, verde é boa, azul é quase máxima e dourada é o máximo, com o atributo também em dourado. Segurar Alt mostra a faixa possível, como `+12 Dano (8–14)`. A faixa vem do tipo do item, da raridade e do nível, pela mesma conta do sorteio, em `StatScaling`. A qualidade do item, de 0% a 100%, é a média dos atributos. Atributos de valor fixo não entram na média. Se uma tabela mudar e um item antigo ficar fora da faixa nova, ele conta como mínimo ou máximo, sem mudar o valor.
 
 O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
 
