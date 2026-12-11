@@ -91,6 +91,11 @@ public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
 
     private void PullToward(Vector2 position, SkillCast cast)
     {
+        if (cast.Caster.IsEcho)
+        {
+            return;
+        }
+
         foreach (var enemy in toolkit.Horde.FindWithin(position, cast.Profile.Radius * PullRangeRatio))
         {
             enemy.Drag(position, PullSpeed * cast.Profile.TransformationPower);

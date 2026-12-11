@@ -14,7 +14,6 @@ public sealed class GroupTravel(
     Action<string> announce)
 {
     private const string TownPlacePrefix = "town:";
-    private const string MapPlacePrefix = "map:";
 
     private Zone? _expeditionZone;
     private bool _isJoining;
@@ -119,22 +118,15 @@ public sealed class GroupTravel(
             return TownPlacePrefix + zone.Definition.Id;
         }
 
-        return IsInExpedition && Expedition.ActiveId is { } expeditionId ? MapPlacePrefix + expeditionId : string.Empty;
+        return IsInExpedition && Expedition.ActiveId is { } expeditionId
+            ? Online.Expedition.DescribePlace(expeditionId)
+            : string.Empty;
     }
 
     private HordeRole DescribeHordeRole(Zone zone)
     {
-        if (zone.Definition.Kind != ZoneKind.Hunt || !IsInExpedition)
-        {
-            return HordeRole.Local;
-        }
-
-        if (room.IsGuest)
-        {
-            return HordeRole.Replica;
-        }
-
-        return room.IsHost ? HordeRole.Host : HordeRole.Local;
+        var isSharedHunt = zone.Definition.Kind == ZoneKind.Hunt && IsInExpedition && room.IsOpen;
+        return isSharedHunt ? HordeRole.Shared : HordeRole.Local;
     }
 
     private void HandleExpeditionStarted(Expedition expedition, int previousId, Vector2 leaderPosition)

@@ -63,6 +63,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public bool CanBeTargeted => IsAlive;
     public bool IsInTown { get; set; }
     public bool IsTraveling { get; set; }
+    public bool IsEcho { get; private set; }
     public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);
 
     private float LiftRatio => _leapDuration.IsReady ? 0f : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi);
@@ -81,6 +82,26 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         {
             _skillCooldowns[skill.Id] = new Cooldown();
         }
+    }
+
+    public void InitializeEcho(Character character, GameCatalog catalog)
+    {
+        Initialize(character, catalog, new IdleCommandSource());
+        IsEcho = true;
+        CollisionLayer = 0;
+        CollisionMask = 0;
+        Visible = false;
+        Camera.Enabled = false;
+    }
+
+    public void Shadow(Vector2 position)
+    {
+        if (!_leapDuration.IsReady)
+        {
+            return;
+        }
+
+        GlobalPosition = position;
     }
 
     public Cooldown GetCooldown(SkillDefinition skill) => _skillCooldowns[skill.Id];

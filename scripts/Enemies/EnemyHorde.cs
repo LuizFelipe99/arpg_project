@@ -33,11 +33,13 @@ public partial class EnemyHorde : Node2D
     public event Action<Enemy, DamageHit>? EnemyDamaged;
     public event Action<Enemy, DamageHit>? EnemyDied;
     public event Action<Enemy, DamageHit>? EnemyHitReported;
+    public event Action<Enemy, StatusApplication>? EnemyStatusReported;
+    public event Action<Enemy, Vector2, float>? EnemyDragReported;
     public event Action<Enemy, Vector2>? EnemyShot;
 
     public IReadOnlyList<Enemy> Enemies => _enemies;
     public Boss? Boss => _enemies.OfType<Boss>().FirstOrDefault();
-    public bool IsMirroringHost { get; private set; }
+    public bool IsMirroringAuthority { get; private set; }
 
     public void RegisterTarget(IEnemyTarget target)
     {
@@ -54,14 +56,18 @@ public partial class EnemyHorde : Node2D
         _targets.Remove(target);
     }
 
-    public void MirrorHost()
+    public void MirrorAuthority()
     {
-        IsMirroringHost = true;
+        IsMirroringAuthority = true;
+        foreach (var enemy in _enemies)
+        {
+            enemy.BecomeReplica();
+        }
     }
 
     public void ClaimAuthority()
     {
-        IsMirroringHost = false;
+        IsMirroringAuthority = false;
         foreach (var enemy in _enemies)
         {
             enemy.ClaimAuthority();
@@ -76,7 +82,8 @@ public partial class EnemyHorde : Node2D
     public Enemy SpawnReplica(EnemySpawn spawn, int networkId)
     {
         var enemy = Spawn(spawn);
-        enemy.BecomeReplica(networkId);
+        enemy.NetworkId = networkId;
+        enemy.BecomeReplica();
         return enemy;
     }
 
@@ -156,7 +163,7 @@ public partial class EnemyHorde : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (IsMirroringHost)
+        if (IsMirroringAuthority)
         {
             AdvanceReplicas((float)delta);
             return;
@@ -186,6 +193,9 @@ public partial class EnemyHorde : Node2D
         enemy.Died += HandleEnemyDeath;
         enemy.ShotFired += LaunchOrb;
         enemy.HitReported += (damagedEnemy, hit) => EnemyHitReported?.Invoke(damagedEnemy, hit);
+        enemy.StatusReported += (affectedEnemy, status) => EnemyStatusReported?.Invoke(affectedEnemy, status);
+        enemy.DragReported += (draggedEnemy, destination, speed) =>
+            EnemyDragReported?.Invoke(draggedEnemy, destination, speed);
         _enemies.Add(enemy);
         AddChild(enemy);
         return enemy;
