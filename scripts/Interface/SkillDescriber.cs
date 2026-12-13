@@ -252,7 +252,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
     {
         if (!skill.IsQuick)
         {
-            return "Poderosa: a velocidade não reduz a recarga";
+            return "Poderosa: só a redução de recarga encurta a espera";
         }
 
         var speedName = StatFormatter.GetLabel(character.Class.SpeedStat).ToLowerInvariant();

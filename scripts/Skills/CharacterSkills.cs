@@ -8,18 +8,18 @@ public sealed class CharacterSkills
 {
     private readonly GameCatalog _catalog;
     private readonly Func<int> _readLevel;
-    private readonly Func<float> _readSkillSpeedBonus;
+    private readonly Func<SkillHaste> _readSkillHaste;
 
     public CharacterSkills(
         GameCatalog catalog,
         CharacterClass characterClass,
         CharacterSave save,
         Func<int> readLevel,
-        Func<float> readSkillSpeedBonus)
+        Func<SkillHaste> readSkillHaste)
     {
         _catalog = catalog;
         _readLevel = readLevel;
-        _readSkillSpeedBonus = readSkillSpeedBonus;
+        _readSkillHaste = readSkillHaste;
         Trees = catalog.SkillTrees.Where(tree => tree.ClassId == characterClass.Id).ToList();
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
         Augments = new AugmentBook(catalog.Augments, catalog.AugmentTiers, save.AugmentRanks, save.Level);
@@ -75,7 +75,7 @@ public sealed class CharacterSkills
         var rank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
         var transformation = Augments.FindActivePath(skill)?.Transformation;
         return SkillProfile.Create(
-            skill, rank, Augments.SumModifiers(skill), transformation, _readSkillSpeedBonus());
+            skill, rank, Augments.SumModifiers(skill), transformation, _readSkillHaste());
     }
 
     public void Invest(SkillTreeNode node, int points)

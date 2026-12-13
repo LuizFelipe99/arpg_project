@@ -503,5 +503,22 @@
     ],
     "weight": 12,
     "classId": null
+  },
+  {
+    "range": {
+      "stat": "CooldownReduction",
+      "minimum": 0.03,
+      "maximum": 0.08,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Helmet",
+      "Amulet",
+      "Ring",
+      "Weapon"
+    ],
+    "weight": 10,
+    "classId": null,
+    "minimumRarityId": "rare"
   }
 ]

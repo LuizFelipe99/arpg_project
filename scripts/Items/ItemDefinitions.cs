@@ -49,7 +49,8 @@ public enum StatType
     ManaPotionHealing,
     HealthPotionCapacity,
     ManaPotionCapacity,
-    DamageBoost
+    DamageBoost,
+    CooldownReduction
 }
 
 public enum LootQuality
@@ -86,7 +87,12 @@ public sealed record RarityDefinition(
     bool IsSoldInBulk,
     bool IsAlwaysShownOnGround = false);
 
-public sealed record AffixDefinition(StatRange Range, EquipmentSlot[] Slots, float Weight, string? ClassId)
+public sealed record AffixDefinition(
+    StatRange Range,
+    EquipmentSlot[] Slots,
+    float Weight,
+    string? ClassId,
+    string? MinimumRarityId = null)
 {
     public bool CanRollOn(ItemDefinition definition)
     {

@@ -35,22 +35,22 @@ public sealed record SkillProfile(
         int rank,
         IReadOnlyDictionary<SkillModifier, float> modifiers,
         SkillTransformation? transformation,
-        float speedBonus)
+        SkillHaste haste)
     {
+        var duration = skill.Duration * Scale(SkillModifier.Duration);
         var profile = new SkillProfile(
             skill,
             (skill.DamageMultiplier + skill.DamagePerRank * (rank - 1)) * Scale(SkillModifier.Damage),
             Read(SkillModifier.CriticalChance),
             Read(SkillModifier.CriticalDamage),
             skill.Radius * Scale(SkillModifier.Radius),
-            skill.Cooldown
-                * Math.Max(MinimumCostRatio, Scale(SkillModifier.Cooldown))
-                / CalculateSpeedDivisor(skill, speedBonus),
+            CalculateCooldown(
+                skill, skill.Cooldown * Math.Max(MinimumCostRatio, Scale(SkillModifier.Cooldown)), duration, haste),
             skill.ManaCost
                 * (1f + ManaCostGrowthPerRank * (rank - 1))
                 * Math.Max(MinimumCostRatio, Scale(SkillModifier.ManaCost)),
             skill.Count + (int)Read(SkillModifier.Count),
-            skill.Duration * Scale(SkillModifier.Duration),
+            duration,
             Read(SkillModifier.EffectPower),
             skill.FreezeSeconds + Read(SkillModifier.FreezeSeconds),
             Read(SkillModifier.Healing),
@@ -66,9 +66,21 @@ public sealed record SkillProfile(
         float Scale(SkillModifier modifier) => 1f + Read(modifier);
     }
 
-    private static float CalculateSpeedDivisor(SkillDefinition skill, float speedBonus)
+    private static float CalculateCooldown(SkillDefinition skill, float baseCooldown, float duration, SkillHaste haste)
     {
-        return skill.IsQuick ? 1f + speedBonus : 1f;
+        if (skill.IsQuick)
+        {
+            return baseCooldown / (1f + haste.SpeedBonus);
+        }
+
+        var reducedCooldown = baseCooldown * (1f - haste.CooldownReduction);
+        if (duration <= 0f)
+        {
+            return reducedCooldown;
+        }
+
+        var shortestCooldown = Math.Min(baseCooldown, duration + haste.MinimumDowntimeSeconds);
+        return Math.Max(reducedCooldown, shortestCooldown);
     }
 
     private SkillProfile Reshape()

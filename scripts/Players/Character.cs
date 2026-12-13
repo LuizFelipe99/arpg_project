@@ -41,7 +41,7 @@ public sealed class Character
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
-        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillSpeedBonus);
+        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillHaste);
         Skills.Changed += NotifyChange;
         Essences = new EssencePouch(save.Essences, catalog);
         Essences.Changed += NotifyChange;
@@ -449,12 +449,19 @@ public sealed class Character
         return _inventory.Any(item => item.Id == itemId) || _equipment.Values.Any(item => item.Id == itemId);
     }
 
-    private float ReadSkillSpeedBonus() => Stats.SkillSpeedBonus;
+    private SkillHaste ReadSkillHaste() => Stats.SkillHaste;
 
     private CharacterStats CalculateStats()
     {
         return new CharacterStats(
-            Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes, PotionBelt.ActiveBonuses);
+            Class,
+            Level,
+            _equipment.Values,
+            Skills.Book,
+            Attributes,
+            _catalog.Attributes,
+            PotionBelt.ActiveBonuses,
+            _catalog.StatLimits);
     }
 
     private void NotifyChange()

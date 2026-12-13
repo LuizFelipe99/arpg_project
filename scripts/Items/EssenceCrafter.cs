@@ -32,7 +32,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     {
         var definition = catalog.GetItem(item.DefinitionId);
         var rarity = catalog.GetRarity(item.RarityId);
-        return lootGenerator.ListAvailableAffixes(definition)
+        return lootGenerator.ListAvailableAffixes(definition, rarity)
             .Select(affix => new StatRangePreview(
                 affix.Range.Stat, StatScaling.CalculateBounds(affix.Range, rarity, item.ItemLevel)))
             .DistinctBy(preview => preview.Stat)
@@ -42,7 +42,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     public int CountRolledAffixes(ItemInstance item)
     {
         var definition = catalog.GetItem(item.DefinitionId);
-        var distinctStatCount = lootGenerator.ListAvailableAffixes(definition)
+        var distinctStatCount = lootGenerator.ListAvailableAffixes(definition, catalog.GetRarity(item.RarityId))
             .Select(affix => affix.Range.Stat)
             .Distinct()
             .Count();

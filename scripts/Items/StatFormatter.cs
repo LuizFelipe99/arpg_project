@@ -39,7 +39,8 @@ public static class StatFormatter
         [StatType.HealthPotionHealing] = ("Cura das poções de vida", true),
         [StatType.ManaPotionHealing] = ("Mana das poções de mana", true),
         [StatType.HealthPotionCapacity] = ("Poções de vida carregadas", false),
-        [StatType.ManaPotionCapacity] = ("Poções de mana carregadas", false)
+        [StatType.ManaPotionCapacity] = ("Poções de mana carregadas", false),
+        [StatType.CooldownReduction] = ("Redução de recarga", true)
     };
 
     public static string Describe(StatRoll roll)
