@@ -22,6 +22,8 @@ public partial class InventoryPanel : PanelContainer
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
     private static readonly Color CapacityColor = new(0.94f, 0.81f, 0.53f);
 
+    private static readonly Vector2[] WeaponSetTabPositions = [new(24f, 36f), new(312f, 36f)];
+
     private static readonly Dictionary<PotionType, Vector2> PotionCounterPositions = new()
     {
         [PotionType.Health] = new Vector2(124f, 112f),
@@ -44,6 +46,7 @@ public partial class InventoryPanel : PanelContainer
     private readonly Dictionary<EquipmentSlot, ItemSlotButton> _equipmentButtons = [];
     private readonly List<ItemSlotButton> _inventoryButtons = [];
     private readonly List<PotionCounter> _potionCounters = [];
+    private readonly List<WeaponSetTabs> _weaponSetTabs = [];
 
     [Export] private Control _equipmentArea = null!;
     [Export] private GridContainer _inventoryGrid = null!;
@@ -86,6 +89,7 @@ public partial class InventoryPanel : PanelContainer
         CreateInventoryButtons(tooltip);
         CreateTransitionEffects();
         CreatePotionCounters();
+        CreateWeaponSetTabs();
         _damageEstimator = new DamageEstimator(catalog, character);
         _essenceRow.Initialize("Moedas", catalog.Essences);
         MoveGoldToCurrencyRow();
@@ -147,6 +151,17 @@ public partial class InventoryPanel : PanelContainer
             potionCounter.Initialize(_catalog.GetPotion(potionType));
             _potionCounters.Add(potionCounter);
             _equipmentArea.AddChild(potionCounter);
+        }
+    }
+
+    private void CreateWeaponSetTabs()
+    {
+        foreach (var position in WeaponSetTabPositions)
+        {
+            var weaponSetTabs = new WeaponSetTabs { Position = position };
+            weaponSetTabs.Initialize(_character, _catalog);
+            _weaponSetTabs.Add(weaponSetTabs);
+            _equipmentArea.AddChild(weaponSetTabs);
         }
     }
 
@@ -291,6 +306,7 @@ public partial class InventoryPanel : PanelContainer
         ShowHint(DescribeShortcuts(receiver), HintColor);
         RefreshStats();
         _potionCounters.ForEach(potionCounter => potionCounter.Display(_character));
+        _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
     }
 
     private void RefreshCapacity()

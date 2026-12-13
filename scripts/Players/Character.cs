@@ -16,6 +16,7 @@ public sealed class Character
 
     private readonly List<ItemInstance> _inventory;
     private readonly Dictionary<EquipmentSlot, ItemInstance> _equipment;
+    private readonly Dictionary<EquipmentSlot, ItemInstance> _reserveWeapons;
     private readonly Dictionary<PotionType, int> _potions;
     private readonly Dictionary<Element, ElementPalette> _palettes = [];
 
@@ -32,6 +33,8 @@ public sealed class Character
         Experience = save.Experience;
         _inventory = [.. save.Inventory];
         _equipment = new Dictionary<EquipmentSlot, ItemInstance>(save.Equipment);
+        _reserveWeapons = new Dictionary<EquipmentSlot, ItemInstance>(save.ReserveWeaponSet ?? []);
+        ActiveWeaponSet = WeaponSet.Normalize(save.ActiveWeaponSet);
         _potions = new Dictionary<PotionType, int>(save.Potions);
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
@@ -71,6 +74,8 @@ public sealed class Character
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipment => _equipment;
+    public IReadOnlyDictionary<EquipmentSlot, ItemInstance> ReserveWeapons => _reserveWeapons;
+    public int ActiveWeaponSet { get; private set; }
     public bool IsInventoryFull => _inventory.Count >= InventoryCapacity;
     public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
 
@@ -103,6 +108,8 @@ public sealed class Character
             Potions = new Dictionary<PotionType, int>(_potions),
             Inventory = [.. _inventory],
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),
+            ReserveWeaponSet = new Dictionary<EquipmentSlot, ItemInstance>(_reserveWeapons),
+            ActiveWeaponSet = ActiveWeaponSet,
             Essences = new Dictionary<string, int>(Essences.Counts),
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
             EffectPotionSlots = [.. PotionBelt.SlotIds],
@@ -305,6 +312,26 @@ public sealed class Character
         var currentIndex = skins.TakeWhile(skin => skin != Skin).Count();
         Skin = skins[(currentIndex + 1) % skins.Count];
         _palettes.Clear();
+        NotifyChange();
+    }
+
+    public void SwapWeaponSets()
+    {
+        foreach (var slot in WeaponSet.Slots)
+        {
+            var hasActiveItem = _equipment.Remove(slot, out var activeItem);
+            if (_reserveWeapons.Remove(slot, out var reserveItem))
+            {
+                _equipment[slot] = reserveItem;
+            }
+
+            if (hasActiveItem)
+            {
+                _reserveWeapons[slot] = activeItem!;
+            }
+        }
+
+        ActiveWeaponSet = WeaponSet.Other(ActiveWeaponSet);
         NotifyChange();
     }
 

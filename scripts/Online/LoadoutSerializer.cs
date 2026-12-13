@@ -15,6 +15,7 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
         {
             Experience = 0f,
             Inventory = [],
+            ReserveWeaponSet = [],
             UnlockedZoneIds = [],
             ClearedDifficultyIds = [],
             Potions = []
@@ -50,6 +51,7 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
         {
             Level = Math.Clamp(loadout.Level, 1, Character.MaximumLevel),
             Equipment = recognizedEquipment,
+            ReserveWeaponSet = [],
             Inventory = []
         };
     }

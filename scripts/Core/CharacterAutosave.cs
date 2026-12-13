@@ -82,6 +82,9 @@ public partial class CharacterAutosave : Node
             Inventory = save.Inventory.Where(catalog.Recognizes).Select(upgrader.Upgrade).ToList(),
             Equipment = save.Equipment
                 .Where(entry => catalog.Recognizes(entry.Value))
+                .ToDictionary(entry => entry.Key, entry => upgrader.Upgrade(entry.Value)),
+            ReserveWeaponSet = (save.ReserveWeaponSet ?? [])
+                .Where(entry => WeaponSet.Slots.Contains(entry.Key) && catalog.Recognizes(entry.Value))
                 .ToDictionary(entry => entry.Key, entry => upgrader.Upgrade(entry.Value))
         };
     }

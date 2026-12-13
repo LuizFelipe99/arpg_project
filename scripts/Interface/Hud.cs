@@ -94,6 +94,7 @@ public partial class Hud : CanvasLayer
             ["toggle_area_map"] = _areaMap
         };
         ArrangeWindows();
+        AddWeaponSwap(player.Character);
         player.Character.Changed += RefreshPointsHint;
         RefreshPointsHint();
         player.Damaged += _ => FlashDamage();
@@ -274,6 +275,13 @@ public partial class Hud : CanvasLayer
         };
         _characterWindow.VisibilityChanged += () => _augmentPanel.Visible &= !_characterWindow.Visible;
         _augmentPanel.BackRequested += () => _characterWindow.Visible = true;
+    }
+
+    private void AddWeaponSwap(Character character)
+    {
+        var weaponSwapInput = new WeaponSwapInput();
+        weaponSwapInput.Initialize(character, () => _gameMenu.Visible);
+        AddChild(weaponSwapInput);
     }
 
     private void ArrangeWindows()

@@ -23,6 +23,7 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | Q / E / R / G | Poções: vida, mana e duas de efeito, ou o que o jogador escolher no inventário |
 | Espaço | Esquiva com invulnerabilidade |
 | T | Abrir portal para a cidade do ato |
+| X | Trocar o conjunto de arma e escudo (1 ou 2) |
 | F ou clique | Usar waypoint, portal ou caverna |
 | I | Inventário |
 | C ou K | Personagem: atributos, status e árvores de magia na mesma janela |
@@ -68,6 +69,8 @@ As poções de efeito dão um bônus por alguns segundos: Vento (+25% de velocid
 Um item novo nunca repete atributo: o sorteio dos afixos ignora o atributo base do item e, depois de cada afixo, os outros do mesmo atributo. Isso vale para o drop, a forja e a mercadora. Itens antigos com atributo repetido continuam como estão.
 
 Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do valor que saiu: vermelha é fraca, verde é boa, azul é quase máxima e dourada é o máximo, com o atributo também em dourado. Segurar Alt mostra a faixa possível, como `+12 Dano (8–14)`. A faixa vem do tipo do item, da raridade e do nível, pela mesma conta do sorteio, em `StatScaling`. A qualidade do item, de 0% a 100%, é a média dos atributos. Atributos de valor fixo não entram na média. Se uma tabela mudar e um item antigo ficar fora da faixa nova, ele conta como mínimo ou máximo, sem mudar o valor.
+
+O personagem tem dois conjuntos de arma e escudo. Os botões **1** e **2** em cima da arma e do escudo mostram o conjunto em uso, e clicar no outro (ou apertar X, com 0,5 s de recarga) troca na hora, inclusive em combate. Só o conjunto em uso conta nos status, no DPS e na aparência; o outro fica guardado fora da mochila, no save do personagem (`ReserveWeaponSet`), e não vai pela rede. Saves antigos abrem com o equipamento atual no conjunto 1 e o conjunto 2 vazio.
 
 O inventário mostra uma silhueta atrás dos espaços de equipamento, as poções de vida e de mana carregadas ao lado do boneco (quantidade e limite), o DPS do ataque básico no resumo, pela mesma conta das descrições de magia (`DamageEstimator`), e uma linha de moedas com ouro e essências. A contagem da mochila fica vermelha e avisa "quase cheia" a partir de 90%.
 
