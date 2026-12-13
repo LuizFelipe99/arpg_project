@@ -40,6 +40,7 @@ public partial class ItemSlotButton : Button
     public event Action<ItemSlotButton>? Hovered;
 
     public ItemInstance? Item { get; private set; }
+    public Texture2D? ItemIcon => _itemIcon;
 
     private bool IsItemConcealed => _concealedItem is not null && _concealedItem == Item;
 

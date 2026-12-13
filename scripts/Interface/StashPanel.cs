@@ -8,24 +8,27 @@ namespace ArpgBase.Interface;
 
 public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceiver
 {
-    private const int ColumnCount = 8;
-    private const int ItemsTabIndex = 0;
-    private const int CurrencyTabIndex = 1;
     private const string FailureStatus = "Não foi possível salvar o baú. O item ficou onde estava.";
+    private const string PrivacyText = "Só você vê. Vale para todos os seus personagens.";
+    private const string ItemsUsageText = "Clique: tirar   •   Arraste para mover ou para outra aba   •   Botão direito na aba: editar";
 
-    private static readonly Vector2 SlotSize = new(48f, 48f);
-    private static readonly string[] TabTitles = ["Itens", "Moedas"];
+    private static readonly Vector2 SlotSize = new(46f, 46f);
 
-    private readonly List<ItemSlotButton> _slotButtons = [];
-    private readonly Label _statusLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
+    private readonly List<StashSlotButton> _slotButtons = [];
+    private readonly Label _statusLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+    private readonly Label _countLabel = new() { HorizontalAlignment = HorizontalAlignment.Right };
     private readonly VBoxContainer _itemsView = new();
     private readonly CurrencyStashView _currencyView = new();
-    private readonly PanelTabs _tabs = new();
+    private readonly StashTabBar _tabBar = new();
+    private readonly StashTabEditor _tabEditor = new();
 
     private Character _character = null!;
     private GameCatalog _catalog = null!;
     private AccountStash _stash = null!;
     private AccountCurrencyStash _currencyStash = null!;
+    private AccountWallet _wallet = null!;
+    private int _activeTabIndex;
+    private int _lastItemTabIndex;
 
     public event Action? ReservationsChanged;
 
@@ -33,23 +36,19 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 
     public string InventoryHint => _currencyView.Visible
         ? "Clique nas essências: guardar 1   •   Shift: guardar todas"
-        : "Clique: guardar no baú";
+        : "Clique: guardar na aba aberta";
 
     public string EssenceHint => "Clique: guardar 1 no baú\nShift + clique: guardar todas";
 
-    public void Initialize(
-        Character character,
-        GameCatalog catalog,
-        AccountStash stash,
-        AccountCurrencyStash currencyStash,
-        ItemTooltip tooltip)
+    public void Initialize(StashServices services, ItemTooltip tooltip)
     {
-        _character = character;
-        _catalog = catalog;
-        _stash = stash;
-        _currencyStash = currencyStash;
+        _character = services.Character;
+        _catalog = services.Catalog;
+        _stash = services.Stash;
+        _currencyStash = services.CurrencyStash;
+        _wallet = services.Wallet;
         BuildContent(tooltip);
-        stash.Changed += Refresh;
+        _stash.Changed += Refresh;
         VisibilityChanged += HandleVisibility;
     }
 
@@ -57,12 +56,12 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 
     public void Receive(ItemInstance item)
     {
-        ShowResult(_stash.Deposit(item, _character), "O baú está cheio.");
+        ShowResult(_stash.Deposit(item, _character, _lastItemTabIndex), "Esta aba do baú está cheia.");
     }
 
     public void ReceiveEssence(EssenceDefinition essence, bool isMovingAll)
     {
-        ShowTab(CurrencyTabIndex);
+        ShowTab(StashTabBar.CurrencyTabIndex);
         _currencyView.Deposit(essence, isMovingAll);
     }
 
@@ -70,61 +69,91 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
     {
         var header = new PanelHeader();
         header.Initialize("Baú compartilhado", () => Visible = false);
-        _tabs.Initialize(TabTitles, ItemsTabIndex);
-        _tabs.TabSelected += ShowTab;
+        _tabBar.Initialize(_stash);
+        _tabBar.TabSelected += ShowTab;
+        _tabBar.EditRequested += _tabEditor.Open;
+        _tabBar.PayloadDropped += (payload, tabIndex) => MoveToTab(payload, tabIndex);
+        _tabBar.BuyRequested += BuyTab;
+        _tabEditor.Initialize(_stash);
         BuildItemsView(tooltip);
         _currencyView.Initialize(_character, _catalog, _currencyStash);
         _currencyView.Visible = false;
 
+        var privacyLabel = new Label { Text = PrivacyText, Modulate = new Color(1f, 1f, 1f, 0.5f) };
+        privacyLabel.AddThemeFontSizeOverride("font_size", 11);
         var content = new VBoxContainer();
-        content.AddThemeConstantOverride("separation", 8);
+        content.AddThemeConstantOverride("separation", 6);
         content.AddChild(header);
-        content.AddChild(_tabs);
+        content.AddChild(_tabBar);
+        content.AddChild(_tabEditor);
         content.AddChild(_itemsView);
         content.AddChild(_currencyView);
+        content.AddChild(privacyLabel);
         AddChild(content);
     }
 
     private void BuildItemsView(ItemTooltip tooltip)
     {
-        var sortButton = new Button { Text = "Organizar", FocusMode = FocusModeEnum.None };
-        sortButton.Pressed += _stash.Sort;
-        _statusLabel.AddThemeFontSizeOverride("font_size", 13);
-        _itemsView.SizeFlagsVertical = SizeFlags.ExpandFill;
-        _itemsView.AddThemeConstantOverride("separation", 8);
+        _itemsView.AddThemeConstantOverride("separation", 6);
         _itemsView.AddChild(CreateSlots(tooltip));
-        _itemsView.AddChild(_statusLabel);
-        _itemsView.AddChild(sortButton);
+        var usageLabel = new Label { Text = ItemsUsageText, Modulate = new Color(1f, 1f, 1f, 0.55f) };
+        usageLabel.AddThemeFontSizeOverride("font_size", 11);
+        _itemsView.AddChild(usageLabel);
+        _itemsView.AddChild(CreateFooter());
     }
 
-    private ScrollContainer CreateSlots(ItemTooltip tooltip)
+    private HBoxContainer CreateFooter()
     {
-        var grid = new GridContainer { Columns = ColumnCount };
-        for (var slotIndex = 0; slotIndex < AccountStash.Capacity; slotIndex++)
+        var sortButton = new Button { Text = "Organizar", FocusMode = FocusModeEnum.None };
+        sortButton.Pressed += () => _stash.Sort(_activeTabIndex);
+        var editButton = new Button { Text = "Editar aba", FocusMode = FocusModeEnum.None };
+        editButton.Pressed += () => _tabEditor.Open(_activeTabIndex);
+        _statusLabel.AddThemeFontSizeOverride("font_size", 13);
+        _statusLabel.ClipText = true;
+        _countLabel.AddThemeFontSizeOverride("font_size", 13);
+        var footer = new HBoxContainer();
+        footer.AddThemeConstantOverride("separation", 6);
+        footer.AddChild(sortButton);
+        footer.AddChild(editButton);
+        footer.AddChild(_statusLabel);
+        footer.AddChild(_countLabel);
+        return footer;
+    }
+
+    private GridContainer CreateSlots(ItemTooltip tooltip)
+    {
+        var grid = new GridContainer { Columns = _stash.Rules.Columns };
+        grid.AddThemeConstantOverride("h_separation", 2);
+        grid.AddThemeConstantOverride("v_separation", 2);
+        for (var slotPosition = 0; slotPosition < _stash.Rules.TabCapacity; slotPosition++)
         {
-            var slotButton = new ItemSlotButton();
-            slotButton.Initialize(SlotSize);
-            slotButton.PrimaryClicked += Withdraw;
+            var slotButton = new StashSlotButton();
+            slotButton.InitializeSlot(SlotSize, slotPosition);
+            slotButton.WithdrawRequested += (item, _) => Withdraw(item);
+            slotButton.PayloadDropped += MoveToSlot;
             slotButton.Hovered += tooltip.Track;
             _slotButtons.Add(slotButton);
             grid.AddChild(slotButton);
         }
 
-        var scroll = new ScrollContainer
-        {
-            SizeFlagsVertical = SizeFlags.ExpandFill,
-            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
-        };
-        scroll.AddChild(grid);
-        return scroll;
+        return grid;
     }
 
     private void ShowTab(int tabIndex)
     {
-        _tabs.Select(tabIndex);
-        _itemsView.Visible = tabIndex == ItemsTabIndex;
-        _currencyView.Visible = tabIndex == CurrencyTabIndex;
+        _activeTabIndex = tabIndex;
+        _tabEditor.Close();
+        if (tabIndex != StashTabBar.CurrencyTabIndex)
+        {
+            _lastItemTabIndex = tabIndex;
+        }
+
+        _itemsView.Visible = tabIndex != StashTabBar.CurrencyTabIndex;
+        _currencyView.Visible = tabIndex == StashTabBar.CurrencyTabIndex;
         _currencyView.ClearStatus();
+        _statusLabel.Text = string.Empty;
+        _tabBar.Reveal(tabIndex);
+        Refresh();
         ReservationsChanged?.Invoke();
     }
 
@@ -132,9 +161,13 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
     {
         if (Visible)
         {
-            ShowTab(ItemsTabIndex);
             _stash.Reload();
             _currencyStash.Reload(_character);
+            ShowTab(Math.Clamp(_lastItemTabIndex, 0, _stash.Tabs.Count - 1));
+        }
+        else
+        {
+            _tabEditor.Close();
         }
 
         ReservationsChanged?.Invoke();
@@ -143,6 +176,44 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
     private void Withdraw(ItemInstance item)
     {
         ShowResult(_stash.Withdraw(item, _character), "Sua mochila está cheia.");
+    }
+
+    private void MoveToSlot(StashDragPayload payload, int slotPosition)
+    {
+        if (_activeTabIndex == StashTabBar.CurrencyTabIndex)
+        {
+            return;
+        }
+
+        _stash.TryMove(payload.Source, new StashLocation(_activeTabIndex, slotPosition));
+    }
+
+    private void MoveToTab(StashDragPayload payload, int tabIndex)
+    {
+        if (_stash.TryMoveToTab(payload.Source, tabIndex))
+        {
+            return;
+        }
+
+        _statusLabel.Text = payload.Source.TabIndex == tabIndex ? string.Empty : "Essa aba está cheia.";
+    }
+
+    private void BuyTab()
+    {
+        var price = _stash.NextTabPrice;
+        if (_wallet.Gold < price)
+        {
+            _statusLabel.Text = $"Faltam {price - _wallet.Gold:N0} de ouro para a aba nova.";
+            return;
+        }
+
+        if (!_stash.TryBuyTab(_wallet))
+        {
+            _statusLabel.Text = FailureStatus;
+            return;
+        }
+
+        ShowTab(_stash.Tabs.Count - 1);
     }
 
     private void ShowResult(StashTransferResult result, string fullStatus)
@@ -157,11 +228,18 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 
     private void Refresh()
     {
-        for (var slotIndex = 0; slotIndex < _slotButtons.Count; slotIndex++)
+        _tabBar.Display(_activeTabIndex, new HashSet<int>());
+        if (_activeTabIndex == StashTabBar.CurrencyTabIndex || _activeTabIndex >= _stash.Tabs.Count)
         {
-            _slotButtons[slotIndex].Display(_stash.Items.ElementAtOrDefault(slotIndex), _catalog);
+            return;
         }
 
-        _statusLabel.Text = $"Só você vê. Vale para todos os seus personagens.   {_stash.Items.Count}/{AccountStash.Capacity}";
+        foreach (var slotButton in _slotButtons)
+        {
+            slotButton.TabIndex = _activeTabIndex;
+            slotButton.Display(_stash.FindItem(_activeTabIndex, slotButton.SlotPosition), _catalog);
+        }
+
+        _countLabel.Text = $"{_stash.CountItems(_activeTabIndex)}/{_stash.Rules.TabCapacity}";
     }
 }
