@@ -80,6 +80,11 @@ public partial class CharacterStatSheet : VBoxContainer
         _character = character;
         AddThemeConstantOverride("separation", 6);
         _tabs.Initialize(TabTitles, 0);
+        foreach (var tabButton in _tabs.GetChildren().OfType<Button>())
+        {
+            tabButton.AddThemeFontSizeOverride("font_size", 13);
+        }
+
         _tabs.TabSelected += ShowTab;
         AddChild(_tabs);
         foreach (var sections in new[] { BaseSections, OffensiveSections, DefensiveSections })

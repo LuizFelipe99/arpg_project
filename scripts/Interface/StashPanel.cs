@@ -193,6 +193,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
     private HBoxContainer CreateStatusRow()
     {
         _statusLabel.AddThemeFontSizeOverride("font_size", 13);
+        _statusLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _statusLabel.AddThemeColorOverride("font_color", new Color(1f, 0.75f, 0.55f));
         var privacyLabel = new Label { Text = PrivacyText, Modulate = new Color(1f, 1f, 1f, 0.5f) };
         privacyLabel.AddThemeFontSizeOverride("font_size", 11);

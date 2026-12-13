@@ -87,6 +87,7 @@ public partial class InventoryPanel : PanelContainer
     {
         _searchQuery = searchQuery;
         _itemSearch = new ItemSearch(catalog);
+        _hintLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _character = character;
         _catalog = catalog;
         _wallet = wallet;
