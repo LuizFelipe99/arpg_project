@@ -32,6 +32,11 @@ public partial class ActionBar : HBoxContainer
 
         AddPotionSlot(catalog.GetPotion(PotionType.Health), "Q");
         AddPotionSlot(catalog.GetPotion(PotionType.Mana), "E");
+        for (var slotIndex = 0; slotIndex < EffectPotionBelt.SlotCount; slotIndex++)
+        {
+            AddEffectPotionSlot(slotIndex);
+        }
+
         AddSlot("Espaço", () => new ActionSlotState(DashIconPath, _player.DashCooldown.RemainingRatio, true, ""));
         AddSlot("T", () => new ActionSlotState(PortalIconPath, 0f, !_player.IsInTown, ""));
     }
@@ -51,6 +56,44 @@ public partial class ActionBar : HBoxContainer
             var cooldownRatio = _player.PotionCooldowns[potion.Type].RemainingRatio;
             return new ActionSlotState(potion.IconPath, cooldownRatio, potionCount > 0, potionCount.ToString());
         });
+    }
+
+    private void AddEffectPotionSlot(int slotIndex)
+    {
+        AddSlot(
+            EffectPotionInput.KeyNames[slotIndex],
+            () => ReadEffectPotionState(slotIndex),
+            () => DescribeEffectPotion(slotIndex));
+    }
+
+    private ActionSlotState ReadEffectPotionState(int slotIndex)
+    {
+        var belt = _player.Character.EffectPotions;
+        if (belt.FindInSlot(slotIndex) is not { } potion)
+        {
+            return new ActionSlotState(EmptySkillIconPath, 0f, false, "");
+        }
+
+        var activeRatio = belt.GetRemainingSeconds(potion) / potion.Duration;
+        return new ActionSlotState(potion.IconPath, activeRatio, belt.CountUses(potion) > 0, belt.CountCharges(potion).ToString());
+    }
+
+    private string DescribeEffectPotion(int slotIndex)
+    {
+        var belt = _player.Character.EffectPotions;
+        if (belt.FindInSlot(slotIndex) is not { } potion)
+        {
+            return "Espaço de poção de efeito vazio";
+        }
+
+        var rules = belt.Rules;
+        var remainingSeconds = belt.GetRemainingSeconds(potion);
+        var activeLine = remainingSeconds > 0f ? $"\nAtiva: {remainingSeconds:0.0} s" : "";
+        return $"[color=#{potion.ColorHex}]{potion.Name}[/color]\n"
+            + $"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s\n"
+            + $"Cargas: {belt.CountCharges(potion)}/{rules.MaximumCharges} ({belt.CountUses(potion)} usos)"
+            + activeLine
+            + $"\n[color=#8c879c]Cada uso gasta {rules.ChargesPerUse}. Abates dão {rules.ChargesPerKill}, elites {rules.ChargesPerEliteKill}, e cada 10% da vida de um chefe dá {rules.ChargesPerBossTenth}. A fonte enche tudo.[/color]";
     }
 
     private ActionSlot AddSlot(string keyName, Func<ActionSlotState> readState, Func<string>? describe = null)

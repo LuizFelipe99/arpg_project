@@ -41,6 +41,9 @@ public sealed class Character
         Essences = new EssencePouch(save.Essences, catalog);
         Essences.Changed += NotifyChange;
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
+        EffectPotions = new EffectPotionBelt(catalog.EffectPotions, save.EffectPotionSlots, save.EffectPotionCharges, Class);
+        EffectPotions.Changed += NotifyChange;
+        EffectPotions.EffectsChanged += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -60,6 +63,7 @@ public sealed class Character
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
     public EssencePouch Essences { get; }
+    public EffectPotionBelt EffectPotions { get; }
     public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
@@ -97,7 +101,9 @@ public sealed class Character
             Inventory = [.. _inventory],
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),
             Essences = new Dictionary<string, int>(Essences.Counts),
-            AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds]
+            AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
+            EffectPotionSlots = [.. EffectPotions.SlotIds],
+            EffectPotionCharges = new Dictionary<string, int>(EffectPotions.Charges)
         };
     }
 
@@ -391,7 +397,8 @@ public sealed class Character
 
     private CharacterStats CalculateStats()
     {
-        return new CharacterStats(Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes);
+        return new CharacterStats(
+            Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes, EffectPotions.ActiveBonuses);
     }
 
     private void NotifyChange()

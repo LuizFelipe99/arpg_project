@@ -48,7 +48,8 @@ public enum StatType
     HealthPotionHealing,
     ManaPotionHealing,
     HealthPotionCapacity,
-    ManaPotionCapacity
+    ManaPotionCapacity,
+    DamageBoost
 }
 
 public enum LootQuality
