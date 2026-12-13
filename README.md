@@ -25,8 +25,7 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | T | Abrir portal para a cidade do ato |
 | F ou clique | Usar waypoint, portal ou caverna |
 | I | Inventário |
-| C | Personagem |
-| K | Árvores de magia e aprimoramentos |
+| C ou K | Personagem: atributos, status e árvores de magia na mesma janela |
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
 | P | Sala de amigos e troca de itens |
@@ -107,6 +106,8 @@ Para criar outra classe, acrescente linhas em `classes.json`, `items.json`, `ski
 O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomeia o arquivo para `.json.excluido`, então dá para recuperar.
 
 ## Magias
+
+A janela do personagem (C ou K) junta tudo: à esquerda os atributos, com o efeito de cada um ao passar o mouse, e os status em abas **Base**, **Ofensivo** e **Defensivo**; à direita as duas árvores de magia da classe. O botão **+** ao lado de uma magia abre os aprimoramentos, e **Voltar** retorna à janela. A janela fica em `CharacterWindow`, montada a partir de `CharacterAttributeList`, `CharacterStatSheet` e `SkillTreeBoard`.
 
 `data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
 

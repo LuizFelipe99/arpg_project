@@ -35,9 +35,8 @@ public partial class Hud : CanvasLayer
     [Export] private RoomPanel _roomPanel = null!;
     [Export] private GameMenu _gameMenu = null!;
     [Export] private ItemTooltip _itemTooltip = null!;
-    [Export] private CharacterPanel _characterPanel = null!;
+    [Export] private CharacterWindow _characterWindow = null!;
     [Export] private WorldMapPanel _worldMapPanel = null!;
-    [Export] private SkillTreePanel _skillTreePanel = null!;
     [Export] private AugmentPanel _augmentPanel = null!;
     [Export] private SkillTooltip _skillTooltip = null!;
     [Export] private Label _pointsHintLabel = null!;
@@ -73,23 +72,21 @@ public partial class Hud : CanvasLayer
             services.Wallet,
             [_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _roomPanel],
             _itemTooltip);
-        _characterPanel.Initialize(player.Character, catalog);
-        _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
         _worldMapPanel.Initialize(player.Character, catalog);
         _worldMapPanel.DestinationSelected += SelectDestination;
         _worldMapPanel.DifficultySelected += difficulty => DifficultySelected?.Invoke(difficulty);
-        InitializeSkillWindows(player.Character, catalog);
+        InitializeCharacterWindows(player.Character, catalog);
         _minimap.Initialize(player, horde);
         _areaMap.Initialize(player, horde);
         _bossBar.Initialize(horde);
         _windowsByAction = new Dictionary<string, Control>
         {
             ["toggle_inventory"] = _inventoryPanel,
-            ["toggle_character"] = _characterPanel,
-            ["toggle_skills"] = _skillTreePanel,
+            ["toggle_character"] = _characterWindow,
+            ["toggle_skills"] = _characterWindow,
             ["toggle_room"] = _roomPanel,
             ["toggle_map"] = _worldMapPanel,
             ["toggle_area_map"] = _areaMap
@@ -262,23 +259,24 @@ public partial class Hud : CanvasLayer
         _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible;
     }
 
-    private void InitializeSkillWindows(Character character, GameCatalog catalog)
+    private void InitializeCharacterWindows(Character character, GameCatalog catalog)
     {
-        _skillTreePanel.Initialize(character, catalog, _skillTooltip);
+        _characterWindow.Initialize(character, catalog, _skillTooltip);
+        _characterWindow.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _augmentPanel.Initialize(character, catalog, _skillTooltip);
-        _skillTreePanel.AugmentsRequested += skill =>
+        _characterWindow.AugmentsRequested += skill =>
         {
-            _skillTreePanel.Visible = false;
+            _characterWindow.Visible = false;
             _augmentPanel.Open(skill);
         };
-        _skillTreePanel.VisibilityChanged += () => _augmentPanel.Visible &= !_skillTreePanel.Visible;
-        _augmentPanel.BackRequested += () => _skillTreePanel.Visible = true;
+        _characterWindow.VisibilityChanged += () => _augmentPanel.Visible &= !_characterWindow.Visible;
+        _augmentPanel.BackRequested += () => _characterWindow.Visible = true;
     }
 
     private void OpenCounter(Control counter)
     {
         CloseCounters();
-        _characterPanel.Visible = false;
+        _characterWindow.Visible = false;
         _roomPanel.Visible = false;
         counter.Visible = true;
         _inventoryPanel.Visible = true;
@@ -292,7 +290,7 @@ public partial class Hud : CanvasLayer
         }
 
         CloseCounters();
-        _characterPanel.Visible = false;
+        _characterWindow.Visible = false;
         _inventoryPanel.Visible = true;
     }
 
