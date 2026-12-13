@@ -29,6 +29,7 @@ public partial class EnemyHorde : Node2D
     private FlowField _flowField = null!;
     private List<Vector2I> _lastTargetCells = [];
     private int _lastNetworkId;
+    private float _groupHealthMultiplier = 1f;
 
     public event Action<Enemy, DamageHit>? EnemyDamaged;
     public event Action<Enemy, DamageHit>? EnemyDied;
@@ -36,6 +37,8 @@ public partial class EnemyHorde : Node2D
     public event Action<Enemy, StatusApplication>? EnemyStatusReported;
     public event Action<Enemy, Vector2, float>? EnemyDragReported;
     public event Action<Enemy, Vector2>? EnemyShot;
+    public event Action<string>? BossAnnounced;
+    public event Action<Enemy>? MinionSummoned;
 
     public IReadOnlyList<Enemy> Enemies => _enemies;
     public Boss? Boss => _enemies.OfType<Boss>().FirstOrDefault();
@@ -77,6 +80,15 @@ public partial class EnemyHorde : Node2D
     public Enemy? FindByNetworkId(int networkId)
     {
         return _enemies.FirstOrDefault(enemy => enemy.NetworkId == networkId);
+    }
+
+    public void ScaleHealthForGroup(float multiplier)
+    {
+        _groupHealthMultiplier = multiplier;
+        foreach (var enemy in _enemies)
+        {
+            enemy.ScaleHealthForGroup(multiplier);
+        }
     }
 
     public Enemy SpawnReplica(EnemySpawn spawn, int networkId)
@@ -138,7 +150,13 @@ public partial class EnemyHorde : Node2D
 
     public Boss SpawnBoss(EnemySpawn spawn)
     {
-        return Add(_bossScene.Instantiate<Boss>(), spawn);
+        var boss = Add(_bossScene.Instantiate<Boss>(), spawn);
+        boss.FindTargetsNear = reach => _targets
+            .Where(target => target.CanBeTargeted && target.GlobalPosition.DistanceTo(boss.GlobalPosition) <= reach)
+            .ToList();
+        boss.Announced += message => BossAnnounced?.Invoke(message);
+        boss.MinionSummoned += minion => MinionSummoned?.Invoke(minion);
+        return boss;
     }
 
     public TrainingDummy SpawnTrainingDummy(EnemySpawn spawn)
@@ -188,6 +206,7 @@ public partial class EnemyHorde : Node2D
     private TEnemy Add<TEnemy>(TEnemy enemy, EnemySpawn spawn) where TEnemy : Enemy
     {
         enemy.Initialize(spawn);
+        enemy.ScaleHealthForGroup(_groupHealthMultiplier);
         enemy.NetworkId = ++_lastNetworkId;
         enemy.Damaged += HandleEnemyDamaged;
         enemy.Died += HandleEnemyDeath;

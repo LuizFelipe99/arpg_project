@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
+using ArpgBase.Online;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using ArpgBase.World;
@@ -36,6 +37,7 @@ public sealed class GameCatalog
     }
 
     public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
+    public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
     public IReadOnlyList<ItemDefinition> Items { get; } = LoadTable<ItemDefinition>("items");
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");

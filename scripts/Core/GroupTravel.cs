@@ -24,6 +24,8 @@ public sealed class GroupTravel(
     private bool IsInExpedition => _expeditionZone is not null && navigator.CurrentZone == _expeditionZone;
     private bool IsExpeditionSuspended => _expeditionZone is not null && navigator.ZoneBehindPortal == _expeditionZone;
 
+    public bool IsInGroupMap => IsInSharedMap(navigator.CurrentZone);
+
     public void Initialize()
     {
         Expedition.Initialize(room, LocateLeader);
@@ -125,9 +127,10 @@ public sealed class GroupTravel(
 
     private HordeRole DescribeHordeRole(Zone zone)
     {
-        var isSharedHunt = zone.Definition.Kind == ZoneKind.Hunt && IsInExpedition && room.IsOpen;
-        return isSharedHunt ? HordeRole.Shared : HordeRole.Local;
+        return IsInSharedMap(zone) ? HordeRole.Shared : HordeRole.Local;
     }
+
+    private bool IsInSharedMap(Zone zone) => !zone.Definition.IsTown && IsInExpedition && room.IsOpen;
 
     private void HandleExpeditionStarted(Expedition expedition, int previousId, Vector2 leaderPosition)
     {

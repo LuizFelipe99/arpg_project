@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
 
@@ -14,7 +13,7 @@ public sealed class MeteorAction(int phase) : IBossAction
     private int _remainingVolleys = 1 + phase;
     private float _timeUntilVolley;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         _timeUntilVolley -= elapsedSeconds;
         if (_timeUntilVolley > 0f)
@@ -33,7 +32,7 @@ public sealed class MeteorAction(int phase) : IBossAction
         return false;
     }
 
-    private static void LaunchVolley(Boss boss, Player target)
+    private static void LaunchVolley(Boss boss, IEnemyTarget target)
     {
         var traits = boss.Traits;
         boss.Hazards.Add(new BlastHazard(

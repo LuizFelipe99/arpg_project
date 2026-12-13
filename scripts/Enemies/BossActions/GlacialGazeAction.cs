@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 
 namespace ArpgBase.Enemies.BossActions;
 
@@ -10,7 +9,7 @@ public sealed class GlacialGazeAction : IBossAction
 
     private float _elapsedSeconds;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         if (_elapsedSeconds == 0f)
         {

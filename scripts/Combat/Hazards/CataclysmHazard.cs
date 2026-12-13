@@ -35,4 +35,6 @@ public sealed class CataclysmHazard(
             field.DrawArc(safePosition, safeRadius, 0f, Mathf.Tau, 48, HazardField.SafeColor, 5f);
         }
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.Cataclysm, [.. safePositions], safeRadius, delay, damage);
 }

@@ -15,6 +15,8 @@ public partial class HazardField : Node2D
 
     [Export] private CombatEffects _effects = null!;
 
+    public event Action<IHazard>? Added;
+
     public CombatEffects Effects => _effects;
     public ZoneLayout Layout { get; private set; } = null!;
 
@@ -38,6 +40,7 @@ public partial class HazardField : Node2D
     public void Add(IHazard hazard)
     {
         _hazards.Add(hazard);
+        Added?.Invoke(hazard);
     }
 
     public bool HitPlayers(float damage, float slow, Func<Player, bool> isHit)
@@ -49,6 +52,14 @@ public partial class HazardField : Node2D
         }
 
         return hitPlayers.Count > 0;
+    }
+
+    public void PullPlayers(Func<Player, Vector2> velocityOf)
+    {
+        foreach (var player in _players.Where(player => player.IsAlive))
+        {
+            player.Pull(velocityOf(player));
+        }
     }
 
     public override void _PhysicsProcess(double delta)

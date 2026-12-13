@@ -27,6 +27,9 @@ public partial class Boss : Enemy
     private int _rotationIndex;
 
     public event Action<string>? Announced;
+    public event Action<Enemy>? MinionSummoned;
+
+    public Func<float, IEnumerable<IEnemyTarget>> FindTargetsNear { get; set; } = _ => [];
 
     public BossDefinition Traits { get; private set; } = null!;
     public HazardField Hazards { get; private set; } = null!;
@@ -62,22 +65,17 @@ public partial class Boss : Enemy
 
     public override void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
-        if (target is not Player player)
-        {
-            return;
-        }
-
         _currentAction ??= SelectNextAction();
-        if (_currentAction.Advance(this, player, elapsedSeconds))
+        if (_currentAction.Advance(this, target, elapsedSeconds))
         {
             _currentAction = null;
         }
 
-        UpdateAppearance(player, elapsedSeconds);
+        UpdateAppearance(target, elapsedSeconds);
         QueueRedraw();
     }
 
-    public void Chase(Player target, float elapsedSeconds)
+    public void Chase(IEnemyTarget target, float elapsedSeconds)
     {
         var pursuitDirection = GlobalPosition.DirectionTo(target.GlobalPosition);
         Pursue(target, new EnemySteering(pursuitDirection, Vector2.Zero, true), elapsedSeconds);
@@ -97,10 +95,33 @@ public partial class Boss : Enemy
 
     public List<Enemy> SummonMinions()
     {
-        return Layout.CrystalCells
+        var minions = Layout.CrystalCells
             .Take(Traits.MinionCount)
             .Select(cell => _spawnMinion(ZoneLayout.ToPosition(cell)))
             .ToList();
+        minions.ForEach(minion => MinionSummoned?.Invoke(minion));
+        return minions;
+    }
+
+    public void ResetFight()
+    {
+        RestoreHealth();
+        Phase = 1;
+        _rotationIndex = 0;
+        _plannedActions.Clear();
+        _currentAction = null;
+        IsShielded = false;
+        IsVulnerable = false;
+        IsAwake = false;
+        GlobalPosition = Layout.Bounds.GetCenter();
+    }
+
+    public void MirrorFight(int phase, bool isShielded, bool isVulnerable)
+    {
+        Phase = Math.Clamp(phase, 1, FinalPhase);
+        IsShielded = isShielded;
+        IsVulnerable = isVulnerable;
+        QueueRedraw();
     }
 
     public void Announce(string message)

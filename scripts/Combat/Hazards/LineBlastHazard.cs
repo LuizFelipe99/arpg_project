@@ -43,4 +43,6 @@ public sealed class LineBlastHazard(
         field.DrawLine(origin, destination, new Color(HazardField.WarningColor, 0.18f), width);
         field.DrawLine(origin, destination, new Color(HazardField.WarningColor, 0.32f), width * progress);
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.LineBlast, [origin, destination], width, delay, damage) with { Tint = strikeColor };
 }

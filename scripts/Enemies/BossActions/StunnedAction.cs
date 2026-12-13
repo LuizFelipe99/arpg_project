@@ -1,4 +1,3 @@
-using ArpgBase.Players;
 
 namespace ArpgBase.Enemies.BossActions;
 
@@ -6,7 +5,7 @@ public sealed class StunnedAction(float seconds, bool isVulnerable) : IBossActio
 {
     private float _remainingSeconds = seconds;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         _remainingSeconds -= elapsedSeconds;
         boss.IsVulnerable = isVulnerable && _remainingSeconds > 0f;
