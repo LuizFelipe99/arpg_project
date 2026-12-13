@@ -3,13 +3,13 @@
     "id": "essences",
     "name": "Essências",
     "columns": 6,
-    "rows": 2
+    "rows": 1
   },
   {
     "id": "gems",
     "name": "Gemas",
-    "columns": 6,
-    "rows": 2
+    "columns": 10,
+    "rows": 4
   },
   {
     "id": "others",

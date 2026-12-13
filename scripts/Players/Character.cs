@@ -452,6 +452,53 @@ public sealed class Character
         return true;
     }
 
+    public bool TrySocketGem(ItemInstance originalItem, ItemInstance socketedItem, string gemId)
+    {
+        var inventoryIndex = _inventory.IndexOf(originalItem);
+        if (inventoryIndex < 0 || !Gems.TryRemove(gemId, 1))
+        {
+            return false;
+        }
+
+        _inventory[inventoryIndex] = socketedItem;
+        NotifyChange();
+        return true;
+    }
+
+    public bool TryUnsocketGems(ItemInstance originalItem, ItemInstance emptiedItem)
+    {
+        var inventoryIndex = _inventory.IndexOf(originalItem);
+        var gemCounts = originalItem.SocketedGems.GroupBy(gem => gem.GemId).ToList();
+        if (inventoryIndex < 0 || gemCounts.Any(group => Gems.CountRoom(group.Key) < group.Count()))
+        {
+            return false;
+        }
+
+        gemCounts.ForEach(group => Gems.TryAdd(group.Key, group.Count()));
+        _inventory[inventoryIndex] = emptiedItem;
+        NotifyChange();
+        return true;
+    }
+
+    public int ReturnGems(IEnumerable<ItemInstance> consumedItems)
+    {
+        return consumedItems
+            .SelectMany(item => item.SocketedGems)
+            .Count(gem => Gems.TryAdd(gem.GemId, 1));
+    }
+
+    public bool TryUpgradeGem(string gemId, string upgradedGemId, int requiredCount)
+    {
+        if (Gems.Count(gemId) < requiredCount || Gems.CountRoom(upgradedGemId) < 1)
+        {
+            return false;
+        }
+
+        Gems.TryRemove(gemId, requiredCount);
+        Gems.TryAdd(upgradedGemId, 1);
+        return true;
+    }
+
     public CurrencyPouch FindCurrencyPouch(string currencyId) => Gems.Accepts(currencyId) ? Gems : Essences;
 
     public bool TryApplyStashTransfer(CurrencyTransfer transfer)

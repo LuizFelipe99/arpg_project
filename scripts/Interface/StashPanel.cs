@@ -6,7 +6,7 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceiver
+public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceiver, IGemReceiver
 {
     private const string FailureStatus = "Não foi possível salvar o baú. O item ficou onde estava.";
     private const string PrivacyText = "Só você vê. Vale para todos os seus personagens.";
@@ -91,10 +91,18 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         ShowResult(_stash.DepositByAffinity(item, _character, _lastItemTabIndex), "A aba de destino está cheia.");
     }
 
+    public string GemHint => "Clique: guardar todas as gemas no baú";
+
+    public void ReceiveAllGems()
+    {
+        ShowTab(StashTabBar.CurrencyTabIndex);
+        _currencyView.DepositAllGems();
+    }
+
     public void ReceiveEssence(EssenceDefinition essence, bool isMovingAll)
     {
         ShowTab(StashTabBar.CurrencyTabIndex);
-        _currencyView.Deposit(essence, isMovingAll);
+        _currencyView.Deposit(essence.Id, isMovingAll);
     }
 
     private void BuildContent(ItemTooltip tooltip)

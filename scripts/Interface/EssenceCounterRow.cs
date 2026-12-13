@@ -16,9 +16,13 @@ public partial class EssenceCounterRow : HBoxContainer
     public void Initialize(string title, IReadOnlyList<EssenceDefinition> essences)
     {
         AddThemeConstantOverride("separation", 6);
-        var titleLabel = new Label { Text = title, Modulate = new Color(1f, 1f, 1f, 0.7f) };
-        titleLabel.AddThemeFontSizeOverride("font_size", 13);
-        AddChild(titleLabel);
+        if (title.Length > 0)
+        {
+            var titleLabel = new Label { Text = title, Modulate = new Color(1f, 1f, 1f, 0.7f) };
+            titleLabel.AddThemeFontSizeOverride("font_size", 13);
+            AddChild(titleLabel);
+        }
+
         foreach (var essence in essences)
         {
             AddChild(CreateCounterButton(essence));
@@ -45,7 +49,7 @@ public partial class EssenceCounterRow : HBoxContainer
             FocusMode = FocusModeEnum.None,
             Flat = true,
             TextureFilter = TextureFilterEnum.LinearWithMipmaps,
-            CustomMinimumSize = new Vector2(64f, 30f)
+            CustomMinimumSize = new Vector2(54f, 30f)
         };
         counterButton.AddThemeConstantOverride("icon_max_width", IconWidth);
         counterButton.AddThemeFontSizeOverride("font_size", 14);

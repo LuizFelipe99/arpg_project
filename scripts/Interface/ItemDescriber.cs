@@ -51,9 +51,9 @@ public sealed class ItemDescriber(GameCatalog catalog)
         }
 
         var gemLines = item.SocketedGems.Select(gem => catalog.FindGem(gem.GemId) is { } definition
-            ? $"[color=#{definition.ColorHex}]◆ {definition.Name}:[/color] {StatFormatter.Describe(gem.Roll)}"
-            : $"◆ {StatFormatter.Describe(gem.Roll)}");
-        var emptyLines = Enumerable.Repeat($"[color=#{MutedColorHex}]◇ encaixe vazio[/color]", item.FreeSocketCount);
+            ? $"[color=#{definition.ColorHex}]Gema {definition.Name}:[/color] {StatFormatter.Describe(gem.Roll)}"
+            : $"Gema: {StatFormatter.Describe(gem.Roll)}");
+        var emptyLines = Enumerable.Repeat($"[color=#{MutedColorHex}]Encaixe vazio[/color]", item.FreeSocketCount);
         var sealedLine = item.IsSealed ? $"\n[color=#{MutedColorHex}]Selado: já trocou um encaixe por um bônus[/color]" : string.Empty;
         var socketLines = gemLines.Concat(emptyLines).ToList();
         var socketPart = socketLines.Count == 0 ? string.Empty : $"\n\n{string.Join("\n", socketLines)}";
