@@ -19,9 +19,9 @@ public sealed class ChargeAction : IBossAction
     private Vector2 _direction;
     private float _elapsedSeconds;
     private bool _hasAimed;
-    private bool _hasHitPlayer;
+    private readonly HashSet<IEnemyTarget> _struckTargets = [];
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         if (!_hasAimed)
         {
@@ -35,7 +35,7 @@ public sealed class ChargeAction : IBossAction
         }
 
         var collision = boss.Move(_direction * boss.Traits.ChargeSpeed);
-        TryHitPlayer(boss, target);
+        StrikeTargetsInReach(boss);
         if (collision is null)
         {
             return _elapsedSeconds >= WindupSeconds + MaximumChargeSeconds;
@@ -45,7 +45,7 @@ public sealed class ChargeAction : IBossAction
         return true;
     }
 
-    private void Aim(Boss boss, Player target)
+    private void Aim(Boss boss, IEnemyTarget target)
     {
         _hasAimed = true;
         _direction = boss.GlobalPosition.DirectionTo(target.GlobalPosition);
@@ -64,15 +64,12 @@ public sealed class ChargeAction : IBossAction
         boss.Hazards.Add(new ChargePathHazard(boss.GlobalPosition, destination, PathWidth, WindupSeconds));
     }
 
-    private void TryHitPlayer(Boss boss, Player target)
+    private void StrikeTargetsInReach(Boss boss)
     {
-        if (_hasHitPlayer || boss.GlobalPosition.DistanceTo(target.GlobalPosition) > HitRadius)
+        foreach (var target in boss.FindTargetsNear(HitRadius).Where(_struckTargets.Add))
         {
-            return;
+            target.TakeDamage(boss.Traits.LineDamage);
         }
-
-        _hasHitPlayer = true;
-        target.TakeDamage(boss.Traits.LineDamage);
     }
 
     private static void Crash(Boss boss, KinematicCollision2D collision)

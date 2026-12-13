@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using ArpgBase.World;
 
 namespace ArpgBase.Enemies.BossActions;
@@ -15,7 +14,7 @@ public sealed class BlizzardAction : IBossAction
     private float _elapsedSeconds;
     private float _timeUntilRing = RingInterval * 1.5f;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         if (_elapsedSeconds == 0f)
         {

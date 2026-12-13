@@ -57,4 +57,6 @@ public sealed class GlacialGazeHazard : IHazard
             field.DrawRect(new Rect2(cell * ZoneLayout.CellSize, Vector2.One * ZoneLayout.CellSize), color);
         }
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.GlacialGaze, [_origin], _delay, _damage);
 }

@@ -25,4 +25,6 @@ public sealed class OrbHazard(Vector2 origin, Vector2 velocity, float damage, fl
         field.DrawCircle(_position, OrbRadius, color);
         field.DrawCircle(_position, OrbRadius * 0.5f, color.Lightened(0.7f));
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.Orb, [_position, velocity], damage, slow) with { Tint = color };
 }

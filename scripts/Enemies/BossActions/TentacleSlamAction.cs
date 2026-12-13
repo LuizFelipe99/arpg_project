@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Enemies.BossActions;
@@ -13,7 +12,7 @@ public sealed class TentacleSlamAction(int phase) : IBossAction
     private int _launchedVolleys;
     private float _timeUntilVolley;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         _timeUntilVolley -= elapsedSeconds;
         if (_timeUntilVolley > 0f)

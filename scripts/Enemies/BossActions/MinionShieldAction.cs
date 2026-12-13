@@ -1,4 +1,3 @@
-using ArpgBase.Players;
 
 namespace ArpgBase.Enemies.BossActions;
 
@@ -16,7 +15,7 @@ public sealed class MinionShieldAction : IBossAction
     private float _timeUntilRing = RingInterval;
     private int _launchedRings;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         boss.IsShielded = true;
         if (_minions is null)

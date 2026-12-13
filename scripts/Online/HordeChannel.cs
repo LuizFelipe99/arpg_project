@@ -31,8 +31,9 @@ public partial class HordeChannel : Node
     private int OwnId => Multiplayer.GetUniqueId();
     private bool IsInSharedMap => _role == HordeRole.Shared && _room.IsOpen;
     private bool IsAuthorityKnown => _authority.ExpeditionId == _expeditionId && _authority.AuthorityId != 0;
-    private bool IsLeading => IsInSharedMap && _authority.AuthorityId == OwnId && !_isAwaitingRoster;
-    private bool IsMirroring => IsInSharedMap && IsAuthorityKnown && _authority.AuthorityId != OwnId;
+    public bool IsLeading => IsInSharedMap && _authority.AuthorityId == OwnId && !_isAwaitingRoster;
+    public bool IsMirroring => IsInSharedMap && IsAuthorityKnown && _authority.AuthorityId != OwnId;
+    public int AuthorityId => _authority.AuthorityId;
     private bool IsFromAuthority => IsAuthorityKnown && SenderId == _authority.AuthorityId;
     private bool IsFromRosterSource => SenderId == _rosterSourceId || IsFromAuthority;
 
@@ -47,10 +48,14 @@ public partial class HordeChannel : Node
         Presence.RemotePlayerArrived += TrackRemotePlayer;
         Presence.RemotePlayerDeparted += (_, remotePlayer) => horde.UnregisterTarget(remotePlayer);
         Presence.MemberPlacesChanged += ElectAuthority;
+        Presence.MemberPlacesChanged += ScaleHealthForGroup;
+        Presence.RemotePlayerArrived += (_, _) => ScaleHealthForGroup();
+        Presence.RemotePlayerDeparted += (_, _) => ScaleHealthForGroup();
         room.MemberJoined += AnnounceAuthorityTo;
         room.Closing += TakeOverHorde;
         horde.EnemyDied += ReportDeath;
         horde.EnemyShot += ReportShot;
+        horde.MinionSummoned += ReportMinion;
         horde.EnemyHitReported += ReportAllyHit;
         horde.EnemyStatusReported += ReportAllyStatus;
         horde.EnemyDragReported += ReportAllyDrag;
@@ -67,6 +72,7 @@ public partial class HordeChannel : Node
             _horde.ClaimAuthority();
             RefreshRemoteTargets();
             ElectAuthority();
+            ScaleHealthForGroup();
             return;
         }
 
@@ -80,6 +86,7 @@ public partial class HordeChannel : Node
 
         RefreshRemoteTargets();
         ElectAuthority();
+        ScaleHealthForGroup();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -158,6 +165,7 @@ public partial class HordeChannel : Node
         }
 
         var replica = _horde.FindByNetworkId(networkId)
+            ?? AdoptLocalBoss(networkId, definitionId)
             ?? CreateReplica(networkId, definitionId, level, isElite, position);
         if (replica is null)
         {
@@ -485,26 +493,55 @@ public partial class HordeChannel : Node
         _navigator.DismissSuspendedEnemy(enemy);
     }
 
+    private Enemy? AdoptLocalBoss(int networkId, string definitionId)
+    {
+        if (_horde.Boss is not { IsReplica: true } boss || boss.Definition.Id != definitionId)
+        {
+            return null;
+        }
+
+        boss.NetworkId = networkId;
+        return boss;
+    }
+
+    private void ReportMinion(Enemy minion)
+    {
+        if (!IsLeading)
+        {
+            return;
+        }
+
+        foreach (var memberId in Presence.NearbyPlayers.Keys)
+        {
+            SendReplica(memberId, minion);
+        }
+    }
+
     private void SendRoster(int memberId, IEnumerable<Enemy> enemies)
     {
         var aliveEnemies = enemies.Where(enemy => enemy.IsAlive).ToList();
         foreach (var enemy in aliveEnemies)
         {
-            RpcId(
-                memberId,
-                MethodName.ReceiveReplica,
-                _expeditionId,
-                enemy.NetworkId,
-                enemy.Definition.Id,
-                enemy.Level,
-                enemy.IsElite,
-                enemy.GlobalPosition,
-                enemy.Health,
-                enemy.AttackCount);
+            SendReplica(memberId, enemy);
         }
 
         var aliveNetworkIds = aliveEnemies.Select(enemy => enemy.NetworkId).ToArray();
         RpcId(memberId, MethodName.ReceiveRosterEnd, _expeditionId, aliveNetworkIds);
+    }
+
+    private void SendReplica(int memberId, Enemy enemy)
+    {
+        RpcId(
+            memberId,
+            MethodName.ReceiveReplica,
+            _expeditionId,
+            enemy.NetworkId,
+            enemy.Definition.Id,
+            enemy.Level,
+            enemy.IsElite,
+            enemy.GlobalPosition,
+            enemy.Health,
+            enemy.AttackCount);
     }
 
     private void TrackRemotePlayer(int memberId, RemotePlayer remotePlayer)
@@ -610,6 +647,12 @@ public partial class HordeChannel : Node
         }
 
         RpcId(_authority.AuthorityId, MethodName.ReceiveAllyDrag, enemy.NetworkId, destination, speed);
+    }
+
+    private void ScaleHealthForGroup()
+    {
+        var playerCount = IsInSharedMap ? 1 + Presence.NearbyPlayers.Count : 1;
+        _horde.ScaleHealthForGroup(_catalog.Group.CalculateHealthMultiplier(playerCount));
     }
 
     private void TakeOverHorde()

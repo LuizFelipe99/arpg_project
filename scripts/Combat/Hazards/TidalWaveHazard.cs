@@ -54,4 +54,6 @@ public sealed class TidalWaveHazard(Rect2 bounds, bool isMovingRight, float gapC
             field.DrawCircle(new Vector2(foamPosition, foamHeight), 11f, FoamColor);
         }
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.TidalWave, [bounds.Position, bounds.Size], gapCenter, damage) with { Flag = isMovingRight };
 }

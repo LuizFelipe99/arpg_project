@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Enemies.BossActions;
@@ -14,7 +13,7 @@ public sealed class TidalWaveAction(int waveCount) : IBossAction
     private int _launchedWaves;
     private float _timeUntilWave;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         if (_launchedWaves == 0)
         {

@@ -27,4 +27,6 @@ public sealed class BlastHazard(Vector2 position, float radius, float delay, flo
         field.DrawCircle(position, radius * progress, new Color(HazardField.WarningColor, 0.3f));
         field.DrawArc(position, radius, 0f, Mathf.Tau, 40, new Color(HazardField.WarningColor, 0.95f), 3f);
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.Blast, [position], radius, delay, damage);
 }
