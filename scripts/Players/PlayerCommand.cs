@@ -7,11 +7,9 @@ public readonly record struct PlayerCommand(
     Vector2 AimPosition,
     bool IsAttacking,
     bool IsDashRequested,
-    bool IsHealthPotionRequested,
-    bool IsManaPotionRequested,
     bool IsPortalRequested,
     IReadOnlyList<int> RequestedSkillSlots,
-    IReadOnlyList<int>? RequestedEffectPotionSlots = null);
+    IReadOnlyList<int> RequestedPotionSlots);
 
 public interface IPlayerCommandSource
 {

@@ -198,8 +198,8 @@ public partial class CombatDirector : Node2D
             return;
         }
 
-        var rules = character.EffectPotions.Rules;
-        character.EffectPotions.AddCharges(enemy.IsElite ? rules.ChargesPerEliteKill : rules.ChargesPerKill);
+        var rules = character.PotionBelt.Rules;
+        character.PotionBelt.AddCharges(enemy.IsElite ? rules.ChargesPerEliteKill : rules.ChargesPerKill);
     }
 
     private void ShowPlayerDamage(Player player)

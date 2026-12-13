@@ -9,8 +9,7 @@ public sealed class LocalPlayerInput : IPlayerCommandSource
     {
         if (player.GetViewport().GuiGetFocusOwner() is LineEdit)
         {
-            return new PlayerCommand(
-                Vector2.Zero, player.GetGlobalMousePosition(), false, false, false, false, false, []);
+            return new PlayerCommand(Vector2.Zero, player.GetGlobalMousePosition(), false, false, false, [], []);
         }
 
         var isPointerOverInterface = player.GetViewport().GuiGetHoveredControl() is not null;
@@ -19,17 +18,15 @@ public sealed class LocalPlayerInput : IPlayerCommandSource
             player.GetGlobalMousePosition(),
             !isPointerOverInterface && Input.IsActionPressed("attack"),
             Input.IsActionJustPressed("dash"),
-            Input.IsActionJustPressed("use_health_potion"),
-            Input.IsActionJustPressed("use_mana_potion"),
             Input.IsActionJustPressed("open_portal"),
             isPointerOverInterface ? [] : ReadRequestedSkillSlots(),
-            ReadRequestedEffectPotionSlots());
+            ReadRequestedPotionSlots());
     }
 
-    private static List<int> ReadRequestedEffectPotionSlots()
+    private static List<int> ReadRequestedPotionSlots()
     {
-        return Enumerable.Range(0, EffectPotionBelt.SlotCount)
-            .Where(slotIndex => Input.IsActionJustPressed(EffectPotionInput.Actions[slotIndex]))
+        return Enumerable.Range(0, PotionBelt.SlotCount)
+            .Where(slotIndex => Input.IsActionJustPressed(PotionInput.Actions[slotIndex]))
             .ToList();
     }
 

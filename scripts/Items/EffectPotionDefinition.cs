@@ -6,6 +6,7 @@ public sealed record EffectPotionDefinition(
     StatType Stat,
     float Bonus,
     float Duration,
+    long Price,
     string ColorHex,
     string IconPath);
 

@@ -79,7 +79,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), character.Look);
         AddOverheadBars();
         character.Changed += () => _appearance.Wear(character.Look);
-        character.EffectPotions.EffectsChanged += QueueRedraw;
+        character.PotionBelt.EffectsChanged += QueueRedraw;
         foreach (var skill in catalog.Skills)
         {
             _skillCooldowns[skill.Id] = new Cooldown();
@@ -131,7 +131,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var aimDirection = ToGlobal(HandPosition).DirectionTo(command.AimPosition);
         _aimAngle = aimDirection.Angle();
         AdvanceTimers(elapsedSeconds);
-        Character.EffectPotions.Advance(elapsedSeconds);
+        Character.PotionBelt.Advance(elapsedSeconds);
         Vitals.Regenerate(elapsedSeconds);
         UpdateMovement(command, elapsedSeconds);
         UsePotions(command);
@@ -144,7 +144,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     {
         DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
         DrawCircle(Vector2.Zero, 20f, new Color(0f, 0f, 0f, 0.4f));
-        foreach (var potion in Character.EffectPotions.ActivePotions)
+        foreach (var potion in Character.PotionBelt.ActivePotions)
         {
             DrawArc(Vector2.Zero, 26f, 0f, Mathf.Tau, 40, new Color(Color.FromHtml(potion.ColorHex), EffectGlowAlpha), 3f);
         }
@@ -179,7 +179,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         }
 
         Visible = false;
-        Character.EffectPotions.EndEffects();
+        Character.PotionBelt.EndEffects();
         Died?.Invoke(this);
     }
 
@@ -297,37 +297,44 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     private void UsePotions(PlayerCommand command)
     {
-        if (command.IsHealthPotionRequested)
+        foreach (var slotIndex in command.RequestedPotionSlots)
         {
-            DrinkPotion(PotionType.Health, Vitals.IsHealthFull, Character.Stats.MaximumHealth, Vitals.Heal);
-        }
-
-        if (command.IsManaPotionRequested)
-        {
-            DrinkPotion(PotionType.Mana, Vitals.IsManaFull, Character.Stats.MaximumMana, Vitals.RestoreMana);
-        }
-
-        foreach (var slotIndex in command.RequestedEffectPotionSlots ?? [])
-        {
-            DrinkEffectPotion(slotIndex);
+            DrinkFromSlot(slotIndex);
         }
     }
 
-    private void DrinkEffectPotion(int slotIndex)
+    private void DrinkFromSlot(int slotIndex)
     {
-        var belt = Character.EffectPotions;
+        var belt = Character.PotionBelt;
+        if (belt.FindBasicInSlot(slotIndex) is { } basicType)
+        {
+            DrinkBasicPotion(basicType);
+            return;
+        }
+
         if (belt.FindInSlot(slotIndex) is not { } potion)
         {
             return;
         }
 
-        if (!belt.TryDrink(slotIndex))
+        if (!belt.TryDrink(potion))
         {
             RaiseMessage($"{potion.Name}: faltam cargas");
             return;
         }
 
         MessageRaised?.Invoke(potion.Name);
+    }
+
+    private void DrinkBasicPotion(PotionType type)
+    {
+        if (type == PotionType.Health)
+        {
+            DrinkPotion(PotionType.Health, Vitals.IsHealthFull, Character.Stats.MaximumHealth, Vitals.Heal);
+            return;
+        }
+
+        DrinkPotion(PotionType.Mana, Vitals.IsManaFull, Character.Stats.MaximumMana, Vitals.RestoreMana);
     }
 
     private void DrinkPotion(PotionType type, bool isResourceFull, float maximumResource, Action<float> restore)

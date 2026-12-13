@@ -2,7 +2,7 @@ using ArpgBase.Enemies;
 
 namespace ArpgBase.Players;
 
-public sealed class BossChargeTracker(EffectPotionBelt belt)
+public sealed class BossChargeTracker(PotionBelt belt)
 {
     private const int TenthsPerFight = 10;
 

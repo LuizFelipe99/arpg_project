@@ -137,6 +137,31 @@ public sealed class Merchant(
         return MerchantResult.Completed;
     }
 
+    public bool OwnsEffectPotion(EffectPotionDefinition potion) => character.PotionBelt.Owns(potion);
+
+    public MerchantResult BuyEffectPotion(EffectPotionDefinition potion)
+    {
+        if (OwnsEffectPotion(potion))
+        {
+            return MerchantResult.Failed;
+        }
+
+        if (wallet.Gold < potion.Price)
+        {
+            return MerchantResult.NotEnoughGold;
+        }
+
+        if (!wallet.TryExchange(-potion.Price))
+        {
+            return MerchantResult.Failed;
+        }
+
+        character.PotionBelt.Unlock(potion);
+        saveCharacter();
+        Changed?.Invoke();
+        return MerchantResult.Completed;
+    }
+
     public MerchantResult BuyPotion(PotionDefinition potion)
     {
         if (character.IsPotionPouchFull(potion))

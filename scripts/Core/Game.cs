@@ -65,7 +65,7 @@ public partial class Game : Node2D
         _hud.QuitRequested += () => GetTree().Quit();
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
-        _bossChargeTracker = new BossChargeTracker(_player.Character.EffectPotions);
+        _bossChargeTracker = new BossChargeTracker(_player.Character.PotionBelt);
         _horde.BossAnnounced += message => _hud.Announce(message, BossColor);
         _navigator.Initialize(_catalog, _player, _random);
         _groupTravel = new GroupTravel(
@@ -176,7 +176,7 @@ public partial class Game : Node2D
     {
         if (zone.Definition.IsTown)
         {
-            _player.Character.EffectPotions.EndEffects();
+            _player.Character.PotionBelt.EndEffects();
         }
 
         _hud.ShowZone(zone);
@@ -296,7 +296,7 @@ public partial class Game : Node2D
     private void RestAtFountain(Player player)
     {
         player.Vitals.RestoreAll();
-        player.Character.EffectPotions.FillCharges();
+        player.Character.PotionBelt.FillCharges();
         foreach (var potion in _catalog.Potions)
         {
             player.Character.RefillPotion(potion);
