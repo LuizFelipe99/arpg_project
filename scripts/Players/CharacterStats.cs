@@ -15,6 +15,7 @@ public sealed class CharacterStats
     private readonly Dictionary<StatType, float> _attributeBonuses;
     private readonly Dictionary<CharacterAttribute, int> _attributeValues;
     private readonly SkillBook _skillBook;
+    private readonly IReadOnlyDictionary<StatType, float> _temporaryBonuses;
     private readonly float _armorForHalfDamage;
     private readonly float _baseDamageReduction;
 
@@ -24,9 +25,11 @@ public sealed class CharacterStats
         IEnumerable<ItemInstance> equippedItems,
         SkillBook skillBook,
         AttributeAllocation allocation,
-        IReadOnlyList<AttributeDefinition> attributes)
+        IReadOnlyList<AttributeDefinition> attributes,
+        IReadOnlyDictionary<StatType, float> temporaryBonuses)
     {
         _skillBook = skillBook;
+        _temporaryBonuses = temporaryBonuses;
         _itemBonuses = equippedItems
             .SelectMany(item => item.Stats)
             .GroupBy(roll => roll.Stat)
@@ -46,7 +49,8 @@ public sealed class CharacterStats
         var gainedLevels = level - 1;
         var primaryPoints = _attributeValues[characterClass.PrimaryAttribute];
         Damage = (characterClass.BaseDamage + characterClass.DamagePerLevel * gainedLevels + GetBonus(StatType.Damage))
-            * (1f + characterClass.DamagePerPrimaryPoint * primaryPoints);
+            * (1f + characterClass.DamagePerPrimaryPoint * primaryPoints)
+            * (1f + GetBonus(StatType.DamageBoost));
         SpeedStat = characterClass.SpeedStat;
         var speedBonus = GetBonus(SpeedStat);
         AttacksPerSecond = characterClass.AttacksPerSecond * (1f + speedBonus);
@@ -93,7 +97,8 @@ public sealed class CharacterStats
 
     public float GetBonus(StatType stat) => GetItemBonus(stat)
         + _attributeBonuses.GetValueOrDefault(stat)
-        + _skillBook.GetStatBonus(stat);
+        + _skillBook.GetStatBonus(stat)
+        + _temporaryBonuses.GetValueOrDefault(stat);
 
     public float GetEffectBonus(Element element)
     {

@@ -21,6 +21,7 @@ O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (
 | Botão esquerdo | Atirar (segurar) |
 | Botão direito e 1 a 4 | Magias (segurar) |
 | Q / E | Poção de vida / poção de mana |
+| R / G | Poções de efeito |
 | Espaço | Esquiva com invulnerabilidade |
 | T | Abrir portal para a cidade do ato |
 | F ou clique | Usar waypoint, portal ou caverna |
@@ -63,6 +64,8 @@ As essências caem de elites e chefes, ficam fora dos 64 espaços da mochila, ap
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
 
 O personagem tem 9 espaços de equipamento: arma, escudo, capacete, armadura, cinto, calça, botas, anel e amuleto. O cinto serve para todas as classes e tem três modelos: Faixa de Tecido (mana), Cinto de Couro (vida) e Cinturão de Ferro (armadura). Além de vida, mana, armadura, regeneração, Vitalidade e Energia, ele é o único item que sorteia bônus de poção: mais cura das poções de vida, mais mana das poções de mana e +2 poções de vida ou de mana carregadas. O stat de cada poção fica em `restorationStat` e `capacityStat` de `data/potions.json`. Tirar ou trocar um cinto que aumenta o limite não apaga as poções que sobraram: só impede pegar ou comprar mais até ficar abaixo do novo limite. Saves antigos abrem com o espaço de cinto vazio.
+
+As poções de efeito ficam em R e G e dão um bônus por alguns segundos: Vento (+25% de velocidade de movimento), Fúria (+20% de velocidade de ataque), Foco (+20% de velocidade de conjuração) e Poder (+20% de dano). Elas não são compradas por unidade: cada uma guarda até 60 cargas e cada uso gasta 30. Cada abate dá 1 carga a todas as poções de efeito equipadas, elites dão 5, e cada 10% da vida de um chefe dá 5. Em grupo, os abates de qualquer jogador no mapa também contam, e a fonte da cidade enche tudo. Usar a mesma poção com o efeito ativo só renova o tempo; poções diferentes ficam ativas juntas. O efeito entra nos atributos e no DPS mostrado, e acaba ao morrer ou entrar na cidade, com um anel suave na cor da poção em volta do herói. Por enquanto, todo personagem começa com Poder em R e a poção de velocidade da classe em G (Fúria no Viking, Foco no Arcanista). Saves antigos abrem assim, sem cargas. Os valores ficam em `data/effect_potions.json`, e os ícones são recolorações da nossa poção de vida.
 
 Um item novo nunca repete atributo: o sorteio dos afixos ignora o atributo base do item e, depois de cada afixo, os outros do mesmo atributo. Isso vale para o drop, a forja e a mercadora. Itens antigos com atributo repetido continuam como estão.
 

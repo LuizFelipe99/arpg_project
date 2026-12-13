@@ -1,0 +1,46 @@
+{
+  "maximumCharges": 60,
+  "chargesPerUse": 30,
+  "chargesPerKill": 1,
+  "chargesPerEliteKill": 5,
+  "chargesPerBossTenth": 5,
+  "startingStats": ["DamageBoost", "ClassSpeed"],
+  "potions": [
+    {
+      "id": "wind",
+      "name": "Poção do Vento",
+      "stat": "MoveSpeed",
+      "bonus": 0.25,
+      "duration": 6,
+      "colorHex": "8fe3b0",
+      "iconPath": "res://assets/sprites/potion_wind.png"
+    },
+    {
+      "id": "fury",
+      "name": "Poção da Fúria",
+      "stat": "AttackSpeed",
+      "bonus": 0.2,
+      "duration": 6,
+      "colorHex": "ff9a3c",
+      "iconPath": "res://assets/sprites/potion_fury.png"
+    },
+    {
+      "id": "focus",
+      "name": "Poção do Foco",
+      "stat": "CastSpeed",
+      "bonus": 0.2,
+      "duration": 6,
+      "colorHex": "c48cff",
+      "iconPath": "res://assets/sprites/potion_focus.png"
+    },
+    {
+      "id": "power",
+      "name": "Poção do Poder",
+      "stat": "DamageBoost",
+      "bonus": 0.2,
+      "duration": 6,
+      "colorHex": "ffd35a",
+      "iconPath": "res://assets/sprites/potion_power.png"
+    }
+  ]
+}

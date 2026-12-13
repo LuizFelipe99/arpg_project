@@ -178,6 +178,7 @@ public partial class CombatDirector : Node2D
         character.GainExperience(
             enemy.ExperienceReward * ExperienceScaling.CalculateRatio(character.Level, enemy.Level));
         _lootSpawner.DropFrom(enemy);
+        ChargeEffectPotions(character, enemy);
         if (hit.IsFromAlly)
         {
             return;
@@ -188,6 +189,17 @@ public partial class CombatDirector : Node2D
         {
             _damageDealer.TriggerDeathEffects(enemy, hit.Source);
         }
+    }
+
+    private static void ChargeEffectPotions(Character character, Enemy enemy)
+    {
+        if (enemy is Boss)
+        {
+            return;
+        }
+
+        var rules = character.EffectPotions.Rules;
+        character.EffectPotions.AddCharges(enemy.IsElite ? rules.ChargesPerEliteKill : rules.ChargesPerKill);
     }
 
     private void ShowPlayerDamage(Player player)

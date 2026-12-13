@@ -22,7 +22,15 @@ public sealed class LocalPlayerInput : IPlayerCommandSource
             Input.IsActionJustPressed("use_health_potion"),
             Input.IsActionJustPressed("use_mana_potion"),
             Input.IsActionJustPressed("open_portal"),
-            isPointerOverInterface ? [] : ReadRequestedSkillSlots());
+            isPointerOverInterface ? [] : ReadRequestedSkillSlots(),
+            ReadRequestedEffectPotionSlots());
+    }
+
+    private static List<int> ReadRequestedEffectPotionSlots()
+    {
+        return Enumerable.Range(0, EffectPotionBelt.SlotCount)
+            .Where(slotIndex => Input.IsActionJustPressed(EffectPotionInput.Actions[slotIndex]))
+            .ToList();
     }
 
     private static List<int> ReadRequestedSkillSlots()
