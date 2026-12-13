@@ -13,7 +13,7 @@ public enum EliteTrait
 public static class EliteTraits
 {
     public const float SwiftSpeedMultiplier = 1.35f;
-    public const float ArmoredResistance = 0.2f;
+    public const float ArmoredResistance = 0.15f;
     public const float ExplosiveBlastRadius = 120f;
 
     private static readonly EliteTrait[] Choices = [EliteTrait.Swift, EliteTrait.Armored, EliteTrait.Explosive];
