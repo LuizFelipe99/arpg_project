@@ -8,7 +8,8 @@
     "damageMultiplier": 1.45,
     "experienceMultiplier": 1,
     "rarityBonus": 0,
-    "bossHealthMultiplier": 0.8
+    "bossHealthMultiplier": 0.8,
+    "resistanceBonus": 0
   },
   {
     "id": "nightmare",
@@ -19,7 +20,8 @@
     "damageMultiplier": 2,
     "experienceMultiplier": 1.3,
     "rarityBonus": 0.35,
-    "bossHealthMultiplier": 2
+    "bossHealthMultiplier": 2,
+    "resistanceBonus": 0.05
   },
   {
     "id": "hell",
@@ -30,6 +32,7 @@
     "damageMultiplier": 2.8,
     "experienceMultiplier": 1.7,
     "rarityBonus": 0.8,
-    "bossHealthMultiplier": 4
+    "bossHealthMultiplier": 4,
+    "resistanceBonus": 0.1
   }
 ]

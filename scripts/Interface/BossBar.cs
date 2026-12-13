@@ -1,3 +1,4 @@
+using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using Godot;
 
@@ -24,8 +25,26 @@ public partial class BossBar : VBoxContainer
             return;
         }
 
-        _nameLabel.Text = DescribeBoss(boss);
+        _nameLabel.Text = $"{DescribeBoss(boss)}{DescribeResistances(boss)}";
         _healthBar.Value = boss.HealthRatio;
+    }
+
+    private static string DescribeResistances(Boss boss)
+    {
+        var resistances = Enum.GetValues<Element>()
+            .Select(element => (Element: element, Resistance: boss.GetResistance(element)))
+            .Where(entry => entry.Resistance != 0f)
+            .ToList();
+        var resisted = resistances.Where(entry => entry.Resistance > 0f).Select(DescribeEntry).ToList();
+        var weak = resistances.Where(entry => entry.Resistance < 0f).Select(DescribeEntry).ToList();
+        var resistedPart = resisted.Count > 0 ? $"  •  Resiste: {string.Join(", ", resisted)}" : string.Empty;
+        var weakPart = weak.Count > 0 ? $"  •  Fraco: {string.Join(", ", weak)}" : string.Empty;
+        return resistedPart + weakPart;
+    }
+
+    private static string DescribeEntry((Element Element, float Resistance) entry)
+    {
+        return $"{ElementNames.Describe(entry.Element)} {MathF.Abs(entry.Resistance) * 100f:0}%";
     }
 
     private static string DescribeBoss(Boss boss)

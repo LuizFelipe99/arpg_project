@@ -600,5 +600,20 @@
     "weight": 5,
     "classId": "viking",
     "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "ResistancePenetration",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet"
+    ],
+    "weight": 6,
+    "classId": null,
+    "minimumRarityId": "rare"
   }
 ]

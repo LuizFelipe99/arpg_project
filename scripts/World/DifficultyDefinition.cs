@@ -9,7 +9,8 @@ public sealed record DifficultyDefinition(
     float BossHealthMultiplier,
     float DamageMultiplier,
     float ExperienceMultiplier,
-    float RarityBonus)
+    float RarityBonus,
+    float ResistanceBonus = 0f)
 {
     public int GetLevel(ZoneDefinition zone) => zone.Level + LevelBonus;
 }

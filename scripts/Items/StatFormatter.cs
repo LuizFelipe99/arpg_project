@@ -47,7 +47,8 @@ public static class StatFormatter
         [StatType.LightningSkillLevels] = ("nível nas magias de Raio", false),
         [StatType.DeathSkillLevels] = ("nível nas magias de Morte", false),
         [StatType.PoisonSkillLevels] = ("nível nas magias de Veneno", false),
-        [StatType.PhysicalSkillLevels] = ("nível nas magias Físicas", false)
+        [StatType.PhysicalSkillLevels] = ("nível nas magias Físicas", false),
+        [StatType.ResistancePenetration] = ("Ignora resistência", true)
     };
 
     public static string Describe(StatRoll roll)

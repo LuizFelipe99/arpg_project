@@ -17,7 +17,8 @@ public partial class Boss : Enemy
     {
         [BossPatternKind.Ember] = new EmberPattern(),
         [BossPatternKind.Tide] = new TidePattern(),
-        [BossPatternKind.Winter] = new WinterPattern()
+        [BossPatternKind.Winter] = new WinterPattern(),
+        [BossPatternKind.Forge] = new ForgePattern()
     };
 
     private readonly Queue<IBossAction> _plannedActions = [];

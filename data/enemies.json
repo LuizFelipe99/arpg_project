@@ -12,7 +12,11 @@
     "experience": 6,
     "dropChance": 0.1,
     "knockbackFactor": 1.0,
-    "scale": 3
+    "scale": 3,
+    "resistances": {
+      "Poison": 0.2,
+      "Fire": -0.15
+    }
   },
   {
     "id": "stalker",
@@ -27,7 +31,11 @@
     "experience": 8,
     "dropChance": 0.1,
     "knockbackFactor": 1.3,
-    "scale": 3
+    "scale": 3,
+    "resistances": {
+      "Physical": 0.2,
+      "Lightning": -0.15
+    }
   },
   {
     "id": "brute",
@@ -42,7 +50,11 @@
     "experience": 26,
     "dropChance": 0.25,
     "knockbackFactor": 0.3,
-    "scale": 4
+    "scale": 4,
+    "resistances": {
+      "Physical": 0.3,
+      "Death": -0.2
+    }
   },
   {
     "id": "ember_devourer",
@@ -57,7 +69,11 @@
     "experience": 650,
     "dropChance": 0,
     "knockbackFactor": 0,
-    "scale": 5
+    "scale": 5,
+    "resistances": {
+      "Fire": 0.3,
+      "Ice": -0.2
+    }
   },
   {
     "id": "ember_crystal",
@@ -72,7 +88,10 @@
     "experience": 20,
     "dropChance": 0,
     "knockbackFactor": 0,
-    "scale": 3.5
+    "scale": 3.5,
+    "resistances": {
+      "Fire": 0.3
+    }
   },
   {
     "id": "drowned",
@@ -87,7 +106,11 @@
     "experience": 12,
     "dropChance": 0.09,
     "knockbackFactor": 0.8,
-    "scale": 3
+    "scale": 3,
+    "resistances": {
+      "Ice": 0.2,
+      "Lightning": -0.25
+    }
   },
   {
     "id": "shell_crab",
@@ -102,7 +125,11 @@
     "experience": 24,
     "dropChance": 0.13,
     "knockbackFactor": 0.35,
-    "scale": 3.4
+    "scale": 3.4,
+    "resistances": {
+      "Physical": 0.35,
+      "Lightning": -0.2
+    }
   },
   {
     "id": "bog_spitter",
@@ -119,7 +146,11 @@
     "knockbackFactor": 1,
     "scale": 3,
     "projectileSpeed": 265,
-    "projectileColor": "a8e04a"
+    "projectileColor": "a8e04a",
+    "resistances": {
+      "Poison": 0.35,
+      "Fire": -0.2
+    }
   },
   {
     "id": "frost_wolf",
@@ -135,7 +166,11 @@
     "dropChance": 0.09,
     "knockbackFactor": 1.2,
     "scale": 3,
-    "slowOnHit": 0.2
+    "slowOnHit": 0.2,
+    "resistances": {
+      "Ice": 0.3,
+      "Fire": -0.2
+    }
   },
   {
     "id": "ice_wraith",
@@ -153,7 +188,11 @@
     "scale": 3,
     "projectileSpeed": 290,
     "projectileColor": "9ce8ff",
-    "slowOnHit": 0.35
+    "slowOnHit": 0.35,
+    "resistances": {
+      "Ice": 0.4,
+      "Fire": -0.25
+    }
   },
   {
     "id": "ice_golem",
@@ -169,7 +208,12 @@
     "dropChance": 0.2,
     "knockbackFactor": 0.15,
     "scale": 4.2,
-    "deathBlastRadius": 105
+    "deathBlastRadius": 105,
+    "resistances": {
+      "Ice": 0.3,
+      "Physical": 0.2,
+      "Fire": -0.2
+    }
   },
   {
     "id": "tide_mother",
@@ -184,7 +228,11 @@
     "experience": 1300,
     "dropChance": 0,
     "knockbackFactor": 0,
-    "scale": 4.4
+    "scale": 4.4,
+    "resistances": {
+      "Ice": 0.25,
+      "Lightning": -0.2
+    }
   },
   {
     "id": "tide_tentacle",
@@ -201,7 +249,10 @@
     "knockbackFactor": 0,
     "scale": 4.5,
     "projectileSpeed": 250,
-    "projectileColor": "d08af0"
+    "projectileColor": "d08af0",
+    "resistances": {
+      "Physical": 0.2
+    }
   },
   {
     "id": "winter_queen",
@@ -216,7 +267,12 @@
     "experience": 2200,
     "dropChance": 0,
     "knockbackFactor": 0,
-    "scale": 4.4
+    "scale": 4.4,
+    "resistances": {
+      "Ice": 0.4,
+      "Lightning": 0.2,
+      "Fire": -0.2
+    }
   },
   {
     "id": "ice_mirror",
@@ -234,7 +290,10 @@
     "scale": 4,
     "projectileSpeed": 290,
     "projectileColor": "9ce8ff",
-    "slowOnHit": 0.3
+    "slowOnHit": 0.3,
+    "resistances": {
+      "Ice": 0.3
+    }
   },
   {
     "id": "ember_crawler",
@@ -250,7 +309,11 @@
     "dropChance": 0.1,
     "knockbackFactor": 1.0,
     "scale": 3,
-    "tintHex": "ffa070"
+    "tintHex": "ffa070",
+    "resistances": {
+      "Fire": 0.3,
+      "Ice": -0.2
+    }
   },
   {
     "id": "cinder_hound",
@@ -267,7 +330,11 @@
     "knockbackFactor": 1.2,
     "scale": 3,
     "slowOnHit": 0,
-    "tintHex": "ff9a5a"
+    "tintHex": "ff9a5a",
+    "resistances": {
+      "Fire": 0.25,
+      "Poison": -0.15
+    }
   },
   {
     "id": "ash_wraith",
@@ -286,7 +353,12 @@
     "projectileSpeed": 290,
     "projectileColor": "ff8a3a",
     "slowOnHit": 0,
-    "tintHex": "ff7a4a"
+    "tintHex": "ff7a4a",
+    "resistances": {
+      "Fire": 0.35,
+      "Death": 0.2,
+      "Ice": -0.25
+    }
   },
   {
     "id": "magma_golem",
@@ -303,7 +375,52 @@
     "knockbackFactor": 0.15,
     "scale": 4.2,
     "deathBlastRadius": 110,
-    "tintHex": "ff6a3a"
+    "tintHex": "ff6a3a",
+    "resistances": {
+      "Fire": 0.35,
+      "Physical": 0.25,
+      "Ice": -0.2
+    }
+  },
+  {
+    "id": "forge_heart",
+    "name": "Vulkhar, o Coração da Forja",
+    "texturePath": "res://assets/sprites/ember_devourer.png",
+    "bloodColor": "ff5a2a",
+    "health": 42000,
+    "damage": 22,
+    "speed": 100,
+    "attackRange": 70,
+    "attackInterval": 1.4,
+    "experience": 3200,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 5.6,
+    "tintHex": "ff6a4a",
+    "resistances": {
+      "Fire": 0.35,
+      "Physical": 0.2,
+      "Ice": -0.2
+    }
+  },
+  {
+    "id": "magma_core",
+    "name": "Núcleo de Magma",
+    "texturePath": "res://assets/sprites/ember_crystal.png",
+    "bloodColor": "ff6a30",
+    "health": 900,
+    "damage": 0,
+    "speed": 0,
+    "attackRange": 0,
+    "attackInterval": 9,
+    "experience": 40,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 3.5,
+    "tintHex": "ff6a40",
+    "resistances": {
+      "Fire": 0.3
+    }
   },
   {
     "id": "training_dummy",
@@ -359,6 +476,10 @@
         "frameCount": 6,
         "framesPerSecond": 12
       }
+    },
+    "resistances": {
+      "Physical": 0.2,
+      "Poison": -0.15
     }
   },
   {
@@ -400,6 +521,10 @@
         "frameCount": 6,
         "framesPerSecond": 12
       }
+    },
+    "resistances": {
+      "Lightning": 0.2,
+      "Ice": -0.15
     }
   }
 ]

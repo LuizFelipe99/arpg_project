@@ -12,6 +12,14 @@ public static class DamageFormula
         return stats.Damage * (1f + stats.GetElementBonus(power.Element)) * power.Multiplier;
     }
 
+    public const float MaximumResistance = 0.75f;
+
+    public static float ApplyResistance(float damage, float resistance, float penetration)
+    {
+        var effectiveResistance = resistance > 0f ? Math.Max(0f, resistance - penetration) : resistance;
+        return damage * (1f - Math.Min(MaximumResistance, effectiveResistance));
+    }
+
     public static float CalculateCriticalChance(CharacterStats stats, HitPower power)
     {
         return Math.Min(1f, stats.CriticalChance + power.CriticalChanceBonus);
