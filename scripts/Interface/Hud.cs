@@ -63,8 +63,10 @@ public partial class Hud : CanvasLayer
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
         InitializeWorkbench(player.Character, catalog, services);
+        var searchQuery = new ItemSearchQuery();
         _stashPanel.Initialize(
-            new StashServices(player.Character, catalog, services.Stash, services.CurrencyStash, services.Wallet),
+            new StashServices(
+                player.Character, catalog, services.Stash, services.CurrencyStash, services.Wallet, searchQuery),
             _itemTooltip);
         _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, _itemTooltip);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
@@ -75,6 +77,7 @@ public partial class Hud : CanvasLayer
             catalog,
             services.Wallet,
             [_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _roomPanel],
+            searchQuery,
             _itemTooltip);
         _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();

@@ -4,6 +4,13 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
+public enum ItemSearchState
+{
+    Neutral,
+    Match,
+    Miss
+}
+
 public partial class ItemSlotButton : Button
 {
     private const string NormalTexturePath = "res://assets/ui/slot.png";
@@ -20,12 +27,15 @@ public partial class ItemSlotButton : Button
     private static readonly Color OccupiedTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
     private static readonly Color ReservedBorderColor = new(0.35f, 0.95f, 0.95f);
+    private static readonly Color SearchMatchColor = new(1f, 0.82f, 0.3f);
+    private static readonly Color SearchMissShade = new(0f, 0f, 0f, 0.55f);
     private static readonly float[] ShakeOffsets = [3f, -3f, 2f, -2f, 1f, 0f];
 
     private Texture2D? _ghostIcon;
     private Texture2D? _itemIcon;
     private Texture2D? _occupyingIcon;
     private bool _isReserved;
+    private ItemSearchState _searchState;
     private ItemInstance? _concealedItem;
     private Color _glowColor;
     private float _glowStrength;
@@ -76,6 +86,17 @@ public partial class ItemSlotButton : Button
 
         _itemIcon = GD.Load<Texture2D>(catalog.GetItem(item.DefinitionId).IconPath);
         ApplyTint(Color.FromHtml(catalog.GetRarity(item.RarityId).ColorHex));
+    }
+
+    public void DisplaySearchState(ItemSearchState searchState)
+    {
+        if (searchState == _searchState)
+        {
+            return;
+        }
+
+        _searchState = searchState;
+        QueueRedraw();
     }
 
     public void DisplayOccupiedBy(ItemDefinition twoHandedWeapon)
@@ -140,6 +161,7 @@ public partial class ItemSlotButton : Button
         DrawGlowFill();
         DrawContent();
         DrawGlowBorder();
+        DrawSearchState();
         if (!_isReserved)
         {
             return;
@@ -168,6 +190,20 @@ public partial class ItemSlotButton : Button
         }
 
         DrawIcon(_ghostIcon, GhostTint);
+    }
+
+    private void DrawSearchState()
+    {
+        var slotArea = new Rect2(Vector2.Zero, Size).Grow(-TextureMargin / 2f);
+        switch (_searchState)
+        {
+            case ItemSearchState.Match when Item is not null:
+                DrawRect(slotArea, SearchMatchColor, false, 2f);
+                return;
+            case ItemSearchState.Miss:
+                DrawRect(slotArea, SearchMissShade);
+                return;
+        }
     }
 
     private void DrawGlowFill()

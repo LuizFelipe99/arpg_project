@@ -21,12 +21,20 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
     private readonly CurrencyStashView _currencyView = new();
     private readonly StashTabBar _tabBar = new();
     private readonly StashTabEditor _tabEditor = new();
+    private readonly LineEdit _searchEdit = new()
+    {
+        PlaceholderText = "Buscar: nome, raridade, tipo ou atributo (Ctrl + F)",
+        ClearButtonEnabled = true,
+        SizeFlagsHorizontal = SizeFlags.ExpandFill
+    };
 
     private Character _character = null!;
     private GameCatalog _catalog = null!;
     private AccountStash _stash = null!;
     private AccountCurrencyStash _currencyStash = null!;
     private AccountWallet _wallet = null!;
+    private ItemSearchQuery _searchQuery = null!;
+    private ItemSearch _itemSearch = null!;
     private int _activeTabIndex;
     private int _lastItemTabIndex;
 
@@ -47,9 +55,24 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         _stash = services.Stash;
         _currencyStash = services.CurrencyStash;
         _wallet = services.Wallet;
+        _searchQuery = services.SearchQuery;
+        _itemSearch = new ItemSearch(services.Catalog);
         BuildContent(tooltip);
         _stash.Changed += Refresh;
+        _searchQuery.Changed += Refresh;
         VisibilityChanged += HandleVisibility;
+    }
+
+    public override void _Input(InputEvent inputEvent)
+    {
+        if (!IsVisibleInTree() || inputEvent is not InputEventKey { Pressed: true, Keycode: Key.F, CtrlPressed: true })
+        {
+            return;
+        }
+
+        _searchEdit.GrabFocus();
+        _searchEdit.SelectAll();
+        GetViewport().SetInputAsHandled();
     }
 
     public bool Reserves(ItemInstance item) => false;
@@ -86,10 +109,37 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         content.AddChild(header);
         content.AddChild(_tabBar);
         content.AddChild(_tabEditor);
+        content.AddChild(CreateSearchRow());
         content.AddChild(_itemsView);
         content.AddChild(_currencyView);
         content.AddChild(privacyLabel);
         AddChild(content);
+    }
+
+    private LineEdit CreateSearchRow()
+    {
+        _searchEdit.AddThemeFontSizeOverride("font_size", 13);
+        _searchEdit.TextChanged += _searchQuery.Change;
+        _searchEdit.GuiInput += ClearSearchOnCancel;
+        return _searchEdit;
+    }
+
+    private void ClearSearchOnCancel(InputEvent inputEvent)
+    {
+        if (!inputEvent.IsActionPressed("ui_cancel"))
+        {
+            return;
+        }
+
+        ClearSearch();
+        _searchEdit.AcceptEvent();
+    }
+
+    private void ClearSearch()
+    {
+        _searchEdit.Text = string.Empty;
+        _searchEdit.ReleaseFocus();
+        _searchQuery.Change(string.Empty);
     }
 
     private void BuildItemsView(ItemTooltip tooltip)
@@ -168,6 +218,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         else
         {
             _tabEditor.Close();
+            ClearSearch();
         }
 
         ReservationsChanged?.Invoke();
@@ -228,7 +279,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 
     private void Refresh()
     {
-        _tabBar.Display(_activeTabIndex, new HashSet<int>());
+        _tabBar.Display(_activeTabIndex, FindTabsWithMatches());
         if (_activeTabIndex == StashTabBar.CurrencyTabIndex || _activeTabIndex >= _stash.Tabs.Count)
         {
             return;
@@ -237,9 +288,35 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         foreach (var slotButton in _slotButtons)
         {
             slotButton.TabIndex = _activeTabIndex;
-            slotButton.Display(_stash.FindItem(_activeTabIndex, slotButton.SlotPosition), _catalog);
+            var item = _stash.FindItem(_activeTabIndex, slotButton.SlotPosition);
+            slotButton.Display(item, _catalog);
+            slotButton.DisplaySearchState(DescribeSearchState(item));
         }
 
         _countLabel.Text = $"{_stash.CountItems(_activeTabIndex)}/{_stash.Rules.TabCapacity}";
+    }
+
+    private HashSet<int> FindTabsWithMatches()
+    {
+        if (!_searchQuery.IsActive)
+        {
+            return [];
+        }
+
+        return Enumerable.Range(0, _stash.Tabs.Count)
+            .Where(tabIndex => _stash.Tabs[tabIndex].Items.Values.Any(item => _itemSearch.Matches(item, _searchQuery.Text)))
+            .ToHashSet();
+    }
+
+    private ItemSearchState DescribeSearchState(ItemInstance? item)
+    {
+        if (!_searchQuery.IsActive)
+        {
+            return ItemSearchState.Neutral;
+        }
+
+        return item is not null && _itemSearch.Matches(item, _searchQuery.Text)
+            ? ItemSearchState.Match
+            : ItemSearchState.Miss;
     }
 }

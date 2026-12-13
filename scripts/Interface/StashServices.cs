@@ -9,4 +9,5 @@ public sealed record StashServices(
     GameCatalog Catalog,
     AccountStash Stash,
     AccountCurrencyStash CurrencyStash,
-    AccountWallet Wallet);
+    AccountWallet Wallet,
+    ItemSearchQuery SearchQuery);

@@ -70,6 +70,8 @@ public partial class InventoryPanel : PanelContainer
     private StatReadout _attackReadout = null!;
     private StatReadout _defenseReadout = null!;
     private DamageEstimator _damageEstimator = null!;
+    private ItemSearchQuery _searchQuery = null!;
+    private ItemSearch _itemSearch = null!;
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
 
@@ -78,8 +80,11 @@ public partial class InventoryPanel : PanelContainer
         GameCatalog catalog,
         AccountWallet wallet,
         IReadOnlyList<IItemReceiver> itemReceivers,
+        ItemSearchQuery searchQuery,
         ItemTooltip tooltip)
     {
+        _searchQuery = searchQuery;
+        _itemSearch = new ItemSearch(catalog);
         _character = character;
         _catalog = catalog;
         _wallet = wallet;
@@ -99,6 +104,7 @@ public partial class InventoryPanel : PanelContainer
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
         wallet.Changed += RefreshWhenVisible;
+        searchQuery.Changed += RefreshWhenVisible;
         VisibilityChanged += HandleVisibilityChanged;
         foreach (var receiver in itemReceivers)
         {
@@ -297,6 +303,7 @@ public partial class InventoryPanel : PanelContainer
             var item = _character.Inventory.ElementAtOrDefault(buttonIndex);
             var isReserved = item is not null && receiver?.Reserves(item) == true;
             _inventoryButtons[buttonIndex].Display(item, _catalog, isReserved);
+            _inventoryButtons[buttonIndex].DisplaySearchState(DescribeSearchState(item));
         }
 
         RefreshCapacity();
@@ -307,6 +314,18 @@ public partial class InventoryPanel : PanelContainer
         RefreshStats();
         _potionCounters.ForEach(potionCounter => potionCounter.Display(_character));
         _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
+    }
+
+    private ItemSearchState DescribeSearchState(ItemInstance? item)
+    {
+        if (!_searchQuery.IsActive)
+        {
+            return ItemSearchState.Neutral;
+        }
+
+        return item is not null && _itemSearch.Matches(item, _searchQuery.Text)
+            ? ItemSearchState.Match
+            : ItemSearchState.Miss;
     }
 
     private void RefreshCapacity()
