@@ -34,6 +34,7 @@ public partial class LootSpawner : Node2D
     private bool _hasWarnedAboutDroppedItems;
 
     public event Action? ItemCollected;
+    public event Action<int>? SharedItemClaimed;
 
     public void Initialize(
         GameCatalog catalog,
@@ -104,15 +105,32 @@ public partial class LootSpawner : Node2D
 
     public void DropNear(Player player, ItemInstance item)
     {
-        var distance = Mathf.Lerp(MinimumDropDistance, MaximumDropDistance, _random.NextSingle());
-        var position = player.GlobalPosition + Vector2.FromAngle(_random.NextSingle() * Mathf.Tau) * distance;
-        CreateItemDrop(item, position).ExpireAfter(DroppedItemLifetimeSeconds);
+        CreateItemDrop(item, ChooseDropPosition(player)).ExpireAfter(DroppedItemLifetimeSeconds);
         WarnAboutDroppedItems(player);
+    }
+
+    public Vector2 ChooseDropPosition(Player player)
+    {
+        var distance = Mathf.Lerp(MinimumDropDistance, MaximumDropDistance, _random.NextSingle());
+        return player.GlobalPosition + Vector2.FromAngle(_random.NextSingle() * Mathf.Tau) * distance;
+    }
+
+    public LootDrop PlaceSharedItem(int sharedId, ItemInstance item, Vector2 position)
+    {
+        var lootDrop = CreateItemDrop(item, position);
+        lootDrop.SharedId = sharedId;
+        return lootDrop;
+    }
+
+    public void CelebrateCollection(Player player, ItemInstance item)
+    {
+        var rarity = _catalog.GetRarity(item.RarityId);
+        ShowCollected(player, _catalog.GetItem(item.DefinitionId).Name, rarity.ColorHex);
     }
 
     public List<Node> DetachPickups()
     {
-        var pickups = GetChildren().ToList();
+        var pickups = GetChildren().Where(pickup => pickup is not LootDrop { SharedId: > 0 }).ToList();
         foreach (var pickup in pickups)
         {
             RemoveChild(pickup);
@@ -214,6 +232,12 @@ public partial class LootSpawner : Node2D
 
     private void CollectItem(LootDrop lootDrop, Player player)
     {
+        if (lootDrop.SharedId > 0)
+        {
+            SharedItemClaimed?.Invoke(lootDrop.SharedId);
+            return;
+        }
+
         var item = lootDrop.Item;
         if (!player.Character.TryCollect(item))
         {
@@ -221,8 +245,7 @@ public partial class LootSpawner : Node2D
             return;
         }
 
-        var rarity = _catalog.GetRarity(item.RarityId);
-        ShowCollected(player, _catalog.GetItem(item.DefinitionId).Name, rarity.ColorHex);
+        CelebrateCollection(player, item);
         lootDrop.QueueFree();
         ItemCollected?.Invoke();
     }
@@ -250,7 +273,7 @@ public partial class LootSpawner : Node2D
         ItemCollected?.Invoke();
     }
 
-    private void WarnAboutDroppedItems(Player player)
+    public void WarnAboutDroppedItems(Player player)
     {
         if (_hasWarnedAboutDroppedItems)
         {

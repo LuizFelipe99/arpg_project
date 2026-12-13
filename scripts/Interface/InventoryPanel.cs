@@ -175,7 +175,7 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
-        _character.Drop(item);
+        _character.RequestDrop(item);
     }
 
     private void SendEssence(EssenceDefinition essence, bool isMovingAll)

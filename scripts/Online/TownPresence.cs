@@ -23,8 +23,10 @@ public partial class TownPresence : Node
     public event Action<int, RemotePlayer>? RemotePlayerArrived;
     public event Action<int, RemotePlayer>? RemotePlayerDeparted;
     public event Action? MemberPlacesChanged;
+    public event Action? OwnPlaceChanged;
 
     public IReadOnlyDictionary<int, RemotePlayer> NearbyPlayers => _remotePlayers;
+    public string OwnPlaceKey => _ownSummary.PlaceKey;
 
     public IEnumerable<int> FindMembersAt(string placeKey)
     {
@@ -52,6 +54,8 @@ public partial class TownPresence : Node
         {
             RefreshRemotePlayer(memberId);
         }
+
+        OwnPlaceChanged?.Invoke();
     }
 
     public override void _PhysicsProcess(double delta)
