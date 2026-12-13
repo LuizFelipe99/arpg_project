@@ -47,6 +47,7 @@ public sealed class Character
     public event Action? Changed;
     public event Action? LeveledUp;
     public event Action<ItemInstance>? ItemDropped;
+    public event Action<ItemInstance>? DropRequested;
 
     public Guid Id { get; }
     public string Name { get; }
@@ -306,6 +307,16 @@ public sealed class Character
 
         _inventory.Add(removedItem);
         NotifyChange();
+    }
+
+    public void RequestDrop(ItemInstance item)
+    {
+        if (!_inventory.Contains(item))
+        {
+            return;
+        }
+
+        DropRequested?.Invoke(item);
     }
 
     public void Drop(ItemInstance item)

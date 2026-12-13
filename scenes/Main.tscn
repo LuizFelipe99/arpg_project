@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/Online/ExpeditionChannel.cs" id="45"]
 [ext_resource type="Script" path="res://scripts/Online/HordeChannel.cs" id="46"]
 [ext_resource type="Script" path="res://scripts/Online/CombatEchoChannel.cs" id="47"]
+[ext_resource type="Script" path="res://scripts/Online/GroundItemChannel.cs" id="48"]
 [ext_resource type="Script" path="res://scripts/Online/BossFightChannel.cs" id="49"]
 [ext_resource type="Script" path="res://scripts/Core/Game.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/Items/LootSpawner.cs" id="2"]
@@ -98,13 +99,14 @@ _hazards = NodePath("../HazardField")
 [node name="CharacterAutosave" type="Node" parent="."]
 script = ExtResource("6")
 
-[node name="GameRoom" type="Node" parent="." node_paths=PackedStringArray("Trading", "Presence", "Expedition", "Horde", "Echoes", "BossFight")]
+[node name="GameRoom" type="Node" parent="." node_paths=PackedStringArray("Trading", "Presence", "Expedition", "Horde", "Echoes", "GroundItems", "BossFight")]
 script = ExtResource("40")
 Trading = NodePath("TradeChannel")
 Presence = NodePath("TownPresence")
 Expedition = NodePath("ExpeditionChannel")
 Horde = NodePath("HordeChannel")
 Echoes = NodePath("CombatEchoChannel")
+GroundItems = NodePath("GroundItemChannel")
 BossFight = NodePath("BossFightChannel")
 
 [node name="TradeChannel" type="Node" parent="GameRoom"]
@@ -125,6 +127,9 @@ script = ExtResource("46")
 script = ExtResource("47")
 _playerScene = ExtResource("9")
 _actors = NodePath("../../Actors")
+
+[node name="GroundItemChannel" type="Node" parent="GameRoom"]
+script = ExtResource("48")
 
 [node name="BossFightChannel" type="Node" parent="GameRoom"]
 script = ExtResource("49")

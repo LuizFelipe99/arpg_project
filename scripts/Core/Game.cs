@@ -53,6 +53,7 @@ public partial class Game : Node2D
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
         _player.Character.ItemDropped += DropNearPlayer;
+        _player.Character.DropRequested += DropFromInventory;
         _merchant = new Merchant(
             _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
@@ -81,6 +82,7 @@ public partial class Game : Node2D
         _room.Echoes.Initialize(_room, _player, _catalog, _combatDirector);
         _room.BossFight.Initialize(_room, _hazards, _horde);
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
+        _room.GroundItems.Initialize(_room, _lootSpawner, _player, _catalog, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
             new EssenceCrafter(_catalog, lootGenerator),
@@ -125,6 +127,17 @@ public partial class Game : Node2D
     private void TravelTo(ZoneDefinition destination, bool isArrivingAtWaypoint)
     {
         Travel(() => _navigator.Enter(destination, isArrivingAtWaypoint));
+    }
+
+    private void DropFromInventory(ItemInstance item)
+    {
+        if (_room.GroundItems.IsSharing)
+        {
+            _room.GroundItems.Offer(item);
+            return;
+        }
+
+        _player.Character.Drop(item);
     }
 
     private void DropNearPlayer(ItemInstance item)

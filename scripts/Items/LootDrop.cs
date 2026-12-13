@@ -21,6 +21,8 @@ public partial class LootDrop : Pickup
 
     public ItemInstance Item { get; private set; } = null!;
 
+    public int SharedId { get; set; }
+
     public bool IsRevealed { get; private set; } = true;
 
     protected override bool IsCollectedOnTouch => false;
