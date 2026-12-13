@@ -46,6 +46,8 @@ public sealed class GameCatalog
     public IReadOnlyList<EssenceDefinition> Essences { get; } = LoadTable<EssenceDefinition>("essences");
     public IReadOnlyList<StashCurrencySlot> StashCurrencySlots { get; } =
         LoadTable<StashCurrencySlot>("stash_currencies");
+    public IReadOnlyList<StashCurrencyGroup> StashCurrencyGroups { get; } =
+        LoadTable<StashCurrencyGroup>("stash_currency_groups");
     public IReadOnlyList<SkillDefinition> Skills { get; } = LoadTable<SkillDefinition>("skills");
     public IReadOnlyList<ElementDefinition> Elements { get; } = LoadTable<ElementDefinition>("elements");
     public IReadOnlyList<PassiveDefinition> Passives { get; } = LoadTable<PassiveDefinition>("passives");

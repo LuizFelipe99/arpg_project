@@ -1,10 +1,16 @@
 [
   {
     "kind": "Essence",
-    "currencyId": "chaos"
+    "currencyId": "chaos",
+    "groupId": "essences",
+    "row": 0,
+    "column": 0
   },
   {
     "kind": "Essence",
-    "currencyId": "perfection"
+    "currencyId": "perfection",
+    "groupId": "essences",
+    "row": 0,
+    "column": 1
   }
 ]
