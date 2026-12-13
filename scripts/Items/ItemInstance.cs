@@ -2,9 +2,19 @@ namespace ArpgBase.Items;
 
 public sealed record StatRoll(StatType Stat, float Value);
 
+public sealed record SocketedGem(string GemId, StatRoll Roll);
+
 public sealed record ItemInstance(
     Guid Id,
     string DefinitionId,
     string RarityId,
     int ItemLevel,
-    IReadOnlyList<StatRoll> Stats);
+    IReadOnlyList<StatRoll> Stats,
+    int SocketCount = 0,
+    IReadOnlyList<SocketedGem>? Gems = null,
+    bool IsSealed = false)
+{
+    public IReadOnlyList<SocketedGem> SocketedGems => Gems ?? [];
+    public int FreeSocketCount => Math.Max(0, SocketCount - SocketedGems.Count);
+    public IEnumerable<StatRoll> AllStats => Stats.Concat(SocketedGems.Select(gem => gem.Roll));
+}

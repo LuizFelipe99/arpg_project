@@ -20,6 +20,11 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private readonly Dictionary<EffectPotionDefinition, Button> _effectPotionButtons = [];
     private readonly Button _bulkSaleButton = new() { FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = CreateText(DefaultStatus);
+    private readonly CheckButton _gemRemovalToggle = new()
+    {
+        Text = "Retirar gemas em vez de vender",
+        FocusMode = FocusModeEnum.None
+    };
 
     private Merchant _merchant = null!;
     private AccountWallet _wallet = null!;
@@ -29,7 +34,9 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     public event Action? ReservationsChanged;
 
     public bool IsReceiving => Visible;
-    public string InventoryHint => "Clique: vender";
+    public string InventoryHint => _gemRemovalToggle.ButtonPressed
+        ? "Clique: retirar as gemas do item (a gema e o item continuam inteiros)"
+        : "Clique: vender";
 
     public void Initialize(Merchant merchant, AccountWallet wallet, GameCatalog catalog, ItemTooltip tooltip)
     {
@@ -46,10 +53,16 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
 
     public bool Reserves(ItemInstance item) => false;
 
-    public bool RefusesLockedItems => true;
+    public bool RefusesLockedItems => !_gemRemovalToggle.ButtonPressed;
 
     public void Receive(ItemInstance item)
     {
+        if (_gemRemovalToggle.ButtonPressed)
+        {
+            RemoveGems(item);
+            return;
+        }
+
         var price = _merchant.GetSalePrice(item);
         ShowResult(_merchant.Sell([item]), $"Vendido por {price:N0} de ouro.");
     }
@@ -74,11 +87,39 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         content.AddChild(CreateText("Poções de efeito (compra permanente, recarregam com abates)"));
         content.AddChild(CreateEffectPotionRow());
         content.AddChild(_bulkSaleButton);
+        content.AddChild(CreateGemRemovalToggle());
         content.AddChild(CreateText("Vendidos nesta visita (clique para desfazer)"));
         content.AddChild(CreateSoldArea());
         content.AddChild(_statusLabel);
         AddChild(content);
         _bulkSaleButton.Pressed += SellInBulk;
+    }
+
+    private CheckButton CreateGemRemovalToggle()
+    {
+        _gemRemovalToggle.AddThemeFontSizeOverride("font_size", 13);
+        _gemRemovalToggle.TooltipText =
+            $"Custa {_catalog.GemRules.SocketRemovalGoldCost:N0} ouro por gema. A gema volta para a sua bolsa.";
+        _gemRemovalToggle.Toggled += _ => ReservationsChanged?.Invoke();
+        return _gemRemovalToggle;
+    }
+
+    private void RemoveGems(ItemInstance item)
+    {
+        var price = _merchant.GetGemRemovalPrice(item);
+        if (price == 0)
+        {
+            _statusLabel.Text = "Este item não tem gemas.";
+            return;
+        }
+
+        _statusLabel.Text = _merchant.RemoveGems(item) switch
+        {
+            MerchantResult.Completed => $"Gemas retiradas por {price:N0} de ouro.",
+            MerchantResult.NotEnoughGold => $"Falta ouro: custa {price:N0}.",
+            MerchantResult.NoRoom => "Sua bolsa de gemas está cheia.",
+            _ => "Não foi possível retirar as gemas."
+        };
     }
 
     private HBoxContainer CreateStockRow()
@@ -217,6 +258,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         }
         else
         {
+            _gemRemovalToggle.ButtonPressed = false;
             _merchant.EndVisit();
         }
 

@@ -14,7 +14,7 @@ public partial class Hud : CanvasLayer
     private const float DamageFlashOpacity = 0.28f;
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
-    private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências"];
+    private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
 
     [Export] private ProgressBar _healthBar = null!;
     [Export] private Label _healthLabel = null!;
@@ -48,6 +48,7 @@ public partial class Hud : CanvasLayer
 
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
+    private GemPanel _gemPanel = null!;
     private Player _player = null!;
     private Tween? _announcementTween;
     private Tween? _damageFlashTween;
@@ -77,7 +78,7 @@ public partial class Hud : CanvasLayer
             player.Character,
             catalog,
             services.Wallet,
-            [_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _roomPanel],
+            [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _roomPanel],
             searchQuery,
             _itemTooltip);
         _gameMenu.Initialize(catalog);
@@ -152,6 +153,7 @@ public partial class Hud : CanvasLayer
     {
         _forgePanel.Visible = false;
         _essencePanel.Visible = false;
+        _gemPanel.Visible = false;
         _stashPanel.Visible = false;
         _merchantPanel.Visible = false;
     }
@@ -234,7 +236,7 @@ public partial class Hud : CanvasLayer
     private List<Control> FindOpenWindows()
     {
         return _windowsByAction.Values
-            .Concat([_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _augmentPanel])
+            .Concat([_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel])
             .Where(window => window.Visible)
             .ToList();
     }
@@ -253,21 +255,47 @@ public partial class Hud : CanvasLayer
             _itemTooltip,
             CreateWorkbenchTabs(1));
         _essencePanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
+        _gemPanel = CreateGemPanel();
+        _gemPanel.Initialize(
+            character, catalog, services.Wallet, services.SaveCharacter, _itemTooltip, CreateWorkbenchTabs(2));
+        _gemPanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
         _forgePanel.VisibilityChanged += UpdateItemComparison;
         _essencePanel.VisibilityChanged += UpdateItemComparison;
+        _gemPanel.VisibilityChanged += UpdateItemComparison;
+    }
+
+    private GemPanel CreateGemPanel()
+    {
+        var gemPanel = new GemPanel
+        {
+            Visible = false,
+            Theme = _essencePanel.Theme,
+            OffsetLeft = _essencePanel.OffsetLeft,
+            OffsetTop = _essencePanel.OffsetTop,
+            CustomMinimumSize = _essencePanel.CustomMinimumSize
+        };
+        gemPanel.AddThemeStyleboxOverride("panel", _essencePanel.GetThemeStylebox("panel"));
+        AddChild(gemPanel);
+        MoveChild(gemPanel, _essencePanel.GetIndex() + 1);
+        return gemPanel;
     }
 
     private PanelTabs CreateWorkbenchTabs(int activeIndex)
     {
         var tabs = new PanelTabs();
         tabs.Initialize(WorkbenchTabTitles, activeIndex);
-        tabs.TabSelected += tabIndex => OpenCounter(tabIndex == 0 ? _forgePanel : _essencePanel);
+        tabs.TabSelected += tabIndex => OpenCounter(tabIndex switch
+        {
+            0 => _forgePanel,
+            1 => _essencePanel,
+            _ => _gemPanel
+        });
         return tabs;
     }
 
     private void UpdateItemComparison()
     {
-        _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible;
+        _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible && !_gemPanel.Visible;
     }
 
     private void InitializeCharacterWindows(Character character, GameCatalog catalog)
@@ -296,7 +324,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _forgePanel, _essencePanel, _roomPanel
+            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel
         ];
         foreach (var window in leftWindows)
         {

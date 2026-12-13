@@ -13,6 +13,7 @@ public partial class InventoryPanel : PanelContainer
     private const string ReceiverEquipHint = "Botão direito: equipar ou usar";
     private const string ShortcutsHint =
         "Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas";
+    private const string GemSummaryIconPath = "res://assets/gems/gem_ruby_2.png";
     private const string LockedHint = "Item travado. Shift + botão direito destrava.";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
@@ -49,6 +50,7 @@ public partial class InventoryPanel : PanelContainer
     private readonly List<ItemSlotButton> _inventoryButtons = [];
     private readonly List<PotionCounter> _potionCounters = [];
     private readonly List<WeaponSetTabs> _weaponSetTabs = [];
+    private readonly Button _gemSummaryButton = new();
 
     [Export] private Control _equipmentArea = null!;
     [Export] private GridContainer _inventoryGrid = null!;
@@ -99,8 +101,9 @@ public partial class InventoryPanel : PanelContainer
         CreatePotionCounters();
         CreateWeaponSetTabs();
         _damageEstimator = new DamageEstimator(catalog, character);
-        _essenceRow.Initialize("Moedas", catalog.Essences);
+        _essenceRow.Initialize(string.Empty, catalog.Essences);
         MoveGoldToCurrencyRow();
+        CreateGemSummary();
         _essenceRow.EssenceClicked += SendEssence;
         AddPotionBeltRow(character, catalog);
         _sortButton.Pressed += character.SortInventory;
@@ -173,6 +176,44 @@ public partial class InventoryPanel : PanelContainer
             _weaponSetTabs.Add(weaponSetTabs);
             _equipmentArea.AddChild(weaponSetTabs);
         }
+    }
+
+    private void CreateGemSummary()
+    {
+        _gemSummaryButton.Icon = GD.Load<Texture2D>(GemSummaryIconPath);
+        _gemSummaryButton.ExpandIcon = true;
+        _gemSummaryButton.Flat = true;
+        _gemSummaryButton.FocusMode = FocusModeEnum.None;
+        _gemSummaryButton.TextureFilter = TextureFilterEnum.LinearWithMipmaps;
+        _gemSummaryButton.CustomMinimumSize = new Vector2(54f, 30f);
+        _gemSummaryButton.AddThemeConstantOverride("icon_max_width", 22);
+        _gemSummaryButton.AddThemeFontSizeOverride("font_size", 14);
+        _gemSummaryButton.Pressed += SendGems;
+        _essenceRow.AddChild(_gemSummaryButton);
+    }
+
+    private void SendGems()
+    {
+        if (_itemReceivers.OfType<IGemReceiver>().FirstOrDefault(receiver => receiver.IsReceiving) is not { } gemReceiver)
+        {
+            return;
+        }
+
+        gemReceiver.ReceiveAllGems();
+    }
+
+    private void RefreshGemSummary()
+    {
+        var gemLines = _catalog.Gems
+            .Where(gem => _character.Gems.Count(gem.Id) > 0)
+            .Select(gem => $"{gem.Name} ×{_character.Gems.Count(gem.Id)}")
+            .ToList();
+        var gemReceiver = _itemReceivers.OfType<IGemReceiver>().FirstOrDefault(receiver => receiver.IsReceiving);
+        var summary = gemLines.Count == 0 ? "Gemas: nenhuma" : $"Gemas\n{string.Join("\n", gemLines)}";
+        _gemSummaryButton.Text = $"×{_character.Gems.Counts.Values.Sum():N0}";
+        _gemSummaryButton.TooltipText = gemReceiver is null
+            ? $"{summary}\n\nEngaste na bancada (aba Gemas)."
+            : $"{summary}\n\n{gemReceiver.GemHint}";
     }
 
     private void MoveGoldToCurrencyRow()
@@ -354,6 +395,7 @@ public partial class InventoryPanel : PanelContainer
         RefreshCapacity();
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         _essenceRow.Display(_character.Essences.Count, (receiver as IEssenceReceiver)?.EssenceHint ?? string.Empty);
+        RefreshGemSummary();
         _potionBeltRow.Display();
         ShowHint(DescribeShortcuts(receiver), HintColor);
         RefreshStats();

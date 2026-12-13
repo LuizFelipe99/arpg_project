@@ -32,6 +32,7 @@ public sealed record CharacterSave
     public List<Guid> AppliedStashTransferIds { get; init; } = [];
     public List<Guid> LockedItemIds { get; init; } = [];
     public List<CharacterBuildSave> Builds { get; init; } = [];
+    public Dictionary<string, int> Gems { get; init; } = [];
     public int ActiveBuildIndex { get; init; }
     public List<string?> EffectPotionSlots { get; init; } = [];
     public List<string> OwnedEffectPotionIds { get; init; } = [];

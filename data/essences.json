@@ -22,5 +22,29 @@
     "eliteDropChance": 0.04,
     "bossDropChance": 0.35,
     "stackLimit": 999
+  },
+  {
+    "id": "opening",
+    "name": "Essência da Abertura",
+    "effect": "OpenSocket",
+    "description": "Abre um encaixe novo no item, até o limite da raridade.",
+    "iconPath": "res://assets/essences/essence_opening.png",
+    "colorHex": "5fe8d0",
+    "goldCost": 50,
+    "eliteDropChance": 0.04,
+    "bossDropChance": 0.3,
+    "stackLimit": 999
+  },
+  {
+    "id": "seal",
+    "name": "Essência do Selo",
+    "effect": "SealSocket",
+    "description": "Fecha um encaixe vazio e troca por um bônus extra. Só uma vez por item.",
+    "iconPath": "res://assets/essences/essence_seal.png",
+    "colorHex": "d9cc9e",
+    "goldCost": 40,
+    "eliteDropChance": 0.08,
+    "bossDropChance": 0.45,
+    "stackLimit": 999
   }
 ]

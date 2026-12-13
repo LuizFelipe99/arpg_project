@@ -9,6 +9,7 @@ public sealed class CharacterSkills
 {
     private readonly GameCatalog _catalog;
     private readonly Func<int> _readLevel;
+    private readonly float _skillDamageScale;
     private readonly Func<SkillHaste> _readSkillHaste;
     private readonly Func<Element, int> _readSkillLevelBonus;
 
@@ -22,6 +23,7 @@ public sealed class CharacterSkills
     {
         _catalog = catalog;
         _readLevel = readLevel;
+        _skillDamageScale = characterClass.SkillDamageScale;
         _readSkillHaste = readSkillHaste;
         _readSkillLevelBonus = readSkillLevelBonus;
         Trees = catalog.SkillTrees.Where(tree => tree.ClassId == characterClass.Id).ToList();
@@ -79,8 +81,9 @@ public sealed class CharacterSkills
         var investedRank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
         var rank = investedRank + GetBonusRank(skill);
         var transformation = Augments.FindActivePath(skill)?.Transformation;
-        return SkillProfile.Create(
+        var profile = SkillProfile.Create(
             skill, rank, Augments.SumModifiers(skill), transformation, _readSkillHaste());
+        return profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale };
     }
 
     public int GetBonusRank(SkillDefinition skill)

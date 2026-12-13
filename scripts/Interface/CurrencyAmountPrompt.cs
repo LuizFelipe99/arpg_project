@@ -8,9 +8,9 @@ public partial class CurrencyAmountPrompt : HBoxContainer
     private readonly Label _nameLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
     private readonly SpinBox _amountBox = new() { MinValue = 1, Step = 1, CustomMinimumSize = new Vector2(90f, 0f) };
 
-    private EssenceDefinition? _essence;
+    private CurrencyDisplay? _currency;
 
-    public event Action<EssenceDefinition, int>? AmountConfirmed;
+    public event Action<CurrencyDisplay, int>? AmountConfirmed;
 
     public void Initialize()
     {
@@ -28,7 +28,7 @@ public partial class CurrencyAmountPrompt : HBoxContainer
         Visible = false;
     }
 
-    public void Open(EssenceDefinition essence, int storedCount)
+    public void Open(CurrencyDisplay currency, int storedCount)
     {
         if (storedCount <= 0)
         {
@@ -36,8 +36,8 @@ public partial class CurrencyAmountPrompt : HBoxContainer
             return;
         }
 
-        _essence = essence;
-        _nameLabel.Text = $"Tirar {essence.Name}";
+        _currency = currency;
+        _nameLabel.Text = $"Tirar {currency.Name}";
         _amountBox.MaxValue = storedCount;
         _amountBox.Value = Math.Min(10, storedCount);
         Visible = true;
@@ -46,21 +46,21 @@ public partial class CurrencyAmountPrompt : HBoxContainer
 
     public void Close()
     {
-        _essence = null;
+        _currency = null;
         Visible = false;
     }
 
     private void Confirm()
     {
-        if (_essence is null)
+        if (_currency is null)
         {
             return;
         }
 
         _amountBox.Apply();
-        var essence = _essence;
+        var currency = _currency;
         var amount = (int)_amountBox.Value;
         Close();
-        AmountConfirmed?.Invoke(essence, amount);
+        AmountConfirmed?.Invoke(currency, amount);
     }
 }

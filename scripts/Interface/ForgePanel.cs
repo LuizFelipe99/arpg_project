@@ -162,9 +162,11 @@ public partial class ForgePanel : PanelContainer, IItemReceiver
         }
 
         _result = forgedItem;
+        var returnedGemCount = _character.ReturnGems(consumedItems);
         Refresh();
         _statusLabel.Text = $"Forjado: {_catalog.GetItem(forgedItem.DefinitionId).Name}"
-            + $" ({_catalog.GetRarity(forgedItem.RarityId).Name})";
+            + $" ({_catalog.GetRarity(forgedItem.RarityId).Name})"
+            + (returnedGemCount > 0 ? $". {returnedGemCount} gema(s) voltaram para a bolsa." : string.Empty);
         ItemForged?.Invoke(forgedItem);
     }
 

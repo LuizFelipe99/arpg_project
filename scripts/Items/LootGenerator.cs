@@ -23,14 +23,39 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     {
         var statRolls = new List<StatRoll> { RollStat(definition.BaseStat, rarity, itemLevel) };
         statRolls.AddRange(RollAffixes(definition, rarity, itemLevel));
-        return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls);
+        var socketCount = random.Next(rarity.MaximumSockets + 1);
+        return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls, socketCount);
+    }
+
+    public GemDefinition RollGem()
+    {
+        var rules = catalog.GemRules;
+        var type = rules.Types[random.Next(rules.Types.Count)];
+        var qualityIndexes = Enumerable.Range(0, rules.Qualities.Count).ToList();
+        var qualityIndex = random.PickWeighted(qualityIndexes, index => rules.Qualities[index].DropWeight);
+        return catalog.GetGem(GemDefinition.CreateId(type.Id, qualityIndex));
     }
 
     public IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
+        return RollAffixes(definition, rarity, itemLevel, rarity.AffixCount);
+    }
+
+    public StatRoll RollAffix(IReadOnlyList<AffixDefinition> candidates, RarityDefinition rarity, int itemLevel)
+    {
+        var selectedAffix = random.PickWeighted(candidates, affix => affix.Weight);
+        return RollStat(selectedAffix.Range, rarity, itemLevel);
+    }
+
+    public IEnumerable<StatRoll> RollAffixes(
+        ItemDefinition definition,
+        RarityDefinition rarity,
+        int itemLevel,
+        int affixCount)
+    {
         var availableAffixes = ListAvailableAffixes(definition, rarity);
 
-        for (var affixIndex = 0; affixIndex < rarity.AffixCount && availableAffixes.Count > 0; affixIndex++)
+        for (var affixIndex = 0; affixIndex < affixCount && availableAffixes.Count > 0; affixIndex++)
         {
             var selectedAffix = random.PickWeighted(availableAffixes, affix => affix.Weight);
             availableAffixes.RemoveAll(affix => affix.Range.Stat == selectedAffix.Range.Stat);

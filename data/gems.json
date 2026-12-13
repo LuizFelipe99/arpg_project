@@ -1,0 +1,126 @@
+{
+  "stackLimit": 999,
+  "eliteDropChance": 0.1,
+  "bossDropChance": 0.6,
+  "normalDropChance": 0.004,
+  "socketRemovalGoldCost": 40,
+  "upgradeGoldCost": 20,
+  "qualities": [
+    {
+      "name": "Lascado",
+      "feminineName": "Lascada",
+      "power": 0.4,
+      "dropWeight": 70
+    },
+    {
+      "name": "Comum",
+      "feminineName": "Comum",
+      "power": 0.6,
+      "dropWeight": 25
+    },
+    {
+      "name": "Polido",
+      "feminineName": "Polida",
+      "power": 0.8,
+      "dropWeight": 5
+    },
+    {
+      "name": "Perfeito",
+      "feminineName": "Perfeita",
+      "power": 1,
+      "dropWeight": 0
+    }
+  ],
+  "types": [
+    {
+      "id": "ruby",
+      "name": "Rubi",
+      "isFeminine": false,
+      "stat": "MaximumHealth",
+      "perfectValue": 14,
+      "scalesWithLevel": true,
+      "colorHex": "e8404f"
+    },
+    {
+      "id": "sapphire",
+      "name": "Safira",
+      "isFeminine": true,
+      "stat": "MaximumMana",
+      "perfectValue": 8,
+      "scalesWithLevel": true,
+      "colorHex": "3f6fe8"
+    },
+    {
+      "id": "onyx",
+      "name": "Ônix",
+      "isFeminine": false,
+      "stat": "Armor",
+      "perfectValue": 5,
+      "scalesWithLevel": true,
+      "colorHex": "8a8a9c"
+    },
+    {
+      "id": "diamond",
+      "name": "Diamante",
+      "isFeminine": false,
+      "stat": "CriticalChance",
+      "perfectValue": 0.04,
+      "scalesWithLevel": false,
+      "colorHex": "e6f4ff"
+    },
+    {
+      "id": "garnet",
+      "name": "Granada",
+      "isFeminine": true,
+      "stat": "PhysicalDamage",
+      "perfectValue": 0.08,
+      "scalesWithLevel": false,
+      "colorHex": "b5552e"
+    },
+    {
+      "id": "carnelian",
+      "name": "Cornalina",
+      "isFeminine": true,
+      "stat": "FireDamage",
+      "perfectValue": 0.08,
+      "scalesWithLevel": false,
+      "colorHex": "ff8a2a"
+    },
+    {
+      "id": "aquamarine",
+      "name": "Água-marinha",
+      "isFeminine": true,
+      "stat": "IceDamage",
+      "perfectValue": 0.08,
+      "scalesWithLevel": false,
+      "colorHex": "6fe0f0"
+    },
+    {
+      "id": "citrine",
+      "name": "Citrino",
+      "isFeminine": false,
+      "stat": "LightningDamage",
+      "perfectValue": 0.08,
+      "scalesWithLevel": false,
+      "colorHex": "ffe14a"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidiana",
+      "isFeminine": true,
+      "stat": "DeathDamage",
+      "perfectValue": 0.08,
+      "scalesWithLevel": false,
+      "colorHex": "7a4ab0"
+    },
+    {
+      "id": "emerald",
+      "name": "Esmeralda",
+      "isFeminine": true,
+      "stat": "PoisonDamage",
+      "perfectValue": 0.08,
+      "scalesWithLevel": false,
+      "colorHex": "3fcf6a"
+    }
+  ]
+}

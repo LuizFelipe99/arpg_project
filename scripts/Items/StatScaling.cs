@@ -32,6 +32,16 @@ public static class StatScaling
         return MathF.Max(1f, MathF.Round(baseValue * levelMultiplier * rarity.PowerMultiplier));
     }
 
+    public static float ScaleWithItemLevel(StatRange range, int itemLevel, float baseValue)
+    {
+        if (!range.ScalesWithLevel)
+        {
+            return MathF.Round(baseValue, 3);
+        }
+
+        return MathF.Max(1f, MathF.Round(baseValue * (1f + PowerGrowthPerLevel * (itemLevel - 1))));
+    }
+
     public static StatBounds CalculateBounds(StatRange range, RarityDefinition rarity, int itemLevel)
     {
         return new StatBounds(

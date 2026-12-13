@@ -32,7 +32,7 @@ public sealed class CharacterStats
         _skillBook = skillBook;
         _temporaryBonuses = temporaryBonuses;
         _itemBonuses = equippedItems
-            .SelectMany(item => item.Stats)
+            .SelectMany(item => item.AllStats)
             .GroupBy(roll => roll.Stat)
             .ToDictionary(group => group.Key, group => group.Sum(roll => roll.Value));
         _attributeValues = attributes.ToDictionary(

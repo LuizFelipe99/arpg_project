@@ -105,6 +105,40 @@ public sealed class Merchant(
         return MerchantResult.Completed;
     }
 
+    public long GetGemRemovalPrice(ItemInstance item)
+    {
+        return item.SocketedGems.Count * catalog.GemRules.SocketRemovalGoldCost;
+    }
+
+    public MerchantResult RemoveGems(ItemInstance item)
+    {
+        var price = GetGemRemovalPrice(item);
+        if (price == 0 || !character.Inventory.Contains(item))
+        {
+            return MerchantResult.Failed;
+        }
+
+        if (wallet.Gold < price)
+        {
+            return MerchantResult.NotEnoughGold;
+        }
+
+        if (!wallet.TryExchange(-price))
+        {
+            return MerchantResult.Failed;
+        }
+
+        if (!character.TryUnsocketGems(item, item with { Gems = [] }))
+        {
+            wallet.TryExchange(price);
+            return MerchantResult.NoRoom;
+        }
+
+        saveCharacter();
+        Changed?.Invoke();
+        return MerchantResult.Completed;
+    }
+
     public MerchantResult Buy(ItemInstance item)
     {
         var origin = _soldItems.Contains(item) ? _soldItems : _stock;

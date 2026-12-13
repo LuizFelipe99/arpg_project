@@ -21,7 +21,8 @@ public sealed class ItemDescriber(GameCatalog catalog)
         return $"[font_size=16][color=#{rarity.ColorHex}]{definition.Name}[/color][/font_size]\n"
             + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n"
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
-            + string.Join("\n", statLines);
+            + string.Join("\n", statLines)
+            + DescribeSockets(item);
     }
 
     public string DescribeDifference(
@@ -29,9 +30,9 @@ public sealed class ItemDescriber(GameCatalog catalog)
         IReadOnlyCollection<ItemInstance> replacedItems,
         CharacterClass characterClass)
     {
-        var replacedStats = replacedItems.SelectMany(replaced => replaced.Stats)
+        var replacedStats = replacedItems.SelectMany(replaced => replaced.AllStats)
             .Select(roll => roll with { Value = -roll.Value });
-        var differenceLines = item.Stats
+        var differenceLines = item.AllStats
             .Concat(replacedStats)
             .Where(roll => characterClass.BenefitsFrom(roll.Stat))
             .GroupBy(roll => roll.Stat)
@@ -40,6 +41,23 @@ public sealed class ItemDescriber(GameCatalog catalog)
             .OrderByDescending(roll => roll.Value > 0f)
             .Select(DescribeChange);
         return $"\n\n[color=#{MutedColorHex}]Ao equipar:[/color]\n{string.Join("\n", differenceLines)}";
+    }
+
+    private string DescribeSockets(ItemInstance item)
+    {
+        if (item.SocketCount == 0 && !item.IsSealed)
+        {
+            return string.Empty;
+        }
+
+        var gemLines = item.SocketedGems.Select(gem => catalog.FindGem(gem.GemId) is { } definition
+            ? $"[color=#{definition.ColorHex}]Gema {definition.Name}:[/color] {StatFormatter.Describe(gem.Roll)}"
+            : $"Gema: {StatFormatter.Describe(gem.Roll)}");
+        var emptyLines = Enumerable.Repeat($"[color=#{MutedColorHex}]Encaixe vazio[/color]", item.FreeSocketCount);
+        var sealedLine = item.IsSealed ? $"\n[color=#{MutedColorHex}]Selado: já trocou um encaixe por um bônus[/color]" : string.Empty;
+        var socketLines = gemLines.Concat(emptyLines).ToList();
+        var socketPart = socketLines.Count == 0 ? string.Empty : $"\n\n{string.Join("\n", socketLines)}";
+        return socketPart + sealedLine;
     }
 
     private static string DescribeQuality(IReadOnlyList<MeasuredStat> measuredStats)

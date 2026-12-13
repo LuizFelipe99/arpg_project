@@ -43,6 +43,7 @@
       "Energy": 8,
       "Vitality": 12
     },
+    "skillDamageScale": 0.55,
     "baseDamage": 21,
     "damagePerLevel": 4.6,
     "attacksPerSecond": 2,

@@ -28,6 +28,8 @@ public partial class ItemSlotButton : Button
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
     private static readonly Color ReservedBorderColor = new(0.35f, 0.95f, 0.95f);
     private static readonly Color SearchMatchColor = new(1f, 0.82f, 0.3f);
+    private static readonly Color EmptySocketColor = new(0.85f, 0.82f, 0.95f, 0.85f);
+    private static readonly Color SocketShadowColor = new(0f, 0f, 0f, 0.75f);
     private static readonly Color LockColor = new(1f, 0.85f, 0.4f);
     private static readonly Color LockShadowColor = new(0f, 0f, 0f, 0.75f);
     private static readonly Color SearchMissShade = new(0f, 0f, 0f, 0.55f);
@@ -39,6 +41,7 @@ public partial class ItemSlotButton : Button
     private bool _isReserved;
     private ItemSearchState _searchState;
     private bool _isLocked;
+    private List<Color?> _socketColors = [];
     private ItemInstance? _concealedItem;
     private Color _glowColor;
     private float _glowStrength;
@@ -81,6 +84,7 @@ public partial class ItemSlotButton : Button
         }
 
         Item = item;
+        _socketColors = DescribeSockets(item, catalog);
         if (item is null)
         {
             _itemIcon = null;
@@ -178,6 +182,7 @@ public partial class ItemSlotButton : Button
         DrawGlowBorder();
         DrawSearchState();
         DrawLock();
+        DrawSockets();
         if (!_isReserved)
         {
             return;
@@ -206,6 +211,39 @@ public partial class ItemSlotButton : Button
         }
 
         DrawIcon(_ghostIcon, GhostTint);
+    }
+
+    private static List<Color?> DescribeSockets(ItemInstance? item, GameCatalog catalog)
+    {
+        if (item is null)
+        {
+            return [];
+        }
+
+        var gemColors = item.SocketedGems
+            .Select(gem => catalog.FindGem(gem.GemId) is { } definition ? Color.FromHtml(definition.ColorHex) : (Color?)Colors.White);
+        return gemColors.Concat(Enumerable.Repeat<Color?>(null, item.FreeSocketCount)).ToList();
+    }
+
+    private void DrawSockets()
+    {
+        if (Item is null || IsItemConcealed)
+        {
+            return;
+        }
+
+        for (var socketIndex = 0; socketIndex < _socketColors.Count; socketIndex++)
+        {
+            var center = new Vector2(8f + socketIndex * 9f, Size.Y - 8f);
+            DrawCircle(center, 4.5f, SocketShadowColor, antialiased: true);
+            if (_socketColors[socketIndex] is { } gemColor)
+            {
+                DrawCircle(center, 3.2f, gemColor, antialiased: true);
+                continue;
+            }
+
+            DrawArc(center, 3f, 0f, Mathf.Tau, 12, EmptySocketColor, 1.2f, true);
+        }
     }
 
     private void DrawLock()

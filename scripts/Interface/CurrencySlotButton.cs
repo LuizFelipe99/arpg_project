@@ -8,7 +8,6 @@ public partial class CurrencySlotButton : Button
     private const float IconMargin = 7f;
     private const int CountFontSize = 13;
 
-    private static readonly Vector2 SlotSize = new(56f, 56f);
     private static readonly Color EmptyTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color CountColor = new(1f, 0.95f, 0.8f);
     private static readonly Color CountOutlineColor = new(0f, 0f, 0f, 0.9f);
@@ -16,16 +15,16 @@ public partial class CurrencySlotButton : Button
     private Texture2D _icon = null!;
     private int _count;
 
-    public event Action<EssenceDefinition, bool>? WithdrawRequested;
-    public event Action<EssenceDefinition>? AmountRequested;
+    public event Action<CurrencyDisplay, bool>? WithdrawRequested;
+    public event Action<CurrencyDisplay>? AmountRequested;
 
-    public EssenceDefinition Essence { get; private set; } = null!;
+    public CurrencyDisplay Currency { get; private set; } = null!;
 
-    public void Initialize(EssenceDefinition essence)
+    public void Initialize(CurrencyDisplay currency, Vector2 slotSize)
     {
-        Essence = essence;
-        _icon = GD.Load<Texture2D>(essence.IconPath);
-        CustomMinimumSize = SlotSize;
+        Currency = currency;
+        _icon = GD.Load<Texture2D>(currency.IconPath);
+        CustomMinimumSize = slotSize;
         FocusMode = FocusModeEnum.None;
         TextureFilter = TextureFilterEnum.LinearWithMipmaps;
         GuiInput += HandleGuiInput;
@@ -34,7 +33,7 @@ public partial class CurrencySlotButton : Button
     public void Display(int count)
     {
         _count = count;
-        TooltipText = $"{Essence.Name}  ×{count:N0}\n{Essence.Description}\n\n"
+        TooltipText = $"{Currency.Name}  ×{count:N0}\n{Currency.Description}\n\n"
             + "Clique: tirar 1   •   Shift + clique: tirar tudo\nBotão direito: escolher a quantidade";
         QueueRedraw();
     }
@@ -71,10 +70,10 @@ public partial class CurrencySlotButton : Button
         switch (mouseButton.ButtonIndex)
         {
             case MouseButton.Left:
-                WithdrawRequested?.Invoke(Essence, mouseButton.ShiftPressed);
+                WithdrawRequested?.Invoke(Currency, mouseButton.ShiftPressed);
                 return;
             case MouseButton.Right:
-                AmountRequested?.Invoke(Essence);
+                AmountRequested?.Invoke(Currency);
                 return;
         }
     }

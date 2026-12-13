@@ -79,6 +79,7 @@ public partial class LootSpawner : Node2D
         }
 
         DropEssences(position, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal);
+        DropGem(position, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal);
         if (!_catalog.Economy.IsDroppingGold(enemy, _random))
         {
             return;
@@ -101,6 +102,7 @@ public partial class LootSpawner : Node2D
         }
 
         DropEssences(position, LootQuality.Boss);
+        DropGem(position, LootQuality.Boss);
     }
 
     public void DropNear(Player player, ItemInstance item)
@@ -190,6 +192,39 @@ public partial class LootSpawner : Node2D
             var essencePosition = position + CalculateScatter();
             Callable.From(() => SpawnEssence(essence, essencePosition)).CallDeferred();
         }
+    }
+
+    private void DropGem(Vector2 position, LootQuality quality)
+    {
+        if (_random.NextSingle() >= _catalog.GemRules.GetDropChance(quality))
+        {
+            return;
+        }
+
+        var gem = _lootGenerator.RollGem();
+        var gemPosition = position + CalculateScatter();
+        Callable.From(() => SpawnGem(gem, gemPosition)).CallDeferred();
+    }
+
+    private void SpawnGem(GemDefinition gem, Vector2 position)
+    {
+        var gemDrop = _essenceDropScene.Instantiate<EssenceDrop>();
+        gemDrop.Position = position;
+        gemDrop.Initialize(gem.IconPath, gem.ColorHex);
+        gemDrop.PlayerTouched += player => CollectGem(gemDrop, gem, player);
+        AddChild(gemDrop);
+    }
+
+    private void CollectGem(EssenceDrop gemDrop, GemDefinition gem, Player player)
+    {
+        if (!player.Character.Gems.TryAdd(gem.Id, 1))
+        {
+            return;
+        }
+
+        ShowCollected(player, $"+1 {gem.Name}", gem.ColorHex);
+        gemDrop.QueueFree();
+        ItemCollected?.Invoke();
     }
 
     private void SpawnEssence(EssenceDefinition essence, Vector2 position)

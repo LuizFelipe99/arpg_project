@@ -21,7 +21,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
         _save = storedSave with
         {
             Counts = storedSave.Counts
-                .Where(entry => catalog.FindEssence(entry.Key) is not null && entry.Value > 0)
+                .Where(entry => catalog.FindCurrencyStackLimit(entry.Key) is not null && entry.Value > 0)
                 .ToDictionary(entry => entry.Key, entry => entry.Value)
         };
         FinishPendingTransfers(character);
@@ -30,7 +30,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
 
     public StashTransferResult Deposit(Character character, string essenceId, int amount)
     {
-        var movedAmount = Math.Min(amount, character.Essences.Count(essenceId));
+        var movedAmount = Math.Min(amount, character.FindCurrencyPouch(essenceId).Count(essenceId));
         if (movedAmount <= 0)
         {
             return StashTransferResult.Failed;
@@ -41,12 +41,13 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
 
     public StashTransferResult Withdraw(Character character, string essenceId, int amount)
     {
-        if (catalog.FindEssence(essenceId) is not { } essence)
+        if (catalog.FindCurrencyStackLimit(essenceId) is null)
         {
             return StashTransferResult.Failed;
         }
 
-        var movedAmount = Math.Min(Math.Min(amount, Count(essenceId)), character.Essences.CountRoom(essence));
+        var pouch = character.FindCurrencyPouch(essenceId);
+        var movedAmount = Math.Min(Math.Min(amount, Count(essenceId)), pouch.CountRoom(essenceId));
         if (movedAmount > 0)
         {
             return Transfer(character, essenceId, movedAmount);

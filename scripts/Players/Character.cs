@@ -48,8 +48,10 @@ public sealed class Character
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus);
         Skills.Changed += NotifyChange;
-        Essences = new EssencePouch(save.Essences, catalog);
+        Essences = new CurrencyPouch(save.Essences, essenceId => catalog.FindEssence(essenceId)?.StackLimit);
         Essences.Changed += NotifyChange;
+        Gems = new CurrencyPouch(save.Gems ?? [], gemId => catalog.FindGem(gemId) is null ? null : catalog.GemRules.StackLimit);
+        Gems.Changed += NotifyChange;
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
         PotionBelt = new PotionBelt(
             catalog.EffectPotions,
@@ -75,7 +77,8 @@ public sealed class Character
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
-    public EssencePouch Essences { get; }
+    public CurrencyPouch Essences { get; }
+    public CurrencyPouch Gems { get; }
     public PotionBelt PotionBelt { get; }
     public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
@@ -120,6 +123,7 @@ public sealed class Character
             ReserveWeaponSet = new Dictionary<EquipmentSlot, ItemInstance>(_reserveWeapons),
             ActiveWeaponSet = ActiveWeaponSet,
             Essences = new Dictionary<string, int>(Essences.Counts),
+            Gems = new Dictionary<string, int>(Gems.Counts),
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
             LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
             Builds = ListBuildsWithActiveSnapshot(),
@@ -448,6 +452,55 @@ public sealed class Character
         return true;
     }
 
+    public bool TrySocketGem(ItemInstance originalItem, ItemInstance socketedItem, string gemId)
+    {
+        var inventoryIndex = _inventory.IndexOf(originalItem);
+        if (inventoryIndex < 0 || !Gems.TryRemove(gemId, 1))
+        {
+            return false;
+        }
+
+        _inventory[inventoryIndex] = socketedItem;
+        NotifyChange();
+        return true;
+    }
+
+    public bool TryUnsocketGems(ItemInstance originalItem, ItemInstance emptiedItem)
+    {
+        var inventoryIndex = _inventory.IndexOf(originalItem);
+        var gemCounts = originalItem.SocketedGems.GroupBy(gem => gem.GemId).ToList();
+        if (inventoryIndex < 0 || gemCounts.Any(group => Gems.CountRoom(group.Key) < group.Count()))
+        {
+            return false;
+        }
+
+        gemCounts.ForEach(group => Gems.TryAdd(group.Key, group.Count()));
+        _inventory[inventoryIndex] = emptiedItem;
+        NotifyChange();
+        return true;
+    }
+
+    public int ReturnGems(IEnumerable<ItemInstance> consumedItems)
+    {
+        return consumedItems
+            .SelectMany(item => item.SocketedGems)
+            .Count(gem => Gems.TryAdd(gem.GemId, 1));
+    }
+
+    public bool TryUpgradeGem(string gemId, string upgradedGemId, int requiredCount)
+    {
+        if (Gems.Count(gemId) < requiredCount || Gems.CountRoom(upgradedGemId) < 1)
+        {
+            return false;
+        }
+
+        Gems.TryRemove(gemId, requiredCount);
+        Gems.TryAdd(upgradedGemId, 1);
+        return true;
+    }
+
+    public CurrencyPouch FindCurrencyPouch(string currencyId) => Gems.Accepts(currencyId) ? Gems : Essences;
+
     public bool TryApplyStashTransfer(CurrencyTransfer transfer)
     {
         if (StashTransfers.HasApplied(transfer.Id))
@@ -455,9 +508,10 @@ public sealed class Character
             return true;
         }
 
+        var pouch = FindCurrencyPouch(transfer.EssenceId);
         var isApplied = transfer.CharacterChange >= 0
-            ? Essences.TryAdd(transfer.EssenceId, transfer.CharacterChange)
-            : Essences.TryRemove(transfer.EssenceId, -transfer.CharacterChange);
+            ? pouch.TryAdd(transfer.EssenceId, transfer.CharacterChange)
+            : pouch.TryRemove(transfer.EssenceId, -transfer.CharacterChange);
         if (!isApplied)
         {
             return false;
