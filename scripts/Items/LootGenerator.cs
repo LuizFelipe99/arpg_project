@@ -43,7 +43,19 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return catalog.Affixes
             .Where(affix => affix.CanRollOn(definition) && affix.Range.Stat != definition.BaseStat.Stat)
             .Where(affix => ReachesMinimumRarity(affix, rarity))
+            .Where(affix => MatchesWeaponElement(affix, definition))
             .ToList();
+    }
+
+    private static bool MatchesWeaponElement(AffixDefinition affix, ItemDefinition definition)
+    {
+        if (definition.Slot != EquipmentSlot.Weapon || definition.Element is not { } weaponElement)
+        {
+            return true;
+        }
+
+        var affixElement = ElementStats.FindSkillLevelElement(affix.Range.Stat);
+        return affixElement is null || affixElement == weaponElement;
     }
 
     private bool ReachesMinimumRarity(AffixDefinition affix, RarityDefinition rarity)

@@ -50,7 +50,14 @@ public enum StatType
     HealthPotionCapacity,
     ManaPotionCapacity,
     DamageBoost,
-    CooldownReduction
+    CooldownReduction,
+    AllSkillLevels,
+    FireSkillLevels,
+    IceSkillLevels,
+    LightningSkillLevels,
+    DeathSkillLevels,
+    PoisonSkillLevels,
+    PhysicalSkillLevels
 }
 
 public enum LootQuality

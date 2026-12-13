@@ -41,7 +41,7 @@ public sealed class Character
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
-        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillHaste);
+        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus);
         Skills.Changed += NotifyChange;
         Essences = new EssencePouch(save.Essences, catalog);
         Essences.Changed += NotifyChange;
@@ -450,6 +450,8 @@ public sealed class Character
     }
 
     private SkillHaste ReadSkillHaste() => Stats.SkillHaste;
+
+    private int ReadSkillLevelBonus(Element element) => Stats.GetSkillLevelBonus(element);
 
     private CharacterStats CalculateStats()
     {

@@ -75,6 +75,12 @@ public sealed class CharacterStats
             + GetBonus(StatType.LifeOnHit);
     }
 
+    public int GetSkillLevelBonus(Element element)
+    {
+        var elementBonus = ElementStats.FindSkillLevelStat(element) is { } elementStat ? GetItemBonus(elementStat) : 0f;
+        return (int)MathF.Round(GetItemBonus(StatType.AllSkillLevels) + elementBonus);
+    }
+
     public float Damage { get; }
     public StatType SpeedStat { get; }
     public float AttacksPerSecond { get; }

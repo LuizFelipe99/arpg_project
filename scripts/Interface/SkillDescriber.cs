@@ -80,7 +80,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var rank = character.Skills.Book.GetRank(skill.Id);
         var profile = character.Skills.CreateProfile(skill);
         var description = new StringBuilder();
-        AppendHeading(description, skill.Name, element, DescribeRank(rank));
+        AppendHeading(description, skill.Name, element, DescribeSkillRank(skill, rank));
         description.Append($"\n{skill.Description}");
         if (character.Skills.Augments.FindActivePath(skill) is { } path)
         {
@@ -188,6 +188,12 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         return rank < maximumRank && rank >= SkillBook.GetRankLimit(character.Level)
             ? Warn($"O nível {rank + 1} exige personagem nível {SkillBook.GetLevelForRank(rank + 1)}")
             : string.Empty;
+    }
+
+    private string DescribeSkillRank(SkillDefinition skill, int rank)
+    {
+        var bonusRank = character.Skills.GetBonusRank(skill);
+        return bonusRank > 0 ? $"Nível {rank} (+{bonusRank})/{SkillBook.MaximumRank}" : DescribeRank(rank);
     }
 
     private static string DescribeRank(int rank, int maximumRank = SkillBook.MaximumRank)
