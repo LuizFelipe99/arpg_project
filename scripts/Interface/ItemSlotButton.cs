@@ -35,6 +35,8 @@ public partial class ItemSlotButton : Button
 
     public event Action<ItemInstance>? PrimaryClicked;
     public event Action<ItemInstance>? SecondaryClicked;
+    public event Action<ItemInstance>? QuickMoveClicked;
+    public event Action<ItemInstance>? DiscardClicked;
     public event Action<ItemSlotButton>? Hovered;
 
     public ItemInstance? Item { get; private set; }
@@ -242,11 +244,20 @@ public partial class ItemSlotButton : Button
         switch (mouseButton.ButtonIndex)
         {
             case MouseButton.Left:
-                PrimaryClicked?.Invoke(Item);
+                RaiseClick(mouseButton.CtrlPressed ? QuickMoveClicked : null, PrimaryClicked, Item);
                 return;
             case MouseButton.Right:
-                SecondaryClicked?.Invoke(Item);
+                RaiseClick(mouseButton.CtrlPressed ? DiscardClicked : null, SecondaryClicked, Item);
                 return;
         }
+    }
+
+    private static void RaiseClick(
+        Action<ItemInstance>? modifiedHandler,
+        Action<ItemInstance>? plainHandler,
+        ItemInstance item)
+    {
+        var handler = modifiedHandler ?? plainHandler;
+        handler?.Invoke(item);
     }
 }

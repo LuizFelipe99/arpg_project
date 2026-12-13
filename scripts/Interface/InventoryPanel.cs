@@ -8,7 +8,9 @@ namespace ArpgBase.Interface;
 
 public partial class InventoryPanel : PanelContainer
 {
-    private const string EquipHint = "Clique: equipar ou remover   •   Botão direito: jogar no chão";
+    private const string EquipHint = "Clique ou botão direito: equipar ou usar";
+    private const string ReceiverEquipHint = "Botão direito: equipar ou usar";
+    private const string ShortcutsHint = "Ctrl + botão direito: jogar no chão   •   Alt: faixa dos atributos";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
     private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
@@ -106,7 +108,9 @@ public partial class InventoryPanel : PanelContainer
             var inventoryButton = new ItemSlotButton();
             inventoryButton.Initialize(InventorySlotSize);
             inventoryButton.PrimaryClicked += item => Activate(inventoryButton, item);
-            inventoryButton.SecondaryClicked += DropOnGround;
+            inventoryButton.QuickMoveClicked += item => Activate(inventoryButton, item);
+            inventoryButton.SecondaryClicked += item => Equip(inventoryButton, item);
+            inventoryButton.DiscardClicked += DropOnGround;
             inventoryButton.Hovered += tooltip.Track;
             _inventoryButtons.Add(inventoryButton);
             _inventoryGrid.AddChild(inventoryButton);
@@ -132,6 +136,17 @@ public partial class InventoryPanel : PanelContainer
         if (ActiveReceiver is { } receiver)
         {
             receiver.Receive(item);
+            return;
+        }
+
+        Equip(sourceButton, item);
+    }
+
+    private void Equip(ItemSlotButton sourceButton, ItemInstance item)
+    {
+        if (ActiveReceiver?.Reserves(item) == true)
+        {
+            sourceButton.Shake();
             return;
         }
 
@@ -232,7 +247,7 @@ public partial class InventoryPanel : PanelContainer
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         _essenceRow.Display(_character.Essences.Count, (receiver as IEssenceReceiver)?.EssenceHint ?? string.Empty);
         _potionBeltRow.Display();
-        ShowHint(receiver?.InventoryHint ?? EquipHint, HintColor);
+        ShowHint(DescribeShortcuts(receiver), HintColor);
         RefreshStats();
     }
 
@@ -266,6 +281,12 @@ public partial class InventoryPanel : PanelContainer
             new StatReading("Armadura", stats.Armor, $"{stats.Armor:0}"),
             new StatReading("Bloqueio", stats.BlockChance, $"{stats.BlockChance * 100f:0.#}%")
         ]);
+    }
+
+    private static string DescribeShortcuts(IItemReceiver? receiver)
+    {
+        var actionHint = receiver is null ? EquipHint : $"{receiver.InventoryHint}   •   {ReceiverEquipHint}";
+        return $"{actionHint}\n{ShortcutsHint}";
     }
 
     private void ShowHint(string hint, Color color)
