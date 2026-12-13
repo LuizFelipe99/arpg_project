@@ -62,7 +62,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
     public StashDepositSummary DepositAll(Character character, int fallbackTabIndex)
     {
-        var tabs = _save.Tabs.Select(tab => tab with { Items = new Dictionary<int, ItemInstance>(tab.Items) }).ToList();
+        var tabs = CopyTabs();
         var depositedItems = new List<ItemInstance>();
         var skippedCount = 0;
         foreach (var item in character.Inventory.Where(item => !character.IsLocked(item)))
@@ -132,18 +132,16 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
             return false;
         }
 
-        var tabs = _save.Tabs.ToList();
-        var sourceItems = new Dictionary<int, ItemInstance>(tabs[source.TabIndex].Items);
+        var tabs = CopyTabs();
+        var sourceItems = tabs[source.TabIndex].Items;
+        var destinationItems = tabs[destination.TabIndex].Items;
         sourceItems.Remove(source.Position);
-        tabs[source.TabIndex] = tabs[source.TabIndex] with { Items = sourceItems };
-        var destinationItems = new Dictionary<int, ItemInstance>(tabs[destination.TabIndex].Items);
         if (destinationItems.Remove(destination.Position, out var displacedItem))
         {
             sourceItems[source.Position] = displacedItem;
         }
 
         destinationItems[destination.Position] = movedItem;
-        tabs[destination.TabIndex] = tabs[destination.TabIndex] with { Items = destinationItems };
         return TryReplaceSave(_save with { Tabs = tabs });
     }
 
@@ -205,6 +203,11 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
         wallet.TryExchange(price);
         return false;
+    }
+
+    private List<StashTabSave> CopyTabs()
+    {
+        return _save.Tabs.Select(tab => tab with { Items = new Dictionary<int, ItemInstance>(tab.Items) }).ToList();
     }
 
     private int? FindAffinityTab(ItemInstance item, IReadOnlyList<StashTabSave> tabs)

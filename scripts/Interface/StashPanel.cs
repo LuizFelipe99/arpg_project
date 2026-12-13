@@ -107,6 +107,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         _tabBar.PayloadDropped += (payload, tabIndex) => MoveToTab(payload, tabIndex);
         _tabBar.BuyRequested += BuyTab;
         _tabEditor.Initialize(_stash, _catalog);
+        _tabEditor.VisibilityChanged += () => _searchEdit.Visible = !_tabEditor.Visible;
         BuildItemsView(tooltip);
         _currencyView.Initialize(_character, _catalog, _currencyStash);
         _currencyView.Visible = false;
