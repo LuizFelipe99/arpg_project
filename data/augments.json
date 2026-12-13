@@ -578,6 +578,68 @@
     ]
   },
   {
+    "id": "flame_mantle_perpetual_root",
+    "skillId": "flame_mantle",
+    "name": "Brasa Serena",
+    "branch": 3,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_perpetual",
+    "skillId": "flame_mantle",
+    "name": "Manto Perpétuo",
+    "branch": 3,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/flame_mantle.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0
+      }
+    ],
+    "transformation": "Perpetual",
+    "description": "Usar liga a aura e usar de novo desliga. Ligada, não tem duração nem recarga, mas gasta mana por segundo e queima menos a cada pulso."
+  },
+  {
+    "id": "flame_mantle_perpetual_1",
+    "skillId": "flame_mantle",
+    "name": "Chama Contida",
+    "branch": 3,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.07
+      }
+    ]
+  },
+  {
+    "id": "flame_mantle_perpetual_2",
+    "skillId": "flame_mantle",
+    "name": "Fogo Constante",
+    "branch": 3,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
     "id": "meteor_rain_colossal_root",
     "skillId": "meteor_rain",
     "name": "Potência",

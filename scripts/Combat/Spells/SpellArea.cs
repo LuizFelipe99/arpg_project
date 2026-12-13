@@ -10,7 +10,8 @@ public readonly record struct SpellAreaSpec(
     float PulseInterval,
     ElementPalette Palette,
     float TravelSpeed,
-    bool IsPhysical);
+    bool IsPhysical,
+    bool IsSustained = false);
 
 public partial class SpellArea : Node2D
 {
@@ -104,9 +105,11 @@ public partial class SpellArea : Node2D
 
     public override void _Draw()
     {
-        var opacity = Mathf.Min(
-            Mathf.Min(1f, _elapsedSeconds / FadeInSeconds),
-            Mathf.Min(1f, (Duration - _activeSeconds) / FadeOutSeconds));
+        var opacity = _spec.IsSustained
+            ? 1f
+            : Mathf.Min(
+                Mathf.Min(1f, _elapsedSeconds / FadeInSeconds),
+                Mathf.Min(1f, (Duration - _activeSeconds) / FadeOutSeconds));
         if (_destination is null)
         {
             DrawCircle(Vector2.Zero, _spec.Radius, new Color(_spec.Palette.Edge, 0.2f * opacity));

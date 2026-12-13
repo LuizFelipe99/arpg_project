@@ -25,5 +25,6 @@ public enum SkillTransformation
     Targeted,
     RadialShards,
     AroundCaster,
-    ChainingTargets
+    ChainingTargets,
+    Perpetual
 }

@@ -33,6 +33,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private readonly Cooldown _leapDuration = new();
     private readonly Dictionary<string, Cooldown> _skillCooldowns = [];
     private readonly WalkOrder _walkOrder = new();
+    private readonly SustainedSkills _sustainedSkills = new();
 
     private IPlayerCommandSource _commandSource = null!;
     private GameCatalog _catalog = null!;
@@ -119,6 +120,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     public Cooldown GetCooldown(SkillDefinition skill) => _skillCooldowns[skill.Id];
 
+    public bool IsSustaining(SkillDefinition skill) => _sustainedSkills.IsActive(skill.Id);
+
     public override void _PhysicsProcess(double delta)
     {
         if (!IsAlive || IsTraveling)
@@ -179,6 +182,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         }
 
         Visible = false;
+        _sustainedSkills.Clear();
         Character.PotionBelt.EndEffects();
         Died?.Invoke(this);
     }
@@ -218,6 +222,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public void ArriveAt(Vector2 position)
     {
         GlobalPosition = position;
+        _sustainedSkills.Clear();
         _walkOrder.Cancel();
         Velocity = Vector2.Zero;
         _land = null;
@@ -250,6 +255,11 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         foreach (var potionCooldown in PotionCooldowns.Values)
         {
             potionCooldown.Advance(elapsedSeconds);
+        }
+
+        foreach (var dueSkill in _sustainedSkills.Advance(elapsedSeconds))
+        {
+            RenewSustainedSkill(dueSkill);
         }
     }
 
@@ -369,6 +379,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             TryCastSkill(slotIndex, command.AimPosition, aimDirection);
         }
 
+        _sustainedSkills.RememberHeld(command.RequestedSkillSlots);
+
         if (!command.IsAttacking || !_attackCooldown.IsReady)
         {
             return;
@@ -387,6 +399,12 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
+        if (profile.IsSustained)
+        {
+            ToggleSustainedSkill(slotIndex, profile);
+            return;
+        }
+
         var skillCooldown = GetCooldown(profile.Skill);
         if (!skillCooldown.IsReady)
         {
@@ -402,6 +420,54 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         skillCooldown.Start(profile.Cooldown);
         ShowAttack();
         SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), aimDirection, aimPosition));
+    }
+
+    private void ToggleSustainedSkill(int slotIndex, SkillProfile profile)
+    {
+        if (_sustainedSkills.WasHeld(slotIndex))
+        {
+            return;
+        }
+
+        var skillCooldown = GetCooldown(profile.Skill);
+        if (_sustainedSkills.IsActive(profile.Skill.Id))
+        {
+            skillCooldown.Start(_sustainedSkills.Stop(profile.Skill.Id));
+            RaiseMessage($"{profile.Skill.Name} desligado");
+            return;
+        }
+
+        if (!skillCooldown.IsReady)
+        {
+            return;
+        }
+
+        CastSustainedSkill(profile);
+    }
+
+    private void RenewSustainedSkill(SkillDefinition skill)
+    {
+        var profile = Character.Skills.CreateProfile(skill);
+        if (!IsAlive || !profile.IsSustained || !Character.Skills.IsLearned(skill.Id))
+        {
+            _sustainedSkills.Stop(skill.Id);
+            return;
+        }
+
+        CastSustainedSkill(profile);
+    }
+
+    private void CastSustainedSkill(SkillProfile profile)
+    {
+        if (!IsInTown && !Vitals.TrySpendMana(profile.ManaCost))
+        {
+            _sustainedSkills.Stop(profile.Skill.Id);
+            RaiseMessage($"Sem mana: {profile.Skill.Name} desligado");
+            return;
+        }
+
+        _sustainedSkills.Schedule(profile.Skill, profile.Duration);
+        SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), Vector2.Right, GlobalPosition));
     }
 
     private void ShowAttack()

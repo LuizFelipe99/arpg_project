@@ -24,9 +24,14 @@ public sealed record SkillProfile(
     private const float MinimumCostRatio = 0.3f;
     private const float ManaCostGrowthPerRank = 0.03f;
     private const float ColossalRadiusRatio = 1.9f;
+    private const int SustainPulsesPerRenewal = 4;
 
     public float WardFraction => Skill.WardFraction
         + (Transformation == SkillTransformation.Ward ? TransformationPower : 0f);
+
+    public bool IsSustained => Transformation == SkillTransformation.Perpetual;
+
+    public float SustainManaPerSecond => IsSustained ? ManaCost / Duration : 0f;
 
     public int PulseCount => Skill.PulseInterval > 0f ? (int)MathF.Round(Duration / Skill.PulseInterval) : 0;
 
@@ -95,7 +100,21 @@ public sealed record SkillProfile(
                 Radius = Radius * ColossalRadiusRatio
             },
             SkillTransformation.Fork => this with { Count = Count + TransformationCount },
+            SkillTransformation.Perpetual => Sustain(),
             _ => this
+        };
+    }
+
+    private SkillProfile Sustain()
+    {
+        var renewalSeconds = Skill.PulseInterval * SustainPulsesPerRenewal;
+        var manaScale = Skill.ManaCost > 0f ? ManaCost / Skill.ManaCost : 1f;
+        return this with
+        {
+            Duration = renewalSeconds,
+            Cooldown = renewalSeconds,
+            ManaCost = Skill.SustainManaPerSecond * manaScale * renewalSeconds,
+            DamageMultiplier = DamageMultiplier * (Skill.SustainDamageRatio + TransformationPower)
         };
     }
 

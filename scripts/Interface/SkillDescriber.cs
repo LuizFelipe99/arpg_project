@@ -267,6 +267,11 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
 
     private static string DescribeCosts(SkillProfile profile)
     {
+        if (profile.IsSustained)
+        {
+            return $"Ligar e desligar  •  Mana {profile.SustainManaPerSecond:0.#}/s enquanto ligada  •  Sem recarga";
+        }
+
         var details = new List<string>
         {
             $"Mana {profile.ManaCost:0.#} ({profile.ManaCost / profile.Cooldown:0.#}/s)",

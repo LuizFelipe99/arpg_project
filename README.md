@@ -143,6 +143,8 @@ Uma passiva pode ter `maximumRank` menor que 20. Cada efeito de passiva soma `ba
 
 A Combustão exige nível 30 e tem 4 níveis: 5% de chance de explodir por nível, até o teto de 40%, sempre com 100% do dano do jogador. O teto vale para os níveis que vierem de bônus de item. A explosão não gera outra explosão em cadeia, e o DPS das dicas não conta com ela.
 
+O Manto Ígneo tem um quarto caminho, **Manto Perpétuo** (`Perpetual`): usar liga a aura e usar de novo desliga, e segurar a tecla não fica ligando e desligando. Ligada, ela não tem duração nem recarga, gasta mana por segundo (`sustainManaPerSecond` em `skills.json`, 4/s, reduzido pelos aprimoramentos de mana) e cada pulso causa 60% do normal (`sustainDamageRatio`). Por dentro, o jogador renova a aura a cada 4 pulsos (2 s) e paga a mana desse trecho, então os amigos no co-op veem a aura pelo mesmo caminho das outras magias. Sem mana, ela desliga com aviso; desliga também ao morrer e ao trocar de área. Desligar espera o trecho atual acabar antes de poder ligar de novo, para nunca acumular duas auras. A barra de ações mostra **ON** enquanto ela está ligada. A árvore de aprimoramentos aceita magias com quatro caminhos.
+
 `data/augment_tiers.json` define em que nível do personagem cada ponto de aprimoramento libera, pela posição do nó: 5, 10 e 15 no primeiro, 20 no caminho, 30, 60 e 90 nas pontas. A regra vale para toda magia, inclusive as novas.
 
 Cada `SkillKind` tem um conjurador em `scripts/Combat/Spells`. `DamageFormula` é usada tanto pelo dano real quanto pelo DPS das dicas.
