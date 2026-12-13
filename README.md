@@ -13,6 +13,19 @@ Importe `project.godot` no Godot e pressione F5.
 
 O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (`.github/workflows/build.yml`).
 
+## Gerar o executável para Windows
+
+A configuração fica em `export_presets.cfg` (preset **Windows Desktop**), que já inclui as tabelas de `data/*.json` no pacote. A pasta gerada, `build/windows`, fica fora do Git.
+
+1. Só na primeira vez: no Godot, **Editor > Gerenciar modelos de exportação > Baixar e instalar** (precisa ser a mesma versão 4.7.2 .NET).
+2. **Projeto > Exportar**, escolha **Windows Desktop** e clique em **Exportar projeto**. Ou, no PowerShell, na pasta do projeto, usando o executável do Godot .NET:
+
+```powershell
+godot --headless --export-release "Windows Desktop" "build/windows/ARPG Base.exe"
+```
+
+Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pasta `data_ArpgBase_windows_x86_64`). Não precisa instalar Godot nem .NET. O executável usa a mesma pasta de saves do editor, `%APPDATA%\Godot\app_userdata\ARPG Base`.
+
 ## Controles
 
 | Tecla | Ação |
