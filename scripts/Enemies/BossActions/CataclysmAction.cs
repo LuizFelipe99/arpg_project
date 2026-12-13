@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using ArpgBase.World;
 
 namespace ArpgBase.Enemies.BossActions;
@@ -13,7 +12,7 @@ public sealed class CataclysmAction : IBossAction
     private float _elapsedSeconds;
     private bool _hasStarted;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         if (!_hasStarted)
         {

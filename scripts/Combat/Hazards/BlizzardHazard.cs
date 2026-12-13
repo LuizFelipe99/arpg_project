@@ -54,4 +54,6 @@ public sealed class BlizzardHazard(IReadOnlyList<Vector2> route, float shelterRa
             _routeIndex++;
         }
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.Blizzard, [.. route], shelterRadius, damage);
 }

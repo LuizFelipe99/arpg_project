@@ -63,6 +63,7 @@ public partial class Game : Node2D
         _hud.QuitRequested += () => GetTree().Quit();
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
+        _horde.BossAnnounced += message => _hud.Announce(message, BossColor);
         _navigator.Initialize(_catalog, _player, _random);
         _groupTravel = new GroupTravel(
             _catalog, _navigator, _room, _player, Travel, message => _hud.Announce(message, RewardColor));
@@ -78,6 +79,7 @@ public partial class Game : Node2D
         _room.Presence.Initialize(_room, _player, _catalog);
         _room.Horde.Initialize(_room, _horde, _navigator, _catalog, _player);
         _room.Echoes.Initialize(_room, _player, _catalog, _combatDirector);
+        _room.BossFight.Initialize(_room, _hazards, _horde);
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
@@ -190,9 +192,6 @@ public partial class Game : Node2D
                 return;
             case ZoneKind.Hunt:
                 OpenExit(zone);
-                return;
-            case ZoneKind.Boss:
-                _horde.Boss!.Announced += message => _hud.Announce(message, BossColor);
                 return;
         }
     }
@@ -358,7 +357,7 @@ public partial class Game : Node2D
 
     private void HandlePlayerDeath(Player player)
     {
-        var message = _groupTravel.IsInGroupHunt ? "Você morreu\nVolte ao grupo pelo portal da cidade" : "Você morreu";
+        var message = _groupTravel.IsInGroupMap ? "Você morreu\nVolte ao grupo pelo portal da cidade" : "Você morreu";
         _hud.Announce(message, DangerColor);
         GetTree().CreateTimer(RespawnDelaySeconds).Timeout += ReturnAfterDeath;
     }
@@ -366,12 +365,26 @@ public partial class Game : Node2D
     private void ReturnAfterDeath()
     {
         var town = _catalog.GetTownOfAct(_navigator.CurrentZone.Definition.Act);
-        if (!_groupTravel.IsInGroupHunt)
+        if (!_groupTravel.IsInGroupMap)
         {
             TravelTo(town, false);
             return;
         }
 
+        ResetBossIfGroupIsGone();
         Travel(() => _navigator.EnterTownThroughPortal(town));
+    }
+
+    private void ResetBossIfGroupIsGone()
+    {
+        var isGroupGone = _room.Horde.IsLeading && _room.Presence.NearbyPlayers.Count == 0;
+        if (!isGroupGone || _horde.Boss is not { IsAlive: true } boss)
+        {
+            return;
+        }
+
+        _horde.ClearMinions();
+        _hazards.Clear();
+        boss.ResetFight();
     }
 }

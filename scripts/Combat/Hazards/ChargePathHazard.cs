@@ -17,4 +17,6 @@ public sealed class ChargePathHazard(Vector2 origin, Vector2 destination, float 
         var opacity = 0.18f + 0.3f * _elapsedSeconds / duration;
         field.DrawLine(origin, destination, new Color(HazardField.WarningColor, opacity), width);
     }
+
+    public HazardMessage Describe() => HazardMessage.Of(HazardKind.ChargePath, [origin, destination], width, duration);
 }

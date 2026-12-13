@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 
 namespace ArpgBase.Enemies.BossActions;
 
@@ -11,17 +10,17 @@ public sealed class WhirlpoolAction : IBossAction
 
     private float _elapsedSeconds;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         if (_elapsedSeconds == 0f)
         {
             boss.Announce("Redemoinho! Fuja do centro!");
             boss.Hazards.Add(new BlastHazard(
                 boss.GlobalPosition, BlastRadius, DurationSeconds, boss.Traits.BlastDamage * 1.4f));
+            boss.Hazards.Add(new WhirlpoolHazard(boss.GlobalPosition, DurationSeconds, PullSpeed));
         }
 
         _elapsedSeconds += elapsedSeconds;
-        target.Pull(target.GlobalPosition.DirectionTo(boss.GlobalPosition) * PullSpeed);
         return _elapsedSeconds >= DurationSeconds;
     }
 }

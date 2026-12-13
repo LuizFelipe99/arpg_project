@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Enemies.BossActions;
@@ -13,7 +12,7 @@ public sealed class OrbAction(int phase) : IBossAction
     private int _launchedRings;
     private float _timeUntilRing = 0.5f;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         _timeUntilRing -= elapsedSeconds;
         if (_timeUntilRing > 0f)

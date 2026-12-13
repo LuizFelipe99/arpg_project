@@ -1,5 +1,4 @@
 using ArpgBase.Combat.Hazards;
-using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Enemies.BossActions;
@@ -15,7 +14,7 @@ public sealed class IceLanceAction(int phase) : IBossAction
     private int _launchedLances;
     private float _timeUntilLance;
 
-    public bool Advance(Boss boss, Player target, float elapsedSeconds)
+    public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {
         _timeUntilLance -= elapsedSeconds;
         if (_timeUntilLance > 0f)

@@ -37,6 +37,8 @@ public partial class EnemyHorde : Node2D
     public event Action<Enemy, StatusApplication>? EnemyStatusReported;
     public event Action<Enemy, Vector2, float>? EnemyDragReported;
     public event Action<Enemy, Vector2>? EnemyShot;
+    public event Action<string>? BossAnnounced;
+    public event Action<Enemy>? MinionSummoned;
 
     public IReadOnlyList<Enemy> Enemies => _enemies;
     public Boss? Boss => _enemies.OfType<Boss>().FirstOrDefault();
@@ -148,7 +150,13 @@ public partial class EnemyHorde : Node2D
 
     public Boss SpawnBoss(EnemySpawn spawn)
     {
-        return Add(_bossScene.Instantiate<Boss>(), spawn);
+        var boss = Add(_bossScene.Instantiate<Boss>(), spawn);
+        boss.FindTargetsNear = reach => _targets
+            .Where(target => target.CanBeTargeted && target.GlobalPosition.DistanceTo(boss.GlobalPosition) <= reach)
+            .ToList();
+        boss.Announced += message => BossAnnounced?.Invoke(message);
+        boss.MinionSummoned += minion => MinionSummoned?.Invoke(minion);
+        return boss;
     }
 
     public TrainingDummy SpawnTrainingDummy(EnemySpawn spawn)

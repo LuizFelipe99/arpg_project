@@ -298,6 +298,12 @@ public partial class Enemy : CharacterBody2D
 
     protected virtual float LimitDamage(float amount) => amount;
 
+    protected void RestoreHealth()
+    {
+        Health = MaximumHealth;
+        QueueRedraw();
+    }
+
     protected virtual void LoseHealth(float amount)
     {
         Health -= amount;
