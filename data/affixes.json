@@ -503,5 +503,102 @@
     ],
     "weight": 12,
     "classId": null
+  },
+  {
+    "range": {
+      "stat": "CooldownReduction",
+      "minimum": 0.03,
+      "maximum": 0.08,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Helmet",
+      "Amulet",
+      "Ring",
+      "Weapon"
+    ],
+    "weight": 10,
+    "classId": null,
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "AllSkillLevels",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Amulet",
+      "Helmet",
+      "Weapon"
+    ],
+    "weight": 4,
+    "classId": null,
+    "minimumRarityId": "legendary"
+  },
+  {
+    "range": {
+      "stat": "FireSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "IceSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "LightningSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "PhysicalSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "viking",
+    "minimumRarityId": "rare"
   }
 ]

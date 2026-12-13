@@ -18,15 +18,17 @@ public partial class CharacterWindow : PanelContainer
     private readonly CharacterStatSheet _statSheet = new();
     private readonly SkillTreeBoard _skillTreeBoard = new();
     private readonly Button _skinButton = new() { ClipText = true };
+    private readonly BuildBar _buildBar = new();
 
     private Character _character = null!;
 
     public event Action? CharacterSwitchRequested;
     public event Action<SkillDefinition>? AugmentsRequested;
 
-    public void Initialize(Character character, GameCatalog catalog, SkillTooltip tooltip)
+    public void Initialize(Character character, GameCatalog catalog, SkillTooltip tooltip, Func<bool> isInTown)
     {
         _character = character;
+        _buildBar.Initialize(character, isInTown);
         _attributeList.Initialize(character, catalog);
         _statSheet.Initialize(character);
         _skillTreeBoard.Initialize(character, catalog, tooltip);
@@ -68,8 +70,11 @@ public partial class CharacterWindow : PanelContainer
         attributeColumn.AddChild(_statSheet);
         body.AddChild(attributeColumn);
         body.AddChild(new VSeparator());
-        _skillTreeBoard.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        body.AddChild(_skillTreeBoard);
+        var skillColumn = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        skillColumn.AddThemeConstantOverride("separation", 4);
+        skillColumn.AddChild(_buildBar);
+        skillColumn.AddChild(_skillTreeBoard);
+        body.AddChild(skillColumn);
         return body;
     }
 
@@ -113,5 +118,6 @@ public partial class CharacterWindow : PanelContainer
         _attributeList.Refresh();
         _statSheet.Refresh();
         _skillTreeBoard.Refresh();
+        _buildBar.Refresh();
     }
 }

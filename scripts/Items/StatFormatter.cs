@@ -39,7 +39,15 @@ public static class StatFormatter
         [StatType.HealthPotionHealing] = ("Cura das poções de vida", true),
         [StatType.ManaPotionHealing] = ("Mana das poções de mana", true),
         [StatType.HealthPotionCapacity] = ("Poções de vida carregadas", false),
-        [StatType.ManaPotionCapacity] = ("Poções de mana carregadas", false)
+        [StatType.ManaPotionCapacity] = ("Poções de mana carregadas", false),
+        [StatType.CooldownReduction] = ("Redução de recarga", true),
+        [StatType.AllSkillLevels] = ("nível em todas as magias", false),
+        [StatType.FireSkillLevels] = ("nível nas magias de Fogo", false),
+        [StatType.IceSkillLevels] = ("nível nas magias de Gelo", false),
+        [StatType.LightningSkillLevels] = ("nível nas magias de Raio", false),
+        [StatType.DeathSkillLevels] = ("nível nas magias de Morte", false),
+        [StatType.PoisonSkillLevels] = ("nível nas magias de Veneno", false),
+        [StatType.PhysicalSkillLevels] = ("nível nas magias Físicas", false)
     };
 
     public static string Describe(StatRoll roll)

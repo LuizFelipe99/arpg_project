@@ -10,6 +10,8 @@ public sealed class Character
 {
     public const int InventoryCapacity = 64;
     public const int MaximumLevel = 100;
+    public const int BuildCount = 3;
+    public const int MaximumBuildNameLength = 18;
 
     private const float BaseExperienceToLevel = 95f;
     private const float ExperienceGrowthExponent = 1.6f;
@@ -19,6 +21,7 @@ public sealed class Character
     private readonly Dictionary<EquipmentSlot, ItemInstance> _reserveWeapons;
     private readonly Dictionary<PotionType, int> _potions;
     private readonly HashSet<Guid> _lockedItemIds;
+    private readonly List<CharacterBuildSave> _builds;
     private readonly Dictionary<Element, ElementPalette> _palettes = [];
 
     private readonly GameCatalog _catalog;
@@ -38,10 +41,12 @@ public sealed class Character
         ActiveWeaponSet = WeaponSet.Normalize(save.ActiveWeaponSet);
         _potions = new Dictionary<PotionType, int>(save.Potions);
         _lockedItemIds = [.. save.LockedItemIds ?? []];
+        _builds = PrepareBuilds(save);
+        ActiveBuildIndex = Math.Clamp(save.ActiveBuildIndex, 0, BuildCount - 1);
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
-        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillSpeedBonus);
+        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus);
         Skills.Changed += NotifyChange;
         Essences = new EssencePouch(save.Essences, catalog);
         Essences.Changed += NotifyChange;
@@ -78,6 +83,8 @@ public sealed class Character
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipment => _equipment;
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> ReserveWeapons => _reserveWeapons;
     public int ActiveWeaponSet { get; private set; }
+    public int ActiveBuildIndex { get; private set; }
+    public IReadOnlyList<string> BuildNames => _builds.Select(build => build.Name).ToList();
     public bool IsInventoryFull => _inventory.Count >= InventoryCapacity;
     public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
 
@@ -115,6 +122,8 @@ public sealed class Character
             Essences = new Dictionary<string, int>(Essences.Counts),
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
             LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
+            Builds = ListBuildsWithActiveSnapshot(),
+            ActiveBuildIndex = ActiveBuildIndex,
             EffectPotionSlots = [.. PotionBelt.SlotIds],
             OwnedEffectPotionIds = [.. PotionBelt.OwnedEffectIds],
             EffectPotionCharges = new Dictionary<string, int>(PotionBelt.Charges)
@@ -335,6 +344,45 @@ public sealed class Character
         NotifyChange();
     }
 
+    public void SwitchBuild(int buildIndex)
+    {
+        if (buildIndex == ActiveBuildIndex || buildIndex < 0 || buildIndex >= BuildCount)
+        {
+            return;
+        }
+
+        _builds[ActiveBuildIndex] = SnapshotActiveBuild();
+        ActiveBuildIndex = buildIndex;
+        var build = _builds[buildIndex];
+        Attributes.Load(build.AttributePoints, Level);
+        Skills.Load(build, Level);
+        NotifyChange();
+    }
+
+    public void CopyActiveBuild(int targetIndex)
+    {
+        if (targetIndex == ActiveBuildIndex || targetIndex < 0 || targetIndex >= BuildCount)
+        {
+            return;
+        }
+
+        _builds[targetIndex] = SnapshotActiveBuild() with { Name = _builds[targetIndex].Name };
+        NotifyChange();
+    }
+
+    public void RenameActiveBuild(string name)
+    {
+        var trimmedName = name.Trim();
+        if (trimmedName.Length == 0)
+        {
+            return;
+        }
+
+        var shortenedName = trimmedName[..Math.Min(trimmedName.Length, MaximumBuildNameLength)];
+        _builds[ActiveBuildIndex] = _builds[ActiveBuildIndex] with { Name = shortenedName };
+        NotifyChange();
+    }
+
     public void SwapWeaponSets()
     {
         foreach (var slot in WeaponSet.Slots)
@@ -444,17 +492,73 @@ public sealed class Character
         }
     }
 
+    private static List<CharacterBuildSave> PrepareBuilds(CharacterSave save)
+    {
+        var builds = (save.Builds ?? []).Take(BuildCount).ToList();
+        if (builds.Count == 0)
+        {
+            builds.Add(new CharacterBuildSave
+            {
+                SkillRanks = new Dictionary<string, int>(save.SkillRanks),
+                AugmentRanks = new Dictionary<string, int>(save.AugmentRanks),
+                AttributePoints = new Dictionary<CharacterAttribute, int>(save.AttributePoints),
+                SkillSlots = [.. save.SkillSlots]
+            });
+        }
+
+        while (builds.Count < BuildCount)
+        {
+            builds.Add(new CharacterBuildSave());
+        }
+
+        return builds.Select((build, buildIndex) => NameBuild(build, buildIndex)).ToList();
+    }
+
+    private static CharacterBuildSave NameBuild(CharacterBuildSave build, int buildIndex)
+    {
+        return string.IsNullOrWhiteSpace(build.Name) || build.Name == "Build"
+            ? build with { Name = $"Build {buildIndex + 1}" }
+            : build;
+    }
+
+    private CharacterBuildSave SnapshotActiveBuild()
+    {
+        return _builds[ActiveBuildIndex] with
+        {
+            SkillRanks = new Dictionary<string, int>(Skills.Book.Ranks),
+            AugmentRanks = new Dictionary<string, int>(Skills.Augments.Ranks),
+            AttributePoints = new Dictionary<CharacterAttribute, int>(Attributes.InvestedPoints),
+            SkillSlots = [.. Skills.Loadout.SkillIds]
+        };
+    }
+
+    private List<CharacterBuildSave> ListBuildsWithActiveSnapshot()
+    {
+        var builds = _builds.ToList();
+        builds[ActiveBuildIndex] = SnapshotActiveBuild();
+        return builds;
+    }
+
     private bool IsCarried(Guid itemId)
     {
         return _inventory.Any(item => item.Id == itemId) || _equipment.Values.Any(item => item.Id == itemId);
     }
 
-    private float ReadSkillSpeedBonus() => Stats.SkillSpeedBonus;
+    private SkillHaste ReadSkillHaste() => Stats.SkillHaste;
+
+    private int ReadSkillLevelBonus(Element element) => Stats.GetSkillLevelBonus(element);
 
     private CharacterStats CalculateStats()
     {
         return new CharacterStats(
-            Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes, PotionBelt.ActiveBonuses);
+            Class,
+            Level,
+            _equipment.Values,
+            Skills.Book,
+            Attributes,
+            _catalog.Attributes,
+            PotionBelt.ActiveBonuses,
+            _catalog.StatLimits);
     }
 
     private void NotifyChange()

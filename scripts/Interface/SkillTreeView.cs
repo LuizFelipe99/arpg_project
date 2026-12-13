@@ -61,7 +61,8 @@ public partial class SkillTreeView : Control
                 _character.Skills.IsUnlocked(node),
                 FindBadge(node),
                 FindIconPath(node),
-                accentColor));
+                accentColor,
+                FindBonusRank(node)));
         }
 
         foreach (var (skill, augmentButton) in _augmentButtonsBySkill)
@@ -88,6 +89,11 @@ public partial class SkillTreeView : Control
     private static Vector2 GetPosition(SkillTreeNode node) => Margin + new Vector2(node.Column, node.Row) * Spacing;
 
     private static Vector2 GetCenter(SkillTreeNode node) => GetPosition(node) + Vector2.One * NodeSize / 2f;
+
+    private int FindBonusRank(SkillTreeNode node)
+    {
+        return _catalog.FindSkill(node.Id) is { } skill ? _character.Skills.GetBonusRank(skill) : 0;
+    }
 
     private string FindIconPath(SkillTreeNode node)
     {

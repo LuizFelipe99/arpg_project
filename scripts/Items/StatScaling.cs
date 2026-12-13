@@ -4,8 +4,25 @@ public static class StatScaling
 {
     private const float PowerGrowthPerLevel = 0.12f;
 
+    private static readonly HashSet<StatType> WholeNumberStats =
+    [
+        StatType.ProjectileCount,
+        StatType.AllSkillLevels,
+        StatType.FireSkillLevels,
+        StatType.IceSkillLevels,
+        StatType.LightningSkillLevels,
+        StatType.DeathSkillLevels,
+        StatType.PoisonSkillLevels,
+        StatType.PhysicalSkillLevels
+    ];
+
     public static float Scale(StatRange range, RarityDefinition rarity, int itemLevel, float baseValue)
     {
+        if (WholeNumberStats.Contains(range.Stat))
+        {
+            return MathF.Round(baseValue);
+        }
+
         if (!range.ScalesWithLevel)
         {
             return MathF.Round(baseValue, 3);

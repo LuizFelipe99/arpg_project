@@ -13,7 +13,18 @@ public sealed class AttributeAllocation
         int level)
     {
         _characterClass = characterClass;
-        _investedPoints = new Dictionary<CharacterAttribute, int>(investedPoints);
+        _investedPoints = [];
+        Load(investedPoints, level);
+    }
+
+    public void Load(IReadOnlyDictionary<CharacterAttribute, int> investedPoints, int level)
+    {
+        _investedPoints.Clear();
+        foreach (var (attribute, points) in investedPoints)
+        {
+            _investedPoints[attribute] = points;
+        }
+
         if (_investedPoints.Values.Sum() > PointsPerLevel * level)
         {
             _investedPoints.Clear();

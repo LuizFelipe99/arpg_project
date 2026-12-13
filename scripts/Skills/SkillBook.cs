@@ -25,9 +25,20 @@ public sealed class SkillBook
         _nodesById = trees.SelectMany(tree => tree.Nodes).ToDictionary(node => node.Id);
         _passives = passives.Where(passive => _nodesById.ContainsKey(passive.Id)).ToList();
         _maximumRanksByNode = _passives.ToDictionary(passive => passive.Id, passive => passive.MaximumRank);
-        _ranks = savedRanks
-            .Where(entry => _nodesById.TryGetValue(entry.Key, out var node) && level >= node.RequiredLevel)
-            .ToDictionary(entry => entry.Key, entry => Math.Clamp(entry.Value, 0, GetMaximumRank(entry.Key)));
+        _ranks = [];
+        Load(savedRanks, level);
+    }
+
+    public void Load(IReadOnlyDictionary<string, int> savedRanks, int level)
+    {
+        _ranks.Clear();
+        var validRanks = savedRanks
+            .Where(entry => _nodesById.TryGetValue(entry.Key, out var node) && level >= node.RequiredLevel);
+        foreach (var (nodeId, rank) in validRanks)
+        {
+            _ranks[nodeId] = Math.Clamp(rank, 0, GetMaximumRank(nodeId));
+        }
+
         var isOverLimit = _ranks.Values.Any(rank => rank > GetRankLimit(level));
         if (isOverLimit || _ranks.Values.Sum() > PointsPerLevel * level)
         {

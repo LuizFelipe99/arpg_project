@@ -1,3 +1,4 @@
+using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
@@ -8,18 +9,21 @@ public sealed class CharacterSkills
 {
     private readonly GameCatalog _catalog;
     private readonly Func<int> _readLevel;
-    private readonly Func<float> _readSkillSpeedBonus;
+    private readonly Func<SkillHaste> _readSkillHaste;
+    private readonly Func<Element, int> _readSkillLevelBonus;
 
     public CharacterSkills(
         GameCatalog catalog,
         CharacterClass characterClass,
         CharacterSave save,
         Func<int> readLevel,
-        Func<float> readSkillSpeedBonus)
+        Func<SkillHaste> readSkillHaste,
+        Func<Element, int> readSkillLevelBonus)
     {
         _catalog = catalog;
         _readLevel = readLevel;
-        _readSkillSpeedBonus = readSkillSpeedBonus;
+        _readSkillHaste = readSkillHaste;
+        _readSkillLevelBonus = readSkillLevelBonus;
         Trees = catalog.SkillTrees.Where(tree => tree.ClassId == characterClass.Id).ToList();
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
         Augments = new AugmentBook(catalog.Augments, catalog.AugmentTiers, save.AugmentRanks, save.Level);
@@ -72,10 +76,16 @@ public sealed class CharacterSkills
 
     public SkillProfile CreateProfile(SkillDefinition skill, int additionalRanks = 0)
     {
-        var rank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
+        var investedRank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
+        var rank = investedRank + GetBonusRank(skill);
         var transformation = Augments.FindActivePath(skill)?.Transformation;
         return SkillProfile.Create(
-            skill, rank, Augments.SumModifiers(skill), transformation, _readSkillSpeedBonus());
+            skill, rank, Augments.SumModifiers(skill), transformation, _readSkillHaste());
+    }
+
+    public int GetBonusRank(SkillDefinition skill)
+    {
+        return Book.GetRank(skill.Id) > 0 ? Math.Max(0, _readSkillLevelBonus(skill.Element)) : 0;
     }
 
     public void Invest(SkillTreeNode node, int points)
@@ -118,6 +128,14 @@ public sealed class CharacterSkills
     {
         Book.Reset();
         Augments.Reset();
+        Changed?.Invoke();
+    }
+
+    public void Load(CharacterBuildSave build, int level)
+    {
+        Book.Load(build.SkillRanks, level);
+        Augments.Load(build.AugmentRanks, level);
+        Loadout.Load(build.SkillSlots);
         Changed?.Invoke();
     }
 

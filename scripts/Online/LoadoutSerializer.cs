@@ -17,6 +17,7 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
             Inventory = [],
             ReserveWeaponSet = [],
             LockedItemIds = [],
+            Builds = [],
             UnlockedZoneIds = [],
             ClearedDifficultyIds = [],
             Potions = []

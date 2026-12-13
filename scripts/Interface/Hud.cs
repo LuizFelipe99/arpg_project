@@ -47,6 +47,7 @@ public partial class Hud : CanvasLayer
     private readonly ExclusiveWindowGroup _leftWindows = new();
 
     private Dictionary<string, Control> _windowsByAction = [];
+    private bool _isInTown = true;
     private Player _player = null!;
     private Tween? _announcementTween;
     private Tween? _damageFlashTween;
@@ -107,6 +108,7 @@ public partial class Hud : CanvasLayer
 
     public void ShowZone(Zone zone)
     {
+        _isInTown = zone.Definition.IsTown;
         _minimap.ShowZone(zone);
         _areaMap.ShowZone(zone);
         _worldMapPanel.ShowZone(zone.Definition);
@@ -270,7 +272,7 @@ public partial class Hud : CanvasLayer
 
     private void InitializeCharacterWindows(Character character, GameCatalog catalog)
     {
-        _characterWindow.Initialize(character, catalog, _skillTooltip);
+        _characterWindow.Initialize(character, catalog, _skillTooltip, () => _isInTown);
         _characterWindow.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _augmentPanel.Initialize(character, catalog, _skillTooltip);
         _characterWindow.AugmentsRequested += skill =>

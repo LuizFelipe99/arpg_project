@@ -37,6 +37,7 @@ public partial class CharacterStatSheet : VBoxContainer
             new("Chance crítica", stats => $"{stats.CriticalChance * 100f:0.#}%", StatType.CriticalChance),
             new("Dano crítico", stats => $"{stats.CriticalDamageMultiplier * 100f:0}%", StatType.CriticalDamage),
             new("Dano de habilidade", stats => $"+{stats.SkillDamageBonus * 100f:0.#}%", StatType.SkillDamage),
+            new("Redução de recarga", DescribeCooldownReduction, StatType.CooldownReduction),
             new("Projéteis", stats => $"{stats.ProjectileCount}", StatType.ProjectileCount)
         ]),
         new("Bônus elemental",
@@ -103,6 +104,12 @@ public partial class CharacterStatSheet : VBoxContainer
             bonusLabel.Text = DescribeBonus(row);
             bonusLabel.Modulate = bonusLabel.Text == NoBonus ? MutedColor : BonusColor;
         }
+    }
+
+    private static string DescribeCooldownReduction(CharacterStats stats)
+    {
+        var reduction = $"{stats.CooldownReduction * 100f:0.#}%";
+        return stats.IsCooldownReductionCapped ? $"{reduction} (limite)" : reduction;
     }
 
     private static StatRow CreateElementRow(string label, Element element)

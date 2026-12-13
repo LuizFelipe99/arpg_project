@@ -8,7 +8,8 @@ public readonly record struct RankButtonState(
     bool IsUnlocked,
     string Badge,
     string IconPath,
-    Color AccentColor);
+    Color AccentColor,
+    int BonusRank = 0);
 
 public partial class RankButton : Button
 {
@@ -18,6 +19,7 @@ public partial class RankButton : Button
     private static readonly Color LockedTint = new(0.3f, 0.3f, 0.34f);
     private static readonly Color BackgroundColor = new(0.09f, 0.08f, 0.12f);
     private static readonly Color BadgeColor = new(1f, 0.85f, 0.4f);
+    private static readonly Color BonusRankColor = new(0.5f, 0.95f, 0.55f);
 
     private int _cornerRadius;
     private Label _rankLabel = null!;
@@ -42,7 +44,10 @@ public partial class RankButton : Button
             ? state.AccentColor
             : state.IsUnlocked ? state.AccentColor.Darkened(0.5f) : LockedColor;
         Icon = GD.Load<Texture2D>(state.IconPath);
-        _rankLabel.Text = $"{state.Rank}/{state.MaximumRank}";
+        _rankLabel.Text = state.BonusRank > 0
+            ? $"{state.Rank}+{state.BonusRank}"
+            : $"{state.Rank}/{state.MaximumRank}";
+        _rankLabel.AddThemeColorOverride("font_color", state.BonusRank > 0 ? BonusRankColor : Colors.White);
         _badgeLabel.Text = state.Badge;
         ApplyIconColor(state.IsUnlocked ? Colors.White : LockedTint);
         foreach (var styleName in new[] { "normal", "hover", "pressed" })

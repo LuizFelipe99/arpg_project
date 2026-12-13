@@ -13,6 +13,19 @@ Importe `project.godot` no Godot e pressione F5.
 
 O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (`.github/workflows/build.yml`).
 
+## Gerar o executável para Windows
+
+A configuração fica em `export_presets.cfg` (preset **Windows Desktop**), que já inclui as tabelas de `data/*.json` no pacote. A pasta gerada, `build/windows`, fica fora do Git.
+
+1. Só na primeira vez: no Godot, **Editor > Gerenciar modelos de exportação > Baixar e instalar** (precisa ser a mesma versão 4.7.2 .NET).
+2. **Projeto > Exportar**, escolha **Windows Desktop** e clique em **Exportar projeto**. Ou, no PowerShell, na pasta do projeto, usando o executável do Godot .NET:
+
+```powershell
+godot --headless --export-release "Windows Desktop" "build/windows/ARPG Base.exe"
+```
+
+Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pasta `data_ArpgBase_windows_x86_64`). Não precisa instalar Godot nem .NET. O executável usa a mesma pasta de saves do editor, `%APPDATA%\Godot\app_userdata\ARPG Base`.
+
 ## Controles
 
 | Tecla | Ação |
@@ -116,9 +129,13 @@ As janelas ficam em duas áreas: o inventário sempre à direita e uma janela pr
 
 A janela do personagem (C ou K) junta tudo: à esquerda os atributos, com o efeito de cada um ao passar o mouse, e os status em abas **Base**, **Ofensivo** e **Defensivo**; à direita as duas árvores de magia da classe. O botão **+** ao lado de uma magia abre os aprimoramentos, e **Voltar** retorna à janela. A janela fica em `CharacterWindow`, montada a partir de `CharacterAttributeList`, `CharacterStatSheet` e `SkillTreeBoard`.
 
+Cada personagem tem 3 **builds** salvas, nos botões 1, 2 e 3 em cima das árvores. Uma build guarda pontos de magia, aprimoramentos, atributos e atalhos da barra; o que muda na build ativa é salvo nela sozinho. A troca só funciona na cidade. O campo ao lado renomeia a build ativa (Enter), e **Copiar para** copia a build ativa para outro espaço. Os pontos ganhos ao subir de nível valem para todas, e redistribuir afeta só a ativa. Saves antigos abrem com a build atual no espaço 1 (`Builds` e `ActiveBuildIndex` no save do personagem; não vão pela rede).
+
 `data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
 
-Cada magia tem `pace` em `skills.json`: `Quick` (Rápida) ou `Powerful` (Poderosa). Nas Rápidas, a velocidade da classe encurta a recarga: `recarga / (1 + velocidade)`, com bônus de até 100%, então a recarga cai no máximo pela metade. As Poderosas não aceleram. A conta fica em `SkillProfile` e vale para a recarga real, a barra de ações e o DPS das dicas. Conjurar mais rápido também gasta mana mais rápido.
+Cada magia tem `pace` em `skills.json`: `Quick` (Rápida) ou `Powerful` (Poderosa). Nas Rápidas, a velocidade da classe encurta a recarga: `recarga / (1 + velocidade)`, com bônus de até 100%, então a recarga cai no máximo pela metade. As Poderosas não aceleram com a velocidade. A conta fica em `SkillProfile` e vale para a recarga real, a barra de ações e o DPS das dicas. Conjurar mais rápido também gasta mana mais rápido. A **Redução de recarga** dos itens encurta só a recarga das Poderosas: `recarga × (1 − redução)`, com limite de 40% somando todos os itens (`maximumCooldownReduction` em `data/stat_limits.json`). Ela aparece a partir de Raro em elmo, amuleto, anel e arma, com 3% a 8% por item (`minimumRarityId` em `data/affixes.json`). Magias com duração nunca ficam ativas o tempo todo: a recarga reduzida não fica menor que a duração + 2 s (`minimumDowntimeSeconds`). Esquiva, poções e portal não mudam. A janela do personagem mostra o total na aba Ofensivo e avisa quando chega ao limite.
+
+Itens podem dar **nível nas magias**: +1 em todas (só Lendário e Profano, em amuleto, elmo e arma) ou +1 a +2 nas de um elemento (a partir de Raro; Fogo, Gelo e Raio para o Arcanista e Físico para o Viking). Armas com elemento só recebem o bônus geral ou o do próprio elemento. O bônus só vale para magias com pelo menos 1 ponto, passa do nível 20 e não conta para passivas nem aprimoramentos; bônus de vários itens somam. Dano, custo de mana, descrição e DPS usam o nível com bônus, e a árvore mostra `14+3` em verde. Redistribuir devolve só os pontos investidos. A conta fica em `CharacterSkills.CreateProfile` e `CharacterStats.GetSkillLevelBonus`.
 
 Uma passiva pode ter `maximumRank` menor que 20. Cada efeito de passiva soma `baseValue` com `valuePerRank` vezes o nível, até `maximumValue`. Ao carregar o save, pontos acima do nível máximo de uma passiva, ou numa passiva que agora exige nível maior que o do personagem, voltam para o personagem.
 

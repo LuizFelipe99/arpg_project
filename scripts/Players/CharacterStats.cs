@@ -26,7 +26,8 @@ public sealed class CharacterStats
         SkillBook skillBook,
         AttributeAllocation allocation,
         IReadOnlyList<AttributeDefinition> attributes,
-        IReadOnlyDictionary<StatType, float> temporaryBonuses)
+        IReadOnlyDictionary<StatType, float> temporaryBonuses,
+        StatLimits limits)
     {
         _skillBook = skillBook;
         _temporaryBonuses = temporaryBonuses;
@@ -55,6 +56,9 @@ public sealed class CharacterStats
         var speedBonus = GetBonus(SpeedStat);
         AttacksPerSecond = characterClass.AttacksPerSecond * (1f + speedBonus);
         SkillSpeedBonus = Math.Min(MaximumSkillSpeedBonus, speedBonus);
+        CooldownReduction = Math.Min(limits.MaximumCooldownReduction, GetBonus(StatType.CooldownReduction));
+        IsCooldownReductionCapped = GetBonus(StatType.CooldownReduction) >= limits.MaximumCooldownReduction;
+        SkillHaste = new SkillHaste(SkillSpeedBonus, CooldownReduction, limits.MinimumDowntimeSeconds);
         CriticalChance = Math.Min(1f, characterClass.CriticalChance + GetBonus(StatType.CriticalChance));
         CriticalDamageMultiplier = characterClass.CriticalDamage + GetBonus(StatType.CriticalDamage);
         MaximumHealth = characterClass.BaseHealth
@@ -71,10 +75,19 @@ public sealed class CharacterStats
             + GetBonus(StatType.LifeOnHit);
     }
 
+    public int GetSkillLevelBonus(Element element)
+    {
+        var elementBonus = ElementStats.FindSkillLevelStat(element) is { } elementStat ? GetItemBonus(elementStat) : 0f;
+        return (int)MathF.Round(GetItemBonus(StatType.AllSkillLevels) + elementBonus);
+    }
+
     public float Damage { get; }
     public StatType SpeedStat { get; }
     public float AttacksPerSecond { get; }
     public float SkillSpeedBonus { get; }
+    public float CooldownReduction { get; }
+    public bool IsCooldownReductionCapped { get; }
+    public SkillHaste SkillHaste { get; }
     public float CriticalChance { get; }
     public float CriticalDamageMultiplier { get; }
     public float MaximumHealth { get; }
