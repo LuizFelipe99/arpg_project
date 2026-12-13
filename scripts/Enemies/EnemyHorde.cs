@@ -275,14 +275,14 @@ public partial class EnemyHorde : Node2D
             CallDeferred(Node.MethodName.AddChild, fallenBody);
         }
 
-        if (enemy.Definition.DeathBlastRadius <= 0f)
+        if (enemy.DeathBlastRadius <= 0f)
         {
             return;
         }
 
         _hazards.Add(new BlastHazard(
             enemy.GlobalPosition,
-            enemy.Definition.DeathBlastRadius,
+            enemy.DeathBlastRadius,
             DeathBlastDelay,
             enemy.AttackDamage * DeathBlastDamageMultiplier));
     }

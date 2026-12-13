@@ -18,6 +18,8 @@ public partial class CombatDirector : Node2D
     private static readonly Color CriticalColor = new(1f, 0.82f, 0.25f);
     private static readonly Color DangerColor = new(1f, 0.35f, 0.35f);
     private static readonly Color ImmuneColor = new(0.6f, 0.6f, 0.66f);
+    private static readonly Color ResistedColor = new(0.62f, 0.66f, 0.78f);
+    private static readonly Color WeakColor = new(1f, 0.62f, 0.25f);
     private static readonly Color MessageColor = new(0.8f, 0.85f, 1f);
 
     private static readonly CanvasItemMaterial UnshadedMaterial = new()
@@ -166,8 +168,17 @@ public partial class CombatDirector : Node2D
             return;
         }
 
+        var resistance = enemy.GetResistance(hit.Element);
         var color = hit.IsCritical ? CriticalColor : elementColor.Lightened(0.55f);
-        _effects.ShowText(position, $"{hit.Amount:0}", color, hit.IsCritical ? 28 : 18);
+        var fontSize = hit.IsCritical ? 28 : 18;
+        if (resistance > 0f)
+        {
+            _effects.ShowText(position, $"{hit.Amount:0} resistiu", ResistedColor, fontSize - 4);
+            return;
+        }
+
+        var text = resistance < 0f ? $"{hit.Amount:0} fraco!" : $"{hit.Amount:0}";
+        _effects.ShowText(position, text, resistance < 0f ? WeakColor : color, resistance < 0f ? fontSize + 2 : fontSize);
     }
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)

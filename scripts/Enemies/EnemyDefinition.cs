@@ -22,7 +22,8 @@ public sealed record EnemyDefinition(
     float SlowOnHit = 0f,
     float DeathBlastRadius = 0f,
     EnemyAnimation? Animation = null,
-    string? TintHex = null)
+    string? TintHex = null,
+    IReadOnlyDictionary<Element, float>? Resistances = null)
 {
     public bool IsRanged => ProjectileSpeed > 0f;
 

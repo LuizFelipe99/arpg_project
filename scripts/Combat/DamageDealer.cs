@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Enemies;
+using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -97,7 +98,9 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
         var shatterBonus = enemy.Status.IsChilled
             ? source.Character.Skills.Book.GetPassiveBonus(PassiveEffectKind.Shatter)
             : 0f;
-        var damage = DamageFormula.CalculateBase(stats, power) * variation * criticalMultiplier * (1f + shatterBonus);
+        var rawDamage = DamageFormula.CalculateBase(stats, power) * variation * criticalMultiplier * (1f + shatterBonus);
+        var damage = DamageFormula.ApplyResistance(
+            rawDamage, enemy.GetResistance(power.Element), stats.GetBonus(StatType.ResistancePenetration));
         return new DamageHit(damage, isCritical, direction, source, power.Element, IsDeathEffect: power.IsDeathEffect);
     }
 
@@ -120,7 +123,10 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
         }
 
         var effectPower = GetEffectPower(source, power);
-        var averageDamage = DamageFormula.CalculateAverage(source.Character.Stats, power);
+        var averageDamage = DamageFormula.ApplyResistance(
+            DamageFormula.CalculateAverage(source.Character.Stats, power),
+            enemy.GetResistance(power.Element),
+            source.Character.Stats.GetBonus(StatType.ResistancePenetration));
         switch (power.Element)
         {
             case Element.Fire:

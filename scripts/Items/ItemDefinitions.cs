@@ -57,7 +57,8 @@ public enum StatType
     LightningSkillLevels,
     DeathSkillLevels,
     PoisonSkillLevels,
-    PhysicalSkillLevels
+    PhysicalSkillLevels,
+    ResistancePenetration
 }
 
 public enum LootQuality

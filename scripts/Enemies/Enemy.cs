@@ -66,6 +66,11 @@ public partial class Enemy : CharacterBody2D
     public int AttackCount { get; private set; }
     public bool IsReplica { get; private set; }
     public bool IsElite { get; private set; }
+    public EliteTrait EliteTrait { get; private set; }
+    public float DeathBlastRadius => EliteTrait == EliteTrait.Explosive
+        ? Math.Max(Definition.DeathBlastRadius, EliteTraits.ExplosiveBlastRadius)
+        : Definition.DeathBlastRadius;
+    private float MoveSpeed => Definition.Speed * (EliteTrait == EliteTrait.Swift ? EliteTraits.SwiftSpeedMultiplier : 1f);
     public bool IsAwake { get; set; }
     public float Health { get; private set; }
     public float MaximumHealth { get; private set; }
@@ -110,6 +115,7 @@ public partial class Enemy : CharacterBody2D
         Level = spawn.Level;
         Difficulty = spawn.Difficulty;
         IsElite = spawn.IsElite;
+        EliteTrait = IsElite ? EliteTraits.PickFor(spawn.Position) : EliteTrait.None;
         Position = spawn.Position;
         Status = new StatusEffects(ResistsControl);
         Status.Applied += ReportStatus;
@@ -126,6 +132,16 @@ public partial class Enemy : CharacterBody2D
             * (IsElite ? EliteDamageMultiplier : 1f);
         _hopTime = GD.Randf() * Mathf.Tau;
         ConfigureBody();
+    }
+
+    public float GetResistance(Element element)
+    {
+        var baseResistance = Definition.Resistances?.GetValueOrDefault(element) ?? 0f;
+        var armoredResistance = EliteTrait == EliteTrait.Armored ? EliteTraits.ArmoredResistance : 0f;
+        var resistance = baseResistance + armoredResistance;
+        return resistance > 0f
+            ? Math.Min(DamageFormula.MaximumResistance, resistance + Difficulty.ResistanceBonus)
+            : resistance;
     }
 
     public static float CalculateDamageGrowth(int level) => 1f + DamageGrowthPerLevel * (level - 1);
@@ -429,11 +445,34 @@ public partial class Enemy : CharacterBody2D
         _bodyRestPosition = Vector2.Up * _halfSize * BodyLift;
         _body.Position = _bodyRestPosition;
         ConfigureAnimation(bodyHeight);
+        ShowEliteTrait();
 
         HurtRadius = _halfSize * 0.85f;
         var hurtShape = GetNode<CollisionShape2D>("Hurtbox/Shape");
         hurtShape.Shape = new CircleShape2D { Radius = HurtRadius };
         hurtShape.Position = _bodyRestPosition * 0.8f;
+    }
+
+    private void ShowEliteTrait()
+    {
+        if (EliteTrait == EliteTrait.None)
+        {
+            return;
+        }
+
+        var traitLabel = new Label
+        {
+            Text = EliteTraits.Describe(EliteTrait),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Size = new Vector2(120f, 20f),
+            Position = new Vector2(-60f, -_halfSize * 2f - 34f),
+            ZIndex = 5
+        };
+        traitLabel.AddThemeColorOverride("font_color", EliteTraits.FindColor(EliteTrait));
+        traitLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
+        traitLabel.AddThemeConstantOverride("outline_size", 4);
+        traitLabel.AddThemeFontSizeOverride("font_size", 13);
+        AddChild(traitLabel);
     }
 
     private void ConfigureAnimation(int bodyHeight)
@@ -463,7 +502,7 @@ public partial class Enemy : CharacterBody2D
             return Vector2.Zero;
         }
 
-        return steering.PursuitDirection * Definition.Speed;
+        return steering.PursuitDirection * MoveSpeed;
     }
 
     private void TryAttack(IEnemyTarget target, bool hasClearPath)
