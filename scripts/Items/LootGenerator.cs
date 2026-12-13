@@ -23,7 +23,17 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     {
         var statRolls = new List<StatRoll> { RollStat(definition.BaseStat, rarity, itemLevel) };
         statRolls.AddRange(RollAffixes(definition, rarity, itemLevel));
-        return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls);
+        var socketCount = random.Next(rarity.MaximumSockets + 1);
+        return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls, socketCount);
+    }
+
+    public GemDefinition RollGem()
+    {
+        var rules = catalog.GemRules;
+        var type = rules.Types[random.Next(rules.Types.Count)];
+        var qualityIndexes = Enumerable.Range(0, rules.Qualities.Count).ToList();
+        var qualityIndex = random.PickWeighted(qualityIndexes, index => rules.Qualities[index].DropWeight);
+        return catalog.GetGem(GemDefinition.CreateId(type.Id, qualityIndex));
     }
 
     public IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)

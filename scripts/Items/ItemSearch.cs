@@ -13,7 +13,7 @@ public sealed class ItemSearch(GameCatalog catalog)
     {
         var definition = catalog.GetItem(item.DefinitionId);
         var className = catalog.Classes.FirstOrDefault(characterClass => characterClass.Id == definition.ClassId)?.Name;
-        var statLabels = item.Stats.Select(roll => StatFormatter.GetLabel(roll.Stat));
+        var statLabels = item.AllStats.Select(roll => StatFormatter.GetLabel(roll.Stat));
         var searchableParts = new[]
             {
                 definition.Name,

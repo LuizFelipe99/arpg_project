@@ -15,6 +15,7 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
         {
             Experience = 0f,
             Inventory = [],
+            Gems = [],
             ReserveWeaponSet = [],
             LockedItemIds = [],
             Builds = [],

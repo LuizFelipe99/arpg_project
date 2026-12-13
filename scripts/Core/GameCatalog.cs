@@ -22,6 +22,7 @@ public sealed class GameCatalog
         LoadTable<EnemyDefinition>("enemies").ToDictionary(enemy => enemy.Id);
 
     private readonly Dictionary<string, EssenceDefinition> _essencesById;
+    private readonly Dictionary<string, GemDefinition> _gemsById;
     private readonly Dictionary<string, ItemDefinition> _itemsById;
     private readonly Dictionary<string, RarityDefinition> _raritiesById;
     private readonly Dictionary<string, SkillDefinition> _skillsById;
@@ -30,6 +31,11 @@ public sealed class GameCatalog
     public GameCatalog()
     {
         _essencesById = Essences.ToDictionary(essence => essence.Id);
+        Gems = GemRules.Types
+            .SelectMany(type => GemRules.Qualities.Select((quality, qualityIndex) =>
+                new GemDefinition(type, qualityIndex, quality, GemRules.Qualities.Count - 1)))
+            .ToList();
+        _gemsById = Gems.ToDictionary(gem => gem.Id);
         _itemsById = Items.ToDictionary(item => item.Id);
         _raritiesById = Rarities.ToDictionary(rarity => rarity.Id);
         _skillsById = Skills.ToDictionary(skill => skill.Id);
@@ -46,6 +52,8 @@ public sealed class GameCatalog
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");
     public IReadOnlyList<PotionDefinition> Potions { get; } = LoadTable<PotionDefinition>("potions");
     public IReadOnlyList<EssenceDefinition> Essences { get; } = LoadTable<EssenceDefinition>("essences");
+    public GemRules GemRules { get; } = Load<GemRules>("gems");
+    public IReadOnlyList<GemDefinition> Gems { get; }
     public IReadOnlyList<StashCurrencySlot> StashCurrencySlots { get; } =
         LoadTable<StashCurrencySlot>("stash_currencies");
     public IReadOnlyList<StashCurrencyGroup> StashCurrencyGroups { get; } =
@@ -122,6 +130,20 @@ public sealed class GameCatalog
     public EssenceDefinition GetEssence(string essenceId) => _essencesById[essenceId];
 
     public EssenceDefinition? FindEssence(string essenceId) => _essencesById.GetValueOrDefault(essenceId);
+
+    public GemDefinition? FindGem(string gemId) => _gemsById.GetValueOrDefault(gemId);
+
+    public GemDefinition GetGem(string gemId) => _gemsById[gemId];
+
+    public int? FindCurrencyStackLimit(string currencyId)
+    {
+        if (FindEssence(currencyId) is { } essence)
+        {
+            return essence.StackLimit;
+        }
+
+        return FindGem(currencyId) is not null ? GemRules.StackLimit : null;
+    }
 
     public ItemDefinition? FindWeapon(string itemId, CharacterClass characterClass)
     {

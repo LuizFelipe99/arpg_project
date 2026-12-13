@@ -10,8 +10,13 @@ public partial class EssenceDrop : Pickup
 
     public void Initialize(EssenceDefinition essence)
     {
-        _glowColor = Color.FromHtml(essence.ColorHex);
-        ShowDetailedIcon(essence.IconPath, IconSize);
+        Initialize(essence.IconPath, essence.ColorHex);
+    }
+
+    public void Initialize(string iconPath, string colorHex)
+    {
+        _glowColor = Color.FromHtml(colorHex);
+        ShowDetailedIcon(iconPath, IconSize);
     }
 
     public override void _Draw()

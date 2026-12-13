@@ -29,9 +29,9 @@ public sealed class ItemDescriber(GameCatalog catalog)
         IReadOnlyCollection<ItemInstance> replacedItems,
         CharacterClass characterClass)
     {
-        var replacedStats = replacedItems.SelectMany(replaced => replaced.Stats)
+        var replacedStats = replacedItems.SelectMany(replaced => replaced.AllStats)
             .Select(roll => roll with { Value = -roll.Value });
-        var differenceLines = item.Stats
+        var differenceLines = item.AllStats
             .Concat(replacedStats)
             .Where(roll => characterClass.BenefitsFrom(roll.Stat))
             .GroupBy(roll => roll.Stat)

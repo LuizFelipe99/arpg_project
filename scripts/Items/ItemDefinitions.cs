@@ -92,7 +92,8 @@ public sealed record RarityDefinition(
     float SaleValue,
     float StockWeight,
     bool IsSoldInBulk,
-    bool IsAlwaysShownOnGround = false);
+    bool IsAlwaysShownOnGround = false,
+    int MaximumSockets = 0);
 
 public sealed record AffixDefinition(
     StatRange Range,
