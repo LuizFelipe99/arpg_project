@@ -21,9 +21,12 @@ public sealed record EnemyDefinition(
     string ProjectileColor = "ffffff",
     float SlowOnHit = 0f,
     float DeathBlastRadius = 0f,
-    EnemyAnimation? Animation = null)
+    EnemyAnimation? Animation = null,
+    string? TintHex = null)
 {
     public bool IsRanged => ProjectileSpeed > 0f;
+
+    public Color BodyTint => TintHex is null ? Colors.White : Color.FromHtml(TintHex);
 }
 
 public readonly record struct EnemySteering(Vector2 PursuitDirection, Vector2 Separation, bool HasClearPath);

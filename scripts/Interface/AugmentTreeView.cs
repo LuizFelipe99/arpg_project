@@ -18,6 +18,14 @@ public partial class AugmentTreeView : Control
 
     private static readonly Vector2 RootPosition = new(330f, 378f);
 
+    private static readonly BranchLayout[] FourBranchLayouts =
+    [
+        new(new Vector2(170f, 350f), new Vector2(90f, 216f), [new Vector2(45f, 84f), new Vector2(135f, 84f)]),
+        new(new Vector2(270f, 296f), new Vector2(250f, 194f), [new Vector2(205f, 84f), new Vector2(295f, 84f)]),
+        new(new Vector2(390f, 296f), new Vector2(410f, 194f), [new Vector2(365f, 84f), new Vector2(455f, 84f)]),
+        new(new Vector2(490f, 350f), new Vector2(570f, 216f), [new Vector2(525f, 84f), new Vector2(615f, 84f)])
+    ];
+
     private static readonly BranchLayout[] BranchLayouts =
     [
         new(new Vector2(196f, 344f), new Vector2(110f, 216f), [new Vector2(60f, 84f), new Vector2(160f, 84f)]),
@@ -35,6 +43,7 @@ public partial class AugmentTreeView : Control
     private SkillDescriber _describer = null!;
     private SkillTooltip _tooltip = null!;
     private SkillDefinition? _skill;
+    private BranchLayout[] _layouts = BranchLayouts;
 
     public void Initialize(Character character, GameCatalog catalog, SkillTooltip tooltip)
     {
@@ -54,6 +63,8 @@ public partial class AugmentTreeView : Control
         }
 
         _buttonsByAugment.Clear();
+        var branchCount = _character.Skills.Augments.FindBySkill(skill).Select(augment => augment.Branch).Distinct().Count();
+        _layouts = branchCount > BranchLayouts.Length ? FourBranchLayouts : BranchLayouts;
         foreach (var augment in _character.Skills.Augments.FindBySkill(skill))
         {
             AddNode(augment);
@@ -108,9 +119,9 @@ public partial class AugmentTreeView : Control
                 : string.Empty;
     }
 
-    private static Vector2 GetNodePosition(AugmentDefinition augment)
+    private Vector2 GetNodePosition(AugmentDefinition augment)
     {
-        var layout = BranchLayouts[augment.Branch];
+        var layout = _layouts[augment.Branch];
         return augment.Tier switch
         {
             0 => layout.Root,
@@ -127,13 +138,14 @@ public partial class AugmentTreeView : Control
         }
 
         var isActive = _character.Skills.Augments.GetRank(augment) > 0;
-        var position = new Vector2(GetNodePosition(augment).X - PathNameWidth / 2f, PathNameBaseline);
+        var nameWidth = PathNameWidth * BranchLayouts.Length / _layouts.Length;
+        var position = new Vector2(GetNodePosition(augment).X - nameWidth / 2f, PathNameBaseline);
         DrawString(
             ThemeDB.FallbackFont,
             position,
             augment.Name,
             HorizontalAlignment.Center,
-            PathNameWidth,
+            nameWidth,
             PathNameFontSize,
             isActive ? accentColor : InactiveNameColor);
     }
@@ -145,7 +157,7 @@ public partial class AugmentTreeView : Control
             ? RootPosition
             : GetNodePosition(_character.Skills.Augments.FindPrevious(augment));
         var isActive = _character.Skills.Augments.GetRank(augment) > 0;
-        var bend = (destination - origin).Orthogonal() * 0.16f * (augment.Branch - 1);
+        var bend = (destination - origin).Orthogonal() * 0.16f * (augment.Branch - (_layouts.Length - 1) / 2f);
         var points = new Vector2[CurveSegments + 1];
         for (var pointIndex = 0; pointIndex <= CurveSegments; pointIndex++)
         {

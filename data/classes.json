@@ -43,8 +43,8 @@
       "Energy": 8,
       "Vitality": 12
     },
-    "baseDamage": 15,
-    "damagePerLevel": 2.8,
+    "baseDamage": 21,
+    "damagePerLevel": 4.6,
     "attacksPerSecond": 2,
     "speedStat": "AttackSpeed",
     "criticalChance": 0.05,

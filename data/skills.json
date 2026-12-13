@@ -46,7 +46,9 @@
     "radius": 130,
     "duration": 8,
     "pulseInterval": 0.5,
-    "pace": "Powerful"
+    "pace": "Powerful",
+    "sustainManaPerSecond": 4,
+    "sustainDamageRatio": 0.6
   },
   {
     "id": "meteor_rain",

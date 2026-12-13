@@ -511,7 +511,7 @@
     "tileTexturePath": "res://assets/tiles/cindertown.png",
     "ambientColor": "a88c8c",
     "lightColor": "ff8a3c",
-    "nextZoneId": null,
+    "nextZoneId": "act4_map1",
     "isInitiallyUnlocked": false,
     "width": 44,
     "height": 40,
@@ -528,5 +528,123 @@
     },
     "houseTexturePath": "res://assets/sprites/house_basalt.png",
     "poolTexturePath": "res://assets/sprites/lava_pool.png"
+  },
+  {
+    "id": "act4_map1",
+    "name": "Campos de Cinza",
+    "act": 4,
+    "kind": "Hunt",
+    "level": 31,
+    "tileTexturePath": "res://assets/tiles/ember.png",
+    "ambientColor": "8c6a62",
+    "lightColor": "ff8a40",
+    "nextZoneId": "act4_map2",
+    "isInitiallyUnlocked": false,
+    "width": 92,
+    "height": 64,
+    "roomCount": 13,
+    "roughness": 0.45,
+    "packCount": 25,
+    "minimumPackSize": 7,
+    "maximumPackSize": 12,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "ember_crawler",
+        "weight": 45
+      },
+      {
+        "enemyId": "cinder_hound",
+        "weight": 45
+      },
+      {
+        "enemyId": "ash_wraith",
+        "weight": 10
+      }
+    ],
+    "mapPosition": {
+      "x": 0.8717,
+      "y": 0.5185
+    }
+  },
+  {
+    "id": "act4_map2",
+    "name": "Rio de Lava",
+    "act": 4,
+    "kind": "Hunt",
+    "level": 34,
+    "tileTexturePath": "res://assets/tiles/ember.png",
+    "ambientColor": "7a524a",
+    "lightColor": "ff5a20",
+    "nextZoneId": "act4_map3",
+    "isInitiallyUnlocked": false,
+    "width": 94,
+    "height": 66,
+    "roomCount": 14,
+    "roughness": 0.5,
+    "packCount": 27,
+    "minimumPackSize": 7,
+    "maximumPackSize": 13,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "cinder_hound",
+        "weight": 40
+      },
+      {
+        "enemyId": "ash_wraith",
+        "weight": 35
+      },
+      {
+        "enemyId": "magma_golem",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.9183,
+      "y": 0.6889
+    }
+  },
+  {
+    "id": "act4_map3",
+    "name": "Forja Submersa em Magma",
+    "act": 4,
+    "kind": "Hunt",
+    "level": 37,
+    "tileTexturePath": "res://assets/tiles/crypt.png",
+    "ambientColor": "74504c",
+    "lightColor": "ff6a30",
+    "nextZoneId": null,
+    "isInitiallyUnlocked": false,
+    "width": 96,
+    "height": 68,
+    "roomCount": 14,
+    "roughness": 0,
+    "packCount": 28,
+    "minimumPackSize": 8,
+    "maximumPackSize": 13,
+    "eliteChance": 0.07,
+    "enemies": [
+      {
+        "enemyId": "ember_crawler",
+        "weight": 20
+      },
+      {
+        "enemyId": "cinder_hound",
+        "weight": 25
+      },
+      {
+        "enemyId": "ash_wraith",
+        "weight": 30
+      },
+      {
+        "enemyId": "magma_golem",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.9517,
+      "y": 0.463
+    }
   }
 ]

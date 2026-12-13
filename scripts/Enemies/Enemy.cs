@@ -114,7 +114,7 @@ public partial class Enemy : CharacterBody2D
         Status = new StatusEffects(ResistsControl);
         Status.Applied += ReportStatus;
         _scaleMultiplier = IsElite ? EliteScaleMultiplier : 1f;
-        _baseTint = IsElite && !HasEliteTexture ? EliteTint : Colors.White;
+        _baseTint = Definition.BodyTint * (IsElite && !HasEliteTexture ? EliteTint : Colors.White);
         MaximumHealth = Definition.Health
             * (1f + HealthGrowthPerLevel * (Level - 1))
             * HealthMultiplier

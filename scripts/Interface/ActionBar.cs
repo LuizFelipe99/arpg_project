@@ -135,6 +135,7 @@ public partial class ActionBar : HBoxContainer
         var isAvailable = _player.IsInTown || _player.Vitals.Mana >= profile.ManaCost;
         var cooldownRatio = _player.GetCooldown(profile.Skill).RemainingRatio;
         var iconPath = _player.Character.Skin.FindSkillIcon(profile.Skill.IconPath, profile.Skill.Element);
-        return new ActionSlotState(iconPath, cooldownRatio, isAvailable, "");
+        var caption = _player.IsSustaining(profile.Skill) ? "ON" : "";
+        return new ActionSlotState(iconPath, cooldownRatio, isAvailable, caption);
     }
 }
