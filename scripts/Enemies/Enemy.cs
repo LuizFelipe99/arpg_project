@@ -40,6 +40,7 @@ public partial class Enemy : CharacterBody2D
     private Vector2 _bodyRestPosition;
     private Vector2 _knockback;
     private float _damage;
+    private float _groupHealthMultiplier = 1f;
     private float _attackCooldown;
     private float _flashTimeLeft;
     private float _hopTime;
@@ -88,6 +89,20 @@ public partial class Enemy : CharacterBody2D
     protected virtual float HealthMultiplier => Difficulty.HealthMultiplier;
     protected virtual bool ShowsHealthBar => true;
     protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
+
+    public void ScaleHealthForGroup(float multiplier)
+    {
+        if (!IsAlive || Mathf.IsEqualApprox(multiplier, _groupHealthMultiplier))
+        {
+            return;
+        }
+
+        var ratio = HealthRatio;
+        MaximumHealth = MaximumHealth / _groupHealthMultiplier * multiplier;
+        Health = MaximumHealth * ratio;
+        _groupHealthMultiplier = multiplier;
+        QueueRedraw();
+    }
 
     public void Initialize(EnemySpawn spawn)
     {

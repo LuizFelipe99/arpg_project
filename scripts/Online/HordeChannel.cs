@@ -47,6 +47,9 @@ public partial class HordeChannel : Node
         Presence.RemotePlayerArrived += TrackRemotePlayer;
         Presence.RemotePlayerDeparted += (_, remotePlayer) => horde.UnregisterTarget(remotePlayer);
         Presence.MemberPlacesChanged += ElectAuthority;
+        Presence.MemberPlacesChanged += ScaleHealthForGroup;
+        Presence.RemotePlayerArrived += (_, _) => ScaleHealthForGroup();
+        Presence.RemotePlayerDeparted += (_, _) => ScaleHealthForGroup();
         room.MemberJoined += AnnounceAuthorityTo;
         room.Closing += TakeOverHorde;
         horde.EnemyDied += ReportDeath;
@@ -67,6 +70,7 @@ public partial class HordeChannel : Node
             _horde.ClaimAuthority();
             RefreshRemoteTargets();
             ElectAuthority();
+            ScaleHealthForGroup();
             return;
         }
 
@@ -80,6 +84,7 @@ public partial class HordeChannel : Node
 
         RefreshRemoteTargets();
         ElectAuthority();
+        ScaleHealthForGroup();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -610,6 +615,12 @@ public partial class HordeChannel : Node
         }
 
         RpcId(_authority.AuthorityId, MethodName.ReceiveAllyDrag, enemy.NetworkId, destination, speed);
+    }
+
+    private void ScaleHealthForGroup()
+    {
+        var playerCount = IsInSharedMap ? 1 + Presence.NearbyPlayers.Count : 1;
+        _horde.ScaleHealthForGroup(_catalog.Group.CalculateHealthMultiplier(playerCount));
     }
 
     private void TakeOverHorde()

@@ -358,8 +358,20 @@ public partial class Game : Node2D
 
     private void HandlePlayerDeath(Player player)
     {
-        _hud.Announce("Você morreu", DangerColor);
-        GetTree().CreateTimer(RespawnDelaySeconds).Timeout += () =>
-            TravelTo(_catalog.GetTownOfAct(_navigator.CurrentZone.Definition.Act), false);
+        var message = _groupTravel.IsInGroupHunt ? "Você morreu\nVolte ao grupo pelo portal da cidade" : "Você morreu";
+        _hud.Announce(message, DangerColor);
+        GetTree().CreateTimer(RespawnDelaySeconds).Timeout += ReturnAfterDeath;
+    }
+
+    private void ReturnAfterDeath()
+    {
+        var town = _catalog.GetTownOfAct(_navigator.CurrentZone.Definition.Act);
+        if (!_groupTravel.IsInGroupHunt)
+        {
+            TravelTo(town, false);
+            return;
+        }
+
+        Travel(() => _navigator.EnterTownThroughPortal(town));
     }
 }

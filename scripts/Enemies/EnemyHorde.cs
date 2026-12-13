@@ -29,6 +29,7 @@ public partial class EnemyHorde : Node2D
     private FlowField _flowField = null!;
     private List<Vector2I> _lastTargetCells = [];
     private int _lastNetworkId;
+    private float _groupHealthMultiplier = 1f;
 
     public event Action<Enemy, DamageHit>? EnemyDamaged;
     public event Action<Enemy, DamageHit>? EnemyDied;
@@ -77,6 +78,15 @@ public partial class EnemyHorde : Node2D
     public Enemy? FindByNetworkId(int networkId)
     {
         return _enemies.FirstOrDefault(enemy => enemy.NetworkId == networkId);
+    }
+
+    public void ScaleHealthForGroup(float multiplier)
+    {
+        _groupHealthMultiplier = multiplier;
+        foreach (var enemy in _enemies)
+        {
+            enemy.ScaleHealthForGroup(multiplier);
+        }
     }
 
     public Enemy SpawnReplica(EnemySpawn spawn, int networkId)
@@ -188,6 +198,7 @@ public partial class EnemyHorde : Node2D
     private TEnemy Add<TEnemy>(TEnemy enemy, EnemySpawn spawn) where TEnemy : Enemy
     {
         enemy.Initialize(spawn);
+        enemy.ScaleHealthForGroup(_groupHealthMultiplier);
         enemy.NetworkId = ++_lastNetworkId;
         enemy.Damaged += HandleEnemyDamaged;
         enemy.Died += HandleEnemyDeath;
