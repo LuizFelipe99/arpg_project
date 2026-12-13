@@ -12,6 +12,7 @@
       "stat": "MoveSpeed",
       "bonus": 0.25,
       "duration": 6,
+      "price": 300,
       "colorHex": "8fe3b0",
       "iconPath": "res://assets/sprites/potion_wind.png"
     },
@@ -21,6 +22,7 @@
       "stat": "AttackSpeed",
       "bonus": 0.2,
       "duration": 6,
+      "price": 300,
       "colorHex": "ff9a3c",
       "iconPath": "res://assets/sprites/potion_fury.png"
     },
@@ -30,6 +32,7 @@
       "stat": "CastSpeed",
       "bonus": 0.2,
       "duration": 6,
+      "price": 300,
       "colorHex": "c48cff",
       "iconPath": "res://assets/sprites/potion_focus.png"
     },
@@ -39,6 +42,7 @@
       "stat": "DamageBoost",
       "bonus": 0.2,
       "duration": 6,
+      "price": 300,
       "colorHex": "ffd35a",
       "iconPath": "res://assets/sprites/potion_power.png"
     }

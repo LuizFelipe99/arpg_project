@@ -17,6 +17,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private readonly List<PricedSlot> _stockSlots = [];
     private readonly List<PricedSlot> _soldSlots = [];
     private readonly Dictionary<PotionDefinition, Button> _potionButtons = [];
+    private readonly Dictionary<EffectPotionDefinition, Button> _effectPotionButtons = [];
     private readonly Button _bulkSaleButton = new() { FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = CreateText(DefaultStatus);
 
@@ -68,6 +69,8 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         content.AddChild(CreateText("À venda (muda quando você volta de um mapa)"));
         content.AddChild(CreateStockRow());
         content.AddChild(CreatePotionRow());
+        content.AddChild(CreateText("Poções de efeito (compra permanente, recarregam com abates)"));
+        content.AddChild(CreateEffectPotionRow());
         content.AddChild(_bulkSaleButton);
         content.AddChild(CreateText("Vendidos nesta visita (clique para desfazer)"));
         content.AddChild(CreateSoldArea());
@@ -131,6 +134,36 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         }
 
         return row;
+    }
+
+    private HBoxContainer CreateEffectPotionRow()
+    {
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 8);
+        foreach (var potion in _catalog.EffectPotions.Potions)
+        {
+            var potionButton = new Button
+            {
+                Icon = GD.Load<Texture2D>(potion.IconPath),
+                FocusMode = FocusModeEnum.None,
+                SizeFlagsHorizontal = SizeFlags.ExpandFill,
+                CustomMinimumSize = new Vector2(0f, 36f),
+                TooltipText = $"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s"
+            };
+            potionButton.AddThemeFontSizeOverride("font_size", 13);
+            potionButton.Pressed += () => BuyEffectPotion(potion);
+            _effectPotionButtons[potion] = potionButton;
+            row.AddChild(potionButton);
+        }
+
+        return row;
+    }
+
+    private void BuyEffectPotion(EffectPotionDefinition potion)
+    {
+        ShowResult(
+            _merchant.BuyEffectPotion(potion),
+            $"{potion.Name} comprada por {potion.Price:N0} de ouro. Escolha o espaço dela no inventário (I).");
     }
 
     private void Buy(ItemInstance item)
@@ -213,6 +246,13 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
             var carried = $"{_merchant.CountPotions(potion)}/{_merchant.GetPotionCapacity(potion)}";
             potionButton.Text = $"{potion.Name}  {carried}  ·  {price:N0}";
             potionButton.Disabled = price > _wallet.Gold || !_merchant.CanCarryMore(potion);
+        }
+
+        foreach (var (potion, potionButton) in _effectPotionButtons)
+        {
+            var isOwned = _merchant.OwnsEffectPotion(potion);
+            potionButton.Text = isOwned ? $"{potion.Name}  ·  já tem" : $"{potion.Name}  ·  {potion.Price:N0}";
+            potionButton.Disabled = isOwned || potion.Price > _wallet.Gold;
         }
     }
 

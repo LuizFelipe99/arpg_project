@@ -16,12 +16,14 @@ public partial class ActionBar : HBoxContainer
         "Espaço vazio\n[color=#8c879c]Na árvore de magias (K), passe o mouse em uma magia aprendida e aperte a tecla.[/color]";
 
     private Player _player = null!;
+    private GameCatalog _catalog = null!;
     private SkillDescriber _describer = null!;
     private SkillTooltip _tooltip = null!;
 
     public void Initialize(Player player, GameCatalog catalog, SkillTooltip tooltip)
     {
         _player = player;
+        _catalog = catalog;
         _tooltip = tooltip;
         _describer = new SkillDescriber(catalog, player.Character);
         AddSlot("Esq.", ReadAttackState, _describer.DescribeAttack);
@@ -30,11 +32,9 @@ public partial class ActionBar : HBoxContainer
             AddSkillSlot(slotIndex);
         }
 
-        AddPotionSlot(catalog.GetPotion(PotionType.Health), "Q");
-        AddPotionSlot(catalog.GetPotion(PotionType.Mana), "E");
-        for (var slotIndex = 0; slotIndex < EffectPotionBelt.SlotCount; slotIndex++)
+        for (var slotIndex = 0; slotIndex < PotionBelt.SlotCount; slotIndex++)
         {
-            AddEffectPotionSlot(slotIndex);
+            AddPotionSlot(slotIndex);
         }
 
         AddSlot("Espaço", () => new ActionSlotState(DashIconPath, _player.DashCooldown.RemainingRatio, true, ""));
@@ -48,42 +48,43 @@ public partial class ActionBar : HBoxContainer
         slot.TextureFilter = TextureFilterEnum.LinearWithMipmaps;
     }
 
-    private void AddPotionSlot(PotionDefinition potion, string keyName)
+    private void AddPotionSlot(int slotIndex)
     {
-        AddSlot(keyName, () =>
+        AddSlot(PotionInput.KeyNames[slotIndex], () => ReadPotionState(slotIndex), () => DescribePotionSlot(slotIndex));
+    }
+
+    private ActionSlotState ReadPotionState(int slotIndex)
+    {
+        var belt = _player.Character.PotionBelt;
+        if (belt.FindBasicInSlot(slotIndex) is { } basicType)
         {
-            var potionCount = _player.Character.CountPotions(potion.Type);
-            var cooldownRatio = _player.PotionCooldowns[potion.Type].RemainingRatio;
+            var potion = _catalog.GetPotion(basicType);
+            var potionCount = _player.Character.CountPotions(basicType);
+            var cooldownRatio = _player.PotionCooldowns[basicType].RemainingRatio;
             return new ActionSlotState(potion.IconPath, cooldownRatio, potionCount > 0, potionCount.ToString());
-        });
-    }
+        }
 
-    private void AddEffectPotionSlot(int slotIndex)
-    {
-        AddSlot(
-            EffectPotionInput.KeyNames[slotIndex],
-            () => ReadEffectPotionState(slotIndex),
-            () => DescribeEffectPotion(slotIndex));
-    }
-
-    private ActionSlotState ReadEffectPotionState(int slotIndex)
-    {
-        var belt = _player.Character.EffectPotions;
-        if (belt.FindInSlot(slotIndex) is not { } potion)
+        if (belt.FindInSlot(slotIndex) is not { } effectPotion)
         {
             return new ActionSlotState(EmptySkillIconPath, 0f, false, "");
         }
 
-        var activeRatio = belt.GetRemainingSeconds(potion) / potion.Duration;
-        return new ActionSlotState(potion.IconPath, activeRatio, belt.CountUses(potion) > 0, belt.CountCharges(potion).ToString());
+        var activeRatio = belt.GetRemainingSeconds(effectPotion) / effectPotion.Duration;
+        var charges = belt.CountCharges(effectPotion).ToString();
+        return new ActionSlotState(effectPotion.IconPath, activeRatio, belt.CountUses(effectPotion) > 0, charges);
     }
 
-    private string DescribeEffectPotion(int slotIndex)
+    private string DescribePotionSlot(int slotIndex)
     {
-        var belt = _player.Character.EffectPotions;
+        var belt = _player.Character.PotionBelt;
+        if (belt.FindBasicInSlot(slotIndex) is { } basicType)
+        {
+            return _catalog.GetPotion(basicType).Name;
+        }
+
         if (belt.FindInSlot(slotIndex) is not { } potion)
         {
-            return "Espaço de poção de efeito vazio";
+            return "Espaço de poção vazio\n[color=#8c879c]Escolha as poções no inventário (I).[/color]";
         }
 
         var rules = belt.Rules;
@@ -93,7 +94,7 @@ public partial class ActionBar : HBoxContainer
             + $"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s\n"
             + $"Cargas: {belt.CountCharges(potion)}/{rules.MaximumCharges} ({belt.CountUses(potion)} usos)"
             + activeLine
-            + $"\n[color=#8c879c]Cada uso gasta {rules.ChargesPerUse}. Abates dão {rules.ChargesPerKill}, elites {rules.ChargesPerEliteKill}, e cada 10% da vida de um chefe dá {rules.ChargesPerBossTenth}. A fonte enche tudo.[/color]";
+            + $"\n[color=#8c879c]{EffectPotionTexts.DescribeCharging(rules)}[/color]";
     }
 
     private ActionSlot AddSlot(string keyName, Func<ActionSlotState> readState, Func<string>? describe = null)

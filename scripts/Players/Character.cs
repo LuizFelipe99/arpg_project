@@ -41,9 +41,12 @@ public sealed class Character
         Essences = new EssencePouch(save.Essences, catalog);
         Essences.Changed += NotifyChange;
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
-        EffectPotions = new EffectPotionBelt(catalog.EffectPotions, save.EffectPotionSlots, save.EffectPotionCharges, Class);
-        EffectPotions.Changed += NotifyChange;
-        EffectPotions.EffectsChanged += NotifyChange;
+        PotionBelt = new PotionBelt(
+            catalog.EffectPotions,
+            new PotionBeltSave(save.EffectPotionSlots, save.OwnedEffectPotionIds, save.EffectPotionCharges),
+            Class);
+        PotionBelt.Changed += NotifyChange;
+        PotionBelt.EffectsChanged += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -63,7 +66,7 @@ public sealed class Character
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
     public EssencePouch Essences { get; }
-    public EffectPotionBelt EffectPotions { get; }
+    public PotionBelt PotionBelt { get; }
     public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
@@ -102,8 +105,9 @@ public sealed class Character
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),
             Essences = new Dictionary<string, int>(Essences.Counts),
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
-            EffectPotionSlots = [.. EffectPotions.SlotIds],
-            EffectPotionCharges = new Dictionary<string, int>(EffectPotions.Charges)
+            EffectPotionSlots = [.. PotionBelt.SlotIds],
+            OwnedEffectPotionIds = [.. PotionBelt.OwnedEffectIds],
+            EffectPotionCharges = new Dictionary<string, int>(PotionBelt.Charges)
         };
     }
 
@@ -398,7 +402,7 @@ public sealed class Character
     private CharacterStats CalculateStats()
     {
         return new CharacterStats(
-            Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes, EffectPotions.ActiveBonuses);
+            Class, Level, _equipment.Values, Skills.Book, Attributes, _catalog.Attributes, PotionBelt.ActiveBonuses);
     }
 
     private void NotifyChange()

@@ -38,6 +38,8 @@ public partial class InventoryPanel : PanelContainer
     [Export] private Label _capacityLabel = null!;
     [Export] private Label _goldLabel = null!;
     [Export] private EssenceCounterRow _essenceRow = null!;
+
+    private readonly PotionBeltRow _potionBeltRow = new();
     [Export] private Label _attackLabel = null!;
     [Export] private Label _defenseLabel = null!;
     [Export] private Label _hintLabel = null!;
@@ -71,6 +73,7 @@ public partial class InventoryPanel : PanelContainer
         CreateTransitionEffects();
         _essenceRow.Initialize("Essências", catalog.Essences);
         _essenceRow.EssenceClicked += SendEssence;
+        AddPotionBeltRow(character, catalog);
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
@@ -201,6 +204,14 @@ public partial class InventoryPanel : PanelContainer
         _defenseReadout.ForgetShownValues();
     }
 
+    private void AddPotionBeltRow(Character character, GameCatalog catalog)
+    {
+        _potionBeltRow.Initialize(character.PotionBelt, catalog);
+        var essenceRowParent = _essenceRow.GetParent();
+        essenceRowParent.AddChild(_potionBeltRow);
+        essenceRowParent.MoveChild(_potionBeltRow, _essenceRow.GetIndex() + 1);
+    }
+
     private void RefreshWhenVisible()
     {
         if (!Visible)
@@ -220,6 +231,7 @@ public partial class InventoryPanel : PanelContainer
         _capacityLabel.Text = $"Mochila  {_character.Inventory.Count}/{Character.InventoryCapacity}";
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         _essenceRow.Display(_character.Essences.Count, (receiver as IEssenceReceiver)?.EssenceHint ?? string.Empty);
+        _potionBeltRow.Display();
         ShowHint(receiver?.InventoryHint ?? EquipHint, HintColor);
         RefreshStats();
     }

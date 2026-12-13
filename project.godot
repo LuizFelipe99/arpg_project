@@ -69,19 +69,19 @@ cast_skill={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,"device":-1,"button_index":2)]
 }
-use_health_potion={
+use_potion_1={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":81)]
 }
-use_mana_potion={
+use_potion_2={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":69)]
 }
-use_effect_potion_1={
+use_potion_3={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":82)]
 }
-use_effect_potion_2={
+use_potion_4={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":71)]
 }
