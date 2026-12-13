@@ -52,5 +52,23 @@
     "safeZoneRadius": 95,
     "minionCount": 4,
     "rewardCount": 6
+  },
+  {
+    "enemyId": "forge_heart",
+    "pattern": "Forge",
+    "minionEnemyId": "magma_core",
+    "shieldMessage": "Apague os núcleos de magma para quebrar o escudo!",
+    "colorHex": "ff5a2a",
+    "blastDamage": 230,
+    "blastRadius": 82,
+    "blastCount": 8,
+    "lineDamage": 250,
+    "chargeSpeed": 800,
+    "orbDamage": 130,
+    "orbCount": 22,
+    "sweepDamage": 600,
+    "safeZoneRadius": 95,
+    "minionCount": 4,
+    "rewardCount": 7
   }
 ]

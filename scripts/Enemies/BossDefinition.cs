@@ -4,7 +4,8 @@ public enum BossPatternKind
 {
     Ember,
     Tide,
-    Winter
+    Winter,
+    Forge
 }
 
 public sealed record BossDefinition(

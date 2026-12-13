@@ -306,6 +306,38 @@
     "tintHex": "ff6a3a"
   },
   {
+    "id": "forge_heart",
+    "name": "Vulkhar, o Coração da Forja",
+    "texturePath": "res://assets/sprites/ember_devourer.png",
+    "bloodColor": "ff5a2a",
+    "health": 42000,
+    "damage": 22,
+    "speed": 100,
+    "attackRange": 70,
+    "attackInterval": 1.4,
+    "experience": 3200,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 5.6,
+    "tintHex": "ff6a4a"
+  },
+  {
+    "id": "magma_core",
+    "name": "Núcleo de Magma",
+    "texturePath": "res://assets/sprites/ember_crystal.png",
+    "bloodColor": "ff6a30",
+    "health": 900,
+    "damage": 0,
+    "speed": 0,
+    "attackRange": 0,
+    "attackInterval": 9,
+    "experience": 40,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 3.5,
+    "tintHex": "ff6a40"
+  },
+  {
     "id": "training_dummy",
     "name": "Boneco de treino",
     "texturePath": "res://assets/sprites/training_dummy.png",

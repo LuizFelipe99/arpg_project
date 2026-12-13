@@ -614,7 +614,7 @@
     "tileTexturePath": "res://assets/tiles/crypt.png",
     "ambientColor": "74504c",
     "lightColor": "ff6a30",
-    "nextZoneId": null,
+    "nextZoneId": "act4_boss",
     "isInitiallyUnlocked": false,
     "width": 96,
     "height": 68,
@@ -645,6 +645,37 @@
     "mapPosition": {
       "x": 0.9517,
       "y": 0.463
+    }
+  },
+  {
+    "id": "act4_boss",
+    "name": "Coração da Forja",
+    "act": 4,
+    "kind": "Boss",
+    "level": 40,
+    "tileTexturePath": "res://assets/tiles/crypt.png",
+    "ambientColor": "7a4a40",
+    "lightColor": "ff7a3a",
+    "nextZoneId": null,
+    "isInitiallyUnlocked": false,
+    "width": 40,
+    "height": 32,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [
+      {
+        "enemyId": "forge_heart",
+        "weight": 1
+      }
+    ],
+    "entranceTexturePath": "res://assets/sprites/gate_citadel.png",
+    "mapPosition": {
+      "x": 0.9733,
+      "y": 0.3333
     }
   }
 ]
