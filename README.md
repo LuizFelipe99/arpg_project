@@ -69,6 +69,8 @@ Um item novo nunca repete atributo: o sorteio dos afixos ignora o atributo base 
 
 Na descrição do item, a bolinha depois de cada atributo mostra a qualidade do valor que saiu: vermelha é fraca, verde é boa, azul é quase máxima e dourada é o máximo, com o atributo também em dourado. Segurar Alt mostra a faixa possível, como `+12 Dano (8–14)`. A faixa vem do tipo do item, da raridade e do nível, pela mesma conta do sorteio, em `StatScaling`. A qualidade do item, de 0% a 100%, é a média dos atributos. Atributos de valor fixo não entram na média. Se uma tabela mudar e um item antigo ficar fora da faixa nova, ele conta como mínimo ou máximo, sem mudar o valor.
 
+O inventário mostra uma silhueta atrás dos espaços de equipamento, as poções de vida e de mana carregadas ao lado do boneco (quantidade e limite), o DPS do ataque básico no resumo, pela mesma conta das descrições de magia (`DamageEstimator`), e uma linha de moedas com ouro e essências. A contagem da mochila fica vermelha e avisa "quase cheia" a partir de 90%.
+
 Ao equipar, trocar ou tirar um item, o ícone desliza entre a mochila e o equipamento, e o espaço que recebe o item brilha de leve na cor da raridade. Na troca, o item antigo volta para a mochila ao mesmo tempo, e uma arma de duas mãos leva junto o escudo. Os valores do painel que mudaram piscam em verde se subiram e em vermelho se caíram. Se o item não puder ser equipado ou tirado, o espaço dele balança junto com o aviso. A troca acontece na hora e o efeito é só visual, dura até 0,25 s e não segura os cliques.
 
 O baú da cidade tem 120 espaços, é compartilhado entre os personagens do mesmo computador e fica em `user://account/stash.json`.
