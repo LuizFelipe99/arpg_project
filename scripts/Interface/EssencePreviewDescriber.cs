@@ -25,6 +25,8 @@ public sealed class EssencePreviewDescriber(GameCatalog catalog, EssenceCrafter 
         {
             EssenceEffect.RerollAffixes => header + DescribeAffixReroll(item, keptPart),
             EssenceEffect.RerollValues => header + DescribeValueReroll(item, keptPart),
+            EssenceEffect.OpenSocket => header + DescribeOpening(item, keptPart),
+            EssenceEffect.SealSocket => header + DescribeSeal(item, keptPart),
             _ => header
         };
     }
@@ -39,6 +41,25 @@ public sealed class EssencePreviewDescriber(GameCatalog catalog, EssenceCrafter 
             + $"{keptPart}\n\n"
             + $"[color=#{MutedColorHex}]Bônus atuais:[/color]\n{DescribeCurrentAffixes(item)}\n\n"
             + $"[color=#{MutedColorHex}]Podem sair, sem repetir:[/color]\n{string.Join("\n", possibleLines)}";
+    }
+
+    private string DescribeOpening(ItemInstance item, string keptPart)
+    {
+        var maximumSockets = catalog.GetRarity(item.RarityId).MaximumSockets;
+        return $"[color=#{ChangeColorHex}]Muda:[/color] encaixes {item.SocketCount} → {item.SocketCount + 1} "
+            + $"(máximo {maximumSockets})\n"
+            + $"{keptPart} e todos os bônus";
+    }
+
+    private string DescribeSeal(ItemInstance item, string keptPart)
+    {
+        var possibleLines = crafter.ListSealAffixes(item)
+            .Select(preview => $"{StatFormatter.GetLabel(preview.Stat)} "
+                + $"[color=#{RangeColorHex}]{StatFormatter.DescribeRange(preview.Stat, preview.Bounds)}[/color]");
+        return $"[color=#{ChangeColorHex}]Muda:[/color] fecha 1 encaixe vazio ({item.SocketCount} → "
+            + $"{item.SocketCount - 1}) e ganha 1 bônus novo. Só uma vez por item.\n"
+            + $"{keptPart} e os bônus atuais\n\n"
+            + $"[color=#{MutedColorHex}]Pode sair, sem repetir:[/color]\n{string.Join("\n", possibleLines)}";
     }
 
     private string DescribeValueReroll(ItemInstance item, string keptPart)

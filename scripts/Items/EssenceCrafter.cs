@@ -10,7 +10,8 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
 
     public string? FindRejection(ItemInstance item, EssenceDefinition essence)
     {
-        if (catalog.GetRarity(item.RarityId).AffixCount == 0)
+        if (essence.Effect is EssenceEffect.RerollAffixes or EssenceEffect.RerollValues
+            && catalog.GetRarity(item.RarityId).AffixCount == 0)
         {
             return "Itens comuns não têm bônus para mudar.";
         }
@@ -19,6 +20,8 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         {
             EssenceEffect.RerollAffixes => FindAffixRejection(item),
             EssenceEffect.RerollValues => FindValueRejection(item),
+            EssenceEffect.OpenSocket => FindOpeningRejection(item),
+            EssenceEffect.SealSocket => FindSealRejection(item),
             _ => "Essência desconhecida."
         };
     }
@@ -60,7 +63,55 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         {
             EssenceEffect.RerollAffixes => RerollAffixes(item),
             EssenceEffect.RerollValues => RerollValues(item),
+            EssenceEffect.OpenSocket => item with { SocketCount = item.SocketCount + 1 },
+            EssenceEffect.SealSocket => SealSocket(item),
             _ => null
+        };
+    }
+
+    public IReadOnlyList<StatRangePreview> ListSealAffixes(ItemInstance item)
+    {
+        var presentStats = item.Stats.Select(roll => roll.Stat).ToHashSet();
+        return ListPossibleAffixes(item).Where(preview => !presentStats.Contains(preview.Stat)).ToList();
+    }
+
+    private string? FindOpeningRejection(ItemInstance item)
+    {
+        var maximumSockets = catalog.GetRarity(item.RarityId).MaximumSockets;
+        return item.SocketCount >= maximumSockets
+            ? $"O item já tem o máximo de encaixes da raridade ({maximumSockets})."
+            : null;
+    }
+
+    private string? FindSealRejection(ItemInstance item)
+    {
+        if (item.IsSealed)
+        {
+            return "Este item já foi selado uma vez.";
+        }
+
+        if (item.FreeSocketCount == 0)
+        {
+            return "O item não tem encaixe vazio. Encaixe com gema não pode ser fechado.";
+        }
+
+        return ListSealAffixes(item).Count == 0 ? "Nenhum bônus novo pode sair neste item." : null;
+    }
+
+    private ItemInstance SealSocket(ItemInstance item)
+    {
+        var definition = catalog.GetItem(item.DefinitionId);
+        var rarity = catalog.GetRarity(item.RarityId);
+        var presentStats = item.Stats.Select(roll => roll.Stat).ToHashSet();
+        var candidates = lootGenerator.ListAvailableAffixes(definition, rarity)
+            .Where(affix => !presentStats.Contains(affix.Range.Stat))
+            .ToList();
+        var extraRoll = lootGenerator.RollAffix(candidates, rarity, item.ItemLevel);
+        return item with
+        {
+            Stats = [.. item.Stats, extraRoll],
+            SocketCount = item.SocketCount - 1,
+            IsSealed = true
         };
     }
 
@@ -80,8 +131,9 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     {
         var definition = catalog.GetItem(item.DefinitionId);
         var rarity = catalog.GetRarity(item.RarityId);
+        var affixCount = rarity.AffixCount + (item.IsSealed ? 1 : 0);
         List<StatRoll> rerolledStats =
-            [item.Stats[BaseStatIndex], .. lootGenerator.RollAffixes(definition, rarity, item.ItemLevel)];
+            [item.Stats[BaseStatIndex], .. lootGenerator.RollAffixes(definition, rarity, item.ItemLevel, affixCount)];
         return item with { Stats = rerolledStats };
     }
 

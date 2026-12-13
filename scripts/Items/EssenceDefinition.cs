@@ -3,7 +3,9 @@ namespace ArpgBase.Items;
 public enum EssenceEffect
 {
     RerollAffixes,
-    RerollValues
+    RerollValues,
+    OpenSocket,
+    SealSocket
 }
 
 public sealed record EssenceDefinition(
