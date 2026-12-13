@@ -155,7 +155,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
     private Control CreatePreviewArea()
     {
         _previewLabel.BbcodeEnabled = true;
-        _previewLabel.CustomMinimumSize = new Vector2(430f, 210f);
+        _previewLabel.CustomMinimumSize = new Vector2(430f, 160f);
         _previewLabel.AddThemeFontSizeOverride("normal_font_size", 13);
         _comparisonRow.AddThemeConstantOverride("separation", 6);
         _comparisonRow.Alignment = BoxContainer.AlignmentMode.Center;

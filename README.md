@@ -68,8 +68,18 @@ A aba Essências da bancada muda um item da mochila. Itens equipados precisam se
 |---|---|
 | do Caos | Sorteia de novo todos os bônus do item, inclusive quais são |
 | da Perfeição | Mantém os bônus e sorteia de novo os valores, dentro da faixa de cada um |
+| da Abertura | Abre um encaixe, até o máximo da raridade |
+| do Selo | Fecha um encaixe vazio e troca por um bônus extra, uma vez por item |
 
-O atributo base, a raridade e o nível nunca mudam. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam essências, e uma essência que não serve para o item fica desativada com o motivo. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+O atributo base, a raridade e o nível nunca mudam. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Uma essência que não serve para o item fica desativada com o motivo. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+
+### Gemas
+
+Os itens nascem com 0 até o máximo de encaixes da raridade (`maximumSockets` em `data/rarities.json`: Comum 1, Mágico 1, Raro 2, Lendário 2, Profano 3). Os encaixes aparecem como bolinhas no canto do ícone (cheias com a cor da gema, vazias com contorno) e na descrição do item.
+
+`data/gems.json` define dez tipos (Rubi: vida, Safira: mana, Ônix: armadura, Diamante: crítico, Granada: dano físico, Cornalina: fogo, Água-marinha: gelo, Citrino: raio, Obsidiana: morte, Esmeralda: veneno) e quatro qualidades (Lascada 40%, Comum 60%, Polida 80% e Perfeita 100% do valor do tipo). Vida, mana e armadura crescem com o nível do item, como os bônus normais, para a gema completar o item sem passar dos bônus dele. Gemas caem de qualquer monstro, com chance maior em elites e chefes; Perfeita não cai, só sai da melhoria.
+
+As gemas ficam numa bolsa fora da mochila (ícone de rubi na linha de moedas do inventário, com a lista ao passar o mouse). Na bancada, a aba **Gemas** mostra os encaixes do item escolhido, as gemas que você tem e o bônus exato antes de engastar; o mesmo lugar junta 3 gemas iguais em 1 da qualidade seguinte, por ouro. A mercadora retira as gemas de um item por ouro (marque **Retirar gemas em vez de vender** e clique no item): a gema volta para a bolsa e o item fica inteiro. Forjar 3 itens devolve as gemas deles. Vender, guardar no baú e trocar com amigos levam as gemas junto com o item. O bônus entra nos status, no dano, no DPS e na comparação. No baú, a aba Moedas tem um grupo de gemas, e clicar no rubi do inventário com o baú aberto guarda todas. Ícones próprios em `assets/gems`, desenhados por código.
 
 As essências caem de elites e chefes, ficam fora dos 64 espaços da mochila, aparecem no inventário e são salvas no personagem. `data/essences.json` define nome, efeito, ícone, custo em ouro, chance de drop de elite e de chefe e o limite da pilha. Ícones próprios, em `assets/essences`.
 
