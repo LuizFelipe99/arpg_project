@@ -51,6 +51,8 @@ public partial class ForgePanel : PanelContainer, IItemReceiver
     public bool IsReceiving => Visible;
     public string InventoryHint => "Clique: colocar ou tirar da bancada";
 
+    public bool RefusesLockedItems => true;
+
     public bool Reserves(ItemInstance item) => _ingredients.Contains(item);
 
     public void AttachTabs(PanelTabs tabs)

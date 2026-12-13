@@ -4,6 +4,13 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
+public enum ItemSearchState
+{
+    Neutral,
+    Match,
+    Miss
+}
+
 public partial class ItemSlotButton : Button
 {
     private const string NormalTexturePath = "res://assets/ui/slot.png";
@@ -20,12 +27,18 @@ public partial class ItemSlotButton : Button
     private static readonly Color OccupiedTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
     private static readonly Color ReservedBorderColor = new(0.35f, 0.95f, 0.95f);
+    private static readonly Color SearchMatchColor = new(1f, 0.82f, 0.3f);
+    private static readonly Color LockColor = new(1f, 0.85f, 0.4f);
+    private static readonly Color LockShadowColor = new(0f, 0f, 0f, 0.75f);
+    private static readonly Color SearchMissShade = new(0f, 0f, 0f, 0.55f);
     private static readonly float[] ShakeOffsets = [3f, -3f, 2f, -2f, 1f, 0f];
 
     private Texture2D? _ghostIcon;
     private Texture2D? _itemIcon;
     private Texture2D? _occupyingIcon;
     private bool _isReserved;
+    private ItemSearchState _searchState;
+    private bool _isLocked;
     private ItemInstance? _concealedItem;
     private Color _glowColor;
     private float _glowStrength;
@@ -35,9 +48,13 @@ public partial class ItemSlotButton : Button
 
     public event Action<ItemInstance>? PrimaryClicked;
     public event Action<ItemInstance>? SecondaryClicked;
+    public event Action<ItemInstance>? QuickMoveClicked;
+    public event Action<ItemInstance>? DiscardClicked;
+    public event Action<ItemInstance>? LockToggleClicked;
     public event Action<ItemSlotButton>? Hovered;
 
     public ItemInstance? Item { get; private set; }
+    public Texture2D? ItemIcon => _itemIcon;
 
     private bool IsItemConcealed => _concealedItem is not null && _concealedItem == Item;
 
@@ -73,6 +90,28 @@ public partial class ItemSlotButton : Button
 
         _itemIcon = GD.Load<Texture2D>(catalog.GetItem(item.DefinitionId).IconPath);
         ApplyTint(Color.FromHtml(catalog.GetRarity(item.RarityId).ColorHex));
+    }
+
+    public void DisplayLock(bool isLocked)
+    {
+        if (isLocked == _isLocked)
+        {
+            return;
+        }
+
+        _isLocked = isLocked;
+        QueueRedraw();
+    }
+
+    public void DisplaySearchState(ItemSearchState searchState)
+    {
+        if (searchState == _searchState)
+        {
+            return;
+        }
+
+        _searchState = searchState;
+        QueueRedraw();
     }
 
     public void DisplayOccupiedBy(ItemDefinition twoHandedWeapon)
@@ -137,6 +176,8 @@ public partial class ItemSlotButton : Button
         DrawGlowFill();
         DrawContent();
         DrawGlowBorder();
+        DrawSearchState();
+        DrawLock();
         if (!_isReserved)
         {
             return;
@@ -165,6 +206,34 @@ public partial class ItemSlotButton : Button
         }
 
         DrawIcon(_ghostIcon, GhostTint);
+    }
+
+    private void DrawLock()
+    {
+        if (!_isLocked || Item is null)
+        {
+            return;
+        }
+
+        var bodyRect = new Rect2(Size.X - 15f, 6f, 10f, 8f);
+        DrawRect(bodyRect.Grow(1f), LockShadowColor);
+        DrawArc(new Vector2(bodyRect.GetCenter().X, bodyRect.Position.Y), 3.5f, Mathf.Pi, Mathf.Tau, 8, LockShadowColor, 3f, true);
+        DrawArc(new Vector2(bodyRect.GetCenter().X, bodyRect.Position.Y), 3.5f, Mathf.Pi, Mathf.Tau, 8, LockColor, 1.5f, true);
+        DrawRect(bodyRect, LockColor);
+    }
+
+    private void DrawSearchState()
+    {
+        var slotArea = new Rect2(Vector2.Zero, Size).Grow(-TextureMargin / 2f);
+        switch (_searchState)
+        {
+            case ItemSearchState.Match when Item is not null:
+                DrawRect(slotArea, SearchMatchColor, false, 2f);
+                return;
+            case ItemSearchState.Miss:
+                DrawRect(slotArea, SearchMissShade);
+                return;
+        }
     }
 
     private void DrawGlowFill()
@@ -242,11 +311,30 @@ public partial class ItemSlotButton : Button
         switch (mouseButton.ButtonIndex)
         {
             case MouseButton.Left:
-                PrimaryClicked?.Invoke(Item);
+                RaiseClick(mouseButton.CtrlPressed ? QuickMoveClicked : null, PrimaryClicked, Item);
                 return;
             case MouseButton.Right:
-                SecondaryClicked?.Invoke(Item);
+                RaiseClick(SelectModifiedRightClick(mouseButton), SecondaryClicked, Item);
                 return;
         }
+    }
+
+    private Action<ItemInstance>? SelectModifiedRightClick(InputEventMouseButton mouseButton)
+    {
+        if (mouseButton.CtrlPressed)
+        {
+            return DiscardClicked;
+        }
+
+        return mouseButton.ShiftPressed ? LockToggleClicked : null;
+    }
+
+    private static void RaiseClick(
+        Action<ItemInstance>? modifiedHandler,
+        Action<ItemInstance>? plainHandler,
+        ItemInstance item)
+    {
+        var handler = modifiedHandler ?? plainHandler;
+        handler?.Invoke(item);
     }
 }

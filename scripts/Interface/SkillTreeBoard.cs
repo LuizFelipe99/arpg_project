@@ -5,17 +5,17 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class SkillTreePanel : PanelContainer
+public partial class SkillTreeBoard : VBoxContainer
 {
+    private const string UsageText = "Clique investe 1, Shift + clique investe 5. 1 a 4 sobre a magia define o atalho.";
+
     private static readonly Color DescriptionColor = new(0.68f, 0.65f, 0.75f);
+    private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
 
     private readonly List<SkillTreeView> _treeViews = [];
     private readonly Dictionary<SkillTreeDefinition, Label> _titleLabelsByTree = [];
-
-    [Export] private Label _pointsLabel = null!;
-    [Export] private HBoxContainer _treeRow = null!;
-    [Export] private Button _resetButton = null!;
-    [Export] private Button _closeButton = null!;
+    private readonly Label _pointsLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
+    private readonly HBoxContainer _treeRow = new() { SizeFlagsVertical = SizeFlags.ExpandFill };
 
     private Character _character = null!;
 
@@ -24,16 +24,26 @@ public partial class SkillTreePanel : PanelContainer
     public void Initialize(Character character, GameCatalog catalog, SkillTooltip tooltip)
     {
         _character = character;
+        AddThemeConstantOverride("separation", 4);
+        _pointsLabel.AddThemeColorOverride("font_color", PointsColor);
+        _pointsLabel.AddThemeFontSizeOverride("font_size", 14);
+        _treeRow.AddThemeConstantOverride("separation", 10);
+        AddChild(_pointsLabel);
+        AddChild(_treeRow);
         var describer = new SkillDescriber(catalog, character);
         foreach (var tree in character.Skills.Trees)
         {
             AddTree(tree, catalog, describer, tooltip);
         }
 
-        _resetButton.Pressed += character.Skills.Reset;
-        _closeButton.Pressed += () => Visible = false;
-        character.Changed += RefreshWhenVisible;
-        VisibilityChanged += RefreshWhenVisible;
+        var usageLabel = new Label
+        {
+            Text = UsageText,
+            Modulate = new Color(1f, 1f, 1f, 0.55f),
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        usageLabel.AddThemeFontSizeOverride("font_size", 11);
+        AddChild(usageLabel);
     }
 
     public override void _Input(InputEvent inputEvent)
@@ -57,48 +67,10 @@ public partial class SkillTreePanel : PanelContainer
         }
     }
 
-    private void AddTree(
-        SkillTreeDefinition tree,
-        GameCatalog catalog,
-        SkillDescriber describer,
-        SkillTooltip tooltip)
+    public void Refresh()
     {
-        var column = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        column.AddThemeConstantOverride("separation", 4);
-        var titleLabel = new Label
-        {
-            Text = tree.Name,
-            ThemeTypeVariation = "WindowTitle",
-            HorizontalAlignment = HorizontalAlignment.Center
-        };
-        _titleLabelsByTree[tree] = titleLabel;
-        column.AddChild(titleLabel);
-        var descriptionLabel = new Label
-        {
-            Text = tree.Description,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Modulate = DescriptionColor
-        };
-        descriptionLabel.AddThemeFontSizeOverride("font_size", 13);
-        column.AddChild(descriptionLabel);
-
-        var treeView = new SkillTreeView();
-        treeView.Initialize(tree, _character, catalog, describer, tooltip);
-        treeView.AugmentsRequested += skill => AugmentsRequested?.Invoke(skill);
-        _treeViews.Add(treeView);
-        column.AddChild(treeView);
-        _treeRow.AddChild(column);
-    }
-
-    private void RefreshWhenVisible()
-    {
-        if (!Visible)
-        {
-            return;
-        }
-
         _pointsLabel.Text = $"Pontos de magia: {_character.Skills.AvailableSkillPoints}"
-            + $"   •   Pontos de aprimoramento: {_character.Skills.AvailableAugmentPoints}";
+            + $"   •   Aprimoramento: {_character.Skills.AvailableAugmentPoints}";
         foreach (var (tree, titleLabel) in _titleLabelsByTree)
         {
             titleLabel.AddThemeColorOverride("font_color", _character.GetPalette(tree.Element).Main);
@@ -108,5 +80,40 @@ public partial class SkillTreePanel : PanelContainer
         {
             treeView.Refresh();
         }
+    }
+
+    private void AddTree(
+        SkillTreeDefinition tree,
+        GameCatalog catalog,
+        SkillDescriber describer,
+        SkillTooltip tooltip)
+    {
+        var column = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        column.AddThemeConstantOverride("separation", 2);
+        var titleLabel = new Label
+        {
+            Text = tree.Name,
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        titleLabel.AddThemeFontSizeOverride("font_size", 18);
+        _titleLabelsByTree[tree] = titleLabel;
+        column.AddChild(titleLabel);
+        var descriptionLabel = new Label
+        {
+            Text = tree.Description,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Modulate = DescriptionColor,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(200f, 0f)
+        };
+        descriptionLabel.AddThemeFontSizeOverride("font_size", 12);
+        column.AddChild(descriptionLabel);
+
+        var treeView = new SkillTreeView();
+        treeView.Initialize(tree, _character, catalog, describer, tooltip);
+        treeView.AugmentsRequested += skill => AugmentsRequested?.Invoke(skill);
+        _treeViews.Add(treeView);
+        column.AddChild(treeView);
+        _treeRow.AddChild(column);
     }
 }

@@ -6,7 +6,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 9;
+    private const int ProtocolVersion = 10;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 

@@ -35,15 +35,16 @@ public partial class Hud : CanvasLayer
     [Export] private RoomPanel _roomPanel = null!;
     [Export] private GameMenu _gameMenu = null!;
     [Export] private ItemTooltip _itemTooltip = null!;
-    [Export] private CharacterPanel _characterPanel = null!;
+    [Export] private CharacterWindow _characterWindow = null!;
     [Export] private WorldMapPanel _worldMapPanel = null!;
-    [Export] private SkillTreePanel _skillTreePanel = null!;
     [Export] private AugmentPanel _augmentPanel = null!;
     [Export] private SkillTooltip _skillTooltip = null!;
     [Export] private Label _pointsHintLabel = null!;
     [Export] private MinimapView _minimap = null!;
     [Export] private MinimapView _areaMap = null!;
     [Export] private BossBar _bossBar = null!;
+
+    private readonly ExclusiveWindowGroup _leftWindows = new();
 
     private Dictionary<string, Control> _windowsByAction = [];
     private Player _player = null!;
@@ -62,7 +63,11 @@ public partial class Hud : CanvasLayer
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
         InitializeWorkbench(player.Character, catalog, services);
-        _stashPanel.Initialize(player.Character, catalog, services.Stash, services.CurrencyStash, _itemTooltip);
+        var searchQuery = new ItemSearchQuery();
+        _stashPanel.Initialize(
+            new StashServices(
+                player.Character, catalog, services.Stash, services.CurrencyStash, services.Wallet, searchQuery),
+            _itemTooltip);
         _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, _itemTooltip);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;
@@ -72,28 +77,29 @@ public partial class Hud : CanvasLayer
             catalog,
             services.Wallet,
             [_forgePanel, _essencePanel, _stashPanel, _merchantPanel, _roomPanel],
+            searchQuery,
             _itemTooltip);
-        _characterPanel.Initialize(player.Character, catalog);
-        _characterPanel.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
         _worldMapPanel.Initialize(player.Character, catalog);
         _worldMapPanel.DestinationSelected += SelectDestination;
         _worldMapPanel.DifficultySelected += difficulty => DifficultySelected?.Invoke(difficulty);
-        InitializeSkillWindows(player.Character, catalog);
+        InitializeCharacterWindows(player.Character, catalog);
         _minimap.Initialize(player, horde);
         _areaMap.Initialize(player, horde);
         _bossBar.Initialize(horde);
         _windowsByAction = new Dictionary<string, Control>
         {
             ["toggle_inventory"] = _inventoryPanel,
-            ["toggle_character"] = _characterPanel,
-            ["toggle_skills"] = _skillTreePanel,
+            ["toggle_character"] = _characterWindow,
+            ["toggle_skills"] = _characterWindow,
             ["toggle_room"] = _roomPanel,
             ["toggle_map"] = _worldMapPanel,
             ["toggle_area_map"] = _areaMap
         };
+        ArrangeWindows();
+        AddWeaponSwap(player.Character);
         player.Character.Changed += RefreshPointsHint;
         RefreshPointsHint();
         player.Damaged += _ => FlashDamage();
@@ -262,24 +268,53 @@ public partial class Hud : CanvasLayer
         _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible;
     }
 
-    private void InitializeSkillWindows(Character character, GameCatalog catalog)
+    private void InitializeCharacterWindows(Character character, GameCatalog catalog)
     {
-        _skillTreePanel.Initialize(character, catalog, _skillTooltip);
+        _characterWindow.Initialize(character, catalog, _skillTooltip);
+        _characterWindow.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _augmentPanel.Initialize(character, catalog, _skillTooltip);
-        _skillTreePanel.AugmentsRequested += skill =>
+        _characterWindow.AugmentsRequested += skill =>
         {
-            _skillTreePanel.Visible = false;
+            _characterWindow.Visible = false;
             _augmentPanel.Open(skill);
         };
-        _skillTreePanel.VisibilityChanged += () => _augmentPanel.Visible &= !_skillTreePanel.Visible;
-        _augmentPanel.BackRequested += () => _skillTreePanel.Visible = true;
+        _characterWindow.VisibilityChanged += () => _augmentPanel.Visible &= !_characterWindow.Visible;
+        _augmentPanel.BackRequested += () => _characterWindow.Visible = true;
+    }
+
+    private void AddWeaponSwap(Character character)
+    {
+        var weaponSwapInput = new WeaponSwapInput();
+        weaponSwapInput.Initialize(character, () => _gameMenu.Visible);
+        AddChild(weaponSwapInput);
+    }
+
+    private void ArrangeWindows()
+    {
+        Control[] leftWindows =
+        [
+            _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
+            _merchantPanel, _forgePanel, _essencePanel, _roomPanel
+        ];
+        foreach (var window in leftWindows)
+        {
+            _leftWindows.Add(window);
+        }
+
+        foreach (var wideWindow in new Control[] { _worldMapPanel, _augmentPanel })
+        {
+            KeepApartFromInventory(wideWindow);
+        }
+    }
+
+    private void KeepApartFromInventory(Control wideWindow)
+    {
+        wideWindow.VisibilityChanged += () => _inventoryPanel.Visible &= !wideWindow.Visible;
+        _inventoryPanel.VisibilityChanged += () => wideWindow.Visible &= !_inventoryPanel.Visible;
     }
 
     private void OpenCounter(Control counter)
     {
-        CloseCounters();
-        _characterPanel.Visible = false;
-        _roomPanel.Visible = false;
         counter.Visible = true;
         _inventoryPanel.Visible = true;
     }
@@ -291,8 +326,6 @@ public partial class Hud : CanvasLayer
             return;
         }
 
-        CloseCounters();
-        _characterPanel.Visible = false;
         _inventoryPanel.Visible = true;
     }
 

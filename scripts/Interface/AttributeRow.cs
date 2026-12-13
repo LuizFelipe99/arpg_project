@@ -22,7 +22,7 @@ public partial class AttributeRow : HBoxContainer
         _attribute = attribute;
         MouseFilter = MouseFilterEnum.Pass;
         _investButton.Text = "+";
-        _investButton.CustomMinimumSize = new Vector2(34f, 32f);
+        _investButton.CustomMinimumSize = new Vector2(30f, 28f);
         _investButton.FocusMode = FocusModeEnum.None;
         _investButton.MouseFilter = MouseFilterEnum.Pass;
         _investButton.Pressed += RequestInvestment;
@@ -34,6 +34,12 @@ public partial class AttributeRow : HBoxContainer
             SizeFlagsHorizontal = SizeFlags.ExpandFill
         });
         AddChild(_valueLabel);
+    }
+
+    public void Describe(string description)
+    {
+        TooltipText = description;
+        _investButton.TooltipText = description;
     }
 
     public void Refresh(Character character, bool hasAvailablePoints)

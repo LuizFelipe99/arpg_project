@@ -9,14 +9,13 @@
 [ext_resource type="Script" path="res://scripts/Interface/Hud.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/Interface/InventoryPanel.cs" id="2"]
 [ext_resource type="Script" path="res://scripts/Interface/ActionBar.cs" id="3"]
-[ext_resource type="Script" path="res://scripts/Interface/CharacterPanel.cs" id="4"]
+[ext_resource type="Script" path="res://scripts/Interface/CharacterWindow.cs" id="4"]
 [ext_resource type="Script" path="res://scripts/Interface/WorldMapPanel.cs" id="5"]
 [ext_resource type="Script" path="res://scripts/Interface/WorldMapView.cs" id="9"]
 [ext_resource type="Texture2D" path="res://assets/maps/world.png" id="10"]
 [ext_resource type="Texture2D" path="res://assets/maps/fog.png" id="11"]
 [ext_resource type="Texture2D" path="res://assets/maps/town_marker.png" id="12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/skill_death.png" id="13"]
-[ext_resource type="Script" path="res://scripts/Interface/SkillTreePanel.cs" id="6"]
 [ext_resource type="Script" path="res://scripts/Interface/AugmentPanel.cs" id="20"]
 [ext_resource type="Script" path="res://scripts/Interface/AugmentTreeView.cs" id="21"]
 [ext_resource type="Script" path="res://scripts/Interface/SkillTooltip.cs" id="22"]
@@ -64,7 +63,7 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterPanel", "_worldMapPanel", "_skillTreePanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
 _healthBar = NodePath("Status/HealthBar")
 _healthLabel = NodePath("Status/HealthBar/HealthLabel")
@@ -85,9 +84,8 @@ _merchantPanel = NodePath("MerchantPanel")
 _roomPanel = NodePath("RoomPanel")
 _gameMenu = NodePath("GameMenu")
 _itemTooltip = NodePath("ItemTooltip")
-_characterPanel = NodePath("CharacterPanel")
+_characterWindow = NodePath("CharacterWindow")
 _worldMapPanel = NodePath("WorldMapPanel")
-_skillTreePanel = NodePath("SkillTreePanel")
 _augmentPanel = NodePath("AugmentPanel")
 _skillTooltip = NodePath("SkillTooltip")
 _pointsHintLabel = NodePath("PointsHintLabel")
@@ -278,136 +276,17 @@ mouse_filter = 2
 theme_override_constants/separation = 8
 script = ExtResource("3")
 
-[node name="CharacterPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_titleLabel", "_experienceLabel", "_pointsLabel", "_attributeList", "_attributeDetailsLabel", "_switchButton", "_skinButton", "_resetButton", "_closeButton", "_offensiveGrid", "_defensiveGrid")]
+[node name="CharacterWindow" type="PanelContainer" parent="."]
 visible = false
-offset_left = 8.0
-offset_top = 130.0
-offset_right = 800.0
-offset_bottom = 560.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -330.0
+offset_right = 804.0
+offset_bottom = 310.0
 theme = ExtResource("19")
 theme_override_styles/panel = SubResource("panel")
 script = ExtResource("4")
-_titleLabel = NodePath("Content/Header/TitleLabel")
-_experienceLabel = NodePath("Content/ExperienceLabel")
-_pointsLabel = NodePath("Content/Body/Attributes/PointsLabel")
-_attributeList = NodePath("Content/Body/Attributes/AttributeList")
-_attributeDetailsLabel = NodePath("Content/Body/Attributes/DetailsLabel")
-_switchButton = NodePath("Content/Header/SwitchButton")
-_skinButton = NodePath("Content/Header/SkinButton")
-_resetButton = NodePath("Content/Body/Attributes/ResetButton")
-_closeButton = NodePath("Content/Header/CloseButton")
-_offensiveGrid = NodePath("Content/Body/OffensiveGrid")
-_defensiveGrid = NodePath("Content/Body/DefensiveGrid")
-
-[node name="Content" type="VBoxContainer" parent="CharacterPanel"]
-
-[node name="Header" type="HBoxContainer" parent="CharacterPanel/Content"]
-
-[node name="TitleLabel" type="Label" parent="CharacterPanel/Content/Header"]
-size_flags_horizontal = 3
-theme_type_variation = &"WindowTitle"
-
-[node name="SwitchButton" type="Button" parent="CharacterPanel/Content/Header"]
-custom_minimum_size = Vector2(170, 30)
-focus_mode = 0
-text = "Trocar personagem"
-
-[node name="SkinButton" type="Button" parent="CharacterPanel/Content/Header"]
-custom_minimum_size = Vector2(250, 30)
-focus_mode = 0
-
-[node name="CloseButton" type="Button" parent="CharacterPanel/Content/Header"]
-custom_minimum_size = Vector2(34, 30)
-focus_mode = 0
-text = "X"
-
-[node name="ExperienceLabel" type="Label" parent="CharacterPanel/Content"]
-modulate = Color(1, 1, 1, 0.6)
-theme_override_font_sizes/font_size = 13
-
-[node name="Body" type="HBoxContainer" parent="CharacterPanel/Content"]
-theme_override_constants/separation = 26
-
-[node name="Attributes" type="VBoxContainer" parent="CharacterPanel/Content/Body"]
-custom_minimum_size = Vector2(210, 0)
-
-[node name="PointsLabel" type="Label" parent="CharacterPanel/Content/Body/Attributes"]
-theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
-
-[node name="AttributeList" type="VBoxContainer" parent="CharacterPanel/Content/Body/Attributes"]
-
-[node name="DetailsLabel" type="Label" parent="CharacterPanel/Content/Body/Attributes"]
-custom_minimum_size = Vector2(210, 122)
-theme_override_colors/font_color = Color(0.76, 0.73, 0.82, 1)
-theme_override_font_sizes/font_size = 12
-text = "Passe o mouse em um atributo para ver o efeito. Shift + clique investe 5 pontos."
-autowrap_mode = 3
-
-[node name="ResetButton" type="Button" parent="CharacterPanel/Content/Body/Attributes"]
-focus_mode = 0
-text = "Redistribuir atributos"
-
-[node name="OffensiveGrid" type="GridContainer" parent="CharacterPanel/Content/Body"]
-size_flags_vertical = 0
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 2
-columns = 3
-
-[node name="DefensiveGrid" type="GridContainer" parent="CharacterPanel/Content/Body"]
-size_flags_vertical = 0
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 2
-columns = 3
-
-[node name="SkillTreePanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_pointsLabel", "_treeRow", "_resetButton", "_closeButton")]
-visible = false
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -460.0
-offset_top = -350.0
-offset_right = 460.0
-offset_bottom = 290.0
-theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
-script = ExtResource("6")
-_pointsLabel = NodePath("Content/PointsLabel")
-_treeRow = NodePath("Content/TreeRow")
-_resetButton = NodePath("Content/ButtonRow/ResetButton")
-_closeButton = NodePath("Content/ButtonRow/CloseButton")
-
-[node name="Content" type="VBoxContainer" parent="SkillTreePanel"]
-theme_override_constants/separation = 6
-
-[node name="PointsLabel" type="Label" parent="SkillTreePanel/Content"]
-modulate = Color(1, 0.85, 0.4, 1)
-theme_override_font_sizes/font_size = 15
-horizontal_alignment = 1
-
-[node name="TreeRow" type="HBoxContainer" parent="SkillTreePanel/Content"]
-size_flags_vertical = 3
-theme_override_constants/separation = 20
-
-[node name="HintLabel" type="Label" parent="SkillTreePanel/Content"]
-modulate = Color(1, 1, 1, 0.65)
-theme_override_font_sizes/font_size = 13
-text = "Clique investe 1 ponto, Shift + clique investe 5. Botão direito ou 1 a 4 sobre a magia define o atalho."
-horizontal_alignment = 1
-
-[node name="ButtonRow" type="HBoxContainer" parent="SkillTreePanel/Content"]
-alignment = 1
-theme_override_constants/separation = 16
-
-[node name="ResetButton" type="Button" parent="SkillTreePanel/Content/ButtonRow"]
-custom_minimum_size = Vector2(190, 32)
-focus_mode = 0
-text = "Redistribuir tudo"
-
-[node name="CloseButton" type="Button" parent="SkillTreePanel/Content/ButtonRow"]
-custom_minimum_size = Vector2(190, 32)
-focus_mode = 0
-text = "Fechar"
 
 [node name="AugmentPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_titleLabel", "_pointsLabel", "_treeView", "_summaryLabel", "_resetButton", "_backButton")]
 visible = false
@@ -618,7 +497,8 @@ text = "Organizar"
 script = ExtResource("essence_counter_row")
 
 [node name="InventoryScroll" type="ScrollContainer" parent="InventoryPanel/Content"]
-custom_minimum_size = Vector2(0, 262)
+custom_minimum_size = Vector2(0, 150)
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
@@ -629,16 +509,16 @@ theme_override_constants/v_separation = 2
 columns = 8
 
 [node name="HintLabel" type="Label" parent="InventoryPanel/Content"]
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
 
 [node name="StashPanel" type="PanelContainer" parent="."]
 visible = false
 custom_minimum_size = Vector2(470, 0)
 offset_left = 14.0
-offset_top = 130.0
-offset_right = 484.0
-offset_bottom = 590.0
+offset_top = 60.0
+offset_right = 630.0
+offset_bottom = 670.0
 theme = ExtResource("19")
 theme_override_styles/panel = SubResource("panel")
 script = ExtResource("40")

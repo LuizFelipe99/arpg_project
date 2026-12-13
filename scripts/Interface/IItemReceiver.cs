@@ -11,5 +11,9 @@ public interface IItemReceiver
 
     bool Reserves(ItemInstance item);
 
+    bool RefusesLockedItems => false;
+
     void Receive(ItemInstance item);
+
+    void QuickReceive(ItemInstance item) => Receive(item);
 }

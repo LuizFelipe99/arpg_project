@@ -1,0 +1,20 @@
+[
+  {
+    "id": "essences",
+    "name": "Essências",
+    "columns": 6,
+    "rows": 2
+  },
+  {
+    "id": "gems",
+    "name": "Gemas",
+    "columns": 6,
+    "rows": 2
+  },
+  {
+    "id": "others",
+    "name": "Fragmentos e outros",
+    "columns": 6,
+    "rows": 1
+  }
+]

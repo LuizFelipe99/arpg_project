@@ -1,0 +1,18 @@
+{
+  "columns": 12,
+  "rows": 8,
+  "startingTabCount": 4,
+  "maximumTabCount": 20,
+  "firstExtraTabPrice": 3000,
+  "extraTabPriceGrowth": 2,
+  "tabColors": [
+    "c8a26a",
+    "d0574f",
+    "5f9fd6",
+    "63b86a",
+    "a06ad0",
+    "d6a43c",
+    "4fb8b0",
+    "8c8c99"
+  ]
+}

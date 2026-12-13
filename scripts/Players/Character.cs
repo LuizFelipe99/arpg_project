@@ -16,7 +16,9 @@ public sealed class Character
 
     private readonly List<ItemInstance> _inventory;
     private readonly Dictionary<EquipmentSlot, ItemInstance> _equipment;
+    private readonly Dictionary<EquipmentSlot, ItemInstance> _reserveWeapons;
     private readonly Dictionary<PotionType, int> _potions;
+    private readonly HashSet<Guid> _lockedItemIds;
     private readonly Dictionary<Element, ElementPalette> _palettes = [];
 
     private readonly GameCatalog _catalog;
@@ -32,7 +34,10 @@ public sealed class Character
         Experience = save.Experience;
         _inventory = [.. save.Inventory];
         _equipment = new Dictionary<EquipmentSlot, ItemInstance>(save.Equipment);
+        _reserveWeapons = new Dictionary<EquipmentSlot, ItemInstance>(save.ReserveWeaponSet ?? []);
+        ActiveWeaponSet = WeaponSet.Normalize(save.ActiveWeaponSet);
         _potions = new Dictionary<PotionType, int>(save.Potions);
+        _lockedItemIds = [.. save.LockedItemIds ?? []];
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
@@ -71,6 +76,8 @@ public sealed class Character
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipment => _equipment;
+    public IReadOnlyDictionary<EquipmentSlot, ItemInstance> ReserveWeapons => _reserveWeapons;
+    public int ActiveWeaponSet { get; private set; }
     public bool IsInventoryFull => _inventory.Count >= InventoryCapacity;
     public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
 
@@ -103,8 +110,11 @@ public sealed class Character
             Potions = new Dictionary<PotionType, int>(_potions),
             Inventory = [.. _inventory],
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),
+            ReserveWeaponSet = new Dictionary<EquipmentSlot, ItemInstance>(_reserveWeapons),
+            ActiveWeaponSet = ActiveWeaponSet,
             Essences = new Dictionary<string, int>(Essences.Counts),
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
+            LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
             EffectPotionSlots = [.. PotionBelt.SlotIds],
             OwnedEffectPotionIds = [.. PotionBelt.OwnedEffectIds],
             EffectPotionCharges = new Dictionary<string, int>(PotionBelt.Charges)
@@ -192,6 +202,23 @@ public sealed class Character
         _inventory.Add(item);
         NotifyChange();
         return true;
+    }
+
+    public bool IsLocked(ItemInstance item) => _lockedItemIds.Contains(item.Id);
+
+    public void ToggleLock(ItemInstance item)
+    {
+        if (!_inventory.Contains(item))
+        {
+            return;
+        }
+
+        if (!_lockedItemIds.Remove(item.Id))
+        {
+            _lockedItemIds.Add(item.Id);
+        }
+
+        NotifyChange();
     }
 
     public bool CanUse(ItemInstance item) => CanUse(_catalog.GetItem(item.DefinitionId));
@@ -308,6 +335,26 @@ public sealed class Character
         NotifyChange();
     }
 
+    public void SwapWeaponSets()
+    {
+        foreach (var slot in WeaponSet.Slots)
+        {
+            var hasActiveItem = _equipment.Remove(slot, out var activeItem);
+            if (_reserveWeapons.Remove(slot, out var reserveItem))
+            {
+                _equipment[slot] = reserveItem;
+            }
+
+            if (hasActiveItem)
+            {
+                _reserveWeapons[slot] = activeItem!;
+            }
+        }
+
+        ActiveWeaponSet = WeaponSet.Other(ActiveWeaponSet);
+        NotifyChange();
+    }
+
     public void Unequip(EquipmentSlot slot)
     {
         if (IsInventoryFull || !_equipment.Remove(slot, out var removedItem))
@@ -321,7 +368,7 @@ public sealed class Character
 
     public void RequestDrop(ItemInstance item)
     {
-        if (!_inventory.Contains(item))
+        if (!_inventory.Contains(item) || IsLocked(item))
         {
             return;
         }
@@ -395,6 +442,11 @@ public sealed class Character
         {
             yield return EquipmentSlot.Weapon;
         }
+    }
+
+    private bool IsCarried(Guid itemId)
+    {
+        return _inventory.Any(item => item.Id == itemId) || _equipment.Values.Any(item => item.Id == itemId);
     }
 
     private float ReadSkillSpeedBonus() => Stats.SkillSpeedBonus;

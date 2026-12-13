@@ -38,6 +38,7 @@ public sealed class GameCatalog
 
     public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
     public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
+    public StashRules Stash { get; } = Load<StashRules>("stash");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public IReadOnlyList<ItemDefinition> Items { get; } = LoadTable<ItemDefinition>("items");
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
@@ -46,6 +47,8 @@ public sealed class GameCatalog
     public IReadOnlyList<EssenceDefinition> Essences { get; } = LoadTable<EssenceDefinition>("essences");
     public IReadOnlyList<StashCurrencySlot> StashCurrencySlots { get; } =
         LoadTable<StashCurrencySlot>("stash_currencies");
+    public IReadOnlyList<StashCurrencyGroup> StashCurrencyGroups { get; } =
+        LoadTable<StashCurrencyGroup>("stash_currency_groups");
     public IReadOnlyList<SkillDefinition> Skills { get; } = LoadTable<SkillDefinition>("skills");
     public IReadOnlyList<ElementDefinition> Elements { get; } = LoadTable<ElementDefinition>("elements");
     public IReadOnlyList<PassiveDefinition> Passives { get; } = LoadTable<PassiveDefinition>("passives");

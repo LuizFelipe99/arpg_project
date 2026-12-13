@@ -1,18 +1,32 @@
 using ArpgBase.Combat;
-using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class CharacterPanel : PanelContainer
+public partial class CharacterStatSheet : VBoxContainer
 {
     private const string NoBonus = "—";
+    private const int FontSize = 12;
 
+    private static readonly string[] TabTitles = ["Base", "Ofensivo", "Defensivo"];
     private static readonly Color HeadingColor = new(0.93f, 0.72f, 0.28f);
     private static readonly Color BonusColor = new(0.5f, 0.85f, 0.55f);
     private static readonly Color MutedColor = new(0.55f, 0.53f, 0.61f);
+
+    private static readonly StatSection[] BaseSections =
+    [
+        new("Resumo",
+        [
+            new("Vida máxima", stats => $"{stats.MaximumHealth:0}", StatType.MaximumHealth),
+            new("Mana máxima", stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
+            new("Dano", stats => $"{stats.Damage:0}", StatType.Damage),
+            new("Velocidade", stats => $"{stats.AttacksPerSecond:0.00}", StatType.ClassSpeed),
+            new("Armadura", stats => $"{stats.Armor:0}", StatType.Armor),
+            new("Movimento", stats => $"{stats.MoveSpeed:0}", StatType.MoveSpeed)
+        ])
+    ];
 
     private static readonly StatSection[] OffensiveSections =
     [
@@ -52,48 +66,43 @@ public partial class CharacterPanel : PanelContainer
         [
             new("Mana máxima", stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
             new("Mana por segundo", stats => $"{stats.ManaRegeneration:0.0}", StatType.ManaRegeneration)
-        ]),
-        new("Movimento",
-        [
-            new("Velocidade", stats => $"{stats.MoveSpeed:0}", StatType.MoveSpeed)
         ])
     ];
 
-    private readonly Dictionary<StatRow, (Label Total, Label Bonus)> _labelsByRow = [];
-    private readonly List<AttributeRow> _attributeRows = [];
-
-    [Export] private Label _titleLabel = null!;
-    [Export] private Label _experienceLabel = null!;
-    [Export] private Label _pointsLabel = null!;
-    [Export] private VBoxContainer _attributeList = null!;
-    [Export] private Label _attributeDetailsLabel = null!;
-    [Export] private Button _switchButton = null!;
-    [Export] private Button _skinButton = null!;
-    [Export] private Button _resetButton = null!;
-    [Export] private Button _closeButton = null!;
-    [Export] private GridContainer _offensiveGrid = null!;
-    [Export] private GridContainer _defensiveGrid = null!;
+    private readonly List<(StatRow Row, Label Total, Label Bonus)> _rowLabels = [];
+    private readonly List<GridContainer> _tabGrids = [];
+    private readonly PanelTabs _tabs = new();
 
     private Character _character = null!;
 
-    public event Action? CharacterSwitchRequested;
-
-    public void Initialize(Character character, GameCatalog catalog)
+    public void Initialize(Character character)
     {
         _character = character;
-        foreach (var attribute in catalog.Attributes)
+        AddThemeConstantOverride("separation", 6);
+        _tabs.Initialize(TabTitles, 0);
+        foreach (var tabButton in _tabs.GetChildren().OfType<Button>())
         {
-            AddAttributeRow(attribute);
+            tabButton.AddThemeFontSizeOverride("font_size", 13);
         }
 
-        AddSections(_offensiveGrid, OffensiveSections);
-        AddSections(_defensiveGrid, DefensiveSections);
-        _switchButton.Pressed += () => CharacterSwitchRequested?.Invoke();
-        _skinButton.Pressed += character.WearNextSkin;
-        _resetButton.Pressed += character.ResetAttributes;
-        _closeButton.Pressed += () => Visible = false;
-        character.Changed += RefreshWhenVisible;
-        VisibilityChanged += RefreshWhenVisible;
+        _tabs.TabSelected += ShowTab;
+        AddChild(_tabs);
+        foreach (var sections in new[] { BaseSections, OffensiveSections, DefensiveSections })
+        {
+            _tabGrids.Add(CreateGrid(sections));
+        }
+
+        ShowTab(0);
+    }
+
+    public void Refresh()
+    {
+        foreach (var (row, totalLabel, bonusLabel) in _rowLabels)
+        {
+            totalLabel.Text = row.FormatTotal(_character.Stats);
+            bonusLabel.Text = DescribeBonus(row);
+            bonusLabel.Modulate = bonusLabel.Text == NoBonus ? MutedColor : BonusColor;
+        }
     }
 
     private static StatRow CreateElementRow(string label, Element element)
@@ -104,30 +113,20 @@ public partial class CharacterPanel : PanelContainer
             ElementStats.FindDamageStat(element));
     }
 
-    private void AddAttributeRow(AttributeDefinition attribute)
+    private void ShowTab(int tabIndex)
     {
-        var attributeRow = new AttributeRow();
-        attributeRow.Initialize(attribute, attribute.Attribute == _character.Class.PrimaryAttribute);
-        attributeRow.InvestRequested += _character.InvestAttribute;
-        attributeRow.MouseEntered += () => DescribeAttribute(attribute);
-        _attributeRows.Add(attributeRow);
-        _attributeList.AddChild(attributeRow);
+        _tabs.Select(tabIndex);
+        for (var gridIndex = 0; gridIndex < _tabGrids.Count; gridIndex++)
+        {
+            _tabGrids[gridIndex].Visible = gridIndex == tabIndex;
+        }
     }
 
-    private void DescribeAttribute(AttributeDefinition attribute)
+    private GridContainer CreateGrid(StatSection[] sections)
     {
-        var effectLines = attribute.Effects
-            .Select(effect => StatFormatter.Describe(
-                new StatRoll(_character.Class.ResolveStat(effect.Stat), effect.ValuePerPoint)));
-        var description = $"{attribute.Name}: {attribute.Description}\nPor ponto:\n{string.Join("\n", effectLines)}";
-        var characterClass = _character.Class;
-        _attributeDetailsLabel.Text = attribute.Attribute == characterClass.PrimaryAttribute
-            ? $"{description}\n+{characterClass.DamagePerPrimaryPoint * 100f:0.##}% de dano total ({characterClass.Name})"
-            : description;
-    }
-
-    private void AddSections(GridContainer grid, StatSection[] sections)
-    {
+        var grid = new GridContainer { Columns = 3, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        grid.AddThemeConstantOverride("h_separation", 8);
+        grid.AddThemeConstantOverride("v_separation", 1);
         AddRow(grid, new RowTexts("", "Total", "Bônus"), MutedColor);
         foreach (var section in sections)
         {
@@ -135,9 +134,13 @@ public partial class CharacterPanel : PanelContainer
             foreach (var row in section.Rows)
             {
                 var classRow = ResolveClassRow(row);
-                _labelsByRow[classRow] = AddRow(grid, new RowTexts(classRow.Label, "", ""), Colors.White);
+                var (totalLabel, bonusLabel) = AddRow(grid, new RowTexts(classRow.Label, "", ""), Colors.White);
+                _rowLabels.Add((classRow, totalLabel, bonusLabel));
             }
         }
+
+        AddChild(grid);
+        return grid;
     }
 
     private StatRow ResolveClassRow(StatRow row)
@@ -162,34 +165,9 @@ public partial class CharacterPanel : PanelContainer
     private static Label AddLabel(GridContainer grid, string text, HorizontalAlignment alignment, Color color)
     {
         var label = new Label { Text = text, HorizontalAlignment = alignment, Modulate = color };
-        label.AddThemeFontSizeOverride("font_size", 13);
+        label.AddThemeFontSizeOverride("font_size", FontSize);
         grid.AddChild(label);
         return label;
-    }
-
-    private void RefreshWhenVisible()
-    {
-        if (!Visible)
-        {
-            return;
-        }
-
-        var availablePoints = _character.AvailableAttributePoints;
-        _titleLabel.Text = $"{_character.Class.Name}  •  Nível {_character.Level}";
-        _experienceLabel.Text = $"Experiência: {_character.Experience:0} / {_character.ExperienceToNextLevel:0}";
-        _skinButton.Text = $"Aparência: {_character.Skin.Name}";
-        _pointsLabel.Text = $"Pontos: {availablePoints}";
-        foreach (var attributeRow in _attributeRows)
-        {
-            attributeRow.Refresh(_character, availablePoints > 0);
-        }
-
-        foreach (var (row, labels) in _labelsByRow)
-        {
-            labels.Total.Text = row.FormatTotal(_character.Stats);
-            labels.Bonus.Text = DescribeBonus(row);
-            labels.Bonus.Modulate = labels.Bonus.Text == NoBonus ? MutedColor : BonusColor;
-        }
     }
 
     private string DescribeBonus(StatRow row)

@@ -2,20 +2,35 @@ using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Interface;
 
 public partial class InventoryPanel : PanelContainer
 {
-    private const string EquipHint = "Clique: equipar ou remover   •   Botão direito: jogar no chão";
+    private const string EquipHint = "Clique ou botão direito: equipar ou usar";
+    private const string ReceiverEquipHint = "Botão direito: equipar ou usar";
+    private const string ShortcutsHint =
+        "Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas";
+    private const string LockedHint = "Item travado. Shift + botão direito destrava.";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
+    private const float AlmostFullRatio = 0.9f;
     private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
+    private static readonly Color CapacityColor = new(0.94f, 0.81f, 0.53f);
+
+    private static readonly Vector2[] WeaponSetTabPositions = [new(24f, 36f), new(312f, 36f)];
+
+    private static readonly Dictionary<PotionType, Vector2> PotionCounterPositions = new()
+    {
+        [PotionType.Health] = new Vector2(124f, 112f),
+        [PotionType.Mana] = new Vector2(258f, 112f)
+    };
 
     private static readonly EquipmentSlotLayout[] EquipmentLayouts =
     [
@@ -32,6 +47,8 @@ public partial class InventoryPanel : PanelContainer
 
     private readonly Dictionary<EquipmentSlot, ItemSlotButton> _equipmentButtons = [];
     private readonly List<ItemSlotButton> _inventoryButtons = [];
+    private readonly List<PotionCounter> _potionCounters = [];
+    private readonly List<WeaponSetTabs> _weaponSetTabs = [];
 
     [Export] private Control _equipmentArea = null!;
     [Export] private GridContainer _inventoryGrid = null!;
@@ -54,6 +71,9 @@ public partial class InventoryPanel : PanelContainer
     private EquipmentTransitionAnimator _transitionAnimator = null!;
     private StatReadout _attackReadout = null!;
     private StatReadout _defenseReadout = null!;
+    private DamageEstimator _damageEstimator = null!;
+    private ItemSearchQuery _searchQuery = null!;
+    private ItemSearch _itemSearch = null!;
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
 
@@ -62,22 +82,32 @@ public partial class InventoryPanel : PanelContainer
         GameCatalog catalog,
         AccountWallet wallet,
         IReadOnlyList<IItemReceiver> itemReceivers,
+        ItemSearchQuery searchQuery,
         ItemTooltip tooltip)
     {
+        _searchQuery = searchQuery;
+        _itemSearch = new ItemSearch(catalog);
+        _hintLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _character = character;
         _catalog = catalog;
         _wallet = wallet;
         _itemReceivers = itemReceivers;
+        CreateSilhouette();
         CreateEquipmentButtons(tooltip);
         CreateInventoryButtons(tooltip);
         CreateTransitionEffects();
-        _essenceRow.Initialize("Essências", catalog.Essences);
+        CreatePotionCounters();
+        CreateWeaponSetTabs();
+        _damageEstimator = new DamageEstimator(catalog, character);
+        _essenceRow.Initialize("Moedas", catalog.Essences);
+        MoveGoldToCurrencyRow();
         _essenceRow.EssenceClicked += SendEssence;
         AddPotionBeltRow(character, catalog);
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
         wallet.Changed += RefreshWhenVisible;
+        searchQuery.Changed += RefreshWhenVisible;
         VisibilityChanged += HandleVisibilityChanged;
         foreach (var receiver in itemReceivers)
         {
@@ -106,11 +136,51 @@ public partial class InventoryPanel : PanelContainer
             var inventoryButton = new ItemSlotButton();
             inventoryButton.Initialize(InventorySlotSize);
             inventoryButton.PrimaryClicked += item => Activate(inventoryButton, item);
-            inventoryButton.SecondaryClicked += DropOnGround;
+            inventoryButton.QuickMoveClicked += item => QuickMove(inventoryButton, item);
+            inventoryButton.LockToggleClicked += _character.ToggleLock;
+            inventoryButton.SecondaryClicked += item => Equip(inventoryButton, item);
+            inventoryButton.DiscardClicked += item => DropOnGround(inventoryButton, item);
             inventoryButton.Hovered += tooltip.Track;
             _inventoryButtons.Add(inventoryButton);
             _inventoryGrid.AddChild(inventoryButton);
         }
+    }
+
+    private void CreateSilhouette()
+    {
+        var silhouette = new EquipmentSilhouette();
+        _equipmentArea.AddChild(silhouette);
+        _equipmentArea.MoveChild(silhouette, 0);
+    }
+
+    private void CreatePotionCounters()
+    {
+        foreach (var (potionType, position) in PotionCounterPositions)
+        {
+            var potionCounter = new PotionCounter { Position = position };
+            potionCounter.Initialize(_catalog.GetPotion(potionType));
+            _potionCounters.Add(potionCounter);
+            _equipmentArea.AddChild(potionCounter);
+        }
+    }
+
+    private void CreateWeaponSetTabs()
+    {
+        foreach (var position in WeaponSetTabPositions)
+        {
+            var weaponSetTabs = new WeaponSetTabs { Position = position };
+            weaponSetTabs.Initialize(_character, _catalog);
+            _weaponSetTabs.Add(weaponSetTabs);
+            _equipmentArea.AddChild(weaponSetTabs);
+        }
+    }
+
+    private void MoveGoldToCurrencyRow()
+    {
+        _goldLabel.Reparent(_essenceRow, false);
+        _essenceRow.MoveChild(_goldLabel, 1);
+        _goldLabel.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+        _goldLabel.CustomMinimumSize = new Vector2(96f, 0f);
     }
 
     private void CreateTransitionEffects()
@@ -129,9 +199,53 @@ public partial class InventoryPanel : PanelContainer
 
     private void Activate(ItemSlotButton sourceButton, ItemInstance item)
     {
-        if (ActiveReceiver is { } receiver)
+        if (ActiveReceiver is not { } receiver)
         {
-            receiver.Receive(item);
+            Equip(sourceButton, item);
+            return;
+        }
+
+        if (IsRefusedByLock(sourceButton, item, receiver))
+        {
+            return;
+        }
+
+        receiver.Receive(item);
+    }
+
+    private void QuickMove(ItemSlotButton sourceButton, ItemInstance item)
+    {
+        if (ActiveReceiver is not { } receiver)
+        {
+            Equip(sourceButton, item);
+            return;
+        }
+
+        if (IsRefusedByLock(sourceButton, item, receiver))
+        {
+            return;
+        }
+
+        receiver.QuickReceive(item);
+    }
+
+    private bool IsRefusedByLock(ItemSlotButton sourceButton, ItemInstance item, IItemReceiver receiver)
+    {
+        if (!receiver.RefusesLockedItems || !_character.IsLocked(item))
+        {
+            return false;
+        }
+
+        sourceButton.Shake();
+        ShowHint(LockedHint, WarningColor);
+        return true;
+    }
+
+    private void Equip(ItemSlotButton sourceButton, ItemInstance item)
+    {
+        if (ActiveReceiver?.Reserves(item) == true)
+        {
+            sourceButton.Shake();
             return;
         }
 
@@ -171,10 +285,17 @@ public partial class InventoryPanel : PanelContainer
         ShowHint(NoRoomToUnequipHint, WarningColor);
     }
 
-    private void DropOnGround(ItemInstance item)
+    private void DropOnGround(ItemSlotButton sourceButton, ItemInstance item)
     {
         if (ActiveReceiver is not null)
         {
+            return;
+        }
+
+        if (_character.IsLocked(item))
+        {
+            sourceButton.Shake();
+            ShowHint(LockedHint, WarningColor);
             return;
         }
 
@@ -226,14 +347,40 @@ public partial class InventoryPanel : PanelContainer
             var item = _character.Inventory.ElementAtOrDefault(buttonIndex);
             var isReserved = item is not null && receiver?.Reserves(item) == true;
             _inventoryButtons[buttonIndex].Display(item, _catalog, isReserved);
+            _inventoryButtons[buttonIndex].DisplaySearchState(DescribeSearchState(item));
+            _inventoryButtons[buttonIndex].DisplayLock(item is not null && _character.IsLocked(item));
         }
 
-        _capacityLabel.Text = $"Mochila  {_character.Inventory.Count}/{Character.InventoryCapacity}";
+        RefreshCapacity();
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         _essenceRow.Display(_character.Essences.Count, (receiver as IEssenceReceiver)?.EssenceHint ?? string.Empty);
         _potionBeltRow.Display();
-        ShowHint(receiver?.InventoryHint ?? EquipHint, HintColor);
+        ShowHint(DescribeShortcuts(receiver), HintColor);
         RefreshStats();
+        _potionCounters.ForEach(potionCounter => potionCounter.Display(_character));
+        _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
+    }
+
+    private ItemSearchState DescribeSearchState(ItemInstance? item)
+    {
+        if (!_searchQuery.IsActive)
+        {
+            return ItemSearchState.Neutral;
+        }
+
+        return item is not null && _itemSearch.Matches(item, _searchQuery.Text)
+            ? ItemSearchState.Match
+            : ItemSearchState.Miss;
+    }
+
+    private void RefreshCapacity()
+    {
+        var usedSlots = _character.Inventory.Count;
+        var isAlmostFull = usedSlots >= Character.InventoryCapacity * AlmostFullRatio;
+        _capacityLabel.Text = isAlmostFull
+            ? $"Mochila  {usedSlots}/{Character.InventoryCapacity}  (quase cheia)"
+            : $"Mochila  {usedSlots}/{Character.InventoryCapacity}";
+        _capacityLabel.AddThemeColorOverride("font_color", isAlmostFull ? WarningColor : CapacityColor);
     }
 
     private void RefreshEquipment()
@@ -254,9 +401,10 @@ public partial class InventoryPanel : PanelContainer
     private void RefreshStats()
     {
         var stats = _character.Stats;
+        var attackEstimate = _damageEstimator.EstimateAttack();
         _attackReadout.Display(
         [
-            new StatReading("Dano", stats.Damage, $"{stats.Damage:0}"),
+            new StatReading("DPS", attackEstimate.DamagePerSecond, $"{attackEstimate.DamagePerSecond:N0}"),
             new StatReading(SpeedTexts.DescribeShortRate(stats.SpeedStat), stats.AttacksPerSecond, $"{stats.AttacksPerSecond:0.0}"),
             new StatReading("Crítico", stats.CriticalChance, $"{stats.CriticalChance * 100f:0.#}%")
         ]);
@@ -266,6 +414,12 @@ public partial class InventoryPanel : PanelContainer
             new StatReading("Armadura", stats.Armor, $"{stats.Armor:0}"),
             new StatReading("Bloqueio", stats.BlockChance, $"{stats.BlockChance * 100f:0.#}%")
         ]);
+    }
+
+    private static string DescribeShortcuts(IItemReceiver? receiver)
+    {
+        var actionHint = receiver is null ? EquipHint : $"{receiver.InventoryHint}   •   {ReceiverEquipHint}";
+        return $"{actionHint}\n{ShortcutsHint}";
     }
 
     private void ShowHint(string hint, Color color)

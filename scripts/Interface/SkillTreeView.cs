@@ -7,12 +7,12 @@ namespace ArpgBase.Interface;
 
 public partial class SkillTreeView : Control
 {
-    private const float NodeSize = 58f;
-    private const float AugmentButtonSize = 26f;
+    private const float NodeSize = 46f;
+    private const float AugmentButtonSize = 20f;
     private const int PointsPerShiftClick = 5;
 
-    private static readonly Vector2 Spacing = new(132f, 88f);
-    private static readonly Vector2 Margin = new(18f, 6f);
+    private static readonly Vector2 Spacing = new(82f, 76f);
+    private static readonly Vector2 Margin = new(8f, 4f);
     private static readonly Color InactiveLinkColor = new(0.25f, 0.22f, 0.3f);
 
     private readonly Dictionary<SkillTreeNode, RankButton> _buttonsByNode = [];
@@ -135,7 +135,7 @@ public partial class SkillTreeView : Control
             Position = GetPosition(node) + new Vector2(NodeSize + 3f, 0f),
             Size = Vector2.One * AugmentButtonSize
         };
-        augmentButton.AddThemeFontSizeOverride("font_size", 14);
+        augmentButton.AddThemeFontSizeOverride("font_size", 12);
         augmentButton.Pressed += () => AugmentsRequested?.Invoke(skill);
         _augmentButtonsBySkill[skill] = augmentButton;
         AddChild(augmentButton);
