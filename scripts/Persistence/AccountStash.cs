@@ -55,6 +55,49 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
         return StashTransferResult.Completed;
     }
 
+    public StashTransferResult DepositByAffinity(ItemInstance item, Character character, int fallbackTabIndex)
+    {
+        return Deposit(item, character, FindAffinityTab(item, _save.Tabs) ?? fallbackTabIndex);
+    }
+
+    public StashDepositSummary DepositAll(Character character, int fallbackTabIndex)
+    {
+        var tabs = _save.Tabs.Select(tab => tab with { Items = new Dictionary<int, ItemInstance>(tab.Items) }).ToList();
+        var depositedItems = new List<ItemInstance>();
+        var skippedCount = 0;
+        foreach (var item in character.Inventory.Where(item => !character.IsLocked(item)))
+        {
+            var tabIndex = FindAffinityTab(item, tabs) ?? fallbackTabIndex;
+            if (FindFreePosition(tabs[tabIndex]) is not { } position)
+            {
+                skippedCount++;
+                continue;
+            }
+
+            tabs[tabIndex].Items[position] = item;
+            depositedItems.Add(item);
+        }
+
+        if (depositedItems.Count == 0)
+        {
+            return new StashDepositSummary(0, skippedCount, false);
+        }
+
+        if (!TryReplaceSave(_save with { Tabs = tabs }))
+        {
+            return new StashDepositSummary(0, skippedCount, true);
+        }
+
+        depositedItems.ForEach(character.Discard);
+        saveCharacter();
+        return new StashDepositSummary(depositedItems.Count, skippedCount, false);
+    }
+
+    public void ChangeAffinity(int tabIndex, StashTabAffinity affinity)
+    {
+        TryReplaceTab(tabIndex, _save.Tabs[tabIndex] with { Affinity = affinity.IsEmpty ? null : affinity });
+    }
+
     public StashTransferResult Withdraw(ItemInstance item, Character character)
     {
         if (FindLocation(item) is not { } location)
@@ -115,10 +158,10 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
         return TryMove(source, new StashLocation(destinationTabIndex, freePosition));
     }
 
-    public void Sort(int tabIndex)
+    public void Sort(int tabIndex, ItemSortOrder order)
     {
         var tab = _save.Tabs[tabIndex];
-        var sortedItems = ItemSorting.Sort(tab.Items.Values, catalog)
+        var sortedItems = ItemSorting.Sort(tab.Items.Values, catalog, order)
             .Select((item, position) => (item, position))
             .ToDictionary(entry => entry.position, entry => entry.item);
         TryReplaceTab(tabIndex, tab with { Items = sortedItems });
@@ -162,6 +205,20 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
         wallet.TryExchange(price);
         return false;
+    }
+
+    private int? FindAffinityTab(ItemInstance item, IReadOnlyList<StashTabSave> tabs)
+    {
+        for (var tabIndex = 0; tabIndex < tabs.Count; tabIndex++)
+        {
+            var tab = tabs[tabIndex];
+            if (tab.Affinity is { } affinity && affinity.Accepts(item, catalog) && FindFreePosition(tab) is not null)
+            {
+                return tabIndex;
+            }
+        }
+
+        return null;
     }
 
     private StashLocation? FindLocation(ItemInstance item)
@@ -278,3 +335,5 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 }
 
 public readonly record struct StashLocation(int TabIndex, int Position);
+
+public readonly record struct StashDepositSummary(int DepositedCount, int SkippedCount, bool HasFailed);

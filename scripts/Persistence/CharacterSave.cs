@@ -30,6 +30,7 @@ public sealed record CharacterSave
     public int ActiveWeaponSet { get; init; }
     public Dictionary<string, int> Essences { get; init; } = [];
     public List<Guid> AppliedStashTransferIds { get; init; } = [];
+    public List<Guid> LockedItemIds { get; init; } = [];
     public List<string?> EffectPotionSlots { get; init; } = [];
     public List<string> OwnedEffectPotionIds { get; init; } = [];
     public Dictionary<string, int> EffectPotionCharges { get; init; } = [];

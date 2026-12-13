@@ -11,7 +11,9 @@ public partial class InventoryPanel : PanelContainer
 {
     private const string EquipHint = "Clique ou botão direito: equipar ou usar";
     private const string ReceiverEquipHint = "Botão direito: equipar ou usar";
-    private const string ShortcutsHint = "Ctrl + botão direito: jogar no chão   •   Alt: faixa dos atributos";
+    private const string ShortcutsHint =
+        "Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas";
+    private const string LockedHint = "Item travado. Shift + botão direito destrava.";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
     private const float AlmostFullRatio = 0.9f;
@@ -133,9 +135,10 @@ public partial class InventoryPanel : PanelContainer
             var inventoryButton = new ItemSlotButton();
             inventoryButton.Initialize(InventorySlotSize);
             inventoryButton.PrimaryClicked += item => Activate(inventoryButton, item);
-            inventoryButton.QuickMoveClicked += item => Activate(inventoryButton, item);
+            inventoryButton.QuickMoveClicked += item => QuickMove(inventoryButton, item);
+            inventoryButton.LockToggleClicked += _character.ToggleLock;
             inventoryButton.SecondaryClicked += item => Equip(inventoryButton, item);
-            inventoryButton.DiscardClicked += DropOnGround;
+            inventoryButton.DiscardClicked += item => DropOnGround(inventoryButton, item);
             inventoryButton.Hovered += tooltip.Track;
             _inventoryButtons.Add(inventoryButton);
             _inventoryGrid.AddChild(inventoryButton);
@@ -195,13 +198,46 @@ public partial class InventoryPanel : PanelContainer
 
     private void Activate(ItemSlotButton sourceButton, ItemInstance item)
     {
-        if (ActiveReceiver is { } receiver)
+        if (ActiveReceiver is not { } receiver)
         {
-            receiver.Receive(item);
+            Equip(sourceButton, item);
             return;
         }
 
-        Equip(sourceButton, item);
+        if (IsRefusedByLock(sourceButton, item, receiver))
+        {
+            return;
+        }
+
+        receiver.Receive(item);
+    }
+
+    private void QuickMove(ItemSlotButton sourceButton, ItemInstance item)
+    {
+        if (ActiveReceiver is not { } receiver)
+        {
+            Equip(sourceButton, item);
+            return;
+        }
+
+        if (IsRefusedByLock(sourceButton, item, receiver))
+        {
+            return;
+        }
+
+        receiver.QuickReceive(item);
+    }
+
+    private bool IsRefusedByLock(ItemSlotButton sourceButton, ItemInstance item, IItemReceiver receiver)
+    {
+        if (!receiver.RefusesLockedItems || !_character.IsLocked(item))
+        {
+            return false;
+        }
+
+        sourceButton.Shake();
+        ShowHint(LockedHint, WarningColor);
+        return true;
     }
 
     private void Equip(ItemSlotButton sourceButton, ItemInstance item)
@@ -248,10 +284,17 @@ public partial class InventoryPanel : PanelContainer
         ShowHint(NoRoomToUnequipHint, WarningColor);
     }
 
-    private void DropOnGround(ItemInstance item)
+    private void DropOnGround(ItemSlotButton sourceButton, ItemInstance item)
     {
         if (ActiveReceiver is not null)
         {
+            return;
+        }
+
+        if (_character.IsLocked(item))
+        {
+            sourceButton.Shake();
+            ShowHint(LockedHint, WarningColor);
             return;
         }
 
@@ -304,6 +347,7 @@ public partial class InventoryPanel : PanelContainer
             var isReserved = item is not null && receiver?.Reserves(item) == true;
             _inventoryButtons[buttonIndex].Display(item, _catalog, isReserved);
             _inventoryButtons[buttonIndex].DisplaySearchState(DescribeSearchState(item));
+            _inventoryButtons[buttonIndex].DisplayLock(item is not null && _character.IsLocked(item));
         }
 
         RefreshCapacity();

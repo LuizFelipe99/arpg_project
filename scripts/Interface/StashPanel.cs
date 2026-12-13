@@ -10,13 +10,17 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 {
     private const string FailureStatus = "Não foi possível salvar o baú. O item ficou onde estava.";
     private const string PrivacyText = "Só você vê. Vale para todos os seus personagens.";
-    private const string ItemsUsageText = "Clique: tirar   •   Arraste para mover ou para outra aba   •   Botão direito na aba: editar";
+    private const string ItemsUsageText =
+        "Clique: tirar   •   Arraste para mover ou para outra aba   •   Botão direito na aba: nome, cor e o que recebe";
+
+    private static readonly string[] SortOrderNames = ["Raridade", "Tipo", "Nível", "Classe"];
 
     private static readonly Vector2 SlotSize = new(46f, 46f);
 
     private readonly List<StashSlotButton> _slotButtons = [];
     private readonly Label _statusLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
     private readonly Label _countLabel = new() { HorizontalAlignment = HorizontalAlignment.Right };
+    private readonly OptionButton _sortOrderOption = new() { FocusMode = FocusModeEnum.None };
     private readonly VBoxContainer _itemsView = new();
     private readonly CurrencyStashView _currencyView = new();
     private readonly StashTabBar _tabBar = new();
@@ -44,7 +48,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 
     public string InventoryHint => _currencyView.Visible
         ? "Clique nas essências: guardar 1   •   Shift: guardar todas"
-        : "Clique: guardar na aba aberta";
+        : "Clique: guardar na aba aberta   •   Ctrl + clique: na aba que recebe o tipo";
 
     public string EssenceHint => "Clique: guardar 1 no baú\nShift + clique: guardar todas";
 
@@ -82,6 +86,11 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         ShowResult(_stash.Deposit(item, _character, _lastItemTabIndex), "Esta aba do baú está cheia.");
     }
 
+    public void QuickReceive(ItemInstance item)
+    {
+        ShowResult(_stash.DepositByAffinity(item, _character, _lastItemTabIndex), "A aba de destino está cheia.");
+    }
+
     public void ReceiveEssence(EssenceDefinition essence, bool isMovingAll)
     {
         ShowTab(StashTabBar.CurrencyTabIndex);
@@ -97,13 +106,11 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         _tabBar.EditRequested += _tabEditor.Open;
         _tabBar.PayloadDropped += (payload, tabIndex) => MoveToTab(payload, tabIndex);
         _tabBar.BuyRequested += BuyTab;
-        _tabEditor.Initialize(_stash);
+        _tabEditor.Initialize(_stash, _catalog);
         BuildItemsView(tooltip);
         _currencyView.Initialize(_character, _catalog, _currencyStash);
         _currencyView.Visible = false;
 
-        var privacyLabel = new Label { Text = PrivacyText, Modulate = new Color(1f, 1f, 1f, 0.5f) };
-        privacyLabel.AddThemeFontSizeOverride("font_size", 11);
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 6);
         content.AddChild(header);
@@ -112,7 +119,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         content.AddChild(CreateSearchRow());
         content.AddChild(_itemsView);
         content.AddChild(_currencyView);
-        content.AddChild(privacyLabel);
+        content.AddChild(CreateStatusRow());
         AddChild(content);
     }
 
@@ -154,20 +161,44 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
 
     private HBoxContainer CreateFooter()
     {
-        var sortButton = new Button { Text = "Organizar", FocusMode = FocusModeEnum.None };
-        sortButton.Pressed += () => _stash.Sort(_activeTabIndex);
+        var sortButton = new Button { Text = "Organizar por", FocusMode = FocusModeEnum.None };
+        sortButton.Pressed += () => _stash.Sort(_activeTabIndex, (ItemSortOrder)_sortOrderOption.Selected);
+        foreach (var sortOrderName in SortOrderNames)
+        {
+            _sortOrderOption.AddItem(sortOrderName);
+        }
+
+        var depositAllButton = new Button
+        {
+            Text = "Guardar tudo",
+            FocusMode = FocusModeEnum.None,
+            TooltipText = "Guarda a mochila inteira, menos os itens travados, nas abas que recebem cada tipo"
+        };
+        depositAllButton.Pressed += DepositAll;
         var editButton = new Button { Text = "Editar aba", FocusMode = FocusModeEnum.None };
         editButton.Pressed += () => _tabEditor.Open(_activeTabIndex);
-        _statusLabel.AddThemeFontSizeOverride("font_size", 13);
-        _statusLabel.ClipText = true;
         _countLabel.AddThemeFontSizeOverride("font_size", 13);
+        _countLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         var footer = new HBoxContainer();
         footer.AddThemeConstantOverride("separation", 6);
         footer.AddChild(sortButton);
+        footer.AddChild(_sortOrderOption);
         footer.AddChild(editButton);
-        footer.AddChild(_statusLabel);
+        footer.AddChild(depositAllButton);
         footer.AddChild(_countLabel);
         return footer;
+    }
+
+    private HBoxContainer CreateStatusRow()
+    {
+        _statusLabel.AddThemeFontSizeOverride("font_size", 13);
+        _statusLabel.AddThemeColorOverride("font_color", new Color(1f, 0.75f, 0.55f));
+        var privacyLabel = new Label { Text = PrivacyText, Modulate = new Color(1f, 1f, 1f, 0.5f) };
+        privacyLabel.AddThemeFontSizeOverride("font_size", 11);
+        var statusRow = new HBoxContainer();
+        statusRow.AddChild(_statusLabel);
+        statusRow.AddChild(privacyLabel);
+        return statusRow;
     }
 
     private GridContainer CreateSlots(ItemTooltip tooltip)
@@ -222,6 +253,18 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         }
 
         ReservationsChanged?.Invoke();
+    }
+
+    private void DepositAll()
+    {
+        var summary = _stash.DepositAll(_character, _lastItemTabIndex);
+        _statusLabel.Text = summary switch
+        {
+            { HasFailed: true } => FailureStatus,
+            { DepositedCount: 0, SkippedCount: 0 } => "Nada para guardar.",
+            { SkippedCount: > 0 } => $"{summary.DepositedCount} guardados, {summary.SkippedCount} não couberam.",
+            _ => $"{summary.DepositedCount} guardados."
+        };
     }
 
     private void Withdraw(ItemInstance item)

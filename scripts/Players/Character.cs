@@ -18,6 +18,7 @@ public sealed class Character
     private readonly Dictionary<EquipmentSlot, ItemInstance> _equipment;
     private readonly Dictionary<EquipmentSlot, ItemInstance> _reserveWeapons;
     private readonly Dictionary<PotionType, int> _potions;
+    private readonly HashSet<Guid> _lockedItemIds;
     private readonly Dictionary<Element, ElementPalette> _palettes = [];
 
     private readonly GameCatalog _catalog;
@@ -36,6 +37,7 @@ public sealed class Character
         _reserveWeapons = new Dictionary<EquipmentSlot, ItemInstance>(save.ReserveWeaponSet ?? []);
         ActiveWeaponSet = WeaponSet.Normalize(save.ActiveWeaponSet);
         _potions = new Dictionary<PotionType, int>(save.Potions);
+        _lockedItemIds = [.. save.LockedItemIds ?? []];
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
@@ -112,6 +114,7 @@ public sealed class Character
             ActiveWeaponSet = ActiveWeaponSet,
             Essences = new Dictionary<string, int>(Essences.Counts),
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
+            LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
             EffectPotionSlots = [.. PotionBelt.SlotIds],
             OwnedEffectPotionIds = [.. PotionBelt.OwnedEffectIds],
             EffectPotionCharges = new Dictionary<string, int>(PotionBelt.Charges)
@@ -199,6 +202,23 @@ public sealed class Character
         _inventory.Add(item);
         NotifyChange();
         return true;
+    }
+
+    public bool IsLocked(ItemInstance item) => _lockedItemIds.Contains(item.Id);
+
+    public void ToggleLock(ItemInstance item)
+    {
+        if (!_inventory.Contains(item))
+        {
+            return;
+        }
+
+        if (!_lockedItemIds.Remove(item.Id))
+        {
+            _lockedItemIds.Add(item.Id);
+        }
+
+        NotifyChange();
     }
 
     public bool CanUse(ItemInstance item) => CanUse(_catalog.GetItem(item.DefinitionId));
@@ -348,7 +368,7 @@ public sealed class Character
 
     public void RequestDrop(ItemInstance item)
     {
-        if (!_inventory.Contains(item))
+        if (!_inventory.Contains(item) || IsLocked(item))
         {
             return;
         }
@@ -422,6 +442,11 @@ public sealed class Character
         {
             yield return EquipmentSlot.Weapon;
         }
+    }
+
+    private bool IsCarried(Guid itemId)
+    {
+        return _inventory.Any(item => item.Id == itemId) || _equipment.Values.Any(item => item.Id == itemId);
     }
 
     private float ReadSkillSpeedBonus() => Stats.SkillSpeedBonus;

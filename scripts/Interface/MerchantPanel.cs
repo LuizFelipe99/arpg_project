@@ -46,6 +46,8 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
 
     public bool Reserves(ItemInstance item) => false;
 
+    public bool RefusesLockedItems => true;
+
     public void Receive(ItemInstance item)
     {
         var price = _merchant.GetSalePrice(item);

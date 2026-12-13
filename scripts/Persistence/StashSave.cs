@@ -15,4 +15,5 @@ public sealed record StashTabSave
     public string Name { get; init; } = "Aba";
     public string ColorHex { get; init; } = "c8a26a";
     public Dictionary<int, ItemInstance> Items { get; init; } = [];
+    public StashTabAffinity? Affinity { get; init; }
 }
