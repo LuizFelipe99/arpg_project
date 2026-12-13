@@ -107,6 +107,8 @@ O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomei
 
 ## Magias
 
+As janelas ficam em duas áreas: o inventário sempre à direita e uma janela principal à esquerda (personagem, baú, mercadora, bancada, sala de amigos, aprimoramentos ou mapa do mundo). Abrir uma janela da esquerda fecha a que estava lá, e assim nada fica por cima do inventário. O mapa do mundo e os aprimoramentos são largos demais para dividir a tela, então fecham o inventário ao abrir (e abrir o inventário fecha os dois). A regra fica em `ExclusiveWindowGroup` e em `Hud.ArrangeWindows`.
+
 A janela do personagem (C ou K) junta tudo: à esquerda os atributos, com o efeito de cada um ao passar o mouse, e os status em abas **Base**, **Ofensivo** e **Defensivo**; à direita as duas árvores de magia da classe. O botão **+** ao lado de uma magia abre os aprimoramentos, e **Voltar** retorna à janela. A janela fica em `CharacterWindow`, montada a partir de `CharacterAttributeList`, `CharacterStatSheet` e `SkillTreeBoard`.
 
 `data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia, um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).

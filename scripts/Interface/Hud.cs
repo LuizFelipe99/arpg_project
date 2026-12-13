@@ -44,6 +44,8 @@ public partial class Hud : CanvasLayer
     [Export] private MinimapView _areaMap = null!;
     [Export] private BossBar _bossBar = null!;
 
+    private readonly ExclusiveWindowGroup _leftWindows = new();
+
     private Dictionary<string, Control> _windowsByAction = [];
     private Player _player = null!;
     private Tween? _announcementTween;
@@ -91,6 +93,7 @@ public partial class Hud : CanvasLayer
             ["toggle_map"] = _worldMapPanel,
             ["toggle_area_map"] = _areaMap
         };
+        ArrangeWindows();
         player.Character.Changed += RefreshPointsHint;
         RefreshPointsHint();
         player.Damaged += _ => FlashDamage();
@@ -273,11 +276,32 @@ public partial class Hud : CanvasLayer
         _augmentPanel.BackRequested += () => _characterWindow.Visible = true;
     }
 
+    private void ArrangeWindows()
+    {
+        Control[] leftWindows =
+        [
+            _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
+            _merchantPanel, _forgePanel, _essencePanel, _roomPanel
+        ];
+        foreach (var window in leftWindows)
+        {
+            _leftWindows.Add(window);
+        }
+
+        foreach (var wideWindow in new Control[] { _worldMapPanel, _augmentPanel })
+        {
+            KeepApartFromInventory(wideWindow);
+        }
+    }
+
+    private void KeepApartFromInventory(Control wideWindow)
+    {
+        wideWindow.VisibilityChanged += () => _inventoryPanel.Visible &= !wideWindow.Visible;
+        _inventoryPanel.VisibilityChanged += () => wideWindow.Visible &= !_inventoryPanel.Visible;
+    }
+
     private void OpenCounter(Control counter)
     {
-        CloseCounters();
-        _characterWindow.Visible = false;
-        _roomPanel.Visible = false;
         counter.Visible = true;
         _inventoryPanel.Visible = true;
     }
@@ -289,8 +313,6 @@ public partial class Hud : CanvasLayer
             return;
         }
 
-        CloseCounters();
-        _characterWindow.Visible = false;
         _inventoryPanel.Visible = true;
     }
 
