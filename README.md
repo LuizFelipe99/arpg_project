@@ -52,6 +52,8 @@ O botão Configurações do menu reúne volume, tela cheia e as barras sobre o h
 
 A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquear a próxima, encontre a saída do mapa atual e chegue ao waypoint do mapa seguinte. A saída do terceiro mapa é uma caverna com o chefe do ato. Derrotá-lo libera na hora o waypoint da cidade do próximo ato, já salvo, e abre o portal que leva até ao lado dele. Saves antigos de quem chegou à cidade sem tocar no waypoint voltam a tê-la liberada ao abrir.
 
+O ato 4 parte do Bastião das Brasas e tem três mapas de fogo: Campos de Cinza (nível 31), Rio de Lava (34) e Forja Submersa em Magma (37), com Rastejante de Brasa, Cão de Cinzas, Espectro de Cinzas e Golem de Magma. Por enquanto a saída do último mapa volta para o Bastião; o chefe do ato 4 vem na #11. Esses monstros reaproveitam sprites de outros atos com outra cor, pelo campo `tintHex` de `data/enemies.json`.
+
 ## Dificuldades
 
 `data/difficulties.json` define Normal, Pesadelo e Inferno: nível somado aos inimigos, vida, dano, experiência e chance de itens raros. Derrotar o último chefe libera a seguinte, escolhida no mapa do mundo perto de um waypoint. O progresso dos mapas é separado por dificuldade.
