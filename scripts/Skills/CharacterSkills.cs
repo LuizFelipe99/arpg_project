@@ -131,6 +131,14 @@ public sealed class CharacterSkills
         Changed?.Invoke();
     }
 
+    public void Load(CharacterBuildSave build, int level)
+    {
+        Book.Load(build.SkillRanks, level);
+        Augments.Load(build.AugmentRanks, level);
+        Loadout.Load(build.SkillSlots);
+        Changed?.Invoke();
+    }
+
     public void ResetAugments(SkillDefinition skill)
     {
         Augments.Reset(skill);

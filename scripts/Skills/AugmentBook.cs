@@ -16,11 +16,17 @@ public sealed class AugmentBook
     {
         _definitions = definitions;
         _tiers = tiers.ToDictionary(tier => tier.Tier);
-        _ranks = definitions
-            .Where(augment => savedRanks.ContainsKey(augment.Id))
-            .ToDictionary(
-                augment => augment.Id,
-                augment => Math.Clamp(savedRanks[augment.Id], 0, GetTier(augment).GetRankLimit(level)));
+        _ranks = [];
+        Load(savedRanks, level);
+    }
+
+    public void Load(IReadOnlyDictionary<string, int> savedRanks, int level)
+    {
+        _ranks.Clear();
+        foreach (var augment in _definitions.Where(augment => savedRanks.ContainsKey(augment.Id)))
+        {
+            _ranks[augment.Id] = Math.Clamp(savedRanks[augment.Id], 0, GetTier(augment).GetRankLimit(level));
+        }
     }
 
     public IReadOnlyDictionary<string, int> Ranks => _ranks;

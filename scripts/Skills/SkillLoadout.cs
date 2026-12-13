@@ -8,6 +8,12 @@ public sealed class SkillLoadout
 
     public SkillLoadout(IReadOnlyList<string?> savedSkillIds)
     {
+        Load(savedSkillIds);
+    }
+
+    public void Load(IReadOnlyList<string?> savedSkillIds)
+    {
+        Array.Clear(_skillIds);
         for (var slotIndex = 0; slotIndex < Math.Min(SlotCount, savedSkillIds.Count); slotIndex++)
         {
             _skillIds[slotIndex] = savedSkillIds[slotIndex];
