@@ -4700,5 +4700,2317 @@
         "valuePerRank": 0.001
       }
     ]
+  },
+  {
+    "id": "flicker_strike_chaining_targets_root",
+    "skillId": "flicker_strike",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_chaining_targets",
+    "skillId": "flicker_strike",
+    "name": "Cintilar em Cadeia",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Depois do golpe, salta para outros inimigos próximos, um de cada vez."
+  },
+  {
+    "id": "flicker_strike_chaining_targets_1",
+    "skillId": "flicker_strike",
+    "name": "Mais Golpes",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_chaining_targets_2",
+    "skillId": "flicker_strike",
+    "name": "Fio Afiado",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_radial_shards_root",
+    "skillId": "flicker_strike",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_radial_shards",
+    "skillId": "flicker_strike",
+    "name": "Rastro de Lâminas",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Ao reaparecer, lança lâminas em todas as direções."
+  },
+  {
+    "id": "flicker_strike_radial_shards_1",
+    "skillId": "flicker_strike",
+    "name": "Mais Golpes II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_radial_shards_2",
+    "skillId": "flicker_strike",
+    "name": "Golpe Firme",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_ward_root",
+    "skillId": "flicker_strike",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_ward",
+    "skillId": "flicker_strike",
+    "name": "Guarda Alta",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois do golpe, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "flicker_strike_ward_1",
+    "skillId": "flicker_strike",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "flicker_strike_ward_2",
+    "skillId": "flicker_strike",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "lunge_echo_root",
+    "skillId": "lunge",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "lunge_echo",
+    "skillId": "lunge",
+    "name": "Segundo Corte",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Um segundo corte acontece logo depois da chegada."
+  },
+  {
+    "id": "lunge_echo_1",
+    "skillId": "lunge",
+    "name": "Mais Golpes",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "lunge_echo_2",
+    "skillId": "lunge",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "lunge_radial_shards_root",
+    "skillId": "lunge",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "lunge_radial_shards",
+    "skillId": "lunge",
+    "name": "Leque de Aço",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "A chegada lança lâminas em todas as direções."
+  },
+  {
+    "id": "lunge_radial_shards_1",
+    "skillId": "lunge",
+    "name": "Mais Golpes II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "lunge_radial_shards_2",
+    "skillId": "lunge",
+    "name": "Golpe Firme II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "lunge_ward_root",
+    "skillId": "lunge",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "lunge_ward",
+    "skillId": "lunge",
+    "name": "Chegada Firme",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois de chegar, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "lunge_ward_1",
+    "skillId": "lunge",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "lunge_ward_2",
+    "skillId": "lunge",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_final_eruption_root",
+    "skillId": "blade_dance",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_final_eruption",
+    "skillId": "blade_dance",
+    "name": "Último Passo",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 4
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "A dança termina em um corte devastador."
+  },
+  {
+    "id": "blade_dance_final_eruption_1",
+    "skillId": "blade_dance",
+    "name": "Golpe Final",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 1.2
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_final_eruption_2",
+    "skillId": "blade_dance",
+    "name": "Alcance Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_hunting_sparks_root",
+    "skillId": "blade_dance",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_hunting_sparks",
+    "skillId": "blade_dance",
+    "name": "Lâminas Errantes",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "As lâminas voam até inimigos distantes."
+  },
+  {
+    "id": "blade_dance_hunting_sparks_1",
+    "skillId": "blade_dance",
+    "name": "Mais Golpes",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_hunting_sparks_2",
+    "skillId": "blade_dance",
+    "name": "Golpe Firme",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_ward_root",
+    "skillId": "blade_dance",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_ward",
+    "skillId": "blade_dance",
+    "name": "Passo Esquivo",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Enquanto as lâminas giram, você recebe menos dano."
+  },
+  {
+    "id": "blade_dance_ward_1",
+    "skillId": "blade_dance",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "blade_dance_ward_2",
+    "skillId": "blade_dance",
+    "name": "Sangue Novo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.002
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_colossal_root",
+    "skillId": "dagger_rain",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_colossal",
+    "skillId": "dagger_rain",
+    "name": "Adaga Gigante",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Todas as adagas se fundem em uma só, enorme."
+  },
+  {
+    "id": "dagger_rain_colossal_1",
+    "skillId": "dagger_rain",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_colossal_2",
+    "skillId": "dagger_rain",
+    "name": "Alcance Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_bouncing_impact_root",
+    "skillId": "dagger_rain",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_bouncing_impact",
+    "skillId": "dagger_rain",
+    "name": "Adagas Saltitantes",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada adaga quica para outro inimigo."
+  },
+  {
+    "id": "dagger_rain_bouncing_impact_1",
+    "skillId": "dagger_rain",
+    "name": "Mais Golpes",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_bouncing_impact_2",
+    "skillId": "dagger_rain",
+    "name": "Golpe Firme II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_around_caster_root",
+    "skillId": "dagger_rain",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_around_caster",
+    "skillId": "dagger_rain",
+    "name": "Escolta de Adagas",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "As adagas caem ao seu redor enquanto você anda."
+  },
+  {
+    "id": "dagger_rain_around_caster_1",
+    "skillId": "dagger_rain",
+    "name": "Mais Lâminas",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "dagger_rain_around_caster_2",
+    "skillId": "dagger_rain",
+    "name": "Ritmo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_echo_root",
+    "skillId": "steel_whirl",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_echo",
+    "skillId": "steel_whirl",
+    "name": "Segundo Giro",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Echo",
+    "description": "O giro se repete logo depois."
+  },
+  {
+    "id": "steel_whirl_echo_1",
+    "skillId": "steel_whirl",
+    "name": "Mais Golpes",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_echo_2",
+    "skillId": "steel_whirl",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_targeted_root",
+    "skillId": "steel_whirl",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_targeted",
+    "skillId": "steel_whirl",
+    "name": "Giro Distante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_targeted.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Targeted",
+    "description": "O giro acontece no cursor."
+  },
+  {
+    "id": "steel_whirl_targeted_1",
+    "skillId": "steel_whirl",
+    "name": "Atordoar",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.25
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_targeted_2",
+    "skillId": "steel_whirl",
+    "name": "Fio Afiado",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_radial_shards_root",
+    "skillId": "steel_whirl",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_radial_shards",
+    "skillId": "steel_whirl",
+    "name": "Estilhaços de Aço",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 10
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "O giro lança lâminas em todas as direções."
+  },
+  {
+    "id": "steel_whirl_radial_shards_1",
+    "skillId": "steel_whirl",
+    "name": "Mais Golpes II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "steel_whirl_radial_shards_2",
+    "skillId": "steel_whirl",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_single_target_root",
+    "skillId": "thousand_cuts",
+    "name": "Crueldade",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_single_target",
+    "skillId": "thousand_cuts",
+    "name": "Duelo Final",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os cortes caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "thousand_cuts_single_target_1",
+    "skillId": "thousand_cuts",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_single_target_2",
+    "skillId": "thousand_cuts",
+    "name": "Execução",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_chaining_targets_root",
+    "skillId": "thousand_cuts",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_chaining_targets",
+    "skillId": "thousand_cuts",
+    "name": "Cortes Saltadores",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada corte ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "thousand_cuts_chaining_targets_1",
+    "skillId": "thousand_cuts",
+    "name": "Mais Golpes",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_chaining_targets_2",
+    "skillId": "thousand_cuts",
+    "name": "Golpe Firme II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_echo_root",
+    "skillId": "thousand_cuts",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_echo",
+    "skillId": "thousand_cuts",
+    "name": "Ondas de Cortes",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Os cortes caem em ondas repetidas."
+  },
+  {
+    "id": "thousand_cuts_echo_1",
+    "skillId": "thousand_cuts",
+    "name": "Mais Golpes II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "thousand_cuts_echo_2",
+    "skillId": "thousand_cuts",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "thrust_focused_root",
+    "skillId": "thrust",
+    "name": "Precisão",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "thrust_focused",
+    "skillId": "thrust",
+    "name": "Estocada Longa",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_focused.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.6
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Focused",
+    "description": "Concentra o golpe em uma linha longa e muito mais forte."
+  },
+  {
+    "id": "thrust_focused_1",
+    "skillId": "thrust",
+    "name": "Fio Afiado",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "thrust_focused_2",
+    "skillId": "thrust",
+    "name": "Alcance Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "thrust_full_circle_root",
+    "skillId": "thrust",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "thrust_full_circle",
+    "skillId": "thrust",
+    "name": "Volta Completa",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_full_circle.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": -0.1
+      }
+    ],
+    "transformation": "FullCircle",
+    "description": "O golpe acerta todos ao seu redor."
+  },
+  {
+    "id": "thrust_full_circle_1",
+    "skillId": "thrust",
+    "name": "Alcance Maior II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "thrust_full_circle_2",
+    "skillId": "thrust",
+    "name": "Sangue Novo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.003
+      }
+    ]
+  },
+  {
+    "id": "thrust_bursting_targets_root",
+    "skillId": "thrust",
+    "name": "Corte Fundo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "thrust_bursting_targets",
+    "skillId": "thrust",
+    "name": "Ferida Aberta",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido espirra lâminas que ferem os vizinhos."
+  },
+  {
+    "id": "thrust_bursting_targets_1",
+    "skillId": "thrust",
+    "name": "Golpe Firme",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "thrust_bursting_targets_2",
+    "skillId": "thrust",
+    "name": "Ritmo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_split_root",
+    "skillId": "throwing_knife",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_split",
+    "skillId": "throwing_knife",
+    "name": "Adaga Partida",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no alvo e espalha lascas de aço."
+  },
+  {
+    "id": "throwing_knife_split_1",
+    "skillId": "throwing_knife",
+    "name": "Mais Golpes",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_split_2",
+    "skillId": "throwing_knife",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_ricochet_root",
+    "skillId": "throwing_knife",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_ricochet",
+    "skillId": "throwing_knife",
+    "name": "Adaga Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "throwing_knife_ricochet_1",
+    "skillId": "throwing_knife",
+    "name": "Mais Golpes II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_ricochet_2",
+    "skillId": "throwing_knife",
+    "name": "Golpe Firme II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_returning_root",
+    "skillId": "throwing_knife",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_returning",
+    "skillId": "throwing_knife",
+    "name": "Adaga Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Returning",
+    "description": "A adaga volta para você e fere todos de novo."
+  },
+  {
+    "id": "throwing_knife_returning_1",
+    "skillId": "throwing_knife",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "throwing_knife_returning_2",
+    "skillId": "throwing_knife",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_bursting_targets_root",
+    "skillId": "ricochet_blade",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_bursting_targets",
+    "skillId": "ricochet_blade",
+    "name": "Lâmina Explosiva",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido solta estilhaços em área."
+  },
+  {
+    "id": "ricochet_blade_bursting_targets_1",
+    "skillId": "ricochet_blade",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_bursting_targets_2",
+    "skillId": "ricochet_blade",
+    "name": "Mais Lâminas",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_fork_root",
+    "skillId": "ricochet_blade",
+    "name": "Condução",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_fork",
+    "skillId": "ricochet_blade",
+    "name": "Lâmina Dupla",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_fork.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Fork",
+    "description": "A lâmina se divide em duas a cada inimigo e atinge muito mais alvos."
+  },
+  {
+    "id": "ricochet_blade_fork_1",
+    "skillId": "ricochet_blade",
+    "name": "Mais Golpes",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_fork_2",
+    "skillId": "ricochet_blade",
+    "name": "Golpe Fundo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_single_target_root",
+    "skillId": "ricochet_blade",
+    "name": "Crueldade",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_single_target",
+    "skillId": "ricochet_blade",
+    "name": "Lâmina Teimosa",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Não salta mais: golpeia o mesmo alvo várias vezes."
+  },
+  {
+    "id": "ricochet_blade_single_target_1",
+    "skillId": "ricochet_blade",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "ricochet_blade_single_target_2",
+    "skillId": "ricochet_blade",
+    "name": "Ritmo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_echo_root",
+    "skillId": "duel_stance",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_echo",
+    "skillId": "duel_stance",
+    "name": "Desafio Repetido",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "A postura fere de novo pouco depois."
+  },
+  {
+    "id": "duel_stance_echo_1",
+    "skillId": "duel_stance",
+    "name": "Mais Golpes",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_echo_2",
+    "skillId": "duel_stance",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_ward_root",
+    "skillId": "duel_stance",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_ward",
+    "skillId": "duel_stance",
+    "name": "Postura Inabalável",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ],
+    "transformation": "Ward",
+    "description": "A postura protege ainda mais."
+  },
+  {
+    "id": "duel_stance_ward_1",
+    "skillId": "duel_stance",
+    "name": "Golpe Firme II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_ward_2",
+    "skillId": "duel_stance",
+    "name": "Fôlego Longo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_slowing_root",
+    "skillId": "duel_stance",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_slowing",
+    "skillId": "duel_stance",
+    "name": "Olhar Gélido",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem está perto fica lento de medo."
+  },
+  {
+    "id": "duel_stance_slowing_1",
+    "skillId": "duel_stance",
+    "name": "Golpe Firme II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "duel_stance_slowing_2",
+    "skillId": "duel_stance",
+    "name": "Ritmo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_final_eruption_root",
+    "skillId": "duel_circle",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_final_eruption",
+    "skillId": "duel_circle",
+    "name": "Golpe de Misericórdia",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 6
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "O corte final fica muito maior."
+  },
+  {
+    "id": "duel_circle_final_eruption_1",
+    "skillId": "duel_circle",
+    "name": "Golpe Final",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_final_eruption_2",
+    "skillId": "duel_circle",
+    "name": "Alcance Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_seeking_root",
+    "skillId": "duel_circle",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_seeking",
+    "skillId": "duel_circle",
+    "name": "Círculo Caçador",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_seeking.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Seeking",
+    "description": "O círculo se arrasta atrás dos inimigos."
+  },
+  {
+    "id": "duel_circle_seeking_1",
+    "skillId": "duel_circle",
+    "name": "Fôlego Longo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_seeking_2",
+    "skillId": "duel_circle",
+    "name": "Alcance Maior II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_slowing_root",
+    "skillId": "duel_circle",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_slowing",
+    "skillId": "duel_circle",
+    "name": "Areia Movediça",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem pisa no círculo anda devagar."
+  },
+  {
+    "id": "duel_circle_slowing_1",
+    "skillId": "duel_circle",
+    "name": "Golpe Firme",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "duel_circle_slowing_2",
+    "skillId": "duel_circle",
+    "name": "Sangue Novo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_pulling_root",
+    "skillId": "blade_vortex",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_pulling",
+    "skillId": "blade_vortex",
+    "name": "Vórtice Faminto",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_pulling.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "Pulling",
+    "description": "O vórtice puxa os inimigos para perto."
+  },
+  {
+    "id": "blade_vortex_pulling_1",
+    "skillId": "blade_vortex",
+    "name": "Golpe Firme",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      },
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_pulling_2",
+    "skillId": "blade_vortex",
+    "name": "Golpe Final",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_hunting_sparks_root",
+    "skillId": "blade_vortex",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_hunting_sparks",
+    "skillId": "blade_vortex",
+    "name": "Lâminas Soltas",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "O vórtice lança lâminas em inimigos fora do alcance."
+  },
+  {
+    "id": "blade_vortex_hunting_sparks_1",
+    "skillId": "blade_vortex",
+    "name": "Mais Golpes",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_hunting_sparks_2",
+    "skillId": "blade_vortex",
+    "name": "Golpe Firme II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_companion_root",
+    "skillId": "blade_vortex",
+    "name": "Fluxo",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_companion",
+    "skillId": "blade_vortex",
+    "name": "Vórtice Fiel",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_companion.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Companion",
+    "description": "O vórtice acompanha você."
+  },
+  {
+    "id": "blade_vortex_companion_1",
+    "skillId": "blade_vortex",
+    "name": "Fôlego Longo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "blade_vortex_companion_2",
+    "skillId": "blade_vortex",
+    "name": "Sangue Novo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
   }
 ]

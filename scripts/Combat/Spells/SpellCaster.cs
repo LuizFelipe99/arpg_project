@@ -20,6 +20,7 @@ public sealed class SpellCaster
             [SkillKind.Nova] = novaSpell,
             [SkillKind.Shout] = novaSpell,
             [SkillKind.Leap] = new LeapSpell(novaSpell),
+            [SkillKind.Flicker] = new FlickerSpell(toolkit, novaSpell),
             [SkillKind.Cone] = new ConeSpell(toolkit, secondaryStrikes),
             [SkillKind.Smite] = new SmiteSpell(toolkit),
             [SkillKind.Rain] = new RainSpell(toolkit, secondaryStrikes),

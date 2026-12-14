@@ -15,7 +15,8 @@ public enum SkillKind
     Aura,
     Orb,
     Leap,
-    Shout
+    Shout,
+    Flicker
 }
 
 public enum SkillPace
