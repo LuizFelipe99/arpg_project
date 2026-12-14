@@ -220,6 +220,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var displacement = position - GlobalPosition;
         GlobalPosition = position;
         ResetPhysicsInterpolation();
+        Camera.ResetPhysicsInterpolation();
         Camera.Hold(displacement);
     }
 

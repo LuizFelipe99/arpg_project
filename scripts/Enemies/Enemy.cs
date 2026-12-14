@@ -11,7 +11,6 @@ public partial class Enemy : CharacterBody2D
     private const float DamageGrowthPerLevel = 0.13f;
     private const float ExperienceGrowthPerLevel = 0.15f;
     private const float EliteHealthMultiplier = 5f;
-    private const float ReducedHitTintRatio = 0.4f;
     private const float EliteDamageMultiplier = 1.6f;
     private const float EliteExperienceMultiplier = 6f;
     private const float EliteScaleMultiplier = 1.45f;
@@ -99,7 +98,7 @@ public partial class Enemy : CharacterBody2D
 
     private Color GetHitTint()
     {
-        return GameSettings.ReducesFlashes ? Colors.White.Lerp(HitTint, ReducedHitTintRatio) : HitTint;
+        return GameSettings.ReducesFlashes ? _baseTint * GetStatusTint() : HitTint;
     }
 
     public void ScaleHealthForGroup(float multiplier)
