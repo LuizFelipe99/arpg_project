@@ -108,7 +108,13 @@
     "brightness": 0.85,
     "isSmooth": true,
     "skillFolder": null,
-    "elementColors": {},
+    "elementColors": {
+      "Physical": {
+        "edgeColorHex": "1a1224",
+        "colorHex": "6a5488",
+        "coreColorHex": "a898c8"
+      }
+    },
     "classId": "duelist"
   },
   {
@@ -130,9 +136,9 @@
     "skillFolder": null,
     "elementColors": {
       "Physical": {
-        "edgeColorHex": "1c4a78",
-        "colorHex": "9fdcff",
-        "coreColorHex": "ffffff"
+        "edgeColorHex": "10202a",
+        "colorHex": "4f7384",
+        "coreColorHex": "9cb4c0"
       }
     },
     "classId": "duelist"
