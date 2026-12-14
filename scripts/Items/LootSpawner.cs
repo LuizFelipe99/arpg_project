@@ -3,6 +3,7 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.World;
 using Godot;
 
 namespace ArpgBase.Items;
@@ -31,6 +32,7 @@ public partial class LootSpawner : Node2D
     private Random _random = null!;
     private Player _player = null!;
     private PackedScene _essenceDropScene = null!;
+    private LootSpecialty? _currentSpecialty;
     private bool _hasWarnedAboutDroppedItems;
 
     public event Action? ItemCollected;
@@ -62,13 +64,21 @@ public partial class LootSpawner : Node2D
         CollectItem(lootDrop, _player);
     }
 
+    public void UseZone(ZoneDefinition zone)
+    {
+        _currentSpecialty = zone.Specialty;
+    }
+
     public void DropFrom(Enemy enemy)
     {
         var position = enemy.GlobalPosition;
         if (enemy.IsElite || _random.NextSingle() < enemy.Definition.DropChance)
         {
             var item = _lootGenerator.Generate(
-                enemy.Level, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal, enemy.Difficulty.RarityBonus);
+                enemy.Level,
+                enemy.IsElite ? LootQuality.Elite : LootQuality.Normal,
+                enemy.Difficulty.RarityBonus,
+                _currentSpecialty);
             Callable.From(() => SpawnItem(item, position)).CallDeferred();
         }
 
