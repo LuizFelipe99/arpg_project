@@ -44,6 +44,9 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private float _slow;
     private float _wardFraction;
     private Vector2 _leapVelocity;
+    private Vector2 _lightRestPosition;
+    private PointLight2D _light = null!;
+    private CanvasItem[] _concealableParts = [];
     private Action? _land;
     private bool _isVanished;
     private float _aimAngle;
@@ -79,8 +82,12 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         Camera = GetNode<PlayerCamera>("Camera");
         _catalog = catalog;
         _commandSource = commandSource;
-        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), character.Look);
-        AddOverheadBars();
+        var body = GetNode<Sprite2D>("Body");
+        var weapon = GetNode<Sprite2D>("Staff");
+        _appearance = new PlayerAppearance(body, weapon, character.Look);
+        _light = GetNode<PointLight2D>("Light");
+        _lightRestPosition = _light.Position;
+        _concealableParts = [this, body, weapon, AddOverheadBars()];
         character.Changed += () => _appearance.Wear(character.Look);
         character.PotionBelt.EffectsChanged += QueueRedraw;
         foreach (var skill in catalog.Skills)
@@ -126,6 +133,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     public override void _PhysicsProcess(double delta)
     {
+        FollowCameraWithLight();
         if (!IsAlive || IsTraveling)
         {
             return;
@@ -207,7 +215,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public void Vanish(float seconds)
     {
         _isVanished = true;
-        Visible = false;
+        Conceal(true);
         Velocity = Vector2.Zero;
         _walkOrder.Cancel();
         _leapVelocity = Vector2.Zero;
@@ -222,6 +230,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         ResetPhysicsInterpolation();
         Camera.ResetPhysicsInterpolation();
         Camera.Hold(displacement);
+        FollowCameraWithLight();
+        _light.ResetPhysicsInterpolation();
     }
 
     private void Reappear()
@@ -232,8 +242,22 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         }
 
         _isVanished = false;
-        Visible = !IsEcho;
+        Conceal(false);
         Camera.Release();
+    }
+
+    private void Conceal(bool isConcealed)
+    {
+        var tint = new Color(1f, 1f, 1f, isConcealed ? 0f : 1f);
+        foreach (var part in _concealableParts)
+        {
+            part.SelfModulate = tint;
+        }
+    }
+
+    private void FollowCameraWithLight()
+    {
+        _light.Position = _lightRestPosition + Camera.Offset;
     }
 
     public void WalkTo(Node2D target, float reachDistance, Action reached)
@@ -241,11 +265,12 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _walkOrder.Start(target, reachDistance, reached);
     }
 
-    private void AddOverheadBars()
+    private OverheadBars AddOverheadBars()
     {
         var overheadBars = new OverheadBars();
         overheadBars.Initialize(Vitals, Character);
         AddChild(overheadBars);
+        return overheadBars;
     }
 
     public void Pull(Vector2 velocity)
@@ -314,7 +339,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             StartDash(command);
         }
 
-        var previousPosition = GlobalPosition;
         var slowMultiplier = _slowDuration.IsReady ? 1f : 1f - _slow;
         var targetVelocity = command.MoveDirection * Character.Stats.MoveSpeed * slowMultiplier + _pullVelocity;
         _pullVelocity = Vector2.Zero;
@@ -322,7 +346,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             ? Velocity.Lerp(targetVelocity, Mathf.Min(1f, Acceleration * elapsedSeconds))
             : _dashDirection * DashSpeed;
         MoveAndSlide();
-        Camera.FollowStep(GlobalPosition - previousPosition);
     }
 
     private void Land()
