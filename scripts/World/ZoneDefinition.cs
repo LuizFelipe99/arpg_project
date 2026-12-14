@@ -35,7 +35,8 @@ public sealed record ZoneDefinition(
     string? EntranceTexturePath = null,
     string? HouseTexturePath = null,
     string? PoolTexturePath = null,
-    string? SceneryId = null)
+    string? SceneryId = null,
+    LootSpecialty? Specialty = null)
 {
     public bool IsTown => Kind == ZoneKind.Town;
 }
