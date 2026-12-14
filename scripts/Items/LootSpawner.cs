@@ -10,7 +10,6 @@ namespace ArpgBase.Items;
 
 public partial class LootSpawner : Node2D
 {
-    private LootSpecialty? _currentSpecialty;
     private const float ScatterDistance = 34f;
     private const float BossRewardDistance = 110f;
     private const string GoldColorHex = "ffd466";
@@ -33,6 +32,7 @@ public partial class LootSpawner : Node2D
     private Random _random = null!;
     private Player _player = null!;
     private PackedScene _essenceDropScene = null!;
+    private LootSpecialty? _currentSpecialty;
     private bool _hasWarnedAboutDroppedItems;
 
     public event Action? ItemCollected;
