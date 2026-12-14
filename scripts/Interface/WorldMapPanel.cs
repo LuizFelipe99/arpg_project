@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
@@ -163,6 +164,18 @@ public partial class WorldMapPanel : PanelContainer
         }
 
         var enemyNames = zone.Enemies.Select(enemy => _catalog.GetEnemy(enemy.EnemyId).Name);
-        return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)}).";
+        return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)})."
+            + DescribeSpecialty(zone);
+    }
+
+    private static string DescribeSpecialty(ZoneDefinition zone)
+    {
+        if (zone.Specialty is not { } specialty)
+        {
+            return string.Empty;
+        }
+
+        var slotNames = specialty.Slots.Select(SlotNames.DescribePlural);
+        return $" Cai mais: {string.Join(" e ", slotNames)}.";
     }
 }

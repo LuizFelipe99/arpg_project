@@ -3,12 +3,14 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.World;
 using Godot;
 
 namespace ArpgBase.Items;
 
 public partial class LootSpawner : Node2D
 {
+    private LootSpecialty? _currentSpecialty;
     private const float ScatterDistance = 34f;
     private const float BossRewardDistance = 110f;
     private const string GoldColorHex = "ffd466";
@@ -62,13 +64,21 @@ public partial class LootSpawner : Node2D
         CollectItem(lootDrop, _player);
     }
 
+    public void UseZone(ZoneDefinition zone)
+    {
+        _currentSpecialty = zone.Specialty;
+    }
+
     public void DropFrom(Enemy enemy)
     {
         var position = enemy.GlobalPosition;
         if (enemy.IsElite || _random.NextSingle() < enemy.Definition.DropChance)
         {
             var item = _lootGenerator.Generate(
-                enemy.Level, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal, enemy.Difficulty.RarityBonus);
+                enemy.Level,
+                enemy.IsElite ? LootQuality.Elite : LootQuality.Normal,
+                enemy.Difficulty.RarityBonus,
+                _currentSpecialty);
             Callable.From(() => SpawnItem(item, position)).CallDeferred();
         }
 

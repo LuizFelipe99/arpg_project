@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.World;
 
 namespace ArpgBase.Items;
 
@@ -9,14 +10,23 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
 
     public ItemInstance Generate(int itemLevel, LootQuality quality, float rarityBonus)
     {
-        var slots = Enum.GetValues<EquipmentSlot>();
-        var slot = slots[random.Next(slots.Length)];
+        return Generate(itemLevel, quality, rarityBonus, null);
+    }
+
+    public ItemInstance Generate(int itemLevel, LootQuality quality, float rarityBonus, LootSpecialty? specialty)
+    {
+        var slot = random.PickWeighted(Enum.GetValues<EquipmentSlot>(), candidate => WeighSlot(candidate, specialty));
         var classGroups = catalog.Items.Where(item => item.Slot == slot).GroupBy(item => item.ClassId).ToList();
         var candidates = classGroups[random.Next(classGroups.Count)].ToList();
         var definition = candidates[random.Next(candidates.Count)];
         var rarity = random.PickWeighted(
             catalog.Rarities, candidate => CalculateRarityWeight(candidate, quality, rarityBonus));
         return Create(definition, rarity, itemLevel);
+    }
+
+    private static float WeighSlot(EquipmentSlot slot, LootSpecialty? specialty)
+    {
+        return specialty is not null && specialty.Slots.Contains(slot) ? specialty.WeightMultiplier : 1f;
     }
 
     public ItemInstance Create(ItemDefinition definition, RarityDefinition rarity, int itemLevel)

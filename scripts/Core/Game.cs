@@ -180,6 +180,7 @@ public partial class Game : Node2D
         }
 
         _hud.ShowZone(zone);
+        _lootSpawner.UseZone(zone.Definition);
         _groupTravel.HandleZoneEntered(zone);
         if (!zone.Definition.IsTown)
         {

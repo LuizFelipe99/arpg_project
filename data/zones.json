@@ -58,7 +58,13 @@
       "x": 0.115,
       "y": 0.5111
     },
-    "sceneryId": "dark_grove"
+    "sceneryId": "dark_grove",
+    "specialty": {
+      "slots": [
+        "Weapon"
+      ],
+      "weightMultiplier": 3
+    }
   },
   {
     "id": "act1_map2",
@@ -96,6 +102,13 @@
     "mapPosition": {
       "x": 0.1766,
       "y": 0.7037
+    },
+    "specialty": {
+      "slots": [
+        "Ring",
+        "Amulet"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -134,6 +147,13 @@
     "mapPosition": {
       "x": 0.23,
       "y": 0.4519
+    },
+    "specialty": {
+      "slots": [
+        "Boots",
+        "Belt"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -223,6 +243,13 @@
     "mapPosition": {
       "x": 0.3866,
       "y": 0.7926
+    },
+    "specialty": {
+      "slots": [
+        "Shield",
+        "Helmet"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -261,6 +288,12 @@
     "mapPosition": {
       "x": 0.4566,
       "y": 0.563
+    },
+    "specialty": {
+      "slots": [
+        "Armor"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -299,6 +332,13 @@
     "mapPosition": {
       "x": 0.5166,
       "y": 0.763
+    },
+    "specialty": {
+      "slots": [
+        "Pants",
+        "Belt"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -393,6 +433,12 @@
     "mapPosition": {
       "x": 0.65,
       "y": 0.437
+    },
+    "specialty": {
+      "slots": [
+        "Ring"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -431,6 +477,13 @@
     "mapPosition": {
       "x": 0.705,
       "y": 0.6889
+    },
+    "specialty": {
+      "slots": [
+        "Weapon",
+        "Shield"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -469,6 +522,13 @@
     "mapPosition": {
       "x": 0.7517,
       "y": 0.4444
+    },
+    "specialty": {
+      "slots": [
+        "Helmet",
+        "Armor"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -565,6 +625,13 @@
     "mapPosition": {
       "x": 0.8717,
       "y": 0.5185
+    },
+    "specialty": {
+      "slots": [
+        "Amulet",
+        "Boots"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -603,6 +670,12 @@
     "mapPosition": {
       "x": 0.9183,
       "y": 0.6889
+    },
+    "specialty": {
+      "slots": [
+        "Weapon"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
@@ -645,6 +718,13 @@
     "mapPosition": {
       "x": 0.9517,
       "y": 0.463
+    },
+    "specialty": {
+      "slots": [
+        "Ring",
+        "Amulet"
+      ],
+      "weightMultiplier": 3
     }
   },
   {
