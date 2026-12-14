@@ -205,11 +205,13 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     public void Blink(Vector2 position)
     {
+        var displacement = position - GlobalPosition;
         GlobalPosition = position;
         Velocity = Vector2.Zero;
         _walkOrder.Cancel();
         ResetPhysicsInterpolation();
         _damageImmunity.Start(BlinkImmunitySeconds);
+        Camera.GlideAfter(displacement);
     }
 
     public void WalkTo(Node2D target, float reachDistance, Action reached)
