@@ -61,6 +61,11 @@ public partial class CombatEffects : Node2D
 
     public bool ShowExplosion(Vector2 position, float radius, ElementPalette palette, bool isWarning = false)
     {
+        if (!isWarning && GameSettings.ReducesFlashes)
+        {
+            return false;
+        }
+
         var intensity = isWarning ? 1f : _flashLimiter.Admit(position, radius, ActiveFlashCount);
         if (intensity <= 0f)
         {
@@ -73,6 +78,11 @@ public partial class CombatEffects : Node2D
 
     public void ShowCone(ConeShape shape, ElementPalette palette)
     {
+        if (GameSettings.ReducesFlashes)
+        {
+            return;
+        }
+
         var intensity = _flashLimiter.Admit(shape.Origin, shape.Range, ActiveFlashCount);
         if (intensity <= 0f)
         {

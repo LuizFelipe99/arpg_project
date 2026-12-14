@@ -22,7 +22,7 @@ public partial class SettingsPage : VBoxContainer
             "Barra de vida sobre o personagem", GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
         AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
         AddChild(CreateToggle(
-            "Reduzir clarões (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
+            "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
         AddChild(CreateBackButton(close));
         ShowVolume();
     }

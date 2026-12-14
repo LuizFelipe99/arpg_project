@@ -419,6 +419,11 @@ public partial class Hud : CanvasLayer
 
     private void FlashDamage()
     {
+        if (GameSettings.ReducesFlashes)
+        {
+            return;
+        }
+
         _damageFlash.Modulate = new Color(1f, 1f, 1f, DamageFlashOpacity);
         _damageFlashTween?.Kill();
         _damageFlashTween = CreateTween();
