@@ -22,6 +22,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
             + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n"
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
+            + DescribeUniqueEffect(definition)
             + DescribeSockets(item);
     }
 
@@ -41,6 +42,13 @@ public sealed class ItemDescriber(GameCatalog catalog)
             .OrderByDescending(roll => roll.Value > 0f)
             .Select(DescribeChange);
         return $"\n\n[color=#{MutedColorHex}]Ao equipar:[/color]\n{string.Join("\n", differenceLines)}";
+    }
+
+    private static string DescribeUniqueEffect(ItemDefinition definition)
+    {
+        return definition.Unique is { } unique
+            ? $"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
+            : string.Empty;
     }
 
     private string DescribeSockets(ItemInstance item)

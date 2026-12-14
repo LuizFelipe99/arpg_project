@@ -16,7 +16,10 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     public ItemInstance Generate(int itemLevel, LootQuality quality, float rarityBonus, LootSpecialty? specialty)
     {
         var slot = random.PickWeighted(Enum.GetValues<EquipmentSlot>(), candidate => WeighSlot(candidate, specialty));
-        var classGroups = catalog.Items.Where(item => item.Slot == slot).GroupBy(item => item.ClassId).ToList();
+        var classGroups = catalog.Items
+            .Where(item => item.Slot == slot && !item.IsUnique)
+            .GroupBy(item => item.ClassId)
+            .ToList();
         var candidates = classGroups[random.Next(classGroups.Count)].ToList();
         var definition = candidates[random.Next(candidates.Count)];
         var rarity = random.PickWeighted(

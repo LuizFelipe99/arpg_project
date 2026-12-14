@@ -113,6 +113,43 @@ public partial class LootSpawner : Node2D
 
         DropEssences(position, LootQuality.Boss);
         DropGem(position, LootQuality.Boss);
+        DropUnique(boss, position);
+        GrantFragments(boss);
+    }
+
+    private void DropUnique(Boss boss, Vector2 position)
+    {
+        var bossUniques = _catalog.FindBossUniques(boss.Definition.Id);
+        if (bossUniques.Count == 0 || _random.NextSingle() >= _catalog.UniqueRules.DropChance)
+        {
+            return;
+        }
+
+        var definition = bossUniques[_random.Next(bossUniques.Count)];
+        var item = _lootGenerator.Create(definition, _catalog.UniqueRarity, boss.Level);
+        Callable.From(() =>
+        {
+            SpawnItem(item, position);
+            _effects.ShowText(position + Vector2.Up * 60f, "Item único!", Color.FromHtml(_catalog.UniqueRarity.ColorHex), 24);
+        }).CallDeferred();
+    }
+
+    private void GrantFragments(Boss boss)
+    {
+        if (_catalog.FindBossUniques(boss.Definition.Id).Count == 0)
+        {
+            return;
+        }
+
+        var difficultyIndex = _catalog.Difficulties.ToList().FindIndex(difficulty => difficulty.Id == boss.Difficulty.Id);
+        var fragmentCount = _catalog.UniqueRules.CountFragments(difficultyIndex);
+        var fragmentId = UniqueRules.CreateFragmentId(boss.Definition.Id);
+        if (!_player.Character.BossFragments.TryAdd(fragmentId, fragmentCount))
+        {
+            return;
+        }
+
+        ShowCollected(_player, $"+{fragmentCount} fragmento(s) de {boss.Definition.Name}", _catalog.UniqueRarity.ColorHex);
     }
 
     public void DropNear(Player player, ItemInstance item)

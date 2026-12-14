@@ -1,0 +1,207 @@
+{
+  "dropChance": 0.22,
+  "fragmentsPerKill": [
+    1,
+    2,
+    3
+  ],
+  "fragmentsPerExchange": 8,
+  "items": [
+    {
+      "id": "unique_ignaroth_staff",
+      "name": "Cajado de Ignaroth",
+      "bossEnemyId": "ember_devourer",
+      "classId": "arcanist",
+      "baseItemId": "ember_staff",
+      "effect": {
+        "skillId": "fireball",
+        "transformation": "ScorchedGround",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 6
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.07
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.12
+          }
+        ],
+        "description": "Bola de Fogo deixa o chão em chamas por onde passa e causa 12% mais dano."
+      }
+    },
+    {
+      "id": "unique_ignaroth_axe",
+      "name": "Machado da Brasa Eterna",
+      "bossEnemyId": "ember_devourer",
+      "classId": "viking",
+      "baseItemId": "great_axe",
+      "effect": {
+        "skillId": "cleave",
+        "transformation": "BurstingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.25
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.12
+          }
+        ],
+        "description": "Fender faz os inimigos atingidos explodirem e causa 12% mais dano."
+      }
+    },
+    {
+      "id": "unique_morvanna_trident",
+      "name": "Tridente de Morvanna",
+      "bossEnemyId": "tide_mother",
+      "classId": "arcanist",
+      "baseItemId": "ice_staff",
+      "effect": {
+        "skillId": "ice_lance",
+        "transformation": "Returning",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.4
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.1
+          }
+        ],
+        "description": "Lança de Gelo volta como a maré, acertando de novo no caminho, e causa 10% mais dano."
+      }
+    },
+    {
+      "id": "unique_morvanna_shield",
+      "name": "Escudo da Maré Viva",
+      "bossEnemyId": "tide_mother",
+      "classId": "viking",
+      "baseItemId": "oak_shield",
+      "effect": {
+        "skillId": "shield_throw",
+        "transformation": "Ricochet",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 4
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 1
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.12
+          }
+        ],
+        "description": "Arremesso de Escudo ricocheteia entre os inimigos e causa 12% mais dano."
+      }
+    },
+    {
+      "id": "unique_eiravel_wand",
+      "name": "Varinha do Inverno Eterno",
+      "bossEnemyId": "winter_queen",
+      "classId": "arcanist",
+      "baseItemId": "ice_wand",
+      "effect": {
+        "skillId": "frost_nova",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.4
+          },
+          {
+            "modifier": "Radius",
+            "value": 0.15
+          }
+        ],
+        "description": "Nova de Gelo explode duas vezes e tem 15% mais alcance."
+      }
+    },
+    {
+      "id": "unique_eiravel_helmet",
+      "name": "Elmo da Rainha Gélida",
+      "bossEnemyId": "winter_queen",
+      "classId": "viking",
+      "baseItemId": "iron_helmet",
+      "effect": {
+        "skillId": "ground_rupture",
+        "transformation": "RadialShards",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 10
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.1
+          }
+        ],
+        "description": "Ruptura lança estilhaços para todos os lados e causa 10% mais dano."
+      }
+    },
+    {
+      "id": "unique_vulkhar_heart",
+      "name": "Coração Forjado",
+      "bossEnemyId": "forge_heart",
+      "classId": "arcanist",
+      "baseItemId": "moon_amulet",
+      "effect": {
+        "skillId": "meteor_rain",
+        "transformation": "Colossal",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 1.1
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Chuva de Meteoros vira um único meteoro colossal e causa 15% mais dano."
+      }
+    },
+    {
+      "id": "unique_vulkhar_hammer",
+      "name": "Martelo de Vulkhar",
+      "bossEnemyId": "forge_heart",
+      "classId": "viking",
+      "baseItemId": "war_hammer",
+      "effect": {
+        "skillId": "ancestor_judgement",
+        "transformation": "ChainingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Julgamento Ancestral salta de inimigo em inimigo e causa 15% mais dano."
+      }
+    }
+  ]
+}

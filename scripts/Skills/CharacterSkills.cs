@@ -1,5 +1,6 @@
 using ArpgBase.Combat;
 using ArpgBase.Core;
+using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
 
@@ -12,6 +13,7 @@ public sealed class CharacterSkills
     private readonly float _skillDamageScale;
     private readonly Func<SkillHaste> _readSkillHaste;
     private readonly Func<Element, int> _readSkillLevelBonus;
+    private readonly Func<SkillDefinition, IEnumerable<UniqueEffect>> _findUniqueEffects;
 
     public CharacterSkills(
         GameCatalog catalog,
@@ -19,13 +21,15 @@ public sealed class CharacterSkills
         CharacterSave save,
         Func<int> readLevel,
         Func<SkillHaste> readSkillHaste,
-        Func<Element, int> readSkillLevelBonus)
+        Func<Element, int> readSkillLevelBonus,
+        Func<SkillDefinition, IEnumerable<UniqueEffect>> findUniqueEffects)
     {
         _catalog = catalog;
         _readLevel = readLevel;
         _skillDamageScale = characterClass.SkillDamageScale;
         _readSkillHaste = readSkillHaste;
         _readSkillLevelBonus = readSkillLevelBonus;
+        _findUniqueEffects = findUniqueEffects;
         Trees = catalog.SkillTrees.Where(tree => tree.ClassId == characterClass.Id).ToList();
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
         Augments = new AugmentBook(catalog.Augments, catalog.AugmentTiers, save.AugmentRanks, save.Level);
@@ -80,9 +84,16 @@ public sealed class CharacterSkills
     {
         var investedRank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
         var rank = investedRank + GetBonusRank(skill);
-        var transformation = Augments.FindActivePath(skill)?.Transformation;
-        var profile = SkillProfile.Create(
-            skill, rank, Augments.SumModifiers(skill), transformation, _readSkillHaste());
+        var uniqueEffects = _findUniqueEffects(skill).ToList();
+        var transformation = uniqueEffects.FirstOrDefault(effect => effect.Transformation is not null)?.Transformation
+            ?? Augments.FindActivePath(skill)?.Transformation;
+        var modifiers = Augments.SumModifiers(skill);
+        foreach (var uniqueModifier in uniqueEffects.SelectMany(effect => effect.Modifiers))
+        {
+            modifiers[uniqueModifier.Modifier] = modifiers.GetValueOrDefault(uniqueModifier.Modifier) + uniqueModifier.Value;
+        }
+
+        var profile = SkillProfile.Create(skill, rank, modifiers, transformation, _readSkillHaste());
         return profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale };
     }
 

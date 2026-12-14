@@ -78,8 +78,11 @@ public sealed record ItemDefinition(
     StatRange BaseStat,
     Element? Element,
     bool IsTwoHanded,
-    string? ClassId)
+    string? ClassId,
+    UniqueDefinition? Unique = null)
 {
+    public bool IsUnique => Unique is not null;
+
     public bool IsSameTypeAs(ItemDefinition other) => Slot == other.Slot && IsTwoHanded == other.IsTwoHanded;
 }
 
@@ -94,7 +97,8 @@ public sealed record RarityDefinition(
     float StockWeight,
     bool IsSoldInBulk,
     bool IsAlwaysShownOnGround = false,
-    int MaximumSockets = 0);
+    int MaximumSockets = 0,
+    bool IsUnique = false);
 
 public sealed record AffixDefinition(
     StatRange Range,

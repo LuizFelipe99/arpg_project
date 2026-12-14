@@ -33,7 +33,7 @@ public sealed class Merchant(
     {
         _stock.Clear();
         var offeredGroups = catalog.Items
-            .Where(character.CanUse)
+            .Where(definition => !definition.IsUnique && character.CanUse(definition))
             .GroupBy(definition => definition.Slot)
             .OrderBy(_ => random.Next())
             .Take(catalog.Economy.StockSize);
@@ -100,6 +100,44 @@ public sealed class Merchant(
         }
 
         character.TryExchange(items, []);
+        saveCharacter();
+        Changed?.Invoke();
+        return MerchantResult.Completed;
+    }
+
+    public int CountFragments(string bossEnemyId) => character.BossFragments.Count(UniqueRules.CreateFragmentId(bossEnemyId));
+
+    public IReadOnlyList<string> ListFragmentBosses()
+    {
+        return catalog.UniqueRules.Items
+            .Select(unique => unique.BossEnemyId)
+            .Distinct()
+            .Where(bossId => character.BossFragments.Count(UniqueRules.CreateFragmentId(bossId)) > 0)
+            .ToList();
+    }
+
+    public MerchantResult ExchangeFragments(string bossEnemyId)
+    {
+        var fragmentId = UniqueRules.CreateFragmentId(bossEnemyId);
+        var requiredCount = catalog.UniqueRules.FragmentsPerExchange;
+        var classUniques = catalog.FindBossUniques(bossEnemyId).Where(character.CanUse).ToList();
+        if (classUniques.Count == 0 || character.BossFragments.Count(fragmentId) < requiredCount)
+        {
+            return MerchantResult.Failed;
+        }
+
+        if (character.IsInventoryFull)
+        {
+            return MerchantResult.NoRoom;
+        }
+
+        var definition = classUniques[random.Next(classUniques.Count)];
+        var uniqueItem = lootGenerator.Create(definition, catalog.UniqueRarity, character.Level);
+        if (!character.BossFragments.TryRemove(fragmentId, requiredCount) || !character.TryCollect(uniqueItem))
+        {
+            return MerchantResult.Failed;
+        }
+
         saveCharacter();
         Changed?.Invoke();
         return MerchantResult.Completed;

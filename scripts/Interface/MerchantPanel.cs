@@ -20,6 +20,10 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private readonly Dictionary<EffectPotionDefinition, Button> _effectPotionButtons = [];
     private readonly Button _bulkSaleButton = new() { FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = CreateText(DefaultStatus);
+    private readonly OptionButton _fragmentBossOption = new() { FocusMode = FocusModeEnum.None };
+    private readonly Button _fragmentExchangeButton = new() { FocusMode = FocusModeEnum.None };
+    private readonly HBoxContainer _fragmentRow = new();
+    private readonly List<string> _fragmentBossIds = [];
     private readonly CheckButton _gemRemovalToggle = new()
     {
         Text = "Retirar gemas em vez de vender",
@@ -88,11 +92,78 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         content.AddChild(CreateEffectPotionRow());
         content.AddChild(_bulkSaleButton);
         content.AddChild(CreateGemRemovalToggle());
+        content.AddChild(CreateFragmentRow());
         content.AddChild(CreateText("Vendidos nesta visita (clique para desfazer)"));
         content.AddChild(CreateSoldArea());
         content.AddChild(_statusLabel);
         AddChild(content);
         _bulkSaleButton.Pressed += SellInBulk;
+    }
+
+    private HBoxContainer CreateFragmentRow()
+    {
+        var titleLabel = new Label { Text = "Fragmentos:" };
+        titleLabel.AddThemeFontSizeOverride("font_size", 13);
+        _fragmentBossOption.AddThemeFontSizeOverride("font_size", 13);
+        _fragmentBossOption.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _fragmentBossOption.ItemSelected += _ => RefreshFragmentButton();
+        _fragmentExchangeButton.AddThemeFontSizeOverride("font_size", 13);
+        _fragmentExchangeButton.Pressed += ExchangeFragments;
+        _fragmentRow.AddThemeConstantOverride("separation", 6);
+        _fragmentRow.AddChild(titleLabel);
+        _fragmentRow.AddChild(_fragmentBossOption);
+        _fragmentRow.AddChild(_fragmentExchangeButton);
+        return _fragmentRow;
+    }
+
+    private void RefreshFragments()
+    {
+        var previousBossId = _fragmentBossOption.Selected >= 0 && _fragmentBossOption.Selected < _fragmentBossIds.Count
+            ? _fragmentBossIds[_fragmentBossOption.Selected]
+            : null;
+        _fragmentBossIds.Clear();
+        _fragmentBossIds.AddRange(_merchant.ListFragmentBosses());
+        _fragmentRow.Visible = _fragmentBossIds.Count > 0;
+        _fragmentBossOption.Clear();
+        foreach (var bossId in _fragmentBossIds)
+        {
+            var fragmentCount = _merchant.CountFragments(bossId);
+            _fragmentBossOption.AddItem($"{_catalog.GetEnemy(bossId).Name} ({fragmentCount})");
+        }
+
+        var selectedIndex = previousBossId is null ? 0 : Math.Max(0, _fragmentBossIds.IndexOf(previousBossId));
+        if (_fragmentBossIds.Count > 0)
+        {
+            _fragmentBossOption.Select(selectedIndex);
+        }
+
+        RefreshFragmentButton();
+    }
+
+    private void RefreshFragmentButton()
+    {
+        var requiredCount = _catalog.UniqueRules.FragmentsPerExchange;
+        _fragmentExchangeButton.Text = $"Trocar {requiredCount} por um único";
+        var selectedIndex = _fragmentBossOption.Selected;
+        _fragmentExchangeButton.Disabled = selectedIndex < 0
+            || selectedIndex >= _fragmentBossIds.Count
+            || _merchant.CountFragments(_fragmentBossIds[selectedIndex]) < requiredCount;
+    }
+
+    private void ExchangeFragments()
+    {
+        var selectedIndex = _fragmentBossOption.Selected;
+        if (selectedIndex < 0 || selectedIndex >= _fragmentBossIds.Count)
+        {
+            return;
+        }
+
+        _statusLabel.Text = _merchant.ExchangeFragments(_fragmentBossIds[selectedIndex]) switch
+        {
+            MerchantResult.Completed => "Item único trocado. Confira a mochila.",
+            MerchantResult.NoRoom => "Sua mochila está cheia.",
+            _ => "Não há fragmentos suficientes ou nenhum item deste chefe serve na sua classe."
+        };
     }
 
     private CheckButton CreateGemRemovalToggle()
@@ -279,6 +350,8 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         {
             return;
         }
+
+        RefreshFragments();
 
         DisplayItems(_stockSlots, _merchant.Stock);
         DisplayItems(_soldSlots, _merchant.SoldItems);

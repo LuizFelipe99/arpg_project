@@ -54,7 +54,11 @@ A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquea
 
 O ato 4 parte do Bastião das Brasas e tem três mapas de fogo: Campos de Cinza (nível 31), Rio de Lava (34) e Forja Submersa em Magma (37), com Rastejante de Brasa, Cão de Cinzas, Espectro de Cinzas e Golem de Magma. A saída da Forja leva ao **Coração da Forja** (nível 40), arena de Vulkhar, o Coração da Forja: investida, chuva de meteoros e orbes; na metade da vida ele se protege com quatro Núcleos de Magma que precisam ser destruídos e, na fase final, abre com o Cataclismo e passa a usá-lo entre os outros ataques (`ForgePattern`). Ele é o último chefe: vencê-lo libera a próxima dificuldade, e a saída da arena volta para o Bastião. Esses monstros reaproveitam sprites de outros atos com outra cor, pelo campo `tintHex` de `data/enemies.json`.
 
+### Itens únicos de chefe
 
+Cada chefe tem 2 itens **Únicos** (cor verde-água), um para cada classe, em `data/uniques.json`: cada um usa um item base de `items.json` e tem um efeito que muda uma habilidade (aplica um caminho de aprimoramento e um bônus, como a Bola de Fogo do Cajado de Ignaroth deixando o chão em chamas). O efeito aparece em destaque na descrição e entra no dano, na descrição da magia e no DPS, porque passa por `CharacterSkills.CreateProfile`; se o jogador tiver outro caminho ativo naquela magia, o do único vale. O Único não é o maior em números (esse papel continua do Profano), não é forjado nem usado para forjar, não aparece na mercadora nem no Vender tudo, e cai com o nível do chefe, então vem mais forte no Pesadelo e no Inferno.
+
+Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada vitória também dá fragmentos daquele chefe (1 no Normal, 2 no Pesadelo e 3 no Inferno), guardados no personagem; com 8, a mercadora troca por um único daquele chefe que sirva na sua classe. O mapa do mundo lista os únicos de cada chefe, com "???" nos que você ainda não encontrou.
 
 Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento que caem 3 vezes mais (por exemplo, anéis e amuletos na Cripta, armas no Rio de Lava). Os outros tipos continuam caindo, com chance menor. O mapa do mundo mostra a especialidade ao passar o mouse sobre o mapa. Fica em `specialty` de `data/zones.json`; mapa novo só precisa da linha.
 
