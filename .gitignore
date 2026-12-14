@@ -7,4 +7,3 @@ obj/
 build/
 *.user
 *.translation
-.claude/settings.local.json
