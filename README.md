@@ -48,6 +48,8 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
 
+**Reduzir clarões** fica ligado por padrão, inclusive em saves antigos, porque muitos clarões seguidos causam tontura e enjoo. O limite fica em `FlashLimiter` e vale para toda explosão, cone e corte desenhados por `CombatEffects`, de qualquer magia ou ataque, sem mexer no dano. A cada segundo, só 3 aparecem com força total; os seguintes aparecem só como contorno fraco, sem preenchimento. Um efeito no mesmo lugar de outro dos últimos 0,2 s não é desenhado, e nunca há mais de 6 ao mesmo tempo. As faíscas caem pela metade (até 350 na tela), o preenchimento das explosões fica mais transparente e o brilho do inimigo atingido fica mais fraco. Os avisos dos perigos dos chefes nunca são escondidos.
+
 ## Progressão
 
 A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquear a próxima, encontre a saída do mapa atual e chegue ao waypoint do mapa seguinte. A saída do terceiro mapa é uma caverna com o chefe do ato. Derrotá-lo libera na hora o waypoint da cidade do próximo ato, já salvo, e abre o portal que leva até ao lado dele. Saves antigos de quem chegou à cidade sem tocar no waypoint voltam a tê-la liberada ao abrir.

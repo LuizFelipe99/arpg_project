@@ -19,7 +19,8 @@ public sealed class CataclysmHazard(
         }
 
         var bounds = field.Layout.Bounds;
-        field.Effects.ShowExplosion(bounds.GetCenter(), bounds.Size.X / 2f, ElementPalette.FromColor(HazardField.WarningColor));
+        field.Effects.ShowExplosion(
+            bounds.GetCenter(), bounds.Size.X / 2f, ElementPalette.FromColor(HazardField.WarningColor), true);
         field.HitPlayers(damage, 0f, player => safePositions.All(safePosition =>
             player.GlobalPosition.DistanceTo(safePosition) > safeRadius));
         return true;

@@ -38,7 +38,8 @@ public sealed class GlacialGazeHazard : IHazard
             return false;
         }
 
-        field.Effects.ShowExplosion(_origin, field.Layout.Bounds.Size.X / 2f, ElementPalette.FromColor(HazardField.SafeColor));
+        field.Effects.ShowExplosion(
+            _origin, field.Layout.Bounds.Size.X / 2f, ElementPalette.FromColor(HazardField.SafeColor), true);
         field.HitPlayers(_damage, 0f, player => !_shelteredCells.Contains(ZoneLayout.ToCell(player.GlobalPosition)));
         return true;
     }

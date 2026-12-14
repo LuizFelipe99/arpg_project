@@ -52,9 +52,12 @@ public sealed class SpellToolkit(
     public void Explode(Vector2 position, float radius, SkillCast cast, HitPower power)
     {
         var palette = GetPalette(cast);
-        effects.ShowExplosion(position, radius, palette);
-        effects.EmitBurst(position, palette.Main, 16, radius * 4f);
-        effects.EmitBurst(position, palette.Edge, 10, radius * 3f);
+        if (effects.ShowExplosion(position, radius, palette))
+        {
+            effects.EmitBurst(position, palette.Main, 16, radius * 4f);
+            effects.EmitBurst(position, palette.Edge, 10, radius * 3f);
+        }
+
         StrikeWithin(position, radius, cast, power);
     }
 
