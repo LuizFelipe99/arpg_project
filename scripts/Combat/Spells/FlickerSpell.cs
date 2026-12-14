@@ -1,4 +1,5 @@
 using ArpgBase.Enemies;
+using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
 
@@ -16,7 +17,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
     public void Cast(SkillCast cast)
     {
         var struckEnemies = new HashSet<Enemy>();
-        if (FindTarget(cast.Caster.GlobalPosition, cast.AimPosition, struckEnemies) is not { } target)
+        if (FindTarget(cast.Caster, cast.AimPosition, struckEnemies) is not { } target)
         {
             landingSpell.Cast(cast);
             return;
@@ -40,7 +41,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
     private void FlickerAgain(SkillCast cast, HashSet<Enemy> struckEnemies)
     {
         var casterPosition = cast.Caster.GlobalPosition;
-        if (!cast.Caster.IsAlive || FindTarget(casterPosition, casterPosition, struckEnemies) is not { } target)
+        if (!cast.Caster.IsAlive || FindTarget(cast.Caster, casterPosition, struckEnemies) is not { } target)
         {
             return;
         }
@@ -64,11 +65,12 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
         landingSpell.Cast(cast);
     }
 
-    private Enemy? FindTarget(Vector2 casterPosition, Vector2 searchCenter, HashSet<Enemy> struckEnemies)
+    private Enemy? FindTarget(Player caster, Vector2 searchCenter, HashSet<Enemy> struckEnemies)
     {
         return toolkit.FindNearest(searchCenter, SearchRadius)
             .FirstOrDefault(enemy => enemy.IsAlive
                 && !struckEnemies.Contains(enemy)
-                && enemy.GlobalPosition.DistanceTo(casterPosition) <= FlickerRange);
+                && enemy.GlobalPosition.DistanceTo(caster.GlobalPosition) <= FlickerRange
+                && caster.Camera.CanSee(enemy.GlobalPosition));
     }
 }
