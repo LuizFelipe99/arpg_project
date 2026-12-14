@@ -76,3 +76,14 @@ Ajustes pequenos pedidos na conversa não precisam de issue.
 2. Importação sem erros, com o executável do Godot .NET: `godot --headless --path . --import`.
 3. Teste do que mudou. Diga com clareza o que não foi possível testar.
 4. Revise o `git diff` e atualize o `README.md` se o comportamento mudou.
+
+## Sessões na nuvem
+
+Nas sessões do Claude Code na nuvem (claude.ai/code, app do celular ou `claude --cloud`), o trabalho roda em Ubuntu e ninguém está olhando a conversa.
+
+- O hook `SessionStart` roda `.claude/cloud-setup.sh`, que instala o .NET SDK 10 e o Godot 4.7.2 .NET quando faltam. No Windows ele não faz nada. Se `dotnet` ou `godot` faltar, rode `bash .claude/cloud-setup.sh` de novo.
+- Não pare para perguntar. Decida pelo que a issue e este arquivo pedem, e escreva as dúvidas e decisões na descrição do Pull Request. Se a tarefa depender de uma resposta que só a pessoa pode dar, faça a parte que não depende e explique o resto.
+- Siga o mesmo fluxo: branch a partir da `origin/main`, teste, commit, push e Pull Request. Se não conseguir abrir o Pull Request, deixe a branch enviada e diga no fim que ele pode ser criado pelo botão "Create PR".
+- Jogar, ver a interface e o co-op não dá para testar na nuvem. Liste no Pull Request o que precisa ser testado no jogo.
+- Nos comandos para testar, deixe `CAMINHO_DO_PROJETO` no lugar do caminho, porque a nuvem não sabe a pasta de cada pessoa.
+- A nuvem não tem saves nem o baú de ninguém. Não crie saves de teste dentro do projeto.
