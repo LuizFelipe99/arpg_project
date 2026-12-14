@@ -24,6 +24,7 @@ public partial class WorldMapPanel : PanelContainer
 
     private GameCatalog _catalog = null!;
     private WorldProgress _progress = null!;
+    private Character _character = null!;
 
     public event Action<ZoneDefinition>? DestinationSelected;
     public event Action<DifficultyDefinition>? DifficultySelected;
@@ -34,6 +35,7 @@ public partial class WorldMapPanel : PanelContainer
     {
         _catalog = catalog;
         _progress = character.World;
+        _character = character;
         _mapView.Initialize(character, catalog);
         _mapView.ZoneClicked += SelectZone;
         _closeButton.Pressed += () => Visible = false;
@@ -150,9 +152,19 @@ public partial class WorldMapPanel : PanelContainer
         {
             MapZoneState.Hidden => "Área desconhecida. Ache a saída da área anterior para chegar até aqui.",
             MapZoneState.Current => $"{zone.Name}: você está aqui.",
-            MapZoneState.BossLair => $"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé.",
+            MapZoneState.BossLair => $"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé."
+                + DescribeBossUniques(zone),
             _ => $"{DescribeAvailableZone(zone)} {(IsTravelAllowed ? ZoneTravelHint : ZoneViewOnlyHint)}"
         };
+    }
+
+    private string DescribeBossUniques(ZoneDefinition zone)
+    {
+        var uniqueNames = zone.Enemies
+            .SelectMany(enemy => _catalog.FindBossUniques(enemy.EnemyId))
+            .Select(unique => _character.FoundUniqueIds.Contains(unique.Id) ? unique.Name : "??? (ainda não encontrado)")
+            .ToList();
+        return uniqueNames.Count == 0 ? string.Empty : $" Únicos: {string.Join(", ", uniqueNames)}.";
     }
 
     private string DescribeAvailableZone(ZoneDefinition zone)
@@ -163,6 +175,7 @@ public partial class WorldMapPanel : PanelContainer
         }
 
         var enemyNames = zone.Enemies.Select(enemy => _catalog.GetEnemy(enemy.EnemyId).Name);
-        return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)}).";
+        return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)})."
+            + DescribeBossUniques(zone);
     }
 }

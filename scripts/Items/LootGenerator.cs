@@ -11,7 +11,10 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     {
         var slots = Enum.GetValues<EquipmentSlot>();
         var slot = slots[random.Next(slots.Length)];
-        var classGroups = catalog.Items.Where(item => item.Slot == slot).GroupBy(item => item.ClassId).ToList();
+        var classGroups = catalog.Items
+            .Where(item => item.Slot == slot && !item.IsUnique)
+            .GroupBy(item => item.ClassId)
+            .ToList();
         var candidates = classGroups[random.Next(classGroups.Count)].ToList();
         var definition = candidates[random.Next(candidates.Count)];
         var rarity = random.PickWeighted(

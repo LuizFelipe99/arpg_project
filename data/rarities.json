@@ -59,5 +59,19 @@
     "isSoldInBulk": false,
     "isAlwaysShownOnGround": true,
     "maximumSockets": 3
+  },
+  {
+    "id": "unique",
+    "name": "Único",
+    "colorHex": "3fe0b0",
+    "weight": 0,
+    "affixCount": 3,
+    "powerMultiplier": 1.5,
+    "saleValue": 250,
+    "stockWeight": 0,
+    "isSoldInBulk": false,
+    "isAlwaysShownOnGround": true,
+    "maximumSockets": 2,
+    "isUnique": true
   }
 ]

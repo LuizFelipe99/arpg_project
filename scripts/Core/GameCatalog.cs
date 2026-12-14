@@ -36,6 +36,16 @@ public sealed class GameCatalog
                 new GemDefinition(type, qualityIndex, quality, GemRules.Qualities.Count - 1)))
             .ToList();
         _gemsById = Gems.ToDictionary(gem => gem.Id);
+        var baseItems = LoadTable<ItemDefinition>("items");
+        var baseItemsById = baseItems.ToDictionary(item => item.Id);
+        var uniqueItems = UniqueRules.Items.Select(unique => baseItemsById[unique.BaseItemId] with
+        {
+            Id = unique.Id,
+            Name = unique.Name,
+            ClassId = unique.ClassId,
+            Unique = unique
+        });
+        Items = [.. baseItems, .. uniqueItems];
         _itemsById = Items.ToDictionary(item => item.Id);
         _raritiesById = Rarities.ToDictionary(rarity => rarity.Id);
         _skillsById = Skills.ToDictionary(skill => skill.Id);
@@ -47,7 +57,8 @@ public sealed class GameCatalog
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
-    public IReadOnlyList<ItemDefinition> Items { get; } = LoadTable<ItemDefinition>("items");
+    public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
+    public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");
     public IReadOnlyList<PotionDefinition> Potions { get; } = LoadTable<PotionDefinition>("potions");
@@ -126,6 +137,15 @@ public sealed class GameCatalog
     }
 
     public ItemDefinition GetItem(string itemId) => _itemsById[itemId];
+
+    public ItemDefinition? FindItem(string itemId) => _itemsById.GetValueOrDefault(itemId);
+
+    public RarityDefinition UniqueRarity => Rarities.First(rarity => rarity.IsUnique);
+
+    public IReadOnlyList<ItemDefinition> FindBossUniques(string bossEnemyId)
+    {
+        return Items.Where(item => item.Unique?.BossEnemyId == bossEnemyId).ToList();
+    }
 
     public EssenceDefinition GetEssence(string essenceId) => _essencesById[essenceId];
 

@@ -8,8 +8,9 @@ public sealed class ItemForge(GameCatalog catalog, LootGenerator lootGenerator, 
 
     public RarityDefinition? FindNextRarity(string rarityId)
     {
-        var rarityIndex = catalog.Rarities.ToList().FindIndex(rarity => rarity.Id == rarityId);
-        return catalog.Rarities.ElementAtOrDefault(rarityIndex + 1);
+        var forgeRarities = catalog.Rarities.Where(rarity => !rarity.IsUnique).ToList();
+        var rarityIndex = forgeRarities.FindIndex(rarity => rarity.Id == rarityId);
+        return rarityIndex < 0 ? null : forgeRarities.ElementAtOrDefault(rarityIndex + 1);
     }
 
     public bool HasSameType(ItemInstance firstItem, ItemInstance secondItem)

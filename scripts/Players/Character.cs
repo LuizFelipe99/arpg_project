@@ -22,6 +22,7 @@ public sealed class Character
     private readonly Dictionary<PotionType, int> _potions;
     private readonly HashSet<Guid> _lockedItemIds;
     private readonly List<CharacterBuildSave> _builds;
+    private readonly HashSet<string> _foundUniqueIds;
     private readonly Dictionary<Element, ElementPalette> _palettes = [];
 
     private readonly GameCatalog _catalog;
@@ -46,12 +47,16 @@ public sealed class Character
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
-        Skills = new CharacterSkills(catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus);
+        Skills = new CharacterSkills(
+            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects);
         Skills.Changed += NotifyChange;
         Essences = new CurrencyPouch(save.Essences, essenceId => catalog.FindEssence(essenceId)?.StackLimit);
         Essences.Changed += NotifyChange;
         Gems = new CurrencyPouch(save.Gems ?? [], gemId => catalog.FindGem(gemId) is null ? null : catalog.GemRules.StackLimit);
         Gems.Changed += NotifyChange;
+        BossFragments = new CurrencyPouch(save.BossFragments ?? [], FindFragmentLimit);
+        BossFragments.Changed += NotifyChange;
+        _foundUniqueIds = [.. (save.FoundUniqueIds ?? []).Where(uniqueId => catalog.FindItem(uniqueId)?.IsUnique == true)];
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
         PotionBelt = new PotionBelt(
             catalog.EffectPotions,
@@ -79,6 +84,8 @@ public sealed class Character
     public SkinDefinition Skin { get; private set; }
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
+    public CurrencyPouch BossFragments { get; }
+    public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
     public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
@@ -124,6 +131,8 @@ public sealed class Character
             ActiveWeaponSet = ActiveWeaponSet,
             Essences = new Dictionary<string, int>(Essences.Counts),
             Gems = new Dictionary<string, int>(Gems.Counts),
+            BossFragments = new Dictionary<string, int>(BossFragments.Counts),
+            FoundUniqueIds = [.. _foundUniqueIds],
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
             LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
             Builds = ListBuildsWithActiveSnapshot(),
@@ -213,8 +222,32 @@ public sealed class Character
         }
 
         _inventory.Add(item);
+        RememberUnique(item);
         NotifyChange();
         return true;
+    }
+
+    public IEnumerable<UniqueEffect> FindUniqueEffects(SkillDefinition skill)
+    {
+        return _equipment.Values
+            .Select(item => _catalog.GetItem(item.DefinitionId).Unique?.Effect)
+            .OfType<UniqueEffect>()
+            .Where(effect => effect.SkillId == skill.Id);
+    }
+
+    private void RememberUnique(ItemInstance item)
+    {
+        if (_catalog.GetItem(item.DefinitionId).IsUnique)
+        {
+            _foundUniqueIds.Add(item.DefinitionId);
+        }
+    }
+
+    private int? FindFragmentLimit(string fragmentId)
+    {
+        var isKnownBoss = _catalog.UniqueRules.Items
+            .Any(unique => UniqueRules.CreateFragmentId(unique.BossEnemyId) == fragmentId);
+        return isKnownBoss ? 9999 : null;
     }
 
     public bool IsLocked(ItemInstance item) => _lockedItemIds.Contains(item.Id);
