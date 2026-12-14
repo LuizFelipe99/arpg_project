@@ -313,6 +313,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             StartDash(command);
         }
 
+        var previousPosition = GlobalPosition;
         var slowMultiplier = _slowDuration.IsReady ? 1f : 1f - _slow;
         var targetVelocity = command.MoveDirection * Character.Stats.MoveSpeed * slowMultiplier + _pullVelocity;
         _pullVelocity = Vector2.Zero;
@@ -320,6 +321,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             ? Velocity.Lerp(targetVelocity, Mathf.Min(1f, Acceleration * elapsedSeconds))
             : _dashDirection * DashSpeed;
         MoveAndSlide();
+        Camera.FollowStep(GlobalPosition - previousPosition);
     }
 
     private void Land()
