@@ -19,6 +19,7 @@ public static class GameSettings
     public static bool IsFullscreen => Current.IsFullscreen;
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
+    public static bool ReducesFlashes => Current.ReducesFlashes;
     public static LootFilterRules LootFilter => Current.LootFilter ?? LootFilterRules.ShowEverything;
 
     private static SettingsSave Current =>
@@ -52,6 +53,12 @@ public static class GameSettings
     public static void ChangeManaBar(bool showsManaBar)
     {
         _current = Current with { ShowsManaBar = showsManaBar };
+        Save();
+    }
+
+    public static void ChangeFlashReduction(bool reducesFlashes)
+    {
+        _current = Current with { ReducesFlashes = reducesFlashes };
         Save();
     }
 
@@ -95,5 +102,6 @@ public static class GameSettings
         bool IsFullscreen = false,
         bool ShowsHealthBar = true,
         bool ShowsManaBar = false,
-        LootFilterRules? LootFilter = null);
+        LootFilterRules? LootFilter = null,
+        bool ReducesFlashes = true);
 }

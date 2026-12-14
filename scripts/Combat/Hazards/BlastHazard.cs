@@ -14,7 +14,7 @@ public sealed class BlastHazard(Vector2 position, float radius, float delay, flo
             return false;
         }
 
-        field.Effects.ShowExplosion(position, radius, ElementPalette.FromColor(HazardField.WarningColor));
+        field.Effects.ShowExplosion(position, radius, ElementPalette.FromColor(HazardField.WarningColor), true);
         field.Effects.EmitBurst(position, HazardField.WarningColor.Lightened(0.4f), 18, radius * 4f);
         field.HitPlayers(damage, 0f, player => player.GlobalPosition.DistanceTo(position) <= radius);
         return true;

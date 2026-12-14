@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.Combat;
@@ -6,6 +7,9 @@ namespace ArpgBase.Combat;
 public partial class CombatEffects : Node2D
 {
     private const int MaximumParticles = 700;
+    private const int ReducedMaximumParticles = 350;
+    private const float FillOpacity = 0.5f;
+    private const float ReducedFillOpacity = 0.3f;
     private const float ParticleDrag = 4f;
     private const float TextRiseSpeed = 46f;
     private const float ExplosionSeconds = 0.32f;
@@ -25,10 +29,15 @@ public partial class CombatEffects : Node2D
     private readonly List<Cone> _cones = [];
     private readonly List<Bolt> _bolts = [];
     private readonly RandomNumberGenerator _random = new();
+    private readonly FlashLimiter _flashLimiter = new();
+
+    private int ActiveFlashCount => _explosions.Count + _cones.Count;
 
     public void EmitBurst(Vector2 position, Color color, int particleCount, float speed)
     {
-        var allowedCount = Math.Min(particleCount, MaximumParticles - _particles.Count);
+        var requestedCount = GameSettings.ReducesFlashes ? (particleCount + 1) / 2 : particleCount;
+        var particleLimit = GameSettings.ReducesFlashes ? ReducedMaximumParticles : MaximumParticles;
+        var allowedCount = Math.Min(requestedCount, particleLimit - _particles.Count);
         for (var particleIndex = 0; particleIndex < allowedCount; particleIndex++)
         {
             var direction = Vector2.FromAngle(_random.RandfRange(0f, Mathf.Tau));
@@ -50,23 +59,44 @@ public partial class CombatEffects : Node2D
         _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, lifetime, lifetime));
     }
 
-    public void ShowExplosion(Vector2 position, float radius, ElementPalette palette)
+    public bool ShowExplosion(Vector2 position, float radius, ElementPalette palette, bool isWarning = false)
     {
-        _explosions.Add(new Explosion(position, radius, palette, ExplosionSeconds));
+        var intensity = isWarning ? 1f : _flashLimiter.Admit(position, radius, ActiveFlashCount);
+        if (intensity <= 0f)
+        {
+            return false;
+        }
+
+        _explosions.Add(new Explosion(position, radius, palette, ExplosionSeconds, intensity));
+        return true;
     }
 
     public void ShowCone(ConeShape shape, ElementPalette palette)
     {
-        _cones.Add(new Cone(shape, palette, ConeSeconds));
+        var intensity = _flashLimiter.Admit(shape.Origin, shape.Range, ActiveFlashCount);
+        if (intensity <= 0f)
+        {
+            return;
+        }
+
+        _cones.Add(new Cone(shape, palette, ConeSeconds, Intensity: intensity));
+        var particleCount = Mathf.CeilToInt(10 * intensity);
         for (var burstIndex = 1; burstIndex <= 3; burstIndex++)
         {
-            EmitBurst(shape.Origin + shape.Direction * shape.Range * burstIndex / 3.5f, palette.Main, 10, 300f);
+            var burstPosition = shape.Origin + shape.Direction * shape.Range * burstIndex / 3.5f;
+            EmitBurst(burstPosition, palette.Main, particleCount, 300f);
         }
     }
 
     public void ShowSlash(ConeShape shape, ElementPalette palette)
     {
-        _cones.Add(new Cone(shape, palette, ConeSeconds, true));
+        var intensity = _flashLimiter.Admit(shape.Origin, shape.Range, ActiveFlashCount);
+        if (intensity <= 0f)
+        {
+            return;
+        }
+
+        _cones.Add(new Cone(shape, palette, ConeSeconds, true, intensity));
     }
 
     public void ShowTrail(Vector2 origin, Vector2 destination, ElementPalette palette)
@@ -131,12 +161,18 @@ public partial class CombatEffects : Node2D
         foreach (var explosion in _explosions)
         {
             var remainingRatio = explosion.RemainingSeconds / ExplosionSeconds;
+            var fade = remainingRatio * explosion.Intensity;
             var currentRadius = explosion.Radius * (1f - remainingRatio * remainingRatio * 0.6f);
-            DrawCircle(explosion.Position, currentRadius, new Color(explosion.Palette.Edge, 0.5f * remainingRatio));
+            if (explosion.Intensity >= 1f)
+            {
+                var fillOpacity = GameSettings.ReducesFlashes ? ReducedFillOpacity : FillOpacity;
+                DrawCircle(explosion.Position, currentRadius, new Color(explosion.Palette.Edge, fillOpacity * fade));
+            }
+
             DrawArc(explosion.Position, currentRadius, 0f, Mathf.Tau, 48,
-                new Color(explosion.Palette.Main, remainingRatio), 6f);
+                new Color(explosion.Palette.Main, fade), 6f);
             DrawArc(explosion.Position, currentRadius * 0.8f, 0f, Mathf.Tau, 48,
-                new Color(explosion.Palette.Core, 0.5f * remainingRatio), 2f);
+                new Color(explosion.Palette.Core, 0.5f * fade), 2f);
         }
     }
 
@@ -150,14 +186,15 @@ public partial class CombatEffects : Node2D
         foreach (var cone in _cones.Where(cone => !cone.IsSlash))
         {
             var remainingRatio = cone.RemainingSeconds / ConeSeconds;
+            var fade = remainingRatio * cone.Intensity;
             var range = cone.Shape.Range * (1f - remainingRatio * remainingRatio * 0.7f);
-            DrawColoredPolygon(CreateConeOutline(cone.Shape, range, 1f), new Color(cone.Palette.Edge, 0.7f * remainingRatio));
+            DrawColoredPolygon(CreateConeOutline(cone.Shape, range, 1f), new Color(cone.Palette.Edge, 0.7f * fade));
             DrawColoredPolygon(
                 CreateConeOutline(cone.Shape, range * 0.75f, 0.6f),
-                new Color(cone.Palette.Main, 0.75f * remainingRatio));
+                new Color(cone.Palette.Main, 0.75f * fade));
             DrawColoredPolygon(
                 CreateConeOutline(cone.Shape, range * 0.45f, 0.35f),
-                new Color(cone.Palette.Core, 0.7f * remainingRatio));
+                new Color(cone.Palette.Core, 0.7f * fade));
         }
     }
 
@@ -165,9 +202,10 @@ public partial class CombatEffects : Node2D
     {
         var sweepRatio = Mathf.Min(1f, (1f - remainingRatio) * 2.2f);
         var palette = slash.Palette;
-        DrawCrescent(slash.Shape, sweepRatio, 1f, new Color(palette.Edge, 0.6f * remainingRatio));
-        DrawCrescent(slash.Shape, sweepRatio, 0.65f, new Color(palette.Main, 0.85f * remainingRatio));
-        DrawCrescent(slash.Shape, sweepRatio, 0.25f, new Color(palette.Core, remainingRatio));
+        var fade = remainingRatio * slash.Intensity;
+        DrawCrescent(slash.Shape, sweepRatio, 1f, new Color(palette.Edge, 0.6f * fade));
+        DrawCrescent(slash.Shape, sweepRatio, 0.65f, new Color(palette.Main, 0.85f * fade));
+        DrawCrescent(slash.Shape, sweepRatio, 0.25f, new Color(palette.Core, fade));
     }
 
     private void DrawCrescent(ConeShape shape, float sweepRatio, float thicknessRatio, Color color)
@@ -316,7 +354,12 @@ public partial class CombatEffects : Node2D
         _bolts.RemoveAll(bolt => bolt.RemainingSeconds <= 0f);
     }
 
-    private readonly record struct Cone(ConeShape Shape, ElementPalette Palette, float RemainingSeconds, bool IsSlash = false);
+    private readonly record struct Cone(
+        ConeShape Shape,
+        ElementPalette Palette,
+        float RemainingSeconds,
+        bool IsSlash = false,
+        float Intensity = 1f);
 
     private readonly record struct Bolt(
         Vector2[] Points,
@@ -328,7 +371,8 @@ public partial class CombatEffects : Node2D
         Vector2 Position,
         float Radius,
         ElementPalette Palette,
-        float RemainingSeconds);
+        float RemainingSeconds,
+        float Intensity);
 
     private readonly record struct Particle(
         Vector2 Position,

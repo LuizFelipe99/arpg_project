@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Core;
 using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
@@ -10,6 +11,7 @@ public partial class Enemy : CharacterBody2D
     private const float DamageGrowthPerLevel = 0.13f;
     private const float ExperienceGrowthPerLevel = 0.15f;
     private const float EliteHealthMultiplier = 5f;
+    private const float ReducedHitTintRatio = 0.4f;
     private const float EliteDamageMultiplier = 1.6f;
     private const float EliteExperienceMultiplier = 6f;
     private const float EliteScaleMultiplier = 1.45f;
@@ -94,6 +96,11 @@ public partial class Enemy : CharacterBody2D
     protected virtual float HealthMultiplier => Difficulty.HealthMultiplier;
     protected virtual bool ShowsHealthBar => true;
     protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
+
+    private Color GetHitTint()
+    {
+        return GameSettings.ReducesFlashes ? Colors.White.Lerp(HitTint, ReducedHitTintRatio) : HitTint;
+    }
 
     public void ScaleHealthForGroup(float multiplier)
     {
@@ -349,7 +356,7 @@ public partial class Enemy : CharacterBody2D
         _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
         var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
         _body.Position = _bodyRestPosition + Vector2.Up * Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight;
-        _body.Modulate = _flashTimeLeft > 0f ? HitTint : _baseTint * GetStatusTint();
+        _body.Modulate = _flashTimeLeft > 0f ? GetHitTint() : _baseTint * GetStatusTint();
         _body.FlipH = facesLeft;
         _animator?.UpdateMovement(Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }
