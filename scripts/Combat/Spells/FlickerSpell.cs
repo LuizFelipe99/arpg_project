@@ -9,7 +9,9 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
     private const float SearchRadius = 260f;
     private const float FlickerRange = 480f;
     private const float ArrivalDistance = 26f;
-    private const float ChainInterval = 0.16f;
+    private const float JumpInterval = 0.07f;
+    private const int BurstParticleCount = 10;
+    private const float BurstSpeed = 220f;
 
     public void Cast(SkillCast cast)
     {
@@ -20,13 +22,19 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
             return;
         }
 
+        var extraJumps = cast.Profile.Transformation == SkillTransformation.ChainingTargets
+            ? cast.Profile.TransformationCount
+            : 0;
+        var palette = SpellToolkit.GetPalette(cast);
+        toolkit.Effects.EmitBurst(cast.Caster.GlobalPosition, palette.Main, BurstParticleCount, BurstSpeed);
+        cast.Caster.Vanish(JumpInterval * (extraJumps + 1));
         StrikeFrom(target, cast, struckEnemies);
-        if (cast.Profile.Transformation != SkillTransformation.ChainingTargets)
+        if (extraJumps == 0)
         {
             return;
         }
 
-        toolkit.Repeat(cast.Profile.TransformationCount, ChainInterval, () => FlickerAgain(cast, struckEnemies));
+        toolkit.Repeat(extraJumps, JumpInterval, () => FlickerAgain(cast, struckEnemies));
     }
 
     private void FlickerAgain(SkillCast cast, HashSet<Enemy> struckEnemies)
@@ -43,13 +51,16 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
     private void StrikeFrom(Enemy target, SkillCast cast, HashSet<Enemy> struckEnemies)
     {
         struckEnemies.Add(target);
+        var palette = SpellToolkit.GetPalette(cast);
         var targetPosition = target.GlobalPosition;
         var casterPosition = cast.Caster.GlobalPosition;
         var side = casterPosition.IsEqualApprox(targetPosition)
             ? Vector2.Left
             : targetPosition.DirectionTo(casterPosition);
-        cast.Caster.Blink(targetPosition + side * ArrivalDistance);
-        toolkit.Effects.EmitBurst(casterPosition, SpellToolkit.GetPalette(cast).Main, 12, 260f);
+        var arrival = targetPosition + side * ArrivalDistance;
+        toolkit.Effects.ShowBolt(casterPosition, arrival, palette);
+        cast.Caster.Blink(arrival);
+        toolkit.Effects.EmitBurst(arrival, palette.Main, BurstParticleCount, BurstSpeed);
         landingSpell.Cast(cast);
     }
 

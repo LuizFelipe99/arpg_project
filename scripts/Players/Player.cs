@@ -17,7 +17,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float SlowSeconds = 1.3f;
     private const float MessageInterval = 0.8f;
     private const float MinimumLeapSeconds = 0.15f;
-    private const float BlinkImmunitySeconds = 0.12f;
+    private const float ReappearImmunitySeconds = 0.25f;
     private const float Acceleration = 14f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
@@ -45,6 +45,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private float _wardFraction;
     private Vector2 _leapVelocity;
     private Action? _land;
+    private bool _isVanished;
     private float _aimAngle;
     private int _attackCount;
 
@@ -203,15 +204,35 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _damageImmunity.Start(leapSeconds);
     }
 
+    public void Vanish(float seconds)
+    {
+        _isVanished = true;
+        Visible = false;
+        Velocity = Vector2.Zero;
+        _walkOrder.Cancel();
+        _leapVelocity = Vector2.Zero;
+        _leapDuration.Start(seconds);
+        _damageImmunity.Start(seconds + ReappearImmunitySeconds);
+    }
+
     public void Blink(Vector2 position)
     {
         var displacement = position - GlobalPosition;
         GlobalPosition = position;
-        Velocity = Vector2.Zero;
-        _walkOrder.Cancel();
         ResetPhysicsInterpolation();
-        _damageImmunity.Start(BlinkImmunitySeconds);
-        Camera.GlideAfter(displacement);
+        Camera.Hold(displacement);
+    }
+
+    private void Reappear()
+    {
+        if (!_isVanished)
+        {
+            return;
+        }
+
+        _isVanished = false;
+        Visible = !IsEcho;
+        Camera.Release();
     }
 
     public void WalkTo(Node2D target, float reachDistance, Action reached)
@@ -240,6 +261,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _land = null;
         _leapDuration.Start(0f);
         ResetPhysicsInterpolation();
+        Reappear();
+        Camera.Recenter();
         if (IsAlive)
         {
             return;
@@ -304,6 +327,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var land = _land;
         _land = null;
         land?.Invoke();
+        Reappear();
     }
 
     private void StartDash(PlayerCommand command)
