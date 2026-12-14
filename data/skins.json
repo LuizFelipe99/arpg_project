@@ -90,5 +90,51 @@
       }
     },
     "classId": "viking"
+  },
+  {
+    "id": "duelist_blade",
+    "name": "Lâmina Errante",
+    "bodyTexturePath": "res://assets/skins/viking_raider/body.png",
+    "bodyScale": 0.31,
+    "bodyHeight": 38,
+    "idleFrameCount": 8,
+    "idleFramesPerSecond": 6,
+    "walkFrameCount": 8,
+    "walkFramesPerSecond": 13,
+    "bobHeight": 0,
+    "handHeight": 24,
+    "weaponFolder": "res://assets/skins/viking_weapons",
+    "weaponScale": 0.46,
+    "brightness": 0.85,
+    "isSmooth": true,
+    "skillFolder": null,
+    "elementColors": {},
+    "classId": "duelist"
+  },
+  {
+    "id": "duelist_shadow",
+    "name": "Sombra Gélida",
+    "bodyTexturePath": "res://assets/skins/viking_frost/body.png",
+    "bodyScale": 0.31,
+    "bodyHeight": 38,
+    "idleFrameCount": 8,
+    "idleFramesPerSecond": 6,
+    "walkFrameCount": 8,
+    "walkFramesPerSecond": 13,
+    "bobHeight": 0,
+    "handHeight": 24,
+    "weaponFolder": "res://assets/skins/viking_weapons",
+    "weaponScale": 0.46,
+    "brightness": 0.85,
+    "isSmooth": true,
+    "skillFolder": null,
+    "elementColors": {
+      "Physical": {
+        "edgeColorHex": "1c4a78",
+        "colorHex": "9fdcff",
+        "coreColorHex": "ffffff"
+      }
+    },
+    "classId": "duelist"
   }
 ]
