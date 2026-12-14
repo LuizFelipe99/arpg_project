@@ -358,5 +358,35 @@
     "element": "Physical",
     "isTwoHanded": true,
     "classId": "viking"
+  },
+  {
+    "id": "duelist_rapier",
+    "name": "Rapieira",
+    "slot": "Weapon",
+    "iconPath": "res://assets/items/sword_north.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": false,
+    "classId": "duelist"
+  },
+  {
+    "id": "duelist_saber",
+    "name": "Sabre",
+    "slot": "Weapon",
+    "iconPath": "res://assets/items/sword_north.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": true,
+    "classId": "duelist"
   }
 ]

@@ -202,6 +202,110 @@
         ],
         "description": "Julgamento Ancestral salta de inimigo em inimigo e causa 15% mais dano."
       }
+    },
+    {
+      "id": "unique_ignaroth_saber",
+      "name": "Sabre da Brasa Eterna",
+      "bossEnemyId": "ember_devourer",
+      "classId": "duelist",
+      "baseItemId": "duelist_saber",
+      "effect": {
+        "skillId": "flicker_strike",
+        "transformation": "RadialShards",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 8
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.5
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.12
+          }
+        ],
+        "description": "Golpe Cintilante lança lâminas em todas as direções e causa 12% mais dano."
+      }
+    },
+    {
+      "id": "unique_morvanna_rapier",
+      "name": "Rapieira da Maré Viva",
+      "bossEnemyId": "tide_mother",
+      "classId": "duelist",
+      "baseItemId": "duelist_rapier",
+      "effect": {
+        "skillId": "throwing_knife",
+        "transformation": "Ricochet",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 4
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 1
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.12
+          }
+        ],
+        "description": "Adaga Arremessada ricocheteia entre os inimigos e causa 12% mais dano."
+      }
+    },
+    {
+      "id": "unique_eiravel_hood",
+      "name": "Capuz da Rainha Gélida",
+      "bossEnemyId": "winter_queen",
+      "classId": "duelist",
+      "baseItemId": "iron_helmet",
+      "effect": {
+        "skillId": "steel_whirl",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.5
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.1
+          }
+        ],
+        "description": "Redemoinho de Aço gira duas vezes e causa 10% mais dano."
+      }
+    },
+    {
+      "id": "unique_vulkhar_blade",
+      "name": "Lâmina de Vulkhar",
+      "bossEnemyId": "forge_heart",
+      "classId": "duelist",
+      "baseItemId": "duelist_saber",
+      "effect": {
+        "skillId": "thousand_cuts",
+        "transformation": "ChainingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Mil Cortes salta de inimigo em inimigo e causa 15% mais dano."
+      }
     }
   ]
 }

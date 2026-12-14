@@ -64,5 +64,36 @@
     "attackRange": 112,
     "startingItemId": "iron_axe",
     "titleSkinId": "viking_raider"
+  },
+  {
+    "id": "duelist",
+    "name": "Duelista",
+    "description": "Luta corpo a corpo com espada leve. Salta entre os inimigos e vive de golpes críticos.",
+    "primaryAttribute": "Dexterity",
+    "damagePerPrimaryPoint": 0.005,
+    "startingAttributes": {
+      "Strength": 7,
+      "Dexterity": 12,
+      "Intelligence": 4,
+      "Energy": 9,
+      "Vitality": 10
+    },
+    "baseDamage": 12,
+    "damagePerLevel": 2.4,
+    "attacksPerSecond": 2.6,
+    "speedStat": "AttackSpeed",
+    "criticalChance": 0.07,
+    "criticalDamage": 2.05,
+    "baseHealth": 85,
+    "healthPerLevel": 14,
+    "baseMana": 30,
+    "manaPerLevel": 5.5,
+    "manaRegeneration": 3,
+    "moveSpeed": 275,
+    "projectileCount": 1,
+    "defaultElement": "Physical",
+    "attackRange": 100,
+    "startingItemId": "duelist_rapier",
+    "titleSkinId": "duelist_blade"
   }
 ]

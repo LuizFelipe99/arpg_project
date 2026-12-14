@@ -17,6 +17,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float SlowSeconds = 1.3f;
     private const float MessageInterval = 0.8f;
     private const float MinimumLeapSeconds = 0.15f;
+    private const float BlinkImmunitySeconds = 0.12f;
     private const float Acceleration = 14f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
@@ -200,6 +201,15 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _land = land;
         _leapDuration.Start(leapSeconds);
         _damageImmunity.Start(leapSeconds);
+    }
+
+    public void Blink(Vector2 position)
+    {
+        GlobalPosition = position;
+        Velocity = Vector2.Zero;
+        _walkOrder.Cancel();
+        ResetPhysicsInterpolation();
+        _damageImmunity.Start(BlinkImmunitySeconds);
     }
 
     public void WalkTo(Node2D target, float reachDistance, Action reached)
