@@ -11,8 +11,6 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
     private const float FlickerRange = 480f;
     private const float ArrivalDistance = 26f;
     private const float JumpInterval = 0.07f;
-    private const int BurstParticleCount = 10;
-    private const float BurstSpeed = 220f;
 
     public void Cast(SkillCast cast)
     {
@@ -23,46 +21,60 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ISpell landingSpell) : IS
             return;
         }
 
-        var extraJumps = cast.Profile.Transformation == SkillTransformation.ChainingTargets
-            ? cast.Profile.TransformationCount
-            : 0;
-        var palette = SpellToolkit.GetPalette(cast);
-        toolkit.Effects.EmitBurst(cast.Caster.GlobalPosition, palette.Main, BurstParticleCount, BurstSpeed);
-        cast.Caster.Vanish(JumpInterval * (extraJumps + 1));
-        StrikeFrom(target, cast, struckEnemies);
-        if (extraJumps == 0)
+        if (cast.Profile.Transformation != SkillTransformation.ChainingTargets)
         {
+            cast.Caster.Vanish(JumpInterval);
+            FlickerTo(target, cast, struckEnemies);
+            landingSpell.Cast(cast with { Origin = cast.Caster.GlobalPosition });
             return;
         }
 
+        var extraJumps = cast.Profile.TransformationCount;
+        var sequenceSeconds = JumpInterval * (extraJumps + 1);
+        cast.Caster.Vanish(sequenceSeconds);
+        StrikeQuietly(target, cast, struckEnemies);
         toolkit.Repeat(extraJumps, JumpInterval, () => FlickerAgain(cast, struckEnemies));
+        toolkit.Repeat(1, sequenceSeconds, () => ShowFinish(cast));
     }
 
     private void FlickerAgain(SkillCast cast, HashSet<Enemy> struckEnemies)
     {
-        var casterPosition = cast.Caster.GlobalPosition;
-        if (!cast.Caster.IsAlive || FindTarget(cast.Caster, casterPosition, struckEnemies) is not { } target)
+        if (!cast.Caster.IsAlive
+            || FindTarget(cast.Caster, cast.Caster.GlobalPosition, struckEnemies) is not { } target)
         {
             return;
         }
 
-        StrikeFrom(target, cast, struckEnemies);
+        StrikeQuietly(target, cast, struckEnemies);
     }
 
-    private void StrikeFrom(Enemy target, SkillCast cast, HashSet<Enemy> struckEnemies)
+    private void StrikeQuietly(Enemy target, SkillCast cast, HashSet<Enemy> struckEnemies)
+    {
+        FlickerTo(target, cast, struckEnemies);
+        toolkit.StrikeWithin(cast.Caster.GlobalPosition, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+    }
+
+    private void FlickerTo(Enemy target, SkillCast cast, HashSet<Enemy> struckEnemies)
     {
         struckEnemies.Add(target);
-        var palette = SpellToolkit.GetPalette(cast);
         var targetPosition = target.GlobalPosition;
         var casterPosition = cast.Caster.GlobalPosition;
         var side = casterPosition.IsEqualApprox(targetPosition)
             ? Vector2.Left
             : targetPosition.DirectionTo(casterPosition);
         var arrival = targetPosition + side * ArrivalDistance;
-        toolkit.Effects.ShowBolt(casterPosition, arrival, palette);
+        toolkit.Effects.ShowTrail(casterPosition, arrival, SpellToolkit.GetPalette(cast));
         cast.Caster.Blink(arrival);
-        toolkit.Effects.EmitBurst(arrival, palette.Main, BurstParticleCount, BurstSpeed);
-        landingSpell.Cast(cast);
+    }
+
+    private void ShowFinish(SkillCast cast)
+    {
+        if (!cast.Caster.IsAlive)
+        {
+            return;
+        }
+
+        toolkit.Effects.ShowExplosion(cast.Caster.GlobalPosition, cast.Profile.Radius, SpellToolkit.GetPalette(cast));
     }
 
     private Enemy? FindTarget(Player caster, Vector2 searchCenter, HashSet<Enemy> struckEnemies)
