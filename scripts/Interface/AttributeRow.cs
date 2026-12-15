@@ -6,8 +6,6 @@ namespace ArpgBase.Interface;
 public partial class AttributeRow : HBoxContainer
 {
     private const int FastInvestmentPoints = 5;
-    private const int NameFontSize = 15;
-    private const int ValueFontSize = 16;
 
     private static readonly Color PrimaryColor = new(0.94f, 0.81f, 0.53f);
     private static readonly Color ImprovedColor = new(0.5f, 0.85f, 0.55f);
@@ -23,26 +21,18 @@ public partial class AttributeRow : HBoxContainer
     {
         _attribute = attribute;
         MouseFilter = MouseFilterEnum.Pass;
-        AddThemeConstantOverride("separation", 12);
         _investButton.Text = "+";
-        _investButton.CustomMinimumSize = new Vector2(34f, 32f);
+        _investButton.CustomMinimumSize = new Vector2(30f, 28f);
         _investButton.FocusMode = FocusModeEnum.None;
         _investButton.MouseFilter = MouseFilterEnum.Pass;
         _investButton.Pressed += RequestInvestment;
-        var nameLabel = new Label
+        AddChild(_investButton);
+        AddChild(new Label
         {
             Text = isPrimary ? $"{attribute.Name} ★" : attribute.Name,
             Modulate = isPrimary ? PrimaryColor : Colors.White,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        nameLabel.AddThemeFontSizeOverride("font_size", NameFontSize);
-        _valueLabel.CustomMinimumSize = new Vector2(52f, 0f);
-        _valueLabel.HorizontalAlignment = HorizontalAlignment.Right;
-        _valueLabel.VerticalAlignment = VerticalAlignment.Center;
-        _valueLabel.AddThemeFontSizeOverride("font_size", ValueFontSize);
-        AddChild(_investButton);
-        AddChild(nameLabel);
+            SizeFlagsHorizontal = SizeFlags.ExpandFill
+        });
         AddChild(_valueLabel);
     }
 

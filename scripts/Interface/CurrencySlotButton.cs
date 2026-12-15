@@ -15,8 +15,8 @@ public partial class CurrencySlotButton : Button
     private Texture2D _icon = null!;
     private int _count;
 
-    public event Action<CurrencyDisplay, bool>? PrimaryClicked;
-    public event Action<CurrencyDisplay>? SecondaryClicked;
+    public event Action<CurrencyDisplay, bool>? WithdrawRequested;
+    public event Action<CurrencyDisplay>? AmountRequested;
 
     public CurrencyDisplay Currency { get; private set; } = null!;
 
@@ -30,12 +30,11 @@ public partial class CurrencySlotButton : Button
         GuiInput += HandleGuiInput;
     }
 
-    public void Display(int count, string actionHint)
+    public void Display(int count)
     {
         _count = count;
-        TooltipText = actionHint.Length == 0
-            ? $"{Currency.Name}  ×{count:N0}\n{Currency.Description}"
-            : $"{Currency.Name}  ×{count:N0}\n{Currency.Description}\n\n{actionHint}";
+        TooltipText = $"{Currency.Name}  ×{count:N0}\n{Currency.Description}\n\n"
+            + "Clique: tirar 1   •   Shift + clique: tirar tudo\nBotão direito: escolher a quantidade";
         QueueRedraw();
     }
 
@@ -71,10 +70,10 @@ public partial class CurrencySlotButton : Button
         switch (mouseButton.ButtonIndex)
         {
             case MouseButton.Left:
-                PrimaryClicked?.Invoke(Currency, mouseButton.ShiftPressed);
+                WithdrawRequested?.Invoke(Currency, mouseButton.ShiftPressed);
                 return;
             case MouseButton.Right:
-                SecondaryClicked?.Invoke(Currency);
+                AmountRequested?.Invoke(Currency);
                 return;
         }
     }

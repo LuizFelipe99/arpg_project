@@ -6,7 +6,7 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
+public partial class GemPanel : PanelContainer, IItemReceiver
 {
     private const int UpgradeRequiredCount = 3;
     private const int GemColumnCount = 8;
@@ -38,7 +38,6 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 
     public bool IsReceiving => Visible;
     public string InventoryHint => "Clique: escolher o item para engastar";
-    public string CurrencyHint => "Clique: escolher esta gema";
 
     public void Initialize(
         Character character,
@@ -70,16 +69,6 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         _statusLabel.Text = string.Empty;
         Refresh();
         ReservationsChanged?.Invoke();
-    }
-
-    public void ReceiveCurrency(string currencyId, bool isMovingAll)
-    {
-        if (_catalog.FindGem(currencyId) is not { } gem || gem == _selectedGem)
-        {
-            return;
-        }
-
-        SelectGem(gem);
     }
 
     private void BuildContent(PanelTabs tabs)

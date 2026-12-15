@@ -12,9 +12,8 @@ public partial class CurrencyStashView : VBoxContainer
     private const int WideGroupColumns = 8;
     private const string FailureStatus = "Não foi possível salvar o baú. Nada mudou.";
     private const string FullStatus = "Você já carrega o máximo desta moeda.";
-    private const string WithdrawHint = "Clique: tirar 1   •   Shift + clique: tirar tudo\nBotão direito: escolher a quantidade";
     private const string UsageText = "Clique: tirar 1   •   Shift + clique: tirar tudo   •   Botão direito: quantidade\n"
-        + "Para guardar, clique nas essências ou nas gemas da mochila.\n"
+        + "Para guardar, clique nas essências ou nas gemas do inventário.\n"
         + "Só você vê. Vale para todos os seus personagens.";
 
     private static readonly Color GroupTitleColor = new(0.93f, 0.72f, 0.28f);
@@ -62,11 +61,33 @@ public partial class CurrencyStashView : VBoxContainer
         ShowResult(_currencyStash.Deposit(_character, currencyId, isMovingAll ? carriedCount : 1));
     }
 
+    public void DepositAllGems()
+    {
+        var carriedGems = _character.Gems.Counts.ToList();
+        if (carriedGems.Count == 0)
+        {
+            _statusLabel.Text = "Você não tem gemas.";
+            return;
+        }
+
+        foreach (var (gemId, count) in carriedGems)
+        {
+            var result = _currencyStash.Deposit(_character, gemId, count);
+            if (result != StashTransferResult.Completed)
+            {
+                ShowResult(result);
+                return;
+            }
+        }
+
+        _statusLabel.Text = "Gemas guardadas.";
+    }
+
     public void Refresh()
     {
         foreach (var slotButton in _slotButtons)
         {
-            slotButton.Display(_currencyStash.Count(slotButton.Currency.Id), WithdrawHint);
+            slotButton.Display(_currencyStash.Count(slotButton.Currency.Id));
         }
     }
 
@@ -130,8 +151,9 @@ public partial class CurrencyStashView : VBoxContainer
         return slot.Kind switch
         {
             CurrencyKind.Essence when catalog.FindEssence(slot.CurrencyId) is { } essence =>
-                CurrencyDisplay.FromEssence(essence),
-            CurrencyKind.Gem when catalog.FindGem(slot.CurrencyId) is { } gem => CurrencyDisplay.FromGem(gem),
+                new CurrencyDisplay(essence.Id, essence.Name, essence.Description, essence.IconPath),
+            CurrencyKind.Gem when catalog.FindGem(slot.CurrencyId) is { } gem =>
+                new CurrencyDisplay(gem.Id, gem.Name, StatFormatter.GetLabel(gem.Type.Stat), gem.IconPath),
             _ => null
         };
     }
@@ -140,8 +162,8 @@ public partial class CurrencyStashView : VBoxContainer
     {
         var slotButton = new CurrencySlotButton();
         slotButton.Initialize(currency, cellSize);
-        slotButton.PrimaryClicked += WithdrawFromClick;
-        slotButton.SecondaryClicked += requestedCurrency =>
+        slotButton.WithdrawRequested += WithdrawFromClick;
+        slotButton.AmountRequested += requestedCurrency =>
             _amountPrompt.Open(requestedCurrency, _currencyStash.Count(requestedCurrency.Id));
         _slotButtons.Add(slotButton);
         return slotButton;
