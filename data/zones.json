@@ -381,7 +381,7 @@
     "act": 3,
     "kind": "Town",
     "level": 1,
-    "tileTexturePath": "res://assets/tiles/snowtown.png",
+    "tileTexturePath": "res://assets/tiles/frost_village.png",
     "ambientColor": "98a4c4",
     "lightColor": "ffb870",
     "nextZoneId": "act3_map1",
@@ -398,7 +398,8 @@
     "mapPosition": {
       "x": 0.6117,
       "y": 0.7333
-    }
+    },
+    "sceneryId": "frost_village"
   },
   {
     "id": "act3_map1",
@@ -406,7 +407,7 @@
     "act": 3,
     "kind": "Hunt",
     "level": 21,
-    "tileTexturePath": "res://assets/tiles/tundra.png",
+    "tileTexturePath": "res://assets/tiles/tundra_snow.png",
     "ambientColor": "7c8cb0",
     "lightColor": "ffc890",
     "nextZoneId": "act3_map2",
@@ -442,7 +443,8 @@
         "Ring"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "tundra"
   },
   {
     "id": "act3_map2",
@@ -450,7 +452,7 @@
     "act": 3,
     "kind": "Hunt",
     "level": 24,
-    "tileTexturePath": "res://assets/tiles/frozen_lake.png",
+    "tileTexturePath": "res://assets/tiles/frozen_lake_ice.png",
     "ambientColor": "7090b4",
     "lightColor": "9cecff",
     "nextZoneId": "act3_map3",
@@ -487,7 +489,8 @@
         "Shield"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "frozen_lake"
   },
   {
     "id": "act3_map3",
@@ -495,7 +498,7 @@
     "act": 3,
     "kind": "Hunt",
     "level": 27,
-    "tileTexturePath": "res://assets/tiles/citadel.png",
+    "tileTexturePath": "res://assets/tiles/ice_citadel.png",
     "ambientColor": "6c80b4",
     "lightColor": "a8d8ff",
     "nextZoneId": "act3_boss",
@@ -532,7 +535,8 @@
         "Armor"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "ice_citadel"
   },
   {
     "id": "act3_boss",
@@ -540,7 +544,7 @@
     "act": 3,
     "kind": "Boss",
     "level": 29,
-    "tileTexturePath": "res://assets/tiles/citadel.png",
+    "tileTexturePath": "res://assets/tiles/ice_citadel.png",
     "ambientColor": "7088c0",
     "lightColor": "c8f4ff",
     "nextZoneId": "act4_town",
@@ -563,7 +567,8 @@
     "mapPosition": {
       "x": 0.705,
       "y": 0.2222
-    }
+    },
+    "sceneryId": "ice_citadel"
   },
   {
     "id": "act4_town",
