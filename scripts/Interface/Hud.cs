@@ -326,15 +326,23 @@ public partial class Hud : CanvasLayer
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
             _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel
         ];
+        var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows)
         {
             _leftWindows.Add(window);
+            windowLayout.Add(window, ChooseAlignment(window));
         }
 
         foreach (var wideWindow in new Control[] { _worldMapPanel, _augmentPanel })
         {
             KeepApartFromInventory(wideWindow);
         }
+    }
+
+    private WindowAlignment ChooseAlignment(Control window)
+    {
+        Control[] centeredWindows = [_characterWindow, _augmentPanel, _worldMapPanel];
+        return centeredWindows.Contains(window) ? WindowAlignment.Center : WindowAlignment.Left;
     }
 
     private void KeepApartFromInventory(Control wideWindow)

@@ -90,7 +90,7 @@ A aba Essências da bancada muda um item da mochila. Itens equipados precisam se
 | da Abertura | Abre um encaixe, até o máximo da raridade |
 | do Selo | Fecha um encaixe vazio e troca por um bônus extra, uma vez por item |
 
-O atributo base, a raridade e o nível nunca mudam. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Uma essência que não serve para o item fica desativada com o motivo. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+O atributo base, a raridade e o nível nunca mudam. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Uma essência que não serve para o item fica desativada. O que cada essência faz, o custo e o motivo de estar desativada aparecem ao passar o mouse sobre ela, para a bancada caber na tela. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
 
 ### Gemas
 
@@ -158,7 +158,7 @@ O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomei
 
 ## Magias
 
-As janelas ficam em duas áreas: o inventário sempre à direita e uma janela principal à esquerda (personagem, baú, mercadora, bancada, sala de amigos, aprimoramentos ou mapa do mundo). Abrir uma janela da esquerda fecha a que estava lá, e assim nada fica por cima do inventário. O mapa do mundo e os aprimoramentos são largos demais para dividir a tela, então fecham o inventário ao abrir (e abrir o inventário fecha os dois). A regra fica em `ExclusiveWindowGroup` e em `Hud.ArrangeWindows`.
+As janelas ficam em duas áreas: o inventário sempre à direita e uma janela principal à esquerda (personagem, baú, mercadora, bancada, sala de amigos, aprimoramentos ou mapa do mundo). Abrir uma janela da esquerda fecha a que estava lá, e assim nada fica por cima do inventário. O mapa do mundo e os aprimoramentos são largos demais para dividir a tela, então fecham o inventário ao abrir (e abrir o inventário fecha os dois). A regra fica em `ExclusiveWindowGroup` e em `Hud.ArrangeWindows`. As janelas da esquerda ficam sempre dentro da tela, centradas na altura e com 8 de margem. Personagem, aprimoramentos e mapa do mundo ficam centrados no espaço livre: a tela inteira, ou o que sobra à esquerda do inventário aberto. Baú, mercadora, bancada e sala ficam colados à esquerda. Se uma janela não couber, ela diminui por inteiro até caber, sem cortar nada. A conta fica em `WindowLayout` e refaz a posição ao abrir a janela, ao mudar o tamanho dela ou da tela e ao abrir ou fechar o inventário.
 
 A janela do personagem (C ou K) junta tudo: à esquerda os atributos, com o efeito de cada um ao passar o mouse, e os status em abas **Base**, **Ofensivo** e **Defensivo**; à direita as duas árvores de magia da classe. O botão **+** ao lado de uma magia abre os aprimoramentos, e **Voltar** retorna à janela. A janela fica em `CharacterWindow`, montada a partir de `CharacterAttributeList`, `CharacterStatSheet` e `SkillTreeBoard`.
 
