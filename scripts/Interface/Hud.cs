@@ -16,12 +16,7 @@ public partial class Hud : CanvasLayer
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
     private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
 
-    [Export] private ProgressBar _healthBar = null!;
-    [Export] private Label _healthLabel = null!;
-    [Export] private ProgressBar _manaBar = null!;
-    [Export] private Label _manaLabel = null!;
-    [Export] private ProgressBar _experienceBar = null!;
-    [Export] private Label _levelLabel = null!;
+    [Export] private PlayerFrame _playerFrame = null!;
     [Export] private Label _zoneLabel = null!;
     [Export] private Label _announcementLabel = null!;
     [Export] private ColorRect _damageFlash = null!;
@@ -62,6 +57,7 @@ public partial class Hud : CanvasLayer
     public void Initialize(Player player, EnemyHorde horde, GameCatalog catalog, HudServices services)
     {
         _player = player;
+        _playerFrame.Initialize(player, catalog.PlayerFrame);
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
         InitializeWorkbench(player.Character, catalog, services);
@@ -177,16 +173,6 @@ public partial class Hud : CanvasLayer
         _announcementTween = CreateTween();
         _announcementTween.TweenInterval(AnnouncementSeconds);
         _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, 0.5);
-    }
-
-    public override void _Process(double delta)
-    {
-        var character = _player.Character;
-        ShowResource(_healthBar, _healthLabel, _player.Vitals.Health, character.Stats.MaximumHealth);
-        ShowResource(_manaBar, _manaLabel, _player.Vitals.Mana, character.Stats.MaximumMana);
-        _experienceBar.MaxValue = character.ExperienceToNextLevel;
-        _experienceBar.Value = character.Experience;
-        _levelLabel.Text = $"{character.Name}  •  Nível {character.Level}";
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
@@ -411,13 +397,6 @@ public partial class Hud : CanvasLayer
             ZoneKind.Boss => $"Ato {zone.Act}  •  {zone.Name}\nChefe nível {difficulty.GetLevel(zone)}",
             _ => $"Ato {zone.Act}  •  {zone.Name}\nInimigos nível {difficulty.GetLevel(zone)}  •  ache a saída"
         };
-    }
-
-    private static void ShowResource(ProgressBar bar, Label label, float currentValue, float maximumValue)
-    {
-        bar.MaxValue = maximumValue;
-        bar.Value = currentValue;
-        label.Text = $"{Mathf.CeilToInt(currentValue)} / {Mathf.CeilToInt(maximumValue)}";
     }
 
     private void SelectDestination(ZoneDefinition zone)

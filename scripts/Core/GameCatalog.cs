@@ -81,6 +81,7 @@ public sealed class GameCatalog
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
     public IReadOnlyList<BossDefinition> Bosses { get; } = LoadTable<BossDefinition>("bosses");
+    public Interface.PlayerFrameLayout PlayerFrame { get; } = Load<Interface.PlayerFrameLayout>("hud_frame");
     public IReadOnlyList<DifficultyDefinition> Difficulties { get; } =
         LoadTable<DifficultyDefinition>("difficulties");
 

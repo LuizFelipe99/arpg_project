@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/Interface/GameMenu.cs" id="43"]
 [ext_resource type="Script" path="res://scripts/Interface/RoomPanel.cs" id="41"]
 [ext_resource type="Script" path="res://scripts/Interface/Hud.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/Interface/PlayerFrame.cs" id="player_frame"]
 [ext_resource type="Script" path="res://scripts/Interface/InventoryPanel.cs" id="2"]
 [ext_resource type="Script" path="res://scripts/Interface/ActionBar.cs" id="3"]
 [ext_resource type="Script" path="res://scripts/Interface/CharacterWindow.cs" id="4"]
@@ -41,16 +42,6 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="experience_fill"]
-bg_color = Color(0.93, 0.72, 0.28, 1)
-
-[sub_resource type="StyleBoxFlat" id="mana_fill"]
-bg_color = Color(0.2, 0.4, 0.82, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [sub_resource type="StyleBoxTexture" id="panel"]
 content_margin_left = 20.0
 content_margin_top = 16.0
@@ -62,14 +53,9 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_healthBar", "_healthLabel", "_manaBar", "_manaLabel", "_experienceBar", "_levelLabel", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
-_healthBar = NodePath("Status/HealthBar")
-_healthLabel = NodePath("Status/HealthBar/HealthLabel")
-_manaBar = NodePath("Status/ManaBar")
-_manaLabel = NodePath("Status/ManaBar/ManaLabel")
-_experienceBar = NodePath("Status/ExperienceBar")
-_levelLabel = NodePath("Status/LevelLabel")
+_playerFrame = NodePath("PlayerFrame")
 _zoneLabel = NodePath("ZoneLabel")
 _announcementLabel = NodePath("AnnouncementLabel")
 _damageFlash = NodePath("DamageFlash")
@@ -100,57 +86,9 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.8, 0.05, 0.08, 1)
 
-[node name="Status" type="VBoxContainer" parent="."]
-offset_left = 20.0
-offset_top = 16.0
-offset_right = 320.0
-offset_bottom = 100.0
+[node name="PlayerFrame" type="Control" parent="."]
 mouse_filter = 2
-theme_override_constants/separation = 5
-
-[node name="LevelLabel" type="Label" parent="Status"]
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-
-[node name="HealthBar" type="ProgressBar" parent="Status"]
-custom_minimum_size = Vector2(300, 26)
-mouse_filter = 2
-theme_override_styles/background = SubResource("bar_background")
-theme_override_styles/fill = SubResource("health_fill")
-step = 0.01
-show_percentage = false
-
-[node name="HealthLabel" type="Label" parent="Status/HealthBar"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_font_sizes/font_size = 14
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ManaBar" type="ProgressBar" parent="Status"]
-custom_minimum_size = Vector2(300, 20)
-mouse_filter = 2
-theme_override_styles/background = SubResource("bar_background")
-theme_override_styles/fill = SubResource("mana_fill")
-step = 0.01
-show_percentage = false
-
-[node name="ManaLabel" type="Label" parent="Status/ManaBar"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_font_sizes/font_size = 12
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ExperienceBar" type="ProgressBar" parent="Status"]
-custom_minimum_size = Vector2(300, 8)
-mouse_filter = 2
-theme_override_styles/background = SubResource("bar_background")
-theme_override_styles/fill = SubResource("experience_fill")
-step = 0.01
-show_percentage = false
+script = ExtResource("player_frame")
 
 [node name="ZoneLabel" type="Label" parent="."]
 anchors_preset = 1
