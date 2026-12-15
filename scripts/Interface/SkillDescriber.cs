@@ -37,7 +37,8 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         [SkillKind.Chain] = "alvo|alvos",
         [SkillKind.Smite] = "alvo|alvos",
         [SkillKind.Rain] = "impacto|impactos",
-        [SkillKind.Flicker] = "salto|saltos"
+        [SkillKind.Flicker] = "salto|saltos",
+        [SkillKind.Summon] = "esqueleto|esqueletos"
     };
 
     private static readonly Dictionary<SkillTransformation, (string CountLabel, string PowerLabel)> PathLabels = new()

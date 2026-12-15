@@ -661,5 +661,37 @@
     "weight": 5,
     "classId": "duelist",
     "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "DeathSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "PoisonSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
   }
 ]
