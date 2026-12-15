@@ -17,7 +17,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float SlowSeconds = 1.3f;
     private const float MessageInterval = 0.8f;
     private const float MinimumLeapSeconds = 0.15f;
-    private const float ReappearImmunitySeconds = 0.25f;
     private const float Acceleration = 14f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
@@ -47,6 +46,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private CanvasItem[] _concealableParts = [];
     private Action? _land;
     private bool _isVanished;
+    private int _vanishId;
     private float _aimAngle;
     private int _attackCount;
 
@@ -207,7 +207,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _damageImmunity.Start(leapSeconds);
     }
 
-    public void Vanish(float seconds)
+    public int Vanish(float seconds)
     {
         _isVanished = true;
         Conceal(true);
@@ -215,7 +215,18 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _walkOrder.Cancel();
         _leapVelocity = Vector2.Zero;
         _leapDuration.Start(seconds);
-        _damageImmunity.Start(seconds + ReappearImmunitySeconds);
+        return ++_vanishId;
+    }
+
+    public void EndVanish(int vanishId)
+    {
+        if (vanishId != _vanishId)
+        {
+            return;
+        }
+
+        _leapDuration.Start(0f);
+        Reappear();
     }
 
     private void Reappear()

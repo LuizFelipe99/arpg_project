@@ -388,7 +388,7 @@
   {
     "id": "flicker_strike",
     "name": "Golpe Cintilante",
-    "description": "Some e reaparece ao lado do inimigo mais perto do cursor, ferindo quem estiver ao redor.",
+    "description": "Some e golpeia o inimigo mais perto de você, ferindo quem estiver ao redor dele, e volta ao seu lugar.",
     "element": "Physical",
     "iconPath": "res://assets/skills/path_chaining_targets.png",
     "kind": "Flicker",
