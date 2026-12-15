@@ -72,7 +72,7 @@
     "act": 1,
     "kind": "Hunt",
     "level": 4,
-    "tileTexturePath": "res://assets/tiles/crypt.png",
+    "tileTexturePath": "res://assets/tiles/catacombs.png",
     "ambientColor": "6b668a",
     "lightColor": "ffa050",
     "nextZoneId": "act1_map3",
@@ -87,15 +87,15 @@
     "eliteChance": 0.04,
     "enemies": [
       {
-        "enemyId": "crawler",
+        "enemyId": "skeleton_grunt",
         "weight": 50
       },
       {
-        "enemyId": "stalker",
+        "enemyId": "skeleton_rogue",
         "weight": 35
       },
       {
-        "enemyId": "brute",
+        "enemyId": "skeleton_warrior",
         "weight": 15
       }
     ],
@@ -109,7 +109,8 @@
         "Amulet"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "crypt"
   },
   {
     "id": "act1_map3",
@@ -117,7 +118,7 @@
     "act": 1,
     "kind": "Hunt",
     "level": 7,
-    "tileTexturePath": "res://assets/tiles/ember.png",
+    "tileTexturePath": "res://assets/tiles/ember_rift.png",
     "ambientColor": "8a6058",
     "lightColor": "ff6a30",
     "nextZoneId": "act1_boss",
@@ -132,15 +133,15 @@
     "eliteChance": 0.05,
     "enemies": [
       {
-        "enemyId": "crawler",
+        "enemyId": "ember_shaman",
         "weight": 35
       },
       {
-        "enemyId": "stalker",
+        "enemyId": "ember_cutthroat",
         "weight": 40
       },
       {
-        "enemyId": "brute",
+        "enemyId": "ember_brute",
         "weight": 25
       }
     ],
@@ -154,7 +155,8 @@
         "Belt"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "ember_rift"
   },
   {
     "id": "act1_boss",
@@ -162,7 +164,7 @@
     "act": 1,
     "kind": "Boss",
     "level": 9,
-    "tileTexturePath": "res://assets/tiles/ember.png",
+    "tileTexturePath": "res://assets/tiles/ember_rift.png",
     "ambientColor": "7a4c48",
     "lightColor": "ff6a30",
     "nextZoneId": "act2_town",
@@ -184,7 +186,8 @@
     "mapPosition": {
       "x": 0.27,
       "y": 0.3185
-    }
+    },
+    "sceneryId": "ember_rift"
   },
   {
     "id": "act2_town",
