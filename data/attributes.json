@@ -19,12 +19,8 @@
     "attribute": "Dexterity",
     "stat": "Dexterity",
     "name": "Destreza",
-    "description": "Ataca ou conjura mais rápido e acerta mais críticos.",
+    "description": "Acerta mais críticos.",
     "effects": [
-      {
-        "stat": "ClassSpeed",
-        "valuePerPoint": 0.003
-      },
       {
         "stat": "CriticalChance",
         "valuePerPoint": 0.0012
