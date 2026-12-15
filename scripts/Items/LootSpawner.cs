@@ -264,9 +264,8 @@ public partial class LootSpawner : Node2D
 
     private void CollectGem(EssenceDrop gemDrop, GemDefinition gem, Player player)
     {
-        if (!player.Character.TryCollectCurrency(gem.Id))
+        if (!player.Character.Gems.TryAdd(gem.Id, 1))
         {
-            player.RaiseMessage($"Sem espaço para {gem.Name}");
             return;
         }
 
@@ -346,9 +345,8 @@ public partial class LootSpawner : Node2D
 
     private void CollectEssence(EssenceDrop essenceDrop, EssenceDefinition essence, Player player)
     {
-        if (!player.Character.TryCollectCurrency(essence.Id))
+        if (!player.Character.Essences.TryAdd(essence.Id, 1))
         {
-            player.RaiseMessage($"Sem espaço para {essence.Name}");
             return;
         }
 
