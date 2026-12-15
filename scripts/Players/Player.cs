@@ -11,6 +11,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 {
     private const float DashSpeed = 820f;
     private const float EffectGlowAlpha = 0.45f;
+    private const float PortalRingRadius = 30f;
     private const float DashDuration = 0.16f;
     private const float DashCooldownSeconds = 0.9f;
     private const float DamageImmunityDuration = 0.18f;
@@ -26,6 +27,9 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     private readonly Cooldown _attackCooldown = new();
     private readonly Cooldown _dashDuration = new();
+    private readonly PortalChannel _portalChannel = new();
+
+    private static readonly Color PortalRingColor = new(0.55f, 0.78f, 1f, 0.7f);
     private readonly Cooldown _damageImmunity = new();
     private readonly Cooldown _messageCooldown = new();
     private readonly Cooldown _slowDuration = new();
@@ -143,6 +147,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         AdvanceTimers(elapsedSeconds);
         Character.PotionBelt.Advance(elapsedSeconds);
         Vitals.Regenerate(elapsedSeconds);
+        AdvancePortalChannel(command, elapsedSeconds);
         UpdateMovement(command, elapsedSeconds);
         UsePotions(command);
         UpdateCombat(command, aimDirection);
@@ -158,6 +163,29 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         {
             DrawArc(Vector2.Zero, 26f, 0f, Mathf.Tau, 40, new Color(Color.FromHtml(potion.ColorHex), EffectGlowAlpha), 3f);
         }
+
+        if (!_portalChannel.IsActive)
+        {
+            return;
+        }
+
+        var sweep = Mathf.Tau * _portalChannel.Progress;
+        DrawArc(Vector2.Zero, PortalRingRadius, -Mathf.Pi / 2f, -Mathf.Pi / 2f + sweep, 48, PortalRingColor, 3f);
+    }
+
+    public void ChannelPortal(float durationSeconds, Action open)
+    {
+        if (_portalChannel.IsActive)
+        {
+            return;
+        }
+
+        _portalChannel.Begin(durationSeconds, () =>
+        {
+            QueueRedraw();
+            open();
+        });
+        RaiseMessage("Abrindo portal... fique parado");
     }
 
     public void TakeDamage(float amount, float slow = 0f)
@@ -182,6 +210,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             _slowDuration.Start(SlowSeconds);
         }
 
+        InterruptPortal("Portal interrompido");
         Damaged?.Invoke(this);
         if (IsAlive)
         {
@@ -271,6 +300,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     public void ArriveAt(Vector2 position)
     {
+        _portalChannel.Cancel();
         GlobalPosition = position;
         _sustainedSkills.Clear();
         _walkOrder.Cancel();
@@ -286,6 +316,38 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         Vitals.RestoreAll();
         Visible = true;
+    }
+
+    private void AdvancePortalChannel(PlayerCommand command, float elapsedSeconds)
+    {
+        if (!_portalChannel.IsActive)
+        {
+            return;
+        }
+
+        var isActing = command.MoveDirection != Vector2.Zero
+            || command.IsAttacking
+            || command.IsDashRequested
+            || command.RequestedSkillSlots.Count > 0;
+        if (isActing)
+        {
+            InterruptPortal("Portal cancelado");
+            return;
+        }
+
+        _portalChannel.Advance(elapsedSeconds);
+        QueueRedraw();
+    }
+
+    private void InterruptPortal(string message)
+    {
+        if (!_portalChannel.Cancel())
+        {
+            return;
+        }
+
+        QueueRedraw();
+        MessageRaised?.Invoke(message);
     }
 
     private void AdvanceTimers(float elapsedSeconds)
