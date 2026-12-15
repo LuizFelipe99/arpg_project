@@ -195,7 +195,7 @@
     "act": 2,
     "kind": "Town",
     "level": 1,
-    "tileTexturePath": "res://assets/tiles/harbor.png",
+    "tileTexturePath": "res://assets/tiles/harbor_village.png",
     "ambientColor": "a4b2c8",
     "lightColor": "8fd0ff",
     "nextZoneId": "act2_map1",
@@ -212,7 +212,8 @@
     "mapPosition": {
       "x": 0.3283,
       "y": 0.6222
-    }
+    },
+    "sceneryId": "harbor_village"
   },
   {
     "id": "act2_map1",
@@ -220,7 +221,7 @@
     "act": 2,
     "kind": "Hunt",
     "level": 11,
-    "tileTexturePath": "res://assets/tiles/beach.png",
+    "tileTexturePath": "res://assets/tiles/shipwreck_beach.png",
     "ambientColor": "a89a9c",
     "lightColor": "ffd08a",
     "nextZoneId": "act2_map2",
@@ -253,7 +254,8 @@
         "Helmet"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "shipwreck_beach"
   },
   {
     "id": "act2_map2",
@@ -261,7 +263,7 @@
     "act": 2,
     "kind": "Hunt",
     "level": 14,
-    "tileTexturePath": "res://assets/tiles/swamp.png",
+    "tileTexturePath": "res://assets/tiles/sunken_swamp.png",
     "ambientColor": "6e8278",
     "lightColor": "b8f07a",
     "nextZoneId": "act2_map3",
@@ -297,7 +299,8 @@
         "Armor"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "sunken_swamp"
   },
   {
     "id": "act2_map3",
@@ -305,7 +308,7 @@
     "act": 2,
     "kind": "Hunt",
     "level": 17,
-    "tileTexturePath": "res://assets/tiles/temple.png",
+    "tileTexturePath": "res://assets/tiles/drowned_temple.png",
     "ambientColor": "668a98",
     "lightColor": "5ae8d8",
     "nextZoneId": "act2_boss",
@@ -342,7 +345,8 @@
         "Belt"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "drowned_temple"
   },
   {
     "id": "act2_boss",
@@ -350,7 +354,7 @@
     "act": 2,
     "kind": "Boss",
     "level": 19,
-    "tileTexturePath": "res://assets/tiles/abyss.png",
+    "tileTexturePath": "res://assets/tiles/drowned_temple.png",
     "ambientColor": "5c8494",
     "lightColor": "4ad8e0",
     "nextZoneId": "act3_town",
@@ -373,7 +377,8 @@
     "mapPosition": {
       "x": 0.5634,
       "y": 0.5407
-    }
+    },
+    "sceneryId": "drowned_temple"
   },
   {
     "id": "act3_town",
