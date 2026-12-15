@@ -70,7 +70,7 @@ Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada
 
 Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento que caem 3 vezes mais (por exemplo, anéis e amuletos na Cripta, armas no Rio de Lava). Os outros tipos continuam caindo, com chance menor. O mapa do mundo mostra a especialidade ao passar o mouse sobre o mapa. Fica em `specialty` de `data/zones.json`; mapa novo só precisa da linha.
 
-Os mapas de caça são abertos: clareiras largas, de bordas irregulares, ligadas por trilhas largas e curvas, com algumas moitas ou rochas no meio. Os grupos de monstros ficam longe da entrada. A geração fica em `OpenFieldLayoutGenerator`. Para um mapa com cara de masmorra, com salas e corredores estreitos, basta colocar `"layout": "Dungeon"` no mapa em `data/zones.json`; ele passa a usar o `HuntLayoutGenerator` antigo. Cidades e covis de chefe não mudam.
+Os mapas de caça são abertos: clareiras largas, de bordas irregulares, ligadas por trilhas largas e curvas, com algumas moitas ou rochas no meio. A entrada e a saída ficam nas duas clareiras mais distantes entre si pelo caminho a pé, e o waypoint fica perto da entrada. Os grupos de monstros ficam longe da entrada. A geração fica em `OpenFieldLayoutGenerator`. Para um mapa com cara de masmorra, com salas e corredores estreitos, basta colocar `"layout": "Dungeon"` no mapa em `data/zones.json`; ele passa a usar o `HuntLayoutGenerator` antigo. Cidades e covis de chefe não mudam.
 
 ### Resistências e elites
 
