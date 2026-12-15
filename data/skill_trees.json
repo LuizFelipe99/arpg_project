@@ -147,7 +147,7 @@
     "id": "berserker",
     "classId": "viking",
     "name": "Viking",
-    "description": "Machado, fúria, salto e sangramento",
+    "description": "Machado, fúria, gritos e totem",
     "nodes": [
       {
         "id": "cleave",
@@ -161,6 +161,13 @@
         "column": 0,
         "row": 1,
         "requiredLevel": 6,
+        "requiredNodeId": "cleave"
+      },
+      {
+        "id": "war_cry",
+        "column": 1,
+        "row": 1,
+        "requiredLevel": 8,
         "requiredNodeId": "cleave"
       },
       {
@@ -182,7 +189,7 @@
         "column": 1,
         "row": 2,
         "requiredLevel": 14,
-        "requiredNodeId": "cleave"
+        "requiredNodeId": "war_cry"
       },
       {
         "id": "killer_instinct",
@@ -190,6 +197,13 @@
         "row": 2,
         "requiredLevel": 8,
         "requiredNodeId": "blood_thirst"
+      },
+      {
+        "id": "ancestral_totem",
+        "column": 0,
+        "row": 3,
+        "requiredLevel": 18,
+        "requiredNodeId": "whirlwind"
       },
       {
         "id": "ground_rupture",
@@ -211,6 +225,13 @@
         "row": 4,
         "requiredLevel": 22,
         "requiredNodeId": "ground_rupture"
+      },
+      {
+        "id": "berserker_fury",
+        "column": 2,
+        "row": 4,
+        "requiredLevel": 20,
+        "requiredNodeId": "battle_frenzy"
       }
     ],
     "element": "Physical"
@@ -319,7 +340,7 @@
     "id": "guardian",
     "classId": "guardian",
     "name": "Guardião",
-    "description": "Escudo, atordoamento e resistência",
+    "description": "Escudo, bloqueio e armadura que vira dano",
     "nodes": [
       {
         "id": "shield_bash",
@@ -336,6 +357,13 @@
         "requiredNodeId": "shield_bash"
       },
       {
+        "id": "shield_charge",
+        "column": 1,
+        "row": 1,
+        "requiredLevel": 8,
+        "requiredNodeId": "shield_bash"
+      },
+      {
         "id": "bear_hide",
         "column": 2,
         "row": 1,
@@ -343,18 +371,18 @@
         "requiredNodeId": "shield_bash"
       },
       {
-        "id": "war_cry",
+        "id": "shield_wall",
         "column": 0,
         "row": 2,
         "requiredLevel": 10,
         "requiredNodeId": "shield_throw"
       },
       {
-        "id": "shield_wall",
+        "id": "retaliation",
         "column": 1,
         "row": 2,
         "requiredLevel": 14,
-        "requiredNodeId": "shield_bash"
+        "requiredNodeId": "shield_charge"
       },
       {
         "id": "steady_defense",
@@ -368,7 +396,7 @@
         "column": 1,
         "row": 3,
         "requiredLevel": 18,
-        "requiredNodeId": "shield_wall"
+        "requiredNodeId": "retaliation"
       },
       {
         "id": "endurance",
@@ -378,11 +406,11 @@
         "requiredNodeId": "steady_defense"
       },
       {
-        "id": "ancestral_totem",
-        "column": 1,
+        "id": "living_wall",
+        "column": 2,
         "row": 4,
-        "requiredLevel": 22,
-        "requiredNodeId": "ancestor_judgement"
+        "requiredLevel": 20,
+        "requiredNodeId": "endurance"
       }
     ],
     "element": "Physical"

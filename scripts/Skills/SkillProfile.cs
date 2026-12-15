@@ -127,7 +127,8 @@ public sealed record SkillProfile(
             EffectBonus = EffectBonus,
             FreezeSeconds = FreezeSeconds,
             HealingFraction = HealingFraction,
-            ExecutionThreshold = ExecutionThreshold
+            ExecutionThreshold = ExecutionThreshold,
+            ArmorDamageRatio = Skill.ArmorDamageRatio
         };
     }
 }
