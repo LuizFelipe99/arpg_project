@@ -24,6 +24,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
         AddChild(CreateToggle(
             "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
+        AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());
         AddChild(CreateBackButton(close));
@@ -36,6 +37,20 @@ public partial class SettingsPage : VBoxContainer
         var toggle = new CheckButton { Text = text, ButtonPressed = isOn, FocusMode = FocusModeEnum.None };
         toggle.Toggled += isPressed => change(isPressed);
         return toggle;
+    }
+
+    private static HBoxContainer CreateLeftClickRow()
+    {
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 10);
+        row.AddChild(new Label { Text = "Botão esquerdo", SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        var picker = new OptionButton { FocusMode = FocusModeEnum.None };
+        picker.AddItem("Ataque básico", (int)LeftClickAction.Attack);
+        picker.AddItem("Andar (Shift + esquerdo ataca)", (int)LeftClickAction.Move);
+        picker.Select(picker.GetItemIndex((int)GameSettings.LeftClickAction));
+        picker.ItemSelected += index => GameSettings.ChangeLeftClickAction((LeftClickAction)picker.GetItemId((int)index));
+        row.AddChild(picker);
+        return row;
     }
 
     private static Button CreateBackButton(Action close)

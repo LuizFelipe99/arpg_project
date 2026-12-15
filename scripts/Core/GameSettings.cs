@@ -21,6 +21,7 @@ public static class GameSettings
     public static bool ShowsManaBar => Current.ShowsManaBar;
     public static bool ReducesFlashes => Current.ReducesFlashes;
     public static float CameraZoom => Current.CameraZoom;
+    public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
     public static float MinimapZoom => Current.MinimapZoom;
     public static float AreaMapZoom => Current.AreaMapZoom;
@@ -69,6 +70,12 @@ public static class GameSettings
     public static void ChangeCameraZoom(float cameraZoom)
     {
         _current = Current with { CameraZoom = cameraZoom };
+        Save();
+    }
+
+    public static void ChangeLeftClickAction(LeftClickAction leftClickAction)
+    {
+        _current = Current with { LeftClickAction = leftClickAction };
         Save();
     }
 
@@ -126,6 +133,7 @@ public static class GameSettings
         LootFilterRules? LootFilter = null,
         bool ReducesFlashes = true,
         float CameraZoom = 1f,
+        LeftClickAction LeftClickAction = LeftClickAction.Attack,
         float AreaMapOpacity = 0.6f,
         float MinimapZoom = 1f,
         float AreaMapZoom = 1f);

@@ -31,7 +31,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | Tecla | Ação |
 |---|---|
 | WASD | Mover |
-| Botão esquerdo | Atirar (segurar) |
+| Botão esquerdo | Ataque básico (segurar). Em Configurações dá para trocar para **Andar**: segurar o botão leva o herói na direção do mouse, e Shift + botão esquerdo ataca parado (`LeftClickAction`) |
 | Botão direito e 1 a 4 | Magias (segurar) |
 | Q / E / R / G | Poções: vida, mana e duas de efeito, ou o que o jogador colocar nos espaços embaixo do boneco no inventário |
 | Espaço | Esquiva com invulnerabilidade |
