@@ -19,11 +19,9 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
     private static readonly Vector2 SelectedSlotSize = new(84f, 84f);
     private static readonly Vector2 EssenceIconSize = new(28f, 28f);
     private static readonly Color WarningColor = new(1f, 0.62f, 0.36f);
-    private static readonly Color RejectionColor = new(1f, 0.48f, 0.42f);
-    private static readonly Color DetailColor = new(1f, 1f, 1f, 0.6f);
 
     private readonly ItemSlotButton _selectedSlot = new();
-    private readonly Dictionary<EssenceDefinition, (Button Button, Label Detail)> _essenceRows = [];
+    private readonly Dictionary<EssenceDefinition, Button> _essenceButtons = [];
     private readonly RichTextLabel _previewLabel = new();
     private readonly HBoxContainer _comparisonRow = new();
     private readonly TooltipCard _beforeCard = new();
@@ -111,7 +109,6 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
         foreach (var essence in _catalog.Essences)
         {
             essenceColumn.AddChild(CreateEssenceButton(essence, essenceGroup));
-            essenceColumn.AddChild(CreateEssenceDetail(essence));
         }
 
         var slotHolder = new CenterContainer();
@@ -139,23 +136,14 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
         essenceButton.AddThemeConstantOverride("icon_max_width", (int)EssenceIconSize.X);
         essenceButton.AddThemeColorOverride("font_color", Color.FromHtml(essence.ColorHex));
         essenceButton.Toggled += isPressed => SelectEssence(essence, isPressed);
-        _essenceRows[essence] = (essenceButton, new Label());
+        _essenceButtons[essence] = essenceButton;
         return essenceButton;
-    }
-
-    private Label CreateEssenceDetail(EssenceDefinition essence)
-    {
-        var detailLabel = _essenceRows[essence].Detail;
-        detailLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        detailLabel.CustomMinimumSize = new Vector2(300f, 0f);
-        detailLabel.AddThemeFontSizeOverride("font_size", 12);
-        return detailLabel;
     }
 
     private Control CreatePreviewArea()
     {
         _previewLabel.BbcodeEnabled = true;
-        _previewLabel.CustomMinimumSize = new Vector2(430f, 160f);
+        _previewLabel.CustomMinimumSize = new Vector2(430f, 150f);
         _previewLabel.AddThemeFontSizeOverride("normal_font_size", 13);
         _comparisonRow.AddThemeConstantOverride("separation", 6);
         _comparisonRow.Alignment = BoxContainer.AlignmentMode.Center;
@@ -262,7 +250,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
         _selectedItem = null;
         _isShowingComparison = false;
         _statusLabel.Text = string.Empty;
-        foreach (var (essenceButton, _) in _essenceRows.Values)
+        foreach (var essenceButton in _essenceButtons.Values)
         {
             essenceButton.SetPressedNoSignal(false);
         }
@@ -279,7 +267,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
             return;
         }
 
-        _essenceRows[essence].Button.SetPressedNoSignal(false);
+        _essenceButtons[essence].SetPressedNoSignal(false);
         _selectedEssence = null;
     }
 
@@ -318,9 +306,9 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
 
         DeselectRejectedEssence();
         _selectedSlot.Display(_selectedItem, _catalog);
-        foreach (var (essence, row) in _essenceRows)
+        foreach (var (essence, essenceButton) in _essenceButtons)
         {
-            RefreshEssenceRow(essence, row.Button, row.Detail);
+            RefreshEssenceButton(essence, essenceButton);
         }
 
         _previewLabel.Visible = !_isShowingComparison;
@@ -337,21 +325,21 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
         return _selectedItem is not null && _selectedEssence is { } essence && FindRejection(essence) is null;
     }
 
-    private void RefreshEssenceRow(EssenceDefinition essence, Button essenceButton, Label detailLabel)
+    private void RefreshEssenceButton(EssenceDefinition essence, Button essenceButton)
     {
         var rejection = FindRejection(essence);
         essenceButton.Text = $"{essence.Name}  ×{_character.Essences.Count(essence.Id)}";
         essenceButton.Disabled = rejection is not null;
-        essenceButton.TooltipText = rejection ?? essence.Description;
-        detailLabel.Text = rejection ?? DescribeAvailableEssence(essence);
-        detailLabel.Modulate = rejection is null ? DetailColor : RejectionColor;
+        essenceButton.TooltipText = rejection is null
+            ? DescribeAvailableEssence(essence)
+            : $"{essence.Description}\n\n{rejection}";
     }
 
     private string DescribeAvailableEssence(EssenceDefinition essence)
     {
         return _selectedItem is null
             ? essence.Description
-            : $"{essence.Description} Custa {CalculateCost(_selectedItem, essence):N0} ouro.";
+            : $"{essence.Description}\nCusta {CalculateCost(_selectedItem, essence):N0} ouro.";
     }
 
     private string DescribePreview()
@@ -363,7 +351,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
 
         if (_selectedEssence is null)
         {
-            return $"[color=#{MutedColorHex}]{ChooseEssenceText}[/color]";
+            return $"[color=#{MutedColorHex}]{ChooseEssenceText} Passe o mouse sobre ela para ver o que faz.[/color]";
         }
 
         var goldCost = CalculateCost(_selectedItem, _selectedEssence);
