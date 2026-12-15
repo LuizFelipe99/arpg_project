@@ -79,7 +79,7 @@ public partial class CharacterStatSheet : VBoxContainer
     public void Initialize(Character character)
     {
         _character = character;
-        AddThemeConstantOverride("separation", 10);
+        AddThemeConstantOverride("separation", 6);
         _tabs.Initialize(TabTitles, 0);
         foreach (var tabButton in _tabs.GetChildren().OfType<Button>())
         {
@@ -133,7 +133,7 @@ public partial class CharacterStatSheet : VBoxContainer
     {
         var grid = new GridContainer { Columns = 3, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         grid.AddThemeConstantOverride("h_separation", 24);
-        grid.AddThemeConstantOverride("v_separation", 5);
+        grid.AddThemeConstantOverride("v_separation", 1);
         AddRow(grid, new RowTexts("", "Total", "Bônus"), MutedColor);
         foreach (var section in sections)
         {

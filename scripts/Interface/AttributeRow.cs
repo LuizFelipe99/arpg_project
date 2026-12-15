@@ -25,7 +25,7 @@ public partial class AttributeRow : HBoxContainer
         MouseFilter = MouseFilterEnum.Pass;
         AddThemeConstantOverride("separation", 12);
         _investButton.Text = "+";
-        _investButton.CustomMinimumSize = new Vector2(34f, 32f);
+        _investButton.CustomMinimumSize = new Vector2(30f, 28f);
         _investButton.FocusMode = FocusModeEnum.None;
         _investButton.MouseFilter = MouseFilterEnum.Pass;
         _investButton.Pressed += RequestInvestment;

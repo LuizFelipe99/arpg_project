@@ -20,7 +20,7 @@ public partial class CharacterAttributeList : VBoxContainer
     public void Initialize(Character character, GameCatalog catalog)
     {
         _character = character;
-        AddThemeConstantOverride("separation", 10);
+        AddThemeConstantOverride("separation", 2);
         _pointsLabel.AddThemeColorOverride("font_color", PointsColor);
         _pointsLabel.AddThemeFontSizeOverride("font_size", 15);
         AddChild(_pointsLabel);
