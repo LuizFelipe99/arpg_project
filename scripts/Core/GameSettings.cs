@@ -22,6 +22,9 @@ public static class GameSettings
     public static bool ReducesFlashes => Current.ReducesFlashes;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
+    public static float AreaMapOpacity => Current.AreaMapOpacity;
+    public static float MinimapZoom => Current.MinimapZoom;
+    public static float AreaMapZoom => Current.AreaMapZoom;
     public static LootFilterRules LootFilter => Current.LootFilter ?? LootFilterRules.ShowEverything;
 
     private static SettingsSave Current =>
@@ -76,6 +79,17 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeAreaMapOpacity(float areaMapOpacity)
+    {
+        _current = Current with { AreaMapOpacity = Mathf.Clamp(areaMapOpacity, 0.2f, 1f) };
+    }
+
+    public static void ChangeMapZoom(bool isAreaMap, float zoom)
+    {
+        _current = isAreaMap ? Current with { AreaMapZoom = zoom } : Current with { MinimapZoom = zoom };
+        Save();
+    }
+
     public static void ChangeLootFilter(LootFilterRules lootFilter)
     {
         _current = Current with { LootFilter = lootFilter };
@@ -119,5 +133,8 @@ public static class GameSettings
         LootFilterRules? LootFilter = null,
         bool ReducesFlashes = true,
         float CameraZoom = 1f,
-        LeftClickAction LeftClickAction = LeftClickAction.Attack);
+        LeftClickAction LeftClickAction = LeftClickAction.Attack,
+        float AreaMapOpacity = 0.6f,
+        float MinimapZoom = 1f,
+        float AreaMapZoom = 1f);
 }

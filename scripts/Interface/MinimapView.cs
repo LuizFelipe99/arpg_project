@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Players;
 using ArpgBase.World;
@@ -7,6 +8,10 @@ namespace ArpgBase.Interface;
 
 public partial class MinimapView : Control
 {
+    private const float ZoomStep = 1.25f;
+    private const float MinimumZoom = 0.5f;
+    private const float MaximumZoom = 3f;
+
     private static readonly Color BackgroundColor = new(0.04f, 0.04f, 0.07f, 0.72f);
     private static readonly Color BorderColor = new(0.42f, 0.37f, 0.52f);
     private static readonly Color PlayerColor = new(1f, 1f, 1f);
@@ -21,15 +26,43 @@ public partial class MinimapView : Control
 
     [Export] private float _pixelsPerCell = 4f;
     [Export] private bool _isCenteredOnPlayer = true;
+    [Export] private bool _isAreaMap;
 
     private Player _player = null!;
     private EnemyHorde _horde = null!;
     private Zone? _zone;
+    private float _zoom = 1f;
+
+    private float PixelsPerCell => _pixelsPerCell * _zoom;
 
     public void Initialize(Player player, EnemyHorde horde)
     {
         _player = player;
         _horde = horde;
+        _zoom = _isAreaMap ? GameSettings.AreaMapZoom : GameSettings.MinimapZoom;
+    }
+
+    public override void _Input(InputEvent inputEvent)
+    {
+        if (inputEvent is not InputEventMouseButton { Pressed: true } mouseButton || !IsVisibleInTree())
+        {
+            return;
+        }
+
+        if (mouseButton.ButtonIndex is not (MouseButton.WheelUp or MouseButton.WheelDown) || !IsZoomTarget())
+        {
+            return;
+        }
+
+        var zoomFactor = mouseButton.ButtonIndex == MouseButton.WheelUp ? ZoomStep : 1f / ZoomStep;
+        _zoom = Mathf.Clamp(_zoom * zoomFactor, MinimumZoom, MaximumZoom);
+        GameSettings.ChangeMapZoom(_isAreaMap, _zoom);
+        GetViewport().SetInputAsHandled();
+    }
+
+    private bool IsZoomTarget()
+    {
+        return _isAreaMap || GetGlobalRect().HasPoint(GetGlobalMousePosition());
     }
 
     public void ShowZone(Zone zone)
@@ -50,6 +83,11 @@ public partial class MinimapView : Control
             return;
         }
 
+        if (_isAreaMap)
+        {
+            Modulate = new Color(1f, 1f, 1f, GameSettings.AreaMapOpacity);
+        }
+
         QueueRedraw();
     }
 
@@ -62,19 +100,20 @@ public partial class MinimapView : Control
             return;
         }
 
-        var mapSize = new Vector2(_zone.Layout.Width, _zone.Layout.Height) * _pixelsPerCell;
+        var mapSize = new Vector2(_zone.Layout.Width, _zone.Layout.Height) * PixelsPerCell;
         DrawTextureRect(_zone.Exploration.Texture, new Rect2(ToView(Vector2.Zero), mapSize), false);
         DrawLandmarks(_zone);
         DrawEnemies(_zone);
-        DrawCircle(ToView(_player.GlobalPosition), _pixelsPerCell * 1.1f + 1.5f, Colors.Black);
-        DrawCircle(ToView(_player.GlobalPosition), _pixelsPerCell * 1.1f, PlayerColor);
+        DrawCircle(ToView(_player.GlobalPosition), PixelsPerCell * 1.1f + 1.5f, Colors.Black);
+        DrawCircle(ToView(_player.GlobalPosition), PixelsPerCell * 1.1f, PlayerColor);
         DrawRect(area, BorderColor, false, 2f);
     }
 
     private Vector2 ToView(Vector2 worldPosition)
     {
-        var focusPosition = _isCenteredOnPlayer ? _player.GlobalPosition : _zone!.Layout.Bounds.GetCenter();
-        return Size / 2f + (worldPosition - focusPosition) / ZoneLayout.CellSize * _pixelsPerCell;
+        var isFollowingPlayer = _isCenteredOnPlayer || _zoom > 1f;
+        var focusPosition = isFollowingPlayer ? _player.GlobalPosition : _zone!.Layout.Bounds.GetCenter();
+        return Size / 2f + (worldPosition - focusPosition) / ZoneLayout.CellSize * PixelsPerCell;
     }
 
     private void DrawLandmarks(Zone zone)
@@ -96,7 +135,7 @@ public partial class MinimapView : Control
         }
 
         var center = ToView(landmark.GlobalPosition);
-        var radius = _pixelsPerCell * 1.5f;
+        var radius = PixelsPerCell * 1.5f;
         DrawDiamond(center, radius + 2f, Colors.Black);
         DrawDiamond(center, radius, color);
     }
@@ -120,7 +159,7 @@ public partial class MinimapView : Control
                 continue;
             }
 
-            var radius = enemy is Boss or { IsElite: true } ? _pixelsPerCell : _pixelsPerCell * 0.45f;
+            var radius = enemy is Boss or { IsElite: true } ? PixelsPerCell : PixelsPerCell * 0.45f;
             DrawCircle(ToView(enemy.GlobalPosition), radius, EnemyColor);
         }
     }

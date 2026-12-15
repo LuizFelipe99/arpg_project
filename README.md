@@ -35,14 +35,14 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | Botão direito e 1 a 4 | Magias (segurar) |
 | Q / E / R / G | Poções: vida, mana e duas de efeito, ou o que o jogador colocar nos espaços embaixo do boneco no inventário |
 | Espaço | Esquiva com invulnerabilidade |
-| T | Abrir portal para a cidade do ato |
+| T | Abrir portal para a cidade do ato: 2,5 s parado (`data/town_portal.json`); andar, atacar, usar magia, esquivar ou levar dano cancela |
 | X | Trocar o conjunto de arma e escudo (1 ou 2) |
 | F ou clique | Usar waypoint, portal ou caverna |
 | I | Inventário |
 | C | Personagem: atributos, status e magias |
 | K | Personagem (a mesma janela do C) |
 | M | Mapa do mundo |
-| Tab | Mapa da área atual |
+| Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
 | Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
@@ -228,7 +228,7 @@ Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma 
 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).
 
-Cenário, orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). O Bosque Sombrio usa orcs e árvores; as Catacumbas Esquecidas, piso de pedra, túmulos, suportes de armas, ossos e esqueletos (`crypt` em `sceneries.json`); a Fenda das Brasas e o Covil do Devorador, chão de cinzas com brasas, árvores queimadas, rochas, fogueiras e orcs de pele cinzenta (`ember_rift`). As cores foram ajustadas para cada mapa. O chefe Ignaroth e a entrada da caverna ainda usam a arte antiga, porque o pacote não tem chefe nem caverna. Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
+Cenário, orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). O Bosque Sombrio usa orcs e árvores; as Catacumbas Esquecidas, piso de pedra, túmulos, suportes de armas, ossos e esqueletos (`crypt` em `sceneries.json`); a Fenda das Brasas e o Covil do Devorador, chão de cinzas com brasas, árvores queimadas, rochas, fogueiras e orcs de pele cinzenta (`ember_rift`). As cores foram ajustadas para cada mapa. O chefe Ignaroth e a entrada da caverna ainda usam a arte antiga, porque o pacote não tem chefe nem caverna. No ato 3, o mesmo pacote foi recolorido para o inverno: o Refúgio da Geada tem casas com telhado de neve e pinheiros nevados (`frost_village`); a Tundra Uivante, neve, pinheiros, arbustos nevados e rochas (`tundra`); o Lago Congelado, gelo, cristais e árvores secas (`frozen_lake`); e a Cidadela de Gelo e o Trono do Inverno, piso de pedra azulada, cristais, túmulos e suportes de armas (`ice_citadel`). Os monstros e a Rainha do Inverno do ato 3 continuam com a arte antiga, porque o pacote não tem lobos, golens, espectros nem chefe. Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
 
 Bolsinho: arte própria do projeto, desenhada por código no jogo (`CompanionSprite`).
 

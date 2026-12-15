@@ -284,5 +284,263 @@
       }
     ],
     "houses": []
+  },
+  {
+    "id": "frost_village",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_frost_village.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/pine_large.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/pine.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/tree_bare.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_round.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_small.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_wide.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/snow_tuft.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/fern.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/shard.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rubble.png",
+        "weight": 2
+      }
+    ],
+    "houses": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/house_snow.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/house_slate_snow.png",
+        "weight": 2
+      }
+    ],
+    "workbenchTexturePath": "res://assets/pixel_crawler/frost/workbench.png"
+  },
+  {
+    "id": "tundra",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_tundra.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/pine_large.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/pine.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/tree_bare.png",
+        "weight": 2
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_round.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_small.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_wide.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock_tall.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/snow_tuft.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/fern.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rubble.png",
+        "weight": 3
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "frozen_lake",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_frozen_lake.png",
+    "detailChance": 0.05,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal_tall.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock_tall.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/tree_bare.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/pine.png",
+        "weight": 2
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/bush_small.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/shard.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/snow_tuft.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rubble.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "ice_citadel",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_ice_citadel.png",
+    "detailChance": 0.05,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal_tall.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock_tall.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/tomb.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/weapon_rack.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/weapon_rack.png",
+        "weight": 1
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/shard.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rubble.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/snow_tuft.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
   }
 ]
