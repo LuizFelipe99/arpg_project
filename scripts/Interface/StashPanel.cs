@@ -6,7 +6,7 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceiver, IGemReceiver
+public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 {
     private const string FailureStatus = "Não foi possível salvar o baú. O item ficou onde estava.";
     private const string PrivacyText = "Só você vê. Vale para todos os seus personagens.";
@@ -50,7 +50,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         ? "Clique nas essências: guardar 1   •   Shift: guardar todas"
         : "Clique: guardar na aba aberta   •   Ctrl + clique: na aba que recebe o tipo";
 
-    public string EssenceHint => "Clique: guardar 1 no baú\nShift + clique: guardar todas";
+    public string CurrencyHint => "Clique: guardar 1 no baú   •   Shift + clique: guardar todas";
 
     public void Initialize(StashServices services, ItemTooltip tooltip)
     {
@@ -91,18 +91,10 @@ public partial class StashPanel : PanelContainer, IItemReceiver, IEssenceReceive
         ShowResult(_stash.DepositByAffinity(item, _character, _lastItemTabIndex), "A aba de destino está cheia.");
     }
 
-    public string GemHint => "Clique: guardar todas as gemas no baú";
-
-    public void ReceiveAllGems()
+    public void ReceiveCurrency(string currencyId, bool isMovingAll)
     {
         ShowTab(StashTabBar.CurrencyTabIndex);
-        _currencyView.DepositAllGems();
-    }
-
-    public void ReceiveEssence(EssenceDefinition essence, bool isMovingAll)
-    {
-        ShowTab(StashTabBar.CurrencyTabIndex);
-        _currencyView.Deposit(essence.Id, isMovingAll);
+        _currencyView.Deposit(currencyId, isMovingAll);
     }
 
     private void BuildContent(ItemTooltip tooltip)

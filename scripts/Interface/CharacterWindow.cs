@@ -7,10 +7,13 @@ namespace ArpgBase.Interface;
 
 public partial class CharacterWindow : PanelContainer
 {
-    private const float AttributeColumnWidth = 236f;
-    private const float ButtonHeight = 30f;
+    private const float AttributeColumnWidth = 300f;
+    private const float ButtonHeight = 32f;
+    private const int PageSpacing = 18;
+    private const int ScrollBarGap = 14;
 
     private static readonly Color ExperienceColor = new(1f, 1f, 1f, 0.6f);
+    private static readonly Color SectionTitleColor = new(0.93f, 0.72f, 0.28f);
 
     private readonly Label _titleLabel = new() { ThemeTypeVariation = "WindowTitle" };
     private readonly Label _experienceLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -34,7 +37,7 @@ public partial class CharacterWindow : PanelContainer
         _skillTreeBoard.Initialize(character, catalog, tooltip);
         _skillTreeBoard.AugmentsRequested += skill => AugmentsRequested?.Invoke(skill);
         var content = new VBoxContainer();
-        content.AddThemeConstantOverride("separation", 6);
+        content.AddThemeConstantOverride("separation", 10);
         content.AddChild(CreateHeader());
         content.AddChild(new HSeparator());
         content.AddChild(CreateBody());
@@ -63,15 +66,26 @@ public partial class CharacterWindow : PanelContainer
     private HBoxContainer CreateBody()
     {
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
-        body.AddThemeConstantOverride("separation", 8);
+        body.AddThemeConstantOverride("separation", PageSpacing);
         var attributeColumn = new VBoxContainer { CustomMinimumSize = new Vector2(AttributeColumnWidth, 0f) };
-        attributeColumn.AddThemeConstantOverride("separation", 8);
+        attributeColumn.AddThemeConstantOverride("separation", 10);
+        attributeColumn.AddChild(CreateSectionTitle("Atributos"));
         attributeColumn.AddChild(_attributeList);
-        attributeColumn.AddChild(_statSheet);
+        attributeColumn.AddChild(CreateSectionTitle("Status"));
+        var statScroll = new ScrollContainer
+        {
+            SizeFlagsVertical = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+        var statMargin = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        statMargin.AddThemeConstantOverride("margin_right", ScrollBarGap);
+        statMargin.AddChild(_statSheet);
+        statScroll.AddChild(statMargin);
+        attributeColumn.AddChild(statScroll);
         body.AddChild(attributeColumn);
         body.AddChild(new VSeparator());
         var skillColumn = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        skillColumn.AddThemeConstantOverride("separation", 4);
+        skillColumn.AddThemeConstantOverride("separation", 8);
         skillColumn.AddChild(_buildBar);
         skillColumn.AddChild(_skillTreeBoard);
         body.AddChild(skillColumn);
@@ -81,15 +95,23 @@ public partial class CharacterWindow : PanelContainer
     private HBoxContainer CreateFooter()
     {
         var footer = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-        footer.AddThemeConstantOverride("separation", 8);
-        _skinButton.CustomMinimumSize = new Vector2(170f, ButtonHeight);
+        footer.AddThemeConstantOverride("separation", 10);
+        _skinButton.CustomMinimumSize = new Vector2(190f, ButtonHeight);
         _skinButton.FocusMode = FocusModeEnum.None;
         _skinButton.Pressed += _character.WearNextSkin;
         footer.AddChild(_skinButton);
         footer.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
         footer.AddChild(CreateButton("Redistribuir atributos", _character.ResetAttributes));
         footer.AddChild(CreateButton("Redistribuir magias", _character.Skills.Reset));
+
         return footer;
+    }
+
+    private static Label CreateSectionTitle(string text)
+    {
+        var titleLabel = new Label { Text = text, Modulate = SectionTitleColor };
+        titleLabel.AddThemeFontSizeOverride("font_size", 16);
+        return titleLabel;
     }
 
     private static Button CreateButton(string text, Action pressed)
@@ -112,7 +134,7 @@ public partial class CharacterWindow : PanelContainer
             return;
         }
 
-        _titleLabel.Text = $"{_character.Class.Name}  •  Nível {_character.Level}";
+        _titleLabel.Text = $"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}";
         _experienceLabel.Text = $"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}";
         _skinButton.Text = $"Aparência: {_character.Skin.Name}";
         _attributeList.Refresh();

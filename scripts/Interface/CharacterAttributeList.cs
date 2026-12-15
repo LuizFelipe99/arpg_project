@@ -7,6 +7,7 @@ namespace ArpgBase.Interface;
 
 public partial class CharacterAttributeList : VBoxContainer
 {
+    private const float UsageWidth = 280f;
     private const string UsageText = "Passe o mouse para ver o efeito. Shift + clique investe 5.";
 
     private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
@@ -21,6 +22,7 @@ public partial class CharacterAttributeList : VBoxContainer
         _character = character;
         AddThemeConstantOverride("separation", 2);
         _pointsLabel.AddThemeColorOverride("font_color", PointsColor);
+        _pointsLabel.AddThemeFontSizeOverride("font_size", 15);
         AddChild(_pointsLabel);
         foreach (var attribute in catalog.Attributes)
         {
@@ -31,9 +33,10 @@ public partial class CharacterAttributeList : VBoxContainer
         {
             Text = UsageText,
             Modulate = new Color(1f, 1f, 1f, 0.55f),
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(UsageWidth, 0f)
         };
-        usageLabel.AddThemeFontSizeOverride("font_size", 11);
+        usageLabel.AddThemeFontSizeOverride("font_size", 12);
         AddChild(usageLabel);
     }
 
