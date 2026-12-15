@@ -576,7 +576,7 @@
     "act": 4,
     "kind": "Town",
     "level": 1,
-    "tileTexturePath": "res://assets/tiles/cindertown.png",
+    "tileTexturePath": "res://assets/tiles/cinder_village.png",
     "ambientColor": "a88c8c",
     "lightColor": "ff8a3c",
     "nextZoneId": "act4_map1",
@@ -595,7 +595,8 @@
       "y": 0.7037
     },
     "houseTexturePath": "res://assets/sprites/house_basalt.png",
-    "poolTexturePath": "res://assets/sprites/lava_pool.png"
+    "poolTexturePath": "res://assets/sprites/lava_pool.png",
+    "sceneryId": "cinder_village"
   },
   {
     "id": "act4_map1",
@@ -603,7 +604,7 @@
     "act": 4,
     "kind": "Hunt",
     "level": 31,
-    "tileTexturePath": "res://assets/tiles/ember.png",
+    "tileTexturePath": "res://assets/tiles/ash_fields.png",
     "ambientColor": "8c6a62",
     "lightColor": "ff8a40",
     "nextZoneId": "act4_map2",
@@ -640,7 +641,8 @@
         "Boots"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "ash_fields"
   },
   {
     "id": "act4_map2",
@@ -648,7 +650,7 @@
     "act": 4,
     "kind": "Hunt",
     "level": 34,
-    "tileTexturePath": "res://assets/tiles/ember.png",
+    "tileTexturePath": "res://assets/tiles/lava_river.png",
     "ambientColor": "7a524a",
     "lightColor": "ff5a20",
     "nextZoneId": "act4_map3",
@@ -684,7 +686,8 @@
         "Weapon"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "lava_river"
   },
   {
     "id": "act4_map3",
@@ -692,7 +695,7 @@
     "act": 4,
     "kind": "Hunt",
     "level": 37,
-    "tileTexturePath": "res://assets/tiles/crypt.png",
+    "tileTexturePath": "res://assets/tiles/magma_forge.png",
     "ambientColor": "74504c",
     "lightColor": "ff6a30",
     "nextZoneId": "act4_boss",
@@ -733,7 +736,8 @@
         "Amulet"
       ],
       "weightMultiplier": 3
-    }
+    },
+    "sceneryId": "magma_forge"
   },
   {
     "id": "act4_boss",
@@ -741,7 +745,7 @@
     "act": 4,
     "kind": "Boss",
     "level": 40,
-    "tileTexturePath": "res://assets/tiles/crypt.png",
+    "tileTexturePath": "res://assets/tiles/magma_forge.png",
     "ambientColor": "7a4a40",
     "lightColor": "ff7a3a",
     "nextZoneId": null,
@@ -764,6 +768,7 @@
     "mapPosition": {
       "x": 0.9733,
       "y": 0.3333
-    }
+    },
+    "sceneryId": "magma_forge"
   }
 ]
