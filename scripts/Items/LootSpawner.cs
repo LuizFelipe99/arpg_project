@@ -177,6 +177,13 @@ public partial class LootSpawner : Node2D
         ShowCollected(player, _catalog.GetItem(item.DefinitionId).Name, rarity.ColorHex);
     }
 
+    public IEnumerable<Pickup> FindCompanionPickups()
+    {
+        return GetChildren()
+            .OfType<Pickup>()
+            .Where(pickup => pickup.IsFetchedByCompanion && !pickup.IsQueuedForDeletion());
+    }
+
     public List<Node> DetachPickups()
     {
         var pickups = GetChildren().Where(pickup => pickup is not LootDrop { SharedId: > 0 }).ToList();

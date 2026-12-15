@@ -129,7 +129,7 @@ Na sala (P), um jogador hospeda e até 3 entram pelo endereço dele (porta UDP 2
 
 ## Ouro e mercadora
 
-Equipamentos no chão só são coletados com clique no nome, e o herói anda até o item, ou com F perto dele, que pega o mais próximo. Andar, atacar, usar magia ou esquiva cancela a ida até o item. Com a mochila cheia, o item fica no chão e aparece o aviso "Mochila cheia". Ouro e poções continuam coletados ao passar perto.
+Equipamentos no chão só são coletados com clique no nome, e o herói anda até o item, ou com F perto dele, que pega o mais próximo. Andar, atacar, usar magia ou esquiva cancela a ida até o item. Com a mochila cheia, o item fica no chão e aparece o aviso "Mochila cheia". Ouro e poções continuam coletados ao passar perto, e o Bolsinho (veja abaixo) busca ouro, essências e gemas.
 
 Na mochila, clique ou botão direito equipa o item. Com baú, mercadora, bancada ou troca abertos, o clique (ou Ctrl + clique) manda o item para a janela aberta, e o botão direito continua equipando. Ctrl + botão direito em um item da mochila (sem cadeado) o joga no chão, perto do herói, para ser pego de volta como qualquer drop. Itens equipados precisam ser tirados antes. O item jogado some depois de 10 minutos, ao sair do mapa ou ao fechar o jogo, porque itens no chão não entram no save; o primeiro uso mostra esse aviso. O personagem é salvo logo depois de jogar e de pegar um item. Na sala de amigos, na mesma cidade ou no mapa do grupo, todos veem o item jogado e qualquer um pode pegar. Quem abriu a sala decide quem pegou primeiro, então o item nunca duplica. O item só sai da mochila de quem jogou depois que a sala confirma: se a conexão cair antes, ele continua na mochila. Com a mochila cheia, o item continua no chão. Ele some depois de 10 minutos ou quando ninguém mais está naquele lugar.
 
@@ -140,6 +140,10 @@ Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derruba
 A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos da classe e do level do personagem, até Raro, além de poções acima das que a fonte repõe, até o limite que o personagem carrega; o botão mostra quantas ele tem e o limite. O estoque muda quando o personagem volta de um mapa. Um botão vende de uma vez os itens das raridades com `isSoldInBulk` em `data/rarities.json`, menos os comprados ou recuperados na mesma visita. Enquanto a janela está aberta, os últimos 64 itens vendidos podem ser recuperados pelo mesmo preço, e um item comprado pode ser devolvido pelo que custou.
 
 `data/economy.json` controla ouro e preços, `saleValue` e `stockWeight` em `data/rarities.json` definem valor e chance no estoque, e `price` em `data/potions.json` define o preço das poções. Ouro ainda não entra na troca entre jogadores.
+
+### Bolsinho
+
+O Bolsinho é o companheiro de todos os personagens: uma bolsinha de couro com asas que flutua ao lado do herói. Ele busca sozinho o ouro, as essências e as gemas no chão a até 300 px do herói e os entrega a ele, com o mesmo aviso de quando o herói pega. Depois, volta com o ícone do que pegou acima da cabeça. Ele não pega equipamentos, que continuam só com clique ou F, nem poções, que continuam coletadas ao passar perto. Uma essência ou gema que não cabe na mochila fica no chão, e ele não tenta de novo até a próxima área. Com o herói morto, ele não busca nada. Parado, ele fica a 52 px do herói e só volta a voar quando o herói se afasta, para não tremer. Ele não tem corpo: não bloqueia tiros, não leva dano e não interfere no mouse. A mais de 900 px, por exemplo ao trocar de área, ele reaparece ao lado do herói. No co-op, cada jogador rola os próprios drops, então cada Bolsinho só busca os do próprio jogo, e os amigos não o veem. Os números ficam em `data/companion.json`, e o código em `LootCompanion` e `CompanionSprite`.
 
 ## Classes e atributos
 
@@ -225,5 +229,7 @@ Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).
 
 Cenário, orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). O Bosque Sombrio usa orcs e árvores; as Catacumbas Esquecidas, piso de pedra, túmulos, suportes de armas, ossos e esqueletos (`crypt` em `sceneries.json`); a Fenda das Brasas e o Covil do Devorador, chão de cinzas com brasas, árvores queimadas, rochas, fogueiras e orcs de pele cinzenta (`ember_rift`). As cores foram ajustadas para cada mapa. O chefe Ignaroth e a entrada da caverna ainda usam a arte antiga, porque o pacote não tem chefe nem caverna. Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
+
+Bolsinho: arte própria do projeto, desenhada por código no jogo (`CompanionSprite`).
 
 Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel, amuleto e os três cintos nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.

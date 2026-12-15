@@ -8,6 +8,8 @@ public partial class EssenceDrop : Pickup
 
     private Color _glowColor;
 
+    public override bool IsFetchedByCompanion => true;
+
     public void Initialize(EssenceDefinition essence)
     {
         Initialize(essence.IconPath, essence.ColorHex);

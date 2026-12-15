@@ -54,6 +54,7 @@ public sealed class GameCatalog
 
     public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
     public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
+    public CompanionDefinition Companion { get; } = Load<CompanionDefinition>("companion");
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
