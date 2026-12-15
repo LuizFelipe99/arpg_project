@@ -20,6 +20,7 @@ public static class GameSettings
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
     public static bool ReducesFlashes => Current.ReducesFlashes;
+    public static float CameraZoom => Current.CameraZoom;
     public static LootFilterRules LootFilter => Current.LootFilter ?? LootFilterRules.ShowEverything;
 
     private static SettingsSave Current =>
@@ -59,6 +60,12 @@ public static class GameSettings
     public static void ChangeFlashReduction(bool reducesFlashes)
     {
         _current = Current with { ReducesFlashes = reducesFlashes };
+        Save();
+    }
+
+    public static void ChangeCameraZoom(float cameraZoom)
+    {
+        _current = Current with { CameraZoom = cameraZoom };
         Save();
     }
 
@@ -103,5 +110,6 @@ public static class GameSettings
         bool ShowsHealthBar = true,
         bool ShowsManaBar = false,
         LootFilterRules? LootFilter = null,
-        bool ReducesFlashes = true);
+        bool ReducesFlashes = true,
+        float CameraZoom = 1f);
 }

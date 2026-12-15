@@ -43,8 +43,11 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
 | P | Sala de amigos e troca de itens |
+| Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
 | Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
 | Esc | Fecha as janelas abertas ou abre o menu (configurações, filtro de loot, trocar personagem e sair) |
+
+A roda do mouse muda o zoom da câmera em passos de 10%, de 60% (mais afastado) a 120% (mais perto), com uma transição suave de 0,25 s. Ela não age com o ponteiro sobre janelas, e o zoom escolhido fica em `user://settings.json` para todos os personagens; configurações antigas começam em 100%. Com a câmera mais afastada, o salto e o deslize do Golpe Cintilante parecem menores na tela, e ele passa a mirar também os inimigos que só aparecem com o zoom afastado, sempre dentro do alcance de 480.
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
 
