@@ -94,6 +94,8 @@ public partial class Hud : CanvasLayer
         _windowsByAction = new Dictionary<string, Control>
         {
             ["toggle_inventory"] = _inventoryPanel,
+            ["toggle_character"] = _characterWindow,
+            ["toggle_skills"] = _characterWindow,
             ["toggle_room"] = _roomPanel,
             ["toggle_map"] = _worldMapPanel,
             ["toggle_area_map"] = _areaMap
@@ -200,11 +202,6 @@ public partial class Hud : CanvasLayer
             return;
         }
 
-        if (ToggleCharacterWindow(inputEvent))
-        {
-            return;
-        }
-
         foreach (var (toggleAction, window) in _windowsByAction)
         {
             if (inputEvent.IsActionPressed(toggleAction))
@@ -213,23 +210,6 @@ public partial class Hud : CanvasLayer
                 return;
             }
         }
-    }
-
-    private bool ToggleCharacterWindow(InputEvent inputEvent)
-    {
-        if (inputEvent.IsActionPressed("toggle_character"))
-        {
-            _characterWindow.Toggle(CharacterWindowTab.Attributes);
-            return true;
-        }
-
-        if (!inputEvent.IsActionPressed("toggle_skills"))
-        {
-            return false;
-        }
-
-        _characterWindow.Toggle(CharacterWindowTab.Skills);
-        return true;
     }
 
     private void HandleEscape()
@@ -256,7 +236,7 @@ public partial class Hud : CanvasLayer
     private List<Control> FindOpenWindows()
     {
         return _windowsByAction.Values
-            .Concat([_characterWindow, _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel])
+            .Concat([_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel])
             .Where(window => window.Visible)
             .ToList();
     }
