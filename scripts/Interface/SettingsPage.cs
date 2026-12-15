@@ -8,6 +8,7 @@ public partial class SettingsPage : VBoxContainer
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
     private readonly Label _volumeLabel = new();
+    private readonly Label _areaMapOpacityLabel = new();
 
     public void Initialize(Action close)
     {
@@ -23,8 +24,11 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
         AddChild(CreateToggle(
             "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
+        AddChild(_areaMapOpacityLabel);
+        AddChild(CreateAreaMapOpacitySlider());
         AddChild(CreateBackButton(close));
         ShowVolume();
+        ShowAreaMapOpacity();
     }
 
     private static CheckButton CreateToggle(string text, bool isOn, Action<bool> change)
@@ -59,6 +63,32 @@ public partial class SettingsPage : VBoxContainer
         };
         slider.DragEnded += _ => GameSettings.Save();
         return slider;
+    }
+
+    private HSlider CreateAreaMapOpacitySlider()
+    {
+        var slider = new HSlider
+        {
+            MinValue = 0.2d,
+            MaxValue = 1d,
+            Step = 0.05d,
+            Value = GameSettings.AreaMapOpacity,
+            Scrollable = false,
+            FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(0f, 24f)
+        };
+        slider.ValueChanged += opacity =>
+        {
+            GameSettings.ChangeAreaMapOpacity((float)opacity);
+            ShowAreaMapOpacity();
+        };
+        slider.DragEnded += _ => GameSettings.Save();
+        return slider;
+    }
+
+    private void ShowAreaMapOpacity()
+    {
+        _areaMapOpacityLabel.Text = $"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%";
     }
 
     private void ShowVolume()

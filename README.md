@@ -42,7 +42,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | C | Personagem: atributos, status e magias |
 | K | Personagem (a mesma janela do C) |
 | M | Mapa do mundo |
-| Tab | Mapa da área atual |
+| Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
 | Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
