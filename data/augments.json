@@ -4731,7 +4731,7 @@
       }
     ],
     "transformation": "ChainingTargets",
-    "description": "Depois do golpe, salta para outros inimigos próximos, um de cada vez."
+    "description": "Golpeia mais vezes: insiste no mesmo alvo até ele cair e então salta para o inimigo mais perto de você."
   },
   {
     "id": "flicker_strike_chaining_targets_1",
