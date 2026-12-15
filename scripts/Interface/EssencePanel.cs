@@ -6,7 +6,7 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class EssencePanel : PanelContainer, IItemReceiver
+public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 {
     private const string ChooseItemText = "Clique em um item da mochila e escolha uma essência.\n"
         + "Itens equipados precisam ser tirados antes.";
@@ -45,6 +45,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
 
     public bool IsReceiving => Visible;
     public string InventoryHint => "Clique: escolher o item para a essência";
+    public string CurrencyHint => "Clique: escolher esta essência";
 
     public void Initialize(
         Character character,
@@ -80,6 +81,17 @@ public partial class EssencePanel : PanelContainer, IItemReceiver
         _statusLabel.Text = string.Empty;
         Refresh();
         ReservationsChanged?.Invoke();
+    }
+
+    public void ReceiveCurrency(string currencyId, bool isMovingAll)
+    {
+        var essence = _essenceButtons.Keys.FirstOrDefault(candidate => candidate.Id == currencyId);
+        if (essence is null || _essenceButtons[essence].Disabled)
+        {
+            return;
+        }
+
+        _essenceButtons[essence].ButtonPressed = true;
     }
 
     private void BuildContent(PanelTabs tabs)

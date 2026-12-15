@@ -46,8 +46,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
             return StashTransferResult.Failed;
         }
 
-        var pouch = character.FindCurrencyPouch(essenceId);
-        var movedAmount = Math.Min(Math.Min(amount, Count(essenceId)), pouch.CountRoom(essenceId));
+        var movedAmount = Math.Min(Math.Min(amount, Count(essenceId)), character.CountCurrencyRoom(essenceId));
         if (movedAmount > 0)
         {
             return Transfer(character, essenceId, movedAmount);
