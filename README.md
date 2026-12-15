@@ -35,7 +35,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | Botão direito e 1 a 4 | Magias (segurar) |
 | Q / E / R / G | Poções: vida, mana e duas de efeito, ou o que o jogador colocar nos espaços embaixo do boneco no inventário |
 | Espaço | Esquiva com invulnerabilidade |
-| T | Abrir portal para a cidade do ato |
+| T | Abrir portal para a cidade do ato: 2,5 s parado (`data/town_portal.json`); andar, atacar, usar magia, esquivar ou levar dano cancela |
 | X | Trocar o conjunto de arma e escudo (1 ou 2) |
 | F ou clique | Usar waypoint, portal ou caverna |
 | I | Inventário |

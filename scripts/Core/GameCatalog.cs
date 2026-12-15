@@ -57,6 +57,7 @@ public sealed class GameCatalog
     public CompanionDefinition Companion { get; } = Load<CompanionDefinition>("companion");
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
+    public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
     public IReadOnlyList<ItemDefinition> Items { get; }
