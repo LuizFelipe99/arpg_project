@@ -131,6 +131,11 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             return DescribeRankLimit(skills.Book.GetRank(node.Id), skills.Book.GetMaximumRank(node.Id));
         }
 
+        if (skills.Access.DescribeLock(skills.FindTree(node)) is { } lockText)
+        {
+            return Warn(lockText);
+        }
+
         var requirements = new List<string>();
         if (character.Level < node.RequiredLevel)
         {

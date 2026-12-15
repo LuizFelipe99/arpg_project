@@ -85,7 +85,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     {
         return definition.ClassId is null
             ? string.Empty
-            : $"[color=#{MutedColorHex}]Só para {catalog.GetClassOrDefault(definition.ClassId).Name}[/color]\n";
+            : $"[color=#{MutedColorHex}]Só para {catalog.GetFamily(catalog.GetClassOrDefault(definition.ClassId)).Name}[/color]\n";
     }
 
     private string DescribeWeapon(ItemDefinition definition)

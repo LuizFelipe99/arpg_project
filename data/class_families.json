@@ -1,0 +1,12 @@
+[
+  {
+    "id": "mage",
+    "name": "Mago",
+    "description": "Magia à distância, com elementos."
+  },
+  {
+    "id": "warrior",
+    "name": "Guerreiro",
+    "description": "Combate corpo a corpo, com três caminhos: Viking, Duelista e Guardião."
+  }
+]

@@ -51,12 +51,21 @@ public partial class CharacterSelection : Control
             MouseFilter = MouseFilterEnum.Ignore
         };
         nameLabel.AddThemeFontSizeOverride("font_size", 18);
+        var familyLabel = new Label
+        {
+            Text = _catalog.GetFamily(characterClass).Name,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Modulate = new Color(1f, 1f, 1f, 0.6f),
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        familyLabel.AddThemeFontSizeOverride("font_size", 12);
         var content = new VBoxContainer
         {
             Alignment = BoxContainer.AlignmentMode.Center,
             MouseFilter = MouseFilterEnum.Ignore
         };
         content.AddChild(portrait);
+        content.AddChild(familyLabel);
         content.AddChild(nameLabel);
 
         var classButton = new Button { ToggleMode = true, CustomMinimumSize = new Vector2(190f, 212f) };

@@ -146,8 +146,8 @@
   {
     "id": "berserker",
     "classId": "viking",
-    "name": "Fúria do Norte",
-    "description": "Dano alto, salto e sangramento",
+    "name": "Viking",
+    "description": "Machado, fúria, salto e sangramento",
     "nodes": [
       {
         "id": "cleave",
@@ -216,9 +216,109 @@
     "element": "Physical"
   },
   {
+    "id": "blade_dancer",
+    "classId": "duelist",
+    "name": "Duelista",
+    "description": "Saltos, estocadas, críticos e defesa",
+    "nodes": [
+      {
+        "id": "flicker_strike",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "thrust",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "flicker_strike"
+      },
+      {
+        "id": "lunge",
+        "column": 1,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "flicker_strike"
+      },
+      {
+        "id": "keen_eye",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "flicker_strike"
+      },
+      {
+        "id": "throwing_knife",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "thrust"
+      },
+      {
+        "id": "blade_dance",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "lunge"
+      },
+      {
+        "id": "duel_rhythm",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "keen_eye"
+      },
+      {
+        "id": "ricochet_blade",
+        "column": 0,
+        "row": 3,
+        "requiredLevel": 14,
+        "requiredNodeId": "throwing_knife"
+      },
+      {
+        "id": "duel_stance",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 16,
+        "requiredNodeId": "blade_dance"
+      },
+      {
+        "id": "fatal_blow",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 12,
+        "requiredNodeId": "duel_rhythm"
+      },
+      {
+        "id": "parry",
+        "column": 0,
+        "row": 4,
+        "requiredLevel": 18,
+        "requiredNodeId": "ricochet_blade"
+      },
+      {
+        "id": "thousand_cuts",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "duel_stance"
+      },
+      {
+        "id": "bloodletting",
+        "column": 2,
+        "row": 4,
+        "requiredLevel": 20,
+        "requiredNodeId": "fatal_blow"
+      }
+    ],
+    "element": "Physical"
+  },
+  {
     "id": "guardian",
-    "classId": "viking",
-    "name": "Muralha de Ferro",
+    "classId": "guardian",
+    "name": "Guardião",
     "description": "Escudo, atordoamento e resistência",
     "nodes": [
       {
@@ -283,150 +383,6 @@
         "row": 4,
         "requiredLevel": 22,
         "requiredNodeId": "ancestor_judgement"
-      }
-    ],
-    "element": "Physical"
-  },
-  {
-    "id": "blade_dancer",
-    "classId": "duelist",
-    "name": "Lâmina Cintilante",
-    "description": "Saltos, velocidade e críticos",
-    "nodes": [
-      {
-        "id": "flicker_strike",
-        "column": 1,
-        "row": 0,
-        "requiredLevel": 1,
-        "requiredNodeId": null
-      },
-      {
-        "id": "lunge",
-        "column": 0,
-        "row": 1,
-        "requiredLevel": 6,
-        "requiredNodeId": "flicker_strike"
-      },
-      {
-        "id": "keen_eye",
-        "column": 2,
-        "row": 1,
-        "requiredLevel": 3,
-        "requiredNodeId": "flicker_strike"
-      },
-      {
-        "id": "blade_dance",
-        "column": 0,
-        "row": 2,
-        "requiredLevel": 10,
-        "requiredNodeId": "lunge"
-      },
-      {
-        "id": "dagger_rain",
-        "column": 1,
-        "row": 2,
-        "requiredLevel": 14,
-        "requiredNodeId": "flicker_strike"
-      },
-      {
-        "id": "duel_rhythm",
-        "column": 2,
-        "row": 2,
-        "requiredLevel": 8,
-        "requiredNodeId": "keen_eye"
-      },
-      {
-        "id": "steel_whirl",
-        "column": 1,
-        "row": 3,
-        "requiredLevel": 18,
-        "requiredNodeId": "dagger_rain"
-      },
-      {
-        "id": "fatal_blow",
-        "column": 2,
-        "row": 3,
-        "requiredLevel": 12,
-        "requiredNodeId": "duel_rhythm"
-      },
-      {
-        "id": "thousand_cuts",
-        "column": 1,
-        "row": 4,
-        "requiredLevel": 22,
-        "requiredNodeId": "steel_whirl"
-      }
-    ],
-    "element": "Physical"
-  },
-  {
-    "id": "fencer",
-    "classId": "duelist",
-    "name": "Esgrima",
-    "description": "Estocadas, adagas, sangramento e defesa",
-    "nodes": [
-      {
-        "id": "thrust",
-        "column": 1,
-        "row": 0,
-        "requiredLevel": 1,
-        "requiredNodeId": null
-      },
-      {
-        "id": "throwing_knife",
-        "column": 0,
-        "row": 1,
-        "requiredLevel": 6,
-        "requiredNodeId": "thrust"
-      },
-      {
-        "id": "bloodletting",
-        "column": 2,
-        "row": 1,
-        "requiredLevel": 3,
-        "requiredNodeId": "thrust"
-      },
-      {
-        "id": "ricochet_blade",
-        "column": 0,
-        "row": 2,
-        "requiredLevel": 10,
-        "requiredNodeId": "throwing_knife"
-      },
-      {
-        "id": "duel_stance",
-        "column": 1,
-        "row": 2,
-        "requiredLevel": 14,
-        "requiredNodeId": "thrust"
-      },
-      {
-        "id": "parry",
-        "column": 2,
-        "row": 2,
-        "requiredLevel": 8,
-        "requiredNodeId": "bloodletting"
-      },
-      {
-        "id": "duel_circle",
-        "column": 1,
-        "row": 3,
-        "requiredLevel": 18,
-        "requiredNodeId": "duel_stance"
-      },
-      {
-        "id": "second_wind",
-        "column": 2,
-        "row": 3,
-        "requiredLevel": 12,
-        "requiredNodeId": "parry"
-      },
-      {
-        "id": "blade_vortex",
-        "column": 1,
-        "row": 4,
-        "requiredLevel": 22,
-        "requiredNodeId": "duel_circle"
       }
     ],
     "element": "Physical"

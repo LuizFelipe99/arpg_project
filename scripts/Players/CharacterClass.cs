@@ -48,7 +48,9 @@ public sealed record CharacterClass(
     float BaseDamageReduction = 0f,
     float LifeOnHit = 0f,
     float LifeOnHitPerLevel = 0f,
-    float SkillDamageScale = 1f)
+    float SkillDamageScale = 1f,
+    string FamilyId = "",
+    string? StartingShieldId = null)
 {
     public bool IsMelee => AttackRange > 0f;
 

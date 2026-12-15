@@ -16,7 +16,20 @@ public sealed class CharacterFactory(GameCatalog catalog, Random random)
         {
             Name = name,
             ClassId = characterClass.Id,
-            Equipment = new Dictionary<EquipmentSlot, ItemInstance> { [EquipmentSlot.Weapon] = weapon }
+            Equipment = CreateStartingEquipment(characterClass, weapon)
         };
+    }
+
+    private Dictionary<EquipmentSlot, ItemInstance> CreateStartingEquipment(CharacterClass characterClass, ItemInstance weapon)
+    {
+        var equipment = new Dictionary<EquipmentSlot, ItemInstance> { [EquipmentSlot.Weapon] = weapon };
+        if (characterClass.StartingShieldId is not { } shieldId)
+        {
+            return equipment;
+        }
+
+        equipment[EquipmentSlot.Shield] = new LootGenerator(catalog, random).Create(
+            catalog.GetItem(shieldId), catalog.Rarities[0], StartingItemLevel);
+        return equipment;
     }
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "zoneId": "act2_town",
+    "level": 25,
+    "requirement": "vença o chefe do ato 1 ou chegue ao nível 25"
+  },
+  {
+    "zoneId": "act3_town",
+    "level": 45,
+    "requirement": "vença o chefe do ato 2 ou chegue ao nível 45"
+  }
+]

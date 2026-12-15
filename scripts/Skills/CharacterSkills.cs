@@ -22,7 +22,8 @@ public sealed class CharacterSkills
         Func<int> readLevel,
         Func<SkillHaste> readSkillHaste,
         Func<Element, int> readSkillLevelBonus,
-        Func<SkillDefinition, IEnumerable<UniqueEffect>> findUniqueEffects)
+        Func<SkillDefinition, IEnumerable<UniqueEffect>> findUniqueEffects,
+        Func<string, bool> hasReachedZone)
     {
         _catalog = catalog;
         _readLevel = readLevel;
@@ -30,8 +31,9 @@ public sealed class CharacterSkills
         _readSkillHaste = readSkillHaste;
         _readSkillLevelBonus = readSkillLevelBonus;
         _findUniqueEffects = findUniqueEffects;
-        Trees = catalog.SkillTrees.Where(tree => tree.ClassId == characterClass.Id).ToList();
+        Trees = catalog.FindTrees(characterClass);
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
+        Access = new SkillTreeAccess(Trees, characterClass.Id, catalog.TreeUnlockRules, Book, readLevel, hasReachedZone);
         Augments = new AugmentBook(catalog.Augments, catalog.AugmentTiers, save.AugmentRanks, save.Level);
         Loadout = new SkillLoadout(save.SkillSlots);
     }
@@ -40,6 +42,7 @@ public sealed class CharacterSkills
 
     public IReadOnlyList<SkillTreeDefinition> Trees { get; }
     public SkillBook Book { get; }
+    public SkillTreeAccess Access { get; }
     public AugmentBook Augments { get; }
     public SkillLoadout Loadout { get; }
     public int AvailableSkillPoints => Book.CountAvailablePoints(_readLevel());
@@ -66,7 +69,12 @@ public sealed class CharacterSkills
 
     public bool IsLearned(string nodeId) => Book.GetRank(nodeId) > 0;
 
-    public bool IsUnlocked(SkillTreeNode node) => Book.IsUnlocked(node, _readLevel());
+    public bool IsUnlocked(SkillTreeNode node)
+    {
+        return Book.IsUnlocked(node, _readLevel()) && Access.CanEnter(FindTree(node));
+    }
+
+    public SkillTreeDefinition FindTree(SkillTreeNode node) => Trees.First(tree => tree.Nodes.Contains(node));
 
     private bool HasRoom(SkillTreeNode node)
     {
@@ -104,7 +112,7 @@ public sealed class CharacterSkills
 
     public void Invest(SkillTreeNode node, int points)
     {
-        if (!Book.TryInvest(node, points, _readLevel()))
+        if (!Access.CanEnter(FindTree(node)) || !Book.TryInvest(node, points, _readLevel()))
         {
             return;
         }
