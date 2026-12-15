@@ -20,8 +20,6 @@ public partial class CombatEffects : Node2D
     private const float BoltSeconds = 0.16f;
     private const float BoltSegmentLength = 26f;
     private const float BoltJitter = 11f;
-    private const float TrailOpacity = 0.45f;
-    private const float TrailWidth = 2.5f;
 
     private readonly List<Particle> _particles = [];
     private readonly List<FloatingText> _floatingTexts = [];
@@ -107,11 +105,6 @@ public partial class CombatEffects : Node2D
         }
 
         _cones.Add(new Cone(shape, palette, ConeSeconds, true, intensity));
-    }
-
-    public void ShowTrail(Vector2 origin, Vector2 destination, ElementPalette palette)
-    {
-        _bolts.Add(new Bolt([origin, destination], palette, BoltSeconds, IsTrail: true));
     }
 
     public void ShowBolt(Vector2 origin, Vector2 destination, ElementPalette palette)
@@ -260,12 +253,6 @@ public partial class CombatEffects : Node2D
         foreach (var bolt in _bolts)
         {
             var opacity = bolt.RemainingSeconds / BoltSeconds;
-            if (bolt.IsTrail)
-            {
-                DrawPolyline(bolt.Points, new Color(bolt.Palette.Main, opacity * TrailOpacity), TrailWidth);
-                continue;
-            }
-
             DrawPolyline(bolt.Points, new Color(bolt.Palette.Main, opacity * 0.5f), 9f);
             DrawPolyline(bolt.Points, new Color(bolt.Palette.Core, opacity), 3f);
         }
@@ -374,8 +361,7 @@ public partial class CombatEffects : Node2D
     private readonly record struct Bolt(
         Vector2[] Points,
         ElementPalette Palette,
-        float RemainingSeconds,
-        bool IsTrail = false);
+        float RemainingSeconds);
 
     private readonly record struct Explosion(
         Vector2 Position,

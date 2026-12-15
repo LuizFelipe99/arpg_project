@@ -9,8 +9,10 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
 {
     private const float FlickerRange = 480f;
     private const float ArrivalDistance = 26f;
-    private const float JumpInterval = 0.12f;
-    private const float MinimumVanishSeconds = 0.25f;
+    private const float JumpInterval = 0.25f;
+    private const float TravelSeconds = 0.12f;
+    private const float ReturnSeconds = 0.25f;
+    private const float VanishSafetySeconds = 1f;
     private const float LandingWardSeconds = 3f;
 
     public void Cast(SkillCast cast)
@@ -26,8 +28,11 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
         var jumpCount = 1 + (cast.Profile.Transformation == SkillTransformation.ChainingTargets
             ? cast.Profile.TransformationCount
             : 0);
-        var vanishId = cast.Caster.Vanish(Mathf.Max(MinimumVanishSeconds, JumpInterval * jumpCount));
-        var sequence = new FlickerSequence(origin, target, jumpCount, vanishId);
+        var ghost = new FlickerGhost();
+        ghost.Initialize(cast.Caster.BodySprite, origin);
+        toolkit.AddArea(ghost);
+        var vanishId = cast.Caster.Vanish(jumpCount * JumpInterval + ReturnSeconds + VanishSafetySeconds);
+        var sequence = new FlickerSequence(origin, target, jumpCount, vanishId, ghost);
         Jump(cast, sequence);
         if (jumpCount > 1)
         {
@@ -37,26 +42,22 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
 
     private void Jump(SkillCast cast, FlickerSequence sequence)
     {
-        if (sequence.IsOver)
+        if (sequence.IsOver || !GodotObject.IsInstanceValid(sequence.Ghost))
         {
+            sequence.IsOver = true;
             return;
         }
 
         if (!cast.Caster.IsAlive || !TryKeepTarget(cast.Caster, sequence))
         {
-            End(cast, sequence);
+            Return(cast, sequence);
             return;
         }
 
-        StrikeTarget(cast, sequence);
         sequence.RemainingJumps--;
-        if (sequence.RemainingJumps > 0)
-        {
-            return;
-        }
-
-        toolkit.Effects.ShowExplosion(sequence.Position, cast.Profile.Radius, SpellToolkit.GetPalette(cast));
-        End(cast, sequence);
+        var isLastJump = sequence.RemainingJumps == 0;
+        var arrival = FindArrival(sequence);
+        sequence.Ghost.TravelTo(arrival, TravelSeconds, () => Strike(cast, sequence, arrival, isLastJump));
     }
 
     private bool TryKeepTarget(Player caster, FlickerSequence sequence)
@@ -75,29 +76,49 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
         return true;
     }
 
-    private void StrikeTarget(SkillCast cast, FlickerSequence sequence)
+    private static Vector2 FindArrival(FlickerSequence sequence)
     {
-        var departure = sequence.Position;
         var targetPosition = sequence.Target.GlobalPosition;
         var side = sequence.Origin.IsEqualApprox(targetPosition)
             ? Vector2.Left
             : targetPosition.DirectionTo(sequence.Origin);
-        var arrival = targetPosition + side * ArrivalDistance;
-        if (!departure.IsEqualApprox(arrival))
+        return targetPosition + side * ArrivalDistance;
+    }
+
+    private void Strike(SkillCast cast, FlickerSequence sequence, Vector2 arrival, bool isLastJump)
+    {
+        if (sequence.IsOver)
         {
-            toolkit.Effects.ShowTrail(departure, arrival, SpellToolkit.GetPalette(cast));
+            return;
         }
 
         sequence.Position = arrival;
         toolkit.StrikeWithin(arrival, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        if (!isLastJump)
+        {
+            return;
+        }
+
+        toolkit.Effects.ShowExplosion(arrival, cast.Profile.Radius, SpellToolkit.GetPalette(cast));
+        Return(cast, sequence);
     }
 
-    private void End(SkillCast cast, FlickerSequence sequence)
+    private void Return(SkillCast cast, FlickerSequence sequence)
     {
         sequence.IsOver = true;
         Finish(cast, sequence.Position);
-        toolkit.Effects.ShowTrail(sequence.Position, sequence.Origin, SpellToolkit.GetPalette(cast));
-        cast.Caster.EndVanish(sequence.VanishId);
+        var ghost = sequence.Ghost;
+        if (!GodotObject.IsInstanceValid(ghost))
+        {
+            cast.Caster.EndVanish(sequence.VanishId);
+            return;
+        }
+
+        ghost.TravelTo(sequence.Origin, ReturnSeconds, () =>
+        {
+            ghost.QueueFree();
+            cast.Caster.EndVanish(sequence.VanishId);
+        });
     }
 
     private void Finish(SkillCast cast, Vector2 position)
@@ -121,11 +142,13 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
             .FirstOrDefault(enemy => enemy.IsAlive && caster.Camera.CanSee(enemy.GlobalPosition));
     }
 
-    private sealed class FlickerSequence(Vector2 origin, Enemy target, int jumpCount, int vanishId)
+    private sealed class FlickerSequence(Vector2 origin, Enemy target, int jumpCount, int vanishId, FlickerGhost ghost)
     {
+        public Vector2 Origin { get; } = origin;
+
         public int VanishId { get; } = vanishId;
 
-        public Vector2 Origin { get; } = origin;
+        public FlickerGhost Ghost { get; } = ghost;
 
         public Vector2 Position { get; set; } = origin;
 
