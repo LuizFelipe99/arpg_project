@@ -44,8 +44,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private float _slow;
     private float _wardFraction;
     private Vector2 _leapVelocity;
-    private Vector2 _lightRestPosition;
-    private PointLight2D _light = null!;
     private CanvasItem[] _concealableParts = [];
     private Action? _land;
     private bool _isVanished;
@@ -85,8 +83,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var body = GetNode<Sprite2D>("Body");
         var weapon = GetNode<Sprite2D>("Staff");
         _appearance = new PlayerAppearance(body, weapon, character.Look);
-        _light = GetNode<PointLight2D>("Light");
-        _lightRestPosition = _light.Position;
         _concealableParts = [this, body, weapon, AddOverheadBars()];
         character.Changed += () => _appearance.Wear(character.Look);
         character.PotionBelt.EffectsChanged += QueueRedraw;
@@ -133,7 +129,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     public override void _PhysicsProcess(double delta)
     {
-        FollowCameraWithLight();
         if (!IsAlive || IsTraveling)
         {
             return;
@@ -223,17 +218,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _damageImmunity.Start(seconds + ReappearImmunitySeconds);
     }
 
-    public void Blink(Vector2 position)
-    {
-        var displacement = position - GlobalPosition;
-        GlobalPosition = position;
-        ResetPhysicsInterpolation();
-        Camera.ResetPhysicsInterpolation();
-        Camera.Hold(displacement);
-        FollowCameraWithLight();
-        _light.ResetPhysicsInterpolation();
-    }
-
     private void Reappear()
     {
         if (!_isVanished)
@@ -243,7 +227,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         _isVanished = false;
         Conceal(false);
-        Camera.Release();
     }
 
     private void Conceal(bool isConcealed)
@@ -253,11 +236,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         {
             part.SelfModulate = tint;
         }
-    }
-
-    private void FollowCameraWithLight()
-    {
-        _light.Position = _lightRestPosition + Camera.Offset;
     }
 
     public void WalkTo(Node2D target, float reachDistance, Action reached)
@@ -288,7 +266,6 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _leapDuration.Start(0f);
         ResetPhysicsInterpolation();
         Reappear();
-        Camera.Recenter();
         if (IsAlive)
         {
             return;

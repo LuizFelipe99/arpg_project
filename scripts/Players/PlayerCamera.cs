@@ -5,14 +5,12 @@ namespace ArpgBase.Players;
 
 public partial class PlayerCamera : Camera2D
 {
-    private const float GlideSeconds = 0.8f;
     private const float SightMargin = 0.8f;
     private const float FarthestZoom = 0.6f;
     private const float ClosestZoom = 1.2f;
     private const float ZoomStep = 0.1f;
     private const float ZoomSeconds = 0.25f;
 
-    private Tween? _glide;
     private Tween? _zoomGlide;
     private float _targetZoom = 1f;
 
@@ -62,32 +60,6 @@ public partial class PlayerCamera : Camera2D
         var halfView = GetViewportRect().Size / Zoom * 0.5f * SightMargin;
         var offset = position - GetScreenCenterPosition();
         return Mathf.Abs(offset.X) <= halfView.X && Mathf.Abs(offset.Y) <= halfView.Y;
-    }
-
-    public void Hold(Vector2 displacement)
-    {
-        _glide?.Kill();
-        Offset -= displacement;
-    }
-
-    public void Release()
-    {
-        _glide?.Kill();
-        if (Offset == Vector2.Zero)
-        {
-            return;
-        }
-
-        _glide = CreateTween().SetProcessMode(Tween.TweenProcessMode.Physics);
-        _glide.TweenProperty(this, "offset", Vector2.Zero, GlideSeconds)
-            .SetTrans(Tween.TransitionType.Sine)
-            .SetEase(Tween.EaseType.InOut);
-    }
-
-    public void Recenter()
-    {
-        _glide?.Kill();
-        Offset = Vector2.Zero;
     }
 
     private void GlideToZoom(float requestedZoom)
