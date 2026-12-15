@@ -96,7 +96,7 @@
   {
     "id": "drowned",
     "name": "Afogado",
-    "texturePath": "res://assets/sprites/drowned.png",
+    "texturePath": "res://assets/pixel_crawler/undead/drowned.png",
     "bloodColor": "86b0a4",
     "health": 34,
     "damage": 9,
@@ -106,7 +106,33 @@
     "experience": 12,
     "dropChance": 0.09,
     "knockbackFactor": 0.8,
-    "scale": 3,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/undead/drowned_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Ice": 0.2,
       "Lightning": -0.25
@@ -115,7 +141,7 @@
   {
     "id": "shell_crab",
     "name": "Caranguejo Couraçado",
-    "texturePath": "res://assets/sprites/shell_crab.png",
+    "texturePath": "res://assets/pixel_crawler/beasts/shell_crab.png",
     "bloodColor": "e0704a",
     "health": 80,
     "damage": 13,
@@ -125,7 +151,33 @@
     "experience": 24,
     "dropChance": 0.13,
     "knockbackFactor": 0.35,
-    "scale": 3.4,
+    "scale": 2.2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/beasts/shell_crab_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 22,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Physical": 0.35,
       "Lightning": -0.2
@@ -134,7 +186,7 @@
   {
     "id": "bog_spitter",
     "name": "Cuspidor do Lodo",
-    "texturePath": "res://assets/sprites/bog_spitter.png",
+    "texturePath": "res://assets/pixel_crawler/undead/bog_spitter.png",
     "bloodColor": "9ac050",
     "health": 26,
     "damage": 8,
@@ -144,9 +196,35 @@
     "experience": 17,
     "dropChance": 0.11,
     "knockbackFactor": 1,
-    "scale": 3,
+    "scale": 2.2,
     "projectileSpeed": 265,
     "projectileColor": "a8e04a",
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/undead/bog_spitter_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Poison": 0.35,
       "Fire": -0.2
@@ -155,7 +233,7 @@
   {
     "id": "frost_wolf",
     "name": "Lobo da Geada",
-    "texturePath": "res://assets/sprites/frost_wolf.png",
+    "texturePath": "res://assets/pixel_crawler/beasts/frost_wolf.png",
     "bloodColor": "c8e0f4",
     "health": 28,
     "damage": 9,
@@ -165,8 +243,34 @@
     "experience": 16,
     "dropChance": 0.09,
     "knockbackFactor": 1.2,
-    "scale": 3,
+    "scale": 2.2,
     "slowOnHit": 0.2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/beasts/frost_wolf_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 24,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Ice": 0.25,
       "Fire": -0.2
@@ -175,7 +279,7 @@
   {
     "id": "ice_wraith",
     "name": "Espectro Gélido",
-    "texturePath": "res://assets/sprites/ice_wraith.png",
+    "texturePath": "res://assets/pixel_crawler/undead/ice_wraith.png",
     "bloodColor": "8fc0ff",
     "health": 30,
     "damage": 9,
@@ -185,10 +289,36 @@
     "experience": 22,
     "dropChance": 0.11,
     "knockbackFactor": 1,
-    "scale": 3,
+    "scale": 2,
     "projectileSpeed": 290,
     "projectileColor": "9ce8ff",
     "slowOnHit": 0.35,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/undead/ice_wraith_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Ice": 0.3,
       "Fire": -0.25
@@ -197,7 +327,7 @@
   {
     "id": "ice_golem",
     "name": "Golem de Gelo",
-    "texturePath": "res://assets/sprites/ice_golem.png",
+    "texturePath": "res://assets/pixel_crawler/beasts/ice_golem.png",
     "bloodColor": "a8e4ff",
     "health": 130,
     "damage": 17,
@@ -207,8 +337,34 @@
     "experience": 46,
     "dropChance": 0.2,
     "knockbackFactor": 0.15,
-    "scale": 4.2,
+    "scale": 2.6,
     "deathBlastRadius": 105,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/beasts/ice_golem_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 34,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Ice": 0.25,
       "Physical": 0.2,
@@ -297,8 +453,8 @@
   },
   {
     "id": "ember_crawler",
-    "name": "Rastejante de Brasa",
-    "texturePath": "res://assets/sprites/crawler.png",
+    "name": "Esqueleto em Brasa",
+    "texturePath": "res://assets/pixel_crawler/undead/ember_crawler.png",
     "bloodColor": "ffa050",
     "health": 30,
     "damage": 9,
@@ -308,8 +464,33 @@
     "experience": 10,
     "dropChance": 0.1,
     "knockbackFactor": 1.0,
-    "scale": 3,
-    "tintHex": "ffa070",
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/undead/ember_crawler_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Fire": 0.25,
       "Ice": -0.2
@@ -318,7 +499,7 @@
   {
     "id": "cinder_hound",
     "name": "Cão de Cinzas",
-    "texturePath": "res://assets/sprites/frost_wolf.png",
+    "texturePath": "res://assets/pixel_crawler/beasts/cinder_hound.png",
     "bloodColor": "ffb060",
     "health": 34,
     "damage": 11,
@@ -328,9 +509,34 @@
     "experience": 20,
     "dropChance": 0.09,
     "knockbackFactor": 1.2,
-    "scale": 3,
+    "scale": 2.2,
     "slowOnHit": 0,
-    "tintHex": "ff9a5a",
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/beasts/cinder_hound_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 24,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Fire": 0.2,
       "Poison": -0.15
@@ -339,7 +545,7 @@
   {
     "id": "ash_wraith",
     "name": "Espectro de Cinzas",
-    "texturePath": "res://assets/sprites/ice_wraith.png",
+    "texturePath": "res://assets/pixel_crawler/undead/ash_wraith.png",
     "bloodColor": "ff8a4a",
     "health": 36,
     "damage": 11,
@@ -349,11 +555,36 @@
     "experience": 26,
     "dropChance": 0.11,
     "knockbackFactor": 1,
-    "scale": 3,
+    "scale": 2,
     "projectileSpeed": 290,
     "projectileColor": "ff8a3a",
     "slowOnHit": 0,
-    "tintHex": "ff7a4a",
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/undead/ash_wraith_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Fire": 0.3,
       "Death": 0.2,
@@ -363,7 +594,7 @@
   {
     "id": "magma_golem",
     "name": "Golem de Magma",
-    "texturePath": "res://assets/sprites/ice_golem.png",
+    "texturePath": "res://assets/pixel_crawler/beasts/magma_golem.png",
     "bloodColor": "ff7030",
     "health": 150,
     "damage": 20,
@@ -373,9 +604,34 @@
     "experience": 54,
     "dropChance": 0.2,
     "knockbackFactor": 0.15,
-    "scale": 4.2,
+    "scale": 2.6,
     "deathBlastRadius": 110,
-    "tintHex": "ff6a3a",
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/beasts/magma_golem_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 34,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
     "resistances": {
       "Fire": 0.3,
       "Physical": 0.25,
