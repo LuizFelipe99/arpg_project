@@ -7,6 +7,12 @@ public enum ZoneKind
     Boss
 }
 
+public enum MapLayout
+{
+    Open,
+    Dungeon
+}
+
 public sealed record ZoneEnemy(string EnemyId, float Weight);
 
 public readonly record struct MapPosition(float X, float Y);
@@ -36,7 +42,8 @@ public sealed record ZoneDefinition(
     string? HouseTexturePath = null,
     string? PoolTexturePath = null,
     string? SceneryId = null,
-    LootSpecialty? Specialty = null)
+    LootSpecialty? Specialty = null,
+    MapLayout Layout = MapLayout.Open)
 {
     public bool IsTown => Kind == ZoneKind.Town;
 }

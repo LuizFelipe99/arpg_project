@@ -107,7 +107,8 @@ public partial class Zone : Node2D
         {
             ZoneKind.Town => TownLayoutGenerator.Generate(definition),
             ZoneKind.Boss => BossLayoutGenerator.Generate(definition),
-            _ => HuntLayoutGenerator.Generate(definition, random)
+            _ when definition.Layout == MapLayout.Dungeon => HuntLayoutGenerator.Generate(definition, random),
+            _ => OpenFieldLayoutGenerator.Generate(definition, random)
         };
     }
 
