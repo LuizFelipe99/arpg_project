@@ -52,6 +52,8 @@ A roda do mouse muda o zoom da câmera em passos de 10%, de 60% (mais afastado) 
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
 
+No canto superior esquerdo fica a moldura do herói (`PlayerFrame`): retrato numa moldura escura com pontas, nome da classe em vermelho, barra de vida vermelha e de mana azul com o valor atual / máximo escrito dentro, uma faixa fina de experiência e, embaixo do retrato, um escudo com o nível. A arte é desenhada por código em pixels grandes (`PlayerFrameArt`), sem brilho nem piscar. Tamanhos, posição, escala dos pixels e tamanhos de fonte ficam em `data/hud_frame.json`. Ao lado do escudo há um losango para o nível de paragon, que ainda não existe: ele fica escondido (`showsParagon: false`). Para ligar, troque para `true` e passe o valor em `PlayerFrame.ParagonLevel` (hoje devolve 0).
+
 **Sem clarões nem efeitos de área** fica ligado por padrão, inclusive em configurações antigas, porque muitos clarões seguidos causam tontura e enjoo. Com ele ligado, as explosões e os cones das magias e da queima não são desenhados nem soltam faíscas: o dano em área aparece só na vida dos inimigos. A tela não fica mais vermelha ao levar dano, e os inimigos atingidos não piscam. Os cortes do ataque continuam, limitados por `FlashLimiter` (3 fortes por segundo, os outros fracos, nunca empilhados no mesmo lugar e no máximo 6 ao mesmo tempo), as faíscas caem pela metade (até 350 na tela), e as áreas que ficam no chão, como auras e círculos, continuam visíveis. Os avisos dos perigos dos chefes nunca são escondidos. Desligado, tudo volta a ser como antes.
 
 ## Progressão
@@ -231,5 +233,7 @@ Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LI
 Cenário, orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). O Bosque Sombrio usa orcs e árvores; as Catacumbas Esquecidas, piso de pedra, túmulos, suportes de armas, ossos e esqueletos (`crypt` em `sceneries.json`); a Fenda das Brasas e o Covil do Devorador, chão de cinzas com brasas, árvores queimadas, rochas, fogueiras e orcs de pele cinzenta (`ember_rift`). As cores foram ajustadas para cada mapa. O chefe Ignaroth e a entrada da caverna ainda usam a arte antiga, porque o pacote não tem chefe nem caverna. Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
 
 Bolsinho: arte própria do projeto, desenhada por código no jogo (`CompanionSprite`).
+
+Moldura da vida e da mana: arte própria do projeto, desenhada por código no jogo (`PlayerFrameArt`), inspirada só no estilo de ARPGs como Hero Siege.
 
 Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel, amuleto e os três cintos nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.
