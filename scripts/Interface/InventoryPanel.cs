@@ -13,12 +13,12 @@ public partial class InventoryPanel : PanelContainer
     private const string ReceiverEquipHint = "Botão direito: equipar ou usar";
     private const string ShortcutsHint =
         "Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas";
-    private const string GemSummaryIconPath = "res://assets/gems/gem_ruby_2.png";
     private const string LockedHint = "Item travado. Shift + botão direito destrava.";
     private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
     private const float AlmostFullRatio = 0.9f;
     private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
+    private const string CurrencyIdleHint = "Use na bancada (essências e gemas) ou guarde no baú.";
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
@@ -26,12 +26,6 @@ public partial class InventoryPanel : PanelContainer
     private static readonly Color CapacityColor = new(0.94f, 0.81f, 0.53f);
 
     private static readonly Vector2[] WeaponSetTabPositions = [new(24f, 36f), new(312f, 36f)];
-
-    private static readonly Dictionary<PotionType, Vector2> PotionCounterPositions = new()
-    {
-        [PotionType.Health] = new Vector2(124f, 112f),
-        [PotionType.Mana] = new Vector2(258f, 112f)
-    };
 
     private static readonly EquipmentSlotLayout[] EquipmentLayouts =
     [
@@ -48,17 +42,14 @@ public partial class InventoryPanel : PanelContainer
 
     private readonly Dictionary<EquipmentSlot, ItemSlotButton> _equipmentButtons = [];
     private readonly List<ItemSlotButton> _inventoryButtons = [];
-    private readonly List<PotionCounter> _potionCounters = [];
+    private readonly List<CurrencySlotButton> _currencyButtons = [];
     private readonly List<WeaponSetTabs> _weaponSetTabs = [];
-    private readonly Button _gemSummaryButton = new();
+    private readonly PotionSlotBar _potionSlotBar = new();
 
     [Export] private Control _equipmentArea = null!;
     [Export] private GridContainer _inventoryGrid = null!;
     [Export] private Label _capacityLabel = null!;
     [Export] private Label _goldLabel = null!;
-    [Export] private EssenceCounterRow _essenceRow = null!;
-
-    private readonly PotionBeltRow _potionBeltRow = new();
     [Export] private Label _attackLabel = null!;
     [Export] private Label _defenseLabel = null!;
     [Export] private Label _hintLabel = null!;
@@ -79,6 +70,9 @@ public partial class InventoryPanel : PanelContainer
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
 
+    private ICurrencyReceiver? ActiveCurrencyReceiver =>
+        _itemReceivers.OfType<ICurrencyReceiver>().FirstOrDefault(receiver => receiver.IsReceiving);
+
     public void Initialize(
         Character character,
         GameCatalog catalog,
@@ -96,16 +90,13 @@ public partial class InventoryPanel : PanelContainer
         _itemReceivers = itemReceivers;
         CreateSilhouette();
         CreateEquipmentButtons(tooltip);
+        CreateCurrencyButtons();
         CreateInventoryButtons(tooltip);
         CreateTransitionEffects();
-        CreatePotionCounters();
         CreateWeaponSetTabs();
         _damageEstimator = new DamageEstimator(catalog, character);
-        _essenceRow.Initialize(string.Empty, catalog.Essences);
-        MoveGoldToCurrencyRow();
-        CreateGemSummary();
-        _essenceRow.EssenceClicked += SendEssence;
-        AddPotionBeltRow(character, catalog);
+        _goldLabel.HorizontalAlignment = HorizontalAlignment.Right;
+        AddPotionSlotBar(character, catalog);
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
         character.Changed += RefreshWhenVisible;
@@ -156,14 +147,18 @@ public partial class InventoryPanel : PanelContainer
         _equipmentArea.MoveChild(silhouette, 0);
     }
 
-    private void CreatePotionCounters()
+    private void CreateCurrencyButtons()
     {
-        foreach (var (potionType, position) in PotionCounterPositions)
+        var currencies = _catalog.Essences.Select(CurrencyDisplay.FromEssence)
+            .Concat(_catalog.Gems.Select(CurrencyDisplay.FromGem));
+        foreach (var currency in currencies)
         {
-            var potionCounter = new PotionCounter { Position = position };
-            potionCounter.Initialize(_catalog.GetPotion(potionType));
-            _potionCounters.Add(potionCounter);
-            _equipmentArea.AddChild(potionCounter);
+            var currencyButton = new CurrencySlotButton { Visible = false };
+            currencyButton.Initialize(currency, InventorySlotSize);
+            currencyButton.PrimaryClicked += SendCurrency;
+            currencyButton.SecondaryClicked += clickedCurrency => SendCurrency(clickedCurrency, false);
+            _currencyButtons.Add(currencyButton);
+            _inventoryGrid.AddChild(currencyButton);
         }
     }
 
@@ -176,52 +171,6 @@ public partial class InventoryPanel : PanelContainer
             _weaponSetTabs.Add(weaponSetTabs);
             _equipmentArea.AddChild(weaponSetTabs);
         }
-    }
-
-    private void CreateGemSummary()
-    {
-        _gemSummaryButton.Icon = GD.Load<Texture2D>(GemSummaryIconPath);
-        _gemSummaryButton.ExpandIcon = true;
-        _gemSummaryButton.Flat = true;
-        _gemSummaryButton.FocusMode = FocusModeEnum.None;
-        _gemSummaryButton.TextureFilter = TextureFilterEnum.LinearWithMipmaps;
-        _gemSummaryButton.CustomMinimumSize = new Vector2(54f, 30f);
-        _gemSummaryButton.AddThemeConstantOverride("icon_max_width", 22);
-        _gemSummaryButton.AddThemeFontSizeOverride("font_size", 14);
-        _gemSummaryButton.Pressed += SendGems;
-        _essenceRow.AddChild(_gemSummaryButton);
-    }
-
-    private void SendGems()
-    {
-        if (_itemReceivers.OfType<IGemReceiver>().FirstOrDefault(receiver => receiver.IsReceiving) is not { } gemReceiver)
-        {
-            return;
-        }
-
-        gemReceiver.ReceiveAllGems();
-    }
-
-    private void RefreshGemSummary()
-    {
-        var gemLines = _catalog.Gems
-            .Where(gem => _character.Gems.Count(gem.Id) > 0)
-            .Select(gem => $"{gem.Name} ×{_character.Gems.Count(gem.Id)}")
-            .ToList();
-        var gemReceiver = _itemReceivers.OfType<IGemReceiver>().FirstOrDefault(receiver => receiver.IsReceiving);
-        var summary = gemLines.Count == 0 ? "Gemas: nenhuma" : $"Gemas\n{string.Join("\n", gemLines)}";
-        _gemSummaryButton.Text = $"×{_character.Gems.Counts.Values.Sum():N0}";
-        _gemSummaryButton.TooltipText = gemReceiver is null
-            ? $"{summary}\n\nEngaste na bancada (aba Gemas)."
-            : $"{summary}\n\n{gemReceiver.GemHint}";
-    }
-
-    private void MoveGoldToCurrencyRow()
-    {
-        _goldLabel.Reparent(_essenceRow, false);
-        _essenceRow.MoveChild(_goldLabel, 1);
-        _goldLabel.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
-        _goldLabel.CustomMinimumSize = new Vector2(96f, 0f);
     }
 
     private void CreateTransitionEffects()
@@ -343,14 +292,15 @@ public partial class InventoryPanel : PanelContainer
         _character.RequestDrop(item);
     }
 
-    private void SendEssence(EssenceDefinition essence, bool isMovingAll)
+    private void SendCurrency(CurrencyDisplay currency, bool isMovingAll)
     {
-        if (ActiveReceiver is not IEssenceReceiver essenceReceiver)
+        if (ActiveCurrencyReceiver is not { } currencyReceiver)
         {
+            ShowHint(CurrencyIdleHint, HintColor);
             return;
         }
 
-        essenceReceiver.ReceiveEssence(essence, isMovingAll);
+        currencyReceiver.ReceiveCurrency(currency.Id, isMovingAll);
     }
 
     private void HandleVisibilityChanged()
@@ -366,12 +316,12 @@ public partial class InventoryPanel : PanelContainer
         _defenseReadout.ForgetShownValues();
     }
 
-    private void AddPotionBeltRow(Character character, GameCatalog catalog)
+    private void AddPotionSlotBar(Character character, GameCatalog catalog)
     {
-        _potionBeltRow.Initialize(character.PotionBelt, catalog);
-        var essenceRowParent = _essenceRow.GetParent();
-        essenceRowParent.AddChild(_potionBeltRow);
-        essenceRowParent.MoveChild(_potionBeltRow, _essenceRow.GetIndex() + 1);
+        _potionSlotBar.Initialize(character, catalog);
+        var equipmentParent = _equipmentArea.GetParent();
+        equipmentParent.AddChild(_potionSlotBar);
+        equipmentParent.MoveChild(_potionSlotBar, _equipmentArea.GetIndex() + 1);
     }
 
     private void RefreshWhenVisible()
@@ -392,14 +342,12 @@ public partial class InventoryPanel : PanelContainer
             _inventoryButtons[buttonIndex].DisplayLock(item is not null && _character.IsLocked(item));
         }
 
+        RefreshCurrencies();
         RefreshCapacity();
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
-        _essenceRow.Display(_character.Essences.Count, (receiver as IEssenceReceiver)?.EssenceHint ?? string.Empty);
-        RefreshGemSummary();
-        _potionBeltRow.Display();
+        _potionSlotBar.Display();
         ShowHint(DescribeShortcuts(receiver), HintColor);
         RefreshStats();
-        _potionCounters.ForEach(potionCounter => potionCounter.Display(_character));
         _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
     }
 
@@ -415,9 +363,28 @@ public partial class InventoryPanel : PanelContainer
             : ItemSearchState.Miss;
     }
 
+    private void RefreshCurrencies()
+    {
+        var currencyHint = ActiveCurrencyReceiver?.CurrencyHint ?? CurrencyIdleHint;
+        foreach (var currencyButton in _currencyButtons)
+        {
+            var count = _character.FindCurrencyPouch(currencyButton.Currency.Id).Count(currencyButton.Currency.Id);
+            currencyButton.Visible = count > 0;
+            currencyButton.Display(count, currencyHint);
+        }
+
+        var shownItemSlots = Math.Max(
+            _character.Inventory.Count,
+            Character.InventoryCapacity - _character.CarriedCurrencyStackCount);
+        for (var buttonIndex = 0; buttonIndex < _inventoryButtons.Count; buttonIndex++)
+        {
+            _inventoryButtons[buttonIndex].Visible = buttonIndex < shownItemSlots;
+        }
+    }
+
     private void RefreshCapacity()
     {
-        var usedSlots = _character.Inventory.Count;
+        var usedSlots = _character.UsedInventorySlots;
         var isAlmostFull = usedSlots >= Character.InventoryCapacity * AlmostFullRatio;
         _capacityLabel.Text = isAlmostFull
             ? $"Mochila  {usedSlots}/{Character.InventoryCapacity}  (quase cheia)"
