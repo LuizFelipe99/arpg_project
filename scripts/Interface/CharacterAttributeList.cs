@@ -19,8 +19,9 @@ public partial class CharacterAttributeList : VBoxContainer
     public void Initialize(Character character, GameCatalog catalog)
     {
         _character = character;
-        AddThemeConstantOverride("separation", 2);
+        AddThemeConstantOverride("separation", 10);
         _pointsLabel.AddThemeColorOverride("font_color", PointsColor);
+        _pointsLabel.AddThemeFontSizeOverride("font_size", 15);
         AddChild(_pointsLabel);
         foreach (var attribute in catalog.Attributes)
         {
@@ -33,7 +34,7 @@ public partial class CharacterAttributeList : VBoxContainer
             Modulate = new Color(1f, 1f, 1f, 0.55f),
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
-        usageLabel.AddThemeFontSizeOverride("font_size", 11);
+        usageLabel.AddThemeFontSizeOverride("font_size", 12);
         AddChild(usageLabel);
     }
 

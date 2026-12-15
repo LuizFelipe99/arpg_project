@@ -39,7 +39,8 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | X | Trocar o conjunto de arma e escudo (1 ou 2) |
 | F ou clique | Usar waypoint, portal ou caverna |
 | I | Inventário |
-| C ou K | Personagem: atributos, status e árvores de magia na mesma janela |
+| C | Personagem, aba Atributos: atributos e status |
+| K | Personagem, aba Magias: árvores de magia |
 | M | Mapa do mundo |
 | Tab | Mapa da área atual |
 | P | Sala de amigos e troca de itens |
@@ -160,7 +161,7 @@ O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomei
 
 As janelas ficam em duas áreas: o inventário sempre à direita e uma janela principal à esquerda (personagem, baú, mercadora, bancada, sala de amigos, aprimoramentos ou mapa do mundo). Abrir uma janela da esquerda fecha a que estava lá, e assim nada fica por cima do inventário. O mapa do mundo e os aprimoramentos são largos demais para dividir a tela, então fecham o inventário ao abrir (e abrir o inventário fecha os dois). A regra fica em `ExclusiveWindowGroup` e em `Hud.ArrangeWindows`. As janelas da esquerda ficam sempre dentro da tela, centradas na altura e com 8 de margem. Personagem, aprimoramentos e mapa do mundo ficam centrados no espaço livre: a tela inteira, ou o que sobra à esquerda do inventário aberto. Baú, mercadora, bancada e sala ficam colados à esquerda. Se uma janela não couber, ela diminui por inteiro até caber, sem cortar nada. A conta fica em `WindowLayout` e refaz a posição ao abrir a janela, ao mudar o tamanho dela ou da tela e ao abrir ou fechar o inventário.
 
-A janela do personagem (C ou K) junta tudo: à esquerda os atributos, com o efeito de cada um ao passar o mouse, e os status em abas **Base**, **Ofensivo** e **Defensivo**; à direita as duas árvores de magia da classe. O botão **+** ao lado de uma magia abre os aprimoramentos, e **Voltar** retorna à janela. A janela fica em `CharacterWindow`, montada a partir de `CharacterAttributeList`, `CharacterStatSheet` e `SkillTreeBoard`.
+A janela do personagem tem duas abas. **Atributos** (C) mostra à esquerda os atributos, com o efeito de cada um ao passar o mouse, e à direita os status em abas **Base**, **Ofensivo** e **Defensivo**, com letras maiores e mais espaço entre as linhas. **Magias** (K) mostra as duas árvores de magia da classe e as builds. Apertar a tecla da aba aberta fecha a janela; a outra tecla troca de aba. O botão de redistribuir aparece só na aba dele. O botão **+** ao lado de uma magia abre os aprimoramentos, e **Voltar** retorna à janela. A janela fica em `CharacterWindow`, montada a partir de `CharacterAttributeList`, `CharacterStatSheet` e `SkillTreeBoard`.
 
 Cada personagem tem 3 **builds** salvas, nos botões 1, 2 e 3 em cima das árvores. Uma build guarda pontos de magia, aprimoramentos, atributos e atalhos da barra; o que muda na build ativa é salvo nela sozinho. A troca só funciona na cidade. O campo ao lado renomeia a build ativa (Enter), e **Copiar para** copia a build ativa para outro espaço. Os pontos ganhos ao subir de nível valem para todas, e redistribuir afeta só a ativa. Saves antigos abrem com a build atual no espaço 1 (`Builds` e `ActiveBuildIndex` no save do personagem; não vão pela rede).
 
