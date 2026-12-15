@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using ArpgBase.Skills;
 using Godot;
 
@@ -5,6 +6,8 @@ namespace ArpgBase.Players;
 
 public sealed class LocalPlayerInput : IPlayerCommandSource
 {
+    private const float MouseWalkDeadZone = 14f;
+
     public PlayerCommand ReadCommand(Player player)
     {
         if (player.GetViewport().GuiGetFocusOwner() is LineEdit)
@@ -13,14 +16,25 @@ public sealed class LocalPlayerInput : IPlayerCommandSource
         }
 
         var isPointerOverInterface = player.GetViewport().GuiGetHoveredControl() is not null;
+        var isLeftHeld = !isPointerOverInterface && Input.IsActionPressed("attack");
+        var isWalkingByMouse = GameSettings.LeftClickAction == LeftClickAction.Move && !Input.IsKeyPressed(Key.Shift);
+        var keyboardDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
         return new PlayerCommand(
-            Input.GetVector("move_left", "move_right", "move_up", "move_down"),
+            isLeftHeld && isWalkingByMouse && keyboardDirection == Vector2.Zero
+                ? ReadMouseWalkDirection(player)
+                : keyboardDirection,
             player.GetGlobalMousePosition(),
-            !isPointerOverInterface && Input.IsActionPressed("attack"),
+            isLeftHeld && !isWalkingByMouse,
             Input.IsActionJustPressed("dash"),
             Input.IsActionJustPressed("open_portal"),
             isPointerOverInterface ? [] : ReadRequestedSkillSlots(),
             ReadRequestedPotionSlots());
+    }
+
+    private static Vector2 ReadMouseWalkDirection(Player player)
+    {
+        var offset = player.GetGlobalMousePosition() - player.GlobalPosition;
+        return offset.Length() < MouseWalkDeadZone ? Vector2.Zero : offset.Normalized();
     }
 
     private static List<int> ReadRequestedPotionSlots()

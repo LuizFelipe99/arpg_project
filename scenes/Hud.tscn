@@ -156,6 +156,7 @@ mouse_filter = 2
 script = ExtResource("7")
 _pixelsPerCell = 8.0
 _isCenteredOnPlayer = false
+_isAreaMap = true
 
 [node name="BossBar" type="VBoxContainer" parent="." node_paths=PackedStringArray("_nameLabel", "_healthBar")]
 visible = false

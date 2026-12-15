@@ -279,6 +279,17 @@ public partial class Game : Node2D
             return;
         }
 
+        player.ChannelPortal(_catalog.TownPortal.ChannelSeconds, () => OpenTownPortalAt(player));
+    }
+
+    private void OpenTownPortalAt(Player player)
+    {
+        if (_horde.Boss is { IsAwake: true })
+        {
+            player.RaiseMessage("O portal não abre durante a luta");
+            return;
+        }
+
         var zone = _navigator.CurrentZone;
         var town = _catalog.GetTownOfAct(zone.Definition.Act);
         var townPortal = zone.OpenTownPortal(player.GlobalPosition + TownPortalOffset);
