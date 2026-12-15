@@ -40,6 +40,7 @@ public partial class Game : Node2D
     private bool _hasLeftTown = true;
     private GroupTravel _groupTravel = null!;
     private BossChargeTracker _bossChargeTracker = null!;
+    private LootCompanion _companion = null!;
 
     public override void _Ready()
     {
@@ -53,6 +54,9 @@ public partial class Game : Node2D
         _autosave.Saving += _wallet.SavePendingChanges;
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
+        _companion = new LootCompanion();
+        _companion.Initialize(_catalog.Companion, _player, _lootSpawner);
+        AddChild(_companion);
         _player.Character.ItemDropped += DropNearPlayer;
         _player.Character.DropRequested += DropFromInventory;
         _merchant = new Merchant(
@@ -174,6 +178,7 @@ public partial class Game : Node2D
 
     private void HandleZoneEntered(Zone zone)
     {
+        _companion.ReturnToPlayer();
         if (zone.Definition.IsTown)
         {
             _player.Character.PotionBelt.EndEffects();

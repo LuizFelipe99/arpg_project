@@ -16,6 +16,16 @@ public partial class Pickup : Area2D
 
     protected virtual bool IsCollectedOnTouch => true;
 
+    public virtual bool IsFetchedByCompanion => false;
+
+    public Texture2D? IconTexture => _icon?.Texture;
+
+    public bool TryDeliverTo(Player player)
+    {
+        PlayerTouched?.Invoke(player);
+        return IsQueuedForDeletion();
+    }
+
     protected void ShowIcon(string iconPath)
     {
         _icon = GetNode<Sprite2D>("Icon");

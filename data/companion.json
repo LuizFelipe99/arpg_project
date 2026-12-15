@@ -1,0 +1,11 @@
+{
+  "name": "Bolsinho",
+  "fetchRadius": 300,
+  "flySpeed": 420,
+  "followDistance": 52,
+  "restRadius": 14,
+  "followSharpness": 5,
+  "grabDistance": 14,
+  "teleportDistance": 900,
+  "carrySeconds": 0.6
+}

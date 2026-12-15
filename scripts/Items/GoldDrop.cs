@@ -8,6 +8,8 @@ public partial class GoldDrop : Pickup
 
     private static readonly Color GlowColor = new(1f, 0.8f, 0.3f, 0.2f);
 
+    public override bool IsFetchedByCompanion => true;
+
     public override void _Ready()
     {
         ShowIcon(IconPath);
