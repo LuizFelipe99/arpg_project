@@ -14,7 +14,7 @@
     },
     "baseDamage": 9.5,
     "damagePerLevel": 2,
-    "attacksPerSecond": 3.95,
+    "attacksPerSecond": 1.6,
     "speedStat": "CastSpeed",
     "criticalChance": 0.043,
     "criticalDamage": 1.98,
