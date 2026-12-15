@@ -189,25 +189,47 @@ public sealed class OpenFieldLayoutGenerator(ZoneDefinition definition, Random r
             .Where(cell => _layout.IsWalkable(cell) && flowField.GetDistance(cell) == FlowField.Unreachable)
             .ToList();
         unreachableCells.ForEach(cell => _layout.SetWalkable(cell, false));
+        _clearings.RemoveAll(clearing => !_layout.IsWalkable(clearing));
     }
 
     private void AssignLandmarks()
     {
-        var entryCell = _clearings[random.Next(_clearings.Count)];
+        var (entryCell, exitCell) = FindFarthestClearingPair();
         var flowField = new FlowField(_layout);
         flowField.Rebuild([entryCell], _layout.Width * _layout.Height);
-        var clearingsByDistance = _clearings.OrderBy(flowField.GetDistance).ToList();
-        var waypointCell = clearingsByDistance[1];
+        var waypointCell = _clearings.Where(clearing => clearing != entryCell).MinBy(flowField.GetDistance);
         _layout.EntryCell = entryCell;
         _layout.WaypointCell = waypointCell;
-        _layout.ExitCell = clearingsByDistance[^1];
+        _layout.ExitCell = exitCell;
         var distantClearings = _clearings
-            .Where(clearing => clearing != waypointCell && clearing.DistanceTo(entryCell) >= SafeDistanceFromEntry)
+            .Where(clearing => clearing != waypointCell && flowField.GetDistance(clearing) >= SafeDistanceFromEntry)
             .ToList();
         var packClearings = distantClearings.Count >= MinimumPackClearings
             ? distantClearings
             : _clearings.Where(clearing => clearing != entryCell && clearing != waypointCell).ToList();
         PlacePacks(packClearings);
+    }
+
+    private (Vector2I Entry, Vector2I Exit) FindFarthestClearingPair()
+    {
+        var farthestPair = (_clearings[0], _clearings[^1]);
+        var farthestDistance = -1;
+        foreach (var origin in _clearings)
+        {
+            var flowField = new FlowField(_layout);
+            flowField.Rebuild([origin], _layout.Width * _layout.Height);
+            var destination = _clearings.MaxBy(flowField.GetDistance);
+            var distance = flowField.GetDistance(destination);
+            if (distance <= farthestDistance)
+            {
+                continue;
+            }
+
+            farthestDistance = distance;
+            farthestPair = (origin, destination);
+        }
+
+        return random.Next(2) == 0 ? farthestPair : (farthestPair.Item2, farthestPair.Item1);
     }
 
     private void PlacePacks(IReadOnlyList<Vector2I> packClearings)
