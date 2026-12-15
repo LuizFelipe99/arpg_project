@@ -224,6 +224,6 @@ Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma 
 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).
 
-Cenário e orcs do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
+Cenário, orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io). O Bosque Sombrio usa orcs e árvores; as Catacumbas Esquecidas, piso de pedra, túmulos, suportes de armas, ossos e esqueletos (`crypt` em `sceneries.json`); a Fenda das Brasas e o Covil do Devorador, chão de cinzas com brasas, árvores queimadas, rochas, fogueiras e orcs de pele cinzenta (`ember_rift`). As cores foram ajustadas para cada mapa. O chefe Ignaroth e a entrada da caverna ainda usam a arte antiga, porque o pacote não tem chefe nem caverna. Termos em `assets/pixel_crawler/LICENSE.txt`. Os sprites não podem ser vendidos separadamente, mesmo editados.
 
 Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel, amuleto e os três cintos nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.

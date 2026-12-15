@@ -526,5 +526,276 @@
       "Lightning": 0.2,
       "Ice": -0.15
     }
+  },
+  {
+    "id": "skeleton_grunt",
+    "name": "Esqueleto",
+    "texturePath": "res://assets/pixel_crawler/skeletons/grunt.png",
+    "bloodColor": "d8cfb8",
+    "health": 24,
+    "damage": 6,
+    "speed": 105,
+    "attackRange": 34,
+    "attackInterval": 0.9,
+    "experience": 6,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.0,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/skeletons/grunt_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
+    "resistances": {
+      "Poison": 0.4,
+      "Fire": -0.15
+    }
+  },
+  {
+    "id": "skeleton_rogue",
+    "name": "Esqueleto Ladino",
+    "texturePath": "res://assets/pixel_crawler/skeletons/rogue.png",
+    "bloodColor": "d8cfb8",
+    "health": 16,
+    "damage": 5,
+    "speed": 175,
+    "attackRange": 32,
+    "attackInterval": 0.7,
+    "experience": 8,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.3,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/skeletons/rogue_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
+    "resistances": {
+      "Physical": 0.2,
+      "Lightning": -0.15
+    }
+  },
+  {
+    "id": "skeleton_warrior",
+    "name": "Esqueleto Guerreiro",
+    "texturePath": "res://assets/pixel_crawler/skeletons/warrior.png",
+    "bloodColor": "d8cfb8",
+    "health": 110,
+    "damage": 18,
+    "speed": 72,
+    "attackRange": 46,
+    "attackInterval": 1.3,
+    "experience": 26,
+    "dropChance": 0.25,
+    "knockbackFactor": 0.3,
+    "scale": 2.6,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/skeletons/warrior_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
+    "resistances": {
+      "Physical": 0.3,
+      "Fire": -0.2
+    }
+  },
+  {
+    "id": "ember_shaman",
+    "name": "Xamã das Brasas",
+    "texturePath": "res://assets/pixel_crawler/ember_orcs/shaman.png",
+    "bloodColor": "a5323a",
+    "health": 24,
+    "damage": 6,
+    "speed": 105,
+    "attackRange": 34,
+    "attackInterval": 0.9,
+    "experience": 6,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.0,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/ember_orcs/shaman_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 28,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
+    "resistances": {
+      "Fire": 0.3,
+      "Ice": -0.15
+    }
+  },
+  {
+    "id": "ember_cutthroat",
+    "name": "Degolador das Brasas",
+    "texturePath": "res://assets/pixel_crawler/ember_orcs/cutthroat.png",
+    "bloodColor": "a5323a",
+    "health": 16,
+    "damage": 5,
+    "speed": 175,
+    "attackRange": 32,
+    "attackInterval": 0.7,
+    "experience": 8,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.3,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/ember_orcs/cutthroat_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 28,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
+    "resistances": {
+      "Fire": 0.2,
+      "Lightning": -0.15
+    }
+  },
+  {
+    "id": "ember_brute",
+    "name": "Bruto das Brasas",
+    "texturePath": "res://assets/pixel_crawler/ember_orcs/brute.png",
+    "bloodColor": "a5323a",
+    "health": 110,
+    "damage": 18,
+    "speed": 72,
+    "attackRange": 46,
+    "attackInterval": 1.3,
+    "experience": 26,
+    "dropChance": 0.25,
+    "knockbackFactor": 0.3,
+    "scale": 2.6,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/ember_orcs/brute_elite.png",
+      "columnCount": 6,
+      "rowCount": 4,
+      "bodyHeight": 28,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      }
+    },
+    "resistances": {
+      "Fire": 0.3,
+      "Physical": 0.15,
+      "Ice": -0.2
+    }
   }
 ]
