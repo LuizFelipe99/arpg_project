@@ -95,7 +95,9 @@ public sealed class Character
     public int ActiveWeaponSet { get; private set; }
     public int ActiveBuildIndex { get; private set; }
     public IReadOnlyList<string> BuildNames => _builds.Select(build => build.Name).ToList();
-    public bool IsInventoryFull => _inventory.Count >= InventoryCapacity;
+    public int CarriedCurrencyStackCount => Essences.Counts.Count + Gems.Counts.Count;
+    public int UsedInventorySlots => _inventory.Count + CarriedCurrencyStackCount;
+    public bool IsInventoryFull => UsedInventorySlots >= InventoryCapacity;
     public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
 
     public Element AttackElement => EquippedWeapon?.Element ?? Class.DefaultElement;
@@ -284,7 +286,7 @@ public sealed class Character
         var definition = _catalog.GetItem(item.DefinitionId);
         var replacedSlots = FindReplacedSlots(definition).Where(_equipment.ContainsKey).ToList();
         var inventoryIndex = _inventory.IndexOf(item);
-        var hasRoomForReplacedItems = _inventory.Count - 1 + replacedSlots.Count <= InventoryCapacity;
+        var hasRoomForReplacedItems = UsedInventorySlots - 1 + replacedSlots.Count <= InventoryCapacity;
         if (inventoryIndex < 0 || !hasRoomForReplacedItems)
         {
             return false;
@@ -313,7 +315,7 @@ public sealed class Character
     public bool CanExchange(IReadOnlyCollection<ItemInstance> consumedItems, int receivedCount)
     {
         return consumedItems.All(_inventory.Contains)
-            && _inventory.Count - consumedItems.Count + receivedCount <= InventoryCapacity;
+            && UsedInventorySlots - consumedItems.Count + receivedCount <= InventoryCapacity;
     }
 
     public void ReceiveTradedItems(IReadOnlyCollection<ItemInstance> items)
@@ -533,6 +535,18 @@ public sealed class Character
     }
 
     public CurrencyPouch FindCurrencyPouch(string currencyId) => Gems.Accepts(currencyId) ? Gems : Essences;
+
+    public int CountCurrencyRoom(string currencyId)
+    {
+        var pouch = FindCurrencyPouch(currencyId);
+        var needsNewSlot = pouch.Count(currencyId) == 0;
+        return needsNewSlot && IsInventoryFull ? 0 : pouch.CountRoom(currencyId);
+    }
+
+    public bool TryCollectCurrency(string currencyId)
+    {
+        return CountCurrencyRoom(currencyId) > 0 && FindCurrencyPouch(currencyId).TryAdd(currencyId, 1);
+    }
 
     public bool TryApplyStashTransfer(CurrencyTransfer transfer)
     {

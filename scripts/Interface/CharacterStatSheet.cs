@@ -8,7 +8,7 @@ namespace ArpgBase.Interface;
 public partial class CharacterStatSheet : VBoxContainer
 {
     private const string NoBonus = "—";
-    private const int FontSize = 12;
+    private const int FontSize = 14;
 
     private static readonly string[] TabTitles = ["Base", "Ofensivo", "Defensivo"];
     private static readonly Color HeadingColor = new(0.93f, 0.72f, 0.28f);
@@ -79,7 +79,7 @@ public partial class CharacterStatSheet : VBoxContainer
     public void Initialize(Character character)
     {
         _character = character;
-        AddThemeConstantOverride("separation", 6);
+        AddThemeConstantOverride("separation", 10);
         _tabs.Initialize(TabTitles, 0);
         foreach (var tabButton in _tabs.GetChildren().OfType<Button>())
         {
@@ -132,8 +132,8 @@ public partial class CharacterStatSheet : VBoxContainer
     private GridContainer CreateGrid(StatSection[] sections)
     {
         var grid = new GridContainer { Columns = 3, SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        grid.AddThemeConstantOverride("h_separation", 8);
-        grid.AddThemeConstantOverride("v_separation", 1);
+        grid.AddThemeConstantOverride("h_separation", 24);
+        grid.AddThemeConstantOverride("v_separation", 5);
         AddRow(grid, new RowTexts("", "Total", "Bônus"), MutedColor);
         foreach (var section in sections)
         {
