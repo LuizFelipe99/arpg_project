@@ -60,6 +60,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public Character Character { get; private set; } = null!;
     public PlayerVitals Vitals { get; private set; } = null!;
     public PlayerCamera Camera { get; private set; } = null!;
+    public Sprite2D BodySprite { get; private set; } = null!;
     public Cooldown DashCooldown { get; } = new();
     public IReadOnlyDictionary<PotionType, Cooldown> PotionCooldowns { get; } =
         Enum.GetValues<PotionType>().ToDictionary(type => type, _ => new Cooldown());
@@ -82,6 +83,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _commandSource = commandSource;
         var body = GetNode<Sprite2D>("Body");
         var weapon = GetNode<Sprite2D>("Staff");
+        BodySprite = body;
         _appearance = new PlayerAppearance(body, weapon, character.Look);
         _concealableParts = [this, body, weapon, AddOverheadBars()];
         character.Changed += () => _appearance.Wear(character.Look);
@@ -422,6 +424,11 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         if (command.IsPortalRequested && !IsInTown)
         {
             PortalRequested?.Invoke(this);
+        }
+
+        if (_isVanished)
+        {
+            return;
         }
 
         foreach (var slotIndex in command.RequestedSkillSlots)
