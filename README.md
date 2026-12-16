@@ -248,6 +248,8 @@ Cenário, orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de
 
 Bolsinho: arte própria do projeto, desenhada por código no jogo (`CompanionSprite`).
 
+Ícones das magias e passivas novas (Guardião, Ceifador, Necromante, Arqueiro, Duelista e mestrias): arte própria do projeto, desenhada por código no estilo dos ícones antigos, um por magia, em `assets/skills/<id>.png`. Nenhum nó de árvore repete ícone.
+
 Monstros dos atos 2 a 4: os esqueletos e orcs vêm do Pixel Crawler - Free Pack, recoloridos para cada ato (`assets/pixel_crawler/undead`): Afogado, Cuspidor do Lodo, Espectro Gélido, Espectro de Cinzas e Esqueleto em Brasa. Os caranguejos, lobos, cães e golems são arte própria do projeto, desenhada por código no estilo do pacote (`assets/pixel_crawler/beasts`). Os chefes dos atos 2 a 4 continuam com a arte antiga.
 
 Cenário do ato 2: também adaptado do Pixel Crawler - Free Pack, recolorido para o litoral. O Porto Cinzento tem casas de telhado azul e de ardósia e chão de pedra (`harbor_village` em `sceneries.json`); a Praia dos Naufrágios, areia, árvores secas, rochas e madeira trazida pelo mar (`shipwreck_beach`); o Pântano Submerso, lodo, árvores escuras, juncos e tocos (`sunken_swamp`); e o Templo Afogado e o Abismo das Marés, piso de pedra esverdeada, cristais, túmulos e rochas com musgo (`drowned_temple`). O pacote não tem água animada, então a praia e o pântano ficam sugeridos pela cor do chão e pelos detalhes.
