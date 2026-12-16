@@ -73,7 +73,9 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
             skill.ProjectileLifetime,
             skill.ProjectileScale,
             SpellToolkit.GetPalette(cast),
-            IsPiercing(cast.Profile));
+            IsPiercing(cast.Profile),
+            skill.HasTag(SkillTag.Arrow) ? ProjectileLook.Arrow : ProjectileLook.Orb,
+            skill.Element != Element.Physical);
     }
 
     private void Explode(Vector2 position, SkillCast cast)

@@ -75,7 +75,7 @@ public sealed record SkillProfile(
     {
         if (skill.IsQuick)
         {
-            return baseCooldown / (1f + haste.SpeedBonus);
+            return baseCooldown / (1f + haste.FindSpeedBonus(skill));
         }
 
         var reducedCooldown = baseCooldown * (1f - haste.CooldownReduction);

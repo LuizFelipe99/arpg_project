@@ -58,7 +58,11 @@ public sealed class CharacterStats
         SkillSpeedBonus = Math.Min(MaximumSkillSpeedBonus, speedBonus);
         CooldownReduction = Math.Min(limits.MaximumCooldownReduction, GetBonus(StatType.CooldownReduction));
         IsCooldownReductionCapped = GetBonus(StatType.CooldownReduction) >= limits.MaximumCooldownReduction;
-        SkillHaste = new SkillHaste(SkillSpeedBonus, CooldownReduction, limits.MinimumDowntimeSeconds);
+        SkillHaste = new SkillHaste(
+            Math.Min(MaximumSkillSpeedBonus, GetBonus(StatType.AttackSpeed)),
+            Math.Min(MaximumSkillSpeedBonus, GetBonus(StatType.CastSpeed)),
+            CooldownReduction,
+            limits.MinimumDowntimeSeconds);
         CriticalChance = Math.Min(1f, characterClass.CriticalChance + GetBonus(StatType.CriticalChance));
         CriticalDamageMultiplier = characterClass.CriticalDamage + GetBonus(StatType.CriticalDamage);
         MaximumHealth = characterClass.BaseHealth

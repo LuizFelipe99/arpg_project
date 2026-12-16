@@ -30,4 +30,6 @@ public readonly record struct ProjectileSpec(
     float LifetimeSeconds,
     float VisualScale,
     ElementPalette Palette,
-    bool IsPiercing = false);
+    bool IsPiercing = false,
+    ProjectileLook Look = ProjectileLook.Orb,
+    bool IsInfused = false);

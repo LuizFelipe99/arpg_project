@@ -31,6 +31,7 @@ public sealed class GameCatalog
     public GameCatalog()
     {
         _essencesById = Essences.ToDictionary(essence => essence.Id);
+        ReportSkillTagProblems();
         Gems = GemRules.Types
             .SelectMany(type => GemRules.Qualities.Select((quality, qualityIndex) =>
                 new GemDefinition(type, qualityIndex, quality, GemRules.Qualities.Count - 1)))
@@ -82,6 +83,7 @@ public sealed class GameCatalog
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
     public IReadOnlyList<ClassFamily> ClassFamilies { get; } = LoadTable<ClassFamily>("class_families");
     public IReadOnlyList<TreeUnlockRule> TreeUnlockRules { get; } = LoadTable<TreeUnlockRule>("tree_unlocks");
+    public IReadOnlyList<SkillTagBalance> SkillTagBalances { get; } = LoadTable<SkillTagBalance>("skill_tag_balance");
     public IReadOnlyList<BossDefinition> Bosses { get; } = LoadTable<BossDefinition>("bosses");
     public Interface.PlayerFrameLayout PlayerFrame { get; } = Load<Interface.PlayerFrameLayout>("hud_frame");
     public IReadOnlyList<DifficultyDefinition> Difficulties { get; } =
@@ -109,6 +111,14 @@ public sealed class GameCatalog
     public SkillDefinition? FindSkill(string nodeId) => _skillsById.GetValueOrDefault(nodeId);
 
     public PassiveDefinition GetPassive(string passiveId) => Passives.Single(passive => passive.Id == passiveId);
+
+    private void ReportSkillTagProblems()
+    {
+        foreach (var problem in Skills.SelectMany(SkillTagRules.FindProblems))
+        {
+            Godot.GD.PushError($"Tags de magia em skills.json: {problem}");
+        }
+    }
 
     public SkinDefinition GetSkinOrDefault(string? skinId, CharacterClass characterClass)
     {

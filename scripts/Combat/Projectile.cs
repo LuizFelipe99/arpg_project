@@ -57,6 +57,12 @@ public partial class Projectile : Area2D
 
     public override void _Draw()
     {
+        if (_spec.Look == ProjectileLook.Arrow)
+        {
+            ArrowPainter.Paint(this, _spec);
+            return;
+        }
+
         var coreRadius = CoreRadius * _spec.VisualScale;
         var palette = _spec.Palette;
         var trailColor = new Color(palette.Main, 0.7f);

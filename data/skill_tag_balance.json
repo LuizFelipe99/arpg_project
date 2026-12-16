@@ -1,0 +1,78 @@
+[
+  {
+    "tag": "Attack",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Spell",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Physical",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Fire",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Ice",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Lightning",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Poison",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Death",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Arcane",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Projectile",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Arrow",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Area",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Melee",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Chain",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Duration",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Movement",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Buff",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Minion",
+    "damageMultiplier": 1
+  },
+  {
+    "tag": "Armor",
+    "damageMultiplier": 1
+  }
+]
