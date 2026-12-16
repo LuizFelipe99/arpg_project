@@ -537,5 +537,185 @@
         "stat": null
       }
     ]
+  },
+  {
+    "id": "steady_aim",
+    "name": "Mira Firme",
+    "description": "Flechas acertam pontos fracos com mais frequência.",
+    "iconPath": "res://assets/skills/killer_instinct.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.004,
+        "element": null,
+        "stat": "CriticalChance"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.015,
+        "element": null,
+        "stat": "CriticalDamage"
+      }
+    ]
+  },
+  {
+    "id": "full_quiver",
+    "name": "Aljava Farta",
+    "description": "Dispara mais rápido e com mais força.",
+    "iconPath": "res://assets/skills/battle_frenzy.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.01,
+        "element": null,
+        "stat": "AttackSpeed"
+      },
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.012,
+        "element": "Physical",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "hail_mastery",
+    "name": "Saraivada",
+    "description": "Mestria da Saraivada. Mais dano físico e vida a cada abate.",
+    "iconPath": "res://assets/skills/axe_storm.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.02,
+        "element": "Physical",
+        "stat": null
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 1,
+        "element": null,
+        "stat": "LifeOnKill"
+      }
+    ]
+  },
+  {
+    "id": "venom_gland",
+    "name": "Glândula de Veneno",
+    "description": "O veneno das flechas fere mais e acumula com mais força.",
+    "iconPath": "res://assets/skills/cold_blood.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Poison",
+        "stat": null
+      },
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.02,
+        "element": "Poison",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "hunter_hide",
+    "name": "Couro de Caçador",
+    "description": "Mais vida e passos mais leves.",
+    "iconPath": "res://assets/skills/bear_hide.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 9,
+        "element": null,
+        "stat": "MaximumHealth"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.005,
+        "element": null,
+        "stat": "MoveSpeed"
+      }
+    ]
+  },
+  {
+    "id": "venom_mastery",
+    "name": "Peçonha",
+    "description": "Mestria da Peçonha. O veneno acumula com muito mais força.",
+    "iconPath": "res://assets/skills/combustion.png",
+    "effects": [
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.04,
+        "element": "Poison",
+        "stat": null
+      },
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.02,
+        "element": "Poison",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "eagle_eye",
+    "name": "Olho de Águia",
+    "description": "Críticos mais frequentes e mais fortes.",
+    "iconPath": "res://assets/skills/shatter.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.005,
+        "element": null,
+        "stat": "CriticalChance"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.02,
+        "element": null,
+        "stat": "CriticalDamage"
+      }
+    ]
+  },
+  {
+    "id": "steady_hands",
+    "name": "Mãos Firmes",
+    "description": "Recarrega o arco mais rápido.",
+    "iconPath": "res://assets/skills/endurance.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.01,
+        "element": null,
+        "stat": "AttackSpeed"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.15,
+        "element": null,
+        "stat": "ManaRegeneration"
+      }
+    ]
+  },
+  {
+    "id": "patience_mastery",
+    "name": "Paciência",
+    "description": "Mestria do Atirador de Elite. Críticos muito mais fortes.",
+    "iconPath": "res://assets/skills/storm_mind.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.03,
+        "element": null,
+        "stat": "CriticalDamage"
+      },
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Physical",
+        "stat": null
+      }
+    ]
   }
 ]

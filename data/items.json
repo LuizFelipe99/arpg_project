@@ -388,5 +388,65 @@
     "element": "Physical",
     "isTwoHanded": true,
     "classId": "duelist"
+  },
+  {
+    "id": "short_bow",
+    "name": "Arco Curto",
+    "slot": "Weapon",
+    "iconPath": "res://assets/items/bow_short.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": true,
+    "classId": "volley"
+  },
+  {
+    "id": "hunting_bow",
+    "name": "Arco de Caça",
+    "slot": "Weapon",
+    "iconPath": "res://assets/items/bow_hunting.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 4,
+      "maximum": 7,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": true,
+    "classId": "volley"
+  },
+  {
+    "id": "long_bow",
+    "name": "Arco Longo",
+    "slot": "Weapon",
+    "iconPath": "res://assets/items/bow_long.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 5,
+      "maximum": 9,
+      "scalesWithLevel": true
+    },
+    "element": "Physical",
+    "isTwoHanded": true,
+    "classId": "volley"
+  },
+  {
+    "id": "venom_bow",
+    "name": "Arco Peçonhento",
+    "slot": "Weapon",
+    "iconPath": "res://assets/items/bow_venom.png",
+    "baseStat": {
+      "stat": "Damage",
+      "minimum": 3,
+      "maximum": 6,
+      "scalesWithLevel": true
+    },
+    "element": "Poison",
+    "isTwoHanded": true,
+    "classId": "volley"
   }
 ]

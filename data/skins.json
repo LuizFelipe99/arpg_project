@@ -142,5 +142,31 @@
       }
     },
     "classId": "duelist"
+  },
+  {
+    "id": "ranger",
+    "name": "Patrulheiro",
+    "bodyTexturePath": "res://assets/skins/ranger/body.png",
+    "bodyScale": 0.31,
+    "bodyHeight": 38,
+    "idleFrameCount": 8,
+    "idleFramesPerSecond": 6,
+    "walkFrameCount": 8,
+    "walkFramesPerSecond": 13,
+    "bobHeight": 0,
+    "handHeight": 24,
+    "weaponFolder": "res://assets/skins/ranger_weapons",
+    "weaponScale": 0.46,
+    "brightness": 0.85,
+    "isSmooth": true,
+    "skillFolder": null,
+    "elementColors": {
+      "Physical": {
+        "edgeColorHex": "2a2216",
+        "colorHex": "8a7a52",
+        "coreColorHex": "d8c8a0"
+      }
+    },
+    "classId": "volley"
   }
 ]

@@ -9,10 +9,15 @@ namespace ArpgBase.Interface;
 public partial class CharacterSelection : Control
 {
     private const int MaximumCharacterCount = 12;
-    private const float ClassPortraitSize = 150f;
+    private const float ClassPortraitSize = 130f;
+
+    private static readonly Vector2 ClassButtonSize = new(170f, 196f);
+    private static readonly Vector2 FamilyButtonSize = new(150f, 36f);
 
     private readonly ICharacterRepository _repository = GameSession.CreateRepository();
     private readonly Dictionary<CharacterClass, Button> _classButtons = [];
+    private readonly Dictionary<ClassFamily, Button> _familyButtons = [];
+    private readonly HBoxContainer _specializationRow = new();
 
     [Export] private VBoxContainer _characterList = null!;
     [Export] private HBoxContainer _classRow = null!;
@@ -29,18 +34,58 @@ public partial class CharacterSelection : Control
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
         GameSettings.Apply();
         _catalog = new GameCatalog();
-        foreach (var characterClass in _catalog.Classes)
-        {
-            AddClassButton(characterClass);
-        }
-
-        SelectClass(_catalog.Classes[^1]);
+        BuildFamilyPicker();
+        SelectFamily(_catalog.ClassFamilies[0]);
         _nameField.TextSubmitted += _ => CreateCharacter();
         _createButton.Pressed += CreateCharacter;
         ShowCharacters();
     }
 
-    private void AddClassButton(CharacterClass characterClass)
+    private void BuildFamilyPicker()
+    {
+        var familyRow = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
+        familyRow.AddThemeConstantOverride("separation", 8);
+        foreach (var family in _catalog.ClassFamilies)
+        {
+            var familyButton = new Button { Text = family.Name, ToggleMode = true, CustomMinimumSize = FamilyButtonSize };
+            familyButton.AddThemeFontSizeOverride("font_size", 16);
+            familyButton.Pressed += () => SelectFamily(family);
+            _familyButtons[family] = familyButton;
+            familyRow.AddChild(familyButton);
+        }
+
+        _specializationRow.Alignment = BoxContainer.AlignmentMode.Center;
+        _specializationRow.AddThemeConstantOverride("separation", 8);
+        var pickerColumn = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        pickerColumn.AddThemeConstantOverride("separation", 10);
+        pickerColumn.AddChild(familyRow);
+        pickerColumn.AddChild(_specializationRow);
+        _classRow.AddChild(pickerColumn);
+    }
+
+    private void SelectFamily(ClassFamily family)
+    {
+        foreach (var (candidate, familyButton) in _familyButtons)
+        {
+            familyButton.SetPressedNoSignal(candidate == family);
+        }
+
+        foreach (var oldButton in _specializationRow.GetChildren())
+        {
+            oldButton.QueueFree();
+        }
+
+        _classButtons.Clear();
+        var specializations = _catalog.Classes.Where(candidate => candidate.FamilyId == family.Id).ToList();
+        foreach (var characterClass in specializations)
+        {
+            _specializationRow.AddChild(CreateClassButton(characterClass));
+        }
+
+        SelectClass(specializations[0]);
+    }
+
+    private Button CreateClassButton(CharacterClass characterClass)
     {
         var portrait = new CharacterPortrait();
         portrait.Display(_catalog.GetSkinOrDefault(null, characterClass), ClassPortraitSize);
@@ -48,32 +93,24 @@ public partial class CharacterSelection : Control
         {
             Text = characterClass.Name,
             HorizontalAlignment = HorizontalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
             MouseFilter = MouseFilterEnum.Ignore
         };
-        nameLabel.AddThemeFontSizeOverride("font_size", 18);
-        var familyLabel = new Label
-        {
-            Text = _catalog.GetFamily(characterClass).Name,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Modulate = new Color(1f, 1f, 1f, 0.6f),
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        familyLabel.AddThemeFontSizeOverride("font_size", 12);
+        nameLabel.AddThemeFontSizeOverride("font_size", 15);
         var content = new VBoxContainer
         {
             Alignment = BoxContainer.AlignmentMode.Center,
             MouseFilter = MouseFilterEnum.Ignore
         };
         content.AddChild(portrait);
-        content.AddChild(familyLabel);
         content.AddChild(nameLabel);
 
-        var classButton = new Button { ToggleMode = true, CustomMinimumSize = new Vector2(190f, 212f) };
+        var classButton = new Button { ToggleMode = true, CustomMinimumSize = ClassButtonSize };
         classButton.AddChild(content);
         content.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         classButton.Pressed += () => SelectClass(characterClass);
         _classButtons[characterClass] = classButton;
-        _classRow.AddChild(classButton);
+        return classButton;
     }
 
     private void SelectClass(CharacterClass characterClass)

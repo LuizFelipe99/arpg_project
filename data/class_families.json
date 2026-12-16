@@ -8,5 +8,10 @@
     "id": "warrior",
     "name": "Guerreiro",
     "description": "Combate corpo a corpo, com três caminhos: Viking, Duelista e Guardião."
+  },
+  {
+    "id": "archer",
+    "name": "Arqueiro",
+    "description": "Combate à distância com arco: flechas em área, veneno ou tiros precisos."
   }
 ]
