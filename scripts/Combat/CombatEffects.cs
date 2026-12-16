@@ -20,6 +20,9 @@ public partial class CombatEffects : Node2D
     private const float BoltSeconds = 0.16f;
     private const float BoltSegmentLength = 26f;
     private const float BoltJitter = 11f;
+    private const int MaximumImpacts = 30;
+    private const float ImpactOpacity = 0.95f;
+    private const float ReducedImpactOpacity = 0.5f;
 
     private readonly List<Particle> _particles = [];
     private readonly List<FloatingText> _floatingTexts = [];
@@ -55,6 +58,18 @@ public partial class CombatEffects : Node2D
         const float lifetime = 0.7f;
         var jitter = new Vector2(_random.RandfRange(-14f, 14f), _random.RandfRange(-6f, 6f));
         _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, lifetime, lifetime));
+    }
+
+    public void PlayImpact(Vector2 position, float radius, string style)
+    {
+        if (GetChildren().OfType<ImpactSprite>().Count() >= MaximumImpacts)
+        {
+            return;
+        }
+
+        var impact = new ImpactSprite();
+        impact.Initialize(style, position, radius, GameSettings.ReducesFlashes ? ReducedImpactOpacity : ImpactOpacity);
+        AddChild(impact);
     }
 
     public bool ShowExplosion(Vector2 position, float radius, ElementPalette palette, bool isWarning = false)

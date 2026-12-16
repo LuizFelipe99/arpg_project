@@ -51,7 +51,8 @@ public sealed record SkillDefinition(
     float SustainManaPerSecond = 0f,
     float SustainDamageRatio = 1f,
     float ArmorDamageRatio = 0f,
-    IReadOnlyList<SkillTag>? Tags = null)
+    IReadOnlyList<SkillTag>? Tags = null,
+    SkillVisual Visual = SkillVisual.Default)
 {
     public bool IsQuick => Pace == SkillPace.Quick;
 
