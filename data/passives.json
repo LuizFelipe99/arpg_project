@@ -391,5 +391,151 @@
         "stat": "LifeOnKill"
       }
     ]
+  },
+  {
+    "id": "elemental_attunement",
+    "name": "Sintonia Elemental",
+    "description": "Mestria do Elementalista. Mais dano de fogo, gelo e raio.",
+    "iconPath": "res://assets/skills/storm_mind.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.012,
+        "element": "Fire",
+        "stat": null
+      },
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.012,
+        "element": "Ice",
+        "stat": null
+      },
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.012,
+        "element": "Lightning",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "dark_heart",
+    "name": "Coração Sombrio",
+    "description": "Suas magias de morte ferem mais e amaldiçoam com mais força.",
+    "iconPath": "res://assets/skills/ember_heart.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Death",
+        "stat": null
+      },
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.02,
+        "element": "Death",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "soul_siphon",
+    "name": "Sifão de Almas",
+    "description": "Cada alma ceifada fortalece o corpo.",
+    "iconPath": "res://assets/skills/endurance.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 8,
+        "element": null,
+        "stat": "MaximumHealth"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 1,
+        "element": null,
+        "stat": "LifeOnKill"
+      }
+    ]
+  },
+  {
+    "id": "reaper_mastery",
+    "name": "Ceifador",
+    "description": "Mestria do Ceifador. Mais dano de morte e golpes críticos mais fortes.",
+    "iconPath": "res://assets/skills/shatter.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.02,
+        "element": "Death",
+        "stat": null
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.02,
+        "element": null,
+        "stat": "CriticalDamage"
+      }
+    ]
+  },
+  {
+    "id": "toxic_heart",
+    "name": "Sangue Pútrido",
+    "description": "Seu veneno fere mais e acumula com mais força.",
+    "iconPath": "res://assets/skills/cold_blood.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.015,
+        "element": "Poison",
+        "stat": null
+      },
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.02,
+        "element": "Poison",
+        "stat": null
+      }
+    ]
+  },
+  {
+    "id": "grave_bond",
+    "name": "Laço Sepulcral",
+    "description": "A força dos mortos protege o necromante.",
+    "iconPath": "res://assets/skills/bear_hide.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 10,
+        "element": null,
+        "stat": "MaximumHealth"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 4,
+        "element": null,
+        "stat": "Armor"
+      }
+    ]
+  },
+  {
+    "id": "legion",
+    "name": "Legião",
+    "description": "Mestria do Necromante. Mais dano de veneno, que também vale para os esqueletos.",
+    "iconPath": "res://assets/skills/combustion.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.02,
+        "element": "Poison",
+        "stat": null
+      },
+      {
+        "kind": "EffectPower",
+        "valuePerRank": 0.03,
+        "element": "Poison",
+        "stat": null
+      }
+    ]
   }
 ]

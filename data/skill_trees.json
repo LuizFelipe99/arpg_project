@@ -2,8 +2,8 @@
   {
     "id": "pyromancer",
     "classId": "arcanist",
-    "name": "Piromante",
-    "description": "Fogo em área e queimadura constante",
+    "name": "Elementalista",
+    "description": "Fogo, gelo e raio, alternando elementos",
     "nodes": [
       {
         "id": "fireball",
@@ -13,8 +13,15 @@
         "requiredNodeId": null
       },
       {
-        "id": "burning_ground",
+        "id": "ice_lance",
         "column": 0,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "fireball"
+      },
+      {
+        "id": "flame_mantle",
+        "column": 1,
         "row": 1,
         "requiredLevel": 6,
         "requiredNodeId": "fireball"
@@ -27,121 +34,214 @@
         "requiredNodeId": "fireball"
       },
       {
-        "id": "flame_mantle",
-        "column": 0,
-        "row": 2,
-        "requiredLevel": 10,
-        "requiredNodeId": "burning_ground"
-      },
-      {
-        "id": "meteor_rain",
-        "column": 1,
-        "row": 2,
-        "requiredLevel": 14,
-        "requiredNodeId": "fireball"
-      },
-      {
-        "id": "combustion",
-        "column": 2,
-        "row": 4,
-        "requiredLevel": 30,
-        "requiredNodeId": "ash_skin"
-      },
-      {
-        "id": "dragon_breath",
-        "column": 1,
-        "row": 3,
-        "requiredLevel": 18,
-        "requiredNodeId": "meteor_rain"
-      },
-      {
-        "id": "ash_skin",
-        "column": 2,
-        "row": 2,
-        "requiredLevel": 12,
-        "requiredNodeId": "ember_heart"
-      },
-      {
-        "id": "dying_sun",
-        "column": 1,
-        "row": 4,
-        "requiredLevel": 22,
-        "requiredNodeId": "dragon_breath"
-      }
-    ],
-    "element": "Fire"
-  },
-  {
-    "id": "stormcaller",
-    "classId": "arcanist",
-    "name": "Tempestário",
-    "description": "Gelo que controla, raio que executa",
-    "nodes": [
-      {
-        "id": "ice_lance",
-        "column": 1,
-        "row": 0,
-        "requiredLevel": 1,
-        "requiredNodeId": null
-      },
-      {
         "id": "chain_lightning",
         "column": 0,
-        "row": 1,
-        "requiredLevel": 6,
-        "requiredNodeId": "ice_lance"
-      },
-      {
-        "id": "cold_blood",
-        "column": 2,
-        "row": 1,
-        "requiredLevel": 3,
+        "row": 2,
+        "requiredLevel": 8,
         "requiredNodeId": "ice_lance"
       },
       {
         "id": "frost_nova",
-        "column": 0,
-        "row": 2,
-        "requiredLevel": 10,
-        "requiredNodeId": "chain_lightning"
-      },
-      {
-        "id": "blizzard",
         "column": 1,
         "row": 2,
-        "requiredLevel": 14,
-        "requiredNodeId": "ice_lance"
+        "requiredLevel": 10,
+        "requiredNodeId": "flame_mantle"
       },
       {
-        "id": "shatter",
+        "id": "cold_blood",
         "column": 2,
         "row": 2,
         "requiredLevel": 8,
-        "requiredNodeId": "cold_blood"
+        "requiredNodeId": "ember_heart"
       },
       {
-        "id": "wrath_of_heaven",
+        "id": "blizzard",
+        "column": 0,
+        "row": 3,
+        "requiredLevel": 14,
+        "requiredNodeId": "chain_lightning"
+      },
+      {
+        "id": "meteor_rain",
         "column": 1,
         "row": 3,
-        "requiredLevel": 18,
-        "requiredNodeId": "blizzard"
+        "requiredLevel": 16,
+        "requiredNodeId": "frost_nova"
       },
       {
         "id": "storm_mind",
         "column": 2,
         "row": 3,
         "requiredLevel": 12,
-        "requiredNodeId": "shatter"
+        "requiredNodeId": "cold_blood"
       },
       {
-        "id": "storm_orb",
+        "id": "shatter",
+        "column": 0,
+        "row": 4,
+        "requiredLevel": 18,
+        "requiredNodeId": "blizzard"
+      },
+      {
+        "id": "dying_sun",
         "column": 1,
         "row": 4,
         "requiredLevel": 22,
-        "requiredNodeId": "wrath_of_heaven"
+        "requiredNodeId": "meteor_rain"
+      },
+      {
+        "id": "elemental_attunement",
+        "column": 2,
+        "row": 4,
+        "requiredLevel": 20,
+        "requiredNodeId": "storm_mind"
       }
     ],
-    "element": "Ice"
+    "element": "Fire"
+  },
+  {
+    "id": "reaper",
+    "classId": "reaper",
+    "name": "Ceifador",
+    "description": "Maldições, sombras e ceifadas",
+    "element": "Death",
+    "nodes": [
+      {
+        "id": "shadow_bolt",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "weakness_curse",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "shadow_bolt"
+      },
+      {
+        "id": "dark_heart",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "shadow_bolt"
+      },
+      {
+        "id": "shadow_step",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "weakness_curse"
+      },
+      {
+        "id": "harvest",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "shadow_bolt"
+      },
+      {
+        "id": "soul_siphon",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "dark_heart"
+      },
+      {
+        "id": "soul_rain",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 14,
+        "requiredNodeId": "harvest"
+      },
+      {
+        "id": "reaper_mastery",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 20,
+        "requiredNodeId": "soul_siphon"
+      },
+      {
+        "id": "void_orb",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "soul_rain"
+      }
+    ]
+  },
+  {
+    "id": "necromancer",
+    "classId": "necromancer",
+    "name": "Necromante",
+    "description": "Esqueletos e veneno que se espalha",
+    "element": "Poison",
+    "nodes": [
+      {
+        "id": "plague_dart",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "raise_skeletons",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "plague_dart"
+      },
+      {
+        "id": "toxic_heart",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "plague_dart"
+      },
+      {
+        "id": "plague_cloud",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "raise_skeletons"
+      },
+      {
+        "id": "plague",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "plague_dart"
+      },
+      {
+        "id": "grave_bond",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "toxic_heart"
+      },
+      {
+        "id": "corpse_burst",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 14,
+        "requiredNodeId": "plague"
+      },
+      {
+        "id": "legion",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 20,
+        "requiredNodeId": "grave_bond"
+      },
+      {
+        "id": "toxic_rain",
+        "column": 1,
+        "row": 4,
+        "requiredLevel": 22,
+        "requiredNodeId": "corpse_burst"
+      }
+    ]
   },
   {
     "id": "berserker",
