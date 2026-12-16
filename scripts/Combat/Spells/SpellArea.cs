@@ -11,7 +11,8 @@ public readonly record struct SpellAreaSpec(
     ElementPalette Palette,
     float TravelSpeed,
     bool IsPhysical,
-    bool IsSustained = false);
+    bool IsSustained = false,
+    SkillVisual Visual = SkillVisual.Default);
 
 public partial class SpellArea : Node2D
 {
@@ -24,6 +25,11 @@ public partial class SpellArea : Node2D
     private const float AuraTurnSpeed = 0.8f;
     private const float MinimumFlameSize = 0.05f;
     private const float GoldenAngle = 2.39996f;
+    private const float WhirlTurnSpeed = 9f;
+    private const int WhirlGustCount = 3;
+    private const float WhirlGustSweep = 1.9f;
+    private const int WhirlAxeCount = 2;
+    private const float WhirlAxeScale = 1.6f;
 
     private static readonly Vector2[] BladeOutline =
     [
@@ -51,6 +57,8 @@ public partial class SpellArea : Node2D
     public event Action<Vector2>? Finished;
 
     private float Duration => _spec.PulseCount * _spec.PulseInterval;
+
+    private bool IsWhirlwind => _spec.Kind == SkillKind.Aura && _spec.Visual == SkillVisual.Axe;
 
     public void Initialize(SpellAreaSpec spec)
     {
@@ -110,6 +118,12 @@ public partial class SpellArea : Node2D
             : Mathf.Min(
                 Mathf.Min(1f, _elapsedSeconds / FadeInSeconds),
                 Mathf.Min(1f, (Duration - _activeSeconds) / FadeOutSeconds));
+        if (IsWhirlwind)
+        {
+            DrawWhirlwind(opacity);
+            return;
+        }
+
         if (_destination is null)
         {
             DrawCircle(Vector2.Zero, _spec.Radius, new Color(_spec.Palette.Edge, 0.2f * opacity));
@@ -169,6 +183,27 @@ public partial class SpellArea : Node2D
             _pulsesDone++;
             Pulsed?.Invoke(GlobalPosition);
         }
+    }
+
+    private void DrawWhirlwind(float opacity)
+    {
+        var spin = _elapsedSeconds * WhirlTurnSpeed;
+        for (var gustIndex = 0; gustIndex < WhirlGustCount; gustIndex++)
+        {
+            var start = spin * 0.8f + Mathf.Tau * gustIndex / WhirlGustCount;
+            var radius = _spec.Radius * (0.5f + 0.17f * gustIndex);
+            DrawArc(Vector2.Zero, radius, start, start + WhirlGustSweep, 18, new Color(_spec.Palette.Core, 0.28f * opacity), 3f);
+            DrawArc(Vector2.Zero, radius, start + 0.3f, start + WhirlGustSweep * 0.7f, 14, new Color(_spec.Palette.Main, 0.22f * opacity), 6f);
+        }
+
+        for (var axeIndex = 0; axeIndex < WhirlAxeCount; axeIndex++)
+        {
+            var orbitAngle = spin + Mathf.Tau * axeIndex / WhirlAxeCount;
+            DrawSetTransform(Vector2.FromAngle(orbitAngle) * _spec.Radius * 0.55f, orbitAngle + Mathf.Pi / 2f, Vector2.One);
+            WeaponPainter.PaintAxe(this, WhirlAxeScale);
+        }
+
+        DrawSetTransform(Vector2.Zero);
     }
 
     private void DrawOrb(float opacity)

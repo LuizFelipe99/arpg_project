@@ -9,6 +9,7 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
     private const float SplitArcRadians = 1.9f;
     private const float ReturnClearance = 26f;
     private const float SpreadStepRadians = 0.16f;
+    private const float PierceImpactRadius = 14f;
     private const float MaximumSpreadRadians = 0.9f;
 
     public void Cast(SkillCast cast)
@@ -113,6 +114,7 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
     {
         projectile.Impacted += (position, enemy) =>
         {
+            toolkit.Effects.PlayImpact(position, PierceImpactRadius, ImpactStyles.For(cast.Profile.Skill));
             Pierce(position, enemy, cast, SpellToolkit.CreatePower(cast));
             if (enemy is null)
             {

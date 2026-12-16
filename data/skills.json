@@ -280,7 +280,8 @@
       "Physical",
       "Melee",
       "Area"
-    ]
+    ],
+    "visual": "Axe"
   },
   {
     "id": "leap_slam",
@@ -302,7 +303,8 @@
       "Physical",
       "Movement",
       "Area"
-    ]
+    ],
+    "visual": "Axe"
   },
   {
     "id": "whirlwind",
@@ -325,7 +327,8 @@
       "Area",
       "Melee",
       "Duration"
-    ]
+    ],
+    "visual": "Axe"
   },
   {
     "id": "axe_storm",
@@ -347,7 +350,8 @@
       "Physical",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Axe"
   },
   {
     "id": "ground_rupture",
@@ -367,7 +371,8 @@
       "Attack",
       "Physical",
       "Area"
-    ]
+    ],
+    "visual": "Axe"
   },
   {
     "id": "ragnarok",
@@ -390,7 +395,8 @@
       "Physical",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Axe"
   },
   {
     "id": "shield_bash",
@@ -413,7 +419,8 @@
       "Melee",
       "Area",
       "Armor"
-    ]
+    ],
+    "visual": "Shield"
   },
   {
     "id": "shield_throw",
@@ -437,7 +444,8 @@
       "Physical",
       "Projectile",
       "Armor"
-    ]
+    ],
+    "visual": "Shield"
   },
   {
     "id": "war_cry",
@@ -484,7 +492,8 @@
       "Melee",
       "Duration",
       "Armor"
-    ]
+    ],
+    "visual": "Shield"
   },
   {
     "id": "ancestor_judgement",
@@ -506,7 +515,8 @@
       "Physical",
       "Area",
       "Armor"
-    ]
+    ],
+    "visual": "Shield"
   },
   {
     "id": "ancestral_totem",
@@ -550,7 +560,8 @@
       "Physical",
       "Movement",
       "Melee"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "lunge",
@@ -572,7 +583,8 @@
       "Physical",
       "Movement",
       "Area"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "blade_dance",
@@ -595,7 +607,8 @@
       "Area",
       "Melee",
       "Duration"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "dagger_rain",
@@ -617,7 +630,8 @@
       "Physical",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "steel_whirl",
@@ -637,7 +651,8 @@
       "Attack",
       "Physical",
       "Area"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "thousand_cuts",
@@ -657,7 +672,8 @@
       "Attack",
       "Physical",
       "Area"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "thrust",
@@ -677,7 +693,8 @@
       "Physical",
       "Melee",
       "Area"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "throwing_knife",
@@ -699,7 +716,8 @@
       "Attack",
       "Physical",
       "Projectile"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "ricochet_blade",
@@ -719,7 +737,8 @@
       "Attack",
       "Physical",
       "Chain"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "duel_stance",
@@ -741,7 +760,8 @@
       "Physical",
       "Buff",
       "Area"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "duel_circle",
@@ -764,7 +784,8 @@
       "Physical",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "blade_vortex",
@@ -788,7 +809,8 @@
       "Physical",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Blade"
   },
   {
     "id": "shield_charge",
@@ -812,7 +834,8 @@
       "Movement",
       "Area",
       "Armor"
-    ]
+    ],
+    "visual": "Shield"
   },
   {
     "id": "retaliation",
@@ -834,7 +857,8 @@
       "Physical",
       "Area",
       "Armor"
-    ]
+    ],
+    "visual": "Shield"
   },
   {
     "id": "shadow_bolt",
@@ -856,7 +880,8 @@
       "Spell",
       "Death",
       "Projectile"
-    ]
+    ],
+    "visual": "Soul"
   },
   {
     "id": "weakness_curse",
@@ -875,7 +900,8 @@
       "Spell",
       "Death",
       "Area"
-    ]
+    ],
+    "visual": "Soul"
   },
   {
     "id": "harvest",
@@ -895,7 +921,8 @@
       "Death",
       "Melee",
       "Area"
-    ]
+    ],
+    "visual": "Soul"
   },
   {
     "id": "shadow_step",
@@ -917,7 +944,8 @@
       "Death",
       "Movement",
       "Area"
-    ]
+    ],
+    "visual": "Soul"
   },
   {
     "id": "soul_rain",
@@ -939,7 +967,8 @@
       "Death",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Soul"
   },
   {
     "id": "void_orb",
@@ -963,7 +992,8 @@
       "Death",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Soul"
   },
   {
     "id": "plague_dart",
@@ -985,7 +1015,8 @@
       "Spell",
       "Poison",
       "Projectile"
-    ]
+    ],
+    "visual": "Venom"
   },
   {
     "id": "raise_skeletons",
@@ -1008,7 +1039,8 @@
       "Poison",
       "Minion",
       "Duration"
-    ]
+    ],
+    "visual": "Bone"
   },
   {
     "id": "plague_cloud",
@@ -1030,7 +1062,8 @@
       "Poison",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Venom"
   },
   {
     "id": "corpse_burst",
@@ -1049,7 +1082,8 @@
       "Spell",
       "Poison",
       "Area"
-    ]
+    ],
+    "visual": "Bone"
   },
   {
     "id": "plague",
@@ -1069,7 +1103,8 @@
       "Spell",
       "Poison",
       "Chain"
-    ]
+    ],
+    "visual": "Venom"
   },
   {
     "id": "toxic_rain",
@@ -1091,7 +1126,8 @@
       "Poison",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Venom"
   },
   {
     "id": "multishot",
@@ -1115,7 +1151,8 @@
       "Physical",
       "Projectile",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "explosive_arrow",
@@ -1140,7 +1177,8 @@
       "Projectile",
       "Area",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "arrow_rain",
@@ -1163,7 +1201,8 @@
       "Area",
       "Duration",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "tumble",
@@ -1231,7 +1270,8 @@
       "Area",
       "Duration",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "poison_arrow",
@@ -1254,7 +1294,8 @@
       "Poison",
       "Projectile",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "sting",
@@ -1275,7 +1316,8 @@
       "Poison",
       "Area",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "toxic_cloud",
@@ -1298,7 +1340,8 @@
       "Area",
       "Duration",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "venom_roll",
@@ -1319,7 +1362,8 @@
       "Poison",
       "Movement",
       "Area"
-    ]
+    ],
+    "visual": "Venom"
   },
   {
     "id": "jumping_venom",
@@ -1340,7 +1384,8 @@
       "Poison",
       "Chain",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "lethal_toxin",
@@ -1364,7 +1409,8 @@
       "Poison",
       "Area",
       "Duration"
-    ]
+    ],
+    "visual": "Venom"
   },
   {
     "id": "aimed_shot",
@@ -1387,7 +1433,8 @@
       "Physical",
       "Projectile",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "piercing_arrow",
@@ -1410,7 +1457,8 @@
       "Physical",
       "Projectile",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "heavy_shot",
@@ -1432,7 +1480,8 @@
       "Physical",
       "Area",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "hunter_focus",
@@ -1475,7 +1524,8 @@
       "Physical",
       "Area",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   },
   {
     "id": "final_shot",
@@ -1497,6 +1547,7 @@
       "Physical",
       "Area",
       "Arrow"
-    ]
+    ],
+    "visual": "Arrow"
   }
 ]

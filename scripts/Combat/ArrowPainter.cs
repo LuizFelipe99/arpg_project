@@ -15,14 +15,17 @@ public static class ArrowPainter
 
     public static void Paint(CanvasItem canvas, ProjectileSpec spec)
     {
-        var scale = spec.VisualScale;
+        Paint(canvas, spec.VisualScale, spec.Palette, spec.IsInfused);
+    }
+
+    public static void Paint(CanvasItem canvas, float scale, ElementPalette palette, bool isInfused)
+    {
         var tail = -Length * 0.6f * scale;
         var neck = Length * 0.35f * scale;
-        var palette = spec.Palette;
-        var shaft = spec.IsInfused ? palette.Edge : Wood;
-        var head = spec.IsInfused ? palette.Main : Steel;
-        var feather = spec.IsInfused ? palette.Main : Feather;
-        if (spec.IsInfused)
+        var shaft = isInfused ? palette.Edge : Wood;
+        var head = isInfused ? palette.Main : Steel;
+        var feather = isInfused ? palette.Main : Feather;
+        if (isInfused)
         {
             var glow = new Color(palette.Main, 0.3f);
             canvas.DrawPolygon(

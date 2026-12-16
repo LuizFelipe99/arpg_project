@@ -1,13 +1,25 @@
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public readonly record struct SpellRainSpec(int StrikeCount, float Duration, float StrikeRadius, ElementPalette Palette);
+public readonly record struct SpellRainSpec(
+    int StrikeCount,
+    float Duration,
+    float StrikeRadius,
+    ElementPalette Palette,
+    SkillVisual Visual = SkillVisual.Default,
+    bool IsInfused = false);
 
 public partial class SpellRain : Node2D
 {
     private const float FallSeconds = 0.4f;
     private const float StoneRadiusRatio = 0.16f;
+    private const float AxeSpinTurns = 2.5f;
+    private const float AxeScale = 1.5f;
+    private const float ArrowScale = 1.4f;
+    private const float WispScale = 1.4f;
+    private const float DropScale = 1.5f;
 
     private static readonly Vector2 FallOffset = new(150f, -360f);
 
@@ -50,6 +62,11 @@ public partial class SpellRain : Node2D
             var trailDirection = FallOffset.Normalized();
             var trailSide = trailDirection.Orthogonal() * stoneRadius;
             DrawArc(strike.Target, _spec.StrikeRadius, 0f, Mathf.Tau, 32, new Color(_spec.Palette.Main, 0.35f * progress), 2f);
+            if (DrawShapedStrike(stonePosition, trailDirection, progress))
+            {
+                continue;
+            }
+
             DrawPolygon(
                 [stonePosition + trailSide, stonePosition - trailSide, stonePosition + trailDirection * stoneRadius * 7f],
                 [new Color(_spec.Palette.Main, 0.75f), new Color(_spec.Palette.Main, 0.75f), new Color(_spec.Palette.Edge, 0f)]);
@@ -57,6 +74,35 @@ public partial class SpellRain : Node2D
             DrawCircle(stonePosition, stoneRadius * 0.85f, _spec.Palette.Main);
             DrawCircle(stonePosition, stoneRadius * 0.4f, _spec.Palette.Core);
         }
+    }
+
+    private bool DrawShapedStrike(Vector2 position, Vector2 trailDirection, float progress)
+    {
+        var fallAngle = (-trailDirection).Angle();
+        switch (_spec.Visual)
+        {
+            case SkillVisual.Axe:
+                DrawSetTransform(position, progress * AxeSpinTurns * Mathf.Tau, Vector2.One);
+                WeaponPainter.PaintAxe(this, AxeScale);
+                break;
+            case SkillVisual.Arrow:
+                DrawSetTransform(position, fallAngle, Vector2.One);
+                ArrowPainter.Paint(this, ArrowScale, _spec.Palette, _spec.IsInfused);
+                break;
+            case SkillVisual.Soul:
+                DrawSetTransform(position, fallAngle - Mathf.Pi / 2f, Vector2.One);
+                WeaponPainter.PaintWisp(this, WispScale, _spec.Palette);
+                break;
+            case SkillVisual.Venom:
+                DrawSetTransform(position, fallAngle - Mathf.Pi / 2f, Vector2.One);
+                WeaponPainter.PaintDrop(this, DropScale, _spec.Palette);
+                break;
+            default:
+                return false;
+        }
+
+        DrawSetTransform(Vector2.Zero);
+        return true;
     }
 
     private void LaunchDueStrikes()

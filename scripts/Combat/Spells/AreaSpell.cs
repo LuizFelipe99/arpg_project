@@ -25,7 +25,8 @@ public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
             SpellToolkit.GetPalette(cast),
             profile.Skill.ProjectileSpeed,
             profile.Skill.Element == Element.Physical,
-            profile.IsSustained));
+            profile.IsSustained,
+            profile.Skill.Visual));
         area.Pulsed += position => Pulse(position, cast);
         area.Finished += position => Finish(position, cast);
         Place(area, cast);
