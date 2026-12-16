@@ -242,7 +242,7 @@
     "id": "keen_eye",
     "name": "Olho Afiado",
     "description": "Você enxerga a brecha na guarda do inimigo.",
-    "iconPath": "res://assets/skills/killer_instinct.png",
+    "iconPath": "res://assets/skills/keen_eye.png",
     "effects": [
       {
         "kind": "Stat",
@@ -262,7 +262,7 @@
     "id": "duel_rhythm",
     "name": "Ritmo de Duelo",
     "description": "Ataca mais rápido e se cura a cada abate.",
-    "iconPath": "res://assets/skills/battle_frenzy.png",
+    "iconPath": "res://assets/skills/duel_rhythm.png",
     "effects": [
       {
         "kind": "Stat",
@@ -282,7 +282,7 @@
     "id": "fatal_blow",
     "name": "Golpe Fatal",
     "description": "Seus críticos ferem muito mais.",
-    "iconPath": "res://assets/skills/shatter.png",
+    "iconPath": "res://assets/skills/fatal_blow.png",
     "effects": [
       {
         "kind": "Stat",
@@ -296,7 +296,7 @@
     "id": "bloodletting",
     "name": "Sangria",
     "description": "Seus cortes ferem mais e sangram mais.",
-    "iconPath": "res://assets/skills/blood_thirst.png",
+    "iconPath": "res://assets/skills/bloodletting.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -316,7 +316,7 @@
     "id": "parry",
     "name": "Aparar",
     "description": "Desvia golpes com a lâmina e aguenta mais.",
-    "iconPath": "res://assets/skills/steady_defense.png",
+    "iconPath": "res://assets/skills/parry.png",
     "effects": [
       {
         "kind": "Stat",
@@ -356,7 +356,7 @@
     "id": "living_wall",
     "name": "Muralha Viva",
     "description": "Mestria do Guardião. Mais armadura e bloqueio, e por isso golpes de escudo mais fortes.",
-    "iconPath": "res://assets/skills/shield_wall.png",
+    "iconPath": "res://assets/skills/living_wall.png",
     "effects": [
       {
         "kind": "Stat",
@@ -376,7 +376,7 @@
     "id": "berserker_fury",
     "name": "Fúria Berserker",
     "description": "Mestria do Viking. Mais dano físico e vida a cada abate.",
-    "iconPath": "res://assets/skills/battle_frenzy.png",
+    "iconPath": "res://assets/skills/berserker_fury.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -396,7 +396,7 @@
     "id": "elemental_attunement",
     "name": "Sintonia Elemental",
     "description": "Mestria do Elementalista. Mais dano de fogo, gelo e raio.",
-    "iconPath": "res://assets/skills/storm_mind.png",
+    "iconPath": "res://assets/skills/elemental_attunement.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -422,7 +422,7 @@
     "id": "dark_heart",
     "name": "Coração Sombrio",
     "description": "Suas magias de morte ferem mais e amaldiçoam com mais força.",
-    "iconPath": "res://assets/skills/ember_heart.png",
+    "iconPath": "res://assets/skills/dark_heart.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -442,7 +442,7 @@
     "id": "soul_siphon",
     "name": "Sifão de Almas",
     "description": "Cada alma ceifada fortalece o corpo.",
-    "iconPath": "res://assets/skills/endurance.png",
+    "iconPath": "res://assets/skills/soul_siphon.png",
     "effects": [
       {
         "kind": "Stat",
@@ -462,7 +462,7 @@
     "id": "reaper_mastery",
     "name": "Ceifador",
     "description": "Mestria do Ceifador. Mais dano de morte e golpes críticos mais fortes.",
-    "iconPath": "res://assets/skills/shatter.png",
+    "iconPath": "res://assets/skills/reaper_mastery.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -482,7 +482,7 @@
     "id": "toxic_heart",
     "name": "Sangue Pútrido",
     "description": "Seu veneno fere mais e acumula com mais força.",
-    "iconPath": "res://assets/skills/cold_blood.png",
+    "iconPath": "res://assets/skills/toxic_heart.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -502,7 +502,7 @@
     "id": "grave_bond",
     "name": "Laço Sepulcral",
     "description": "A força dos mortos protege o necromante.",
-    "iconPath": "res://assets/skills/bear_hide.png",
+    "iconPath": "res://assets/skills/grave_bond.png",
     "effects": [
       {
         "kind": "Stat",
@@ -522,7 +522,7 @@
     "id": "legion",
     "name": "Legião",
     "description": "Mestria do Necromante. Mais dano de veneno, que também vale para os esqueletos.",
-    "iconPath": "res://assets/skills/combustion.png",
+    "iconPath": "res://assets/skills/legion.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -542,7 +542,7 @@
     "id": "steady_aim",
     "name": "Mira Firme",
     "description": "Flechas acertam pontos fracos com mais frequência.",
-    "iconPath": "res://assets/skills/killer_instinct.png",
+    "iconPath": "res://assets/skills/steady_aim.png",
     "effects": [
       {
         "kind": "Stat",
@@ -562,7 +562,7 @@
     "id": "full_quiver",
     "name": "Aljava Farta",
     "description": "Dispara mais rápido e com mais força.",
-    "iconPath": "res://assets/skills/battle_frenzy.png",
+    "iconPath": "res://assets/skills/full_quiver.png",
     "effects": [
       {
         "kind": "Stat",
@@ -582,7 +582,7 @@
     "id": "hail_mastery",
     "name": "Saraivada",
     "description": "Mestria da Saraivada. Mais dano físico e vida a cada abate.",
-    "iconPath": "res://assets/skills/axe_storm.png",
+    "iconPath": "res://assets/skills/hail_mastery.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -602,7 +602,7 @@
     "id": "venom_gland",
     "name": "Glândula de Veneno",
     "description": "O veneno das flechas fere mais e acumula com mais força.",
-    "iconPath": "res://assets/skills/cold_blood.png",
+    "iconPath": "res://assets/skills/venom_gland.png",
     "effects": [
       {
         "kind": "ElementDamage",
@@ -622,7 +622,7 @@
     "id": "hunter_hide",
     "name": "Couro de Caçador",
     "description": "Mais vida e passos mais leves.",
-    "iconPath": "res://assets/skills/bear_hide.png",
+    "iconPath": "res://assets/skills/hunter_hide.png",
     "effects": [
       {
         "kind": "Stat",
@@ -642,7 +642,7 @@
     "id": "venom_mastery",
     "name": "Peçonha",
     "description": "Mestria da Peçonha. O veneno acumula com muito mais força.",
-    "iconPath": "res://assets/skills/combustion.png",
+    "iconPath": "res://assets/skills/venom_mastery.png",
     "effects": [
       {
         "kind": "EffectPower",
@@ -662,7 +662,7 @@
     "id": "eagle_eye",
     "name": "Olho de Águia",
     "description": "Críticos mais frequentes e mais fortes.",
-    "iconPath": "res://assets/skills/shatter.png",
+    "iconPath": "res://assets/skills/eagle_eye.png",
     "effects": [
       {
         "kind": "Stat",
@@ -682,7 +682,7 @@
     "id": "steady_hands",
     "name": "Mãos Firmes",
     "description": "Recarrega o arco mais rápido.",
-    "iconPath": "res://assets/skills/endurance.png",
+    "iconPath": "res://assets/skills/steady_hands.png",
     "effects": [
       {
         "kind": "Stat",
@@ -702,7 +702,7 @@
     "id": "patience_mastery",
     "name": "Paciência",
     "description": "Mestria do Atirador de Elite. Críticos muito mais fortes.",
-    "iconPath": "res://assets/skills/storm_mind.png",
+    "iconPath": "res://assets/skills/patience_mastery.png",
     "effects": [
       {
         "kind": "Stat",
