@@ -269,16 +269,13 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         }
     }
 
-    private string DescribePace(SkillDefinition skill)
+    private static string DescribePace(SkillDefinition skill)
     {
-        if (!skill.IsQuick)
-        {
-            return "Poderosa: só a redução de recarga encurta a espera";
-        }
-
         var speedStat = skill.UsesAttackSpeed ? StatType.AttackSpeed : StatType.CastSpeed;
         var speedName = StatFormatter.GetLabel(speedStat).ToLowerInvariant();
-        return $"Rápida: a {speedName} reduz a recarga";
+        return skill.IsQuick
+            ? $"Rápida: a {speedName} reduz a recarga"
+            : $"Poderosa: a {speedName} e a redução de recarga encurtam a espera";
     }
 
     private static string DescribeCosts(SkillProfile profile)
