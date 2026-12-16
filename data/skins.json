@@ -145,7 +145,7 @@
   },
   {
     "id": "ranger",
-    "name": "Patrulheiro",
+    "name": "Patrulheiro do Ocaso",
     "bodyTexturePath": "res://assets/skins/ranger/body.png",
     "bodyScale": 0.31,
     "bodyHeight": 38,
