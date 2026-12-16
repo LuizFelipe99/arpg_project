@@ -8,8 +8,33 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
 {
     private const float SplitArcRadians = 1.9f;
     private const float ReturnClearance = 26f;
+    private const float SpreadStepRadians = 0.16f;
+    private const float MaximumSpreadRadians = 0.9f;
 
     public void Cast(SkillCast cast)
+    {
+        foreach (var direction in SpreadDirections(cast.Direction, cast.Profile.Count))
+        {
+            Launch(cast with { Direction = direction });
+        }
+    }
+
+    private static IEnumerable<Vector2> SpreadDirections(Vector2 direction, int count)
+    {
+        if (count <= 1)
+        {
+            yield return direction;
+            yield break;
+        }
+
+        var arc = Math.Min(MaximumSpreadRadians, SpreadStepRadians * (count - 1));
+        for (var index = 0; index < count; index++)
+        {
+            yield return direction.Rotated(-arc / 2f + arc * index / (count - 1));
+        }
+    }
+
+    private void Launch(SkillCast cast)
     {
         var projectile = toolkit.LaunchProjectile(CreateSpec(cast, cast.Origin, cast.Direction));
         switch (cast.Profile.Transformation)

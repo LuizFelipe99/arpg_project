@@ -514,5 +514,221 @@
       }
     ],
     "element": "Physical"
+  },
+  {
+    "id": "volley",
+    "classId": "volley",
+    "name": "Saraivada",
+    "description": "Flechas em leque e chuva de flechas",
+    "element": "Physical",
+    "nodes": [
+      {
+        "id": "multishot",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "tumble",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "multishot"
+      },
+      {
+        "id": "steady_aim",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "multishot"
+      },
+      {
+        "id": "explosive_arrow",
+        "column": 1,
+        "row": 1,
+        "requiredLevel": 8,
+        "requiredNodeId": "multishot"
+      },
+      {
+        "id": "spike_trap",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "tumble"
+      },
+      {
+        "id": "full_quiver",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "steady_aim"
+      },
+      {
+        "id": "arrow_rain",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "explosive_arrow"
+      },
+      {
+        "id": "hail_mastery",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 20,
+        "requiredNodeId": "full_quiver"
+      },
+      {
+        "id": "steel_storm",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 22,
+        "requiredNodeId": "arrow_rain"
+      }
+    ]
+  },
+  {
+    "id": "venom",
+    "classId": "venom",
+    "name": "Peçonha",
+    "description": "Veneno que acumula em cada flecha",
+    "element": "Poison",
+    "nodes": [
+      {
+        "id": "poison_arrow",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "venom_roll",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "poison_arrow"
+      },
+      {
+        "id": "venom_gland",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "poison_arrow"
+      },
+      {
+        "id": "jumping_venom",
+        "column": 1,
+        "row": 1,
+        "requiredLevel": 8,
+        "requiredNodeId": "poison_arrow"
+      },
+      {
+        "id": "toxic_cloud",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "venom_roll"
+      },
+      {
+        "id": "hunter_hide",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "venom_gland"
+      },
+      {
+        "id": "sting",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "jumping_venom"
+      },
+      {
+        "id": "venom_mastery",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 20,
+        "requiredNodeId": "hunter_hide"
+      },
+      {
+        "id": "lethal_toxin",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 22,
+        "requiredNodeId": "sting"
+      }
+    ]
+  },
+  {
+    "id": "marksman",
+    "classId": "marksman",
+    "name": "Atirador de Elite",
+    "description": "Tiros lentos, precisos e muito fortes",
+    "element": "Physical",
+    "nodes": [
+      {
+        "id": "aimed_shot",
+        "column": 1,
+        "row": 0,
+        "requiredLevel": 1,
+        "requiredNodeId": null
+      },
+      {
+        "id": "mark_volley",
+        "column": 0,
+        "row": 1,
+        "requiredLevel": 6,
+        "requiredNodeId": "aimed_shot"
+      },
+      {
+        "id": "eagle_eye",
+        "column": 2,
+        "row": 1,
+        "requiredLevel": 3,
+        "requiredNodeId": "aimed_shot"
+      },
+      {
+        "id": "piercing_arrow",
+        "column": 1,
+        "row": 1,
+        "requiredLevel": 8,
+        "requiredNodeId": "aimed_shot"
+      },
+      {
+        "id": "hunter_focus",
+        "column": 0,
+        "row": 2,
+        "requiredLevel": 10,
+        "requiredNodeId": "mark_volley"
+      },
+      {
+        "id": "steady_hands",
+        "column": 2,
+        "row": 2,
+        "requiredLevel": 8,
+        "requiredNodeId": "eagle_eye"
+      },
+      {
+        "id": "heavy_shot",
+        "column": 1,
+        "row": 2,
+        "requiredLevel": 14,
+        "requiredNodeId": "piercing_arrow"
+      },
+      {
+        "id": "patience_mastery",
+        "column": 2,
+        "row": 3,
+        "requiredLevel": 20,
+        "requiredNodeId": "steady_hands"
+      },
+      {
+        "id": "final_shot",
+        "column": 1,
+        "row": 3,
+        "requiredLevel": 22,
+        "requiredNodeId": "heavy_shot"
+      }
+    ]
   }
 ]
