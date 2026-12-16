@@ -73,18 +73,19 @@ public sealed record SkillProfile(
 
     private static float CalculateCooldown(SkillDefinition skill, float baseCooldown, float duration, SkillHaste haste)
     {
+        var hastedCooldown = baseCooldown / (1f + haste.FindSpeedBonus(skill));
         if (skill.IsQuick)
         {
-            return baseCooldown / (1f + haste.FindSpeedBonus(skill));
+            return hastedCooldown;
         }
 
-        var reducedCooldown = baseCooldown * (1f - haste.CooldownReduction);
+        var reducedCooldown = hastedCooldown * (1f - haste.CooldownReduction);
         if (duration <= 0f)
         {
             return reducedCooldown;
         }
 
-        var shortestCooldown = Math.Min(baseCooldown, duration + haste.MinimumDowntimeSeconds);
+        var shortestCooldown = Math.Min(hastedCooldown, duration + haste.MinimumDowntimeSeconds);
         return Math.Max(reducedCooldown, shortestCooldown);
     }
 
