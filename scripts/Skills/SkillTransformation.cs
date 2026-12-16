@@ -26,5 +26,8 @@ public enum SkillTransformation
     RadialShards,
     AroundCaster,
     ChainingTargets,
-    Perpetual
+    Perpetual,
+    Horde,
+    Swift,
+    Exploding
 }

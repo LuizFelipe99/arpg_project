@@ -7012,5 +7012,6225 @@
         "valuePerRank": 0.001
       }
     ]
+  },
+  {
+    "id": "shield_charge_echo_root",
+    "skillId": "shield_charge",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_echo",
+    "skillId": "shield_charge",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "shield_charge_echo_1",
+    "skillId": "shield_charge",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_echo_2",
+    "skillId": "shield_charge",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_radial_shards_root",
+    "skillId": "shield_charge",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_radial_shards",
+    "skillId": "shield_charge",
+    "name": "Estilhaços em Roda",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "shield_charge_radial_shards_1",
+    "skillId": "shield_charge",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_radial_shards_2",
+    "skillId": "shield_charge",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_ward_root",
+    "skillId": "shield_charge",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_ward",
+    "skillId": "shield_charge",
+    "name": "Guarda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "shield_charge_ward_1",
+    "skillId": "shield_charge",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "shield_charge_ward_2",
+    "skillId": "shield_charge",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "retaliation_echo_root",
+    "skillId": "retaliation",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "retaliation_echo",
+    "skillId": "retaliation",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "retaliation_echo_1",
+    "skillId": "retaliation",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "retaliation_echo_2",
+    "skillId": "retaliation",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "retaliation_targeted_root",
+    "skillId": "retaliation",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "retaliation_targeted",
+    "skillId": "retaliation",
+    "name": "Distante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_targeted.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Targeted",
+    "description": "Acontece no cursor, longe de você."
+  },
+  {
+    "id": "retaliation_targeted_1",
+    "skillId": "retaliation",
+    "name": "Atordoar",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.25
+      }
+    ]
+  },
+  {
+    "id": "retaliation_targeted_2",
+    "skillId": "retaliation",
+    "name": "Potência",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "retaliation_radial_shards_root",
+    "skillId": "retaliation",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "retaliation_radial_shards",
+    "skillId": "retaliation",
+    "name": "Estilhaços em Roda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 10
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "retaliation_radial_shards_1",
+    "skillId": "retaliation",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "retaliation_radial_shards_2",
+    "skillId": "retaliation",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_split_root",
+    "skillId": "shadow_bolt",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_split",
+    "skillId": "shadow_bolt",
+    "name": "Estilhaços",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "shadow_bolt_split_1",
+    "skillId": "shadow_bolt",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_split_2",
+    "skillId": "shadow_bolt",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_ricochet_root",
+    "skillId": "shadow_bolt",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_ricochet",
+    "skillId": "shadow_bolt",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "shadow_bolt_ricochet_1",
+    "skillId": "shadow_bolt",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_ricochet_2",
+    "skillId": "shadow_bolt",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_returning_root",
+    "skillId": "shadow_bolt",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_returning",
+    "skillId": "shadow_bolt",
+    "name": "Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "Volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "shadow_bolt_returning_1",
+    "skillId": "shadow_bolt",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shadow_bolt_returning_2",
+    "skillId": "shadow_bolt",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_echo_root",
+    "skillId": "weakness_curse",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_echo",
+    "skillId": "weakness_curse",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "weakness_curse_echo_1",
+    "skillId": "weakness_curse",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_echo_2",
+    "skillId": "weakness_curse",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_targeted_root",
+    "skillId": "weakness_curse",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_targeted",
+    "skillId": "weakness_curse",
+    "name": "Distante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_targeted.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Targeted",
+    "description": "Acontece no cursor, longe de você."
+  },
+  {
+    "id": "weakness_curse_targeted_1",
+    "skillId": "weakness_curse",
+    "name": "Atordoar",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.25
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_targeted_2",
+    "skillId": "weakness_curse",
+    "name": "Potência",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_radial_shards_root",
+    "skillId": "weakness_curse",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_radial_shards",
+    "skillId": "weakness_curse",
+    "name": "Estilhaços em Roda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 10
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "weakness_curse_radial_shards_1",
+    "skillId": "weakness_curse",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "weakness_curse_radial_shards_2",
+    "skillId": "weakness_curse",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "harvest_focused_root",
+    "skillId": "harvest",
+    "name": "Precisão",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "harvest_focused",
+    "skillId": "harvest",
+    "name": "Foco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_focused.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.6
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Focused",
+    "description": "O golpe vira uma linha longa e muito mais forte."
+  },
+  {
+    "id": "harvest_focused_1",
+    "skillId": "harvest",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "harvest_focused_2",
+    "skillId": "harvest",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "harvest_full_circle_root",
+    "skillId": "harvest",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "harvest_full_circle",
+    "skillId": "harvest",
+    "name": "Giro",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_full_circle.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": -0.1
+      }
+    ],
+    "transformation": "FullCircle",
+    "description": "Acerta todos ao seu redor."
+  },
+  {
+    "id": "harvest_full_circle_1",
+    "skillId": "harvest",
+    "name": "Alcance II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "harvest_full_circle_2",
+    "skillId": "harvest",
+    "name": "Vampirismo",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.003
+      }
+    ]
+  },
+  {
+    "id": "harvest_bursting_targets_root",
+    "skillId": "harvest",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "harvest_bursting_targets",
+    "skillId": "harvest",
+    "name": "Estouro",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido estoura e fere os vizinhos."
+  },
+  {
+    "id": "harvest_bursting_targets_1",
+    "skillId": "harvest",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "harvest_bursting_targets_2",
+    "skillId": "harvest",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_echo_root",
+    "skillId": "shadow_step",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_echo",
+    "skillId": "shadow_step",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "shadow_step_echo_1",
+    "skillId": "shadow_step",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_echo_2",
+    "skillId": "shadow_step",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_radial_shards_root",
+    "skillId": "shadow_step",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_radial_shards",
+    "skillId": "shadow_step",
+    "name": "Estilhaços em Roda",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "shadow_step_radial_shards_1",
+    "skillId": "shadow_step",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_radial_shards_2",
+    "skillId": "shadow_step",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_ward_root",
+    "skillId": "shadow_step",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_ward",
+    "skillId": "shadow_step",
+    "name": "Guarda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "shadow_step_ward_1",
+    "skillId": "shadow_step",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "shadow_step_ward_2",
+    "skillId": "shadow_step",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_colossal_root",
+    "skillId": "soul_rain",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_colossal",
+    "skillId": "soul_rain",
+    "name": "Colossal",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Tudo se funde num só impacto gigante."
+  },
+  {
+    "id": "soul_rain_colossal_1",
+    "skillId": "soul_rain",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_colossal_2",
+    "skillId": "soul_rain",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_bouncing_impact_root",
+    "skillId": "soul_rain",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_bouncing_impact",
+    "skillId": "soul_rain",
+    "name": "Saltitante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada impacto quica para outro inimigo."
+  },
+  {
+    "id": "soul_rain_bouncing_impact_1",
+    "skillId": "soul_rain",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_bouncing_impact_2",
+    "skillId": "soul_rain",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_around_caster_root",
+    "skillId": "soul_rain",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_around_caster",
+    "skillId": "soul_rain",
+    "name": "Escolta",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "Cai ao seu redor enquanto você anda."
+  },
+  {
+    "id": "soul_rain_around_caster_1",
+    "skillId": "soul_rain",
+    "name": "Quantidade",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "soul_rain_around_caster_2",
+    "skillId": "soul_rain",
+    "name": "Pressa II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "void_orb_pulling_root",
+    "skillId": "void_orb",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "void_orb_pulling",
+    "skillId": "void_orb",
+    "name": "Vórtice",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_pulling.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "Pulling",
+    "description": "Puxa os inimigos para o centro."
+  },
+  {
+    "id": "void_orb_pulling_1",
+    "skillId": "void_orb",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      },
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "void_orb_pulling_2",
+    "skillId": "void_orb",
+    "name": "Explosão Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "void_orb_hunting_sparks_root",
+    "skillId": "void_orb",
+    "name": "Golpe Cruel",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "void_orb_hunting_sparks",
+    "skillId": "void_orb",
+    "name": "Disparos Caçadores",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "Dispara em inimigos fora do alcance."
+  },
+  {
+    "id": "void_orb_hunting_sparks_1",
+    "skillId": "void_orb",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "void_orb_hunting_sparks_2",
+    "skillId": "void_orb",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "void_orb_companion_root",
+    "skillId": "void_orb",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "void_orb_companion",
+    "skillId": "void_orb",
+    "name": "Companheiro",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_companion.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Companion",
+    "description": "Acompanha você em vez de ficar parado."
+  },
+  {
+    "id": "void_orb_companion_1",
+    "skillId": "void_orb",
+    "name": "Persistência",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "void_orb_companion_2",
+    "skillId": "void_orb",
+    "name": "Precisão",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_split_root",
+    "skillId": "plague_dart",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_split",
+    "skillId": "plague_dart",
+    "name": "Estilhaços",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "plague_dart_split_1",
+    "skillId": "plague_dart",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_split_2",
+    "skillId": "plague_dart",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_ricochet_root",
+    "skillId": "plague_dart",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_ricochet",
+    "skillId": "plague_dart",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "plague_dart_ricochet_1",
+    "skillId": "plague_dart",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_ricochet_2",
+    "skillId": "plague_dart",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_returning_root",
+    "skillId": "plague_dart",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_returning",
+    "skillId": "plague_dart",
+    "name": "Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "Volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "plague_dart_returning_1",
+    "skillId": "plague_dart",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_dart_returning_2",
+    "skillId": "plague_dart",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_final_eruption_root",
+    "skillId": "plague_cloud",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_final_eruption",
+    "skillId": "plague_cloud",
+    "name": "Explosão Final",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 6
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "Termina numa explosão muito maior."
+  },
+  {
+    "id": "plague_cloud_final_eruption_1",
+    "skillId": "plague_cloud",
+    "name": "Explosão Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_final_eruption_2",
+    "skillId": "plague_cloud",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_seeking_root",
+    "skillId": "plague_cloud",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_seeking",
+    "skillId": "plague_cloud",
+    "name": "Caçador",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_seeking.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Seeking",
+    "description": "Se arrasta sozinho atrás dos inimigos."
+  },
+  {
+    "id": "plague_cloud_seeking_1",
+    "skillId": "plague_cloud",
+    "name": "Persistência II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_seeking_2",
+    "skillId": "plague_cloud",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_slowing_root",
+    "skillId": "plague_cloud",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_slowing",
+    "skillId": "plague_cloud",
+    "name": "Lentidão",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem é atingido anda devagar."
+  },
+  {
+    "id": "plague_cloud_slowing_1",
+    "skillId": "plague_cloud",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_cloud_slowing_2",
+    "skillId": "plague_cloud",
+    "name": "Vampirismo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_echo_root",
+    "skillId": "corpse_burst",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_echo",
+    "skillId": "corpse_burst",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "corpse_burst_echo_1",
+    "skillId": "corpse_burst",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_echo_2",
+    "skillId": "corpse_burst",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_targeted_root",
+    "skillId": "corpse_burst",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_targeted",
+    "skillId": "corpse_burst",
+    "name": "Distante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_targeted.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Targeted",
+    "description": "Acontece no cursor, longe de você."
+  },
+  {
+    "id": "corpse_burst_targeted_1",
+    "skillId": "corpse_burst",
+    "name": "Atordoar",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.25
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_targeted_2",
+    "skillId": "corpse_burst",
+    "name": "Potência",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_radial_shards_root",
+    "skillId": "corpse_burst",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_radial_shards",
+    "skillId": "corpse_burst",
+    "name": "Estilhaços em Roda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 10
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "corpse_burst_radial_shards_1",
+    "skillId": "corpse_burst",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "corpse_burst_radial_shards_2",
+    "skillId": "corpse_burst",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "plague_bursting_targets_root",
+    "skillId": "plague",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_bursting_targets",
+    "skillId": "plague",
+    "name": "Estouro",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido estoura e fere os vizinhos."
+  },
+  {
+    "id": "plague_bursting_targets_1",
+    "skillId": "plague",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "plague_bursting_targets_2",
+    "skillId": "plague",
+    "name": "Quantidade",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "plague_fork_root",
+    "skillId": "plague",
+    "name": "Quantidade",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "plague_fork",
+    "skillId": "plague",
+    "name": "Bifurcação",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_fork.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Fork",
+    "description": "Divide-se em dois a cada inimigo e atinge muito mais alvos."
+  },
+  {
+    "id": "plague_fork_1",
+    "skillId": "plague",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "plague_fork_2",
+    "skillId": "plague",
+    "name": "Golpe Cruel",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "plague_single_target_root",
+    "skillId": "plague",
+    "name": "Golpe Cruel",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "plague_single_target",
+    "skillId": "plague",
+    "name": "Concentrado",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Não salta mais: golpeia o mesmo alvo várias vezes."
+  },
+  {
+    "id": "plague_single_target_1",
+    "skillId": "plague",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "plague_single_target_2",
+    "skillId": "plague",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_colossal_root",
+    "skillId": "toxic_rain",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_colossal",
+    "skillId": "toxic_rain",
+    "name": "Colossal",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Tudo se funde num só impacto gigante."
+  },
+  {
+    "id": "toxic_rain_colossal_1",
+    "skillId": "toxic_rain",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_colossal_2",
+    "skillId": "toxic_rain",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_bouncing_impact_root",
+    "skillId": "toxic_rain",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_bouncing_impact",
+    "skillId": "toxic_rain",
+    "name": "Saltitante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada impacto quica para outro inimigo."
+  },
+  {
+    "id": "toxic_rain_bouncing_impact_1",
+    "skillId": "toxic_rain",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_bouncing_impact_2",
+    "skillId": "toxic_rain",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_around_caster_root",
+    "skillId": "toxic_rain",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_around_caster",
+    "skillId": "toxic_rain",
+    "name": "Escolta",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "Cai ao seu redor enquanto você anda."
+  },
+  {
+    "id": "toxic_rain_around_caster_1",
+    "skillId": "toxic_rain",
+    "name": "Quantidade",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "toxic_rain_around_caster_2",
+    "skillId": "toxic_rain",
+    "name": "Pressa II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "multishot_split_root",
+    "skillId": "multishot",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "multishot_split",
+    "skillId": "multishot",
+    "name": "Estilhaços",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "multishot_split_1",
+    "skillId": "multishot",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "multishot_split_2",
+    "skillId": "multishot",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "multishot_ricochet_root",
+    "skillId": "multishot",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "multishot_ricochet",
+    "skillId": "multishot",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "multishot_ricochet_1",
+    "skillId": "multishot",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "multishot_ricochet_2",
+    "skillId": "multishot",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "multishot_returning_root",
+    "skillId": "multishot",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "multishot_returning",
+    "skillId": "multishot",
+    "name": "Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "Volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "multishot_returning_1",
+    "skillId": "multishot",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "multishot_returning_2",
+    "skillId": "multishot",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_cluster_root",
+    "skillId": "explosive_arrow",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_cluster",
+    "skillId": "explosive_arrow",
+    "name": "Fragmentação",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_cluster.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Cluster",
+    "description": "A explosão arremessa fragmentos nos inimigos próximos, e cada um explode de novo."
+  },
+  {
+    "id": "explosive_arrow_cluster_1",
+    "skillId": "explosive_arrow",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_cluster_2",
+    "skillId": "explosive_arrow",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_ricochet_root",
+    "skillId": "explosive_arrow",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_ricochet",
+    "skillId": "explosive_arrow",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "explosive_arrow_ricochet_1",
+    "skillId": "explosive_arrow",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_ricochet_2",
+    "skillId": "explosive_arrow",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_scorched_ground_root",
+    "skillId": "explosive_arrow",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_scorched_ground",
+    "skillId": "explosive_arrow",
+    "name": "Rastro Ferino",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_scorched_ground.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 6
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.07
+      }
+    ],
+    "transformation": "ScorchedGround",
+    "description": "Onde explode, o chão continua ferindo quem pisa."
+  },
+  {
+    "id": "explosive_arrow_scorched_ground_1",
+    "skillId": "explosive_arrow",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "explosive_arrow_scorched_ground_2",
+    "skillId": "explosive_arrow",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.01
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_colossal_root",
+    "skillId": "arrow_rain",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_colossal",
+    "skillId": "arrow_rain",
+    "name": "Colossal",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Tudo se funde num só impacto gigante."
+  },
+  {
+    "id": "arrow_rain_colossal_1",
+    "skillId": "arrow_rain",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_colossal_2",
+    "skillId": "arrow_rain",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_bouncing_impact_root",
+    "skillId": "arrow_rain",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_bouncing_impact",
+    "skillId": "arrow_rain",
+    "name": "Saltitante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada impacto quica para outro inimigo."
+  },
+  {
+    "id": "arrow_rain_bouncing_impact_1",
+    "skillId": "arrow_rain",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_bouncing_impact_2",
+    "skillId": "arrow_rain",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_around_caster_root",
+    "skillId": "arrow_rain",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_around_caster",
+    "skillId": "arrow_rain",
+    "name": "Escolta",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "Cai ao seu redor enquanto você anda."
+  },
+  {
+    "id": "arrow_rain_around_caster_1",
+    "skillId": "arrow_rain",
+    "name": "Quantidade",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain_around_caster_2",
+    "skillId": "arrow_rain",
+    "name": "Pressa II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "tumble_echo_root",
+    "skillId": "tumble",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "tumble_echo",
+    "skillId": "tumble",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "tumble_echo_1",
+    "skillId": "tumble",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "tumble_echo_2",
+    "skillId": "tumble",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "tumble_radial_shards_root",
+    "skillId": "tumble",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "tumble_radial_shards",
+    "skillId": "tumble",
+    "name": "Estilhaços em Roda",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "tumble_radial_shards_1",
+    "skillId": "tumble",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "tumble_radial_shards_2",
+    "skillId": "tumble",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "tumble_ward_root",
+    "skillId": "tumble",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "tumble_ward",
+    "skillId": "tumble",
+    "name": "Guarda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "tumble_ward_1",
+    "skillId": "tumble",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "tumble_ward_2",
+    "skillId": "tumble",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_final_eruption_root",
+    "skillId": "spike_trap",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_final_eruption",
+    "skillId": "spike_trap",
+    "name": "Explosão Final",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 6
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "Termina numa explosão muito maior."
+  },
+  {
+    "id": "spike_trap_final_eruption_1",
+    "skillId": "spike_trap",
+    "name": "Explosão Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_final_eruption_2",
+    "skillId": "spike_trap",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_seeking_root",
+    "skillId": "spike_trap",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_seeking",
+    "skillId": "spike_trap",
+    "name": "Caçador",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_seeking.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Seeking",
+    "description": "Se arrasta sozinho atrás dos inimigos."
+  },
+  {
+    "id": "spike_trap_seeking_1",
+    "skillId": "spike_trap",
+    "name": "Persistência II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_seeking_2",
+    "skillId": "spike_trap",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_slowing_root",
+    "skillId": "spike_trap",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_slowing",
+    "skillId": "spike_trap",
+    "name": "Lentidão",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem é atingido anda devagar."
+  },
+  {
+    "id": "spike_trap_slowing_1",
+    "skillId": "spike_trap",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "spike_trap_slowing_2",
+    "skillId": "spike_trap",
+    "name": "Vampirismo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_colossal_root",
+    "skillId": "steel_storm",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_colossal",
+    "skillId": "steel_storm",
+    "name": "Colossal",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_colossal.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.1
+      }
+    ],
+    "transformation": "Colossal",
+    "description": "Tudo se funde num só impacto gigante."
+  },
+  {
+    "id": "steel_storm_colossal_1",
+    "skillId": "steel_storm",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_colossal_2",
+    "skillId": "steel_storm",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_bouncing_impact_root",
+    "skillId": "steel_storm",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_bouncing_impact",
+    "skillId": "steel_storm",
+    "name": "Saltitante",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bouncing_impact.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.6
+      }
+    ],
+    "transformation": "BouncingImpact",
+    "description": "Cada impacto quica para outro inimigo."
+  },
+  {
+    "id": "steel_storm_bouncing_impact_1",
+    "skillId": "steel_storm",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_bouncing_impact_2",
+    "skillId": "steel_storm",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_around_caster_root",
+    "skillId": "steel_storm",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_around_caster",
+    "skillId": "steel_storm",
+    "name": "Escolta",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_around_caster.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.8
+      },
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      }
+    ],
+    "transformation": "AroundCaster",
+    "description": "Cai ao seu redor enquanto você anda."
+  },
+  {
+    "id": "steel_storm_around_caster_1",
+    "skillId": "steel_storm",
+    "name": "Quantidade",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "steel_storm_around_caster_2",
+    "skillId": "steel_storm",
+    "name": "Pressa II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_split_root",
+    "skillId": "poison_arrow",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_split",
+    "skillId": "poison_arrow",
+    "name": "Estilhaços",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "poison_arrow_split_1",
+    "skillId": "poison_arrow",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_split_2",
+    "skillId": "poison_arrow",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_ricochet_root",
+    "skillId": "poison_arrow",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_ricochet",
+    "skillId": "poison_arrow",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "poison_arrow_ricochet_1",
+    "skillId": "poison_arrow",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_ricochet_2",
+    "skillId": "poison_arrow",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_returning_root",
+    "skillId": "poison_arrow",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_returning",
+    "skillId": "poison_arrow",
+    "name": "Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "Volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "poison_arrow_returning_1",
+    "skillId": "poison_arrow",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "poison_arrow_returning_2",
+    "skillId": "poison_arrow",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "sting_single_target_root",
+    "skillId": "sting",
+    "name": "Golpe Cruel",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "sting_single_target",
+    "skillId": "sting",
+    "name": "Sentença",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os golpes caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "sting_single_target_1",
+    "skillId": "sting",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "sting_single_target_2",
+    "skillId": "sting",
+    "name": "Execução",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "sting_chaining_targets_root",
+    "skillId": "sting",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "sting_chaining_targets",
+    "skillId": "sting",
+    "name": "Em Cadeia",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada golpe ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "sting_chaining_targets_1",
+    "skillId": "sting",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "sting_chaining_targets_2",
+    "skillId": "sting",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "sting_echo_root",
+    "skillId": "sting",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "sting_echo",
+    "skillId": "sting",
+    "name": "Eco",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "sting_echo_1",
+    "skillId": "sting",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "sting_echo_2",
+    "skillId": "sting",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_final_eruption_root",
+    "skillId": "toxic_cloud",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_final_eruption",
+    "skillId": "toxic_cloud",
+    "name": "Explosão Final",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_final_eruption.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 6
+      }
+    ],
+    "transformation": "FinalEruption",
+    "description": "Termina numa explosão muito maior."
+  },
+  {
+    "id": "toxic_cloud_final_eruption_1",
+    "skillId": "toxic_cloud",
+    "name": "Explosão Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_final_eruption_2",
+    "skillId": "toxic_cloud",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_seeking_root",
+    "skillId": "toxic_cloud",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_seeking",
+    "skillId": "toxic_cloud",
+    "name": "Caçador",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_seeking.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Seeking",
+    "description": "Se arrasta sozinho atrás dos inimigos."
+  },
+  {
+    "id": "toxic_cloud_seeking_1",
+    "skillId": "toxic_cloud",
+    "name": "Persistência II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_seeking_2",
+    "skillId": "toxic_cloud",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_slowing_root",
+    "skillId": "toxic_cloud",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.1
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_slowing",
+    "skillId": "toxic_cloud",
+    "name": "Lentidão",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem é atingido anda devagar."
+  },
+  {
+    "id": "toxic_cloud_slowing_1",
+    "skillId": "toxic_cloud",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "toxic_cloud_slowing_2",
+    "skillId": "toxic_cloud",
+    "name": "Vampirismo",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_healing.png",
+    "effects": [
+      {
+        "modifier": "Healing",
+        "valuePerRank": 0.001
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_echo_root",
+    "skillId": "venom_roll",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_echo",
+    "skillId": "venom_roll",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "venom_roll_echo_1",
+    "skillId": "venom_roll",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_echo_2",
+    "skillId": "venom_roll",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_radial_shards_root",
+    "skillId": "venom_roll",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_radial_shards",
+    "skillId": "venom_roll",
+    "name": "Estilhaços em Roda",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_radial_shards.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 8
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "RadialShards",
+    "description": "Lança estilhaços em todas as direções."
+  },
+  {
+    "id": "venom_roll_radial_shards_1",
+    "skillId": "venom_roll",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_radial_shards_2",
+    "skillId": "venom_roll",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_ward_root",
+    "skillId": "venom_roll",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_ward",
+    "skillId": "venom_roll",
+    "name": "Guarda",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "venom_roll_ward_1",
+    "skillId": "venom_roll",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "venom_roll_ward_2",
+    "skillId": "venom_roll",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_bursting_targets_root",
+    "skillId": "jumping_venom",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_bursting_targets",
+    "skillId": "jumping_venom",
+    "name": "Estouro",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "BurstingTargets",
+    "description": "Cada inimigo atingido estoura e fere os vizinhos."
+  },
+  {
+    "id": "jumping_venom_bursting_targets_1",
+    "skillId": "jumping_venom",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_bursting_targets_2",
+    "skillId": "jumping_venom",
+    "name": "Quantidade",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_fork_root",
+    "skillId": "jumping_venom",
+    "name": "Quantidade",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_fork",
+    "skillId": "jumping_venom",
+    "name": "Bifurcação",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_fork.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Fork",
+    "description": "Divide-se em dois a cada inimigo e atinge muito mais alvos."
+  },
+  {
+    "id": "jumping_venom_fork_1",
+    "skillId": "jumping_venom",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_fork_2",
+    "skillId": "jumping_venom",
+    "name": "Golpe Cruel",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_single_target_root",
+    "skillId": "jumping_venom",
+    "name": "Golpe Cruel",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_single_target",
+    "skillId": "jumping_venom",
+    "name": "Concentrado",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Não salta mais: golpeia o mesmo alvo várias vezes."
+  },
+  {
+    "id": "jumping_venom_single_target_1",
+    "skillId": "jumping_venom",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "jumping_venom_single_target_2",
+    "skillId": "jumping_venom",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.05
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_pulling_root",
+    "skillId": "lethal_toxin",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_pulling",
+    "skillId": "lethal_toxin",
+    "name": "Vórtice",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_pulling.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      }
+    ],
+    "transformation": "Pulling",
+    "description": "Puxa os inimigos para o centro."
+  },
+  {
+    "id": "lethal_toxin_pulling_1",
+    "skillId": "lethal_toxin",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      },
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_pulling_2",
+    "skillId": "lethal_toxin",
+    "name": "Explosão Maior",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "FinalBlast",
+        "valuePerRank": 2
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_hunting_sparks_root",
+    "skillId": "lethal_toxin",
+    "name": "Golpe Cruel",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_hunting_sparks",
+    "skillId": "lethal_toxin",
+    "name": "Disparos Caçadores",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_hunting_sparks.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "HuntingSparks",
+    "description": "Dispara em inimigos fora do alcance."
+  },
+  {
+    "id": "lethal_toxin_hunting_sparks_1",
+    "skillId": "lethal_toxin",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_hunting_sparks_2",
+    "skillId": "lethal_toxin",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_companion_root",
+    "skillId": "lethal_toxin",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_companion",
+    "skillId": "lethal_toxin",
+    "name": "Companheiro",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_companion.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.25
+      }
+    ],
+    "transformation": "Companion",
+    "description": "Acompanha você em vez de ficar parado."
+  },
+  {
+    "id": "lethal_toxin_companion_1",
+    "skillId": "lethal_toxin",
+    "name": "Persistência",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "lethal_toxin_companion_2",
+    "skillId": "lethal_toxin",
+    "name": "Precisão",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_split_root",
+    "skillId": "aimed_shot",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_split",
+    "skillId": "aimed_shot",
+    "name": "Estilhaços",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "aimed_shot_split_1",
+    "skillId": "aimed_shot",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_split_2",
+    "skillId": "aimed_shot",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_ricochet_root",
+    "skillId": "aimed_shot",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_ricochet",
+    "skillId": "aimed_shot",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "aimed_shot_ricochet_1",
+    "skillId": "aimed_shot",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_ricochet_2",
+    "skillId": "aimed_shot",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_returning_root",
+    "skillId": "aimed_shot",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_returning",
+    "skillId": "aimed_shot",
+    "name": "Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "Volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "aimed_shot_returning_1",
+    "skillId": "aimed_shot",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "aimed_shot_returning_2",
+    "skillId": "aimed_shot",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_split_root",
+    "skillId": "piercing_arrow",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_split",
+    "skillId": "piercing_arrow",
+    "name": "Estilhaços",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_split.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 5
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.55
+      }
+    ],
+    "transformation": "Split",
+    "description": "Não atravessa mais: quebra no primeiro alvo e espalha estilhaços."
+  },
+  {
+    "id": "piercing_arrow_split_1",
+    "skillId": "piercing_arrow",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_split_2",
+    "skillId": "piercing_arrow",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_ricochet_root",
+    "skillId": "piercing_arrow",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_ricochet",
+    "skillId": "piercing_arrow",
+    "name": "Ricochete",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ricochet.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 4
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Ricochet",
+    "description": "Não atravessa mais: salta de inimigo em inimigo."
+  },
+  {
+    "id": "piercing_arrow_ricochet_1",
+    "skillId": "piercing_arrow",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_ricochet_2",
+    "skillId": "piercing_arrow",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_returning_root",
+    "skillId": "piercing_arrow",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_returning",
+    "skillId": "piercing_arrow",
+    "name": "Bumerangue",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_returning.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Returning",
+    "description": "Volta para você e fere todos de novo no caminho."
+  },
+  {
+    "id": "piercing_arrow_returning_1",
+    "skillId": "piercing_arrow",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "piercing_arrow_returning_2",
+    "skillId": "piercing_arrow",
+    "name": "Atordoar",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_freeze.png",
+    "effects": [
+      {
+        "modifier": "FreezeSeconds",
+        "valuePerRank": 0.15
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_single_target_root",
+    "skillId": "heavy_shot",
+    "name": "Golpe Cruel",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_single_target",
+    "skillId": "heavy_shot",
+    "name": "Sentença",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os golpes caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "heavy_shot_single_target_1",
+    "skillId": "heavy_shot",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_single_target_2",
+    "skillId": "heavy_shot",
+    "name": "Execução",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_chaining_targets_root",
+    "skillId": "heavy_shot",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_chaining_targets",
+    "skillId": "heavy_shot",
+    "name": "Em Cadeia",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada golpe ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "heavy_shot_chaining_targets_1",
+    "skillId": "heavy_shot",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_chaining_targets_2",
+    "skillId": "heavy_shot",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_echo_root",
+    "skillId": "heavy_shot",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_echo",
+    "skillId": "heavy_shot",
+    "name": "Eco",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "heavy_shot_echo_1",
+    "skillId": "heavy_shot",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "heavy_shot_echo_2",
+    "skillId": "heavy_shot",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_echo_root",
+    "skillId": "hunter_focus",
+    "name": "Alcance",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_echo",
+    "skillId": "hunter_focus",
+    "name": "Eco",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "hunter_focus_echo_1",
+    "skillId": "hunter_focus",
+    "name": "Mais Repetições",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_echo_2",
+    "skillId": "hunter_focus",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_ward_root",
+    "skillId": "hunter_focus",
+    "name": "Persistência",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_ward",
+    "skillId": "hunter_focus",
+    "name": "Guarda",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_ward.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.1
+      }
+    ],
+    "transformation": "Ward",
+    "description": "Depois, você recebe menos dano por alguns segundos."
+  },
+  {
+    "id": "hunter_focus_ward_1",
+    "skillId": "hunter_focus",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_ward_2",
+    "skillId": "hunter_focus",
+    "name": "Persistência II",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_slowing_root",
+    "skillId": "hunter_focus",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_slowing",
+    "skillId": "hunter_focus",
+    "name": "Lentidão",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_slowing.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.4
+      }
+    ],
+    "transformation": "Slowing",
+    "description": "Quem é atingido anda devagar."
+  },
+  {
+    "id": "hunter_focus_slowing_1",
+    "skillId": "hunter_focus",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "hunter_focus_slowing_2",
+    "skillId": "hunter_focus",
+    "name": "Pressa II",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_single_target_root",
+    "skillId": "mark_volley",
+    "name": "Golpe Cruel",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_single_target",
+    "skillId": "mark_volley",
+    "name": "Sentença",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os golpes caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "mark_volley_single_target_1",
+    "skillId": "mark_volley",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_single_target_2",
+    "skillId": "mark_volley",
+    "name": "Execução",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_chaining_targets_root",
+    "skillId": "mark_volley",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_chaining_targets",
+    "skillId": "mark_volley",
+    "name": "Em Cadeia",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada golpe ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "mark_volley_chaining_targets_1",
+    "skillId": "mark_volley",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_chaining_targets_2",
+    "skillId": "mark_volley",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_echo_root",
+    "skillId": "mark_volley",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_echo",
+    "skillId": "mark_volley",
+    "name": "Eco",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "mark_volley_echo_1",
+    "skillId": "mark_volley",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "mark_volley_echo_2",
+    "skillId": "mark_volley",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "final_shot_single_target_root",
+    "skillId": "final_shot",
+    "name": "Golpe Cruel",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "final_shot_single_target",
+    "skillId": "final_shot",
+    "name": "Sentença",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_single_target.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 3
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.35
+      }
+    ],
+    "transformation": "SingleTarget",
+    "description": "Todos os golpes caem sobre o inimigo mais forte."
+  },
+  {
+    "id": "final_shot_single_target_1",
+    "skillId": "final_shot",
+    "name": "Força do Caminho",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "final_shot_single_target_2",
+    "skillId": "final_shot",
+    "name": "Execução",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_execution.png",
+    "effects": [
+      {
+        "modifier": "Execution",
+        "valuePerRank": 0.05
+      }
+    ]
+  },
+  {
+    "id": "final_shot_chaining_targets_root",
+    "skillId": "final_shot",
+    "name": "Alcance",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_radius.png",
+    "effects": [
+      {
+        "modifier": "Radius",
+        "valuePerRank": 0.07
+      }
+    ]
+  },
+  {
+    "id": "final_shot_chaining_targets",
+    "skillId": "final_shot",
+    "name": "Em Cadeia",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "ChainingTargets",
+    "description": "Cada golpe ainda salta para inimigos vizinhos."
+  },
+  {
+    "id": "final_shot_chaining_targets_1",
+    "skillId": "final_shot",
+    "name": "Mais Repetições",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "final_shot_chaining_targets_2",
+    "skillId": "final_shot",
+    "name": "Força do Caminho",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "final_shot_echo_root",
+    "skillId": "final_shot",
+    "name": "Pressa",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "Cooldown",
+        "valuePerRank": -0.06
+      }
+    ]
+  },
+  {
+    "id": "final_shot_echo",
+    "skillId": "final_shot",
+    "name": "Eco",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ],
+    "transformation": "Echo",
+    "description": "Repete o golpe logo depois."
+  },
+  {
+    "id": "final_shot_echo_1",
+    "skillId": "final_shot",
+    "name": "Mais Repetições",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_count.png",
+    "effects": [
+      {
+        "modifier": "TransformationCount",
+        "valuePerRank": 1
+      }
+    ]
+  },
+  {
+    "id": "final_shot_echo_2",
+    "skillId": "final_shot",
+    "name": "Força do Caminho",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.03
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_horde_root",
+    "skillId": "raise_skeletons",
+    "name": "Potência",
+    "branch": 0,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_horde",
+    "skillId": "raise_skeletons",
+    "name": "Horda",
+    "branch": 0,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_echo.png",
+    "effects": [
+      {
+        "modifier": "Count",
+        "valuePerRank": 2
+      },
+      {
+        "modifier": "Damage",
+        "valuePerRank": -0.3
+      }
+    ],
+    "transformation": "Horde",
+    "description": "Ergue dois esqueletos a mais, cada um um pouco mais fraco."
+  },
+  {
+    "id": "raise_skeletons_horde_1",
+    "skillId": "raise_skeletons",
+    "name": "Persistência",
+    "branch": 0,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_duration.png",
+    "effects": [
+      {
+        "modifier": "Duration",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_horde_2",
+    "skillId": "raise_skeletons",
+    "name": "Força dos Mortos",
+    "branch": 0,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "Damage",
+        "valuePerRank": 0.06
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_swift_root",
+    "skillId": "raise_skeletons",
+    "name": "Precisão",
+    "branch": 1,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalChance",
+        "valuePerRank": 0.04
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_swift",
+    "skillId": "raise_skeletons",
+    "name": "Fúria Óssea",
+    "branch": 1,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_chaining_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.5
+      }
+    ],
+    "transformation": "Swift",
+    "description": "Os esqueletos atacam bem mais rápido."
+  },
+  {
+    "id": "raise_skeletons_swift_1",
+    "skillId": "raise_skeletons",
+    "name": "Ossos Ligeiros",
+    "branch": 1,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_cooldown.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.08
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_swift_2",
+    "skillId": "raise_skeletons",
+    "name": "Golpe Cruel",
+    "branch": 1,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_critical.png",
+    "effects": [
+      {
+        "modifier": "CriticalDamage",
+        "valuePerRank": 0.1
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_exploding_root",
+    "skillId": "raise_skeletons",
+    "name": "Efeito Intenso",
+    "branch": 2,
+    "tier": 0,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_effect.png",
+    "effects": [
+      {
+        "modifier": "EffectPower",
+        "valuePerRank": 0.12
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_exploding",
+    "skillId": "raise_skeletons",
+    "name": "Ossos Explosivos",
+    "branch": 2,
+    "tier": 1,
+    "lane": 0,
+    "iconPath": "res://assets/skills/path_bursting_targets.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 1.5
+      }
+    ],
+    "transformation": "Exploding",
+    "description": "Quando o tempo acaba ou são trocados, os esqueletos explodem em veneno."
+  },
+  {
+    "id": "raise_skeletons_exploding_1",
+    "skillId": "raise_skeletons",
+    "name": "Explosão Maior",
+    "branch": 2,
+    "tier": 2,
+    "lane": 0,
+    "iconPath": "res://assets/skills/augment_damage.png",
+    "effects": [
+      {
+        "modifier": "TransformationPower",
+        "valuePerRank": 0.2
+      }
+    ]
+  },
+  {
+    "id": "raise_skeletons_exploding_2",
+    "skillId": "raise_skeletons",
+    "name": "Economia",
+    "branch": 2,
+    "tier": 2,
+    "lane": 1,
+    "iconPath": "res://assets/skills/augment_mana.png",
+    "effects": [
+      {
+        "modifier": "ManaCost",
+        "valuePerRank": -0.06
+      }
+    ]
   }
 ]

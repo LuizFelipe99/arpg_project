@@ -1,4 +1,5 @@
 using ArpgBase.Enemies;
+using ArpgBase.Skills;
 using ArpgBase.Players;
 using Godot;
 
@@ -16,6 +17,7 @@ public partial class Minion : Node2D
     private const float RecallDistance = 900f;
     private const float SlotTolerance = 14f;
     private const float FadeSeconds = 0.4f;
+    private const float BurstRadius = 110f;
 
     private static readonly Color Tint = new(0.78f, 1f, 0.78f);
     private static readonly AnimationRow Idle = new(0, 4, 6f);
@@ -61,15 +63,31 @@ public partial class Minion : Node2D
         var seconds = (float)delta;
         _lifeLeft -= seconds;
         _attackCooldown -= seconds;
-        if (_lifeLeft <= 0f || !IsInstanceValid(_cast.Caster))
+        if (!IsInstanceValid(_cast.Caster))
         {
             QueueFree();
+            return;
+        }
+
+        if (_lifeLeft <= 0f)
+        {
+            Expire();
             return;
         }
 
         Modulate = new Color(1f, 1f, 1f, Math.Clamp(_lifeLeft / FadeSeconds, 0f, 1f));
         Act(seconds);
         Animate(seconds);
+    }
+
+    private void Expire()
+    {
+        if (_cast.Profile.Transformation == SkillTransformation.Exploding)
+        {
+            _toolkit.Explode(GlobalPosition, BurstRadius, _cast, SpellToolkit.CreateSecondaryPower(_cast));
+        }
+
+        QueueFree();
     }
 
     private void Act(float seconds)
@@ -117,7 +135,7 @@ public partial class Minion : Node2D
             return;
         }
 
-        _attackCooldown = _cast.Profile.Skill.PulseInterval;
+        _attackCooldown = _cast.Profile.Skill.PulseInterval / DamageEstimator.CalculateMinionPace(_cast.Profile);
         Play(Strike, true);
         _toolkit.StrikeWithin(target.Center, reach, _cast, SpellToolkit.CreatePower(_cast));
     }

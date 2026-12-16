@@ -59,7 +59,9 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         [SkillTransformation.Slowing] = ("", "de lentidão"),
         [SkillTransformation.Ward] = ("", "de dano recebido a menos"),
         [SkillTransformation.Pulling] = ("", "de força de atração"),
-        [SkillTransformation.Colossal] = ("", "da soma dos impactos em um só")
+        [SkillTransformation.Colossal] = ("", "da soma dos impactos em um só"),
+        [SkillTransformation.Swift] = ("", "de velocidade de ataque dos esqueletos"),
+        [SkillTransformation.Exploding] = ("", "do dano na explosão de cada esqueleto")
     };
 
     private readonly DamageEstimator _estimator = new(catalog, character);
