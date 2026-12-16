@@ -661,5 +661,144 @@
     "weight": 5,
     "classId": "duelist",
     "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "DeathSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "PoisonSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "arcanist",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "AttackSpeed",
+      "minimum": 0.06,
+      "maximum": 0.14,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Ring"
+    ],
+    "weight": 25,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "ProjectileCount",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 8,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
+      "Shield"
+    ],
+    "weight": 14,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "PoisonDamage",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet",
+      "Shield"
+    ],
+    "weight": 9,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "Dexterity",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon",
+      "Helmet",
+      "Amulet",
+      "Ring"
+    ],
+    "weight": 12,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "PhysicalSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "volley",
+    "minimumRarityId": "rare"
+  },
+  {
+    "range": {
+      "stat": "PoisonSkillLevels",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon",
+      "Amulet",
+      "Helmet"
+    ],
+    "weight": 5,
+    "classId": "volley",
+    "minimumRarityId": "rare"
   }
 ]

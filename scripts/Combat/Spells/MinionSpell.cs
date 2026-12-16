@@ -1,0 +1,50 @@
+using ArpgBase.Players;
+using Godot;
+
+namespace ArpgBase.Combat.Spells;
+
+public sealed class MinionSpell(SpellToolkit toolkit) : ISpell
+{
+    private const float FormationRadius = 60f;
+
+    private readonly Dictionary<Player, List<Minion>> _minionsByCaster = [];
+
+    public void Cast(SkillCast cast)
+    {
+        var minions = CollectAlive(cast.Caster);
+        var limit = Math.Max(1, cast.Profile.Count);
+        var palette = SpellToolkit.GetPalette(cast);
+        for (var index = 0; index < cast.Profile.Count; index++)
+        {
+            var minion = new Minion();
+            minion.Initialize(cast, toolkit, CreateSlot(index, cast.Profile.Count));
+            toolkit.AddArea(minion);
+            toolkit.Effects.EmitBurst(minion.GlobalPosition, palette.Main, 8, 90f);
+            minions.Add(minion);
+        }
+
+        while (minions.Count > limit)
+        {
+            minions[0].Dismiss();
+            minions.RemoveAt(0);
+        }
+    }
+
+    private List<Minion> CollectAlive(Player caster)
+    {
+        if (!_minionsByCaster.TryGetValue(caster, out var minions))
+        {
+            minions = [];
+            _minionsByCaster[caster] = minions;
+        }
+
+        minions.RemoveAll(minion => !GodotObject.IsInstanceValid(minion) || minion.IsExpired);
+        return minions;
+    }
+
+    private static Vector2 CreateSlot(int index, int count)
+    {
+        var angle = Mathf.Tau * index / Math.Max(1, count) + Mathf.Pi / 2f;
+        return Vector2.FromAngle(angle) * FormationRadius;
+    }
+}

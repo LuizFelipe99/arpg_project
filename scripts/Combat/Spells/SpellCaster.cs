@@ -26,7 +26,8 @@ public sealed class SpellCaster
             [SkillKind.Rain] = new RainSpell(toolkit, secondaryStrikes),
             [SkillKind.Ground] = areaSpell,
             [SkillKind.Aura] = areaSpell,
-            [SkillKind.Orb] = areaSpell
+            [SkillKind.Orb] = areaSpell,
+            [SkillKind.Summon] = new MinionSpell(toolkit)
         };
     }
 

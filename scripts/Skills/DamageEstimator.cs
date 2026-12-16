@@ -41,6 +41,7 @@ public sealed class DamageEstimator(GameCatalog catalog, Character character)
         {
             SkillKind.Ground or SkillKind.Aura or SkillKind.Orb => profile.PulseCount,
             SkillKind.Rain => profile.Count,
+            SkillKind.Summon => profile.PulseCount * profile.Count,
             SkillKind.Flicker when profile.Transformation == SkillTransformation.ChainingTargets
                 => 1 + profile.TransformationCount,
             _ => 1
