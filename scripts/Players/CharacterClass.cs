@@ -50,7 +50,8 @@ public sealed record CharacterClass(
     float LifeOnHitPerLevel = 0f,
     float SkillDamageScale = 1f,
     string FamilyId = "",
-    string? StartingShieldId = null)
+    string? StartingShieldId = null,
+    ProjectileLook ProjectileLook = ProjectileLook.Orb)
 {
     public bool IsMelee => AttackRange > 0f;
 

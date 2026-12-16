@@ -230,7 +230,8 @@
     "attackRange": 0,
     "titleSkinId": "ranger",
     "familyId": "archer",
-    "startingItemId": "short_bow"
+    "startingItemId": "short_bow",
+    "projectileLook": "Arrow"
   },
   {
     "id": "venom",
@@ -262,7 +263,8 @@
     "attackRange": 0,
     "titleSkinId": "ranger",
     "familyId": "archer",
-    "startingItemId": "venom_bow"
+    "startingItemId": "venom_bow",
+    "projectileLook": "Arrow"
   },
   {
     "id": "marksman",
@@ -294,6 +296,7 @@
     "attackRange": 0,
     "titleSkinId": "ranger",
     "familyId": "archer",
-    "startingItemId": "long_bow"
+    "startingItemId": "long_bow",
+    "projectileLook": "Arrow"
   }
 ]

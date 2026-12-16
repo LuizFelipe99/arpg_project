@@ -102,7 +102,8 @@ public sealed class CharacterSkills
         }
 
         var profile = SkillProfile.Create(skill, rank, modifiers, transformation, _readSkillHaste());
-        return profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale };
+        var tagScale = SkillTagRules.CalculateDamageScale(skill, _catalog.SkillTagBalances);
+        return profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale * tagScale };
     }
 
     public int GetBonusRank(SkillDefinition skill)

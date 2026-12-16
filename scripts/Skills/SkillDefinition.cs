@@ -50,7 +50,12 @@ public sealed record SkillDefinition(
     SkillPace Pace = SkillPace.Powerful,
     float SustainManaPerSecond = 0f,
     float SustainDamageRatio = 1f,
-    float ArmorDamageRatio = 0f)
+    float ArmorDamageRatio = 0f,
+    IReadOnlyList<SkillTag>? Tags = null)
 {
     public bool IsQuick => Pace == SkillPace.Quick;
+
+    public bool UsesAttackSpeed => HasTag(SkillTag.Attack);
+
+    public bool HasTag(SkillTag tag) => Tags?.Contains(tag) == true;
 }

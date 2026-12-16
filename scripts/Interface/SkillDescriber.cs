@@ -86,6 +86,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var description = new StringBuilder();
         AppendHeading(description, skill.Name, element, DescribeSkillRank(skill, rank));
         description.Append($"\n{skill.Description}");
+        description.Append($"\n[color=#{MutedColor}]{SkillTagNames.Describe(skill)}[/color]");
         if (skill.ArmorDamageRatio > 0f)
         {
             description.Append($"\n[color=#{HighlightColor}]+{skill.ArmorDamageRatio:P0} da armadura somada ao dano[/color]");
@@ -275,7 +276,8 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             return "Poderosa: só a redução de recarga encurta a espera";
         }
 
-        var speedName = StatFormatter.GetLabel(character.Class.SpeedStat).ToLowerInvariant();
+        var speedStat = skill.UsesAttackSpeed ? StatType.AttackSpeed : StatType.CastSpeed;
+        var speedName = StatFormatter.GetLabel(speedStat).ToLowerInvariant();
         return $"Rápida: a {speedName} reduz a recarga";
     }
 

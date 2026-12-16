@@ -106,7 +106,15 @@ public partial class CombatDirector : Node2D
         {
             var direction = request.Direction.Rotated(firstAngle + ShotSpreadRadians * projectileIndex);
             var projectile = LaunchProjectile(
-                new ProjectileSpec(request.Origin, direction, ShotSpeed, ShotLifetime, 1f, palette));
+                new ProjectileSpec(
+                    request.Origin,
+                    direction,
+                    ShotSpeed,
+                    ShotLifetime,
+                    1f,
+                    palette,
+                    Look: shooter.Character.Class.ProjectileLook,
+                    IsInfused: element != Element.Physical));
             projectile.Impacted += (position, enemy) =>
             {
                 _effects.EmitBurst(position, palette.Main, 5, 170f);
