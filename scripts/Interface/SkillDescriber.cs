@@ -83,6 +83,11 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var description = new StringBuilder();
         AppendHeading(description, skill.Name, element, DescribeSkillRank(skill, rank));
         description.Append($"\n{skill.Description}");
+        if (skill.ArmorDamageRatio > 0f)
+        {
+            description.Append($"\n[color=#{HighlightColor}]+{skill.ArmorDamageRatio:P0} da armadura somada ao dano[/color]");
+        }
+
         if (character.Skills.Augments.FindActivePath(skill) is { } path)
         {
             description.Append($"\n[color=#{NextRankColor}]{path.Name}: {path.Description}[/color]");
@@ -129,6 +134,11 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         if (skills.IsUnlocked(node))
         {
             return DescribeRankLimit(skills.Book.GetRank(node.Id), skills.Book.GetMaximumRank(node.Id));
+        }
+
+        if (skills.Access.DescribeLock(skills.FindTree(node)) is { } lockText)
+        {
+            return Warn(lockText);
         }
 
         var requirements = new List<string>();

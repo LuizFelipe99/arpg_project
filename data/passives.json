@@ -351,5 +351,45 @@
         "stat": "ManaRegeneration"
       }
     ]
+  },
+  {
+    "id": "living_wall",
+    "name": "Muralha Viva",
+    "description": "Mestria do Guardião. Mais armadura e bloqueio, e por isso golpes de escudo mais fortes.",
+    "iconPath": "res://assets/skills/shield_wall.png",
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 10,
+        "element": null,
+        "stat": "Armor"
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.005,
+        "element": null,
+        "stat": "BlockChance"
+      }
+    ]
+  },
+  {
+    "id": "berserker_fury",
+    "name": "Fúria Berserker",
+    "description": "Mestria do Viking. Mais dano físico e vida a cada abate.",
+    "iconPath": "res://assets/skills/battle_frenzy.png",
+    "effects": [
+      {
+        "kind": "ElementDamage",
+        "valuePerRank": 0.02,
+        "element": "Physical",
+        "stat": null
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 1.5,
+        "element": null,
+        "stat": "LifeOnKill"
+      }
+    ]
   }
 ]

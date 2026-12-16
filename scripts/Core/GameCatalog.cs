@@ -80,6 +80,8 @@ public sealed class GameCatalog
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
+    public IReadOnlyList<ClassFamily> ClassFamilies { get; } = LoadTable<ClassFamily>("class_families");
+    public IReadOnlyList<TreeUnlockRule> TreeUnlockRules { get; } = LoadTable<TreeUnlockRule>("tree_unlocks");
     public IReadOnlyList<BossDefinition> Bosses { get; } = LoadTable<BossDefinition>("bosses");
     public Interface.PlayerFrameLayout PlayerFrame { get; } = Load<Interface.PlayerFrameLayout>("hud_frame");
     public IReadOnlyList<DifficultyDefinition> Difficulties { get; } =
@@ -110,9 +112,33 @@ public sealed class GameCatalog
 
     public SkinDefinition GetSkinOrDefault(string? skinId, CharacterClass characterClass)
     {
-        var classSkins = Skins.Where(skin => skin.ClassId == characterClass.Id).ToList();
+        var classSkins = FindSkins(characterClass);
         return classSkins.Find(skin => skin.Id == skinId)
             ?? classSkins.Single(skin => skin.Id == characterClass.TitleSkinId);
+    }
+
+    public List<SkinDefinition> FindSkins(CharacterClass characterClass)
+    {
+        var ownSkins = Skins.Where(skin => skin.ClassId == characterClass.Id).ToList();
+        return ownSkins.Count > 0 ? ownSkins : Skins.Where(skin => IsSameFamily(skin.ClassId, characterClass)).ToList();
+    }
+
+    public ClassFamily GetFamily(CharacterClass characterClass)
+    {
+        return ClassFamilies.Single(family => family.Id == characterClass.FamilyId);
+    }
+
+    public bool IsSameFamily(string? classId, CharacterClass characterClass)
+    {
+        return classId is null || GetClassOrDefault(classId).FamilyId == characterClass.FamilyId;
+    }
+
+    public IReadOnlyList<SkillTreeDefinition> FindTrees(CharacterClass characterClass)
+    {
+        return SkillTrees
+            .Where(tree => IsSameFamily(tree.ClassId, characterClass))
+            .OrderBy(tree => tree.ClassId != characterClass.Id)
+            .ToList();
     }
 
     public CharacterClass GetClassOrDefault(string? classId)
@@ -171,7 +197,7 @@ public sealed class GameCatalog
     public ItemDefinition? FindWeapon(string itemId, CharacterClass characterClass)
     {
         return _itemsById.GetValueOrDefault(itemId) is { Slot: EquipmentSlot.Weapon } weapon
-            && (weapon.ClassId is null || weapon.ClassId == characterClass.Id)
+            && IsSameFamily(weapon.ClassId, characterClass)
                 ? weapon
                 : null;
     }

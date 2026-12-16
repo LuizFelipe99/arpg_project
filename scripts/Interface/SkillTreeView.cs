@@ -123,7 +123,7 @@ public partial class SkillTreeView : Control
         button.MouseExited += () => Leave(button);
         _buttonsByNode[node] = button;
         AddChild(button);
-        if (skill is null)
+        if (skill is null || !_catalog.Augments.Any(augment => augment.SkillId == skill.Id))
         {
             return;
         }

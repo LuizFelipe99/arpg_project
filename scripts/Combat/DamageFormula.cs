@@ -9,7 +9,8 @@ public static class DamageFormula
 
     public static float CalculateBase(CharacterStats stats, HitPower power)
     {
-        return stats.Damage * (1f + stats.GetElementBonus(power.Element)) * power.Multiplier;
+        var damage = stats.Damage + stats.Armor * power.ArmorDamageRatio;
+        return damage * (1f + stats.GetElementBonus(power.Element)) * power.Multiplier;
     }
 
     public const float MaximumResistance = 0.75f;

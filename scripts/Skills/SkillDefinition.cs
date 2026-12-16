@@ -48,7 +48,8 @@ public sealed record SkillDefinition(
     float WardFraction = 0f,
     SkillPace Pace = SkillPace.Powerful,
     float SustainManaPerSecond = 0f,
-    float SustainDamageRatio = 1f)
+    float SustainDamageRatio = 1f,
+    float ArmorDamageRatio = 0f)
 {
     public bool IsQuick => Pace == SkillPace.Quick;
 }

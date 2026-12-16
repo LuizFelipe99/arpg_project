@@ -7,13 +7,18 @@ namespace ArpgBase.Interface;
 
 public partial class SkillTreeBoard : VBoxContainer
 {
+    private const float AccessLabelHeight = 40f;
+
     private const string UsageText = "Clique investe 1, Shift + clique investe 5. 1 a 4 sobre a magia define o atalho.";
 
     private static readonly Color DescriptionColor = new(0.68f, 0.65f, 0.75f);
     private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
+    private static readonly Color LockColor = new(0.85f, 0.55f, 0.45f);
+    private static readonly Color ChoiceColor = new(0.55f, 0.85f, 0.6f);
 
     private readonly List<SkillTreeView> _treeViews = [];
     private readonly Dictionary<SkillTreeDefinition, Label> _titleLabelsByTree = [];
+    private readonly Dictionary<SkillTreeDefinition, Label> _accessLabelsByTree = [];
     private readonly Label _pointsLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
     private readonly HBoxContainer _treeRow = new() { SizeFlagsVertical = SizeFlags.ExpandFill };
 
@@ -76,10 +81,23 @@ public partial class SkillTreeBoard : VBoxContainer
             titleLabel.AddThemeColorOverride("font_color", _character.GetPalette(tree.Element).Main);
         }
 
+        foreach (var (tree, accessLabel) in _accessLabelsByTree)
+        {
+            RefreshAccess(tree, accessLabel);
+        }
+
         foreach (var treeView in _treeViews)
         {
             treeView.Refresh();
         }
+    }
+
+    private void RefreshAccess(SkillTreeDefinition tree, Label accessLabel)
+    {
+        var lockText = _character.Skills.Access.DescribeLock(tree);
+        var choiceText = _character.Skills.Access.DescribeChoice(tree);
+        accessLabel.Text = lockText ?? choiceText ?? string.Empty;
+        accessLabel.AddThemeColorOverride("font_color", lockText is null ? ChoiceColor : LockColor);
     }
 
     private void AddTree(
@@ -108,6 +126,15 @@ public partial class SkillTreeBoard : VBoxContainer
         };
         descriptionLabel.AddThemeFontSizeOverride("font_size", 12);
         column.AddChild(descriptionLabel);
+        var accessLabel = new Label
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(200f, AccessLabelHeight)
+        };
+        accessLabel.AddThemeFontSizeOverride("font_size", 11);
+        _accessLabelsByTree[tree] = accessLabel;
+        column.AddChild(accessLabel);
 
         var treeView = new SkillTreeView();
         treeView.Initialize(tree, _character, catalog, describer, tooltip);

@@ -44,6 +44,12 @@ public sealed class WorldProgress
             || _catalog.Zones.Any(town => town.IsTown && town.NextZoneId == zone.Id && HasUnlocked(town));
     }
 
+    public bool HasReachedOnAnyDifficulty(string zoneId)
+    {
+        return _clearedDifficultyIds.Count > 0
+            || _unlockedZoneKeys.Any(key => key == zoneId || key.EndsWith($":{zoneId}", StringComparison.Ordinal));
+    }
+
     public bool TryUnlock(ZoneDefinition zone)
     {
         if (HasUnlocked(zone))

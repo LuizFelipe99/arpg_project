@@ -301,7 +301,8 @@
     "damagePerRank": 0.095,
     "radius": 125,
     "freezeSeconds": 0.35,
-    "pace": "Quick"
+    "pace": "Quick",
+    "armorDamageRatio": 1.0
   },
   {
     "id": "shield_throw",
@@ -318,7 +319,8 @@
     "projectileSpeed": 700,
     "projectileLifetime": 0.75,
     "projectileScale": 2.4,
-    "pace": "Quick"
+    "pace": "Quick",
+    "armorDamageRatio": 1.0
   },
   {
     "id": "war_cry",
@@ -350,7 +352,8 @@
     "radius": 130,
     "duration": 8,
     "pulseInterval": 0.5,
-    "pace": "Powerful"
+    "pace": "Powerful",
+    "armorDamageRatio": 0.6
   },
   {
     "id": "ancestor_judgement",
@@ -365,7 +368,8 @@
     "damagePerRank": 0.2,
     "radius": 320,
     "count": 10,
-    "pace": "Powerful"
+    "pace": "Powerful",
+    "armorDamageRatio": 0.8
   },
   {
     "id": "ancestral_totem",
@@ -573,5 +577,38 @@
     "projectileSpeed": 520,
     "finalBlast": 4,
     "pace": "Powerful"
+  },
+  {
+    "id": "shield_charge",
+    "name": "Investida do Escudo",
+    "description": "Avança com o escudo à frente e atordoa os inimigos onde para.",
+    "element": "Physical",
+    "iconPath": "res://assets/skills/shield_bash.png",
+    "kind": "Leap",
+    "manaCost": 12,
+    "cooldown": 4,
+    "damageMultiplier": 1.5,
+    "damagePerRank": 0.11,
+    "radius": 120,
+    "projectileSpeed": 820,
+    "freezeSeconds": 0.8,
+    "pace": "Powerful",
+    "armorDamageRatio": 1.0
+  },
+  {
+    "id": "retaliation",
+    "name": "Retaliação",
+    "description": "Devolve a força dos golpes recebidos numa onda de choque ao redor.",
+    "element": "Physical",
+    "iconPath": "res://assets/skills/steady_defense.png",
+    "kind": "Nova",
+    "manaCost": 16,
+    "cooldown": 5,
+    "damageMultiplier": 1.7,
+    "damagePerRank": 0.13,
+    "radius": 190,
+    "freezeSeconds": 0.5,
+    "pace": "Powerful",
+    "armorDamageRatio": 1.2
   }
 ]

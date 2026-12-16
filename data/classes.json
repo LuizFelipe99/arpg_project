@@ -28,7 +28,8 @@
     "defaultElement": "Arcane",
     "attackRange": 0,
     "startingItemId": "fire_wand",
-    "titleSkinId": "archmage"
+    "titleSkinId": "archmage",
+    "familyId": "mage"
   },
   {
     "id": "viking",
@@ -63,7 +64,45 @@
     "defaultElement": "Physical",
     "attackRange": 112,
     "startingItemId": "iron_axe",
-    "titleSkinId": "viking_raider"
+    "titleSkinId": "viking_raider",
+    "familyId": "warrior"
+  },
+  {
+    "id": "guardian",
+    "name": "Guardião",
+    "description": "Luta corpo a corpo com arma e escudo. Segura a linha de frente com bloqueio e atordoamento.",
+    "primaryAttribute": "Strength",
+    "damagePerPrimaryPoint": 0.006,
+    "startingAttributes": {
+      "Strength": 11,
+      "Dexterity": 6,
+      "Intelligence": 3,
+      "Energy": 8,
+      "Vitality": 14
+    },
+    "skillDamageScale": 0.55,
+    "baseDamage": 19,
+    "damagePerLevel": 4.2,
+    "attacksPerSecond": 2,
+    "speedStat": "AttackSpeed",
+    "criticalChance": 0.05,
+    "criticalDamage": 1.95,
+    "baseHealth": 110,
+    "healthPerLevel": 18,
+    "baseDamageReduction": 0.15,
+    "lifeOnHit": 1,
+    "lifeOnHitPerLevel": 0.15,
+    "baseMana": 25,
+    "manaPerLevel": 5,
+    "manaRegeneration": 2.8,
+    "moveSpeed": 250,
+    "projectileCount": 1,
+    "defaultElement": "Physical",
+    "attackRange": 112,
+    "startingItemId": "north_sword",
+    "titleSkinId": "viking_frost",
+    "familyId": "warrior",
+    "startingShieldId": "oak_shield"
   },
   {
     "id": "duelist",
@@ -94,6 +133,7 @@
     "defaultElement": "Physical",
     "attackRange": 100,
     "startingItemId": "duelist_rapier",
-    "titleSkinId": "duelist_blade"
+    "titleSkinId": "duelist_blade",
+    "familyId": "warrior"
   }
 ]

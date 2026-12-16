@@ -48,7 +48,7 @@ public sealed class Character
         World.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(
-            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects);
+            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
         Skills.Changed += NotifyChange;
         Essences = new CurrencyPouch(save.Essences, essenceId => catalog.FindEssence(essenceId)?.StackLimit);
         Essences.Changed += NotifyChange;
@@ -273,7 +273,7 @@ public sealed class Character
 
     public bool CanUse(ItemDefinition definition)
     {
-        return definition.ClassId is null || definition.ClassId == Class.Id;
+        return _catalog.IsSameFamily(definition.ClassId, Class);
     }
 
     public bool TryEquip(ItemInstance item)
@@ -376,7 +376,7 @@ public sealed class Character
 
     public void WearNextSkin()
     {
-        var skins = _catalog.Skins.Where(skin => skin.ClassId == Class.Id).ToList();
+        var skins = _catalog.FindSkins(Class);
         var currentIndex = skins.TakeWhile(skin => skin != Skin).Count();
         Skin = skins[(currentIndex + 1) % skins.Count];
         _palettes.Clear();
