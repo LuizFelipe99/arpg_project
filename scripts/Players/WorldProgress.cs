@@ -9,6 +9,7 @@ public sealed class WorldProgress
     private readonly GameCatalog _catalog;
     private readonly HashSet<string> _unlockedZoneKeys;
     private readonly HashSet<string> _clearedDifficultyIds;
+    private readonly HashSet<string> _unlockedMechanicIds;
 
     public WorldProgress(GameCatalog catalog, CharacterSave save)
     {
@@ -22,6 +23,9 @@ public sealed class WorldProgress
         {
             _clearedDifficultyIds.Add(Difficulty.Id);
         }
+
+        _unlockedMechanicIds = [.. save.UnlockedMapMechanicIds];
+        RecoverMechanics();
     }
 
     public event Action? Changed;
@@ -30,6 +34,7 @@ public sealed class WorldProgress
     public string? HomeTownId { get; private set; }
     public IReadOnlyCollection<string> UnlockedZoneKeys => _unlockedZoneKeys;
     public IReadOnlyCollection<string> ClearedDifficultyIds => _clearedDifficultyIds;
+    public IReadOnlyCollection<string> UnlockedMechanicIds => _unlockedMechanicIds;
 
     public bool HasUnlocked(DifficultyDefinition difficulty)
     {
@@ -48,6 +53,38 @@ public sealed class WorldProgress
     {
         return _clearedDifficultyIds.Count > 0
             || _unlockedZoneKeys.Any(key => key == zoneId || key.EndsWith($":{zoneId}", StringComparison.Ordinal));
+    }
+
+    public bool HasCompletedAct(int act)
+    {
+        var lair = _catalog.Zones.FirstOrDefault(zone => zone.Kind == ZoneKind.Boss && zone.Act == act);
+        if (lair is null)
+        {
+            return false;
+        }
+
+        return lair.NextZoneId is { } nextTownId
+            ? HasReachedOnAnyDifficulty(nextTownId)
+            : _clearedDifficultyIds.Count > 0;
+    }
+
+    public MapMechanicDefinition? UnlockMechanicOf(int act)
+    {
+        var mechanic = _catalog.MapMechanics.Mechanics.FirstOrDefault(candidate => candidate.Act == act);
+        if (mechanic is null || !_unlockedMechanicIds.Add(mechanic.Id))
+        {
+            return null;
+        }
+
+        Changed?.Invoke();
+        return mechanic;
+    }
+
+    public IEnumerable<MapMechanicDefinition> FindActiveMechanics(ZoneDefinition zone, DifficultyDefinition difficulty)
+    {
+        return _catalog.MapMechanics.Mechanics.Where(mechanic => mechanic.ZoneId == zone.Id
+            && _unlockedMechanicIds.Contains(mechanic.Id)
+            && IsAtLeast(difficulty, mechanic.MinimumDifficultyId));
     }
 
     public bool TryUnlock(ZoneDefinition zone)
@@ -96,6 +133,25 @@ public sealed class WorldProgress
     public DifficultyDefinition? FindPrevious(DifficultyDefinition difficulty)
     {
         return _catalog.Difficulties.TakeWhile(candidate => candidate != difficulty).LastOrDefault();
+    }
+
+    private bool IsAtLeast(DifficultyDefinition difficulty, string? minimumDifficultyId)
+    {
+        if (minimumDifficultyId is null)
+        {
+            return true;
+        }
+
+        var difficultyIds = _catalog.Difficulties.Select(candidate => candidate.Id).ToList();
+        return difficultyIds.IndexOf(difficulty.Id) >= difficultyIds.IndexOf(minimumDifficultyId);
+    }
+
+    private void RecoverMechanics()
+    {
+        foreach (var mechanic in _catalog.MapMechanics.Mechanics.Where(mechanic => HasCompletedAct(mechanic.Act)))
+        {
+            _unlockedMechanicIds.Add(mechanic.Id);
+        }
     }
 
     private void RecoverHomeTown()

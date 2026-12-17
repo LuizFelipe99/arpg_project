@@ -178,7 +178,16 @@ public partial class WorldMapPanel : PanelContainer
         var enemyNames = zone.Enemies.Select(enemy => _catalog.GetEnemy(enemy.EnemyId).Name);
         return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)})."
             + DescribeSpecialty(zone)
+            + DescribeMechanics(zone)
             + DescribeBossUniques(zone);
+    }
+
+    private string DescribeMechanics(ZoneDefinition zone)
+    {
+        var mechanicNames = _progress.FindActiveMechanics(zone, _progress.Difficulty)
+            .Select(mechanic => mechanic.Name)
+            .ToList();
+        return mechanicNames.Count == 0 ? string.Empty : $" Mecânica: {string.Join(", ", mechanicNames)}.";
     }
 
     private static string DescribeSpecialty(ZoneDefinition zone)

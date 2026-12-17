@@ -18,6 +18,7 @@ public sealed record CharacterSave
     public string? DifficultyId { get; init; }
     public List<string> ClearedDifficultyIds { get; init; } = [];
     public List<string> UnlockedZoneIds { get; init; } = [];
+    public List<string> UnlockedMapMechanicIds { get; init; } = [];
     public Dictionary<string, int> SkillRanks { get; init; } = [];
     public Dictionary<string, int> AugmentRanks { get; init; } = [];
     public List<string?> SkillSlots { get; init; } = [];
