@@ -2,6 +2,10 @@
 
 Protótipo de ARPG 2D em Godot 4.7.2 (.NET) com C#.
 
+## História
+
+A lore do jogo (mundo, atos, chefes, classes e raridades) fica em `docs/LORE.md`.
+
 ## Requisitos
 
 - Godot 4.7.2, versão **.NET**
