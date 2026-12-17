@@ -1,3 +1,4 @@
+using ArpgBase.Audio;
 using ArpgBase.Core;
 using Godot;
 
@@ -7,7 +8,6 @@ public partial class SettingsPage : VBoxContainer
 {
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
-    private readonly Label _volumeLabel = new();
     private readonly Label _areaMapOpacityLabel = new();
 
     public void Initialize(Action close)
@@ -16,8 +16,9 @@ public partial class SettingsPage : VBoxContainer
         header.Initialize("Configurações", close);
         AddThemeConstantOverride("separation", 12);
         AddChild(header);
-        AddChild(_volumeLabel);
-        AddChild(CreateVolumeSlider());
+        AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
+        AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
+        AddChild(CreateVolumeRow(AudioChannel.Effects, "Efeitos"));
         AddChild(CreateToggle("Tela cheia", GameSettings.IsFullscreen, GameSettings.ChangeWindowMode));
         AddChild(CreateToggle(
             "Barra de vida sobre o personagem", GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
@@ -28,7 +29,6 @@ public partial class SettingsPage : VBoxContainer
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());
         AddChild(CreateBackButton(close));
-        ShowVolume();
         ShowAreaMapOpacity();
     }
 
@@ -60,24 +60,34 @@ public partial class SettingsPage : VBoxContainer
         return button;
     }
 
-    private HSlider CreateVolumeSlider()
+    private static VBoxContainer CreateVolumeRow(AudioChannel channel, string title)
     {
+        var row = new VBoxContainer();
+        var label = new Label();
         var slider = new HSlider
         {
             MaxValue = 1d,
             Step = 0.05d,
-            Value = GameSettings.Volume,
+            Value = GameSettings.GetVolume(channel),
             Scrollable = false,
             FocusMode = FocusModeEnum.None,
             CustomMinimumSize = new Vector2(0f, 24f)
         };
         slider.ValueChanged += volume =>
         {
-            GameSettings.ChangeVolume((float)volume);
-            ShowVolume();
+            GameSettings.ChangeVolume(channel, (float)volume);
+            ShowVolume(label, channel, title);
         };
         slider.DragEnded += _ => GameSettings.Save();
-        return slider;
+        ShowVolume(label, channel, title);
+        row.AddChild(label);
+        row.AddChild(slider);
+        return row;
+    }
+
+    private static void ShowVolume(Label label, AudioChannel channel, string title)
+    {
+        label.Text = $"{title}  {GameSettings.GetVolume(channel) * 100f:0}%";
     }
 
     private HSlider CreateAreaMapOpacitySlider()
@@ -104,10 +114,5 @@ public partial class SettingsPage : VBoxContainer
     private void ShowAreaMapOpacity()
     {
         _areaMapOpacityLabel.Text = $"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%";
-    }
-
-    private void ShowVolume()
-    {
-        _volumeLabel.Text = $"Volume  {GameSettings.Volume * 100f:0}%";
     }
 }

@@ -1,0 +1,244 @@
+{
+  "musicCrossfadeSeconds": 2.0,
+  "effectsLimiterCeilingDb": -1.5,
+  "music": [
+    {
+      "id": "town",
+      "path": "res://assets/audio/music/town.ogg",
+      "volumeDb": -10
+    },
+    {
+      "id": "hunt",
+      "path": "res://assets/audio/music/hunt.ogg",
+      "volumeDb": -8
+    },
+    {
+      "id": "boss",
+      "path": "res://assets/audio/music/boss.ogg",
+      "volumeDb": -10
+    }
+  ],
+  "effects": [
+    {
+      "id": "attack_swing",
+      "paths": [
+        "res://assets/audio/effects/attack_swing_1.ogg",
+        "res://assets/audio/effects/attack_swing_2.ogg",
+        "res://assets/audio/effects/attack_swing_3.ogg"
+      ],
+      "volumeDb": -10,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.05,
+      "randomPitch": 1.08
+    },
+    {
+      "id": "attack_bow",
+      "paths": [
+        "res://assets/audio/effects/attack_bow_1.ogg",
+        "res://assets/audio/effects/attack_bow_2.ogg"
+      ],
+      "volumeDb": -10,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.05,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "attack_magic",
+      "paths": [
+        "res://assets/audio/effects/attack_magic_1.ogg",
+        "res://assets/audio/effects/attack_magic_2.ogg",
+        "res://assets/audio/effects/attack_magic_3.ogg"
+      ],
+      "volumeDb": -12,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.05,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "hit",
+      "paths": [
+        "res://assets/audio/effects/hit_1.ogg",
+        "res://assets/audio/effects/hit_2.ogg",
+        "res://assets/audio/effects/hit_3.ogg",
+        "res://assets/audio/effects/hit_4.ogg"
+      ],
+      "volumeDb": -12,
+      "maximumVoices": 4,
+      "minimumIntervalSeconds": 0.04,
+      "randomPitch": 1.12
+    },
+    {
+      "id": "hit_critical",
+      "paths": [
+        "res://assets/audio/effects/hit_critical_1.ogg",
+        "res://assets/audio/effects/hit_critical_2.ogg"
+      ],
+      "volumeDb": -9,
+      "maximumVoices": 2,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "enemy_death",
+      "paths": [
+        "res://assets/audio/effects/enemy_death_1.ogg",
+        "res://assets/audio/effects/enemy_death_2.ogg",
+        "res://assets/audio/effects/enemy_death_3.ogg"
+      ],
+      "volumeDb": -14,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.06,
+      "randomPitch": 1.1
+    },
+    {
+      "id": "player_hurt",
+      "paths": [
+        "res://assets/audio/effects/player_hurt_1.ogg",
+        "res://assets/audio/effects/player_hurt_2.ogg"
+      ],
+      "volumeDb": -10,
+      "maximumVoices": 2,
+      "minimumIntervalSeconds": 0.15,
+      "randomPitch": 1.08
+    },
+    {
+      "id": "spell_fire",
+      "paths": [
+        "res://assets/audio/effects/spell_fire_1.ogg",
+        "res://assets/audio/effects/spell_fire_2.ogg"
+      ],
+      "volumeDb": -6,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.05
+    },
+    {
+      "id": "spell_ice",
+      "paths": [
+        "res://assets/audio/effects/spell_ice_1.ogg",
+        "res://assets/audio/effects/spell_ice_2.ogg"
+      ],
+      "volumeDb": -10,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.04
+    },
+    {
+      "id": "spell_lightning",
+      "paths": [
+        "res://assets/audio/effects/spell_lightning_1.ogg",
+        "res://assets/audio/effects/spell_lightning_2.ogg"
+      ],
+      "volumeDb": -9,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "spell_arcane",
+      "paths": [
+        "res://assets/audio/effects/spell_arcane_1.ogg",
+        "res://assets/audio/effects/spell_arcane_2.ogg"
+      ],
+      "volumeDb": -10,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.04
+    },
+    {
+      "id": "spell_death",
+      "paths": [
+        "res://assets/audio/effects/spell_death_1.ogg",
+        "res://assets/audio/effects/spell_death_2.ogg"
+      ],
+      "volumeDb": -8,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.04
+    },
+    {
+      "id": "spell_poison",
+      "paths": [
+        "res://assets/audio/effects/spell_poison_1.ogg",
+        "res://assets/audio/effects/spell_poison_2.ogg"
+      ],
+      "volumeDb": -8,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "spell_physical",
+      "paths": [
+        "res://assets/audio/effects/spell_physical_1.ogg",
+        "res://assets/audio/effects/spell_physical_2.ogg"
+      ],
+      "volumeDb": -9,
+      "maximumVoices": 3,
+      "minimumIntervalSeconds": 0.08,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "drop_item",
+      "paths": [
+        "res://assets/audio/effects/drop_item_1.ogg",
+        "res://assets/audio/effects/drop_item_2.ogg"
+      ],
+      "volumeDb": -16,
+      "maximumVoices": 2,
+      "minimumIntervalSeconds": 0.06,
+      "randomPitch": 1.08
+    },
+    {
+      "id": "drop_legendary",
+      "paths": [
+        "res://assets/audio/effects/drop_legendary_1.ogg"
+      ],
+      "volumeDb": -6,
+      "maximumVoices": 1,
+      "minimumIntervalSeconds": 0.3,
+      "randomPitch": 1.0
+    },
+    {
+      "id": "drop_unique",
+      "paths": [
+        "res://assets/audio/effects/drop_unique_1.ogg"
+      ],
+      "volumeDb": -6,
+      "maximumVoices": 1,
+      "minimumIntervalSeconds": 0.3,
+      "randomPitch": 1.0
+    },
+    {
+      "id": "drop_profane",
+      "paths": [
+        "res://assets/audio/effects/drop_profane_1.ogg"
+      ],
+      "volumeDb": -4,
+      "maximumVoices": 1,
+      "minimumIntervalSeconds": 0.5,
+      "randomPitch": 1.0
+    },
+    {
+      "id": "potion",
+      "paths": [
+        "res://assets/audio/effects/potion_1.ogg",
+        "res://assets/audio/effects/potion_2.ogg"
+      ],
+      "volumeDb": -10,
+      "maximumVoices": 1,
+      "minimumIntervalSeconds": 0.1,
+      "randomPitch": 1.06
+    },
+    {
+      "id": "level_up",
+      "paths": [
+        "res://assets/audio/effects/level_up_1.ogg"
+      ],
+      "volumeDb": -6,
+      "maximumVoices": 1,
+      "minimumIntervalSeconds": 0.5,
+      "randomPitch": 1.0
+    }
+  ]
+}

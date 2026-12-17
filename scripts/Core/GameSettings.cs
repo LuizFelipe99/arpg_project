@@ -1,3 +1,4 @@
+using ArpgBase.Audio;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using Godot;
@@ -6,8 +7,6 @@ namespace ArpgBase.Core;
 
 public static class GameSettings
 {
-    private const int MasterBusIndex = 0;
-
     private static readonly string SettingsPath = ProjectSettings.GlobalizePath("user://settings.json");
     private static readonly string BackupPath = ProjectSettings.GlobalizePath("user://settings.backup.json");
 
@@ -16,6 +15,8 @@ public static class GameSettings
     public static event Action? LootFilterChanged;
 
     public static float Volume => Current.Volume;
+    public static float MusicVolume => Current.MusicVolume;
+    public static float EffectsVolume => Current.EffectsVolume;
     public static bool IsFullscreen => Current.IsFullscreen;
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
@@ -36,9 +37,25 @@ public static class GameSettings
         Callable.From(ApplyWindowMode).CallDeferred();
     }
 
-    public static void ChangeVolume(float volume)
+    public static float GetVolume(AudioChannel channel)
     {
-        _current = Current with { Volume = Mathf.Clamp(volume, 0f, 1f) };
+        return channel switch
+        {
+            AudioChannel.Music => MusicVolume,
+            AudioChannel.Effects => EffectsVolume,
+            _ => Volume
+        };
+    }
+
+    public static void ChangeVolume(AudioChannel channel, float volume)
+    {
+        var clampedVolume = Mathf.Clamp(volume, 0f, 1f);
+        _current = channel switch
+        {
+            AudioChannel.Music => Current with { MusicVolume = clampedVolume },
+            AudioChannel.Effects => Current with { EffectsVolume = clampedVolume },
+            _ => Current with { Volume = clampedVolume }
+        };
         ApplyVolume();
     }
 
@@ -110,7 +127,10 @@ public static class GameSettings
 
     private static void ApplyVolume()
     {
-        AudioServer.SetBusVolumeLinear(MasterBusIndex, Volume);
+        foreach (var channel in Enum.GetValues<AudioChannel>())
+        {
+            AudioBuses.SetVolume(channel, GetVolume(channel));
+        }
     }
 
     private static void ApplyWindowMode()
@@ -136,5 +156,7 @@ public static class GameSettings
         LeftClickAction LeftClickAction = LeftClickAction.Attack,
         float AreaMapOpacity = 0.6f,
         float MinimapZoom = 1f,
-        float AreaMapZoom = 1f);
+        float AreaMapZoom = 1f,
+        float MusicVolume = 0.6f,
+        float EffectsVolume = 0.8f);
 }
