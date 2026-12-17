@@ -10,6 +10,8 @@ public sealed class SkillTreeAccess(
 {
     public bool IsOwn(SkillTreeDefinition tree) => tree.ClassId == ownClassId;
 
+    public bool IsActive(SkillTreeDefinition tree) => IsOwn(tree) || IsStarted(tree);
+
     public bool CanEnter(SkillTreeDefinition tree)
     {
         return IsOwn(tree) || IsStarted(tree) || CountStartedExtraTrees() < CountAllowedExtraTrees();

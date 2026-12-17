@@ -5,6 +5,8 @@ namespace ArpgBase.Interface;
 
 public partial class PlayerFrame : Control
 {
+    private const float ResourceBarGap = 6f;
+
     private static readonly Color NameColor = new("e0393e");
     private static readonly Color ValueColor = new("f4ece0");
     private static readonly Color LevelColor = new("f2d48a");
@@ -35,6 +37,10 @@ public partial class PlayerFrame : Control
         AddChild(_art);
         AddChild(_portrait);
         CreateLabels();
+        var resourceBar = new ResourceBar();
+        var barsArea = layout.ToScreen(layout.BarsLeft, 0, layout.BarWidth, 0);
+        resourceBar.Initialize(player.Vitals, new Vector2(barsArea.Position.X, layout.Size.Y + ResourceBarGap), barsArea.Size.X);
+        AddChild(resourceBar);
     }
 
     public override void _Process(double delta)

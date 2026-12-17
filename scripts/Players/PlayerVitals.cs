@@ -1,3 +1,5 @@
+using ArpgBase.Skills;
+
 namespace ArpgBase.Players;
 
 public sealed class PlayerVitals
@@ -13,6 +15,7 @@ public sealed class PlayerVitals
     }
 
     public float Health { get; private set; }
+    public ResourcePool? Resource { get; private set; }
     public float Mana { get; private set; }
     public bool IsAlive => Health > 0f;
     public bool IsHealthFull => Health >= _character.Stats.MaximumHealth;
@@ -42,6 +45,29 @@ public sealed class PlayerVitals
     public void LoseHealth(float amount)
     {
         Health = Math.Max(0f, Health - amount);
+        Resource?.Gain(amount / _character.Stats.MaximumHealth * 100f * Resource.Definition.GainPerLifeLostPercent);
+    }
+
+    public bool TrySpendFor(SkillProfile profile)
+    {
+        if (profile.Skill.ResourceCost <= 0f)
+        {
+            return TrySpendMana(profile.ManaCost);
+        }
+
+        return Resource is not null && Resource.Current >= profile.Skill.ResourceCost
+            && (profile.Skill.ConsumesResource || Resource.TrySpend(profile.Skill.ResourceCost));
+    }
+
+    private void RefreshResource()
+    {
+        var definition = _character.Skills.FindResource();
+        if (definition == Resource?.Definition)
+        {
+            return;
+        }
+
+        Resource = definition is null ? null : new ResourcePool(definition);
     }
 
     public bool TrySpendMana(float amount)
@@ -57,6 +83,8 @@ public sealed class PlayerVitals
 
     public void Regenerate(float elapsedSeconds)
     {
+        RefreshResource();
+        Resource?.Tick(elapsedSeconds);
         Heal(_character.Stats.HealthRegeneration * elapsedSeconds);
         RestoreMana(_character.Stats.ManaRegeneration * elapsedSeconds);
     }

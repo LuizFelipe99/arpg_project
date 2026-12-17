@@ -247,7 +247,7 @@
     "id": "berserker",
     "classId": "viking",
     "name": "Viking",
-    "description": "Machado, fúria, gritos e totem",
+    "description": "Fúria, machado e o Ragnarok no fim",
     "nodes": [
       {
         "id": "cleave",
@@ -274,67 +274,77 @@
         "id": "blood_thirst",
         "column": 2,
         "row": 1,
-        "requiredLevel": 3,
+        "requiredLevel": 4,
         "requiredNodeId": "cleave"
       },
       {
         "id": "whirlwind",
         "column": 0,
         "row": 2,
-        "requiredLevel": 10,
+        "requiredLevel": 12,
         "requiredNodeId": "leap_slam"
       },
       {
         "id": "axe_storm",
         "column": 1,
         "row": 2,
-        "requiredLevel": 14,
+        "requiredLevel": 16,
         "requiredNodeId": "war_cry"
       },
       {
         "id": "killer_instinct",
         "column": 2,
         "row": 2,
-        "requiredLevel": 8,
+        "requiredLevel": 10,
         "requiredNodeId": "blood_thirst"
       },
       {
         "id": "ancestral_totem",
         "column": 0,
         "row": 3,
-        "requiredLevel": 18,
+        "requiredLevel": 24,
         "requiredNodeId": "whirlwind"
       },
       {
         "id": "ground_rupture",
         "column": 1,
         "row": 3,
-        "requiredLevel": 18,
+        "requiredLevel": 20,
         "requiredNodeId": "axe_storm"
       },
       {
         "id": "battle_frenzy",
         "column": 2,
         "row": 3,
-        "requiredLevel": 12,
+        "requiredLevel": 18,
         "requiredNodeId": "killer_instinct"
       },
       {
         "id": "ragnarok",
         "column": 1,
         "row": 4,
-        "requiredLevel": 22,
+        "requiredLevel": 30,
         "requiredNodeId": "ground_rupture"
       },
       {
         "id": "berserker_fury",
         "column": 2,
         "row": 4,
-        "requiredLevel": 20,
+        "requiredLevel": 26,
         "requiredNodeId": "battle_frenzy"
       }
     ],
-    "element": "Physical"
+    "element": "Physical",
+    "resource": {
+      "id": "fury",
+      "name": "Fúria",
+      "colorHex": "d8502a",
+      "maximum": 100,
+      "gainPerAttackHit": 5,
+      "gainPerLifeLostPercent": 1.0,
+      "decayPerSecond": 8,
+      "decayDelaySeconds": 3
+    }
   },
   {
     "id": "blade_dancer",

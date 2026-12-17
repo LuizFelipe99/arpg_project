@@ -22,6 +22,7 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
         }
 
         enemy.TakeDamage(RollHit(enemy, source, direction, power));
+        source.Vitals.Resource?.Gain(power.ResourceGain);
         var stats = source.Character.Stats;
         source.Vitals.Heal(stats.MaximumHealth * power.HealingFraction + stats.LifeOnHit);
         if (!enemy.IsAlive)

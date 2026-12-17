@@ -15,4 +15,5 @@ public sealed record SkillTreeDefinition(
     string Name,
     string Description,
     Element Element,
-    IReadOnlyList<SkillTreeNode> Nodes);
+    IReadOnlyList<SkillTreeNode> Nodes,
+    ResourceDefinition? Resource = null);
