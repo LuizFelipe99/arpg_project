@@ -30,6 +30,9 @@ public sealed class MapMechanicDirector(GameCatalog catalog, EnemyHorde horde, L
             case MapMechanicKind.GuardedChest:
                 zone.PlaceMechanic(CreateGuardedChest(zone, mechanic, difficulty, cell), cell);
                 return;
+            case MapMechanicKind.Altar:
+                zone.PlaceMechanic(CreateAltar(mechanic), cell);
+                return;
         }
     }
 
@@ -67,6 +70,14 @@ public sealed class MapMechanicDirector(GameCatalog catalog, EnemyHorde horde, L
             waveIndex => SummonWave(zone, difficulty, cell, rules, waveIndex),
             position => lootSpawner.DropTreasure(position, treasure));
         return chest;
+    }
+
+    private Altar CreateAltar(MapMechanicDefinition mechanic)
+    {
+        var rules = catalog.MapMechanics.Altar;
+        var altar = new Altar();
+        altar.Prepare(rules.Offers[random.Next(rules.Offers.Count)], rules, Color.FromHtml(mechanic.ColorHex));
+        return altar;
     }
 
     private List<Enemy> SummonWave(

@@ -10,6 +10,16 @@
       "minimumDifficultyId": null,
       "colorHex": "ffc24a",
       "description": "Abrir o baú chama ondas de monstros. Vença todas para pegar o tesouro."
+    },
+    {
+      "id": "altar",
+      "kind": "Altar",
+      "name": "Altar",
+      "act": 2,
+      "zoneId": "act3_map2",
+      "minimumDifficultyId": null,
+      "colorHex": "7fd8ff",
+      "description": "Dá um bônus por um tempo, em troca de um risco que você lê antes de aceitar."
     }
   ],
   "guardedChest": {
@@ -25,5 +35,56 @@
     "rewardQuality": "Elite",
     "goldMultiplier": 25,
     "essenceRolls": 2
+  },
+  "altar": {
+    "durationSeconds": 60,
+    "boonColorHex": "7fd8ff",
+    "baneColorHex": "ff7a6a",
+    "offers": [
+      {
+        "name": "Altar da Fúria",
+        "boon": {
+          "stat": "DamageBoost",
+          "bonus": 0.5
+        },
+        "bane": {
+          "stat": "MoveSpeed",
+          "bonus": -0.2
+        }
+      },
+      {
+        "name": "Altar da Pressa",
+        "boon": {
+          "stat": "ClassSpeed",
+          "bonus": 0.35
+        },
+        "bane": {
+          "stat": "DamageBoost",
+          "bonus": -0.15
+        }
+      },
+      {
+        "name": "Altar do Vento",
+        "boon": {
+          "stat": "MoveSpeed",
+          "bonus": 0.3
+        },
+        "bane": {
+          "stat": "ClassSpeed",
+          "bonus": -0.15
+        }
+      },
+      {
+        "name": "Altar da Mira",
+        "boon": {
+          "stat": "CriticalChance",
+          "bonus": 0.15
+        },
+        "bane": {
+          "stat": "MoveSpeed",
+          "bonus": -0.15
+        }
+      }
+    ]
   }
 }

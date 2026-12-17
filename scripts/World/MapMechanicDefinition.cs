@@ -4,7 +4,8 @@ namespace ArpgBase.World;
 
 public enum MapMechanicKind
 {
-    GuardedChest
+    GuardedChest,
+    Altar
 }
 
 public sealed record MapMechanicDefinition(
@@ -34,7 +35,18 @@ public sealed record GuardedChestRules(
     public int CountEnemies(int waveIndex) => EnemiesPerWave + EnemiesAddedPerWave * waveIndex;
 }
 
+public sealed record AltarEffect(StatType Stat, float Bonus);
+
+public sealed record AltarOffer(string Name, AltarEffect Boon, AltarEffect Bane);
+
+public sealed record AltarRules(
+    float DurationSeconds,
+    string BoonColorHex,
+    string BaneColorHex,
+    IReadOnlyList<AltarOffer> Offers);
+
 public sealed record MapMechanicRules(
     float MinimumDistanceRatio,
     IReadOnlyList<MapMechanicDefinition> Mechanics,
-    GuardedChestRules GuardedChest);
+    GuardedChestRules GuardedChest,
+    AltarRules Altar);
