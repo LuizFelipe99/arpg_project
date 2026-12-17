@@ -6,7 +6,8 @@ public enum MapMechanicKind
 {
     GuardedChest,
     Altar,
-    MiniBoss
+    MiniBoss,
+    TreasureMonster
 }
 
 public sealed record MapMechanicDefinition(
@@ -59,9 +60,20 @@ public sealed record MiniBossRules(
     float GoldMultiplier,
     int EssenceRolls);
 
+public sealed record TreasureMonsterRules(
+    string Title,
+    float HealthMultiplier,
+    float FleeSpeedMultiplier,
+    float EscapeSeconds,
+    int RewardItemCount,
+    LootQuality RewardQuality,
+    float GoldMultiplier,
+    int EssenceRolls);
+
 public sealed record MapMechanicRules(
     float MinimumDistanceRatio,
     IReadOnlyList<MapMechanicDefinition> Mechanics,
     GuardedChestRules GuardedChest,
     AltarRules Altar,
-    MiniBossRules MiniBoss);
+    MiniBossRules MiniBoss,
+    TreasureMonsterRules TreasureMonster);

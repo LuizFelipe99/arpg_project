@@ -38,6 +38,9 @@ public sealed class MapMechanicDirector(
             case MapMechanicKind.MiniBoss:
                 zone.PlaceMechanic(CreateMiniBossLair(zone, mechanic, difficulty, cell), cell);
                 return;
+            case MapMechanicKind.TreasureMonster:
+                zone.PlaceMechanic(CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell), cell);
+                return;
         }
     }
 
@@ -106,6 +109,30 @@ public sealed class MapMechanicDirector(
             hazards,
             position => lootSpawner.DropTreasure(position, treasure));
         return lair;
+    }
+
+    private TreasureMonsterTrail CreateTreasureMonsterTrail(
+        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell)
+    {
+        var rules = catalog.MapMechanics.TreasureMonster;
+        var level = difficulty.GetLevel(zone.Definition);
+        var fastestEnemy = zone.Definition.Enemies
+            .Select(enemy => catalog.GetEnemy(enemy.EnemyId))
+            .MaxBy(enemy => enemy.Speed)!;
+        var spawn = new EnemySpawn(fastestEnemy, level, false, ZoneLayout.ToPosition(cell), difficulty);
+        var monster = horde.Spawn(spawn);
+        monster.Empower(rules.HealthMultiplier, 0f);
+        monster.FleeSpeed = fastestEnemy.Speed * rules.FleeSpeedMultiplier;
+        var treasure = new TreasureDrop(
+            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls);
+        var trail = new TreasureMonsterTrail();
+        trail.Prepare(
+            rules,
+            Color.FromHtml(mechanic.ColorHex),
+            monster,
+            position => lootSpawner.DropTreasure(position, treasure),
+            horde.Dismiss);
+        return trail;
     }
 
     private List<Enemy> SummonWave(

@@ -30,6 +30,16 @@
       "minimumDifficultyId": null,
       "colorHex": "ff8a4a",
       "description": "Um elite muito mais forte, com um golpe no chão que avisa antes de bater. Solta um tesouro de chefe."
+    },
+    {
+      "id": "treasure_monster",
+      "kind": "TreasureMonster",
+      "name": "Monstro do tesouro",
+      "act": 4,
+      "zoneId": "act1_map2",
+      "minimumDifficultyId": "nightmare",
+      "colorHex": "ffd84a",
+      "description": "Foge de você e não ataca. Derrote-o antes que escape para ganhar ouro e itens."
     }
   ],
   "guardedChest": {
@@ -109,5 +119,15 @@
     "rewardQuality": "Boss",
     "goldMultiplier": 20,
     "essenceRolls": 2
+  },
+  "treasureMonster": {
+    "title": "Monstro do tesouro",
+    "healthMultiplier": 4,
+    "fleeSpeedMultiplier": 1.15,
+    "escapeSeconds": 20,
+    "rewardItemCount": 3,
+    "rewardQuality": "Elite",
+    "goldMultiplier": 60,
+    "essenceRolls": 3
   }
 }
