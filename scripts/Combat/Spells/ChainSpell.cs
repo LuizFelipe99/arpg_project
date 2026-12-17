@@ -4,7 +4,7 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class ChainSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes) : ISpell
+public sealed class ChainSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float CastRange = 560f;
     private const float RepeatInterval = 0.12f;
@@ -27,24 +27,20 @@ public sealed class ChainSpell(SpellToolkit toolkit, SecondaryStrikes secondaryS
 
     private void Spread(Enemy target, SkillCast cast)
     {
-        var profile = cast.Profile;
-        var power = SpellToolkit.CreatePower(cast);
-        switch (profile.Transformation)
+        impactEffects.Erupt(target.Center, cast);
+        if (cast.Profile.Has(SkillTransformation.SingleTarget))
         {
-            case SkillTransformation.SingleTarget:
-                toolkit.Repeat(profile.TransformationCount, RepeatInterval, () => StrikeAgain(target, cast));
-                return;
-            case SkillTransformation.Fork:
-                toolkit.DamageDealer.ChainFrom(target, cast.Caster, new ChainPath(profile.Count - 1, ForkWidth), power);
-                return;
+            impactEffects.AffectStruck(target, cast);
+            var focusedCast = cast.FocusOn(SkillTransformation.SingleTarget);
+            toolkit.Repeat(
+                focusedCast.Profile.TransformationCount, RepeatInterval, () => StrikeAgain(target, focusedCast));
+            return;
         }
 
+        var width = cast.Profile.Has(SkillTransformation.Fork) ? ForkWidth : 1;
         var struckEnemies = toolkit.DamageDealer.ChainFrom(
-            target, cast.Caster, new ChainPath(profile.Count - 1), power);
-        if (profile.Transformation == SkillTransformation.BurstingTargets)
-        {
-            secondaryStrikes.BurstAround(struckEnemies, cast);
-        }
+            target, cast.Caster, new ChainPath(cast.Profile.Count - 1, width), SpellToolkit.CreatePower(cast));
+        impactEffects.AffectStruck(struckEnemies, cast);
     }
 
     private void StrikeAgain(Enemy target, SkillCast cast)

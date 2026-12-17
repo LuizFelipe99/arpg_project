@@ -3,7 +3,7 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class MinionSpell(SpellToolkit toolkit) : ISpell
+public sealed class MinionSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float FormationRadius = 60f;
 
@@ -17,7 +17,7 @@ public sealed class MinionSpell(SpellToolkit toolkit) : ISpell
         for (var index = 0; index < cast.Profile.Count; index++)
         {
             var minion = new Minion();
-            minion.Initialize(cast, toolkit, CreateSlot(index, cast.Profile.Count));
+            minion.Initialize(cast, toolkit, impactEffects, CreateSlot(index, cast.Profile.Count));
             toolkit.AddArea(minion);
             toolkit.Effects.EmitBurst(minion.GlobalPosition, palette.Main, 8, 90f);
             minions.Add(minion);

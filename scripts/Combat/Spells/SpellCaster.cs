@@ -9,25 +9,26 @@ public sealed class SpellCaster
     public SpellCaster(SpellToolkit toolkit)
     {
         var secondaryStrikes = new SecondaryStrikes(toolkit);
-        var projectileSpell = new ProjectileSpell(toolkit, secondaryStrikes);
-        var novaSpell = new NovaSpell(toolkit, secondaryStrikes);
-        var areaSpell = new AreaSpell(toolkit);
+        var impactEffects = new ImpactEffects(toolkit, secondaryStrikes);
+        var projectileSpell = new ProjectileSpell(toolkit, secondaryStrikes, impactEffects);
+        var novaSpell = new NovaSpell(toolkit, impactEffects);
+        var areaSpell = new AreaSpell(toolkit, impactEffects);
         _spellsByKind = new Dictionary<SkillKind, ISpell>
         {
             [SkillKind.ExplosiveProjectile] = projectileSpell,
             [SkillKind.PiercingProjectile] = projectileSpell,
-            [SkillKind.Chain] = new ChainSpell(toolkit, secondaryStrikes),
+            [SkillKind.Chain] = new ChainSpell(toolkit, impactEffects),
             [SkillKind.Nova] = novaSpell,
             [SkillKind.Shout] = novaSpell,
             [SkillKind.Leap] = new LeapSpell(novaSpell),
-            [SkillKind.Flicker] = new FlickerSpell(toolkit, secondaryStrikes),
-            [SkillKind.Cone] = new ConeSpell(toolkit, secondaryStrikes),
-            [SkillKind.Smite] = new SmiteSpell(toolkit),
-            [SkillKind.Rain] = new RainSpell(toolkit, secondaryStrikes),
+            [SkillKind.Flicker] = new FlickerSpell(toolkit, impactEffects),
+            [SkillKind.Cone] = new ConeSpell(toolkit, impactEffects),
+            [SkillKind.Smite] = new SmiteSpell(toolkit, impactEffects),
+            [SkillKind.Rain] = new RainSpell(toolkit, secondaryStrikes, impactEffects),
             [SkillKind.Ground] = areaSpell,
             [SkillKind.Aura] = areaSpell,
             [SkillKind.Orb] = areaSpell,
-            [SkillKind.Summon] = new MinionSpell(toolkit)
+            [SkillKind.Summon] = new MinionSpell(toolkit, impactEffects)
         };
     }
 

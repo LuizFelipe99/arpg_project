@@ -4,7 +4,8 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes) : ISpell
+public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes, ImpactEffects impactEffects)
+    : ISpell
 {
     private const float SplitArcRadians = 1.9f;
     private const float ReturnClearance = 26f;
@@ -38,31 +39,17 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
     private void Launch(SkillCast cast)
     {
         var projectile = toolkit.LaunchProjectile(CreateSpec(cast, cast.Origin, cast.Direction));
-        switch (cast.Profile.Transformation)
-        {
-            case SkillTransformation.Ricochet:
-                projectile.Impacted += (_, enemy) => StrikeThen(enemy, cast, secondaryStrikes.Ricochet);
-                return;
-            case SkillTransformation.Split:
-                projectile.Impacted += (_, enemy) => StrikeThen(enemy, cast, Split);
-                return;
-        }
-
-        if (cast.Profile.Skill.Kind == SkillKind.PiercingProjectile)
+        if (IsPiercing(cast.Profile))
         {
             ConnectPiercing(projectile, cast);
             return;
         }
 
-        projectile.Impacted += (position, _) => Explode(position, cast);
-        projectile.Expired += position => Explode(position, cast);
+        projectile.Impacted += (position, enemy) => Explode(position, enemy, cast);
+        projectile.Expired += position => Explode(position, null, cast);
     }
 
-    private static bool IsPiercing(SkillProfile profile)
-    {
-        return profile.Skill.Kind == SkillKind.PiercingProjectile
-            && profile.Transformation is not (SkillTransformation.Ricochet or SkillTransformation.Split);
-    }
+    private static bool IsPiercing(SkillProfile profile) => profile.Skill.Kind == SkillKind.PiercingProjectile;
 
     private static ProjectileSpec CreateSpec(SkillCast cast, Vector2 origin, Vector2 direction)
     {
@@ -79,39 +66,35 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
             skill.Element != Element.Physical);
     }
 
-    private void Explode(Vector2 position, SkillCast cast)
+    private void Explode(Vector2 position, Enemy? directEnemy, SkillCast cast)
     {
-        toolkit.Explode(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
-        switch (cast.Profile.Transformation)
+        var struckEnemies = toolkit.Explode(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        impactEffects.AffectStruck(struckEnemies, cast);
+        impactEffects.Erupt(position, cast);
+        if (directEnemy is not null)
         {
-            case SkillTransformation.Cluster:
-                secondaryStrikes.ScatterExplosions(position, cast);
-                return;
-            case SkillTransformation.ScorchedGround:
-                secondaryStrikes.LeaveGround(position, cast);
-                return;
+            ContinueFrom(directEnemy, cast);
         }
     }
 
-    private void StrikeThen(Enemy? enemy, SkillCast cast, Action<Enemy, SkillCast> followUp)
+    private void ContinueFrom(Enemy enemy, SkillCast cast)
     {
-        if (enemy is null)
+        if (cast.Profile.Has(SkillTransformation.Ricochet))
         {
-            return;
+            secondaryStrikes.Ricochet(enemy, cast.FocusOn(SkillTransformation.Ricochet));
         }
 
-        ShowImpact(enemy.Center, cast);
-        followUp(enemy, cast);
-        toolkit.DamageDealer.Strike(enemy, cast.Caster, cast.Direction, SpellToolkit.CreatePower(cast));
-    }
-
-    private void Split(Enemy enemy, SkillCast cast)
-    {
-        secondaryStrikes.LaunchShards(new ShardBurst(enemy.Center, cast.Direction, SplitArcRadians, enemy), cast);
+        if (cast.Profile.Has(SkillTransformation.Split))
+        {
+            secondaryStrikes.LaunchShards(
+                new ShardBurst(enemy.Center, cast.Direction, SplitArcRadians, enemy),
+                cast.FocusOn(SkillTransformation.Split));
+        }
     }
 
     private void ConnectPiercing(Projectile projectile, SkillCast cast)
     {
+        var hasStruckEnemy = false;
         projectile.Impacted += (position, enemy) =>
         {
             toolkit.Effects.PlayImpact(position, PierceImpactRadius, ImpactStyles.For(cast.Profile.Skill));
@@ -119,17 +102,30 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
             if (enemy is null)
             {
                 Return(position, cast);
+                return;
             }
+
+            impactEffects.AffectStruck(enemy, cast);
+            if (hasStruckEnemy)
+            {
+                return;
+            }
+
+            hasStruckEnemy = true;
+            impactEffects.Erupt(position, cast);
+            ContinueFrom(enemy, cast);
         };
         projectile.Expired += position => Return(position, cast);
     }
 
-    private void Return(Vector2 position, SkillCast cast)
+    private void Return(Vector2 position, SkillCast originalCast)
     {
-        if (cast.Profile.Transformation != SkillTransformation.Returning)
+        if (!originalCast.Profile.Has(SkillTransformation.Returning))
         {
             return;
         }
+
+        var cast = originalCast.FocusOn(SkillTransformation.Returning);
 
         var direction = position.DirectionTo(cast.Caster.GlobalPosition);
         var origin = position + direction * ReturnClearance;

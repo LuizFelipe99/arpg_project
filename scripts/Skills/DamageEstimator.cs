@@ -42,23 +42,27 @@ public sealed class DamageEstimator(GameCatalog catalog, Character character)
             SkillKind.Ground or SkillKind.Aura or SkillKind.Orb => profile.PulseCount,
             SkillKind.Rain => profile.Count,
             SkillKind.Summon => (int)MathF.Round(profile.PulseCount * profile.Count * CalculateMinionPace(profile)),
-            SkillKind.Flicker when profile.Transformation == SkillTransformation.ChainingTargets
-                => 1 + profile.TransformationCount,
+            SkillKind.Flicker => 1 + profile.FindCount(SkillTransformation.ChainingTargets),
             _ => 1
         };
     }
 
     public static float CalculateMinionPace(SkillProfile profile)
     {
-        return profile.Transformation == SkillTransformation.Swift ? 1f + profile.TransformationPower : 1f;
+        return 1f + profile.FindPower(SkillTransformation.Swift);
     }
 
     private static float CountExtraHits(SkillProfile profile)
     {
-        return profile.TransformationPower * profile.Transformation switch
+        return profile.Transformations.Sum(transformation => CountExtraHits(profile, transformation));
+    }
+
+    private static float CountExtraHits(SkillProfile profile, ActiveTransformation transformation)
+    {
+        return transformation.Power * transformation.Kind switch
         {
-            SkillTransformation.SingleTarget or SkillTransformation.Echo => profile.TransformationCount,
-            SkillTransformation.ScorchedGround => profile.TransformationCount * CountGuaranteedHits(profile),
+            SkillTransformation.SingleTarget or SkillTransformation.Echo => transformation.Count,
+            SkillTransformation.ScorchedGround => transformation.Count * CountGuaranteedHits(profile),
             SkillTransformation.HuntingSparks => profile.PulseCount,
             SkillTransformation.Cluster
                 or SkillTransformation.Returning

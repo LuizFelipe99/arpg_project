@@ -61,10 +61,7 @@ public sealed class CharacterSkills
 
     public bool HasAugmentRoom(SkillDefinition skill)
     {
-        var activePath = Augments.FindActivePath(skill);
-        return Augments.FindBySkill(skill)
-            .Where(augment => augment.Transformation is null || activePath is null)
-            .Any(augment => Augments.HasRoom(augment, _readLevel()));
+        return Augments.FindBySkill(skill).Any(augment => Augments.HasRoom(augment, _readLevel()));
     }
 
     public bool IsLearned(string nodeId) => Book.GetRank(nodeId) > 0;
@@ -93,15 +90,14 @@ public sealed class CharacterSkills
         var investedRank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
         var rank = investedRank + GetBonusRank(skill);
         var uniqueEffects = _findUniqueEffects(skill).ToList();
-        var transformation = uniqueEffects.FirstOrDefault(effect => effect.Transformation is not null)?.Transformation
-            ?? Augments.FindActivePath(skill)?.Transformation;
+        var transformations = UniqueTransformations.Merge(Augments.FindActiveTransformations(skill), uniqueEffects);
         var modifiers = Augments.SumModifiers(skill);
-        foreach (var uniqueModifier in uniqueEffects.SelectMany(effect => effect.Modifiers))
+        foreach (var uniqueModifier in uniqueEffects.SelectMany(UniqueTransformations.FindGeneralModifiers))
         {
             modifiers[uniqueModifier.Modifier] = modifiers.GetValueOrDefault(uniqueModifier.Modifier) + uniqueModifier.Value;
         }
 
-        var profile = SkillProfile.Create(skill, rank, modifiers, transformation, _readSkillHaste());
+        var profile = SkillProfile.Create(skill, rank, modifiers, transformations, _readSkillHaste());
         var tagScale = SkillTagRules.CalculateDamageScale(skill, _catalog.SkillTagBalances);
         return profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale * tagScale };
     }
