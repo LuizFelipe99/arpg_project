@@ -80,8 +80,9 @@ Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que
 |---|---|---|---|
 | 1 | Baú guardado | Mapa 2 do ato 2 | Abrir (F ou clique) chama 3 ondas de monstros do mapa, que nascem todas do mesmo lado do baú. Vencer a última solta 4 itens de qualidade de elite, ouro, essências e talvez uma gema |
 | 2 | Altar | Mapa 2 do ato 3 | Mostra um bônus e um risco sorteados entre os de `altar.offers`. Aceitar (F ou clique) dá os dois por 60 segundos, como uma poção de efeito: um anel azul e um vermelho em volta do herói. Voltar para a cidade encerra os dois |
+| 3 | Mini-chefe | Mapa 2 do ato 4 | O monstro mais forte do mapa, como elite, com 6 vezes a vida e 1,5 vez o dano. A cada 4 segundos acordado, marca no chão um círculo em volta de si e bate 1,2 segundo depois. Derrotado, solta 3 itens de qualidade de chefe, ouro, essências e talvez uma gema, além do drop normal de elite |
 
-A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O baú e o altar são desenhados por código e são provisórios.
+A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O baú, o altar e o anel do mini-chefe são desenhados por código e são provisórios.
 
 No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, mas o baú e o tesouro final ainda existem só no jogo de quem abriu a sala.
 

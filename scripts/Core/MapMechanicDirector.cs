@@ -1,3 +1,4 @@
+using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Players;
@@ -6,7 +7,8 @@ using Godot;
 
 namespace ArpgBase.Core;
 
-public sealed class MapMechanicDirector(GameCatalog catalog, EnemyHorde horde, LootSpawner lootSpawner, Random random)
+public sealed class MapMechanicDirector(
+    GameCatalog catalog, EnemyHorde horde, HazardField hazards, LootSpawner lootSpawner, Random random)
 {
     private const int SpawnDirectionCount = 8;
 
@@ -32,6 +34,9 @@ public sealed class MapMechanicDirector(GameCatalog catalog, EnemyHorde horde, L
                 return;
             case MapMechanicKind.Altar:
                 zone.PlaceMechanic(CreateAltar(mechanic), cell);
+                return;
+            case MapMechanicKind.MiniBoss:
+                zone.PlaceMechanic(CreateMiniBossLair(zone, mechanic, difficulty, cell), cell);
                 return;
         }
     }
@@ -78,6 +83,29 @@ public sealed class MapMechanicDirector(GameCatalog catalog, EnemyHorde horde, L
         var altar = new Altar();
         altar.Prepare(rules.Offers[random.Next(rules.Offers.Count)], rules, Color.FromHtml(mechanic.ColorHex));
         return altar;
+    }
+
+    private MiniBossLair CreateMiniBossLair(
+        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell)
+    {
+        var rules = catalog.MapMechanics.MiniBoss;
+        var level = difficulty.GetLevel(zone.Definition);
+        var strongestEnemy = zone.Definition.Enemies
+            .Select(enemy => catalog.GetEnemy(enemy.EnemyId))
+            .MaxBy(enemy => enemy.Health)!;
+        var spawn = new EnemySpawn(strongestEnemy, level, true, ZoneLayout.ToPosition(cell), difficulty);
+        var miniBoss = horde.Spawn(spawn);
+        miniBoss.Empower(rules.HealthMultiplier, rules.DamageMultiplier);
+        var treasure = new TreasureDrop(
+            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls);
+        var lair = new MiniBossLair();
+        lair.Prepare(
+            rules,
+            Color.FromHtml(mechanic.ColorHex),
+            miniBoss,
+            hazards,
+            position => lootSpawner.DropTreasure(position, treasure));
+        return lair;
     }
 
     private List<Enemy> SummonWave(

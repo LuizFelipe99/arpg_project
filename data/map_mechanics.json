@@ -20,6 +20,16 @@
       "minimumDifficultyId": null,
       "colorHex": "7fd8ff",
       "description": "Dá um bônus por um tempo, em troca de um risco que você lê antes de aceitar."
+    },
+    {
+      "id": "mini_boss",
+      "kind": "MiniBoss",
+      "name": "Mini-chefe",
+      "act": 3,
+      "zoneId": "act4_map2",
+      "minimumDifficultyId": null,
+      "colorHex": "ff8a4a",
+      "description": "Um elite muito mais forte, com um golpe no chão que avisa antes de bater. Solta um tesouro de chefe."
     }
   ],
   "guardedChest": {
@@ -86,5 +96,18 @@
         }
       }
     ]
+  },
+  "miniBoss": {
+    "title": "Mini-chefe",
+    "healthMultiplier": 6,
+    "damageMultiplier": 1.5,
+    "slamIntervalSeconds": 4,
+    "slamDelaySeconds": 1.2,
+    "slamRadius": 150,
+    "slamDamageMultiplier": 2.5,
+    "rewardItemCount": 3,
+    "rewardQuality": "Boss",
+    "goldMultiplier": 20,
+    "essenceRolls": 2
   }
 }

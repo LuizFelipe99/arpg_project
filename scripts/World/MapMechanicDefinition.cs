@@ -5,7 +5,8 @@ namespace ArpgBase.World;
 public enum MapMechanicKind
 {
     GuardedChest,
-    Altar
+    Altar,
+    MiniBoss
 }
 
 public sealed record MapMechanicDefinition(
@@ -45,8 +46,22 @@ public sealed record AltarRules(
     string BaneColorHex,
     IReadOnlyList<AltarOffer> Offers);
 
+public sealed record MiniBossRules(
+    string Title,
+    float HealthMultiplier,
+    float DamageMultiplier,
+    float SlamIntervalSeconds,
+    float SlamDelaySeconds,
+    float SlamRadius,
+    float SlamDamageMultiplier,
+    int RewardItemCount,
+    LootQuality RewardQuality,
+    float GoldMultiplier,
+    int EssenceRolls);
+
 public sealed record MapMechanicRules(
     float MinimumDistanceRatio,
     IReadOnlyList<MapMechanicDefinition> Mechanics,
     GuardedChestRules GuardedChest,
-    AltarRules Altar);
+    AltarRules Altar,
+    MiniBossRules MiniBoss);

@@ -11,6 +11,7 @@ public partial class MapMechanicSite : Interactable
     private const float PromptTop = 42f;
 
     public Color MarkerColor { get; private set; } = Colors.White;
+    public bool IsMarked { get; protected set; } = true;
 
     protected void BuildSite(Color markerColor, string prompt)
     {

@@ -125,7 +125,7 @@ public partial class MinimapView : Control
         DrawLandmark(zone, zone.Stash, StashColor);
         DrawLandmark(zone, zone.MerchantStand, MerchantColor);
         DrawLandmark(zone, zone.TownPortal, TownPortalColor);
-        foreach (var mechanic in zone.Mechanics)
+        foreach (var mechanic in zone.Mechanics.Where(mechanic => mechanic.IsMarked))
         {
             DrawLandmark(zone, mechanic, mechanic.MarkerColor);
         }

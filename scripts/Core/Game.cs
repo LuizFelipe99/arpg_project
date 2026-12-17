@@ -55,7 +55,7 @@ public partial class Game : Node2D
         _autosave.Saving += _wallet.SavePendingChanges;
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
-        _mapMechanics = new MapMechanicDirector(_catalog, _horde, _lootSpawner, _random);
+        _mapMechanics = new MapMechanicDirector(_catalog, _horde, _hazards, _lootSpawner, _random);
         _companion = new LootCompanion();
         _companion.Initialize(_catalog.Companion, _player, _lootSpawner);
         AddChild(_companion);

@@ -140,6 +140,14 @@ public partial class Enemy : CharacterBody2D
         ConfigureBody();
     }
 
+    public void Empower(float healthMultiplier, float damageMultiplier)
+    {
+        MaximumHealth *= healthMultiplier;
+        Health = MaximumHealth;
+        _damage *= damageMultiplier;
+        QueueRedraw();
+    }
+
     public float GetResistance(Element element)
     {
         var baseResistance = Definition.Resistances?.GetValueOrDefault(element) ?? 0f;
