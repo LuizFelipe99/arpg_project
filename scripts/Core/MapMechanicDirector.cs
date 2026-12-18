@@ -68,14 +68,17 @@ public sealed class MapMechanicDirector(
         Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell)
     {
         var rules = catalog.MapMechanics.GuardedChest;
+        var tier = random.PickWeighted(rules.Tiers, candidate => candidate.Weight);
         var level = difficulty.GetLevel(zone.Definition);
         var treasure = new TreasureDrop(
-            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls);
+            level, difficulty, tier.RewardItemCount, tier.RewardQuality, tier.GoldMultiplier, tier.EssenceRolls);
         var chest = new GuardedChest();
         chest.Prepare(
             rules,
+            tier,
+            catalog.GetRarity(tier.RarityId),
             Color.FromHtml(mechanic.ColorHex),
-            waveIndex => SummonWave(zone, difficulty, cell, rules, waveIndex),
+            waveIndex => SummonWave(zone, difficulty, cell, rules, tier, waveIndex),
             position => lootSpawner.DropTreasure(position, treasure));
         return chest;
     }
@@ -136,15 +139,20 @@ public sealed class MapMechanicDirector(
     }
 
     private List<Enemy> SummonWave(
-        Zone zone, DifficultyDefinition difficulty, Vector2I origin, GuardedChestRules rules, int waveIndex)
+        Zone zone,
+        DifficultyDefinition difficulty,
+        Vector2I origin,
+        GuardedChestRules rules,
+        StrongboxTier tier,
+        int waveIndex)
     {
         var level = difficulty.GetLevel(zone.Definition);
         return FindWaveCells(zone.Layout, origin, rules)
-            .Take(rules.CountEnemies(waveIndex))
+            .Take(tier.CountEnemies(waveIndex))
             .Select(cell => horde.SpawnReinforcement(new EnemySpawn(
                 catalog.GetEnemy(random.PickWeighted(zone.Definition.Enemies, enemy => enemy.Weight).EnemyId),
                 level,
-                random.NextSingle() < rules.EliteChance,
+                random.NextSingle() < tier.EliteChance,
                 ZoneLayout.ToPosition(cell),
                 difficulty)))
             .ToList();

@@ -20,15 +20,14 @@ public sealed record MapMechanicDefinition(
     string ColorHex,
     string Description);
 
-public sealed record GuardedChestRules(
+public sealed record StrongboxTier(
+    string RarityId,
+    float Weight,
+    string TexturePath,
     int WaveCount,
     int EnemiesPerWave,
     int EnemiesAddedPerWave,
     float EliteChance,
-    float NextWaveDelaySeconds,
-    int MinimumSpawnDistance,
-    int MaximumSpawnDistance,
-    float SpawnArcDegrees,
     int RewardItemCount,
     LootQuality RewardQuality,
     float GoldMultiplier,
@@ -36,6 +35,14 @@ public sealed record GuardedChestRules(
 {
     public int CountEnemies(int waveIndex) => EnemiesPerWave + EnemiesAddedPerWave * waveIndex;
 }
+
+public sealed record GuardedChestRules(
+    float NextWaveDelaySeconds,
+    int MinimumSpawnDistance,
+    int MaximumSpawnDistance,
+    float SpawnArcDegrees,
+    string OpenTexturePath,
+    IReadOnlyList<StrongboxTier> Tiers);
 
 public sealed record AltarEffect(StatType Stat, float Bonus);
 

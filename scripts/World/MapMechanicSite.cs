@@ -23,6 +23,11 @@ public partial class MapMechanicSite : Interactable
         AddChild(CreatePromptLabel(prompt));
     }
 
+    protected void PaintPrompt(Color color)
+    {
+        GetNode<Label>("PromptLabel").AddThemeColorOverride("font_color", color);
+    }
+
     private static Label CreatePromptLabel(string prompt)
     {
         var label = new Label

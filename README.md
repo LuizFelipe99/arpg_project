@@ -84,14 +84,25 @@ Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que
 
 | Ato | Mecânica | Onde | Como funciona |
 |---|---|---|---|
-| 1 | Baú guardado | Mapa 2 do ato 2 | Abrir (F ou clique) chama 3 ondas de monstros do mapa, que nascem todas do mesmo lado do baú. Vencer a última solta 4 itens de qualidade de elite, ouro, essências e talvez uma gema |
+| 1 | Strongbox | Mapa 2 do ato 2 | Um armário de ferro com raridade sorteada (veja abaixo). Abrir (F ou clique) chama ondas de monstros do mapa, que nascem todas do mesmo lado do Strongbox. Vencer a última solta o tesouro |
 | 2 | Altar | Mapa 2 do ato 3 | Mostra um bônus e um risco sorteados entre os de `altar.offers`. Aceitar (F ou clique) dá os dois por 60 segundos, como uma poção de efeito: um anel azul e um vermelho em volta do herói. Voltar para a cidade encerra os dois |
 | 3 | Mini-chefe | Mapa 2 do ato 4 | O monstro mais forte do mapa, como elite, com 6 vezes a vida e 1,5 vez o dano. A cada 4 segundos acordado, marca no chão um círculo em volta de si e bate 1,2 segundo depois. Derrotado, solta 3 itens de qualidade de chefe, ouro, essências e talvez uma gema, além do drop normal de elite |
 | 4 | Monstro do tesouro | Mapa 2 do ato 1, a partir do Pesadelo | O monstro mais rápido do mapa, com 4 vezes a vida, que não ataca e foge do jogador. Ao acordar, tem 20 segundos: o tempo aparece embaixo dele. Derrotado a tempo, solta 3 itens de qualidade de elite, muito ouro, essências e talvez uma gema. Se o tempo acabar, ele some |
 
-A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O baú, o altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
+O Strongbox nasce com uma raridade, sorteada pelo `weight` de cada uma, e cada raridade é melhor que a anterior em monstros e tesouro:
 
-No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, mas o baú e o tesouro final ainda existem só no jogo de quem abriu a sala.
+| Raridade | Chance | Ondas | Monstros (total) | Elites | Tesouro |
+|---|---|---|---|---|---|
+| Comum (branco) | 60% | 3 | 6, 8 e 10 (24) | 20% | 4 itens de elite, ouro ×25, 2 sorteios de essência |
+| Mágico (azul) | 28% | 3 | 8, 10 e 12 (30) | 25% | 5 itens de elite, ouro ×35, 3 sorteios de essência |
+| Raro (amarelo) | 10% | 4 | 8, 11, 14 e 17 (50) | 35% | 5 itens de chefe, ouro ×50, 4 sorteios de essência |
+| Profano (vermelho) | 2% | 5 | 10, 13, 16, 19 e 22 (80) | 50% | 7 itens de chefe, ouro ×80, 6 sorteios de essência |
+
+O nome fica sempre visível sobre ele, na cor da raridade (por exemplo "Strongbox Raro"), e a fechadura do meio e o brilho no chão usam a mesma cor. A arte é própria do projeto, em pixel art no estilo do Pixel Crawler, inspirada nos baús de ferro com grade de outros jogos: armário alto de ferro escuro, porta dupla com grade em losango e três barras com travas. Aberto, ele mostra a porta entreaberta com brilho dourado. Os arquivos ficam em `assets/mechanics/strongbox_*.png` e são gerados por `tools/art/generate_strongbox.py` (Python 3 com Pillow): `python tools/art/generate_strongbox.py`. As raridades, as chances, as ondas e o tesouro ficam em `guardedChest.tiers` de `data/map_mechanics.json`. O id da mecânica continua `guarded_chest`, então os saves não mudam.
+
+A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
+
+No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, mas o Strongbox e o tesouro final ainda existem só no jogo de quem abriu a sala.
 
 ### Resistências e elites
 
