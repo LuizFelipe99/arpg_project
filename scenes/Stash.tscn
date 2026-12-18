@@ -7,8 +7,8 @@
 radius = 105
 
 [sub_resource type="CapsuleShape2D" id="basin"]
-radius = 20.0
-height = 64.0
+radius = 22.0
+height = 76.0
 
 [sub_resource type="Gradient" id="gradient"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -39,8 +39,8 @@ texture = SubResource("light")
 texture_scale = 2.0
 
 [node name="Body" type="Sprite2D" parent="."]
-position = Vector2(0, -20)
-scale = Vector2(4, 4)
+position = Vector2(0, -32)
+scale = Vector2(3, 3)
 texture = ExtResource("2")
 
 [node name="Basin" type="StaticBody2D" parent="."]
