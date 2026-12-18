@@ -109,7 +109,8 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
 
     public StatRoll RollStat(StatRange range, RarityDefinition rarity, int itemLevel)
     {
-        var rolledValue = range.Minimum + (range.Maximum - range.Minimum) * random.NextSingle();
+        var rollRatio = rarity.MinimumRoll + (1f - rarity.MinimumRoll) * random.NextSingle();
+        var rolledValue = range.Minimum + (range.Maximum - range.Minimum) * rollRatio;
         return new StatRoll(range.Stat, StatScaling.Scale(range, rarity, itemLevel, rolledValue));
     }
 

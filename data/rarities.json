@@ -45,7 +45,8 @@
     "saleValue": 160,
     "stockWeight": 0,
     "isSoldInBulk": false,
-    "maximumSockets": 2
+    "maximumSockets": 2,
+    "description": "4 bônus, cada um sorteado em toda a faixa"
   },
   {
     "id": "profane",
@@ -58,7 +59,9 @@
     "stockWeight": 0,
     "isSoldInBulk": false,
     "isAlwaysShownOnGround": true,
-    "maximumSockets": 3
+    "maximumSockets": 3,
+    "minimumRoll": 0.85,
+    "description": "5 bônus, todos entre 85% e 100% do máximo"
   },
   {
     "id": "unique",

@@ -150,6 +150,22 @@
     "classId": "arcanist"
   },
   {
+    "id": "runic_buckler",
+    "name": "Broquel Rúnico",
+    "slot": "Shield",
+    "iconPath": "res://assets/items/shield.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 8,
+      "maximum": 14,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Leve: mana"
+  },
+  {
     "id": "oak_shield",
     "name": "Escudo de Carvalho",
     "slot": "Shield",
@@ -162,7 +178,40 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Médio: bloqueio"
+  },
+  {
+    "id": "tower_shield",
+    "name": "Escudo-Torre",
+    "slot": "Shield",
+    "iconPath": "res://assets/items/shield.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 7,
+      "maximum": 12,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Pesado: armadura"
+  },
+  {
+    "id": "silk_hood",
+    "name": "Capuz de Seda",
+    "slot": "Helmet",
+    "iconPath": "res://assets/items/helmet.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 8,
+      "maximum": 15,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Leve: mana"
   },
   {
     "id": "iron_helmet",
@@ -177,7 +226,40 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Médio: armadura"
+  },
+  {
+    "id": "great_helm",
+    "name": "Elmo Fechado",
+    "slot": "Helmet",
+    "iconPath": "res://assets/items/helmet.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 12,
+      "maximum": 22,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Pesado: vida"
+  },
+  {
+    "id": "runic_robe",
+    "name": "Manto Rúnico",
+    "slot": "Armor",
+    "iconPath": "res://assets/items/armor.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 12,
+      "maximum": 22,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Leve: mana"
   },
   {
     "id": "leather_armor",
@@ -192,7 +274,40 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Médio: vida"
+  },
+  {
+    "id": "plate_armor",
+    "name": "Armadura de Placas",
+    "slot": "Armor",
+    "iconPath": "res://assets/items/armor.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 8,
+      "maximum": 14,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Pesado: armadura"
+  },
+  {
+    "id": "linen_trousers",
+    "name": "Calça de Linho",
+    "slot": "Pants",
+    "iconPath": "res://assets/items/pants.png",
+    "baseStat": {
+      "stat": "MoveSpeed",
+      "minimum": 0.02,
+      "maximum": 0.05,
+      "scalesWithLevel": false
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Leve: velocidade"
   },
   {
     "id": "hide_pants",
@@ -207,7 +322,24 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Médio: armadura"
+  },
+  {
+    "id": "chain_leggings",
+    "name": "Perneiras de Malha",
+    "slot": "Pants",
+    "iconPath": "res://assets/items/pants.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 12,
+      "maximum": 22,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Pesado: vida"
   },
   {
     "id": "traveler_boots",
@@ -222,7 +354,40 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Leve: velocidade"
+  },
+  {
+    "id": "studded_boots",
+    "name": "Botas Cravejadas",
+    "slot": "Boots",
+    "iconPath": "res://assets/items/boots.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 4,
+      "maximum": 7,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Médio: armadura"
+  },
+  {
+    "id": "iron_greaves",
+    "name": "Botas de Ferro",
+    "slot": "Boots",
+    "iconPath": "res://assets/items/boots.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 10,
+      "maximum": 18,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Pesado: vida"
   },
   {
     "id": "moon_amulet",
@@ -237,7 +402,40 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Foco: mana"
+  },
+  {
+    "id": "amber_amulet",
+    "name": "Amuleto de Âmbar",
+    "slot": "Amulet",
+    "iconPath": "res://assets/items/amulet.png",
+    "baseStat": {
+      "stat": "CriticalDamage",
+      "minimum": 0.1,
+      "maximum": 0.2,
+      "scalesWithLevel": false
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Foco: dano crítico"
+  },
+  {
+    "id": "wolf_amulet",
+    "name": "Amuleto do Lobo",
+    "slot": "Amulet",
+    "iconPath": "res://assets/items/amulet.png",
+    "baseStat": {
+      "stat": "HealthRegeneration",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Foco: regeneração de vida"
   },
   {
     "id": "bone_ring",
@@ -252,7 +450,40 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Foco: crítico"
+  },
+  {
+    "id": "sapphire_ring",
+    "name": "Anel de Safira",
+    "slot": "Ring",
+    "iconPath": "res://assets/items/ring.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 6,
+      "maximum": 12,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Foco: mana"
+  },
+  {
+    "id": "ruby_ring",
+    "name": "Anel de Rubi",
+    "slot": "Ring",
+    "iconPath": "res://assets/items/ring.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 8,
+      "maximum": 15,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "focus": "Foco: vida"
   },
   {
     "id": "cloth_sash",
@@ -267,7 +498,8 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Leve: mana"
   },
   {
     "id": "leather_belt",
@@ -282,7 +514,8 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Médio: vida"
   },
   {
     "id": "iron_girdle",
@@ -297,7 +530,8 @@
     },
     "element": null,
     "isTwoHanded": false,
-    "classId": null
+    "classId": null,
+    "focus": "Pesado: armadura"
   },
   {
     "id": "iron_axe",
