@@ -144,8 +144,16 @@ public partial class GuardedChest : MapMechanicSite
     {
         State = GuardedChestState.Opened;
         IsMarked = false;
-        _body.Texture = GD.Load<Texture2D>(_rules.OpenTexturePath);
-        SetPrompt("Strongbox aberto");
+        _body.Texture = GD.Load<Texture2D>(_rules.BrokenTexturePath);
+        Explode();
+        SetPrompt("Strongbox destruído");
         _grantReward(GlobalPosition);
+    }
+
+    private void Explode()
+    {
+        var burst = new StrongboxBurst();
+        AddChild(burst);
+        burst.Burst(_rarityColor);
     }
 }

@@ -47,7 +47,7 @@
     "minimumSpawnDistance": 6,
     "maximumSpawnDistance": 10,
     "spawnArcDegrees": 120,
-    "openTexturePath": "res://assets/mechanics/strongbox_open.png",
+    "brokenTexturePath": "res://assets/mechanics/strongbox_broken.png",
     "tiers": [
       {
         "rarityId": "common",

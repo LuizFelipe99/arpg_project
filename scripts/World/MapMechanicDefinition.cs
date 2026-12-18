@@ -41,7 +41,7 @@ public sealed record GuardedChestRules(
     int MinimumSpawnDistance,
     int MaximumSpawnDistance,
     float SpawnArcDegrees,
-    string OpenTexturePath,
+    string BrokenTexturePath,
     IReadOnlyList<StrongboxTier> Tiers);
 
 public sealed record AltarEffect(StatType Stat, float Bonus);

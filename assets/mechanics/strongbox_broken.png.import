@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtu3fipf18h1k"
-path="res://.godot/imported/strongbox_open.png-c077492c92e7f3a7c636526a944d0081.ctex"
+uid="uid://cahbrgikeiij0"
+path="res://.godot/imported/strongbox_broken.png-e4360f5243556e4f0abf7180ba768a10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mechanics/strongbox_open.png"
-dest_files=["res://.godot/imported/strongbox_open.png-c077492c92e7f3a7c636526a944d0081.ctex"]
+source_file="res://assets/mechanics/strongbox_broken.png"
+dest_files=["res://.godot/imported/strongbox_broken.png-e4360f5243556e4f0abf7180ba768a10.ctex"]
 
 [params]
 
