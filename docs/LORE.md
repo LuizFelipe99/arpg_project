@@ -110,7 +110,7 @@ Depois do Inferno sobram só as **Fendas** (issue #37): rachaduras menores, que 
 
 ### Mecânicas de mapa (#39)
 
-- **Baú guardado**: os orcs e os mortos escondem brasas em baús. Abrir um chama os guardas.
+- **Strongbox**: armários de ferro onde os orcs e os mortos trancam as brasas que roubaram. Abrir um chama os guardas, e quanto mais rara a fechadura, mais brasa e mais guardas há lá dentro.
 - **Altar**: pedras antigas onde a chama ainda responde. Dá força a quem aceita, mas cobra algo em troca.
 - **Mini-chefe**: um monstro que pegou uma brasa maior do que devia e ainda não virou chefe.
 - **Monstro do tesouro**: uma criatura que engoliu ouro e brasa e só quer fugir. Ela aparece nas Catacumbas a partir do Pesadelo, porque só na segunda volta do mundo o calor é forte o bastante para acordá-la.

@@ -1,4 +1,5 @@
 using ArpgBase.Enemies;
+using ArpgBase.Items;
 using Godot;
 
 namespace ArpgBase.World;
@@ -12,16 +13,19 @@ public enum GuardedChestState
 
 public partial class GuardedChest : MapMechanicSite
 {
-    private static readonly Color WoodColor = new(0.45f, 0.27f, 0.14f);
-    private static readonly Color LidColor = new(0.36f, 0.21f, 0.1f);
-    private static readonly Color TrimColor = new(0.95f, 0.78f, 0.32f);
-    private static readonly Color OutlineColor = new(0.08f, 0.05f, 0.03f);
+    private const float SpriteScale = 3f;
+    private const float GroundOffset = 6f;
+    private const float GlowRadius = 44f;
+    private const float TitleWidth = 260f;
 
     private readonly List<Enemy> _waveEnemies = [];
 
     private GuardedChestRules _rules = null!;
+    private StrongboxTier _tier = null!;
     private Func<int, IReadOnlyList<Enemy>> _summonWave = null!;
     private Action<Vector2> _grantReward = null!;
+    private Sprite2D _body = null!;
+    private Color _rarityColor;
     private int _calledWaves;
     private float _nextWaveCountdown;
 
@@ -29,14 +33,23 @@ public partial class GuardedChest : MapMechanicSite
 
     public void Prepare(
         GuardedChestRules rules,
+        StrongboxTier tier,
+        RarityDefinition rarity,
         Color markerColor,
         Func<int, IReadOnlyList<Enemy>> summonWave,
         Action<Vector2> grantReward)
     {
         _rules = rules;
+        _tier = tier;
         _summonWave = summonWave;
         _grantReward = grantReward;
-        BuildSite(markerColor, $"[F] Abrir o baú guardado ({rules.WaveCount} ondas)");
+        _rarityColor = Color.FromHtml(rarity.ColorHex);
+        var title = $"Strongbox {rarity.Name}";
+        BuildSite(markerColor, $"[F] Abrir ({tier.WaveCount} ondas)");
+        PaintPrompt(_rarityColor);
+        _body = CreateBody(tier.TexturePath);
+        AddChild(_body);
+        AddChild(CreateTitle(title, _body));
         Interacted += Open;
     }
 
@@ -60,7 +73,7 @@ public partial class GuardedChest : MapMechanicSite
             return;
         }
 
-        if (_calledWaves >= _rules.WaveCount)
+        if (_calledWaves >= _tier.WaveCount)
         {
             Finish();
             return;
@@ -71,28 +84,40 @@ public partial class GuardedChest : MapMechanicSite
 
     public override void _Draw()
     {
-        var glowAlpha = State == GuardedChestState.Opened ? 0.06f : 0.18f + 0.06f * Mathf.Sin(ElapsedSeconds * 2f);
-        DrawCircle(Vector2.Zero, 38f, new Color(MarkerColor, glowAlpha));
-        DrawRect(new Rect2(-24f, -20f, 48f, 30f), OutlineColor);
-        DrawRect(new Rect2(-22f, -18f, 44f, 26f), WoodColor);
-        DrawRect(new Rect2(-22f, -6f, 44f, 3f), TrimColor);
-        DrawLid();
-        DrawRect(new Rect2(-4f, -10f, 8f, 9f), TrimColor);
+        var glowAlpha = State == GuardedChestState.Opened ? 0.06f : 0.2f + 0.06f * Mathf.Sin(ElapsedSeconds * 2f);
+        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.55f));
+        DrawCircle(Vector2.Zero, GlowRadius, new Color(_rarityColor, glowAlpha));
+        DrawArc(Vector2.Zero, GlowRadius, 0f, Mathf.Tau, 40, new Color(_rarityColor, glowAlpha * 2f), 2f);
+        DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
     }
 
-    private void DrawLid()
+    private static Sprite2D CreateBody(string texturePath)
     {
-        if (State == GuardedChestState.Opened)
+        var texture = GD.Load<Texture2D>(texturePath);
+        return new Sprite2D
         {
-            DrawRect(new Rect2(-24f, -40f, 48f, 18f), OutlineColor);
-            DrawRect(new Rect2(-22f, -38f, 44f, 14f), LidColor);
-            DrawRect(new Rect2(-18f, -16f, 36f, 6f), new Color(TrimColor, 0.8f));
-            return;
-        }
+            Texture = texture,
+            Scale = Vector2.One * SpriteScale,
+            Position = new Vector2(0f, GroundOffset - texture.GetHeight() * SpriteScale / 2f)
+        };
+    }
 
-        DrawRect(new Rect2(-25f, -30f, 50f, 14f), OutlineColor);
-        DrawRect(new Rect2(-23f, -28f, 46f, 10f), LidColor);
-        DrawRect(new Rect2(-23f, -28f, 46f, 10f), TrimColor, false, 2f);
+    private Label CreateTitle(string title, Sprite2D body)
+    {
+        var label = new Label
+        {
+            Text = title,
+            ZIndex = 5,
+            Position = new Vector2(-TitleWidth / 2f, GroundOffset - body.Texture.GetHeight() * SpriteScale - 26f),
+            Size = new Vector2(TitleWidth, 24f),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        label.AddThemeColorOverride("font_color", _rarityColor);
+        label.AddThemeColorOverride("font_outline_color", Colors.Black);
+        label.AddThemeConstantOverride("outline_size", 6);
+        label.AddThemeFontSizeOverride("font_size", 15);
+        return label;
     }
 
     private void Open()
@@ -112,13 +137,14 @@ public partial class GuardedChest : MapMechanicSite
         _waveEnemies.AddRange(_summonWave(_calledWaves));
         _calledWaves++;
         _nextWaveCountdown = _rules.NextWaveDelaySeconds;
-        SetPrompt($"Onda {_calledWaves} de {_rules.WaveCount}");
+        SetPrompt($"Onda {_calledWaves} de {_tier.WaveCount}");
     }
 
     private void Finish()
     {
         State = GuardedChestState.Opened;
-        SetPrompt("Baú aberto");
+        _body.Texture = GD.Load<Texture2D>(_rules.OpenTexturePath);
+        SetPrompt("Strongbox aberto");
         _grantReward(GlobalPosition);
     }
 }

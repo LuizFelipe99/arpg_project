@@ -4,12 +4,12 @@
     {
       "id": "guarded_chest",
       "kind": "GuardedChest",
-      "name": "Baú guardado",
+      "name": "Strongbox",
       "act": 1,
       "zoneId": "act2_map2",
       "minimumDifficultyId": null,
       "colorHex": "ffc24a",
-      "description": "Abrir o baú chama ondas de monstros. Vença todas para pegar o tesouro."
+      "description": "Abrir chama ondas de monstros. Ele nasce branco, azul, amarelo ou vermelho: quanto mais raro, mais ondas e mais tesouro."
     },
     {
       "id": "altar",
@@ -43,18 +43,65 @@
     }
   ],
   "guardedChest": {
-    "waveCount": 3,
-    "enemiesPerWave": 6,
-    "enemiesAddedPerWave": 2,
-    "eliteChance": 0.2,
     "nextWaveDelaySeconds": 1.5,
     "minimumSpawnDistance": 6,
     "maximumSpawnDistance": 10,
     "spawnArcDegrees": 120,
-    "rewardItemCount": 4,
-    "rewardQuality": "Elite",
-    "goldMultiplier": 25,
-    "essenceRolls": 2
+    "openTexturePath": "res://assets/mechanics/strongbox_open.png",
+    "tiers": [
+      {
+        "rarityId": "common",
+        "weight": 60,
+        "texturePath": "res://assets/mechanics/strongbox_common.png",
+        "waveCount": 3,
+        "enemiesPerWave": 6,
+        "enemiesAddedPerWave": 2,
+        "eliteChance": 0.2,
+        "rewardItemCount": 4,
+        "rewardQuality": "Elite",
+        "goldMultiplier": 25,
+        "essenceRolls": 2
+      },
+      {
+        "rarityId": "magic",
+        "weight": 28,
+        "texturePath": "res://assets/mechanics/strongbox_magic.png",
+        "waveCount": 3,
+        "enemiesPerWave": 8,
+        "enemiesAddedPerWave": 2,
+        "eliteChance": 0.25,
+        "rewardItemCount": 5,
+        "rewardQuality": "Elite",
+        "goldMultiplier": 35,
+        "essenceRolls": 3
+      },
+      {
+        "rarityId": "rare",
+        "weight": 10,
+        "texturePath": "res://assets/mechanics/strongbox_rare.png",
+        "waveCount": 4,
+        "enemiesPerWave": 8,
+        "enemiesAddedPerWave": 3,
+        "eliteChance": 0.35,
+        "rewardItemCount": 5,
+        "rewardQuality": "Boss",
+        "goldMultiplier": 50,
+        "essenceRolls": 4
+      },
+      {
+        "rarityId": "profane",
+        "weight": 2,
+        "texturePath": "res://assets/mechanics/strongbox_profane.png",
+        "waveCount": 5,
+        "enemiesPerWave": 10,
+        "enemiesAddedPerWave": 3,
+        "eliteChance": 0.5,
+        "rewardItemCount": 7,
+        "rewardQuality": "Boss",
+        "goldMultiplier": 80,
+        "essenceRolls": 6
+      }
+    ]
   },
   "altar": {
     "durationSeconds": 60,
