@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using Godot;
 
 namespace ArpgBase.Players;
 
@@ -26,8 +27,12 @@ public sealed record SkinDefinition(
 
     public string FindSkillIcon(string iconPath, Element element)
     {
-        return SkillFolder is not null && ElementColors.ContainsKey(element)
-            ? $"{SkillFolder}/{Path.GetFileName(iconPath)}"
-            : iconPath;
+        if (SkillFolder is null || !ElementColors.ContainsKey(element))
+        {
+            return iconPath;
+        }
+
+        var skinIconPath = $"{SkillFolder}/{Path.GetFileName(iconPath)}";
+        return ResourceLoader.Exists(skinIconPath) ? skinIconPath : iconPath;
     }
 }
