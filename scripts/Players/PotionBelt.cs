@@ -119,6 +119,16 @@ public sealed class PotionBelt
         return true;
     }
 
+    public void Bless(IEnumerable<EffectPotionDefinition> effects)
+    {
+        foreach (var effect in effects)
+        {
+            _remainingSeconds[effect] = effect.Duration;
+        }
+
+        EffectsChanged?.Invoke();
+    }
+
     public void AddCharges(int amount)
     {
         var slottedPotions = Enumerable.Range(0, SlotCount).Select(FindInSlot).OfType<EffectPotionDefinition>().ToList();

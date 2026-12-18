@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ArpgBase.Audio;
 using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
@@ -59,8 +60,10 @@ public sealed class GameCatalog
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
+    public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
+    public AudioRules Audio { get; } = Load<AudioRules>("audio");
     public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");

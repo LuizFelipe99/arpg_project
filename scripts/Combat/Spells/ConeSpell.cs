@@ -3,10 +3,11 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class ConeSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes) : ISpell
+public sealed class ConeSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float HalfAngleRadians = 0.55f;
     private const float FocusedHalfAngleRadians = 0.13f;
+    private const float EruptionDistanceRatio = 0.6f;
 
     public void Cast(SkillCast cast)
     {
@@ -21,20 +22,25 @@ public sealed class ConeSpell(SpellToolkit toolkit, SecondaryStrikes secondarySt
             toolkit.DamageDealer.Strike(enemy, cast.Caster, direction, SpellToolkit.CreatePower(cast));
         }
 
-        if (cast.Profile.Transformation == SkillTransformation.BurstingTargets)
-        {
-            secondaryStrikes.BurstAround(struckEnemies, cast);
-        }
+        impactEffects.AffectStruck(struckEnemies, cast);
+        impactEffects.Erupt(FindEruptionPoint(shape, cast.Profile), cast);
+    }
+
+    private static Vector2 FindEruptionPoint(ConeShape shape, SkillProfile profile)
+    {
+        return profile.Has(SkillTransformation.FullCircle)
+            ? shape.Origin
+            : shape.Origin + shape.Direction * shape.Range * EruptionDistanceRatio;
     }
 
     private static float FindHalfAngle(SkillProfile profile)
     {
-        return profile.Transformation switch
+        if (profile.Has(SkillTransformation.FullCircle))
         {
-            SkillTransformation.Focused => FocusedHalfAngleRadians,
-            SkillTransformation.FullCircle => Mathf.Pi,
-            _ => HalfAngleRadians
-        };
+            return Mathf.Pi;
+        }
+
+        return profile.Has(SkillTransformation.Focused) ? FocusedHalfAngleRadians : HalfAngleRadians;
     }
 
     private void ShowBreath(ConeShape shape, SkillCast cast)
@@ -46,7 +52,7 @@ public sealed class ConeSpell(SpellToolkit toolkit, SecondaryStrikes secondarySt
             return;
         }
 
-        if (cast.Profile.Transformation != SkillTransformation.FullCircle)
+        if (!cast.Profile.Has(SkillTransformation.FullCircle))
         {
             toolkit.Effects.ShowCone(shape, palette);
             return;

@@ -143,7 +143,7 @@ public sealed class StatusEffects
     public void Curse(float damageBonus)
     {
         Applied?.Invoke(new StatusApplication(StatusKind.Curse, damageBonus));
-        _curseBonus = damageBonus;
+        _curseBonus = IsCursed ? Math.Max(_curseBonus, damageBonus) : damageBonus;
         _curseTimeLeft = CurseSeconds;
     }
 

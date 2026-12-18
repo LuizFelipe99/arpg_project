@@ -28,6 +28,7 @@ public partial class Minion : Node2D
 
     private SkillCast _cast;
     private SpellToolkit _toolkit = null!;
+    private ImpactEffects _impactEffects = null!;
     private Vector2 _slotOffset;
     private float _lifeLeft;
     private float _attackCooldown;
@@ -36,10 +37,11 @@ public partial class Minion : Node2D
 
     public bool IsExpired => _lifeLeft <= 0f || !IsInstanceValid(this);
 
-    public void Initialize(SkillCast cast, SpellToolkit toolkit, Vector2 slotOffset)
+    public void Initialize(SkillCast cast, SpellToolkit toolkit, ImpactEffects impactEffects, Vector2 slotOffset)
     {
         _cast = cast;
         _toolkit = toolkit;
+        _impactEffects = impactEffects;
         _slotOffset = slotOffset;
         _lifeLeft = cast.Profile.Duration;
         GlobalPosition = cast.Caster.GlobalPosition + slotOffset;
@@ -82,9 +84,13 @@ public partial class Minion : Node2D
 
     private void Expire()
     {
-        if (_cast.Profile.Transformation == SkillTransformation.Exploding)
+        if (_cast.Profile.Has(SkillTransformation.Exploding))
         {
-            _toolkit.Explode(GlobalPosition, BurstRadius, _cast, SpellToolkit.CreateSecondaryPower(_cast));
+            _toolkit.Explode(
+                GlobalPosition,
+                BurstRadius,
+                _cast,
+                SpellToolkit.CreateSecondaryPower(_cast.FocusOn(SkillTransformation.Exploding)));
         }
 
         QueueFree();
@@ -137,7 +143,8 @@ public partial class Minion : Node2D
 
         _attackCooldown = _cast.Profile.Skill.PulseInterval / DamageEstimator.CalculateMinionPace(_cast.Profile);
         Play(Strike, true);
-        _toolkit.StrikeWithin(target.Center, reach, _cast, SpellToolkit.CreatePower(_cast));
+        var struckEnemies = _toolkit.StrikeWithin(target.Center, reach, _cast, SpellToolkit.CreatePower(_cast));
+        _impactEffects.AffectStruck(struckEnemies, _cast);
     }
 
     private void MoveToward(Vector2 destination, float seconds)

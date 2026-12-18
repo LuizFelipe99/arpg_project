@@ -37,6 +37,7 @@ public partial class LootSpawner : Node2D
 
     public event Action? ItemCollected;
     public event Action<int>? SharedItemClaimed;
+    public event Action<ItemInstance, bool>? ItemDropped;
 
     public void Initialize(
         GameCatalog catalog,
@@ -115,6 +116,27 @@ public partial class LootSpawner : Node2D
         DropGem(position, LootQuality.Boss);
         DropUnique(boss, position);
         GrantFragments(boss);
+    }
+
+    public void DropTreasure(Vector2 position, TreasureDrop treasure)
+    {
+        for (var itemIndex = 0; itemIndex < treasure.ItemCount; itemIndex++)
+        {
+            var offset = Vector2.FromAngle(Mathf.Tau * itemIndex / treasure.ItemCount) * BossRewardDistance;
+            var item = _lootGenerator.Generate(
+                treasure.Level, treasure.Quality, treasure.Difficulty.RarityBonus, _currentSpecialty);
+            Callable.From(() => SpawnItem(item, position + offset)).CallDeferred();
+        }
+
+        for (var essenceRoll = 0; essenceRoll < treasure.EssenceRolls; essenceRoll++)
+        {
+            DropEssences(position, treasure.Quality);
+        }
+
+        DropGem(position, treasure.Quality);
+        var gold = _catalog.Economy.CalculateGold(treasure.Level, treasure.GoldMultiplier, _random);
+        var goldPosition = position + CalculateScatter();
+        Callable.From(() => SpawnGold(gold, goldPosition)).CallDeferred();
     }
 
     private void DropUnique(Boss boss, Vector2 position)
@@ -213,7 +235,8 @@ public partial class LootSpawner : Node2D
 
     private void SpawnItem(ItemInstance item, Vector2 position)
     {
-        CreateItemDrop(item, position);
+        var lootDrop = CreateItemDrop(item, position);
+        ItemDropped?.Invoke(item, lootDrop.IsRevealed);
     }
 
     private LootDrop CreateItemDrop(ItemInstance item, Vector2 position)

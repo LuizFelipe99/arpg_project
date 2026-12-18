@@ -20,6 +20,8 @@ public sealed class ItemDescriber(GameCatalog catalog)
         var statLines = measuredStats.Select(measured => StatLineDescriber.Describe(measured, showsRanges));
         return $"[font_size=16][color=#{rarity.ColorHex}]{definition.Name}[/color][/font_size]\n"
             + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n"
+            + DescribeRarity(rarity)
+            + DescribeFocus(definition)
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
             + DescribeUniqueEffect(definition)
@@ -79,6 +81,18 @@ public sealed class ItemDescriber(GameCatalog catalog)
     {
         var colorHex = roll.Value > 0f ? GainColorHex : LossColorHex;
         return $"[color=#{colorHex}]{StatFormatter.Describe(roll)}[/color]";
+    }
+
+    private static string DescribeRarity(RarityDefinition rarity)
+    {
+        return rarity.Description is null
+            ? string.Empty
+            : $"[color=#{rarity.ColorHex}]{rarity.Description}[/color]\n";
+    }
+
+    private static string DescribeFocus(ItemDefinition definition)
+    {
+        return definition.Focus is null ? string.Empty : $"[color=#{MutedColorHex}]{definition.Focus}[/color]\n";
     }
 
     private string DescribeClass(ItemDefinition definition)

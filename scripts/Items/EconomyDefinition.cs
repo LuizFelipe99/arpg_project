@@ -16,8 +16,13 @@ public sealed record EconomyDefinition(
 
     public long CalculateGold(Enemy enemy, Random random)
     {
+        return CalculateGold(enemy.Level, GetMultiplier(enemy), random);
+    }
+
+    public long CalculateGold(int level, float multiplier, Random random)
+    {
         var variation = 1f + (random.NextSingle() * 2f - 1f) * GoldVariation;
-        return RoundPrice(GoldPerDrop * CalculateGrowth(enemy.Level) * GetMultiplier(enemy) * variation);
+        return RoundPrice(GoldPerDrop * CalculateGrowth(level) * multiplier * variation);
     }
 
     public bool IsDroppingGold(Enemy enemy, Random random)

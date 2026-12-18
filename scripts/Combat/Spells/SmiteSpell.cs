@@ -4,33 +4,45 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class SmiteSpell(SpellToolkit toolkit) : ISpell
+public sealed class SmiteSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float EchoInterval = 0.5f;
     private const float JudgementInterval = 0.12f;
-
     private static readonly Vector2 SkyOffset = new(40f, -320f);
 
     public void Cast(SkillCast cast)
     {
-        var profile = cast.Profile;
-        if (profile.Transformation == SkillTransformation.SingleTarget)
+        Unleash(cast, SpellToolkit.CreatePower(cast));
+        if (!cast.Profile.Has(SkillTransformation.Echo))
         {
-            Judge(cast);
             return;
         }
 
-        StrikeAround(cast, SpellToolkit.CreatePower(cast));
-        if (profile.Transformation == SkillTransformation.Echo)
+        var echoCast = cast.FocusOn(SkillTransformation.Echo);
+        toolkit.Repeat(
+            echoCast.Profile.TransformationCount,
+            EchoInterval,
+            () => Unleash(cast, SpellToolkit.CreateSecondaryPower(echoCast)));
+    }
+
+    private void Unleash(SkillCast cast, HitPower power)
+    {
+        if (cast.Profile.Has(SkillTransformation.SingleTarget))
         {
-            toolkit.Repeat(
-                profile.TransformationCount,
-                EchoInterval,
-                () => StrikeAround(cast, SpellToolkit.CreateSecondaryPower(cast)));
+            Judge(cast, power);
+            return;
+        }
+
+        var targets = toolkit.FindNearest(cast.Caster.GlobalPosition, cast.Profile.Radius)
+            .Take(cast.Profile.Count)
+            .ToList();
+        foreach (var enemy in targets)
+        {
+            StrikeAndChain(enemy, cast, power);
         }
     }
 
-    private void Judge(SkillCast cast)
+    private void Judge(SkillCast cast, HitPower power)
     {
         var strongestEnemy = toolkit.Horde.FindWithin(cast.Caster.GlobalPosition, cast.Profile.Radius)
             .MaxBy(enemy => enemy.MaximumHealth);
@@ -39,42 +51,48 @@ public sealed class SmiteSpell(SpellToolkit toolkit) : ISpell
             return;
         }
 
-        StrikeFromSky(strongestEnemy, cast, SpellToolkit.CreatePower(cast));
+        StrikeAndChain(strongestEnemy, cast, power);
+        var judgementCast = cast.FocusOn(SkillTransformation.SingleTarget);
         toolkit.Repeat(
-            cast.Profile.TransformationCount,
+            judgementCast.Profile.TransformationCount,
             JudgementInterval,
-            () => StrikeFromSky(strongestEnemy, cast, SpellToolkit.CreateSecondaryPower(cast)));
+            () => StrikeFromSky(strongestEnemy, cast, SpellToolkit.CreateSecondaryPower(judgementCast)));
     }
 
-    private void StrikeAround(SkillCast cast, HitPower power)
+    private void StrikeAndChain(Enemy enemy, SkillCast cast, HitPower power)
     {
-        var targets = toolkit.FindNearest(cast.Caster.GlobalPosition, cast.Profile.Radius)
-            .Take(cast.Profile.Count)
-            .ToList();
-        foreach (var enemy in targets)
+        if (!StrikeFromSky(enemy, cast, power))
         {
-            StrikeFromSky(enemy, cast, power);
-            if (cast.Profile.Transformation == SkillTransformation.ChainingTargets)
-            {
-                toolkit.DamageDealer.ChainFrom(
-                    enemy,
-                    cast.Caster,
-                    new ChainPath(cast.Profile.TransformationCount),
-                    SpellToolkit.CreateSecondaryPower(cast));
-            }
+            return;
         }
+
+        impactEffects.Erupt(enemy.Center, cast);
+        if (!cast.Profile.Has(SkillTransformation.ChainingTargets))
+        {
+            return;
+        }
+
+        var chainCast = cast.FocusOn(SkillTransformation.ChainingTargets);
+        var chainedEnemies = toolkit.DamageDealer.ChainFrom(
+            enemy,
+            cast.Caster,
+            new ChainPath(chainCast.Profile.TransformationCount),
+            SpellToolkit.CreateSecondaryPower(chainCast));
+        impactEffects.AffectStruck(chainedEnemies.Where(chained => chained != enemy).ToList(), cast);
     }
 
-    private void StrikeFromSky(Enemy enemy, SkillCast cast, HitPower power)
+    private bool StrikeFromSky(Enemy enemy, SkillCast cast, HitPower power)
     {
         if (!GodotObject.IsInstanceValid(enemy) || !enemy.IsAlive)
         {
-            return;
+            return false;
         }
 
         var palette = SpellToolkit.GetPalette(cast);
         toolkit.Effects.ShowBolt(enemy.Center + SkyOffset, enemy.Center, palette);
         toolkit.Effects.EmitBurst(enemy.Center, palette.Main, 8, 260f);
         toolkit.DamageDealer.Strike(enemy, cast.Caster, Vector2.Down, power);
+        impactEffects.AffectStruck(enemy, cast);
+        return true;
     }
 }

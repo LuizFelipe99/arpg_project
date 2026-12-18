@@ -3,12 +3,10 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
+public sealed class AreaSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float HuntingRange = 460f;
     private const float SeekingRange = 420f;
-    private const float PullRangeRatio = 1.5f;
-    private const float PullSpeed = 520f;
 
     private static readonly Vector2 AuraOffset = new(0f, -14f);
     private static readonly Vector2 CompanionOffset = new(0f, -90f);
@@ -30,7 +28,7 @@ public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
         area.Pulsed += position => Pulse(position, cast);
         area.Finished += position => Finish(position, cast);
         Place(area, cast);
-        if (profile.Transformation == SkillTransformation.Ward)
+        if (profile.Has(SkillTransformation.Ward))
         {
             cast.Caster.Ward(profile.WardFraction, profile.Duration);
         }
@@ -38,7 +36,7 @@ public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
 
     private void Place(SpellArea area, SkillCast cast)
     {
-        if (cast.Profile.Transformation == SkillTransformation.Companion)
+        if (cast.Profile.Has(SkillTransformation.Companion))
         {
             area.Follow(cast.Caster, CompanionOffset);
             toolkit.AddArea(area);
@@ -58,7 +56,7 @@ public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
                 break;
         }
 
-        if (cast.Profile.Transformation == SkillTransformation.Seeking)
+        if (cast.Profile.Has(SkillTransformation.Seeking))
         {
             area.Seek(position => toolkit.FindNearest(position, SeekingRange).FirstOrDefault()?.Center);
         }
@@ -76,31 +74,12 @@ public sealed class AreaSpell(SpellToolkit toolkit) : ISpell
             }
         }
 
-        toolkit.StrikeWithin(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
-        switch (cast.Profile.Transformation)
+        var struckEnemies = toolkit.StrikeWithin(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        impactEffects.AffectStruck(struckEnemies, cast);
+        impactEffects.Erupt(position, cast);
+        if (cast.Profile.Has(SkillTransformation.HuntingSparks))
         {
-            case SkillTransformation.Slowing:
-                toolkit.SlowWithin(position, cast);
-                return;
-            case SkillTransformation.Pulling:
-                PullToward(position, cast);
-                return;
-            case SkillTransformation.HuntingSparks:
-                SendSparks(position, cast);
-                return;
-        }
-    }
-
-    private void PullToward(Vector2 position, SkillCast cast)
-    {
-        if (cast.Caster.IsEcho)
-        {
-            return;
-        }
-
-        foreach (var enemy in toolkit.Horde.FindWithin(position, cast.Profile.Radius * PullRangeRatio))
-        {
-            enemy.Drag(position, PullSpeed * cast.Profile.TransformationPower);
+            SendSparks(position, cast.FocusOn(SkillTransformation.HuntingSparks));
         }
     }
 

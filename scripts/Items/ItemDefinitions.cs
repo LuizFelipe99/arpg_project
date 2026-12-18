@@ -79,7 +79,8 @@ public sealed record ItemDefinition(
     Element? Element,
     bool IsTwoHanded,
     string? ClassId,
-    UniqueDefinition? Unique = null)
+    UniqueDefinition? Unique = null,
+    string? Focus = null)
 {
     public bool IsUnique => Unique is not null;
 
@@ -98,7 +99,9 @@ public sealed record RarityDefinition(
     bool IsSoldInBulk,
     bool IsAlwaysShownOnGround = false,
     int MaximumSockets = 0,
-    bool IsUnique = false);
+    bool IsUnique = false,
+    float MinimumRoll = 0f,
+    string? Description = null);
 
 public sealed record AffixDefinition(
     StatRange Range,

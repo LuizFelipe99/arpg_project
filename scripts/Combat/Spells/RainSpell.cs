@@ -3,7 +3,8 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class RainSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes) : ISpell
+public sealed class RainSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes, ImpactEffects impactEffects)
+    : ISpell
 {
     private const float SpreadRatio = 2.4f;
 
@@ -27,25 +28,24 @@ public sealed class RainSpell(SpellToolkit toolkit, SecondaryStrikes secondarySt
 
     private static Vector2 FindCenter(SkillCast cast, Vector2 aimPosition)
     {
-        return cast.Profile.Transformation == SkillTransformation.AroundCaster
+        return cast.Profile.Has(SkillTransformation.AroundCaster)
             ? cast.Caster.GlobalPosition
             : aimPosition;
     }
 
     private void Land(Vector2 position, SkillCast cast)
     {
-        toolkit.Explode(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
-        switch (cast.Profile.Transformation)
+        var struckEnemies = toolkit.Explode(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        impactEffects.AffectStruck(struckEnemies, cast);
+        impactEffects.Erupt(position, cast);
+        if (cast.Profile.Has(SkillTransformation.BouncingImpact))
         {
-            case SkillTransformation.BouncingImpact:
-                secondaryStrikes.Bounce(position, cast);
-                return;
-            case SkillTransformation.ScorchedGround:
-                secondaryStrikes.LeaveGround(position, cast);
-                return;
-            case SkillTransformation.Split:
-                secondaryStrikes.SendFragments(position, cast);
-                return;
+            secondaryStrikes.Bounce(position, cast.FocusOn(SkillTransformation.BouncingImpact));
+        }
+
+        if (cast.Profile.Has(SkillTransformation.Split))
+        {
+            secondaryStrikes.SendFragments(position, cast.FocusOn(SkillTransformation.Split));
         }
     }
 

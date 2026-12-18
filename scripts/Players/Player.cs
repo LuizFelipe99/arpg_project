@@ -59,6 +59,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public event Action<Player>? Damaged;
     public event Action<Player>? Died;
     public event Action<string>? MessageRaised;
+    public event Action? PotionDrunk;
     public event Action<Player>? PortalRequested;
 
     public Character Character { get; private set; } = null!;
@@ -447,6 +448,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
+        PotionDrunk?.Invoke();
         MessageRaised?.Invoke(potion.Name);
     }
 
@@ -478,6 +480,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var restoredAmount = Character.GetPotionRestoration(potion, maximumResource);
         restore(restoredAmount);
         PotionCooldowns[type].Start(potion.Cooldown);
+        PotionDrunk?.Invoke();
         MessageRaised?.Invoke($"+{restoredAmount:0}");
     }
 

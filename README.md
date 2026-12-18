@@ -2,6 +2,10 @@
 
 Protótipo de ARPG 2D em Godot 4.7.2 (.NET) com C#.
 
+## História
+
+A lore do jogo (mundo, atos, chefes, classes e raridades) fica em `docs/LORE.md`.
+
 ## Requisitos
 
 - Godot 4.7.2, versão **.NET**
@@ -64,13 +68,28 @@ O ato 4 parte do Bastião das Brasas e tem três mapas de fogo: Campos de Cinza 
 
 ### Itens únicos de chefe
 
-Cada chefe tem 2 itens **Únicos** (cor verde-água), um para cada classe, em `data/uniques.json`: cada um usa um item base de `items.json` e tem um efeito que muda uma habilidade (aplica um caminho de aprimoramento e um bônus, como a Bola de Fogo do Cajado de Ignaroth deixando o chão em chamas). O efeito aparece em destaque na descrição e entra no dano, na descrição da magia e no DPS, porque passa por `CharacterSkills.CreateProfile`; se o jogador tiver outro caminho ativo naquela magia, o do único vale. O Único não é o maior em números (esse papel continua do Profano), não é forjado nem usado para forjar, não aparece na mercadora nem no Vender tudo, e cai com o nível do chefe, então vem mais forte no Pesadelo e no Inferno.
+Cada chefe tem 2 itens **Únicos** (cor verde-água), um para cada classe, em `data/uniques.json`: cada um usa um item base de `items.json` e tem um efeito que muda uma habilidade (aplica um caminho de aprimoramento e um bônus, como a Bola de Fogo do Cajado de Ignaroth deixando o chão em chamas). O efeito aparece em destaque na descrição e entra no dano, na descrição da magia e no DPS, porque passa por `CharacterSkills.CreateProfile`; o caminho do Único se soma aos caminhos ativos da magia, mesmo que ela já tenha dois, e se for o mesmo caminho os valores somam. O Único não é o maior em números (esse papel continua do Profano), não é forjado nem usado para forjar, não aparece na mercadora nem no Vender tudo, e cai com o nível do chefe, então vem mais forte no Pesadelo e no Inferno.
 
 Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada vitória também dá fragmentos daquele chefe (1 no Normal, 2 no Pesadelo e 3 no Inferno), guardados no personagem; com 8, a mercadora troca por um único daquele chefe que sirva na sua classe. O mapa do mundo lista os únicos de cada chefe, com "???" nos que você ainda não encontrou.
 
 Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento que caem 3 vezes mais (por exemplo, anéis e amuletos na Cripta, armas no Rio de Lava). Os outros tipos continuam caindo, com chance menor. O mapa do mundo mostra a especialidade ao passar o mouse sobre o mapa. Fica em `specialty` de `data/zones.json`; mapa novo só precisa da linha.
 
 Os mapas de caça são abertos: clareiras largas, de bordas irregulares, ligadas por trilhas largas e curvas, com algumas moitas ou rochas no meio. A entrada e a saída ficam nas duas clareiras mais distantes entre si pelo caminho a pé, e o waypoint fica perto da entrada. Os grupos de monstros ficam longe da entrada. A geração fica em `OpenFieldLayoutGenerator`. Para um mapa com cara de masmorra, com salas e corredores estreitos, basta colocar `"layout": "Dungeon"` no mapa em `data/zones.json`; ele passa a usar o `HuntLayoutGenerator` antigo. Cidades e covis de chefe não mudam.
+
+### Mecânicas de mapa
+
+Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que ela é e onde está. Antes disso ela não aparece. Depois, ela aparece em todas as visitas a um mapa fixo do ato seguinte, uma vez por visita, num grupo de monstros sorteado na metade do mapa mais longe da entrada e do waypoint, para que sair e entrar não valha mais do que jogar o mapa. O mapa-múndi marca o mapa com um losango da cor da mecânica, e o texto do mapa diz o nome dela. O minimapa mostra a mecânica quando o jogador chega perto. Nenhuma bloqueia o caminho.
+
+| Ato | Mecânica | Onde | Como funciona |
+|---|---|---|---|
+| 1 | Baú guardado | Mapa 2 do ato 2 | Abrir (F ou clique) chama 3 ondas de monstros do mapa, que nascem todas do mesmo lado do baú. Vencer a última solta 4 itens de qualidade de elite, ouro, essências e talvez uma gema |
+| 2 | Altar | Mapa 2 do ato 3 | Mostra um bônus e um risco sorteados entre os de `altar.offers`. Aceitar (F ou clique) dá os dois por 60 segundos, como uma poção de efeito: um anel azul e um vermelho em volta do herói. Voltar para a cidade encerra os dois |
+| 3 | Mini-chefe | Mapa 2 do ato 4 | O monstro mais forte do mapa, como elite, com 6 vezes a vida e 1,5 vez o dano. A cada 4 segundos acordado, marca no chão um círculo em volta de si e bate 1,2 segundo depois. Derrotado, solta 3 itens de qualidade de chefe, ouro, essências e talvez uma gema, além do drop normal de elite |
+| 4 | Monstro do tesouro | Mapa 2 do ato 1, a partir do Pesadelo | O monstro mais rápido do mapa, com 4 vezes a vida, que não ataca e foge do jogador. Ao acordar, tem 20 segundos: o tempo aparece embaixo dele. Derrotado a tempo, solta 3 itens de qualidade de elite, muito ouro, essências e talvez uma gema. Se o tempo acabar, ele some |
+
+A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O baú, o altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
+
+No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, mas o baú e o tesouro final ainda existem só no jogo de quem abriu a sala.
 
 ### Resistências e elites
 
@@ -112,6 +131,10 @@ As essências caem de elites e chefes e são salvas no personagem. Essências e 
 Qualquer personagem encontra itens de todas as classes, mas só equipa os da própria classe. Raridades: Comum, Mágico, Raro, Lendário e Profano.
 
 O personagem tem 9 espaços de equipamento: arma, escudo, capacete, armadura, cinto, calça, botas, anel e amuleto. O cinto serve para todas as classes e tem três modelos: Faixa de Tecido (mana), Cinto de Couro (vida) e Cinturão de Ferro (armadura). Além de vida, mana, armadura, regeneração, Vitalidade e Energia, ele é o único item que sorteia bônus de poção: mais cura das poções de vida, mais mana das poções de mana e +2 poções de vida ou de mana carregadas. O stat de cada poção fica em `restorationStat` e `capacityStat` de `data/potions.json`. Tirar ou trocar um cinto que aumenta o limite não apaga as poções que sobraram: só impede pegar ou comprar mais até ficar abaixo do novo limite. Saves antigos abrem com o espaço de cinto vazio.
+
+Elmo, armadura, calça, botas e escudo têm três modelos, de pesos diferentes. Cada peso tem um foco no atributo base: o leve dá mana ou velocidade, o médio é o item de antes e o pesado dá vida ou armadura. Anel e amuleto também têm três modelos, cada um com um foco: Anel de Osso (crítico), Anel de Safira (mana), Anel de Rubi (vida), Amuleto Lunar (mana), Amuleto de Âmbar (dano crítico) e Amuleto do Lobo (regeneração de vida). O foco aparece embaixo da raridade na descrição e fica em `focus` de `data/items.json`. Os modelos novos caem, aparecem na mercadora e entram na forja como os outros do mesmo tipo. Os itens que já existiam continuam com o mesmo id e os mesmos valores, então os saves não mudam. Os ícones dos modelos novos ainda repetem os do modelo médio.
+
+O Profano é o item de maiores números: além de 5 bônus, cada valor sai entre 85% e 100% da faixa (`minimumRoll` em `data/rarities.json`), no drop, na mercadora, na forja e nas essências, porque todos passam por `LootGenerator.RollStat`. O Lendário sorteia em toda a faixa. A diferença aparece embaixo da raridade, pelo `description` de cada raridade.
 
 As poções de efeito dão um bônus por alguns segundos: Vento (+25% de velocidade de movimento), Fúria (+20% de velocidade de ataque), Foco (+20% de velocidade de conjuração) e Poder (+20% de dano). Elas não são compradas por unidade: cada uma guarda até 60 cargas e cada uso gasta 30. Cada abate dá 1 carga a todas as poções de efeito equipadas, elites dão 5, e cada 10% da vida de um chefe dá 5. Em grupo, os abates de qualquer jogador no mapa também contam, e a fonte da cidade enche tudo. Usar a mesma poção com o efeito ativo só renova o tempo; poções diferentes ficam ativas juntas. O efeito entra nos atributos e no DPS mostrado, e acaba ao morrer ou entrar na cidade, com um anel suave na cor da poção em volta do herói. São 4 espaços de poção, em Q, E, R e G, mostrados no inventário (I) embaixo do boneco, com a tecla, o ícone e a quantidade (vida e mana) ou os usos (efeito). Clicar num espaço abre a lista para escolher o que vai nele: vida, mana, uma poção de efeito que ele tenha ou Vazio. A poção de efeito só faz efeito quando é usada pela tecla, não por estar no espaço; a dica mostra o efeito, as cargas e o tempo que falta quando ela está ativa. A barra fica em `PotionSlotBar`. Cada poção fica em um só espaço, e escolher uma que já está em outro troca as duas de lugar. Trocar de espaço não enche as cargas. As poções de efeito são compradas uma vez na mercadora, pelo `price` da tabela, e ficam do personagem para sempre. Todo personagem começa com vida em Q, mana em E, Poder em R e a poção de velocidade da classe em G (Fúria no Viking, Foco no Arcanista), e saves antigos abrem assim, sem cargas. Os valores ficam em `data/effect_potions.json`, e os ícones são recolorações da nossa poção de vida.
 
@@ -189,7 +212,7 @@ A janela do personagem (C ou K) mostra tudo junto. À esquerda ficam os atributo
 
 Cada personagem tem 3 **builds** salvas, nos botões 1, 2 e 3 em cima das árvores. Uma build guarda pontos de magia, aprimoramentos, atributos e atalhos da barra; o que muda na build ativa é salvo nela sozinho. A troca só funciona na cidade. O campo ao lado renomeia a build ativa (Enter), e **Copiar para** copia a build ativa para outro espaço. Os pontos ganhos ao subir de nível valem para todas, e redistribuir afeta só a ativa. Saves antigos abrem com a build atual no espaço 1 (`Builds` e `ActiveBuildIndex` no save do personagem; não vão pela rede).
 
-`data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: três caminhos por magia (o Manto Ígneo tem quatro), um ativo por vez, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
+`data/skill_trees.json` define as árvores de cada classe: posição, nível exigido e magia anterior. `data/skills.json` traz as magias ativas, `data/passives.json` as passivas e `data/augments.json` os aprimoramentos: quatro caminhos por magia, cada um com uma `SkillTransformation` que muda o comportamento. Cada nível dá 2 pontos de magia e 1 de aprimoramento. Uma magia vai até o nível 20, limitada a 5 + nível do personagem / 3 (`SkillBook`).
 
 Cada magia tem `pace` em `skills.json`: `Quick` (Rápida) ou `Powerful` (Poderosa). Nas Rápidas, a velocidade da classe encurta a recarga: `recarga / (1 + velocidade)`, com bônus de até 100%, então a recarga cai no máximo pela metade. As Poderosas não aceleram com a velocidade. A conta fica em `SkillProfile` e vale para a recarga real, a barra de ações e o DPS das dicas. Conjurar mais rápido também gasta mana mais rápido. A **Redução de recarga** dos itens encurta só a recarga das Poderosas: `recarga × (1 − redução)`, com limite de 40% somando todos os itens (`maximumCooldownReduction` em `data/stat_limits.json`). Ela aparece a partir de Raro em elmo, amuleto, anel e arma, com 3% a 8% por item (`minimumRarityId` em `data/affixes.json`). Magias com duração nunca ficam ativas o tempo todo: a recarga reduzida não fica menor que a duração + 2 s (`minimumDowntimeSeconds`). Esquiva, poções e portal não mudam. A janela do personagem mostra o total na aba Ofensivo e avisa quando chega ao limite.
 
@@ -199,7 +222,9 @@ Uma passiva pode ter `maximumRank` menor que 20. Cada efeito de passiva soma `ba
 
 A Combustão exige nível 30 e tem 4 níveis: 5% de chance de explodir por nível, até o teto de 40%, sempre com 100% do dano do jogador. O teto vale para os níveis que vierem de bônus de item. A explosão não gera outra explosão em cadeia, e o DPS das dicas não conta com ela.
 
-O Manto Ígneo tem um quarto caminho, **Manto Perpétuo** (`Perpetual`): usar liga a aura e usar de novo desliga, e segurar a tecla não fica ligando e desligando. Ligada, ela não tem duração nem recarga, gasta mana por segundo (`sustainManaPerSecond` em `skills.json`, 4/s, reduzido pelos aprimoramentos de mana) e cada pulso causa 60% do normal (`sustainDamageRatio`). Por dentro, o jogador renova a aura a cada 4 pulsos (2 s) e paga a mana desse trecho, então os amigos no co-op veem a aura pelo mesmo caminho das outras magias. Sem mana, ela desliga com aviso; desliga também ao morrer e ao trocar de área. Desligar espera o trecho atual acabar antes de poder ligar de novo, para nunca acumular duas auras. A barra de ações mostra **ON** enquanto ela está ligada. A árvore de aprimoramentos aceita magias com quatro caminhos.
+O Manto Ígneo tem o caminho **Manto Perpétuo** (`Perpetual`): usar liga a aura e usar de novo desliga, e segurar a tecla não fica ligando e desligando. Ligada, ela não tem duração nem recarga, gasta mana por segundo (`sustainManaPerSecond` em `skills.json`, 4/s, reduzido pelos aprimoramentos de mana) e cada pulso causa 60% do normal (`sustainDamageRatio`). Por dentro, o jogador renova a aura a cada 4 pulsos (2 s) e paga a mana desse trecho, então os amigos no co-op veem a aura pelo mesmo caminho das outras magias. Sem mana, ela desliga com aviso; desliga também ao morrer e ao trocar de área. Desligar espera o trecho atual acabar antes de poder ligar de novo, para nunca acumular duas auras. A barra de ações mostra **ON** enquanto ela está ligada.
+
+**Caminhos combinados.** Cada magia aceita até 2 caminhos ativos (`TransformationRules.MaximumActivePaths`), e os dois funcionam juntos: por exemplo, a Bola de Fogo com Fogo Ricochete e Rastro Infernal explode, salta para outros inimigos e deixa o chão em chamas. Com 2 caminhos ativos, os outros ficam travados até usar **Redistribuir esta magia**, e a janela mostra `Caminhos: 1/2`. Alguns pares não se combinam e ficam travados um pelo outro: Estocada e Giro, Bifurcação e Concentrado, Companheiro e Caçador, e Manto Perpétuo e Supernova. A contagem e a força de cada caminho (`TransformationCount` e `TransformationPower`) contam só os pontos do próprio ramo (`AugmentBook.FindActiveTransformations`), e o perfil da magia guarda a lista em `SkillProfile.Transformations`. Os caminhos de efeito valem para qualquer tipo de magia e ficam em `ImpactEffects`: no ponto do impacto, **Fragmentos** (`Cluster`), **Chão em chamas** (`ScorchedGround`), **Projéteis em roda** (`RadialShards`) e **Atração** (`Pulling`); em cada inimigo atingido, **Estouro** (`BurstingTargets`), **Lentidão** (`Slowing`), **Atordoamento** (`Stunning`) e **Maldição** (`Cursing`, o inimigo recebe mais dano). Projéteis perfurantes aplicam os efeitos do impacto e o Ricochete ou os Estilhaços só no primeiro inimigo, e continuam atravessando. **Leque** (`Barrage`) dispara mais projéteis, cada um mais fraco. Saves antigos abrem normalmente: os pontos em aprimoramentos que mudaram de nome voltam para o jogador.
 
 `data/augment_tiers.json` define em que nível do personagem cada ponto de aprimoramento libera, pela posição do nó: 5, 10 e 15 no primeiro, 20 no caminho, 30, 60 e 90 nas pontas. A regra vale para toda magia, inclusive as novas.
 
@@ -217,11 +242,37 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
 
+## Sons e música
+
+O áudio fica em `assets/audio`: efeitos em `effects/` e músicas em `music/`. A tabela `data/audio.json` liga cada som aos arquivos e define volume (dB), vozes ao mesmo tempo (`maximumVoices`), intervalo mínimo entre dois toques (`minimumIntervalSeconds`) e variação de tom (`randomPitch`). Cada som pode ter várias variações, sorteadas sem repetir a anterior.
+
+| Som | Quando toca |
+|---|---|
+| `attack_swing`, `attack_bow`, `attack_magic` | Ataque básico: corpo a corpo, arco ou orbe |
+| `hit`, `hit_critical` | Acerto em monstro (dano por tempo não toca) |
+| `enemy_death`, `player_hurt` | Monstro morre, herói leva dano |
+| `spell_<elemento>` | Magia, pelo elemento dela (arcano, fogo, gelo, raio, morte, veneno e físico). Magias que ficam ligadas não tocam a cada renovação |
+| `drop_item`, `drop_legendary`, `drop_unique`, `drop_profane` | Item cai no chão. Raridade sem som próprio usa `drop_item`. Itens escondidos pelo filtro de loot não tocam |
+| `potion`, `level_up` | Poção bebida, nível ganho |
+
+A música troca pelo tipo de zona (`town`, `hunt` e `boss`), com transição suave de 2 segundos, e repete sem emenda.
+
+Há três canais de volume, cada um com o seu controle em Configurações: geral, música e efeitos (`AudioChannel`). Os barramentos `Music` e `Effects` são criados em `AudioBuses` ao abrir o jogo, sem mexer no `project.godot`. O de efeitos tem compressor e limitador, e o geral tem limitador, para muitos acertos juntos não estourarem. O limite de vozes e o intervalo mínimo de cada som ajudam no mesmo sentido. Saves de configuração antigos abrem com música em 60% e efeitos em 80%.
+
+O código fica em `scripts/Audio`. Os sons são gerados por código com `tools/audio/generate_audio.py` (Python 3 com numpy e scipy, e ffmpeg com libvorbis). Para mudar um som, edite `tools/audio/effects.py` ou `tools/audio/music.py` e gere de novo:
+
+```powershell
+python tools/audio/generate_audio.py
+python tools/audio/generate_audio.py hit town
+```
+
+O segundo comando gera só os sons e músicas com esses nomes.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
 |---|---|
-| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências e chefes |
+| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências, chefes e sons |
 | `scenes/` | Cenas do Godot |
 | `scripts/Core` | Orquestração, catálogo, viagem entre zonas e autosave |
 | `scripts/World` | Geração de mapas, cidade, waypoint, portal e navegação |
@@ -233,6 +284,8 @@ Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `sc
 | `scripts/Online` | Sala, jogadores juntos na cidade e nos mapas, e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
 | `scripts/Interface` | HUD, barra de ações e janelas |
+| `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
+| `tools/audio` | Gerador dos sons e das músicas |
 
 ## Save
 
@@ -261,3 +314,5 @@ Cenário do ato 2: também adaptado do Pixel Crawler - Free Pack, recolorido par
 Moldura da vida e da mana: arte própria do projeto, desenhada por código no jogo (`PlayerFrameArt`), inspirada só no estilo de ARPGs como Hero Siege.
 
 Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel, amuleto e os três cintos nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.
+
+Sons e músicas: áudio próprio do projeto, gerado por código em `tools/audio` (sem amostras de terceiros).

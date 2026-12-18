@@ -11,7 +11,10 @@ public readonly record struct SkillCast(
     SkillProfile Profile,
     Vector2 Origin,
     Vector2 Direction,
-    Vector2 AimPosition);
+    Vector2 AimPosition)
+{
+    public SkillCast FocusOn(SkillTransformation kind) => this with { Profile = Profile.FocusOn(kind) };
+}
 
 public readonly record struct DamageHit(
     float Amount,

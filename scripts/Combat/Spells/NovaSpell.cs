@@ -3,7 +3,7 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class NovaSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes) : ISpell
+public sealed class NovaSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float EchoInterval = 0.55f;
     private const float LandingWardSeconds = 3f;
@@ -11,23 +11,33 @@ public sealed class NovaSpell(SpellToolkit toolkit, SecondaryStrikes secondarySt
     public void Cast(SkillCast cast)
     {
         var profile = cast.Profile;
-        var center = profile.Transformation == SkillTransformation.Targeted
+        var center = profile.Has(SkillTransformation.Targeted)
             ? SpellToolkit.ClampAim(cast)
             : cast.Caster.GlobalPosition;
-        toolkit.Explode(center, profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        Release(center, cast, SpellToolkit.CreatePower(cast));
+        impactEffects.Erupt(center, cast);
         GrantWard(cast);
-        switch (profile.Transformation)
+        if (!profile.Has(SkillTransformation.Echo))
         {
-            case SkillTransformation.Slowing:
-                toolkit.SlowWithin(center, cast);
-                return;
-            case SkillTransformation.Echo:
-                toolkit.Repeat(profile.TransformationCount, EchoInterval, () => ReleaseEcho(cast));
-                return;
-            case SkillTransformation.RadialShards:
-                secondaryStrikes.LaunchShards(new ShardBurst(cast.Origin, cast.Direction, Mathf.Tau, null), cast);
-                return;
+            return;
         }
+
+        var echoCast = cast.FocusOn(SkillTransformation.Echo);
+        toolkit.Repeat(
+            echoCast.Profile.TransformationCount,
+            EchoInterval,
+            () => Release(FindEchoCenter(center, cast), cast, SpellToolkit.CreateSecondaryPower(echoCast)));
+    }
+
+    private static Vector2 FindEchoCenter(Vector2 center, SkillCast cast)
+    {
+        return cast.Profile.Has(SkillTransformation.Targeted) ? center : cast.Caster.GlobalPosition;
+    }
+
+    private void Release(Vector2 center, SkillCast cast, HitPower power)
+    {
+        var struckEnemies = toolkit.Explode(center, cast.Profile.Radius, cast, power);
+        impactEffects.AffectStruck(struckEnemies, cast);
     }
 
     private static void GrantWard(SkillCast cast)
@@ -38,11 +48,5 @@ public sealed class NovaSpell(SpellToolkit toolkit, SecondaryStrikes secondarySt
         }
 
         cast.Caster.Ward(cast.Profile.WardFraction, Math.Max(LandingWardSeconds, cast.Profile.Duration));
-    }
-
-    private void ReleaseEcho(SkillCast cast)
-    {
-        toolkit.Explode(
-            cast.Caster.GlobalPosition, cast.Profile.Radius, cast, SpellToolkit.CreateSecondaryPower(cast));
     }
 }

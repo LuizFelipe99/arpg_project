@@ -26,6 +26,8 @@ public partial class Zone : Node2D
     [Export] private PackedScene _townPortalScene = null!;
     [Export] private PackedScene _caveEntranceScene = null!;
 
+    private readonly List<MapMechanicSite> _mechanics = [];
+
     private Node2D _actors = null!;
     private Node2D _standingProps = null!;
     private Random _random = null!;
@@ -41,6 +43,7 @@ public partial class Zone : Node2D
     public Interactable? Workbench { get; private set; }
     public Interactable? Stash { get; private set; }
     public Interactable? MerchantStand { get; private set; }
+    public IReadOnlyList<MapMechanicSite> Mechanics => _mechanics;
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 
@@ -86,6 +89,13 @@ public partial class Zone : Node2D
         Exit = PlaceScene<Interactable>(exitScene, _standingProps, ZoneLayout.ToPosition(Layout.ExitCell!.Value));
         ReplaceTexture(Exit, destination.EntranceTexturePath);
         return Exit;
+    }
+
+    public void PlaceMechanic(MapMechanicSite site, Vector2I cell)
+    {
+        site.Position = ZoneLayout.ToPosition(cell);
+        _standingProps.AddChild(site);
+        _mechanics.Add(site);
     }
 
     public Portal OpenTownPortal(Vector2 position)

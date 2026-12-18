@@ -29,5 +29,8 @@ public enum SkillTransformation
     Perpetual,
     Horde,
     Swift,
-    Exploding
+    Exploding,
+    Stunning,
+    Cursing,
+    Barrage
 }
