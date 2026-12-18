@@ -4,12 +4,15 @@ namespace ArpgBase.World;
 
 public partial class Waypoint : Interactable
 {
-    private const float PlatformRadius = 46f;
-    private const int RuneCount = 6;
+    private const float PixelScale = 3f;
+    private const string DormantTexturePath = "res://assets/sprites/waypoint_dormant.png";
+    private const string ActiveTexturePath = "res://assets/sprites/waypoint_active.png";
 
-    private static readonly Color StoneColor = new(0.36f, 0.36f, 0.44f);
-    private static readonly Color DormantColor = new(0.5f, 0.5f, 0.56f);
+    private static readonly Vector2 PlatformCenter = new(17f, 9.5f);
     private static readonly Color ActiveColor = new(0.35f, 0.8f, 1f);
+
+    private readonly Texture2D _dormantTexture = GD.Load<Texture2D>(DormantTexturePath);
+    private readonly Texture2D _activeTexture = GD.Load<Texture2D>(ActiveTexturePath);
 
     private bool _isActive;
 
@@ -21,18 +24,8 @@ public partial class Waypoint : Interactable
 
     public override void _Draw()
     {
-        var runeColor = _isActive ? ActiveColor : DormantColor;
-        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.62f));
-        DrawCircle(new Vector2(0f, 10f), PlatformRadius, StoneColor.Darkened(0.45f));
-        DrawCircle(Vector2.Zero, PlatformRadius, StoneColor);
-        DrawArc(Vector2.Zero, PlatformRadius - 6f, 0f, Mathf.Tau, 40, runeColor, 3f);
-        DrawArc(Vector2.Zero, PlatformRadius * 0.45f, 0f, Mathf.Tau, 28, runeColor, 3f);
-        for (var runeIndex = 0; runeIndex < RuneCount; runeIndex++)
-        {
-            var direction = Vector2.FromAngle(Mathf.Tau * runeIndex / RuneCount + ElapsedSeconds * 0.3f);
-            DrawLine(direction * PlatformRadius * 0.5f, direction * PlatformRadius * 0.8f, runeColor, 4f);
-        }
-
+        DrawSetTransform(-PlatformCenter * PixelScale, 0f, Vector2.One * PixelScale);
+        DrawTexture(_isActive ? _activeTexture : _dormantTexture, Vector2.Zero);
         if (!_isActive)
         {
             return;
