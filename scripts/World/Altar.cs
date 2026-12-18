@@ -68,6 +68,6 @@ public partial class Altar : MapMechanicSite
     private EffectPotionDefinition CreateEffect(string id, AltarEffect effect, string colorHex)
     {
         return new EffectPotionDefinition(
-            id, _offer.Name, effect.Stat, effect.Bonus, _rules.DurationSeconds, 0L, colorHex, string.Empty);
+            id, _offer.Name, effect.Stat, effect.Bonus, _rules.DurationSeconds, 0L, colorHex, effect.IconPath);
     }
 }

@@ -44,7 +44,7 @@ public sealed record GuardedChestRules(
     string BrokenTexturePath,
     IReadOnlyList<StrongboxTier> Tiers);
 
-public sealed record AltarEffect(StatType Stat, float Bonus);
+public sealed record AltarEffect(StatType Stat, float Bonus, string IconPath);
 
 public sealed record AltarOffer(string Name, AltarEffect Boon, AltarEffect Bane);
 
