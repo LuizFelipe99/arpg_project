@@ -27,6 +27,7 @@ public partial class Zone : Node2D
     [Export] private PackedScene _caveEntranceScene = null!;
 
     private readonly List<MapMechanicSite> _mechanics = [];
+    private readonly List<Portal> _riftPortals = [];
 
     private Node2D _actors = null!;
     private Node2D _standingProps = null!;
@@ -44,6 +45,7 @@ public partial class Zone : Node2D
     public Interactable? Stash { get; private set; }
     public Interactable? MerchantStand { get; private set; }
     public IReadOnlyList<MapMechanicSite> Mechanics => _mechanics;
+    public IReadOnlyList<Portal> RiftPortals => _riftPortals;
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 
@@ -103,6 +105,7 @@ public partial class Zone : Node2D
     {
         var riftPortal = PlaceScene<Portal>(_portalScene, _standingProps, position);
         riftPortal.Paint(color);
+        _riftPortals.Add(riftPortal);
         return riftPortal;
     }
 
