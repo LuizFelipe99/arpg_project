@@ -71,7 +71,9 @@ public partial class Enemy : CharacterBody2D
     public float DeathBlastRadius => EliteTrait == EliteTrait.Explosive
         ? Math.Max(Definition.DeathBlastRadius, EliteTraits.ExplosiveBlastRadius)
         : Definition.DeathBlastRadius;
-    private float MoveSpeed => Definition.Speed * (EliteTrait == EliteTrait.Swift ? EliteTraits.SwiftSpeedMultiplier : 1f);
+    private float MoveSpeed => Definition.Speed
+        * (EliteTrait == EliteTrait.Swift ? EliteTraits.SwiftSpeedMultiplier : 1f)
+        * Difficulty.MonsterSpeedMultiplier;
     public bool IsAwake { get; set; }
     public float FleeSpeed { get; set; }
     public float Health { get; private set; }

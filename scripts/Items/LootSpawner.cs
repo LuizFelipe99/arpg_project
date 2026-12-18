@@ -101,7 +101,7 @@ public partial class LootSpawner : Node2D
         Callable.From(() => SpawnGold(gold, goldPosition)).CallDeferred();
     }
 
-    public void DropBossReward(Boss boss)
+    public void DropBossReward(Boss boss, float uniqueChanceBonus = 0f)
     {
         var position = boss.GlobalPosition;
         var itemCount = boss.Traits.RewardCount;
@@ -114,7 +114,7 @@ public partial class LootSpawner : Node2D
 
         DropEssences(position, LootQuality.Boss);
         DropGem(position, LootQuality.Boss);
-        DropUnique(boss, position);
+        DropUnique(boss, position, uniqueChanceBonus);
         GrantFragments(boss);
     }
 
@@ -139,10 +139,10 @@ public partial class LootSpawner : Node2D
         Callable.From(() => SpawnGold(gold, goldPosition)).CallDeferred();
     }
 
-    private void DropUnique(Boss boss, Vector2 position)
+    private void DropUnique(Boss boss, Vector2 position, float uniqueChanceBonus)
     {
         var bossUniques = _catalog.FindBossUniques(boss.Definition.Id);
-        if (bossUniques.Count == 0 || _random.NextSingle() >= _catalog.UniqueRules.DropChance)
+        if (bossUniques.Count == 0 || _random.NextSingle() >= _catalog.UniqueRules.DropChance + uniqueChanceBonus)
         {
             return;
         }
@@ -164,6 +164,11 @@ public partial class LootSpawner : Node2D
         }
 
         var difficultyIndex = _catalog.Difficulties.ToList().FindIndex(difficulty => difficulty.Id == boss.Difficulty.Id);
+        if (difficultyIndex < 0)
+        {
+            difficultyIndex = _catalog.Difficulties.Count - 1;
+        }
+
         var fragmentCount = _catalog.UniqueRules.CountFragments(difficultyIndex);
         var fragmentId = UniqueRules.CreateFragmentId(boss.Definition.Id);
         if (!_player.Character.BossFragments.TryAdd(fragmentId, fragmentCount))

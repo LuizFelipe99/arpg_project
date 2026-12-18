@@ -7,6 +7,7 @@ using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.Rifts;
 using ArpgBase.World;
 using Godot;
 
@@ -43,12 +44,15 @@ public partial class Game : Node2D
     private BossChargeTracker _bossChargeTracker = null!;
     private LootCompanion _companion = null!;
     private MapMechanicDirector _mapMechanics = null!;
+    private RiftPlanner _riftPlanner = null!;
+    private RiftDirector _rifts = null!;
 
     public override void _Ready()
     {
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
         GameSettings.Apply();
         _catalog = new GameCatalog();
+        _riftPlanner = new RiftPlanner(_catalog);
         var soundBoard = CreateSoundBoard();
         _combatDirector.Initialize(_catalog, _random, soundBoard);
         InitializePlayer();
@@ -77,12 +81,38 @@ public partial class Game : Node2D
         _horde.BossAnnounced += message => _hud.Announce(message, BossColor);
         _navigator.Initialize(_catalog, _player, _random);
         _groupTravel = new GroupTravel(
-            _catalog, _navigator, _room, _player, Travel, message => _hud.Announce(message, RewardColor));
+            _catalog,
+            _riftPlanner,
+            _navigator,
+            _room,
+            _player,
+            Travel,
+            message => _hud.Announce(message, RewardColor));
         _groupTravel.Initialize();
         _navigator.ZoneBuilt += ConnectZone;
         _navigator.ZoneEntered += HandleZoneEntered;
         new AudioCues(soundBoard, CreateMusicPlayer()).Connect(_player, _lootSpawner, _navigator);
+        InitializeRifts();
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
+    }
+
+    private void InitializeRifts()
+    {
+        _rifts = new RiftDirector(
+            _catalog,
+            _riftPlanner,
+            _navigator,
+            _horde,
+            _player,
+            _lootSpawner,
+            _mapMechanics,
+            _room,
+            _groupTravel,
+            _hud,
+            Travel,
+            _random);
+        _rifts.Initialize();
+        _hud.RiftRequested += _rifts.Begin;
     }
 
     private SoundBoard CreateSoundBoard()
@@ -118,6 +148,7 @@ public partial class Game : Node2D
             _wallet,
             _merchant,
             _room,
+            _riftPlanner,
             _autosave.SavePendingChanges);
     }
 
@@ -205,7 +236,7 @@ public partial class Game : Node2D
             _player.Character.PotionBelt.EndEffects();
         }
 
-        _hud.ShowZone(zone);
+        _hud.ShowZone(zone, _navigator.CurrentVisit);
         _lootSpawner.UseZone(zone.Definition);
         _groupTravel.HandleZoneEntered(zone);
         if (!zone.Definition.IsTown)
@@ -231,6 +262,11 @@ public partial class Game : Node2D
 
     private void ConnectZone(Zone zone)
     {
+        if (RiftZones.IsRift(zone.Definition))
+        {
+            return;
+        }
+
         ConnectWaypoint(zone);
         switch (zone.Definition.Kind)
         {
@@ -267,6 +303,7 @@ public partial class Game : Node2D
         town.Stash.PlayerLeft += _hud.CloseCounters;
         town.MerchantStand!.Interacted += _hud.OpenMerchant;
         town.MerchantStand.PlayerLeft += _hud.CloseCounters;
+        _rifts.PlaceEntrance(town);
         if (_navigator.SuspendedDefinition is not { } suspendedDefinition)
         {
             return;
@@ -306,6 +343,11 @@ public partial class Game : Node2D
 
     private void OpenTownPortal(Player player)
     {
+        if (_rifts.TryLeave())
+        {
+            return;
+        }
+
         if (_horde.Boss is { IsAwake: true })
         {
             player.RaiseMessage("O portal não abre durante a luta");
@@ -381,6 +423,7 @@ public partial class Game : Node2D
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
     {
+        _rifts.HandleEnemyDeath(enemy);
         if (enemy is not Boss boss)
         {
             return;
@@ -388,8 +431,9 @@ public partial class Game : Node2D
 
         var zone = _navigator.CurrentZone;
         _hazards.Clear();
-        _lootSpawner.DropBossReward(boss);
-        _hud.Announce($"{boss.Definition.Name}: vitória!\n{CompleteLair(zone.Definition)}", BossColor);
+        _lootSpawner.DropBossReward(boss, _rifts.FindUniqueChanceBonus(zone.Definition));
+        var progress = _rifts.Complete(boss) ?? CompleteLair(zone.Definition);
+        _hud.Announce($"{boss.Definition.Name}: vitória!\n{progress}", BossColor);
         _autosave.SavePendingChanges();
         Callable.From(() =>
         {
@@ -451,10 +495,17 @@ public partial class Game : Node2D
     public override void _PhysicsProcess(double delta)
     {
         _bossChargeTracker.Track(_horde.Boss);
+        _rifts.Tick((float)delta);
     }
 
     private void HandlePlayerDeath(Player player)
     {
+        if (_rifts.HandleDeath())
+        {
+            GetTree().CreateTimer(RespawnDelaySeconds).Timeout += _rifts.Respawn;
+            return;
+        }
+
         var message = _groupTravel.IsInGroupMap ? "Você morreu\nVolte ao grupo pelo portal da cidade" : "Você morreu";
         _hud.Announce(message, DangerColor);
         GetTree().CreateTimer(RespawnDelaySeconds).Timeout += ReturnAfterDeath;

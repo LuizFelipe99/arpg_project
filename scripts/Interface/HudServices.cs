@@ -1,6 +1,7 @@
 using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Persistence;
+using ArpgBase.Rifts;
 
 namespace ArpgBase.Interface;
 
@@ -12,4 +13,5 @@ public sealed record HudServices(
     AccountWallet Wallet,
     Merchant Merchant,
     GameRoom Room,
+    RiftPlanner RiftPlanner,
     Action SaveCharacter);

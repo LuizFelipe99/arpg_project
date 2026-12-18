@@ -59,6 +59,7 @@ public static class TownLayoutGenerator
         layout.StashCell = center + new Vector2I(4, -4);
         layout.MerchantCell = center + new Vector2I(-4, -4);
         layout.WaypointCell = center + Vector2I.Right * 4;
+        layout.RiftCell = center + new Vector2I(0, -7);
         layout.TrainingCell = center + new Vector2I(-5, 5);
         layout.TrainingGroupCells.AddRange(TrainingGroupOffsets.Select(offset => center + YardOffset + offset));
         layout.EntryCell = center + Vector2I.Down * 3;

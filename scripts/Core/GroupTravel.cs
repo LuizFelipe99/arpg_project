@@ -1,5 +1,6 @@
 using ArpgBase.Online;
 using ArpgBase.Players;
+using ArpgBase.Rifts;
 using ArpgBase.World;
 using Godot;
 
@@ -7,6 +8,7 @@ namespace ArpgBase.Core;
 
 public sealed class GroupTravel(
     GameCatalog catalog,
+    RiftPlanner riftPlanner,
     ZoneNavigator navigator,
     GameRoom room,
     Player player,
@@ -81,7 +83,7 @@ public sealed class GroupTravel(
 
         _expeditionZone = zone;
         var visit = navigator.CurrentVisit;
-        Expedition.Begin(zone.Definition.Id, visit.Difficulty.Id, visit.Seed, player.GlobalPosition);
+        Expedition.Begin(zone.Definition.Id, visit.Difficulty.Id, visit.Seed, player.GlobalPosition, visit.Rift);
     }
 
     private void EndLeadUnlessSuspended()
@@ -141,25 +143,51 @@ public sealed class GroupTravel(
         }
 
         ReleaseSuspendedGroupMap();
-        var zoneName = catalog.FindZone(expedition.ZoneId)?.Name ?? "um mapa";
-        announce($"{Expedition.LeaderName} entrou em {zoneName}. Aperte P e use Ir até o grupo.");
+        announce($"{Expedition.LeaderName} entrou em {DescribeDestination(expedition)}. Aperte P e use Ir até o grupo.");
+    }
+
+    private string DescribeDestination(Expedition expedition)
+    {
+        if (expedition.Rift is { } rift)
+        {
+            return $"uma Fenda nível {rift.Level}";
+        }
+
+        return catalog.FindZone(expedition.ZoneId)?.Name ?? "um mapa";
     }
 
     private void Join(Expedition expedition, Vector2 leaderPosition)
     {
-        if (catalog.FindZone(expedition.ZoneId) is not { IsTown: false } destination)
+        if (ResolveVisit(expedition) is not { } resolved)
         {
             return;
         }
 
-        var visit = new ZoneVisit(
-            expedition.Seed, catalog.GetDifficultyOrDefault(expedition.DifficultyId), HasHostMonsters: true);
+        var (destination, visit) = resolved;
         travel(() =>
         {
             _isJoining = true;
             Expedition.MarkJoined(expedition.Id);
             navigator.Enter(destination, false, visit, leaderPosition);
         });
+    }
+
+    private (ZoneDefinition Destination, ZoneVisit Visit)? ResolveVisit(Expedition expedition)
+    {
+        if (expedition.Rift is { } rift)
+        {
+            var plan = riftPlanner.Plan(rift, expedition.Seed);
+            return plan.Resolve(expedition.ZoneId) is { } riftZone ? (riftZone, plan.CreateVisit(true)) : null;
+        }
+
+        if (catalog.FindZone(expedition.ZoneId) is not { IsTown: false } destination)
+        {
+            return null;
+        }
+
+        var visit = new ZoneVisit(
+            expedition.Seed, catalog.GetDifficultyOrDefault(expedition.DifficultyId), HasHostMonsters: true);
+        return (destination, visit);
     }
 
     private void HandleExpeditionAbandoned()

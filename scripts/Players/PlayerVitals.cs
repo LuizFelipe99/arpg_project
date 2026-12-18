@@ -17,6 +17,7 @@ public sealed class PlayerVitals
     public float Health { get; private set; }
     public ResourcePool? Resource { get; private set; }
     public float Mana { get; private set; }
+    public float HealingMultiplier { get; set; } = 1f;
     public bool IsAlive => Health > 0f;
     public bool IsHealthFull => Health >= _character.Stats.MaximumHealth;
     public bool IsManaFull => Mana >= _character.Stats.MaximumMana;
@@ -34,7 +35,7 @@ public sealed class PlayerVitals
             return;
         }
 
-        Health = Math.Min(_character.Stats.MaximumHealth, Health + amount);
+        Health = Math.Min(_character.Stats.MaximumHealth, Health + amount * HealingMultiplier);
     }
 
     public void RestoreMana(float amount)

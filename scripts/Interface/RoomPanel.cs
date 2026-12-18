@@ -185,6 +185,12 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
             return;
         }
 
+        if (expedition.Rift is { } rift)
+        {
+            _groupButton.Text = $"Ir até o grupo: Fenda nível {rift.Level}";
+            return;
+        }
+
         var zoneName = _catalog.FindZone(expedition.ZoneId)?.Name ?? "mapa";
         var difficultyName = _catalog.GetDifficultyOrDefault(expedition.DifficultyId).Name;
         _groupButton.Text = $"Ir até o grupo: {zoneName} ({difficultyName})";

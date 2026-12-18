@@ -4,6 +4,7 @@ using ArpgBase.Audio;
 using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
+using ArpgBase.Rifts;
 using ArpgBase.Online;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -63,6 +64,7 @@ public sealed class GameCatalog
     public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
+    public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
     public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");

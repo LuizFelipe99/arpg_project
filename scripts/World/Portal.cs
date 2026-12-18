@@ -10,6 +10,11 @@ public partial class Portal : Interactable
 
     [Export] private Color _portalColor = new(0.72f, 0.36f, 1f);
 
+    public void Paint(Color color)
+    {
+        _portalColor = color;
+    }
+
     public override void _Draw()
     {
         DrawSetTransform(new Vector2(0f, -40f), 0f, new Vector2(0.68f, 1f));

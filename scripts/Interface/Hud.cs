@@ -1,7 +1,9 @@
 using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
+using ArpgBase.Online;
 using ArpgBase.Players;
+using ArpgBase.Rifts;
 using ArpgBase.World;
 using Godot;
 
@@ -44,6 +46,9 @@ public partial class Hud : CanvasLayer
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
     private GemPanel _gemPanel = null!;
+    private RiftPanel _riftPanel = null!;
+    private RiftTracker _riftTracker = null!;
+    private RiftLeavePrompt _riftLeavePrompt = null!;
     private Player _player = null!;
     private Tween? _announcementTween;
     private Tween? _damageFlashTween;
@@ -53,6 +58,7 @@ public partial class Hud : CanvasLayer
     public event Action<ItemInstance>? ItemForged;
     public event Action? CharacterSwitchRequested;
     public event Action? QuitRequested;
+    public event Action<int>? RiftRequested;
 
     public void Initialize(Player player, EnemyHorde horde, GameCatalog catalog, HudServices services)
     {
@@ -87,6 +93,7 @@ public partial class Hud : CanvasLayer
         _minimap.Initialize(player, horde);
         _areaMap.Initialize(player, horde);
         _bossBar.Initialize(horde);
+        CreateRiftWindows(player.Character, catalog, services);
         _windowsByAction = new Dictionary<string, Control>
         {
             ["toggle_inventory"] = _inventoryPanel,
@@ -103,15 +110,36 @@ public partial class Hud : CanvasLayer
         player.Damaged += _ => FlashDamage();
     }
 
-    public void ShowZone(Zone zone)
+    public void ShowZone(Zone zone, ZoneVisit visit)
     {
         _isInTown = zone.Definition.IsTown;
         _minimap.ShowZone(zone);
         _areaMap.ShowZone(zone);
         _worldMapPanel.ShowZone(zone.Definition);
-        var difficulty = _player.Character.World.Difficulty;
+        var difficulty = visit.Rift is null ? _player.Character.World.Difficulty : visit.Difficulty;
         _zoneLabel.Text = $"{difficulty.Name}  •  {DescribeZone(zone.Definition, difficulty)}";
         Announce(zone.Definition.Name, Colors.White);
+    }
+
+    public void OpenRiftPanel()
+    {
+        _riftPanel.Visible = true;
+    }
+
+    public void CloseRiftPanel()
+    {
+        _riftPanel.Visible = false;
+    }
+
+    public void TrackRift(RiftRun? run)
+    {
+        _riftTracker.Track(run);
+        _riftLeavePrompt.Visible &= run is not null;
+    }
+
+    public void ConfirmRiftLeave(Action leave)
+    {
+        _riftLeavePrompt.Open(leave);
     }
 
     public void AllowTravel()
@@ -222,7 +250,10 @@ public partial class Hud : CanvasLayer
     private List<Control> FindOpenWindows()
     {
         return _windowsByAction.Values
-            .Concat([_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel])
+            .Concat([
+                _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel,
+                _riftPanel, _riftLeavePrompt
+            ])
             .Where(window => window.Visible)
             .ToList();
     }
@@ -248,6 +279,42 @@ public partial class Hud : CanvasLayer
         _forgePanel.VisibilityChanged += UpdateItemComparison;
         _essencePanel.VisibilityChanged += UpdateItemComparison;
         _gemPanel.VisibilityChanged += UpdateItemComparison;
+    }
+
+    private void CreateRiftWindows(Character character, GameCatalog catalog, HudServices services)
+    {
+        _riftPanel = CreateStyledPanel<RiftPanel>();
+        _riftPanel.Initialize(character, services.RiftPlanner, catalog.Rifts, () => FindRiftBlockReason(services.Room));
+        _riftPanel.RiftRequested += level => RiftRequested?.Invoke(level);
+        _riftLeavePrompt = new RiftLeavePrompt();
+        AddChild(_riftLeavePrompt);
+        _riftLeavePrompt.Initialize(_roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"));
+        _riftTracker = new RiftTracker
+        {
+            AnchorLeft = 1f,
+            AnchorRight = 1f,
+            OffsetLeft = -300f,
+            OffsetTop = _zoneLabel.OffsetBottom + 8f,
+            OffsetRight = _zoneLabel.OffsetRight
+        };
+        _riftTracker.Initialize(Color.FromHtml(catalog.Rifts.ColorHex));
+        AddChild(_riftTracker);
+        MoveChild(_riftTracker, _zoneLabel.GetIndex() + 1);
+    }
+
+    private static string? FindRiftBlockReason(GameRoom room)
+    {
+        return room.IsGuest
+            ? $"Na sala, {room.Expedition.LeaderName} abre a Fenda. Aperte P e use Ir até o grupo."
+            : null;
+    }
+
+    private TPanel CreateStyledPanel<TPanel>() where TPanel : PanelContainer, new()
+    {
+        var panel = new TPanel { Visible = false, Theme = _roomPanel.Theme };
+        panel.AddThemeStyleboxOverride("panel", _roomPanel.GetThemeStylebox("panel"));
+        AddChild(panel);
+        return panel;
     }
 
     private GemPanel CreateGemPanel()
@@ -310,7 +377,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel
+            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows)
@@ -391,6 +458,13 @@ public partial class Hud : CanvasLayer
 
     private static string DescribeZone(ZoneDefinition zone, DifficultyDefinition difficulty)
     {
+        if (RiftZones.IsRift(zone))
+        {
+            return RiftZones.IsArena(zone)
+                ? $"{zone.Name}\nGuardião nível {difficulty.GetLevel(zone)}"
+                : $"{zone.Name}\nInimigos nível {difficulty.GetLevel(zone)}  •  encha a barra";
+        }
+
         return zone.Kind switch
         {
             ZoneKind.Town => $"Ato {zone.Act}  •  {zone.Name}\nÁrea segura",

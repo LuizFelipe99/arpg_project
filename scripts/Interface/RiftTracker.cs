@@ -1,0 +1,92 @@
+using ArpgBase.Rifts;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class RiftTracker : VBoxContainer
+{
+    private static readonly Color OverTimeColor = new(1f, 0.45f, 0.4f);
+    private static readonly Color StatusColor = new(0.92f, 0.9f, 0.96f);
+    private static readonly Color RulesColor = new(1f, 0.78f, 0.55f);
+
+    private readonly Label _titleLabel = CreateLabel(16);
+    private readonly ProgressBar _progressBar = new()
+    {
+        CustomMinimumSize = new Vector2(260f, 14f),
+        MaxValue = 1d,
+        Step = 0.001d,
+        ShowPercentage = false,
+        MouseFilter = MouseFilterEnum.Ignore
+    };
+    private readonly Label _statusLabel = CreateLabel(14);
+    private readonly Label _rulesLabel = CreateLabel(13);
+
+    private RiftRun? _run;
+
+    public void Initialize(Color riftColor)
+    {
+        MouseFilter = MouseFilterEnum.Ignore;
+        AddThemeConstantOverride("separation", 3);
+        _titleLabel.Modulate = riftColor;
+        _rulesLabel.Modulate = RulesColor;
+        _progressBar.AddThemeStyleboxOverride("background", CreateBox(new Color(0.08f, 0.06f, 0.1f, 0.85f)));
+        _progressBar.AddThemeStyleboxOverride("fill", CreateBox(riftColor.Darkened(0.15f)));
+        AddChild(_titleLabel);
+        AddChild(_progressBar);
+        AddChild(_statusLabel);
+        AddChild(_rulesLabel);
+        Visible = false;
+    }
+
+    public void Track(RiftRun? run)
+    {
+        _run = run;
+        Visible = run is not null;
+        if (run is null)
+        {
+            return;
+        }
+
+        _titleLabel.Text = $"Fenda nível {run.Plan.Level}";
+        _rulesLabel.Text = RiftTexts.DescribeModifiers(run.Plan.Modifiers);
+        _rulesLabel.Visible = run.Plan.Modifiers.Count > 0;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_run is null)
+        {
+            return;
+        }
+
+        _progressBar.Value = _run.IsCompleted || _run.Phase == RiftPhase.GuardianAwake ? 1d : _run.Progress;
+        _statusLabel.Text = RiftTexts.DescribeStatus(_run);
+        _statusLabel.Modulate = _run.IsOverTime && !_run.WasCompletedInTime ? OverTimeColor : StatusColor;
+    }
+
+    private static Label CreateLabel(int fontSize)
+    {
+        var label = new Label
+        {
+            HorizontalAlignment = HorizontalAlignment.Right,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        label.AddThemeFontSizeOverride("font_size", fontSize);
+        label.AddThemeColorOverride("font_outline_color", Colors.Black);
+        label.AddThemeConstantOverride("outline_size", 5);
+        return label;
+    }
+
+    private static StyleBoxFlat CreateBox(Color color)
+    {
+        return new StyleBoxFlat
+        {
+            BgColor = color,
+            CornerRadiusTopLeft = 3,
+            CornerRadiusTopRight = 3,
+            CornerRadiusBottomLeft = 3,
+            CornerRadiusBottomRight = 3
+        };
+    }
+}
