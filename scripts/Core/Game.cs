@@ -238,7 +238,7 @@ public partial class Game : Node2D
         _companion.ReturnToPlayer();
         if (zone.Definition.IsTown)
         {
-            _player.Character.PotionBelt.EndEffects();
+            _player.Character.PotionBelt.EndPotionEffects();
         }
 
         _hud.ShowZone(zone, _navigator.CurrentVisit);
