@@ -5,7 +5,7 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondaryStrikes) : ISpell
+public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float FlickerRange = 480f;
     private const float ArrivalDistance = 26f;
@@ -25,9 +25,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
             return;
         }
 
-        var jumpCount = 1 + (cast.Profile.Transformation == SkillTransformation.ChainingTargets
-            ? cast.Profile.TransformationCount
-            : 0);
+        var jumpCount = 1 + cast.Profile.FindCount(SkillTransformation.ChainingTargets);
         var ghost = new FlickerGhost();
         ghost.Initialize(cast.Caster.BodySprite, origin);
         toolkit.AddArea(ghost);
@@ -93,7 +91,8 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
         }
 
         sequence.Position = arrival;
-        toolkit.StrikeWithin(arrival, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        var struckEnemies = toolkit.StrikeWithin(arrival, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        impactEffects.AffectStruck(struckEnemies, cast);
         if (!isLastJump)
         {
             return;
@@ -128,12 +127,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, SecondaryStrikes secondar
             cast.Caster.Ward(cast.Profile.WardFraction, Math.Max(LandingWardSeconds, cast.Profile.Duration));
         }
 
-        if (cast.Profile.Transformation != SkillTransformation.RadialShards)
-        {
-            return;
-        }
-
-        secondaryStrikes.LaunchShards(new ShardBurst(position, cast.Direction, Mathf.Tau, null), cast);
+        impactEffects.Erupt(position, cast);
     }
 
     private Enemy? FindNearestTarget(Player caster)

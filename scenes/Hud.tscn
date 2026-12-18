@@ -261,7 +261,7 @@ horizontal_alignment = 1
 [node name="HintLabel" type="Label" parent="AugmentPanel/Content"]
 modulate = Color(1, 1, 1, 0.65)
 theme_override_font_sizes/font_size = 13
-text = "Cada magia segue um só caminho. Clicar em outro caminho troca na hora e devolve os pontos."
+text = "Cada magia aceita até 2 caminhos que se combinam. Para trocar, use Redistribuir esta magia."
 horizontal_alignment = 1
 
 [node name="Body" type="HBoxContainer" parent="AugmentPanel/Content"]

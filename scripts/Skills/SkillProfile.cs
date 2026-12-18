@@ -17,7 +17,7 @@ public sealed record SkillProfile(
     float HealingFraction,
     float ExecutionThreshold,
     float FinalBlast,
-    SkillTransformation? Transformation,
+    IReadOnlyList<ActiveTransformation> Transformations,
     int TransformationCount,
     float TransformationPower)
 {
@@ -26,10 +26,9 @@ public sealed record SkillProfile(
     private const float ColossalRadiusRatio = 1.9f;
     private const int SustainPulsesPerRenewal = 4;
 
-    public float WardFraction => Skill.WardFraction
-        + (Transformation == SkillTransformation.Ward ? TransformationPower : 0f);
+    public float WardFraction => Skill.WardFraction + FindPower(SkillTransformation.Ward);
 
-    public bool IsSustained => Transformation == SkillTransformation.Perpetual;
+    public bool IsSustained => Has(SkillTransformation.Perpetual);
 
     public float SustainManaPerSecond => IsSustained ? ManaCost / Duration : 0f;
 
@@ -39,7 +38,7 @@ public sealed record SkillProfile(
         SkillDefinition skill,
         int rank,
         IReadOnlyDictionary<SkillModifier, float> modifiers,
-        SkillTransformation? transformation,
+        IReadOnlyList<ActiveTransformation> transformations,
         SkillHaste haste)
     {
         var duration = skill.Duration * Scale(SkillModifier.Duration);
@@ -61,10 +60,10 @@ public sealed record SkillProfile(
             Read(SkillModifier.Healing),
             Read(SkillModifier.Execution),
             skill.FinalBlast + Read(SkillModifier.FinalBlast),
-            transformation,
-            (int)Read(SkillModifier.TransformationCount),
-            Read(SkillModifier.TransformationPower));
-        return profile.Reshape();
+            transformations,
+            0,
+            0f);
+        return transformations.Aggregate(profile, (reshaped, transformation) => reshaped.Reshape(transformation));
 
         float Read(SkillModifier modifier) => modifiers.GetValueOrDefault(modifier);
 
@@ -89,24 +88,44 @@ public sealed record SkillProfile(
         return Math.Max(reducedCooldown, shortestCooldown);
     }
 
-    private SkillProfile Reshape()
+    public bool Has(SkillTransformation kind) => Transformations.Any(transformation => transformation.Kind == kind);
+
+    public float FindPower(SkillTransformation kind) => FindActive(kind)?.Power ?? 0f;
+
+    public int FindCount(SkillTransformation kind) => FindActive(kind)?.Count ?? 0;
+
+    public SkillProfile FocusOn(SkillTransformation kind)
     {
-        return Transformation switch
+        return FindActive(kind) is { } transformation
+            ? this with { TransformationCount = transformation.Count, TransformationPower = transformation.Power }
+            : this with { TransformationCount = 0, TransformationPower = 0f };
+    }
+
+    private ActiveTransformation? FindActive(SkillTransformation kind)
+    {
+        return Transformations.Where(transformation => transformation.Kind == kind)
+            .Select(transformation => (ActiveTransformation?)transformation)
+            .FirstOrDefault();
+    }
+
+    private SkillProfile Reshape(ActiveTransformation transformation)
+    {
+        return transformation.Kind switch
         {
             SkillTransformation.Colossal => this with
             {
                 Count = 1,
                 Duration = 0f,
-                DamageMultiplier = DamageMultiplier * Count * TransformationPower,
+                DamageMultiplier = DamageMultiplier * Count * transformation.Power,
                 Radius = Radius * ColossalRadiusRatio
             },
-            SkillTransformation.Fork => this with { Count = Count + TransformationCount },
-            SkillTransformation.Perpetual => Sustain(),
+            SkillTransformation.Fork => this with { Count = Count + transformation.Count },
+            SkillTransformation.Perpetual => Sustain(transformation.Power),
             _ => this
         };
     }
 
-    private SkillProfile Sustain()
+    private SkillProfile Sustain(float bonusRatio)
     {
         var renewalSeconds = Skill.PulseInterval * SustainPulsesPerRenewal;
         var manaScale = Skill.ManaCost > 0f ? ManaCost / Skill.ManaCost : 1f;
@@ -115,7 +134,7 @@ public sealed record SkillProfile(
             Duration = renewalSeconds,
             Cooldown = renewalSeconds,
             ManaCost = Skill.SustainManaPerSecond * manaScale * renewalSeconds,
-            DamageMultiplier = DamageMultiplier * (Skill.SustainDamageRatio + TransformationPower)
+            DamageMultiplier = DamageMultiplier * (Skill.SustainDamageRatio + bonusRatio)
         };
     }
 

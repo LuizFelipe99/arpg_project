@@ -49,31 +49,21 @@ public sealed class SpellToolkit(
         return horde.FindWithin(position, radius).OrderBy(enemy => enemy.Center.DistanceSquaredTo(position));
     }
 
-    public void Explode(Vector2 position, float radius, SkillCast cast, HitPower power)
+    public IReadOnlyList<Enemy> Explode(Vector2 position, float radius, SkillCast cast, HitPower power)
     {
         effects.PlayImpact(position, radius, ImpactStyles.For(cast.Profile.Skill));
-        StrikeWithin(position, radius, cast, power);
+        return StrikeWithin(position, radius, cast, power);
     }
 
-    public void StrikeWithin(Vector2 position, float radius, SkillCast cast, HitPower power)
+    public IReadOnlyList<Enemy> StrikeWithin(Vector2 position, float radius, SkillCast cast, HitPower power)
     {
-        foreach (var enemy in horde.FindWithin(position, radius))
+        var struckEnemies = horde.FindWithin(position, radius).ToList();
+        foreach (var enemy in struckEnemies)
         {
             damageDealer.Strike(enemy, cast.Caster, position.DirectionTo(enemy.Center), power);
         }
-    }
 
-    public void SlowWithin(Vector2 position, SkillCast cast)
-    {
-        if (cast.Caster.IsEcho)
-        {
-            return;
-        }
-
-        foreach (var enemy in horde.FindWithin(position, cast.Profile.Radius))
-        {
-            enemy.Status.Chill(cast.Profile.TransformationPower);
-        }
+        return struckEnemies;
     }
 
     public HomingBolt SendBolt(Vector2 origin, Enemy target, SkillCast cast)

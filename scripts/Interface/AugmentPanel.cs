@@ -57,7 +57,8 @@ public partial class AugmentPanel : PanelContainer
         }
 
         _pointsLabel.Text = $"Pontos de aprimoramento: {_character.Skills.AvailableAugmentPoints}"
-            + $"   •   Nesta magia: {_character.Skills.Augments.CountInvestedPoints(_skill)}";
+            + $"   •   Nesta magia: {_character.Skills.Augments.CountInvestedPoints(_skill)}"
+            + $"   •   Caminhos: {_character.Skills.Augments.FindActivePaths(_skill).Count}/{TransformationRules.MaximumActivePaths}";
         _summaryLabel.Text = _describer.DescribeSkill(_skill);
         _treeView.Refresh();
     }

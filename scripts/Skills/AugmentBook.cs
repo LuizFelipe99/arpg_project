@@ -39,14 +39,38 @@ public sealed class AugmentBook
 
     public int CountInvestedPoints(SkillDefinition skill) => FindBySkill(skill).Sum(GetRank);
 
-    public IEnumerable<AugmentDefinition> FindBySkill(SkillDefinition skill)
+    public IEnumerable<AugmentDefinition> FindBySkill(SkillDefinition skill) => FindBySkillId(skill.Id);
+
+    public IReadOnlyList<AugmentDefinition> FindActivePaths(SkillDefinition skill) => FindActivePaths(skill.Id);
+
+    private IReadOnlyList<AugmentDefinition> FindActivePaths(string skillId)
     {
-        return _definitions.Where(augment => augment.SkillId == skill.Id);
+        return FindBySkillId(skillId).Where(augment => augment.Transformation is not null && GetRank(augment) > 0).ToList();
     }
 
-    public AugmentDefinition? FindActivePath(SkillDefinition skill)
+    public IReadOnlyList<ActiveTransformation> FindActiveTransformations(SkillDefinition skill)
     {
-        return FindBySkill(skill).FirstOrDefault(augment => augment.Transformation is not null && GetRank(augment) > 0);
+        return FindActivePaths(skill).Select(CreateTransformation).ToList();
+    }
+
+    public bool IsPathBlocked(AugmentDefinition augment)
+    {
+        if (augment.Transformation is not { } transformation || GetRank(augment) > 0)
+        {
+            return false;
+        }
+
+        var activePaths = FindActivePaths(augment.SkillId);
+        return activePaths.Count >= TransformationRules.MaximumActivePaths
+            || activePaths.Any(path => TransformationRules.Conflicts(path.Transformation!.Value, transformation));
+    }
+
+    public AugmentDefinition? FindConflictingPath(AugmentDefinition augment)
+    {
+        return augment.Transformation is { } transformation
+            ? FindActivePaths(augment.SkillId).FirstOrDefault(path =>
+                TransformationRules.Conflicts(path.Transformation!.Value, transformation))
+            : null;
     }
 
     public AugmentDefinition GetPath(AugmentDefinition augment)
@@ -63,7 +87,9 @@ public sealed class AugmentBook
 
     public bool HasRoom(AugmentDefinition augment, int level)
     {
-        return IsUnlocked(augment) && GetRank(augment) < GetTier(augment).GetRankLimit(level);
+        return IsUnlocked(augment)
+            && !IsPathBlocked(augment)
+            && GetRank(augment) < GetTier(augment).GetRankLimit(level);
     }
 
     public AugmentDefinition FindPrevious(AugmentDefinition augment)
@@ -76,11 +102,6 @@ public sealed class AugmentBook
         if (!HasRoom(augment, level))
         {
             return false;
-        }
-
-        if (augment.Transformation is not null)
-        {
-            AbandonOtherPaths(augment);
         }
 
         if (CountAvailablePoints(level) == 0)
@@ -108,7 +129,7 @@ public sealed class AugmentBook
     public Dictionary<SkillModifier, float> SumModifiers(SkillDefinition skill)
     {
         return FindBySkill(skill)
-            .SelectMany(augment => augment.Effects.Select(effect =>
+            .SelectMany(augment => augment.Effects.Where(effect => !IsTransformationModifier(effect.Modifier)).Select(effect =>
                 (effect.Modifier, Value: effect.ValuePerRank * GetRank(augment))))
             .GroupBy(bonus => bonus.Modifier)
             .ToDictionary(group => group.Key, group => group.Sum(bonus => bonus.Value));
@@ -120,13 +141,29 @@ public sealed class AugmentBook
             candidate.SkillId == augment.SkillId && candidate.Branch == augment.Branch);
     }
 
-    private void AbandonOtherPaths(AugmentDefinition chosenPath)
+    private ActiveTransformation CreateTransformation(AugmentDefinition path)
     {
-        var abandonedAugments = _definitions.Where(augment =>
-            augment.SkillId == chosenPath.SkillId && augment.Branch != chosenPath.Branch && augment.Tier > 0);
-        foreach (var augment in abandonedAugments)
-        {
-            _ranks.Remove(augment.Id);
-        }
+        var branchEffects = FindInBranch(path)
+            .SelectMany(augment => augment.Effects.Select(effect => (effect.Modifier, Value: effect.ValuePerRank * GetRank(augment))))
+            .ToList();
+        return new ActiveTransformation(
+            path.Transformation!.Value,
+            (int)SumEffect(branchEffects, SkillModifier.TransformationCount),
+            SumEffect(branchEffects, SkillModifier.TransformationPower));
+    }
+
+    private static float SumEffect(IEnumerable<(SkillModifier Modifier, float Value)> effects, SkillModifier modifier)
+    {
+        return effects.Where(effect => effect.Modifier == modifier).Sum(effect => effect.Value);
+    }
+
+    private static bool IsTransformationModifier(SkillModifier modifier)
+    {
+        return modifier is SkillModifier.TransformationCount or SkillModifier.TransformationPower;
+    }
+
+    private IEnumerable<AugmentDefinition> FindBySkillId(string skillId)
+    {
+        return _definitions.Where(augment => augment.SkillId == skillId);
     }
 }

@@ -61,7 +61,15 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         [SkillTransformation.Pulling] = ("", "de força de atração"),
         [SkillTransformation.Colossal] = ("", "da soma dos impactos em um só"),
         [SkillTransformation.Swift] = ("", "de velocidade de ataque dos esqueletos"),
-        [SkillTransformation.Exploding] = ("", "do dano na explosão de cada esqueleto")
+        [SkillTransformation.Exploding] = ("", "do dano na explosão de cada esqueleto"),
+        [SkillTransformation.Stunning] = ("", "s de atordoamento"),
+        [SkillTransformation.Cursing] = ("", "de dano recebido a mais pelos inimigos"),
+        [SkillTransformation.Perpetual] = ("", "de dano extra enquanto mantida")
+    };
+
+    private static readonly Dictionary<SkillTransformation, string> PathPowerFormats = new()
+    {
+        [SkillTransformation.Stunning] = "0.0#"
     };
 
     private readonly DamageEstimator _estimator = new(catalog, character);
@@ -92,7 +100,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             description.Append($"\n[color=#{HighlightColor}]+{skill.ArmorDamageRatio:P0} da armadura somada ao dano[/color]");
         }
 
-        if (character.Skills.Augments.FindActivePath(skill) is { } path)
+        foreach (var path in character.Skills.Augments.FindActivePaths(skill))
         {
             description.Append($"\n[color=#{NextRankColor}]{path.Name}: {path.Description}[/color]");
         }
@@ -186,9 +194,25 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
     private string DescribeAugmentRequirement(AugmentDefinition augment)
     {
         var augments = character.Skills.Augments;
-        return augments.IsUnlocked(augment)
+        var requirement = augments.IsUnlocked(augment)
             ? string.Empty
             : Warn($"Exige 1 ponto em {augments.FindPrevious(augment).Name}");
+        return augment.Transformation is null ? requirement : DescribePathLimit(augment) + requirement;
+    }
+
+    private string DescribePathLimit(AugmentDefinition augment)
+    {
+        var augments = character.Skills.Augments;
+        var activeCount = augments.FindActivePaths(catalog.GetSkill(augment.SkillId)).Count;
+        var summary = $"\n[color=#{MutedColor}]Caminhos ativos nesta magia: {activeCount}/{TransformationRules.MaximumActivePaths}[/color]";
+        if (!augments.IsPathBlocked(augment))
+        {
+            return summary;
+        }
+
+        return augments.FindConflictingPath(augment) is { } conflictingPath
+            ? summary + Warn($"Não combina com {conflictingPath.Name}. Reinicie a magia para trocar.")
+            : summary + Warn("Limite de caminhos atingido. Reinicie a magia para trocar.");
     }
 
     private static string DescribePurpose(AugmentDefinition augment)
@@ -225,14 +249,20 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var (label, format) = effect.Modifier switch
         {
             SkillModifier.Count => (CountLabels[skill.Kind], "0"),
-            SkillModifier.TransformationCount => (PathLabels[transformation].CountLabel, "0"),
-            SkillModifier.TransformationPower => (PathLabels[transformation].PowerLabel, "P0"),
+            SkillModifier.TransformationCount => (FindPathLabels(transformation).CountLabel, "0"),
+            SkillModifier.TransformationPower =>
+                (FindPathLabels(transformation).PowerLabel, PathPowerFormats.GetValueOrDefault(transformation, "P0")),
             _ => ModifierFormats[effect.Modifier]
         };
         var isPathValue = isPath
             && effect.Modifier is (SkillModifier.TransformationCount or SkillModifier.TransformationPower);
         var sign = effect.ValuePerRank < 0f || isPathValue ? string.Empty : "+";
         return $"{sign}{effect.ValuePerRank.ToString(format)} {ChooseForm(label, effect.ValuePerRank)}";
+    }
+
+    private static (string CountLabel, string PowerLabel) FindPathLabels(SkillTransformation transformation)
+    {
+        return PathLabels.GetValueOrDefault(transformation, (string.Empty, string.Empty));
     }
 
     private static string ChooseForm(string label, float amount)
