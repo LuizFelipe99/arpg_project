@@ -19,6 +19,7 @@ public partial class ImpactSprite : Sprite2D
     {
         Texture = LoadTexture(style);
         Hframes = FrameCount;
+        TextureFilter = TextureFilterEnum.Nearest;
         Position = position;
         Scale = Vector2.One * Math.Clamp(radius * RadiusCoverage / FrameSize, MinimumScale, MaximumScale);
         Modulate = new Color(1f, 1f, 1f, opacity);
