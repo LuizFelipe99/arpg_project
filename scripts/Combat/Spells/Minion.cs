@@ -50,7 +50,6 @@ public partial class Minion : Node2D
         _sprite.Vframes = FrameRows;
         _sprite.Scale = Vector2.One * SpriteScale;
         _sprite.Offset = new Vector2(0f, -_sprite.Texture.GetHeight() / (float)FrameRows / 2f);
-        _sprite.TextureFilter = TextureFilterEnum.Nearest;
         _sprite.Modulate = Tint;
         AddChild(_sprite);
     }
