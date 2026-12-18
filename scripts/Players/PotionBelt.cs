@@ -173,6 +173,18 @@ public sealed class PotionBelt
         EffectsChanged?.Invoke();
     }
 
+    public void EndPotionEffects()
+    {
+        var potionEffects = _remainingSeconds.Keys.Where(effect => _rules.Find(effect.Id) is not null).ToList();
+        if (potionEffects.Count == 0)
+        {
+            return;
+        }
+
+        potionEffects.ForEach(effect => _remainingSeconds.Remove(effect));
+        EffectsChanged?.Invoke();
+    }
+
     public void EndEffects()
     {
         if (_remainingSeconds.Count == 0)
