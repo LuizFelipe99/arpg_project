@@ -105,6 +105,7 @@ public partial class Hud : CanvasLayer
         };
         ArrangeWindows();
         AddWeaponSwap(player.Character);
+        AddActiveBlessingBar(player.Character.PotionBelt);
         player.Character.Changed += RefreshPointsHint;
         RefreshPointsHint();
         player.Damaged += _ => FlashDamage();
@@ -370,6 +371,13 @@ public partial class Hud : CanvasLayer
         var weaponSwapInput = new WeaponSwapInput();
         weaponSwapInput.Initialize(character, () => _gameMenu.Visible);
         AddChild(weaponSwapInput);
+    }
+
+    private void AddActiveBlessingBar(PotionBelt belt)
+    {
+        var activeBlessingBar = new ActiveBlessingBar();
+        activeBlessingBar.Initialize(belt);
+        AddChild(activeBlessingBar);
     }
 
     private void ArrangeWindows()
