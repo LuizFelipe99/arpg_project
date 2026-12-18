@@ -1,6 +1,7 @@
 using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Paragon;
 using ArpgBase.Persistence;
 using ArpgBase.Skills;
 
@@ -64,11 +65,15 @@ public sealed class Character
             Class);
         PotionBelt.Changed += NotifyChange;
         PotionBelt.EffectsChanged += NotifyChange;
+        Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
+        Paragon.Changed += NotifyChange;
+        Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
         Stats = CalculateStats();
     }
 
     public event Action? Changed;
     public event Action? LeveledUp;
+    public event Action? ParagonLeveledUp;
     public event Action<ItemInstance>? ItemDropped;
     public event Action<ItemInstance>? DropRequested;
 
@@ -87,6 +92,9 @@ public sealed class Character
     public CurrencyPouch BossFragments { get; }
     public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
+    public ParagonProgress Paragon { get; }
+    public bool IsAtMaximumLevel => Level >= MaximumLevel;
+    public float ExperienceRatio => IsAtMaximumLevel ? Paragon.ExperienceRatio : Experience / ExperienceToNextLevel;
     public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
@@ -143,14 +151,18 @@ public sealed class Character
             ActiveBuildIndex = ActiveBuildIndex,
             EffectPotionSlots = [.. PotionBelt.SlotIds],
             OwnedEffectPotionIds = [.. PotionBelt.OwnedEffectIds],
-            EffectPotionCharges = new Dictionary<string, int>(PotionBelt.Charges)
+            EffectPotionCharges = new Dictionary<string, int>(PotionBelt.Charges),
+            ParagonLevel = Paragon.Level,
+            ParagonExperience = Paragon.Experience,
+            ParagonRanks = new Dictionary<string, int>(Paragon.Ranks)
         };
     }
 
     public void GainExperience(float amount)
     {
-        if (Level >= MaximumLevel)
+        if (IsAtMaximumLevel)
         {
+            Paragon.GainExperience(amount);
             return;
         }
 
@@ -162,11 +174,19 @@ public sealed class Character
             Level++;
         }
 
+        var paragonExperience = IsAtMaximumLevel ? Experience : 0f;
+        if (IsAtMaximumLevel)
+        {
+            Experience = 0f;
+        }
+
         NotifyChange();
         if (Level > previousLevel)
         {
             LeveledUp?.Invoke();
         }
+
+        Paragon.GainExperience(paragonExperience);
     }
 
     public int CountPotions(PotionType type) => _potions.GetValueOrDefault(type);

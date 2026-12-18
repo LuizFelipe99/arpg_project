@@ -23,8 +23,6 @@ public partial class PlayerFrame : Control
     private Label _paragonLabel = null!;
     private SkinDefinition? _shownSkin;
 
-    public Func<int> ParagonLevel { get; set; } = () => 0;
-
     public void Initialize(Player player, PlayerFrameLayout layout)
     {
         _player = player;
@@ -57,13 +55,14 @@ public partial class PlayerFrame : Control
         _healthLabel.Text = DescribeResource(_player.Vitals.Health, stats.MaximumHealth);
         _manaLabel.Text = DescribeResource(_player.Vitals.Mana, stats.MaximumMana);
         _levelLabel.Text = character.Level.ToString();
-        _paragonLabel.Visible = _layout.ShowsParagon;
-        _paragonLabel.Text = ParagonLevel().ToString();
+        var showsParagon = _layout.ShowsParagon && character.IsAtMaximumLevel;
+        _paragonLabel.Visible = showsParagon;
+        _paragonLabel.Text = character.Paragon.Level.ToString();
         _art.Display(
             _player.Vitals.Health / stats.MaximumHealth,
             _player.Vitals.Mana / stats.MaximumMana,
-            character.Experience / character.ExperienceToNextLevel,
-            _layout.ShowsParagon);
+            character.ExperienceRatio,
+            showsParagon);
     }
 
     private void ShowPortrait(SkinDefinition skin)

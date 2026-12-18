@@ -41,6 +41,9 @@ public sealed record CharacterSave
     public List<string?> EffectPotionSlots { get; init; } = [];
     public List<string> OwnedEffectPotionIds { get; init; } = [];
     public Dictionary<string, int> EffectPotionCharges { get; init; } = [];
+    public int ParagonLevel { get; init; }
+    public float ParagonExperience { get; init; }
+    public Dictionary<string, int> ParagonRanks { get; init; } = [];
 
     public Dictionary<PotionType, int> Potions { get; init; } = new()
     {

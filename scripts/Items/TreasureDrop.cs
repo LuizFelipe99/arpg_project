@@ -8,4 +8,7 @@ public sealed record TreasureDrop(
     int ItemCount,
     LootQuality Quality,
     float GoldMultiplier,
-    int EssenceRolls);
+    int EssenceRolls)
+{
+    public float ExtraRarityBonus { get; init; }
+}

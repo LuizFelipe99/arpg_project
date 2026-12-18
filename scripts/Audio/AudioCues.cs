@@ -10,6 +10,7 @@ public sealed class AudioCues(SoundBoard soundBoard, MusicPlayer musicPlayer)
     public void Connect(Player player, LootSpawner lootSpawner, ZoneNavigator navigator)
     {
         player.Character.LeveledUp += () => soundBoard.Play(SoundIds.LevelUp);
+        player.Character.ParagonLeveledUp += () => soundBoard.Play(SoundIds.LevelUp);
         player.PotionDrunk += () => soundBoard.Play(SoundIds.Potion);
         lootSpawner.ItemDropped += PlayDrop;
         navigator.ZoneEntered += PlayZoneMusic;

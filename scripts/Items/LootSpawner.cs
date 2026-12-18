@@ -124,7 +124,10 @@ public partial class LootSpawner : Node2D
         {
             var offset = Vector2.FromAngle(Mathf.Tau * itemIndex / treasure.ItemCount) * BossRewardDistance;
             var item = _lootGenerator.Generate(
-                treasure.Level, treasure.Quality, treasure.Difficulty.RarityBonus, _currentSpecialty);
+                treasure.Level,
+                treasure.Quality,
+                treasure.Difficulty.RarityBonus + treasure.ExtraRarityBonus,
+                _currentSpecialty);
             Callable.From(() => SpawnItem(item, position + offset)).CallDeferred();
         }
 

@@ -20,5 +20,5 @@
   "valueFontSize": 13,
   "levelFontSize": 15,
   "paragonFontSize": 12,
-  "showsParagon": false
+  "showsParagon": true
 }

@@ -22,12 +22,14 @@ public partial class RankButton : Button
     private static readonly Color BonusRankColor = new(0.5f, 0.95f, 0.55f);
 
     private int _cornerRadius;
+    private float _contentMargin;
     private Label _rankLabel = null!;
     private Label _badgeLabel = null!;
 
-    public void Initialize(float size, bool isRound)
+    public void Initialize(float size, bool isRound, float? contentMargin = null)
     {
         _cornerRadius = isRound ? (int)(size / 2f) : 8;
+        _contentMargin = contentMargin ?? (isRound ? 12f : 4f);
         CustomMinimumSize = Vector2.One * size;
         Size = CustomMinimumSize;
         FocusMode = FocusModeEnum.None;
@@ -78,7 +80,7 @@ public partial class RankButton : Button
         var style = new StyleBoxFlat { BgColor = BackgroundColor, BorderColor = borderColor };
         style.SetBorderWidthAll(borderWidth);
         style.SetCornerRadiusAll(_cornerRadius);
-        style.SetContentMarginAll(_cornerRadius > 8 ? 12f : 4f);
+        style.SetContentMarginAll(_contentMargin);
         return style;
     }
 

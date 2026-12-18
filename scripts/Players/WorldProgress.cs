@@ -105,6 +105,12 @@ public sealed class WorldProgress
             && IsAtLeast(difficulty, mechanic.MinimumDifficultyId));
     }
 
+    public IEnumerable<MapMechanicDefinition> FindUnlockedMechanics(DifficultyDefinition difficulty)
+    {
+        return _catalog.MapMechanics.Mechanics.Where(mechanic => _unlockedMechanicIds.Contains(mechanic.Id)
+            && IsAtLeast(difficulty, mechanic.MinimumDifficultyId));
+    }
+
     public bool TryUnlock(ZoneDefinition zone)
     {
         if (HasUnlocked(zone))

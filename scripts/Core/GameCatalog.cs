@@ -6,6 +6,7 @@ using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Rifts;
 using ArpgBase.Online;
+using ArpgBase.Paragon;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using ArpgBase.World;
@@ -65,6 +66,7 @@ public sealed class GameCatalog
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
     public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
+    public ParagonRules Paragon { get; } = Load<ParagonRules>("paragon");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
     public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
