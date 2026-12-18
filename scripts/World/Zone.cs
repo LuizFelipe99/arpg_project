@@ -27,6 +27,7 @@ public partial class Zone : Node2D
     [Export] private PackedScene _caveEntranceScene = null!;
 
     private readonly List<MapMechanicSite> _mechanics = [];
+    private readonly List<MapBeacon> _beacons = [];
 
     private Node2D _actors = null!;
     private Node2D _standingProps = null!;
@@ -44,6 +45,7 @@ public partial class Zone : Node2D
     public Interactable? Stash { get; private set; }
     public Interactable? MerchantStand { get; private set; }
     public IReadOnlyList<MapMechanicSite> Mechanics => _mechanics;
+    public IReadOnlyList<MapBeacon> Beacons => _beacons;
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 
@@ -104,6 +106,11 @@ public partial class Zone : Node2D
         var riftPortal = PlaceScene<Portal>(_portalScene, _standingProps, position);
         riftPortal.Paint(color);
         return riftPortal;
+    }
+
+    public void AddBeacon(Interactable landmark, Color color)
+    {
+        _beacons.Add(new MapBeacon(landmark, color));
     }
 
     public void RemoveWaypoint()

@@ -19,6 +19,7 @@
   "packCountMultiplier": 1.15,
   "eliteChanceBonus": 0.04,
   "enemyTypeCount": 5,
+  "mechanicMinimumDistanceRatio": 0.25,
   "mechanicTiers": [
     { "minimumLevel": 1, "count": 1 },
     { "minimumLevel": 5, "count": 2 },

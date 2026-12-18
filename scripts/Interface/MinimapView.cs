@@ -11,6 +11,7 @@ public partial class MinimapView : Control
     private const float ZoomStep = 1.25f;
     private const float MinimumZoom = 0.5f;
     private const float MaximumZoom = 3f;
+    private const float BeaconEdgeMargin = 7f;
 
     private static readonly Color BackgroundColor = new(0.04f, 0.04f, 0.07f, 0.72f);
     private static readonly Color BorderColor = new(0.42f, 0.37f, 0.52f);
@@ -129,6 +130,11 @@ public partial class MinimapView : Control
         {
             DrawLandmark(zone, mechanic, mechanic.MarkerColor);
         }
+
+        foreach (var beacon in zone.Beacons.Where(beacon => beacon.IsShown))
+        {
+            DrawBeacon(beacon);
+        }
     }
 
     private void DrawLandmark(Zone zone, Interactable? landmark, Color color)
@@ -138,6 +144,20 @@ public partial class MinimapView : Control
             return;
         }
 
+        DrawMarker(landmark, color);
+    }
+
+    private void DrawBeacon(MapBeacon beacon)
+    {
+        var visibleArea = new Rect2(Vector2.Zero, Size).Grow(-BeaconEdgeMargin);
+        var center = ToView(beacon.Landmark.GlobalPosition).Clamp(visibleArea.Position, visibleArea.End);
+        var radius = PixelsPerCell * 1.5f;
+        DrawDiamond(center, radius + 2f, Colors.Black);
+        DrawDiamond(center, radius, beacon.Color);
+    }
+
+    private void DrawMarker(Interactable landmark, Color color)
+    {
         var center = ToView(landmark.GlobalPosition);
         var radius = PixelsPerCell * 1.5f;
         DrawDiamond(center, radius + 2f, Colors.Black);

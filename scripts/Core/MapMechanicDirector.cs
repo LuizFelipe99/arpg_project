@@ -20,31 +20,36 @@ public sealed class MapMechanicDirector(
         }
     }
 
-    public void Place(Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty)
+    public MapMechanicSite? Place(
+        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, float? minimumDistanceRatio = null)
     {
-        if (FindSiteCell(zone) is not { } cell)
+        if (FindSiteCell(zone, minimumDistanceRatio ?? catalog.MapMechanics.MinimumDistanceRatio) is not { } cell)
         {
-            return;
+            return null;
         }
 
         switch (mechanic.Kind)
         {
             case MapMechanicKind.GuardedChest:
-                zone.PlaceMechanic(CreateGuardedChest(zone, mechanic, difficulty, cell), cell);
-                return;
+                return PlaceSite(zone, CreateGuardedChest(zone, mechanic, difficulty, cell), cell);
             case MapMechanicKind.Altar:
-                zone.PlaceMechanic(CreateAltar(mechanic), cell);
-                return;
+                return PlaceSite(zone, CreateAltar(mechanic), cell);
             case MapMechanicKind.MiniBoss:
-                zone.PlaceMechanic(CreateMiniBossLair(zone, mechanic, difficulty, cell), cell);
-                return;
+                return PlaceSite(zone, CreateMiniBossLair(zone, mechanic, difficulty, cell), cell);
             case MapMechanicKind.TreasureMonster:
-                zone.PlaceMechanic(CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell), cell);
-                return;
+                return PlaceSite(zone, CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell), cell);
+            default:
+                return null;
         }
     }
 
-    private Vector2I? FindSiteCell(Zone zone)
+    private static MapMechanicSite PlaceSite(Zone zone, MapMechanicSite site, Vector2I cell)
+    {
+        zone.PlaceMechanic(site, cell);
+        return site;
+    }
+
+    private Vector2I? FindSiteCell(Zone zone, float minimumDistanceRatio)
     {
         var layout = zone.Layout;
         var origins = new[] { layout.EntryCell, layout.WaypointCell ?? layout.EntryCell };
@@ -59,7 +64,7 @@ public sealed class MapMechanicDirector(
         }
 
         var farthestDistance = candidates.Max(candidate => candidate.Distance);
-        var minimumDistance = farthestDistance * catalog.MapMechanics.MinimumDistanceRatio;
+        var minimumDistance = farthestDistance * minimumDistanceRatio;
         var farCells = candidates.Where(candidate => candidate.Distance >= minimumDistance).ToList();
         return farCells[random.Next(farCells.Count)].Cell;
     }

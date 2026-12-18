@@ -43,6 +43,7 @@ public sealed record RiftRules(
     float PackCountMultiplier,
     float EliteChanceBonus,
     int EnemyTypeCount,
+    float MechanicMinimumDistanceRatio,
     IReadOnlyList<RiftTier> MechanicTiers,
     IReadOnlyList<RiftTier> ModifierTiers,
     RiftReward CompletionReward,

@@ -31,6 +31,7 @@ public sealed class RiftDirector(
     private static readonly Color DangerColor = new(1f, 0.45f, 0.4f);
 
     private RiftRun? _run;
+    private IReadOnlyList<string> _mechanicNames = [];
     private Portal? _guardianPortal;
     private float _snapshotCountdown;
 
@@ -174,6 +175,7 @@ public sealed class RiftDirector(
         }
 
         zone.RemoveWaypoint();
+        _mechanicNames = [];
         var visit = navigator.CurrentVisit;
         if (!visit.ShouldPopulate(zone.Definition) || visit.Rift is not { } ticket)
         {
@@ -190,10 +192,19 @@ public sealed class RiftDirector(
             .Where(mechanic => unlockedIds.Contains(mechanic.Id))
             .OrderBy(_ => random.Next())
             .Take(plan.MechanicCount);
+        var placedNames = new List<string>();
         foreach (var mechanic in mechanics)
         {
-            mapMechanics.Place(zone, mechanic, plan.Difficulty);
+            if (mapMechanics.Place(zone, mechanic, plan.Difficulty, Rules.MechanicMinimumDistanceRatio) is not { } site)
+            {
+                continue;
+            }
+
+            zone.AddBeacon(site, site.MarkerColor);
+            placedNames.Add(mechanic.Name);
         }
+
+        _mechanicNames = placedNames;
     }
 
     private void HandleZoneEntered(Zone zone)
@@ -213,7 +224,7 @@ public sealed class RiftDirector(
 
         player.Vitals.HealingMultiplier = _run!.Plan.PlayerHealingMultiplier;
         hud.TrackRift(_run);
-        hud.Announce(DescribeEntrance(zone, _run.Plan), RiftColor);
+        hud.Announce(DescribeEntrance(zone, _run.Plan, _mechanicNames), RiftColor);
         if (RiftZones.IsMap(zone.Definition) && _run.Phase == RiftPhase.GuardianAwake)
         {
             OpenGuardianPortal();
@@ -282,6 +293,7 @@ public sealed class RiftDirector(
         _guardianPortal = zone.OpenRiftPortal(FindGuardianPortalPosition(zone.Layout), RiftColor);
         _guardianPortal.SetPrompt(room.IsGuest ? "Portal do guardião: o líder do grupo entra" : "[F] Enfrentar o guardião");
         _guardianPortal.Interacted += EnterArena;
+        zone.AddBeacon(_guardianPortal, RiftColor);
     }
 
     private Vector2 FindGuardianPortalPosition(ZoneLayout layout)
@@ -371,16 +383,21 @@ public sealed class RiftDirector(
             : $"Fenda nível {level} vencida em {time}";
     }
 
-    private static string DescribeEntrance(Zone zone, RiftPlan plan)
+    private static string DescribeEntrance(Zone zone, RiftPlan plan, IReadOnlyList<string> mechanicNames)
     {
         if (RiftZones.IsArena(zone.Definition))
         {
             return $"Guardião da Fenda nível {plan.Level}\n{zone.Definition.Name}";
         }
 
+        var lines = new List<string> { $"Fenda nível {plan.Level}" };
         var rules = RiftTexts.DescribeModifiers(plan.Modifiers);
-        return rules.Length == 0
-            ? $"Fenda nível {plan.Level}\nEncha a barra com abates"
-            : $"Fenda nível {plan.Level}\nRegras: {rules}";
+        lines.Add(rules.Length == 0 ? "Encha a barra com abates" : $"Regras: {rules}");
+        if (mechanicNames.Count > 0)
+        {
+            lines.Add($"Nesta Fenda: {string.Join(", ", mechanicNames)} (no minimapa)");
+        }
+
+        return string.Join("\n", lines);
     }
 }
