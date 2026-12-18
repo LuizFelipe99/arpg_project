@@ -356,6 +356,8 @@ No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por
 
 `data/sceneries.json` define árvores, arbustos, pedras, detalhes, casas e bancada de um lugar. Uma zona usa um cenário pelo campo `sceneryId`; sem ele, continua com as paredes em blocos. Os sprites do pacote ficam em escala 2x.
 
+A fonte, a bancada da forja, o boneco de treino e o waypoint são arte própria do projeto, desenhada por código em `tools/art/generate_town_props.py` (Python 3 com Pillow; rode `python tools/art/generate_town_props.py`). Cada material tem uma escala de 5 a 6 tons com sombra puxada para o roxo e luz puxada para o amarelo, luz vindo de cima e da esquerda, contorno escuro e uma sombra no chão: pedra em blocos com musgo e água com reflexos na fonte, madeira com veio e bigorna com brasas na bancada, palha costurada com alvo no boneco. O waypoint tem duas versões, apagado e aceso (`waypoint_dormant.png` e `waypoint_active.png`), com as runas em sulco ou brilhando; o feixe de luz do waypoint aceso continua desenhado por código. As cores e as formas comuns ficam em `tools/art/pixel_canvas.py`, para as próximas peças seguirem o mesmo estilo.
+
 Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma linha para cada ação: parado, correndo, atacando e morrendo. `eliteTexturePath` troca o visual dos elites.
 
 ## Créditos
