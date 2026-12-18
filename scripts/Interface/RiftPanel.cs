@@ -7,6 +7,7 @@ namespace ArpgBase.Interface;
 public partial class RiftPanel : PanelContainer
 {
     private const int FontSize = 14;
+    private const float TextWidth = 380f;
 
     private static readonly Vector2 StepButtonSize = new(40f, 34f);
     private static readonly Color RecordColor = new(0.93f, 0.72f, 0.28f);
@@ -39,7 +40,7 @@ public partial class RiftPanel : PanelContainer
         _lowerButton.Pressed += () => SelectLevel(_selectedLevel - 1);
         _raiseButton.Pressed += () => SelectLevel(_selectedLevel + 1);
         _openButton.Pressed += RequestRift;
-        VisibilityChanged += () => SelectLevel(_character.World.HighestOpenableRiftLevel);
+        VisibilityChanged += HandleVisibilityChanged;
     }
 
     private static Label CreateText(string text, HorizontalAlignment alignment = HorizontalAlignment.Center)
@@ -49,7 +50,8 @@ public partial class RiftPanel : PanelContainer
             Text = text,
             HorizontalAlignment = alignment,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            CustomMinimumSize = new Vector2(TextWidth, 0f)
         };
         label.AddThemeFontSizeOverride("font_size", FontSize);
         return label;
@@ -85,12 +87,24 @@ public partial class RiftPanel : PanelContainer
         var selector = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         selector.AddThemeConstantOverride("separation", 12);
         _levelLabel.CustomMinimumSize = new Vector2(150f, 0f);
+        _levelLabel.AutowrapMode = TextServer.AutowrapMode.Off;
         _levelLabel.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
         _levelLabel.AddThemeFontSizeOverride("font_size", 20);
         selector.AddChild(_lowerButton);
         selector.AddChild(_levelLabel);
         selector.AddChild(_raiseButton);
         return selector;
+    }
+
+    private void HandleVisibilityChanged()
+    {
+        if (!Visible)
+        {
+            return;
+        }
+
+        SelectLevel(_character.World.HighestOpenableRiftLevel);
+        Callable.From(ResetSize).CallDeferred();
     }
 
     private void SelectLevel(int level)

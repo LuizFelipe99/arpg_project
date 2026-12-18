@@ -26,7 +26,7 @@ public static class RiftTexts
 
         var clock = run.IsOverTime ? "tempo esgotado" : FormatTime(run.RemainingSeconds);
         return run.Phase == RiftPhase.GuardianAwake
-            ? $"Guardião desperto: entre no portal  •  {clock}"
+            ? $"Guardião desperto  •  {clock}"
             : $"Progresso {run.Progress * 100f:0}%  •  {clock}";
     }
 }

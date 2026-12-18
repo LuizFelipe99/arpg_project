@@ -286,11 +286,9 @@ public partial class Hud : CanvasLayer
         _riftPanel = CreateStyledPanel<RiftPanel>();
         _riftPanel.Initialize(character, services.RiftPlanner, catalog.Rifts, () => FindRiftBlockReason(services.Room));
         _riftPanel.RiftRequested += level => RiftRequested?.Invoke(level);
-        _riftLeavePrompt = CreateStyledPanel<RiftLeavePrompt>();
-        _riftLeavePrompt.Initialize();
-        _riftLeavePrompt.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center, Control.LayoutPresetMode.KeepSize);
-        _riftLeavePrompt.Resized += () => _riftLeavePrompt.SetAnchorsAndOffsetsPreset(
-            Control.LayoutPreset.Center, Control.LayoutPresetMode.KeepSize);
+        _riftLeavePrompt = new RiftLeavePrompt();
+        AddChild(_riftLeavePrompt);
+        _riftLeavePrompt.Initialize(_roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"));
         _riftTracker = new RiftTracker
         {
             AnchorLeft = 1f,

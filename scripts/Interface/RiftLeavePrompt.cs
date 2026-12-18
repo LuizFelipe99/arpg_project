@@ -2,16 +2,33 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class RiftLeavePrompt : PanelContainer
+public partial class RiftLeavePrompt : CenterContainer
 {
+    private const float PanelWidth = 480f;
+
     private static readonly Vector2 ButtonSize = new(220f, 40f);
 
     private Action? _confirm;
 
-    public void Initialize()
+    public void Initialize(Theme theme, StyleBox panelStyle)
     {
         Visible = false;
-        CustomMinimumSize = new Vector2(480f, 0f);
+        MouseFilter = MouseFilterEnum.Ignore;
+        SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        var panel = new PanelContainer { Theme = theme, CustomMinimumSize = new Vector2(PanelWidth, 0f) };
+        panel.AddThemeStyleboxOverride("panel", panelStyle);
+        panel.AddChild(CreateContent());
+        AddChild(panel);
+    }
+
+    public void Open(Action confirm)
+    {
+        _confirm = confirm;
+        Visible = true;
+    }
+
+    private VBoxContainer CreateContent()
+    {
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 14);
         var header = new PanelHeader();
@@ -21,7 +38,8 @@ public partial class RiftLeavePrompt : PanelContainer
         {
             Text = "Voltar para a cidade encerra a Fenda.\nO progresso e o tempo desta Fenda se perdem.",
             HorizontalAlignment = HorizontalAlignment.Center,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(PanelWidth - 40f, 0f)
         };
         message.AddThemeFontSizeOverride("font_size", 15);
         content.AddChild(message);
@@ -30,13 +48,7 @@ public partial class RiftLeavePrompt : PanelContainer
         buttons.AddChild(CreateButton("Encerrar e voltar", Confirm));
         buttons.AddChild(CreateButton("Continuar na Fenda", Hide));
         content.AddChild(buttons);
-        AddChild(content);
-    }
-
-    public void Open(Action confirm)
-    {
-        _confirm = confirm;
-        Visible = true;
+        return content;
     }
 
     private static Button CreateButton(string text, Action press)
