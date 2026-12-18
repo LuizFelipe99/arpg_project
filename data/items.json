@@ -153,7 +153,7 @@
     "id": "runic_buckler",
     "name": "Broquel Rúnico",
     "slot": "Shield",
-    "iconPath": "res://assets/items/shield.png",
+    "iconPath": "res://assets/items/shield_light.png",
     "baseStat": {
       "stat": "MaximumMana",
       "minimum": 8,
@@ -183,9 +183,9 @@
   },
   {
     "id": "tower_shield",
-    "name": "Escudo-Torre",
+    "name": "Escudo Longo",
     "slot": "Shield",
-    "iconPath": "res://assets/items/shield.png",
+    "iconPath": "res://assets/items/shield_heavy.png",
     "baseStat": {
       "stat": "Armor",
       "minimum": 7,
@@ -199,9 +199,9 @@
   },
   {
     "id": "silk_hood",
-    "name": "Capuz de Seda",
+    "name": "Diadema de Seda",
     "slot": "Helmet",
-    "iconPath": "res://assets/items/helmet.png",
+    "iconPath": "res://assets/items/helmet_light.png",
     "baseStat": {
       "stat": "MaximumMana",
       "minimum": 8,
@@ -233,7 +233,7 @@
     "id": "great_helm",
     "name": "Elmo Fechado",
     "slot": "Helmet",
-    "iconPath": "res://assets/items/helmet.png",
+    "iconPath": "res://assets/items/helmet_heavy.png",
     "baseStat": {
       "stat": "MaximumHealth",
       "minimum": 12,
@@ -247,9 +247,9 @@
   },
   {
     "id": "runic_robe",
-    "name": "Manto Rúnico",
+    "name": "Túnica Rúnica",
     "slot": "Armor",
-    "iconPath": "res://assets/items/armor.png",
+    "iconPath": "res://assets/items/armor_light.png",
     "baseStat": {
       "stat": "MaximumMana",
       "minimum": 12,
@@ -281,7 +281,7 @@
     "id": "plate_armor",
     "name": "Armadura de Placas",
     "slot": "Armor",
-    "iconPath": "res://assets/items/armor.png",
+    "iconPath": "res://assets/items/armor_heavy.png",
     "baseStat": {
       "stat": "Armor",
       "minimum": 8,
@@ -297,7 +297,7 @@
     "id": "linen_trousers",
     "name": "Calça de Linho",
     "slot": "Pants",
-    "iconPath": "res://assets/items/pants.png",
+    "iconPath": "res://assets/items/pants_light.png",
     "baseStat": {
       "stat": "MoveSpeed",
       "minimum": 0.02,
@@ -327,9 +327,9 @@
   },
   {
     "id": "chain_leggings",
-    "name": "Perneiras de Malha",
+    "name": "Perneiras Reforçadas",
     "slot": "Pants",
-    "iconPath": "res://assets/items/pants.png",
+    "iconPath": "res://assets/items/pants_heavy.png",
     "baseStat": {
       "stat": "MaximumHealth",
       "minimum": 12,
@@ -345,7 +345,7 @@
     "id": "traveler_boots",
     "name": "Botas do Viajante",
     "slot": "Boots",
-    "iconPath": "res://assets/items/boots.png",
+    "iconPath": "res://assets/items/boots_light.png",
     "baseStat": {
       "stat": "MoveSpeed",
       "minimum": 0.03,
@@ -377,7 +377,7 @@
     "id": "iron_greaves",
     "name": "Botas de Ferro",
     "slot": "Boots",
-    "iconPath": "res://assets/items/boots.png",
+    "iconPath": "res://assets/items/boots_heavy.png",
     "baseStat": {
       "stat": "MaximumHealth",
       "minimum": 10,
@@ -409,7 +409,7 @@
     "id": "amber_amulet",
     "name": "Amuleto de Âmbar",
     "slot": "Amulet",
-    "iconPath": "res://assets/items/amulet.png",
+    "iconPath": "res://assets/items/amulet_amber.png",
     "baseStat": {
       "stat": "CriticalDamage",
       "minimum": 0.1,
@@ -425,7 +425,7 @@
     "id": "wolf_amulet",
     "name": "Amuleto do Lobo",
     "slot": "Amulet",
-    "iconPath": "res://assets/items/amulet.png",
+    "iconPath": "res://assets/items/amulet_wolf.png",
     "baseStat": {
       "stat": "HealthRegeneration",
       "minimum": 1,
@@ -457,7 +457,7 @@
     "id": "sapphire_ring",
     "name": "Anel de Safira",
     "slot": "Ring",
-    "iconPath": "res://assets/items/ring.png",
+    "iconPath": "res://assets/items/ring_sapphire.png",
     "baseStat": {
       "stat": "MaximumMana",
       "minimum": 6,
@@ -473,7 +473,7 @@
     "id": "ruby_ring",
     "name": "Anel de Rubi",
     "slot": "Ring",
-    "iconPath": "res://assets/items/ring.png",
+    "iconPath": "res://assets/items/ring_ruby.png",
     "baseStat": {
       "stat": "MaximumHealth",
       "minimum": 8,
