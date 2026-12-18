@@ -1,4 +1,5 @@
 using System.Globalization;
+using ArpgBase.Audio;
 using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using ArpgBase.Interface;
@@ -47,7 +48,8 @@ public partial class Game : Node2D
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
         GameSettings.Apply();
         _catalog = new GameCatalog();
-        _combatDirector.Initialize(_catalog, _random);
+        var soundBoard = CreateSoundBoard();
+        _combatDirector.Initialize(_catalog, _random, soundBoard);
         InitializePlayer();
         var lootGenerator = new LootGenerator(_catalog, _random);
         _wallet = new AccountWallet(GameSession.AccountDirectory);
@@ -77,7 +79,24 @@ public partial class Game : Node2D
         _groupTravel.Initialize();
         _navigator.ZoneBuilt += ConnectZone;
         _navigator.ZoneEntered += HandleZoneEntered;
+        new AudioCues(soundBoard, CreateMusicPlayer()).Connect(_player, _lootSpawner, _navigator);
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
+    }
+
+    private SoundBoard CreateSoundBoard()
+    {
+        var soundBoard = new SoundBoard { Name = "SoundBoard" };
+        AddChild(soundBoard);
+        soundBoard.Initialize(_catalog.Audio);
+        return soundBoard;
+    }
+
+    private MusicPlayer CreateMusicPlayer()
+    {
+        var musicPlayer = new MusicPlayer { Name = "MusicPlayer" };
+        AddChild(musicPlayer);
+        musicPlayer.Initialize(_catalog.Audio);
+        return musicPlayer;
     }
 
     private HudServices CreateHudServices(LootGenerator lootGenerator)

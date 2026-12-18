@@ -1,3 +1,4 @@
+using ArpgBase.Audio;
 using ArpgBase.Combat.Spells;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
@@ -34,9 +35,11 @@ public partial class CombatDirector : Node2D
 
     private DamageDealer _damageDealer = null!;
     private SpellCaster _spellCaster = null!;
+    private CombatSounds _sounds = null!;
 
-    public void Initialize(GameCatalog catalog, Random random)
+    public void Initialize(GameCatalog catalog, Random random, SoundBoard soundBoard)
     {
+        _sounds = new CombatSounds(soundBoard);
         _damageDealer = new DamageDealer(catalog, _horde, _effects, random);
         _spellCaster = new SpellCaster(new SpellToolkit(
             _damageDealer, _horde, _effects, random, LaunchProjectile, AddArea));
@@ -47,7 +50,7 @@ public partial class CombatDirector : Node2D
     public void RegisterPlayer(Player player)
     {
         player.ShotRequested += Attack;
-        player.SkillCast += _spellCaster.Cast;
+        player.SkillCast += CastSpell;
         player.Damaged += ShowPlayerDamage;
         player.MessageRaised += message =>
             _effects.ShowText(player.GlobalPosition + Vector2.Up * 70f, message, MessageColor, 16);
@@ -60,7 +63,7 @@ public partial class CombatDirector : Node2D
 
     public void Replay(SkillCast cast)
     {
-        _spellCaster.Cast(cast);
+        CastSpell(cast);
     }
 
     public void Clear()
@@ -71,8 +74,15 @@ public partial class CombatDirector : Node2D
         }
     }
 
+    private void CastSpell(SkillCast cast)
+    {
+        _sounds.PlaySpell(cast);
+        _spellCaster.Cast(cast);
+    }
+
     private void Attack(ShotRequest request)
     {
+        _sounds.PlayAttack(request);
         if (request.Shooter.Character.Class.IsMelee)
         {
             SwingWeapon(request);
@@ -157,6 +167,7 @@ public partial class CombatDirector : Node2D
 
     private void ShowEnemyDamage(Enemy enemy, DamageHit hit)
     {
+        _sounds.PlayEnemyHit(hit);
         if (hit.IsFromAlly)
         {
             return;
@@ -191,6 +202,7 @@ public partial class CombatDirector : Node2D
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
     {
+        _sounds.PlayEnemyDeath();
         var particleCount = enemy.IsElite ? 50 : 16;
         _effects.EmitBurst(enemy.Center, Color.FromHtml(enemy.Definition.BloodColor), particleCount, 300f);
         var character = hit.Source.Character;
@@ -223,6 +235,7 @@ public partial class CombatDirector : Node2D
 
     private void ShowPlayerDamage(Player player)
     {
+        _sounds.PlayPlayerHurt();
         _effects.EmitBurst(player.GlobalPosition + Vector2.Up * 20f, DangerColor, 8, 200f);
     }
 }

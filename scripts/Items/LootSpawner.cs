@@ -37,6 +37,7 @@ public partial class LootSpawner : Node2D
 
     public event Action? ItemCollected;
     public event Action<int>? SharedItemClaimed;
+    public event Action<ItemInstance, bool>? ItemDropped;
 
     public void Initialize(
         GameCatalog catalog,
@@ -213,7 +214,8 @@ public partial class LootSpawner : Node2D
 
     private void SpawnItem(ItemInstance item, Vector2 position)
     {
-        CreateItemDrop(item, position);
+        var lootDrop = CreateItemDrop(item, position);
+        ItemDropped?.Invoke(item, lootDrop.IsRevealed);
     }
 
     private LootDrop CreateItemDrop(ItemInstance item, Vector2 position)

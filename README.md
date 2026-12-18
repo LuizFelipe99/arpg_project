@@ -219,11 +219,37 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
 
+## Sons e música
+
+O áudio fica em `assets/audio`: efeitos em `effects/` e músicas em `music/`. A tabela `data/audio.json` liga cada som aos arquivos e define volume (dB), vozes ao mesmo tempo (`maximumVoices`), intervalo mínimo entre dois toques (`minimumIntervalSeconds`) e variação de tom (`randomPitch`). Cada som pode ter várias variações, sorteadas sem repetir a anterior.
+
+| Som | Quando toca |
+|---|---|
+| `attack_swing`, `attack_bow`, `attack_magic` | Ataque básico: corpo a corpo, arco ou orbe |
+| `hit`, `hit_critical` | Acerto em monstro (dano por tempo não toca) |
+| `enemy_death`, `player_hurt` | Monstro morre, herói leva dano |
+| `spell_<elemento>` | Magia, pelo elemento dela (arcano, fogo, gelo, raio, morte, veneno e físico). Magias que ficam ligadas não tocam a cada renovação |
+| `drop_item`, `drop_legendary`, `drop_unique`, `drop_profane` | Item cai no chão. Raridade sem som próprio usa `drop_item`. Itens escondidos pelo filtro de loot não tocam |
+| `potion`, `level_up` | Poção bebida, nível ganho |
+
+A música troca pelo tipo de zona (`town`, `hunt` e `boss`), com transição suave de 2 segundos, e repete sem emenda.
+
+Há três canais de volume, cada um com o seu controle em Configurações: geral, música e efeitos (`AudioChannel`). Os barramentos `Music` e `Effects` são criados em `AudioBuses` ao abrir o jogo, sem mexer no `project.godot`. O de efeitos tem compressor e limitador, e o geral tem limitador, para muitos acertos juntos não estourarem. O limite de vozes e o intervalo mínimo de cada som ajudam no mesmo sentido. Saves de configuração antigos abrem com música em 60% e efeitos em 80%.
+
+O código fica em `scripts/Audio`. Os sons são gerados por código com `tools/audio/generate_audio.py` (Python 3 com numpy e scipy, e ffmpeg com libvorbis). Para mudar um som, edite `tools/audio/effects.py` ou `tools/audio/music.py` e gere de novo:
+
+```powershell
+python tools/audio/generate_audio.py
+python tools/audio/generate_audio.py hit town
+```
+
+O segundo comando gera só os sons e músicas com esses nomes.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
 |---|---|
-| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências e chefes |
+| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências, chefes e sons |
 | `scenes/` | Cenas do Godot |
 | `scripts/Core` | Orquestração, catálogo, viagem entre zonas e autosave |
 | `scripts/World` | Geração de mapas, cidade, waypoint, portal e navegação |
@@ -235,6 +261,8 @@ Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `sc
 | `scripts/Online` | Sala, jogadores juntos na cidade e nos mapas, e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
 | `scripts/Interface` | HUD, barra de ações e janelas |
+| `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
+| `tools/audio` | Gerador dos sons e das músicas |
 
 ## Save
 
@@ -263,3 +291,5 @@ Cenário do ato 2: também adaptado do Pixel Crawler - Free Pack, recolorido par
 Moldura da vida e da mana: arte própria do projeto, desenhada por código no jogo (`PlayerFrameArt`), inspirada só no estilo de ARPGs como Hero Siege.
 
 Ícones dos itens: adaptados do 38 Free Fantasy Weapons & Armor Icons, de AssetSmithy (https://assetsmithy.itch.io), com anel, amuleto e os três cintos nossos. Termos em `assets/items/LICENSE.txt`. Os arquivos não podem ser redistribuídos soltos, então o repositório deve continuar privado.
+
+Sons e músicas: áudio próprio do projeto, gerado por código em `tools/audio` (sem amostras de terceiros).
