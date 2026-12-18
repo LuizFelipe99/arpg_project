@@ -39,7 +39,7 @@ public sealed class SceneryPlanter(ZoneLayout layout, SceneryDefinition scenery,
 
     public bool IsWild(Vector2I cell)
     {
-        return !layout.IsWalkable(cell) && !layout.HiddenBlockedCells.Contains(cell);
+        return !layout.IsWalkable(cell) && !layout.HiddenBlockedCells.Contains(cell) && !layout.IsLiquid(cell);
     }
 
     private IReadOnlyList<SceneryProp> SelectStandingProps(Vector2I cell)

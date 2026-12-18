@@ -23,6 +23,7 @@ public sealed class ZoneLayout(int width, int height)
     public Vector2I? TrainingCell { get; set; }
     public HashSet<Vector2I> PavedCells { get; } = [];
     public HashSet<Vector2I> HiddenBlockedCells { get; } = [];
+    public HashSet<Vector2I> LiquidCells { get; } = [];
     public List<Vector2I> TorchCells { get; } = [];
     public List<Vector2I> PackCells { get; } = [];
     public List<Vector2I> CrystalCells { get; } = [];
@@ -44,6 +45,21 @@ public sealed class ZoneLayout(int width, int height)
     public void SetWalkable(Vector2I cell, bool isWalkable)
     {
         _walkableCells[cell.X, cell.Y] = isWalkable;
+    }
+
+    public bool IsLiquid(Vector2I cell) => LiquidCells.Contains(cell);
+
+    public void Flood(Vector2I cell)
+    {
+        SetWalkable(cell, false);
+        HiddenBlockedCells.Remove(cell);
+        LiquidCells.Add(cell);
+    }
+
+    public void Drain(Vector2I cell)
+    {
+        LiquidCells.Remove(cell);
+        SetWalkable(cell, true);
     }
 
     public void Carve(Rect2I area)
