@@ -80,7 +80,7 @@ Os mapas de caça são abertos: clareiras largas, de bordas irregulares, ligadas
 
 ### Mecânicas de mapa
 
-Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que ela é e onde está. Antes disso ela não aparece. Depois, ela aparece em todas as visitas a um mapa fixo do ato seguinte, uma vez por visita, num grupo de monstros sorteado na metade do mapa mais longe da entrada e do waypoint, para que sair e entrar não valha mais do que jogar o mapa. O mapa-múndi marca o mapa com um losango da cor da mecânica, e o texto do mapa diz o nome dela. O minimapa mostra a mecânica quando o jogador chega perto. Nenhuma bloqueia o caminho.
+Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que ela é e onde está. Antes disso ela não aparece. Depois, ela aparece em todas as visitas a um mapa fixo do ato seguinte, uma vez por visita, num grupo de monstros sorteado na metade do mapa mais longe da entrada e do waypoint, para que sair e entrar não valha mais do que jogar o mapa. O mapa-múndi marca o mapa com um losango da cor da mecânica, e o texto do mapa diz o nome dela. O minimapa e o mapa da área (Tab) mostram a mecânica com um losango da cor dela desde a entrada no mapa, mesmo na parte ainda não explorada, e o losango some quando ela termina. O portal do guardião da Fenda também aparece neles, na cor da Fenda. Nenhuma bloqueia o caminho.
 
 | Ato | Mecânica | Onde | Como funciona |
 |---|---|---|---|

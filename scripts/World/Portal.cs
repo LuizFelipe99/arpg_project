@@ -10,6 +10,8 @@ public partial class Portal : Interactable
 
     [Export] private Color _portalColor = new(0.72f, 0.36f, 1f);
 
+    public Color PortalColor => _portalColor;
+
     public void Paint(Color color)
     {
         _portalColor = color;

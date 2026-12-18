@@ -143,6 +143,7 @@ public partial class GuardedChest : MapMechanicSite
     private void Finish()
     {
         State = GuardedChestState.Opened;
+        IsMarked = false;
         _body.Texture = GD.Load<Texture2D>(_rules.OpenTexturePath);
         SetPrompt("Strongbox aberto");
         _grantReward(GlobalPosition);

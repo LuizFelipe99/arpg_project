@@ -55,6 +55,7 @@ public partial class Altar : MapMechanicSite
         }
 
         IsUsed = true;
+        IsMarked = false;
         Interacted -= Accept;
         _visitor.Character.PotionBelt.Bless(
         [

@@ -125,11 +125,18 @@ public partial class MinimapView : Control
         DrawLandmark(zone, zone.Stash, StashColor);
         DrawLandmark(zone, zone.MerchantStand, MerchantColor);
         DrawLandmark(zone, zone.TownPortal, TownPortalColor);
-        foreach (var mechanic in zone.Mechanics.Where(mechanic => mechanic.IsMarked))
+        foreach (var mechanic in zone.Mechanics.Where(IsStillInWorld).Where(mechanic => mechanic.IsMarked))
         {
-            DrawLandmark(zone, mechanic, mechanic.MarkerColor);
+            DrawMarker(mechanic.GlobalPosition, mechanic.MarkerColor);
+        }
+
+        foreach (var riftPortal in zone.RiftPortals.Where(IsStillInWorld))
+        {
+            DrawMarker(riftPortal.GlobalPosition, riftPortal.PortalColor);
         }
     }
+
+    private static bool IsStillInWorld(GodotObject landmark) => GodotObject.IsInstanceValid(landmark) && !landmark.IsQueuedForDeletion();
 
     private void DrawLandmark(Zone zone, Interactable? landmark, Color color)
     {
@@ -138,7 +145,12 @@ public partial class MinimapView : Control
             return;
         }
 
-        var center = ToView(landmark.GlobalPosition);
+        DrawMarker(landmark.GlobalPosition, color);
+    }
+
+    private void DrawMarker(Vector2 worldPosition, Color color)
+    {
+        var center = ToView(worldPosition);
         var radius = PixelsPerCell * 1.5f;
         DrawDiamond(center, radius + 2f, Colors.Black);
         DrawDiamond(center, radius, color);
