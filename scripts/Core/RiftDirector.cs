@@ -186,14 +186,17 @@ public sealed class RiftDirector(
     private void PlaceMechanics(Zone zone, RiftPlan plan)
     {
         var unlockedIds = player.Character.World.UnlockedMechanicIds;
-        var mechanics = catalog.MapMechanics.Mechanics
+        var unlockedMechanics = catalog.MapMechanics.Mechanics
             .Where(mechanic => unlockedIds.Contains(mechanic.Id))
             .OrderBy(_ => random.Next())
-            .Take(plan.MechanicCount);
-        foreach (var mechanic in mechanics)
+            .ToList();
+        var plannedMechanics = unlockedMechanics.Take(plan.MechanicCount).ToList();
+        foreach (var mechanic in plannedMechanics)
         {
             mapMechanics.Place(zone, mechanic, plan.Difficulty);
         }
+
+        mapMechanics.PlaceBonusMechanics(zone, unlockedMechanics.Except(plannedMechanics), plan.Difficulty);
     }
 
     private void HandleZoneEntered(Zone zone)

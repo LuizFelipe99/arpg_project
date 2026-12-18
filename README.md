@@ -56,7 +56,7 @@ A roda do mouse muda o zoom da câmera em passos de 10%, de 60% (mais afastado) 
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
 
-No canto superior esquerdo fica a moldura do herói (`PlayerFrame`): retrato numa moldura escura com pontas, nome da classe em vermelho, barra de vida vermelha e de mana azul com o valor atual / máximo escrito dentro, uma faixa fina de experiência e, embaixo do retrato, um escudo com o nível. A arte é desenhada por código em pixels grandes (`PlayerFrameArt`), sem brilho nem piscar. Tamanhos, posição, escala dos pixels e tamanhos de fonte ficam em `data/hud_frame.json`. Ao lado do escudo há um losango para o nível de paragon, que ainda não existe: ele fica escondido (`showsParagon: false`). Para ligar, troque para `true` e passe o valor em `PlayerFrame.ParagonLevel` (hoje devolve 0).
+No canto superior esquerdo fica a moldura do herói (`PlayerFrame`): retrato numa moldura escura com pontas, nome da classe em vermelho, barra de vida vermelha e de mana azul com o valor atual / máximo escrito dentro, uma faixa fina de experiência e, embaixo do retrato, um escudo com o nível. A arte é desenhada por código em pixels grandes (`PlayerFrameArt`), sem brilho nem piscar. Tamanhos, posição, escala dos pixels e tamanhos de fonte ficam em `data/hud_frame.json`. Ao lado do escudo há um losango com o nível de Paragon, que aparece a partir do nível 100 (`showsParagon` em `data/hud_frame.json`). Nesse ponto, a faixa de experiência passa a mostrar a experiência de Paragon.
 
 **Sem clarões nem efeitos de área** fica ligado por padrão, inclusive em configurações antigas, porque muitos clarões seguidos causam tontura e enjoo. Com ele ligado, as explosões e os cones das magias e da queima não são desenhados nem soltam faíscas: o dano em área aparece só na vida dos inimigos. A tela não fica mais vermelha ao levar dano, e os inimigos atingidos não piscam. Os cortes do ataque continuam, limitados por `FlashLimiter` (3 fortes por segundo, os outros fracos, nunca empilhados no mesmo lugar e no máximo 6 ao mesmo tempo), as faíscas caem pela metade (até 350 na tela), e as áreas que ficam no chão, como auras e círculos, continuam visíveis. Os avisos dos perigos dos chefes nunca são escondidos. Desligado, tudo volta a ser como antes.
 
@@ -109,6 +109,28 @@ No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os mon
 Cada monstro e chefe pode resistir ou ser fraco a elementos, inclusive Físico (`resistances` em `data/enemies.json`, de -25% a 35%, nunca imune). O tema do mapa orienta: monstros de gelo resistem a gelo e são fracos a fogo, os de fogo do ato 4 o contrário, e assim por diante. Pesadelo soma 5% e Inferno 10% às resistências (`resistanceBonus` em `data/difficulties.json`), sem passar de 75%. O número de dano mostra "resistiu" em cinza ou "fraco!" em laranja, e a barra do chefe lista as resistências e fraquezas dele. O bônus raro **Ignora resistência** (5% a 12%, em arma e amuleto, a partir de Raro) desconta da resistência. A conta fica em `DamageFormula.ApplyResistance` e vale também para queimadura, sangramento e veneno. O DPS mostrado não considera alvo, então não muda. O boneco de treino não tem resistência. Os valores foram escolhidos para que, no Normal, uma build de um elemento só cause pelo menos 75% do dano em qualquer mapa e chefe (70% no Pesadelo e 65% no Inferno), e a vida dos monstros e chefes em `difficulties.json` caiu de 2% a 4% para compensar a perda média de dano.
 
 Elites ganham uma habilidade, escrita acima deles antes de atacarem: **Veloz** (35% mais rápido), **Blindado** (+15% de resistência a tudo) ou **Explosivo** (explode ao morrer, com o aviso no chão). A habilidade sai da posição em que o elite nasceu, então é a mesma para todos no co-op.
+
+## Paragon
+
+O nível 100 continua sendo o máximo para atributos e pontos de magia. Depois dele, toda a experiência vai para o **Paragon**, com níveis próprios: cada nível de Paragon dá 1 ponto (até o Paragon 100). A experiência do primeiro nível é parecida com a do nível 99 para o 100 e cresce 5% a cada nível. A subida de Paragon toca o som e enche vida e mana, como um nível normal. A experiência que sobra ao chegar no 100 já entra no Paragon.
+
+Os pontos vão na segunda aba da janela do personagem (C ou K), **Paragon**, numa árvore chamada **Constelação**, inspirada no Atlas do Path of Exile 1. Ela fortalece as mecânicas de mapa: o centro, **Despertar**, dá 2% de chance de cada mecânica liberada aparecer a mais, e dele saem quatro ramos, um por mecânica, cada um com 5 nós:
+
+| Nó | Strongbox | Altar | Mini-chefe | Monstro do tesouro |
+|---|---|---|---|---|
+| Presença (5 pontos) | +3% por ponto de chance de aparecer a mais | igual | igual | igual |
+| Raridade (8) | +10% de peso para nascer azul, amarelo ou vermelho | +5% na força do bônus | +5% de raridade dos itens do tesouro | +5% de raridade dos itens |
+| Intensidade (8) | +5% de monstros por onda | +10% de duração | +5% de vida e dano, e o tesouro cresce junto | +10% de tempo antes de fugir |
+| Tesouro (8) | +5% de itens, ouro e essências | -5% na força do risco | +5% de itens, ouro e essências | +5% de itens, ouro e essências |
+| Ponta (1) | Cofre Amaldiçoado: +60% de peso de raridade | Devoção Eterna: +50% de duração | Caçada Real: +50% no tesouro | Ganância: +10% de chance de aparecer |
+
+Um nó só recebe ponto se um dos nós ligados antes dele já tiver ponto, a partir do Despertar. A árvore tem 121 pontos e o Paragon dá 100, então é preciso escolher. **Redistribuir paragon** devolve todos os pontos, sem custo. Os pontos valem para o personagem todo, não para cada build.
+
+A chance de aparecer a mais vale em qualquer mapa de caça e nas Fendas, para cada mecânica liberada que ainda não esteja no mapa, sorteada a cada visita. Quantidades que não dão número inteiro (por exemplo, 4 itens com +10%) sorteiam a sobra: 4,4 itens dão 5 em 40% das vezes. A tela da Constelação mostra os bônus ativos de cada mecânica, e cada nó explica o efeito ao passar o mouse.
+
+Tudo fica em `data/paragon.json`: nível máximo, pontos por nível, experiência, e cada nó com mecânica (`mechanicId`, vazio vale para todas), efeito (`SpawnChance`, `Rarity`, `Intensity` ou `Reward`), valor por ponto, máximo, posição, nós exigidos, texto e ícone. Os ícones ficam em `assets/paragon`, em SVG, e são gerados por `tools/art/generate_paragon_icons.py` (só Python 3). O código fica em `scripts/Paragon`: `ParagonProgress` guarda nível, experiência e pontos, e `MechanicBoostRules` aplica os bônus às regras de cada mecânica em `MapMechanicDirector`. A tela fica em `ParagonPage` e `ParagonTreeView`.
+
+O save ganhou `ParagonLevel`, `ParagonExperience` e `ParagonRanks`; saves antigos abrem com Paragon 0. Se uma tabela mudar e os pontos salvos não forem mais válidos, eles voltam todos para o personagem. No co-op, as mecânicas são geradas por quem abriu a sala, então valem os bônus de Paragon dele, e o Paragon ainda não aparece para os amigos.
 
 ## Dificuldades
 
@@ -206,7 +228,7 @@ O Bolsinho é o companheiro de todos os personagens: uma bolsinha de couro com a
 
 ## Classes e atributos
 
-`data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.
+`data/classes.json` define cada classe: valores base, crescimento por nível, atributos iniciais e atributo principal, que aumenta o dano total. `data/attributes.json` define o que cada ponto de atributo concede. Cada nível dá 4 pontos, até o nível máximo 100; depois dele vem o Paragon. `attackRange` acima de zero faz a classe lutar corpo a corpo. Itens, afixos, árvores e aparências têm `classId`: uma classe só encontra o que pode usar.
 
 Cada classe pertence a uma família (`familyId` em `classes.json`; nomes em `data/class_families.json`). Hoje são o **Mago** (Elementalista, Ceifador e Necromante), o **Guerreiro** (Viking, Duelista e Guardião) e o **Arqueiro** (Saraivada, Peçonha e Atirador de Elite). O Elementalista é o antigo Arcanista (`classId` `arcanist`), com uma árvore só que junta o melhor do Piromante e do Tempestário; o Ceifador (`reaper`) usa magias de Morte, que amaldiçoam, e o Necromante (`necromancer`), magias de Veneno, que acumulam doses. Os três usam cajados e varinhas, e as aparências do Elementalista.
 

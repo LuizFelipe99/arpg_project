@@ -453,6 +453,11 @@ public partial class Hud : CanvasLayer
             hints.Add($"{character.Skills.AvailableAugmentPoints} de aprimoramento [K]");
         }
 
+        if (character.IsAtMaximumLevel && character.Paragon.HasInvestableNode())
+        {
+            hints.Add($"{character.Paragon.AvailablePoints} pontos de paragon [C]");
+        }
+
         return string.Join("   •   ", hints);
     }
 

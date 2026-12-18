@@ -1,6 +1,7 @@
 using ArpgBase.Combat;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
+using ArpgBase.Paragon;
 using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
@@ -8,16 +9,43 @@ using Godot;
 namespace ArpgBase.Core;
 
 public sealed class MapMechanicDirector(
-    GameCatalog catalog, EnemyHorde horde, HazardField hazards, LootSpawner lootSpawner, Random random)
+    GameCatalog catalog,
+    EnemyHorde horde,
+    HazardField hazards,
+    LootSpawner lootSpawner,
+    Random random,
+    Func<string, MechanicBoost> findBoost)
 {
     private const int SpawnDirectionCount = 8;
 
     public void Populate(Zone zone, WorldProgress progress, DifficultyDefinition difficulty)
     {
-        foreach (var mechanic in progress.FindActiveMechanics(zone.Definition, difficulty))
+        if (zone.Definition.Kind != ZoneKind.Hunt)
+        {
+            return;
+        }
+
+        var fixedMechanics = progress.FindActiveMechanics(zone.Definition, difficulty).ToList();
+        foreach (var mechanic in fixedMechanics)
         {
             Place(zone, mechanic, difficulty);
         }
+
+        PlaceBonusMechanics(zone, progress.FindUnlockedMechanics(difficulty).Except(fixedMechanics), difficulty);
+    }
+
+    public void PlaceBonusMechanics(
+        Zone zone, IEnumerable<MapMechanicDefinition> candidates, DifficultyDefinition difficulty)
+    {
+        foreach (var mechanic in candidates.Where(RollsBonusAppearance).ToList())
+        {
+            Place(zone, mechanic, difficulty);
+        }
+    }
+
+    private bool RollsBonusAppearance(MapMechanicDefinition mechanic)
+    {
+        return random.NextSingle() < findBoost(mechanic.Id).SpawnChance;
     }
 
     public void Place(Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty)
@@ -27,19 +55,20 @@ public sealed class MapMechanicDirector(
             return;
         }
 
+        var boost = findBoost(mechanic.Id);
         switch (mechanic.Kind)
         {
             case MapMechanicKind.GuardedChest:
-                zone.PlaceMechanic(CreateGuardedChest(zone, mechanic, difficulty, cell), cell);
+                zone.PlaceMechanic(CreateGuardedChest(zone, mechanic, difficulty, cell, boost), cell);
                 return;
             case MapMechanicKind.Altar:
-                zone.PlaceMechanic(CreateAltar(mechanic), cell);
+                zone.PlaceMechanic(CreateAltar(mechanic, boost), cell);
                 return;
             case MapMechanicKind.MiniBoss:
-                zone.PlaceMechanic(CreateMiniBossLair(zone, mechanic, difficulty, cell), cell);
+                zone.PlaceMechanic(CreateMiniBossLair(zone, mechanic, difficulty, cell, boost), cell);
                 return;
             case MapMechanicKind.TreasureMonster:
-                zone.PlaceMechanic(CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell), cell);
+                zone.PlaceMechanic(CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell, boost), cell);
                 return;
         }
     }
@@ -65,10 +94,11 @@ public sealed class MapMechanicDirector(
     }
 
     private GuardedChest CreateGuardedChest(
-        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell)
+        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell, MechanicBoost boost)
     {
         var rules = catalog.MapMechanics.GuardedChest;
-        var tier = random.PickWeighted(rules.Tiers, candidate => candidate.Weight);
+        var boostedRules = new MechanicBoostRules(boost, random);
+        var tier = boostedRules.Apply(random.PickWeighted(rules.Tiers, candidate => boostedRules.WeighTier(rules, candidate)));
         var level = difficulty.GetLevel(zone.Definition);
         var treasure = new TreasureDrop(
             level, difficulty, tier.RewardItemCount, tier.RewardQuality, tier.GoldMultiplier, tier.EssenceRolls);
@@ -83,18 +113,20 @@ public sealed class MapMechanicDirector(
         return chest;
     }
 
-    private Altar CreateAltar(MapMechanicDefinition mechanic)
+    private Altar CreateAltar(MapMechanicDefinition mechanic, MechanicBoost boost)
     {
-        var rules = catalog.MapMechanics.Altar;
+        var boostedRules = new MechanicBoostRules(boost, random);
+        var rules = boostedRules.Apply(catalog.MapMechanics.Altar);
         var altar = new Altar();
-        altar.Prepare(rules.Offers[random.Next(rules.Offers.Count)], rules, Color.FromHtml(mechanic.ColorHex));
+        altar.Prepare(
+            boostedRules.Apply(rules.Offers[random.Next(rules.Offers.Count)]), rules, Color.FromHtml(mechanic.ColorHex));
         return altar;
     }
 
     private MiniBossLair CreateMiniBossLair(
-        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell)
+        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell, MechanicBoost boost)
     {
-        var rules = catalog.MapMechanics.MiniBoss;
+        var rules = new MechanicBoostRules(boost, random).Apply(catalog.MapMechanics.MiniBoss);
         var level = difficulty.GetLevel(zone.Definition);
         var strongestEnemy = zone.Definition.Enemies
             .Select(enemy => catalog.GetEnemy(enemy.EnemyId))
@@ -103,7 +135,10 @@ public sealed class MapMechanicDirector(
         var miniBoss = horde.Spawn(spawn);
         miniBoss.Empower(rules.HealthMultiplier, rules.DamageMultiplier);
         var treasure = new TreasureDrop(
-            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls);
+            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls)
+        {
+            ExtraRarityBonus = boost.Rarity
+        };
         var lair = new MiniBossLair();
         lair.Prepare(
             rules,
@@ -115,9 +150,9 @@ public sealed class MapMechanicDirector(
     }
 
     private TreasureMonsterTrail CreateTreasureMonsterTrail(
-        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell)
+        Zone zone, MapMechanicDefinition mechanic, DifficultyDefinition difficulty, Vector2I cell, MechanicBoost boost)
     {
-        var rules = catalog.MapMechanics.TreasureMonster;
+        var rules = new MechanicBoostRules(boost, random).Apply(catalog.MapMechanics.TreasureMonster);
         var level = difficulty.GetLevel(zone.Definition);
         var fastestEnemy = zone.Definition.Enemies
             .Select(enemy => catalog.GetEnemy(enemy.EnemyId))
@@ -127,7 +162,10 @@ public sealed class MapMechanicDirector(
         monster.Empower(rules.HealthMultiplier, 0f);
         monster.FleeSpeed = fastestEnemy.Speed * rules.FleeSpeedMultiplier;
         var treasure = new TreasureDrop(
-            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls);
+            level, difficulty, rules.RewardItemCount, rules.RewardQuality, rules.GoldMultiplier, rules.EssenceRolls)
+        {
+            ExtraRarityBonus = boost.Rarity
+        };
         var trail = new TreasureMonsterTrail();
         trail.Prepare(
             rules,

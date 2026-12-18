@@ -14,6 +14,7 @@ public partial class CharacterWindow : PanelContainer
 
     private static readonly Color ExperienceColor = new(1f, 1f, 1f, 0.6f);
     private static readonly Color SectionTitleColor = new(0.93f, 0.72f, 0.28f);
+    private static readonly string[] PageTitles = ["Personagem", "Paragon"];
 
     private readonly Label _titleLabel = new() { ThemeTypeVariation = "WindowTitle" };
     private readonly Label _experienceLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -22,6 +23,10 @@ public partial class CharacterWindow : PanelContainer
     private readonly SkillTreeBoard _skillTreeBoard = new();
     private readonly Button _skinButton = new() { ClipText = true };
     private readonly BuildBar _buildBar = new();
+    private readonly PanelTabs _pageTabs = new();
+    private readonly ParagonPage _paragonPage = new() { Visible = false, SizeFlagsVertical = SizeFlags.ExpandFill };
+
+    private HBoxContainer _characterPage = null!;
 
     private Character _character = null!;
 
@@ -36,15 +41,34 @@ public partial class CharacterWindow : PanelContainer
         _statSheet.Initialize(character);
         _skillTreeBoard.Initialize(character, catalog, tooltip);
         _skillTreeBoard.AugmentsRequested += skill => AugmentsRequested?.Invoke(skill);
+        _paragonPage.Initialize(character, catalog.MapMechanics.Mechanics, tooltip);
+        _pageTabs.Initialize(PageTitles, 0);
+        _pageTabs.TabSelected += ShowPage;
+        _characterPage = CreateBody();
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 10);
         content.AddChild(CreateHeader());
-        content.AddChild(new HSeparator());
-        content.AddChild(CreateBody());
+        content.AddChild(_pageTabs);
+        content.AddChild(_characterPage);
+        content.AddChild(_paragonPage);
         content.AddChild(CreateFooter());
         AddChild(content);
         character.Changed += RefreshWhenVisible;
         VisibilityChanged += RefreshWhenVisible;
+    }
+
+    private void ShowPage(int pageIndex)
+    {
+        var showsParagon = pageIndex == 1;
+        if (showsParagon)
+        {
+            _paragonPage.CustomMinimumSize = _characterPage.Size;
+        }
+
+        _characterPage.Visible = !showsParagon;
+        _paragonPage.Visible = showsParagon;
+        _pageTabs.Select(pageIndex);
+        RefreshWhenVisible();
     }
 
     private HBoxContainer CreateHeader()
@@ -134,14 +158,33 @@ public partial class CharacterWindow : PanelContainer
             return;
         }
 
-        _titleLabel.Text = $"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}";
-        _experienceLabel.Text = $"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}"
-            + DescribeRiftRecord();
+        _titleLabel.Text = $"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}"
+            + DescribeParagonLevel();
+        _experienceLabel.Text = DescribeExperience() + DescribeRiftRecord();
         _skinButton.Text = $"Aparência: {_character.Skin.Name}";
         _attributeList.Refresh();
         _statSheet.Refresh();
         _skillTreeBoard.Refresh();
         _buildBar.Refresh();
+        _paragonPage.Refresh();
+    }
+
+    private string DescribeParagonLevel()
+    {
+        return _character.IsAtMaximumLevel ? $"  •  Paragon {_character.Paragon.Level}" : string.Empty;
+    }
+
+    private string DescribeExperience()
+    {
+        if (!_character.IsAtMaximumLevel)
+        {
+            return $"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}";
+        }
+
+        var paragon = _character.Paragon;
+        return paragon.IsAtMaximumLevel
+            ? "Paragon máximo"
+            : $"Experiência de Paragon {paragon.Experience:N0} / {paragon.ExperienceToNextLevel:N0}";
     }
 
     private string DescribeRiftRecord()

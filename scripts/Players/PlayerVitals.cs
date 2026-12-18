@@ -12,6 +12,7 @@ public sealed class PlayerVitals
         RestoreAll();
         character.Changed += ClampToMaximum;
         character.LeveledUp += RestoreAll;
+        character.ParagonLeveledUp += RestoreAll;
     }
 
     public float Health { get; private set; }

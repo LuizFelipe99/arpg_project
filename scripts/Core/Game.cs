@@ -21,6 +21,7 @@ public partial class Game : Node2D
     private static readonly Vector2 TownPortalOffset = new(0f, -30f);
     private static readonly Color DangerColor = new(1f, 0.35f, 0.35f);
     private static readonly Color RewardColor = new(0.55f, 0.9f, 1f);
+    private static readonly Color ParagonColor = new(0.84f, 0.76f, 1f);
     private static readonly Color BossColor = new(1f, 0.62f, 0.25f);
 
     private readonly Random _random = new();
@@ -61,7 +62,8 @@ public partial class Game : Node2D
         _autosave.Saving += _wallet.SavePendingChanges;
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
-        _mapMechanics = new MapMechanicDirector(_catalog, _horde, _hazards, _lootSpawner, _random);
+        _mapMechanics = new MapMechanicDirector(
+            _catalog, _horde, _hazards, _lootSpawner, _random, mechanicId => _player.Character.Paragon.FindBoost(mechanicId));
         _companion = new LootCompanion();
         _companion.Initialize(_catalog.Companion, _player, _lootSpawner);
         AddChild(_companion);
@@ -170,6 +172,7 @@ public partial class Game : Node2D
         _hazards.RegisterPlayer(_player);
         _combatDirector.RegisterPlayer(_player);
         character.LeveledUp += CelebrateLevel;
+        character.ParagonLeveledUp += CelebrateParagonLevel;
     }
 
     private void TravelOnOwn(ZoneDefinition destination, bool isArrivingAtWaypoint)
@@ -408,6 +411,12 @@ public partial class Game : Node2D
     {
         _effects.EmitBurst(_player.GlobalPosition, RewardColor, 40, 380f);
         _hud.Announce($"Nível {_player.Character.Level}!{DescribeNewSkills()}", RewardColor);
+    }
+
+    private void CelebrateParagonLevel()
+    {
+        _effects.EmitBurst(_player.GlobalPosition, ParagonColor, 40, 380f);
+        _hud.Announce($"Paragon {_player.Character.Paragon.Level}! +1 ponto na {_catalog.Paragon.TreeName} [C]", ParagonColor);
     }
 
     private string DescribeNewSkills()

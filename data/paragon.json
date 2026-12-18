@@ -1,0 +1,326 @@
+{
+  "treeName": "Constelação",
+  "maximumLevel": 100,
+  "pointsPerLevel": 1,
+  "baseExperience": 150000,
+  "experienceGrowthPerLevel": 0.05,
+  "nodes": [
+    {
+      "id": "paragon_origin",
+      "name": "Despertar",
+      "mechanicId": null,
+      "effect": "SpawnChance",
+      "valuePerRank": 0.02,
+      "maximumRank": 1,
+      "column": 4,
+      "row": 4,
+      "requiredNodeIds": [],
+      "description": "+{value} de chance de cada mecânica liberada aparecer a mais em qualquer mapa de caça e Fenda",
+      "iconPath": "res://assets/paragon/origin.svg"
+    },
+    {
+      "id": "paragon_strongbox_presence",
+      "name": "Rastro de Ferro",
+      "mechanicId": "guarded_chest",
+      "effect": "SpawnChance",
+      "valuePerRank": 0.03,
+      "maximumRank": 5,
+      "column": 4,
+      "row": 3,
+      "requiredNodeIds": [
+        "paragon_origin"
+      ],
+      "description": "+{value} de chance de um Strongbox a mais em qualquer mapa de caça e Fenda",
+      "iconPath": "res://assets/paragon/strongbox_presence.svg"
+    },
+    {
+      "id": "paragon_strongbox_rarity",
+      "name": "Cofres Raros",
+      "mechanicId": "guarded_chest",
+      "effect": "Rarity",
+      "valuePerRank": 0.1,
+      "maximumRank": 8,
+      "column": 3,
+      "row": 2,
+      "requiredNodeIds": [
+        "paragon_strongbox_presence"
+      ],
+      "description": "+{value} de peso para o Strongbox nascer azul, amarelo ou vermelho",
+      "iconPath": "res://assets/paragon/strongbox_rarity.svg"
+    },
+    {
+      "id": "paragon_strongbox_intensity",
+      "name": "Ondas Furiosas",
+      "mechanicId": "guarded_chest",
+      "effect": "Intensity",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 5,
+      "row": 2,
+      "requiredNodeIds": [
+        "paragon_strongbox_presence"
+      ],
+      "description": "+{value} de monstros em cada onda do Strongbox",
+      "iconPath": "res://assets/paragon/strongbox_intensity.svg"
+    },
+    {
+      "id": "paragon_strongbox_reward",
+      "name": "Fundo Falso",
+      "mechanicId": "guarded_chest",
+      "effect": "Reward",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 4,
+      "row": 1,
+      "requiredNodeIds": [
+        "paragon_strongbox_rarity",
+        "paragon_strongbox_intensity"
+      ],
+      "description": "+{value} de itens, ouro e essências no tesouro do Strongbox",
+      "iconPath": "res://assets/paragon/strongbox_reward.svg"
+    },
+    {
+      "id": "paragon_strongbox_keystone",
+      "name": "Cofre Amaldiçoado",
+      "mechanicId": "guarded_chest",
+      "effect": "Rarity",
+      "valuePerRank": 0.6,
+      "maximumRank": 1,
+      "column": 4,
+      "row": 0,
+      "requiredNodeIds": [
+        "paragon_strongbox_reward"
+      ],
+      "description": "+{value} de peso para o Strongbox nascer azul, amarelo ou vermelho",
+      "iconPath": "res://assets/paragon/strongbox_keystone.svg"
+    },
+    {
+      "id": "paragon_altar_presence",
+      "name": "Peregrino",
+      "mechanicId": "altar",
+      "effect": "SpawnChance",
+      "valuePerRank": 0.03,
+      "maximumRank": 5,
+      "column": 5,
+      "row": 4,
+      "requiredNodeIds": [
+        "paragon_origin"
+      ],
+      "description": "+{value} de chance de um Altar a mais em qualquer mapa de caça e Fenda",
+      "iconPath": "res://assets/paragon/altar_presence.svg"
+    },
+    {
+      "id": "paragon_altar_rarity",
+      "name": "Bênção Forte",
+      "mechanicId": "altar",
+      "effect": "Rarity",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 6,
+      "row": 3,
+      "requiredNodeIds": [
+        "paragon_altar_presence"
+      ],
+      "description": "+{value} na força do bônus do Altar",
+      "iconPath": "res://assets/paragon/altar_rarity.svg"
+    },
+    {
+      "id": "paragon_altar_intensity",
+      "name": "Chama Lenta",
+      "mechanicId": "altar",
+      "effect": "Intensity",
+      "valuePerRank": 0.1,
+      "maximumRank": 8,
+      "column": 6,
+      "row": 5,
+      "requiredNodeIds": [
+        "paragon_altar_presence"
+      ],
+      "description": "+{value} na duração do Altar",
+      "iconPath": "res://assets/paragon/altar_intensity.svg"
+    },
+    {
+      "id": "paragon_altar_reward",
+      "name": "Fardo Leve",
+      "mechanicId": "altar",
+      "effect": "Reward",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 7,
+      "row": 4,
+      "requiredNodeIds": [
+        "paragon_altar_rarity",
+        "paragon_altar_intensity"
+      ],
+      "description": "-{value} na força do risco do Altar",
+      "iconPath": "res://assets/paragon/altar_reward.svg"
+    },
+    {
+      "id": "paragon_altar_keystone",
+      "name": "Devoção Eterna",
+      "mechanicId": "altar",
+      "effect": "Intensity",
+      "valuePerRank": 0.5,
+      "maximumRank": 1,
+      "column": 8,
+      "row": 4,
+      "requiredNodeIds": [
+        "paragon_altar_reward"
+      ],
+      "description": "+{value} na duração do Altar",
+      "iconPath": "res://assets/paragon/altar_keystone.svg"
+    },
+    {
+      "id": "paragon_mini_boss_presence",
+      "name": "Caçador de Elites",
+      "mechanicId": "mini_boss",
+      "effect": "SpawnChance",
+      "valuePerRank": 0.03,
+      "maximumRank": 5,
+      "column": 4,
+      "row": 5,
+      "requiredNodeIds": [
+        "paragon_origin"
+      ],
+      "description": "+{value} de chance de um Mini-chefe a mais em qualquer mapa de caça e Fenda",
+      "iconPath": "res://assets/paragon/mini_boss_presence.svg"
+    },
+    {
+      "id": "paragon_mini_boss_rarity",
+      "name": "Espólio Nobre",
+      "mechanicId": "mini_boss",
+      "effect": "Rarity",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 5,
+      "row": 6,
+      "requiredNodeIds": [
+        "paragon_mini_boss_presence"
+      ],
+      "description": "+{value} de raridade dos itens do tesouro do Mini-chefe",
+      "iconPath": "res://assets/paragon/mini_boss_rarity.svg"
+    },
+    {
+      "id": "paragon_mini_boss_intensity",
+      "name": "Fera Desperta",
+      "mechanicId": "mini_boss",
+      "effect": "Intensity",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 3,
+      "row": 6,
+      "requiredNodeIds": [
+        "paragon_mini_boss_presence"
+      ],
+      "description": "+{value} de vida e dano do Mini-chefe, e o tesouro cresce na mesma medida",
+      "iconPath": "res://assets/paragon/mini_boss_intensity.svg"
+    },
+    {
+      "id": "paragon_mini_boss_reward",
+      "name": "Troféu",
+      "mechanicId": "mini_boss",
+      "effect": "Reward",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 4,
+      "row": 7,
+      "requiredNodeIds": [
+        "paragon_mini_boss_rarity",
+        "paragon_mini_boss_intensity"
+      ],
+      "description": "+{value} de itens, ouro e essências no tesouro do Mini-chefe",
+      "iconPath": "res://assets/paragon/mini_boss_reward.svg"
+    },
+    {
+      "id": "paragon_mini_boss_keystone",
+      "name": "Caçada Real",
+      "mechanicId": "mini_boss",
+      "effect": "Reward",
+      "valuePerRank": 0.5,
+      "maximumRank": 1,
+      "column": 4,
+      "row": 8,
+      "requiredNodeIds": [
+        "paragon_mini_boss_reward"
+      ],
+      "description": "+{value} de itens, ouro e essências no tesouro do Mini-chefe",
+      "iconPath": "res://assets/paragon/mini_boss_keystone.svg"
+    },
+    {
+      "id": "paragon_treasure_presence",
+      "name": "Faro de Ouro",
+      "mechanicId": "treasure_monster",
+      "effect": "SpawnChance",
+      "valuePerRank": 0.03,
+      "maximumRank": 5,
+      "column": 3,
+      "row": 4,
+      "requiredNodeIds": [
+        "paragon_origin"
+      ],
+      "description": "+{value} de chance de um Monstro do tesouro a mais em qualquer mapa de caça e Fenda",
+      "iconPath": "res://assets/paragon/treasure_presence.svg"
+    },
+    {
+      "id": "paragon_treasure_rarity",
+      "name": "Bolsos Dourados",
+      "mechanicId": "treasure_monster",
+      "effect": "Rarity",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 2,
+      "row": 5,
+      "requiredNodeIds": [
+        "paragon_treasure_presence"
+      ],
+      "description": "+{value} de raridade dos itens do Monstro do tesouro",
+      "iconPath": "res://assets/paragon/treasure_rarity.svg"
+    },
+    {
+      "id": "paragon_treasure_intensity",
+      "name": "Pés Pesados",
+      "mechanicId": "treasure_monster",
+      "effect": "Intensity",
+      "valuePerRank": 0.1,
+      "maximumRank": 8,
+      "column": 2,
+      "row": 3,
+      "requiredNodeIds": [
+        "paragon_treasure_presence"
+      ],
+      "description": "+{value} no tempo para derrotar o Monstro do tesouro antes que ele fuja",
+      "iconPath": "res://assets/paragon/treasure_intensity.svg"
+    },
+    {
+      "id": "paragon_treasure_reward",
+      "name": "Saque Farto",
+      "mechanicId": "treasure_monster",
+      "effect": "Reward",
+      "valuePerRank": 0.05,
+      "maximumRank": 8,
+      "column": 1,
+      "row": 4,
+      "requiredNodeIds": [
+        "paragon_treasure_rarity",
+        "paragon_treasure_intensity"
+      ],
+      "description": "+{value} de itens, ouro e essências do Monstro do tesouro",
+      "iconPath": "res://assets/paragon/treasure_reward.svg"
+    },
+    {
+      "id": "paragon_treasure_keystone",
+      "name": "Ganância",
+      "mechanicId": "treasure_monster",
+      "effect": "SpawnChance",
+      "valuePerRank": 0.1,
+      "maximumRank": 1,
+      "column": 0,
+      "row": 4,
+      "requiredNodeIds": [
+        "paragon_treasure_reward"
+      ],
+      "description": "+{value} de chance de um Monstro do tesouro a mais em qualquer mapa de caça e Fenda",
+      "iconPath": "res://assets/paragon/treasure_keystone.svg"
+    }
+  ]
+}
