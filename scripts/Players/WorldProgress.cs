@@ -26,6 +26,7 @@ public sealed class WorldProgress
 
         _unlockedMechanicIds = [.. save.UnlockedMapMechanicIds];
         RecoverMechanics();
+        HighestRiftLevel = Math.Max(0, save.HighestRiftLevel);
     }
 
     public event Action? Changed;
@@ -35,6 +36,23 @@ public sealed class WorldProgress
     public IReadOnlyCollection<string> UnlockedZoneKeys => _unlockedZoneKeys;
     public IReadOnlyCollection<string> ClearedDifficultyIds => _clearedDifficultyIds;
     public IReadOnlyCollection<string> UnlockedMechanicIds => _unlockedMechanicIds;
+    public int HighestRiftLevel { get; private set; }
+    public bool HasUnlockedRifts => _clearedDifficultyIds.Contains(_catalog.Rifts.RequiredDifficultyId);
+    public int HighestOpenableRiftLevel => HighestRiftLevel + 1;
+
+    public bool CanOpenRift(int level) => HasUnlockedRifts && level >= 1 && level <= HighestOpenableRiftLevel;
+
+    public bool RecordRiftVictory(int level)
+    {
+        if (level <= HighestRiftLevel || level > HighestOpenableRiftLevel)
+        {
+            return false;
+        }
+
+        HighestRiftLevel = level;
+        Changed?.Invoke();
+        return true;
+    }
 
     public bool HasUnlocked(DifficultyDefinition difficulty)
     {

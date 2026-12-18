@@ -35,6 +35,11 @@ public partial class CharacterCard : PanelContainer
         description.AddChild(CreateLabel($"{characterClass.Name}  •  Nível {save.Level}", 14, DetailColor));
         description.AddChild(CreateLabel(
             $"{difficulty.Name}  •  Ato {town.Act}, {town.Name}", 13, Color.FromHtml(difficulty.ColorHex)));
+        if (save.HighestRiftLevel > 0)
+        {
+            description.AddChild(CreateLabel(
+                $"Maior Fenda vencida: nível {save.HighestRiftLevel}", 13, Color.FromHtml(catalog.Rifts.ColorHex)));
+        }
 
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 12);

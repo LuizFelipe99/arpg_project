@@ -98,6 +98,19 @@ public partial class Zone : Node2D
         _mechanics.Add(site);
     }
 
+    public Portal OpenRiftPortal(Vector2 position, Color color)
+    {
+        var riftPortal = PlaceScene<Portal>(_portalScene, _standingProps, position);
+        riftPortal.Paint(color);
+        return riftPortal;
+    }
+
+    public void RemoveWaypoint()
+    {
+        Waypoint?.QueueFree();
+        Waypoint = null;
+    }
+
     public Portal OpenTownPortal(Vector2 position)
     {
         CloseTownPortal();

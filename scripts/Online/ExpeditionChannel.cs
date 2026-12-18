@@ -1,3 +1,4 @@
+using ArpgBase.Rifts;
 using Godot;
 
 namespace ArpgBase.Online;
@@ -30,10 +31,11 @@ public partial class ExpeditionChannel : Node
         room.Closing += ForgetLeader;
     }
 
-    public void Begin(string zoneId, string difficultyId, int seed, Vector2 leaderPosition)
+    public void Begin(string zoneId, string difficultyId, int seed, Vector2 leaderPosition, RiftTicket? rift)
     {
         var previousId = Current?.Id ?? 0;
-        Current = new Expedition(++_lastExpeditionId, zoneId, difficultyId, seed);
+        Current = new Expedition(
+            ++_lastExpeditionId, zoneId, difficultyId, seed, rift?.Level ?? 0, rift?.Act ?? 0);
         if (!_room.IsHost)
         {
             return;
@@ -88,14 +90,21 @@ public partial class ExpeditionChannel : Node
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveStart(
-        int expeditionId, string zoneId, string difficultyId, int seed, int previousId, Vector2 leaderPosition)
+        int expeditionId,
+        string zoneId,
+        string difficultyId,
+        int seed,
+        int riftLevel,
+        int riftAct,
+        int previousId,
+        Vector2 leaderPosition)
     {
-        if (SenderId != LeaderId || !leaderPosition.IsFinite())
+        if (SenderId != LeaderId || !leaderPosition.IsFinite() || riftLevel < 0)
         {
             return;
         }
 
-        Current = new Expedition(expeditionId, zoneId, difficultyId, seed);
+        Current = new Expedition(expeditionId, zoneId, difficultyId, seed, riftLevel, riftAct);
         Started?.Invoke(Current, previousId, leaderPosition);
         _room.Refresh();
     }
@@ -168,6 +177,8 @@ public partial class ExpeditionChannel : Node
             expedition.ZoneId,
             expedition.DifficultyId,
             expedition.Seed,
+            expedition.RiftLevel,
+            expedition.RiftAct,
             previousId,
             leaderPosition);
     }

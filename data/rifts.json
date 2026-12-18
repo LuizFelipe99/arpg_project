@@ -1,0 +1,76 @@
+{
+  "requiredDifficultyId": "hell",
+  "colorHex": "ff4d7a",
+  "monsterLevel": 95,
+  "monsterLevelPerRiftLevel": 1,
+  "maximumMonsterLevel": 100,
+  "healthGrowthPerLevel": 1.09,
+  "bossHealthGrowthPerLevel": 1.09,
+  "damageGrowthPerLevel": 1.05,
+  "experienceBonusPerLevel": 0.03,
+  "rarityBonusPerLevel": 0.06,
+  "maximumRarityBonus": 2.0,
+  "uniqueChanceBonus": 0.1,
+  "timeLimitSeconds": 360,
+  "deathPenaltySeconds": 15,
+  "progressRequiredRatio": 0.3,
+  "normalProgress": 1,
+  "eliteProgress": 4,
+  "packCountMultiplier": 1.15,
+  "eliteChanceBonus": 0.04,
+  "enemyTypeCount": 5,
+  "mechanicTiers": [
+    { "minimumLevel": 1, "count": 1 },
+    { "minimumLevel": 5, "count": 2 },
+    { "minimumLevel": 10, "count": 3 }
+  ],
+  "modifierTiers": [
+    { "minimumLevel": 5, "count": 1 },
+    { "minimumLevel": 15, "count": 2 }
+  ],
+  "completionReward": {
+    "itemCount": 2,
+    "bonusItemCountInTime": 2,
+    "quality": "Boss",
+    "goldMultiplier": 4,
+    "essenceRolls": 2
+  },
+  "modifiers": [
+    {
+      "id": "swift",
+      "name": "Monstros velozes",
+      "description": "Monstros andam 25% mais rápido",
+      "monsterSpeedMultiplier": 1.25
+    },
+    {
+      "id": "sturdy",
+      "name": "Monstros robustos",
+      "description": "Monstros e guardião com 30% mais vida",
+      "monsterHealthMultiplier": 1.3
+    },
+    {
+      "id": "fierce",
+      "name": "Monstros ferozes",
+      "description": "Monstros causam 25% mais dano",
+      "monsterDamageMultiplier": 1.25
+    },
+    {
+      "id": "scarce_healing",
+      "name": "Menos cura",
+      "description": "Toda cura do herói é 40% menor",
+      "playerHealingMultiplier": 0.6
+    },
+    {
+      "id": "elite_packs",
+      "name": "Elites em bando",
+      "description": "Elites aparecem com o dobro da frequência",
+      "eliteChanceMultiplier": 2.0
+    },
+    {
+      "id": "hardened",
+      "name": "Monstros resistentes",
+      "description": "Monstros resistem 10% a mais a tudo",
+      "resistanceBonus": 0.1
+    }
+  ]
+}

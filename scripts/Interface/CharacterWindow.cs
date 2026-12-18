@@ -135,11 +135,18 @@ public partial class CharacterWindow : PanelContainer
         }
 
         _titleLabel.Text = $"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}";
-        _experienceLabel.Text = $"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}";
+        _experienceLabel.Text = $"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}"
+            + DescribeRiftRecord();
         _skinButton.Text = $"Aparência: {_character.Skin.Name}";
         _attributeList.Refresh();
         _statSheet.Refresh();
         _skillTreeBoard.Refresh();
         _buildBar.Refresh();
+    }
+
+    private string DescribeRiftRecord()
+    {
+        var highestRiftLevel = _character.World.HighestRiftLevel;
+        return highestRiftLevel > 0 ? $"  •  Maior Fenda: {highestRiftLevel}" : string.Empty;
     }
 }
