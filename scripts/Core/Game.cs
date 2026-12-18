@@ -292,12 +292,16 @@ public partial class Game : Node2D
     {
         OpenExit(zone);
         zone.RemoveWaypoint();
-        foreach (var mechanic in _catalog.MapMechanics.Mechanics)
+        for (var copy = 0; copy < TestGrounds.CopiesPerMechanic; copy++)
         {
-            _mapMechanics.Place(zone, mechanic, _navigator.CurrentVisit.Difficulty);
+            foreach (var mechanic in _catalog.MapMechanics.Mechanics)
+            {
+                _mapMechanics.Place(zone, mechanic, _navigator.CurrentVisit.Difficulty);
+            }
         }
 
-        _hud.Announce($"{zone.Definition.Name}: todas as mecânicas de mapa", RewardColor);
+        var placedCount = zone.Mechanics.Count;
+        _hud.Announce($"{zone.Definition.Name}: {placedCount} mecânicas de mapa (Tab mostra onde)", RewardColor);
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
