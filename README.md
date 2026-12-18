@@ -298,6 +298,8 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 
 `data/skins.json` lista as aparências e as cores de elemento de cada uma, que valem para magias, ataque e ícones. As duas aparências do Duelista têm arte própria, desenhada para o jogo no mesmo estilo do Viking: espadachim de cabelo preso, casaco escuro longo, camisa clara, ombreira de metal e capa. Lâmina Errante tem cabelo loiro e capa verde; Sombra Gélida, cabelo prateado, casaco azul-escuro e capa azul. Ficam em `assets/skins/duelist_blade` e `assets/skins/duelist_shadow`. As cores físicas delas são escuras e sem branco (violeta e azul acinzentado), também para evitar clarões fortes. A troca fica na janela de personagem (C). Uma aparência com `skillFolder` usa os ícones de magia dessa pasta no lugar dos normais, nas magias do elemento com cor própria; o Arquimago tem só os de fogo, e uma magia sem ícone na pasta usa o normal.
 
+As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do Patrulheiro do Ocaso eram em cores chapadas e ganharam sombreado suave com `tools/art/shade_skins.py`: cada parte do corpo (cabelo, capuz, capa, roupa) recebe volume com luz do alto à esquerda, puxada para o amarelo, e sombra puxada para o roxo, mais leve na pele para o rosto não manchar. As folhas originais ficam em `tools/art/skin_references`. O Arquimago e os Vikings já eram sombreados e não mudaram.
+
 ## Chefes
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
