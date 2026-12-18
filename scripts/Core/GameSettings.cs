@@ -21,7 +21,6 @@ public static class GameSettings
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
     public static bool ReducesFlashes => Current.ReducesFlashes;
-    public static bool SmoothsPixels => Current.SmoothsPixels;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
@@ -35,7 +34,6 @@ public static class GameSettings
     public static void Apply()
     {
         ApplyVolume();
-        ApplyPixelSmoothing();
         Callable.From(ApplyWindowMode).CallDeferred();
     }
 
@@ -83,13 +81,6 @@ public static class GameSettings
     public static void ChangeFlashReduction(bool reducesFlashes)
     {
         _current = Current with { ReducesFlashes = reducesFlashes };
-        Save();
-    }
-
-    public static void ChangePixelSmoothing(bool smoothsPixels)
-    {
-        _current = Current with { SmoothsPixels = smoothsPixels };
-        ApplyPixelSmoothing();
         Save();
     }
 
@@ -142,18 +133,6 @@ public static class GameSettings
         }
     }
 
-    private static void ApplyPixelSmoothing()
-    {
-        if (Engine.GetMainLoop() is not SceneTree tree)
-        {
-            return;
-        }
-
-        tree.Root.CanvasItemDefaultTextureFilter = SmoothsPixels
-            ? Viewport.DefaultCanvasItemTextureFilter.Linear
-            : Viewport.DefaultCanvasItemTextureFilter.Nearest;
-    }
-
     private static void ApplyWindowMode()
     {
         var isWindowFullscreen = DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Fullscreen;
@@ -179,6 +158,5 @@ public static class GameSettings
         float MinimapZoom = 1f,
         float AreaMapZoom = 1f,
         float MusicVolume = 0.6f,
-        float EffectsVolume = 0.8f,
-        bool SmoothsPixels = true);
+        float EffectsVolume = 0.8f);
 }
