@@ -302,6 +302,8 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
 
+Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo e Reflexo de Gelo. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
+
 ## Sons e música
 
 O áudio fica em `assets/audio`: efeitos em `effects/` e músicas em `music/`. A tabela `data/audio.json` liga cada som aos arquivos e define volume (dB), vozes ao mesmo tempo (`maximumVoices`), intervalo mínimo entre dois toques (`minimumIntervalSeconds`) e variação de tom (`randomPitch`). Cada som pode ter várias variações, sorteadas sem repetir a anterior.
@@ -355,8 +357,6 @@ No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por
 ## Cenário e animações
 
 `data/sceneries.json` define árvores, arbustos, pedras, detalhes, casas e bancada de um lugar. Uma zona usa um cenário pelo campo `sceneryId`; sem ele, continua com as paredes em blocos. Os sprites do pacote ficam em escala 2x.
-
-Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo e Reflexo de Gelo. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 
 Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma linha para cada ação: parado, correndo, atacando e morrendo. `eliteTexturePath` troca o visual dos elites.
 
