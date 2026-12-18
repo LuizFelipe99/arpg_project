@@ -641,7 +641,7 @@
   {
     "id": "forge_heart",
     "name": "Vulkhar, o Coração da Forja",
-    "texturePath": "res://assets/sprites/ember_devourer.png",
+    "texturePath": "res://assets/sprites/forge_heart.png",
     "bloodColor": "ff5a2a",
     "health": 42000,
     "damage": 22,
@@ -652,7 +652,6 @@
     "dropChance": 0,
     "knockbackFactor": 0,
     "scale": 5.6,
-    "tintHex": "ff6a4a",
     "resistances": {
       "Fire": 0.25,
       "Physical": 0.2,
@@ -662,7 +661,7 @@
   {
     "id": "magma_core",
     "name": "Núcleo de Magma",
-    "texturePath": "res://assets/sprites/ember_crystal.png",
+    "texturePath": "res://assets/sprites/magma_core.png",
     "bloodColor": "ff6a30",
     "health": 900,
     "damage": 0,
@@ -673,7 +672,6 @@
     "dropChance": 0,
     "knockbackFactor": 0,
     "scale": 3.5,
-    "tintHex": "ff6a40",
     "resistances": {
       "Fire": 0.3
     }

@@ -356,6 +356,8 @@ No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por
 
 `data/sceneries.json` define árvores, arbustos, pedras, detalhes, casas e bancada de um lugar. Uma zona usa um cenário pelo campo `sceneryId`; sem ele, continua com as paredes em blocos. Os sprites do pacote ficam em escala 2x.
 
+Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo e Reflexo de Gelo. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
+
 Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma linha para cada ação: parado, correndo, atacando e morrendo. `eliteTexturePath` troca o visual dos elites.
 
 ## Créditos
