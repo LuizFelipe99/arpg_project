@@ -1,0 +1,280 @@
+import math
+import sys
+from pathlib import Path
+
+from pixel_canvas import OUTLINE, PixelCanvas, preview, ramp, rgba
+from shaded_shapes import line, shaded_polygon, sphere_ellipse
+
+PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
+SPRITES_DIRECTORY = PROJECT_DIRECTORY / "assets" / "sprites"
+
+OBSIDIAN = ((22, 10, 12), (46, 18, 18), (76, 30, 26), (108, 46, 34), (140, 66, 44), (172, 92, 60))
+LAVA = ((150, 40, 16), (222, 92, 26), (255, 150, 48), (255, 206, 96), (255, 244, 190))
+BONE = ((96, 78, 62), (150, 126, 100), (204, 184, 150), (240, 228, 200))
+BRASS = ((60, 36, 20), (102, 64, 30), (150, 100, 44), (200, 146, 64), (236, 196, 112), (255, 236, 176))
+IRON = ((26, 24, 32), (46, 44, 56), (72, 70, 86), (104, 104, 122), (146, 148, 166), (196, 200, 214))
+CRYSTAL_FIRE = ((120, 36, 18), (196, 74, 24), (246, 128, 40), (255, 186, 80), (255, 230, 160), (255, 250, 226))
+ROCK = ((34, 26, 26), (58, 46, 44), (86, 72, 66), (116, 100, 90))
+SEA_SKIN = ((14, 46, 48), (22, 74, 74), (36, 106, 102), (60, 142, 132), (100, 180, 164), (160, 220, 200))
+TENTACLE = ((40, 18, 54), (66, 32, 88), (96, 52, 124), (128, 78, 158), (162, 112, 190), (200, 156, 220))
+SUCKER = ((176, 110, 150), (226, 160, 196), (250, 210, 230))
+CORAL = ((120, 40, 40), (196, 80, 64), (240, 130, 96), (255, 190, 150))
+EYE_GOLD = ((150, 110, 20), (230, 196, 50), (255, 240, 140))
+ICE = ((40, 60, 120), (66, 98, 170), (102, 144, 210), (150, 192, 236), (200, 228, 250), (244, 252, 255))
+GOWN = ((60, 84, 150), (92, 124, 192), (132, 166, 222), (178, 206, 242), (216, 234, 252), (248, 252, 255))
+SKIN_PALE = ((120, 132, 170), (164, 176, 210), (204, 214, 238), (236, 242, 252))
+CAPE = ((24, 34, 80), (38, 54, 112), (58, 80, 150), (86, 112, 186), (122, 150, 214))
+
+
+def draw_devourer():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 11, 1.4)
+    for leg_x in (11, 21):
+        sphere_ellipse(canvas, leg_x, 26.5, 3.4, 3.6, OBSIDIAN, base=1.6)
+    for arm_x, direction in ((5.2, -1), (26.8, 1)):
+        sphere_ellipse(canvas, arm_x, 19.5, 3.4, 5.4, OBSIDIAN, base=1.7)
+        for claw in range(3):
+            canvas.put(round(arm_x) - 2 + claw * 2, 25, ramp(BONE, 2 - claw * 0.4))
+            canvas.put(round(arm_x) - 2 + claw * 2, 26, ramp(BONE, 1))
+    sphere_ellipse(canvas, 16, 19, 10, 8.2, OBSIDIAN, base=1.9)
+    sphere_ellipse(canvas, 16, 11, 8.4, 6.4, OBSIDIAN, base=2.1)
+    for side in (-1, 1):
+        horn = [(16 + side * 4, 8), (16 + side * 8, 4), (16 + side * 10.5, 1), (16 + side * 13.5, -0.5),
+                (16 + side * 13, 2.5), (16 + side * 11, 6), (16 + side * 8.5, 9.5)]
+        shaded_polygon(canvas, horn, BONE, base=1.5, strength=1.6)
+    for x, y in ((10, 18), (11, 19), (12, 19), (13, 20), (22, 17), (21, 18), (20, 18), (19, 19), (14, 23), (15, 24), (18, 24), (19, 23),
+                 (8, 21), (24, 21), (10, 13), (22, 13)):
+        canvas.put(x, y, ramp(LAVA, 1 + (x + y) % 2))
+    sphere_ellipse(canvas, 16, 19.5, 2.8, 2.6, LAVA, base=2.6, strength=1.6)
+    for x in range(11, 22):
+        canvas.put(x, 8, ramp(OBSIDIAN, 0))
+    for x, y in ((12, 9), (13, 9), (19, 9), (20, 9)):
+        canvas.put(x, y, ramp(LAVA, 3))
+    canvas.put(13, 10, ramp(LAVA, 4))
+    canvas.put(19, 10, ramp(LAVA, 4))
+    for x in range(11, 22):
+        for y in range(12, 16):
+            canvas.put(x, y, ramp(LAVA, 1.6 + (y - 12) * 0.5) if y >= 14 else rgba((18, 6, 8)))
+    for x in range(11, 22, 2):
+        canvas.put(x, 12, ramp(BONE, 3))
+        canvas.put(x, 13, ramp(BONE, 2))
+    for x in range(12, 21, 3):
+        canvas.put(x, 15, ramp(BONE, 2))
+    canvas.outline()
+    return canvas
+
+
+def draw_forge_heart():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 12, 1.4)
+    for leg_x in (10.5, 21.5):
+        shaded_polygon(canvas, [(leg_x - 3.5, 23), (leg_x + 3.5, 23), (leg_x + 4, 30), (leg_x - 4, 30)], IRON, base=2.2)
+    for arm_x, side in ((3.5, -1), (28.5, 1)):
+        shaded_polygon(canvas, [(arm_x - 3, 11), (arm_x + 3, 11), (arm_x + 3.5, 24), (arm_x - 3.5, 24)], IRON, base=2.4)
+        sphere_ellipse(canvas, arm_x, 11.5, 3.6, 3, BRASS, base=2.6)
+        for y in (15, 19):
+            for x in range(round(arm_x) - 3, round(arm_x) + 4):
+                canvas.put(x, y, ramp(BRASS, 2.2))
+    shaded_polygon(canvas, [(7, 9), (25, 9), (27, 24), (5, 24)], IRON, base=2.6)
+    for x in range(6, 27):
+        canvas.put(x, 9, ramp(BRASS, 4))
+        canvas.put(x, 24, ramp(BRASS, 1.6))
+    for x, y in ((8, 11), (24, 11), (7, 22), (25, 22), (8, 16), (24, 16)):
+        canvas.put(x, y, ramp(BRASS, 4.4))
+    for x in range(11, 22):
+        for y in range(12, 21):
+            if (x in (11, 21)) or (y in (12, 20)):
+                canvas.put(x, y, ramp(BRASS, 3 - (x == 21 or y == 20) * 1.4))
+            else:
+                distance = math.hypot(x + 0.5 - 16.5, y + 0.5 - 16.5)
+                canvas.put(x, y, ramp(LAVA, 4 - distance * 0.7))
+    for x in (13, 16, 19):
+        for y in range(13, 20):
+            canvas.put(x, y, ramp(IRON, 1.4))
+    shaded_polygon(canvas, [(10, 2), (22, 2), (23, 9), (9, 9)], IRON, base=2.8)
+    for x in range(10, 23):
+        canvas.put(x, 2, ramp(BRASS, 3.6))
+    for x, y in ((12, 5), (13, 5), (19, 5), (20, 5)):
+        canvas.put(x, y, ramp(LAVA, 3.6))
+    for x in range(13, 20):
+        canvas.put(x, 7, ramp(LAVA, 1.6))
+    for chimney_x in (7, 24):
+        for y in range(0, 6):
+            canvas.put(chimney_x, y, ramp(IRON, 3 - (y > 3)))
+            canvas.put(chimney_x + 1, y, ramp(IRON, 1.8))
+        canvas.put(chimney_x, 0, ramp(LAVA, 3))
+    canvas.outline()
+    return canvas
+
+
+def draw_ember_crystal():
+    canvas = PixelCanvas(16, 16)
+    canvas.shadow(8, 14.5, 6, 1.2)
+    for x in range(2, 14):
+        for y in range(11, 15):
+            if abs(x + 0.5 - 8) / 6 + abs(y + 0.5 - 13) / 2.4 <= 1:
+                canvas.put(x, y, ramp(ROCK, 2.4 - (x - 2) * 0.15 - (y - 11) * 0.3))
+    shaded_polygon(canvas, [(8, 0.5), (11, 6), (10, 12.5), (6, 12.5), (5, 6)], CRYSTAL_FIRE, base=2.8, strength=2)
+    shaded_polygon(canvas, [(3.5, 5), (5.5, 8.5), (5.5, 12.5), (3, 12.5), (2, 9)], CRYSTAL_FIRE, base=2.2)
+    shaded_polygon(canvas, [(12.5, 6.5), (14, 10), (13, 12.5), (10.5, 12.5), (11, 9)], CRYSTAL_FIRE, base=2)
+    line(canvas, (8, 2), (8, 11), ramp(CRYSTAL_FIRE, 5))
+    line(canvas, (7, 6), (6, 11), ramp(CRYSTAL_FIRE, 4))
+    canvas.outline()
+    return canvas
+
+
+def draw_magma_core():
+    canvas = PixelCanvas(16, 16)
+    canvas.shadow(8, 14.5, 5.5, 1.2)
+    sphere_ellipse(canvas, 8, 7.5, 5.6, 5.6, LAVA, base=2.8, strength=1.8)
+    for x in range(2, 15):
+        canvas.put(x, 7, ramp(IRON, 3 if x < 8 else 2))
+    for y in range(2, 14):
+        canvas.put(8, y, ramp(IRON, 3 if y < 7 else 2))
+    for x, y in ((4, 3), (12, 3), (3, 11), (13, 11)):
+        canvas.put(x, y, ramp(BRASS, 3))
+    for x in range(5, 12):
+        canvas.put(x, 14, ramp(IRON, 2.4))
+    canvas.outline()
+    return canvas
+
+
+def draw_tide_mother():
+    canvas = PixelCanvas(40, 40)
+    canvas.shadow(20, 38.5, 17, 1.4)
+    tentacles = ((6, 30, -1), (11, 33, -1), (16, 35, -1), (24, 35, 1), (29, 33, 1), (34, 30, 1))
+    for base_x, tip_y, side in tentacles:
+        for step in range(10):
+            x = base_x + side * round(math.sin(step * 0.55) * 2.2 + step * 0.25)
+            y = tip_y - 9 + step
+            radius = 2.4 - step * 0.18
+            sphere_ellipse(canvas, x, y, max(0.9, radius), 1.4, TENTACLE, base=2.4, strength=1.6)
+            if step % 2 == 0 and step < 8:
+                canvas.put(x, y + 1, ramp(SUCKER, 1 + step % 3 // 2))
+    sphere_ellipse(canvas, 20, 25, 13, 6, TENTACLE, base=2.2)
+    sphere_ellipse(canvas, 20, 16, 14, 12.5, SEA_SKIN, base=2.6, strength=2.4)
+    for spine_x, height in ((9, 4), (13, 6), (17, 7), (23, 7), (27, 6), (31, 4)):
+        top = 16 - round(12.5 * math.sqrt(max(0, 1 - ((spine_x + 0.5 - 20) / 14) ** 2)))
+        shaded_polygon(canvas, [(spine_x - 1.5, top + 2), (spine_x + 0.5, top - height + 2), (spine_x + 2, top + 2)], CORAL, base=2.4)
+    for x, y in ((11, 11), (12, 20), (28, 12), (27, 21), (16, 8), (25, 8)):
+        canvas.put(x, y, ramp(SEA_SKIN, 5))
+        canvas.put(x + 1, y + 1, ramp(SEA_SKIN, 1))
+    for eye_x, side in ((14, -1), (26, 1)):
+        for x in range(eye_x - 4, eye_x + 4):
+            for y in range(12, 18):
+                if abs(x + 0.5 - eye_x) / 4 + abs(y + 0.5 - 15) / 2.6 <= 1:
+                    canvas.put(x, y, ramp(EYE_GOLD, 1 + (y < 15)))
+        canvas.put(eye_x, 15, OUTLINE)
+        canvas.put(eye_x - 1, 15, OUTLINE)
+        canvas.put(eye_x, 16, OUTLINE)
+        line(canvas, (eye_x - 5, 11 - (side < 0) * 2), (eye_x + 4, 11 - (side > 0) * 2), ramp(SEA_SKIN, 0))
+        line(canvas, (eye_x - 5, 12 - (side < 0) * 2), (eye_x + 4, 12 - (side > 0) * 2), ramp(SEA_SKIN, 0))
+    for x in range(13, 28):
+        for y in range(20, 24):
+            canvas.put(x, y, rgba((12, 6, 18)) if y > 20 else ramp(SEA_SKIN, 1))
+    for x in (14, 17, 23, 26):
+        canvas.put(x, 21, ramp(BONE, 3))
+        canvas.put(x, 22, ramp(BONE, 2))
+    canvas.outline()
+    return canvas
+
+
+def draw_tentacle():
+    canvas = PixelCanvas(16, 16)
+    for x in range(1, 15):
+        for y in range(12, 16):
+            if ((x + 0.5 - 8) / 7) ** 2 + ((y + 0.5 - 14) / 2) ** 2 <= 1:
+                canvas.put(x, y, ramp(SEA_SKIN, 2.6 if y == 13 else 1.6))
+    for step in range(12):
+        x = 7 + round(math.sin(step * 0.6) * 2.6)
+        y = 13 - step
+        radius = 3.2 - step * 0.2
+        sphere_ellipse(canvas, x, y, max(1, radius), 1.4, TENTACLE, base=2.6, strength=1.6)
+        if step % 2 == 1 and step < 10:
+            canvas.put(x + 1, y, ramp(SUCKER, 1))
+    canvas.outline()
+    return canvas
+
+
+def draw_winter_queen():
+    canvas = PixelCanvas(40, 40)
+    canvas.shadow(20, 38.5, 15, 1.4)
+    for side in (-1, 1):
+        cape = [(20 + side * 6, 12), (20 + side * 15, 24), (20 + side * 16, 37), (20 + side * 6, 37)]
+        shaded_polygon(canvas, cape, CAPE, base=2.4)
+    gown = [(15, 16), (25, 16), (30, 37), (10, 37)]
+    shaded_polygon(canvas, gown, GOWN, base=2.2, strength=1.8)
+    for fold_x in (15, 18, 22, 25):
+        for y in range(21, 37):
+            spread = round((y - 21) * (fold_x - 20) / 30)
+            canvas.put(fold_x + spread, y, ramp(GOWN, 1.2))
+    for x in range(15, 26):
+        canvas.put(x, 19, ramp(ICE, 1))
+    for y in range(22, 37, 3):
+        for x in range(12, 29):
+            if (x * 3 + y) % 13 == 0 and canvas.get(x, y)[3]:
+                canvas.put(x, y, ramp(ICE, 5))
+    for x in range(14, 27):
+        canvas.put(x, 37, ramp(GOWN, 1))
+    sphere_ellipse(canvas, 20, 15.5, 5.6, 3.6, GOWN, base=2.6)
+    for arm_x, side in ((12, -1), (28, 1)):
+        shaded_polygon(canvas, [(arm_x - 1.5, 15), (arm_x + 1.5, 15), (arm_x + 1.5 + side, 24), (arm_x - 1.5 + side, 24)], GOWN, base=2.2)
+        sphere_ellipse(canvas, arm_x + side, 25, 1.8, 1.6, SKIN_PALE, base=2.4)
+    for side in (-1, 1):
+        shaded_polygon(canvas, [(20 + side * 2, 3.5), (20 + side * 7.5, 6), (20 + side * 9, 19), (20 + side * 5, 19)], CAPE, base=1.6)
+    sphere_ellipse(canvas, 20, 9.5, 4.8, 5.2, SKIN_PALE, base=2.4)
+    for eye_x in (17, 22):
+        canvas.put(eye_x, 9, ramp(ICE, 3))
+        canvas.put(eye_x + 1, 9, ramp(ICE, 2))
+        canvas.put(eye_x, 10, ramp(ICE, 1))
+        canvas.put(eye_x + 1, 10, ramp(CAPE, 0))
+        canvas.put(eye_x, 8, ramp(SKIN_PALE, 0))
+        canvas.put(eye_x + 1, 8, ramp(SKIN_PALE, 0))
+    canvas.put(19, 12, ramp(SKIN_PALE, 0))
+    canvas.put(20, 12, ramp(SKIN_PALE, 0))
+    for spike_x, height in ((15, 4), (17, 6), (20, 9), (23, 6), (25, 4)):
+        shaded_polygon(canvas, [(spike_x - 1.2, 5), (spike_x + 0.5, 5 - height), (spike_x + 1.8, 5)], ICE, base=3.4, strength=2)
+    for x in range(15, 26):
+        canvas.put(x, 5, ramp(ICE, 2))
+    canvas.put(20, 3, ramp(ICE, 5))
+    canvas.outline()
+    return canvas
+
+
+def draw_ice_mirror():
+    canvas = PixelCanvas(16, 16)
+    canvas.shadow(8, 14.8, 5, 1)
+    shaded_polygon(canvas, [(8, 0.5), (13, 4), (13, 11), (8, 14.5), (3, 11), (3, 4)], ICE, base=3, strength=2)
+    for x in range(5, 11):
+        for y in range(4, 11):
+            if abs(x + 0.5 - 8) / 3 + abs(y + 0.5 - 7.5) / 4 <= 1:
+                canvas.put(x, y, ramp(ICE, 4 if x + y < 14 else 2.4))
+    line(canvas, (5, 5), (7, 3), ramp(ICE, 5))
+    canvas.put(9, 9, ramp(ICE, 5))
+    canvas.outline()
+    return canvas
+
+
+SPRITES = {
+    "ember_devourer": draw_devourer,
+    "forge_heart": draw_forge_heart,
+    "ember_crystal": draw_ember_crystal,
+    "magma_core": draw_magma_core,
+    "tide_mother": draw_tide_mother,
+    "tide_tentacle": draw_tentacle,
+    "winter_queen": draw_winter_queen,
+    "ice_mirror": draw_ice_mirror,
+}
+
+
+def main(preview_scale):
+    for name, draw in SPRITES.items():
+        canvas = draw()
+        canvas.save(SPRITES_DIRECTORY / f"{name}.png")
+        print(f"arte {name}.png {canvas.width}x{canvas.height}")
+        if preview_scale > 0:
+            preview(canvas.image, Path("/tmp") / f"boss_{name}.png", preview_scale)
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
