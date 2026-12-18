@@ -356,9 +356,9 @@ No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por
 
 `data/sceneries.json` define árvores, arbustos, pedras, detalhes, casas e bancada de um lugar. Uma zona usa um cenário pelo campo `sceneryId`; sem ele, continua com as paredes em blocos. Os sprites do pacote ficam em escala 2x.
 
-Os pisos dos mapas (`assets/tiles/*.png`, 7 blocos de 24×24 ampliados 2x: 4 de chão, topo e frente de parede e calçamento) são gerados por `tools/art/generate_tiles.py` a partir de `tools/art/tile_themes.json`, que diz o material de cada mapa (grama, terra, areia, lama, neve, gelo, cinza, basalto, pedra, lajotas ou tijolos), a semente e as cores de detalhe. A cor média de cada bloco vem dos pisos antigos, guardados em `tools/art/tile_references`, para casar com as árvores e a luz de cada mapa. Cada bloco se repete sem emenda e tem tufos de grama, pedrinhas, rachaduras, tijolos com relevo ou pedras irregulares; nos mapas abertos a frente da parede é um barranco, e nos templos e masmorras, tijolo. A caverna do chefe do ato 1, os portões do Templo Afogado e da Cidadela de Gelo, a tocha, a poça de lava e a casa de basalto são gerados por `tools/art/generate_scenery_props.py`.
-
 Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma linha para cada ação: parado, correndo, atacando e morrendo. `eliteTexturePath` troca o visual dos elites.
+
+Os pisos dos mapas (`assets/tiles/*.png`, 7 blocos de 24×24 ampliados 2x: 4 de chão, topo e frente de parede e calçamento) são gerados por `tools/art/generate_tiles.py` a partir de `tools/art/tile_themes.json`, que diz o material de cada mapa (grama, terra, areia, lama, neve, gelo, cinza, basalto, pedra, lajotas ou tijolos), a semente e as cores de detalhe. A cor média de cada bloco vem dos pisos antigos, guardados em `tools/art/tile_references`, para casar com as árvores e a luz de cada mapa. Cada bloco se repete sem emenda e tem tufos de grama, pedrinhas, rachaduras, tijolos com relevo ou pedras irregulares; nos mapas abertos a frente da parede é um barranco, e nos templos e masmorras, tijolo. A caverna do chefe do ato 1, os portões do Templo Afogado e da Cidadela de Gelo, a tocha, a poça de lava e a casa de basalto são gerados por `tools/art/generate_scenery_props.py`.
 
 ## Créditos
 
