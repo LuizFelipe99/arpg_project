@@ -5,7 +5,7 @@ namespace ArpgBase.Interface;
 
 public partial class PlayerFrame : Control
 {
-    private const float ResourceBarGap = 6f;
+    private const float BelowFrameGap = 6f;
 
     private static readonly Color NameColor = new("e0393e");
     private static readonly Color ValueColor = new("f4ece0");
@@ -14,6 +14,7 @@ public partial class PlayerFrame : Control
 
     private readonly PlayerFrameArt _art = new();
     private readonly CharacterPortrait _portrait = new();
+    private readonly VBoxContainer _belowFrame = new();
     private Player _player = null!;
     private PlayerFrameLayout _layout = null!;
     private Label _nameLabel = null!;
@@ -35,10 +36,19 @@ public partial class PlayerFrame : Control
         AddChild(_art);
         AddChild(_portrait);
         CreateLabels();
-        var resourceBar = new ResourceBar();
         var barsArea = layout.ToScreen(layout.BarsLeft, 0, layout.BarWidth, 0);
-        resourceBar.Initialize(player.Vitals, new Vector2(barsArea.Position.X, layout.Size.Y + ResourceBarGap), barsArea.Size.X);
-        AddChild(resourceBar);
+        _belowFrame.Position = new Vector2(barsArea.Position.X, layout.Size.Y + BelowFrameGap);
+        _belowFrame.MouseFilter = MouseFilterEnum.Ignore;
+        _belowFrame.AddThemeConstantOverride("separation", (int)BelowFrameGap);
+        AddChild(_belowFrame);
+        var resourceBar = new ResourceBar();
+        resourceBar.Initialize(player.Vitals, barsArea.Size.X);
+        AttachBelow(resourceBar);
+    }
+
+    public void AttachBelow(Control control)
+    {
+        _belowFrame.AddChild(control);
     }
 
     public override void _Process(double delta)

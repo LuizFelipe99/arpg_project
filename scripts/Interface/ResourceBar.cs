@@ -15,11 +15,11 @@ public partial class ResourceBar : Control
     private readonly Label _label = new();
     private PlayerVitals _vitals = null!;
 
-    public void Initialize(PlayerVitals vitals, Vector2 position, float width)
+    public void Initialize(PlayerVitals vitals, float width)
     {
         _vitals = vitals;
-        Position = position;
-        Size = new Vector2(width, BarHeight);
+        CustomMinimumSize = new Vector2(width, BarHeight);
+        Size = CustomMinimumSize;
         MouseFilter = MouseFilterEnum.Ignore;
         _label.Size = Size;
         _label.HorizontalAlignment = HorizontalAlignment.Center;

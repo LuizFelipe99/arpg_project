@@ -112,44 +112,52 @@
         "name": "Altar da Fúria",
         "boon": {
           "stat": "DamageBoost",
-          "bonus": 0.5
+          "bonus": 0.5,
+          "iconPath": "res://assets/buffs/damage.svg"
         },
         "bane": {
           "stat": "MoveSpeed",
-          "bonus": -0.2
+          "bonus": -0.2,
+          "iconPath": "res://assets/buffs/move_speed.svg"
         }
       },
       {
         "name": "Altar da Pressa",
         "boon": {
           "stat": "ClassSpeed",
-          "bonus": 0.35
+          "bonus": 0.35,
+          "iconPath": "res://assets/buffs/class_speed.svg"
         },
         "bane": {
           "stat": "DamageBoost",
-          "bonus": -0.15
+          "bonus": -0.15,
+          "iconPath": "res://assets/buffs/damage.svg"
         }
       },
       {
         "name": "Altar do Vento",
         "boon": {
           "stat": "MoveSpeed",
-          "bonus": 0.3
+          "bonus": 0.3,
+          "iconPath": "res://assets/buffs/move_speed.svg"
         },
         "bane": {
           "stat": "ClassSpeed",
-          "bonus": -0.15
+          "bonus": -0.15,
+          "iconPath": "res://assets/buffs/class_speed.svg"
         }
       },
       {
         "name": "Altar da Mira",
         "boon": {
           "stat": "CriticalChance",
-          "bonus": 0.15
+          "bonus": 0.15,
+          "iconPath": "res://assets/buffs/critical_chance.svg"
         },
         "bane": {
           "stat": "MoveSpeed",
-          "bonus": -0.15
+          "bonus": -0.15,
+          "iconPath": "res://assets/buffs/move_speed.svg"
         }
       }
     ]
