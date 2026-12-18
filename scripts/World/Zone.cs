@@ -58,6 +58,7 @@ public partial class Zone : Node2D
         _standingProps = new Node2D { YSortEnabled = true };
         actors.AddChild(_standingProps);
         BuildTiles();
+        PaintLiquid();
         PaintScenery();
         PlaceTorches();
         PlaceHouses();
@@ -146,6 +147,16 @@ public partial class Zone : Node2D
         AddChild(tileLayer);
     }
 
+    private void PaintLiquid()
+    {
+        if (Definition.Liquid is not { } liquid)
+        {
+            return;
+        }
+
+        new LiquidPainter(Layout, liquid, _random).Paint(this);
+    }
+
     private void PaintScenery()
     {
         if (_scenery is null)
@@ -196,7 +207,7 @@ public partial class Zone : Node2D
             return PavedTile;
         }
 
-        if (Layout.IsWalkable(cell) || Layout.HiddenBlockedCells.Contains(cell))
+        if (Layout.IsWalkable(cell) || Layout.HiddenBlockedCells.Contains(cell) || Layout.IsLiquid(cell))
         {
             return _random.NextSingle() < PlainFloorChance ? PlainFloorTile : _random.Next(1, FloorVariantCount);
         }
@@ -227,6 +238,11 @@ public partial class Zone : Node2D
 
     private void PlacePools()
     {
+        if (Definition.Liquid is not null)
+        {
+            return;
+        }
+
         foreach (var pool in Layout.Pools)
         {
             var center = ((Vector2)pool.Position + (Vector2)pool.Size / 2f) * ZoneLayout.CellSize;

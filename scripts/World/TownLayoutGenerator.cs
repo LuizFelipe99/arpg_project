@@ -43,9 +43,14 @@ public static class TownLayoutGenerator
         layout.Carve(townArea);
         PaveStreets(layout, townArea, center);
         Reserve(layout, layout.Houses, HouseOffsets.Select(offset => new Rect2I(center + offset, HouseSize)));
-        if (definition.PoolTexturePath is not null)
+        if (definition.PoolTexturePath is not null || definition.Liquid is not null)
         {
             Reserve(layout, layout.Pools, PoolOffsets.Select(offset => new Rect2I(center + offset, PoolSize)));
+        }
+
+        if (definition.Liquid is not null)
+        {
+            FloodPools(layout);
         }
 
         PlaceTorches(layout, townArea);
@@ -95,6 +100,14 @@ public static class TownLayoutGenerator
         for (var column = townArea.Position.X + 3; column < townArea.End.X; column += TorchSpacing)
         {
             layout.TorchCells.Add(new Vector2I(column, townArea.Position.Y - 1));
+        }
+    }
+
+    private static void FloodPools(ZoneLayout layout)
+    {
+        foreach (var cell in layout.Pools.SelectMany(ZoneLayout.EnumerateCells))
+        {
+            layout.Flood(cell);
         }
     }
 }
