@@ -103,6 +103,25 @@ Elites ganham uma habilidade, escrita acima deles antes de atacarem: **Veloz** (
 
 `data/difficulties.json` define Normal, Pesadelo e Inferno: nível somado aos inimigos, vida, dano, experiência e chance de itens raros. Derrotar o último chefe (Vulkhar, no fim do ato 4) libera a seguinte; quem já tinha liberado pelo chefe do ato 3 continua com a dificuldade liberada, escolhida no mapa do mundo perto de um waypoint. O progresso dos mapas é separado por dificuldade.
 
+## Fendas
+
+Depois de vencer Vulkhar no Inferno, cada cidade ganha um portal vermelho na praça, acima da Bancada de Forja: as **Fendas**. Saves antigos que já venceram o Inferno abrem com o portal liberado. O portal abre a janela **Fendas**, onde o jogador escolhe o nível, do 1 até um acima do maior que já venceu, e vê como ele fica: nível dos monstros, vida e dano a mais sobre o Inferno, raridade dos itens, tempo e quantas mecânicas e regras ele terá. Não há nível máximo.
+
+Cada Fenda sorteia um mapa de caça que já existe, com 5 tipos de monstro tirados de todos os atos e misturados, e um covil de chefe que já existe para o guardião. Não precisa de arte nova. O mapa não tem waypoint nem saída. As mecânicas liberadas na campanha (#39) aparecem sorteadas: 1 até o nível 4, 2 do 5 ao 9 e 3 a partir do 10.
+
+- **Barra:** abates enchem a barra, mostrada no canto direito embaixo do nome do mapa, com o tempo e as regras. Monstro comum vale 1 e elite vale 4. A barra pede 30% dos pontos dos monstros que nascem no mapa.
+- **Guardião:** com a barra cheia, abre um portal vermelho ao lado do herói que leva ao guardião, num covil de chefe com o chefe do covil sorteado. Vencer o guardião solta o drop normal de chefe e mais 2 itens de qualidade de chefe, ouro e essências, com 2 itens a mais se foi dentro do tempo. A chance de o guardião soltar o único dele sobe de 22% para 32%, e ele dá os fragmentos do Inferno.
+- **Tempo:** cada Fenda tem 6 minutos, contados desde a entrada. Vencer o guardião dentro do tempo libera o próximo nível e salva o recorde. Passar do tempo ainda dá a recompensa, mas não libera.
+- **Morte:** morrer não encerra a Fenda. O herói volta na entrada do mapa ou do covil depois de 1,6 s, e o tempo ganha 15 s.
+- **Voltar para a cidade:** apertar T na Fenda mostra um aviso antes, porque voltar encerra a Fenda. Depois de vencido o guardião, T volta direto. A saída do covil também leva para a cidade.
+- **Regras sorteadas:** a partir do nível 5 a Fenda sorteia 1 regra, e a partir do 15 sorteia 2. As regras são: monstros velozes, robustos, ferozes ou resistentes, elites em bando e menos cura (toda cura do herói fica 40% menor: poções, regeneração, vida por acerto e por abate). Monstros velozes não aceleram o guardião.
+
+Cada nível multiplica a vida dos monstros e do guardião por 1,09 e o dano por 1,05, a partir dos valores do Inferno. Os monstros começam no nível 95 e sobem 1 por nível até 100. A raridade dos itens sobe 0,06 por nível até o teto de 2,0, alcançado no nível 20. No teto, a chance de um item sair Lendário vai de 5,5% (Inferno) para 7,9%, e a de Profano de 0,4% para 0,6%. Fica mais comum sem virar rotina. A experiência sobe 3% por nível.
+
+O maior nível vencido fica salvo no personagem (`HighestRiftLevel`) e aparece na janela do personagem (C) e na tela de personagens. Todos os números ficam em `data/rifts.json`: crescimento por nível, tempo, penalidade, barra, pontos por monstro, mecânicas, regras e recompensa. O código fica em `scripts/Rifts` (`RiftPlanner` monta a Fenda a partir do nível e da semente, e `RiftRun` guarda barra, tempo e fase) e em `RiftDirector`, que liga tudo ao jogo.
+
+No co-op, quem abriu a sala abre a Fenda, e os amigos entram com Ir até o grupo (P) e montam a mesma Fenda pela semente. Quem abriu a sala conta os abates e o tempo e manda a barra e o relógio para os outros duas vezes por segundo. A morte de um amigo custa os mesmos 15 s para todos, e o amigo volta na entrada sem sair da Fenda. Quando o guardião desperta, o portal aparece para todos, mas só quem abriu a sala entra, e quem estiver na Fenda segue junto para o covil. Cada jogador rola os próprios drops do guardião, e o recorde conta para cada um, desde que o nível seja no máximo um acima do recorde dele. Um amigo que volta para a cidade sai da Fenda, e se quem abriu a sala voltar, todos voltam.
+
 ## Bancada de Forja
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
@@ -274,9 +293,10 @@ O segundo comando gera só os sons e músicas com esses nomes.
 
 | Pasta | Conteúdo |
 |---|---|
-| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências, chefes e sons |
+| `data/` | Tabelas de zonas, inimigos, itens, raridades, afixos, poções, elementos, magias, aparências, chefes, Fendas e sons |
 | `scenes/` | Cenas do Godot |
-| `scripts/Core` | Orquestração, catálogo, viagem entre zonas e autosave |
+| `scripts/Core` | Orquestração, catálogo, viagem entre zonas, Fendas e autosave |
+| `scripts/Rifts` | Regras, plano e corrida das Fendas |
 | `scripts/World` | Geração de mapas, cidade, waypoint, portal e navegação |
 | `scripts/Players` | Personagem, atributos, vida e mana, comandos e câmera |
 | `scripts/Enemies` | Inimigos, horda, povoamento dos mapas e ações do chefe |
