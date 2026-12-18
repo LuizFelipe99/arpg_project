@@ -222,6 +222,7 @@ public partial class WorldMapView : Control
         DrawCircle(position, radius + 2f, color.Lightened(0.35f));
         DrawCircle(position, radius - 1f, color.Darkened(0.35f));
         DrawMarkerSymbol(zone, state, position, color);
+        DrawMechanicBadges(zone, state, position);
         DrawLabel(zone, state, position + Vector2.Down * (MarkerRadius + 22f));
     }
 
@@ -242,6 +243,32 @@ public partial class WorldMapView : Control
         var texture = zone.IsTown ? _townTexture : _bossTexture;
         var symbolSize = Vector2.One * MarkerRadius * 1.5f;
         DrawTextureRect(texture, new Rect2(position - symbolSize / 2f, symbolSize), false);
+    }
+
+    private void DrawMechanicBadges(ZoneDefinition zone, MapZoneState state, Vector2 position)
+    {
+        if (state == MapZoneState.Hidden)
+        {
+            return;
+        }
+
+        var badgeCenter = position + new Vector2(MarkerRadius, -MarkerRadius);
+        foreach (var mechanic in _character.World.FindActiveMechanics(zone, _character.World.Difficulty))
+        {
+            DrawBadge(badgeCenter, 8f, OutlineColor);
+            DrawBadge(badgeCenter, 6f, Color.FromHtml(mechanic.ColorHex));
+            badgeCenter += Vector2.Left * 14f;
+        }
+    }
+
+    private void DrawBadge(Vector2 center, float radius, Color color)
+    {
+        DrawColoredPolygon(
+            [
+                center + Vector2.Up * radius, center + Vector2.Right * radius,
+                center + Vector2.Down * radius, center + Vector2.Left * radius
+            ],
+            color);
     }
 
     private void DrawLabel(ZoneDefinition zone, MapZoneState state, Vector2 position)

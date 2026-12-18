@@ -60,6 +60,7 @@ public sealed class GameCatalog
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
+    public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");

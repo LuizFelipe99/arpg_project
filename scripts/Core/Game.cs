@@ -42,6 +42,7 @@ public partial class Game : Node2D
     private GroupTravel _groupTravel = null!;
     private BossChargeTracker _bossChargeTracker = null!;
     private LootCompanion _companion = null!;
+    private MapMechanicDirector _mapMechanics = null!;
 
     public override void _Ready()
     {
@@ -56,6 +57,7 @@ public partial class Game : Node2D
         _autosave.Saving += _wallet.SavePendingChanges;
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
+        _mapMechanics = new MapMechanicDirector(_catalog, _horde, _hazards, _lootSpawner, _random);
         _companion = new LootCompanion();
         _companion.Initialize(_catalog.Companion, _player, _lootSpawner);
         AddChild(_companion);
@@ -237,6 +239,7 @@ public partial class Game : Node2D
                 return;
             case ZoneKind.Hunt:
                 OpenExit(zone);
+                PlaceMapMechanics(zone);
                 return;
         }
     }
@@ -273,6 +276,17 @@ public partial class Game : Node2D
         var returnPortal = town.OpenTownPortal(portalPosition);
         returnPortal.SetPrompt($"[F] Voltar para {suspendedDefinition.Name}");
         returnPortal.Interacted += () => Travel(_navigator.ReturnThroughPortal);
+    }
+
+    private void PlaceMapMechanics(Zone zone)
+    {
+        var visit = _navigator.CurrentVisit;
+        if (!visit.ShouldPopulate(zone.Definition))
+        {
+            return;
+        }
+
+        _mapMechanics.Populate(zone, _player.Character.World, visit.Difficulty);
     }
 
     private void OpenExit(Zone zone)
@@ -392,6 +406,11 @@ public partial class Game : Node2D
         }
 
         UnlockNextTown(lair);
+        return DescribeLairProgress(lair) + DescribeMechanicUnlock(lair.Act);
+    }
+
+    private string DescribeLairProgress(ZoneDefinition lair)
+    {
         if (lair != _catalog.FinalLair)
         {
             return $"O caminho para o Ato {lair.Act + 1} está aberto";
@@ -400,6 +419,23 @@ public partial class Game : Node2D
         return _player.Character.World.ClearDifficulty() is { } nextDifficulty
             ? $"Dificuldade {nextDifficulty.Name} liberada no mapa do mundo"
             : $"Você venceu a dificuldade {_player.Character.World.Difficulty.Name}";
+    }
+
+    private string DescribeMechanicUnlock(int act)
+    {
+        if (_player.Character.World.UnlockMechanicOf(act) is not { } mechanic)
+        {
+            return string.Empty;
+        }
+
+        var place = _catalog.GetZone(mechanic.ZoneId).Name;
+        if (mechanic.MinimumDifficultyId is { } difficultyId)
+        {
+            place += $", a partir do {_catalog.GetDifficultyOrDefault(difficultyId).Name}";
+        }
+
+        return $"\nNova mecânica: {mechanic.Name}. {mechanic.Description}"
+            + $"\nOnde: {place} (marcado no mapa do mundo)";
     }
 
     private void UnlockNextTown(ZoneDefinition lair)

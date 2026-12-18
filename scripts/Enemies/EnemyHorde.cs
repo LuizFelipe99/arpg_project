@@ -148,6 +148,14 @@ public partial class EnemyHorde : Node2D
         return Add(_enemyScene.Instantiate<Enemy>(), spawn);
     }
 
+    public Enemy SpawnReinforcement(EnemySpawn spawn)
+    {
+        var enemy = Spawn(spawn);
+        enemy.IsAwake = true;
+        MinionSummoned?.Invoke(enemy);
+        return enemy;
+    }
+
     public Boss SpawnBoss(EnemySpawn spawn)
     {
         var boss = Add(_bossScene.Instantiate<Boss>(), spawn);

@@ -73,6 +73,7 @@ public partial class Enemy : CharacterBody2D
         : Definition.DeathBlastRadius;
     private float MoveSpeed => Definition.Speed * (EliteTrait == EliteTrait.Swift ? EliteTraits.SwiftSpeedMultiplier : 1f);
     public bool IsAwake { get; set; }
+    public float FleeSpeed { get; set; }
     public float Health { get; private set; }
     public float MaximumHealth { get; private set; }
     public float HurtRadius { get; private set; }
@@ -138,6 +139,14 @@ public partial class Enemy : CharacterBody2D
             * (IsElite ? EliteDamageMultiplier : 1f);
         _hopTime = GD.Randf() * Mathf.Tau;
         ConfigureBody();
+    }
+
+    public void Empower(float healthMultiplier, float damageMultiplier)
+    {
+        MaximumHealth *= healthMultiplier;
+        Health = MaximumHealth;
+        _damage *= damageMultiplier;
+        QueueRedraw();
     }
 
     public float GetResistance(Element element)
@@ -502,6 +511,11 @@ public partial class Enemy : CharacterBody2D
 
     private Vector2 CalculatePursuit(IEnemyTarget target, EnemySteering steering)
     {
+        if (FleeSpeed > 0f)
+        {
+            return -steering.PursuitDirection * FleeSpeed;
+        }
+
         var isWithinReach = GlobalPosition.DistanceTo(target.GlobalPosition) < GetAttackReach() * 0.8f;
         if (isWithinReach && steering.HasClearPath)
         {

@@ -76,6 +76,21 @@ Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento qu
 
 Os mapas de caça são abertos: clareiras largas, de bordas irregulares, ligadas por trilhas largas e curvas, com algumas moitas ou rochas no meio. A entrada e a saída ficam nas duas clareiras mais distantes entre si pelo caminho a pé, e o waypoint fica perto da entrada. Os grupos de monstros ficam longe da entrada. A geração fica em `OpenFieldLayoutGenerator`. Para um mapa com cara de masmorra, com salas e corredores estreitos, basta colocar `"layout": "Dungeon"` no mapa em `data/zones.json`; ele passa a usar o `HuntLayoutGenerator` antigo. Cidades e covis de chefe não mudam.
 
+### Mecânicas de mapa
+
+Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que ela é e onde está. Antes disso ela não aparece. Depois, ela aparece em todas as visitas a um mapa fixo do ato seguinte, uma vez por visita, num grupo de monstros sorteado na metade do mapa mais longe da entrada e do waypoint, para que sair e entrar não valha mais do que jogar o mapa. O mapa-múndi marca o mapa com um losango da cor da mecânica, e o texto do mapa diz o nome dela. O minimapa mostra a mecânica quando o jogador chega perto. Nenhuma bloqueia o caminho.
+
+| Ato | Mecânica | Onde | Como funciona |
+|---|---|---|---|
+| 1 | Baú guardado | Mapa 2 do ato 2 | Abrir (F ou clique) chama 3 ondas de monstros do mapa, que nascem todas do mesmo lado do baú. Vencer a última solta 4 itens de qualidade de elite, ouro, essências e talvez uma gema |
+| 2 | Altar | Mapa 2 do ato 3 | Mostra um bônus e um risco sorteados entre os de `altar.offers`. Aceitar (F ou clique) dá os dois por 60 segundos, como uma poção de efeito: um anel azul e um vermelho em volta do herói. Voltar para a cidade encerra os dois |
+| 3 | Mini-chefe | Mapa 2 do ato 4 | O monstro mais forte do mapa, como elite, com 6 vezes a vida e 1,5 vez o dano. A cada 4 segundos acordado, marca no chão um círculo em volta de si e bate 1,2 segundo depois. Derrotado, solta 3 itens de qualidade de chefe, ouro, essências e talvez uma gema, além do drop normal de elite |
+| 4 | Monstro do tesouro | Mapa 2 do ato 1, a partir do Pesadelo | O monstro mais rápido do mapa, com 4 vezes a vida, que não ataca e foge do jogador. Ao acordar, tem 20 segundos: o tempo aparece embaixo dele. Derrotado a tempo, solta 3 itens de qualidade de elite, muito ouro, essências e talvez uma gema. Se o tempo acabar, ele some |
+
+A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O baú, o altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
+
+No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, mas o baú e o tesouro final ainda existem só no jogo de quem abriu a sala.
+
 ### Resistências e elites
 
 Cada monstro e chefe pode resistir ou ser fraco a elementos, inclusive Físico (`resistances` em `data/enemies.json`, de -25% a 35%, nunca imune). O tema do mapa orienta: monstros de gelo resistem a gelo e são fracos a fogo, os de fogo do ato 4 o contrário, e assim por diante. Pesadelo soma 5% e Inferno 10% às resistências (`resistanceBonus` em `data/difficulties.json`), sem passar de 75%. O número de dano mostra "resistiu" em cinza ou "fraco!" em laranja, e a barra do chefe lista as resistências e fraquezas dele. O bônus raro **Ignora resistência** (5% a 12%, em arma e amuleto, a partir de Raro) desconta da resistência. A conta fica em `DamageFormula.ApplyResistance` e vale também para queimadura, sangramento e veneno. O DPS mostrado não considera alvo, então não muda. O boneco de treino não tem resistência. Os valores foram escolhidos para que, no Normal, uma build de um elemento só cause pelo menos 75% do dano em qualquer mapa e chefe (70% no Pesadelo e 65% no Inferno), e a vida dos monstros e chefes em `difficulties.json` caiu de 2% a 4% para compensar a perda média de dano.
