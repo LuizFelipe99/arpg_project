@@ -600,8 +600,14 @@
       "y": 0.7037
     },
     "houseTexturePath": "res://assets/sprites/house_basalt.png",
-    "poolTexturePath": "res://assets/sprites/lava_pool.png",
-    "sceneryId": "cinder_village"
+    "sceneryId": "cinder_village",
+    "liquid": {
+      "texturePath": "res://assets/tiles/lava_liquid.png",
+      "glowColor": "ff6a20",
+      "lakeCount": 0,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
   },
   {
     "id": "act4_map1",
@@ -647,7 +653,14 @@
       ],
       "weightMultiplier": 3
     },
-    "sceneryId": "ash_fields"
+    "sceneryId": "ash_fields",
+    "liquid": {
+      "texturePath": "res://assets/tiles/lava_liquid.png",
+      "glowColor": "ff6a20",
+      "lakeCount": 12,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
   },
   {
     "id": "act4_map2",
@@ -692,7 +705,14 @@
       ],
       "weightMultiplier": 3
     },
-    "sceneryId": "lava_river"
+    "sceneryId": "lava_river",
+    "liquid": {
+      "texturePath": "res://assets/tiles/lava_liquid.png",
+      "glowColor": "ff6a20",
+      "lakeCount": 6,
+      "riverCount": 3,
+      "riverWidth": 4
+    }
   },
   {
     "id": "act4_map3",
@@ -742,7 +762,14 @@
       ],
       "weightMultiplier": 3
     },
-    "sceneryId": "magma_forge"
+    "sceneryId": "magma_forge",
+    "liquid": {
+      "texturePath": "res://assets/tiles/lava_liquid.png",
+      "glowColor": "ff6a20",
+      "lakeCount": 5,
+      "riverCount": 2,
+      "riverWidth": 2
+    }
   },
   {
     "id": "act4_boss",
@@ -774,6 +801,13 @@
       "x": 0.9733,
       "y": 0.3333
     },
-    "sceneryId": "magma_forge"
+    "sceneryId": "magma_forge",
+    "liquid": {
+      "texturePath": "res://assets/tiles/lava_liquid.png",
+      "glowColor": "ff6a20",
+      "lakeCount": 0,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
   }
 ]

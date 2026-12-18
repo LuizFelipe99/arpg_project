@@ -46,6 +46,7 @@ public sealed class OpenFieldLayoutGenerator(ZoneDefinition definition, Random r
         RoughenEdges();
         SmoothEdges();
         PlaceGroves();
+        FloodLiquid();
         KeepReachableGround();
         AssignLandmarks();
         PlaceTorches();
@@ -179,6 +180,16 @@ public sealed class OpenFieldLayoutGenerator(ZoneDefinition definition, Random r
                 }
             }
         }
+    }
+
+    private void FloodLiquid()
+    {
+        if (definition.Liquid is not { } liquid)
+        {
+            return;
+        }
+
+        new LiquidPlanner(_layout, _clearings, liquid, random).Flood();
     }
 
     private void KeepReachableGround()

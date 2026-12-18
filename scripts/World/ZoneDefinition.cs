@@ -43,7 +43,8 @@ public sealed record ZoneDefinition(
     string? PoolTexturePath = null,
     string? SceneryId = null,
     LootSpecialty? Specialty = null,
-    MapLayout Layout = MapLayout.Open)
+    MapLayout Layout = MapLayout.Open,
+    LiquidFeature? Liquid = null)
 {
     public bool IsTown => Kind == ZoneKind.Town;
 }
