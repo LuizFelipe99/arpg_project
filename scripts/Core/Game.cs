@@ -45,6 +45,7 @@ public partial class Game : Node2D
     private BossChargeTracker _bossChargeTracker = null!;
     private LootCompanion _companion = null!;
     private MapMechanicDirector _mapMechanics = null!;
+    private TestGrounds _testGrounds = null!;
     private RiftPlanner _riftPlanner = null!;
     private RiftDirector _rifts = null!;
 
@@ -64,6 +65,7 @@ public partial class Game : Node2D
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
         _mapMechanics = new MapMechanicDirector(
             _catalog, _horde, _hazards, _lootSpawner, _random, mechanicId => _player.Character.Paragon.FindBoost(mechanicId));
+        _testGrounds = new TestGrounds(_catalog);
         _companion = new LootCompanion();
         _companion.Initialize(_catalog.Companion, _player, _lootSpawner);
         AddChild(_companion);
@@ -276,11 +278,48 @@ public partial class Game : Node2D
             case ZoneKind.Town:
                 ConnectTown(zone);
                 return;
+            case ZoneKind.Hunt when TestGrounds.Contains(zone.Definition):
+                PrepareTestGrounds(zone);
+                return;
             case ZoneKind.Hunt:
                 OpenExit(zone);
                 PlaceMapMechanics(zone);
                 return;
         }
+    }
+
+    private void PrepareTestGrounds(Zone zone)
+    {
+        OpenExit(zone);
+        zone.RemoveWaypoint();
+        foreach (var mechanic in _catalog.MapMechanics.Mechanics)
+        {
+            _mapMechanics.Place(zone, mechanic, _navigator.CurrentVisit.Difficulty);
+        }
+
+        _hud.Announce($"{zone.Definition.Name}: todas as mecânicas de mapa", RewardColor);
+    }
+
+    public override void _UnhandledInput(InputEvent inputEvent)
+    {
+        if (!TestGrounds.IsAvailable || inputEvent is not InputEventKey { Pressed: true, Echo: false } keyEvent)
+        {
+            return;
+        }
+
+        if (keyEvent.Keycode != TestGrounds.OpenKey)
+        {
+            return;
+        }
+
+        GetViewport().SetInputAsHandled();
+        if (_room.IsOpen)
+        {
+            _hud.Announce("O Campo de Testes só abre fora da sala", DangerColor);
+            return;
+        }
+
+        TravelTo(_testGrounds.CreateZone(_player.Character.Level), false);
     }
 
     private void ConnectWaypoint(Zone zone)
