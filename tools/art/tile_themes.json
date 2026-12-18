@@ -1,0 +1,18 @@
+{
+  "oak_village": { "seed": 11, "floor": "grass", "accents": ["f4f0e0", "e8d25a", "7fb4f0"] },
+  "dark_grove": { "seed": 12, "floor": "grass", "accents": ["d8b060", "b8d0a0"] },
+  "catacombs": { "seed": 13, "floor": "flagstones", "plainFloor": "stone" },
+  "ember_rift": { "seed": 14, "floor": "ash", "accents": ["ff8a3a", "ffb04a"] },
+  "harbor_village": { "seed": 15, "floor": "dirt", "accents": ["9aa4a8"] },
+  "shipwreck_beach": { "seed": 16, "floor": "sand", "accents": ["f0e6d0", "e0a090"] },
+  "sunken_swamp": { "seed": 17, "floor": "mud", "accents": ["6a8a3a", "8aa84a"] },
+  "drowned_temple": { "seed": 18, "floor": "bricks", "brickWidth": 12, "brickHeight": 6 },
+  "frost_village": { "seed": 19, "floor": "snow" },
+  "tundra_snow": { "seed": 20, "floor": "snow", "accents": ["a8b8c8"] },
+  "frozen_lake_ice": { "seed": 21, "floor": "ice" },
+  "ice_citadel": { "seed": 22, "floor": "bricks", "brickWidth": 12, "brickHeight": 8 },
+  "cinder_village": { "seed": 23, "floor": "ash", "accents": ["8a7a6a"] },
+  "ash_fields": { "seed": 24, "floor": "ash", "accents": ["ff8a3a"] },
+  "lava_river": { "seed": 25, "floor": "basalt", "accents": ["ff7a2a", "ffb04a"] },
+  "magma_forge": { "seed": 26, "floor": "bricks", "brickWidth": 12, "brickHeight": 6 }
+}
