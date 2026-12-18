@@ -8,6 +8,8 @@ public partial class StrongboxBurst : Node2D
     private const int ShardCount = 18;
     private const int ReducedShardCount = 10;
     private const int SparkCount = 10;
+    private const int PuffShardCount = 6;
+    private const int ReducedPuffShardCount = 3;
     private const float Gravity = 900f;
     private const float BounceDamping = 0.35f;
     private const float GroundDrag = 6f;
@@ -36,12 +38,7 @@ public partial class StrongboxBurst : Node2D
 
     public void Burst(Color rarityColor)
     {
-        var shardCount = GameSettings.ReducesFlashes ? ReducedShardCount : ShardCount;
-        for (var shardIndex = 0; shardIndex < shardCount; shardIndex++)
-        {
-            _shards.Add(CreateShard(ShardColors[shardIndex % ShardColors.Length], _random.RandfRange(7f, 14f)));
-        }
-
+        AddShards(GameSettings.ReducesFlashes ? ReducedShardCount : ShardCount, 7f, 14f);
         if (GameSettings.ReducesFlashes)
         {
             return;
@@ -50,6 +47,19 @@ public partial class StrongboxBurst : Node2D
         for (var sparkIndex = 0; sparkIndex < SparkCount; sparkIndex++)
         {
             _shards.Add(CreateShard(rarityColor, _random.RandfRange(4f, 6f)));
+        }
+    }
+
+    public void Puff()
+    {
+        AddShards(GameSettings.ReducesFlashes ? ReducedPuffShardCount : PuffShardCount, 4f, 8f);
+    }
+
+    private void AddShards(int count, float minimumSize, float maximumSize)
+    {
+        for (var shardIndex = 0; shardIndex < count; shardIndex++)
+        {
+            _shards.Add(CreateShard(ShardColors[shardIndex % ShardColors.Length], _random.RandfRange(minimumSize, maximumSize)));
         }
     }
 

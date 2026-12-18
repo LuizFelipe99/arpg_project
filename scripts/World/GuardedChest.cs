@@ -17,6 +17,9 @@ public partial class GuardedChest : MapMechanicSite
     private const float GroundOffset = 6f;
     private const float GlowRadius = 44f;
     private const float TitleWidth = 260f;
+    private const float ShakeSeconds = 0.3f;
+    private const float ShakeDistance = 3f;
+    private const float ShakeSpeed = 70f;
 
     private readonly List<Enemy> _waveEnemies = [];
 
@@ -28,6 +31,8 @@ public partial class GuardedChest : MapMechanicSite
     private Color _rarityColor;
     private int _calledWaves;
     private float _nextWaveCountdown;
+    private float _shakeSecondsLeft;
+    private float _bodyRestX;
 
     public GuardedChestState State { get; private set; }
 
@@ -48,6 +53,7 @@ public partial class GuardedChest : MapMechanicSite
         BuildSite(markerColor, $"[F] Abrir ({tier.WaveCount} ondas)");
         PaintPrompt(_rarityColor);
         _body = CreateBody(tier.TexturePath);
+        _bodyRestX = _body.Position.X;
         AddChild(_body);
         AddChild(CreateTitle(title, _body));
         Interacted += Open;
@@ -56,6 +62,7 @@ public partial class GuardedChest : MapMechanicSite
     public override void _Process(double delta)
     {
         base._Process(delta);
+        Shake((float)delta);
         if (State != GuardedChestState.Fighting)
         {
             return;
@@ -132,8 +139,29 @@ public partial class GuardedChest : MapMechanicSite
         _nextWaveCountdown = 0f;
     }
 
+    private void Shake(float elapsed)
+    {
+        if (_shakeSecondsLeft <= 0f)
+        {
+            return;
+        }
+
+        _shakeSecondsLeft = Mathf.Max(0f, _shakeSecondsLeft - elapsed);
+        var strength = _shakeSecondsLeft / ShakeSeconds;
+        _body.Position = _body.Position with { X = _bodyRestX + Mathf.Sin(_shakeSecondsLeft * ShakeSpeed) * ShakeDistance * strength };
+    }
+
+    private void ReleaseWave()
+    {
+        _shakeSecondsLeft = ShakeSeconds;
+        var puff = new StrongboxBurst();
+        AddChild(puff);
+        puff.Puff();
+    }
+
     private void CallWave()
     {
+        ReleaseWave();
         _waveEnemies.AddRange(_summonWave(_calledWaves));
         _calledWaves++;
         _nextWaveCountdown = _rules.NextWaveDelaySeconds;

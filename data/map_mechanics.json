@@ -44,9 +44,8 @@
   ],
   "guardedChest": {
     "nextWaveDelaySeconds": 1.5,
-    "minimumSpawnDistance": 6,
-    "maximumSpawnDistance": 10,
-    "spawnArcDegrees": 120,
+    "emergeRadiusMinimum": 0.4,
+    "emergeRadiusMaximum": 1.3,
     "brokenTexturePath": "res://assets/mechanics/strongbox_broken.png",
     "tiers": [
       {
