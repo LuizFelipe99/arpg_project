@@ -25,6 +25,8 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
         AddChild(CreateToggle(
             "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
+        AddChild(CreateToggle(
+            "Suavizar pixels (como o antialiasing do Tibia)", GameSettings.SmoothsPixels, GameSettings.ChangePixelSmoothing));
         AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());
