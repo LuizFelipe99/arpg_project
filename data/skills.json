@@ -265,11 +265,11 @@
   {
     "id": "cleave",
     "name": "Golpe Brutal",
-    "description": "Corta todos os inimigos à sua frente.",
+    "description": "Golpe largo à frente. Cada inimigo atingido enche a Fúria.",
     "element": "Physical",
     "iconPath": "res://assets/skills/cleave.png",
     "kind": "Cone",
-    "manaCost": 6,
+    "manaCost": 0,
     "cooldown": 0.8,
     "damageMultiplier": 1.3,
     "damagePerRank": 0.1,
@@ -281,16 +281,17 @@
       "Melee",
       "Area"
     ],
-    "visual": "Axe"
+    "visual": "Axe",
+    "resourceGain": 6
   },
   {
     "id": "leap_slam",
     "name": "Salto Esmagador",
-    "description": "Salta até o cursor, sem receber dano no ar, e esmaga a área.",
+    "description": "Salta até o ponto escolhido e esmaga quem estiver lá.",
     "element": "Physical",
     "iconPath": "res://assets/skills/leap_slam.png",
     "kind": "Leap",
-    "manaCost": 12,
+    "manaCost": 0,
     "cooldown": 3.5,
     "damageMultiplier": 1.8,
     "damagePerRank": 0.14,
@@ -304,16 +305,17 @@
       "Movement",
       "Area"
     ],
-    "visual": "Axe"
+    "visual": "Axe",
+    "resourceCost": 20
   },
   {
     "id": "whirlwind",
     "name": "Redemoinho de Machados",
-    "description": "Machados giram ao seu redor e cortam quem estiver perto.",
+    "description": "Gira com o machado, ferindo tudo em volta por alguns segundos.",
     "element": "Physical",
     "iconPath": "res://assets/skills/whirlwind.png",
     "kind": "Aura",
-    "manaCost": 16,
+    "manaCost": 0,
     "cooldown": 5,
     "damageMultiplier": 0.37,
     "damagePerRank": 0.028,
@@ -328,16 +330,17 @@
       "Melee",
       "Duration"
     ],
-    "visual": "Axe"
+    "visual": "Axe",
+    "resourceCost": 30
   },
   {
     "id": "axe_storm",
     "name": "Chuva de Machados",
-    "description": "Machados caem sobre os inimigos perto do cursor.",
+    "description": "Machados giram do céu sobre a área escolhida.",
     "element": "Physical",
     "iconPath": "res://assets/skills/axe_storm.png",
     "kind": "Rain",
-    "manaCost": 26,
+    "manaCost": 0,
     "cooldown": 7,
     "damageMultiplier": 0.9,
     "damagePerRank": 0.068,
@@ -351,16 +354,17 @@
       "Area",
       "Duration"
     ],
-    "visual": "Axe"
+    "visual": "Axe",
+    "resourceCost": 40
   },
   {
     "id": "ground_rupture",
     "name": "Ruptura",
-    "description": "Racha o chão ao seu redor e atordoa os inimigos.",
+    "description": "Golpeia o chão e abre uma fenda que fere todos ao redor.",
     "element": "Physical",
     "iconPath": "res://assets/skills/ground_rupture.png",
     "kind": "Nova",
-    "manaCost": 18,
+    "manaCost": 0,
     "cooldown": 4,
     "damageMultiplier": 1.8,
     "damagePerRank": 0.135,
@@ -372,16 +376,17 @@
       "Physical",
       "Area"
     ],
-    "visual": "Axe"
+    "visual": "Axe",
+    "resourceCost": 25
   },
   {
     "id": "ragnarok",
     "name": "Ragnarök",
-    "description": "A terra se abre no cursor e castiga tudo em cima dela.",
+    "description": "O golpe final do Viking. Gasta toda a Fúria e abre o chão em chamas por vários segundos: quanto mais Fúria, mais forte.",
     "element": "Physical",
     "iconPath": "res://assets/skills/ragnarok.png",
     "kind": "Ground",
-    "manaCost": 45,
+    "manaCost": 0,
     "cooldown": 14,
     "damageMultiplier": 0.75,
     "damagePerRank": 0.055,
@@ -396,7 +401,10 @@
       "Area",
       "Duration"
     ],
-    "visual": "Axe"
+    "visual": "Axe",
+    "resourceCost": 50,
+    "consumesResource": true,
+    "damagePerResourceSpent": 0.012
   },
   {
     "id": "shield_bash",
@@ -450,11 +458,11 @@
   {
     "id": "war_cry",
     "name": "Grito de Guerra",
-    "description": "Fere quem está perto e reduz o dano que você recebe.",
+    "description": "Um grito que fere os inimigos perto, aumenta seu dano e enche a Fúria de uma vez.",
     "element": "Physical",
     "iconPath": "res://assets/skills/war_cry.png",
     "kind": "Shout",
-    "manaCost": 18,
+    "manaCost": 0,
     "cooldown": 12,
     "damageMultiplier": 1.4,
     "damagePerRank": 0.1,
@@ -467,7 +475,8 @@
       "Physical",
       "Buff",
       "Area"
-    ]
+    ],
+    "resourceOnCast": 35
   },
   {
     "id": "shield_wall",
@@ -521,11 +530,11 @@
   {
     "id": "ancestral_totem",
     "name": "Totem Ancestral",
-    "description": "Ergue no cursor um totem que castiga a área e explode no fim.",
+    "description": "Ergue um totem dos ancestrais que golpeia os inimigos por perto.",
     "element": "Physical",
     "iconPath": "res://assets/skills/ancestral_totem.png",
     "kind": "Orb",
-    "manaCost": 45,
+    "manaCost": 0,
     "cooldown": 14,
     "damageMultiplier": 0.78,
     "damagePerRank": 0.06,
@@ -540,7 +549,8 @@
       "Physical",
       "Area",
       "Duration"
-    ]
+    ],
+    "resourceCost": 35
   },
   {
     "id": "flicker_strike",

@@ -71,6 +71,11 @@ public sealed class CharacterSkills
         return Book.IsUnlocked(node, _readLevel()) && Access.CanEnter(FindTree(node));
     }
 
+    public ResourceDefinition? FindResource()
+    {
+        return Trees.FirstOrDefault(tree => tree.Resource is not null && Access.IsActive(tree))?.Resource;
+    }
+
     public SkillTreeDefinition FindTree(SkillTreeNode node) => Trees.First(tree => tree.Nodes.Contains(node));
 
     private bool HasRoom(SkillTreeNode node)

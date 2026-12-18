@@ -92,6 +92,11 @@ public partial class CombatDirector : Node2D
         FireShots(request);
     }
 
+    private static HitPower CreateAttackPower(Player attacker, Element element)
+    {
+        return new HitPower(element, 1f) { ResourceGain = attacker.Vitals.Resource?.Definition.GainPerAttackHit ?? 0f };
+    }
+
     private void SwingWeapon(ShotRequest request)
     {
         var attacker = request.Shooter;
@@ -101,7 +106,7 @@ public partial class CombatDirector : Node2D
         _effects.ShowSlash(shape, attacker.Character.GetPalette(element));
         foreach (var enemy in _horde.FindWithin(shape.Origin, shape.Range).Where(enemy => shape.Contains(enemy)))
         {
-            _damageDealer.Strike(enemy, attacker, request.Direction, new HitPower(element, 1f));
+            _damageDealer.Strike(enemy, attacker, request.Direction, CreateAttackPower(attacker, element));
         }
     }
 
@@ -140,7 +145,7 @@ public partial class CombatDirector : Node2D
             return;
         }
 
-        var power = new HitPower(element, 1f);
+        var power = CreateAttackPower(shooter, element);
         _damageDealer.Strike(enemy, shooter, direction, power);
         if (element != Element.Lightning)
         {

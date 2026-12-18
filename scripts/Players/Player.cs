@@ -533,15 +533,16 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
-        if (!IsInTown && !Vitals.TrySpendMana(profile.ManaCost))
+        if (!IsInTown && !Vitals.TrySpendFor(profile))
         {
-            RaiseMessage("Mana insuficiente");
+            RaiseMessage(DescribeMissingCost(profile));
             return;
         }
 
         skillCooldown.Start(profile.Cooldown);
         ShowAttack();
-        SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), aimDirection, aimPosition));
+        Vitals.Resource?.Gain(profile.Skill.ResourceOnCast);
+        SkillCast?.Invoke(new SkillCast(this, EmpowerWithResource(profile), ToGlobal(HandPosition), aimDirection, aimPosition));
     }
 
     private void ToggleSustainedSkill(int slotIndex, SkillProfile profile)
@@ -581,7 +582,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     private void CastSustainedSkill(SkillProfile profile)
     {
-        if (!IsInTown && !Vitals.TrySpendMana(profile.ManaCost))
+        if (!IsInTown && !Vitals.TrySpendFor(profile))
         {
             _sustainedSkills.Stop(profile.Skill.Id);
             RaiseMessage($"Sem mana: {profile.Skill.Name} desligado");
@@ -590,6 +591,24 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         _sustainedSkills.Schedule(profile.Skill, profile.Duration);
         SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), Vector2.Right, GlobalPosition));
+    }
+
+    private string DescribeMissingCost(SkillProfile profile)
+    {
+        return profile.Skill.ResourceCost > 0f && Vitals.Resource is { } resource
+            ? $"{resource.Definition.Name} insuficiente"
+            : "Mana insuficiente";
+    }
+
+    private SkillProfile EmpowerWithResource(SkillProfile profile)
+    {
+        if (!profile.Skill.ConsumesResource || Vitals.Resource is not { } resource || IsInTown)
+        {
+            return profile;
+        }
+
+        var bonus = 1f + resource.SpendAll() * profile.Skill.DamagePerResourceSpent;
+        return profile with { DamageMultiplier = profile.DamageMultiplier * bonus };
     }
 
     private void ShowAttack()

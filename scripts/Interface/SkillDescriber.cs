@@ -308,6 +308,27 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             : $"Poderosa: a {speedName} e a redução de recarga encurtam a espera";
     }
 
+    private static string DescribeSpending(SkillProfile profile)
+    {
+        var skill = profile.Skill;
+        if (skill.ConsumesResource)
+        {
+            return $"Exige {skill.ResourceCost:0} de Fúria e gasta toda; +{skill.DamagePerResourceSpent:P1} de dano por ponto";
+        }
+
+        if (skill.ResourceCost > 0f)
+        {
+            return $"Fúria {skill.ResourceCost:0}";
+        }
+
+        if (skill.ResourceGain > 0f || skill.ResourceOnCast > 0f)
+        {
+            return skill.ResourceOnCast > 0f ? $"Gera {skill.ResourceOnCast:0} de Fúria" : $"Gera {skill.ResourceGain:0} de Fúria por inimigo atingido";
+        }
+
+        return $"Mana {profile.ManaCost:0.#} ({profile.ManaCost / profile.Cooldown:0.#}/s)";
+    }
+
     private static string DescribeCosts(SkillProfile profile)
     {
         if (profile.IsSustained)
@@ -315,11 +336,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             return $"Ligar e desligar  •  Mana {profile.SustainManaPerSecond:0.#}/s enquanto ligada  •  Sem recarga";
         }
 
-        var details = new List<string>
-        {
-            $"Mana {profile.ManaCost:0.#} ({profile.ManaCost / profile.Cooldown:0.#}/s)",
-            $"Recarga {profile.Cooldown:0.0#} s"
-        };
+        var details = new List<string> { DescribeSpending(profile), $"Recarga {profile.Cooldown:0.0#} s" };
         if (profile.Duration > 0f)
         {
             details.Add($"Dura {profile.Duration:0.#} s");
