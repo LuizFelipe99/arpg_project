@@ -38,9 +38,8 @@ public sealed record StrongboxTier(
 
 public sealed record GuardedChestRules(
     float NextWaveDelaySeconds,
-    int MinimumSpawnDistance,
-    int MaximumSpawnDistance,
-    float SpawnArcDegrees,
+    float EmergeRadiusMinimum,
+    float EmergeRadiusMaximum,
     string BrokenTexturePath,
     IReadOnlyList<StrongboxTier> Tiers);
 

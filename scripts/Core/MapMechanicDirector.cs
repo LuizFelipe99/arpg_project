@@ -16,7 +16,6 @@ public sealed class MapMechanicDirector(
     Random random,
     Func<string, MechanicBoost> findBoost)
 {
-    private const int SpawnDirectionCount = 8;
 
     public void Populate(Zone zone, WorldProgress progress, DifficultyDefinition difficulty)
     {
@@ -185,32 +184,28 @@ public sealed class MapMechanicDirector(
         int waveIndex)
     {
         var level = difficulty.GetLevel(zone.Definition);
-        return FindWaveCells(zone.Layout, origin, rules)
-            .Take(tier.CountEnemies(waveIndex))
-            .Select(cell => horde.SpawnReinforcement(new EnemySpawn(
+        return FindEmergePositions(zone.Layout, ZoneLayout.ToPosition(origin), rules, tier.CountEnemies(waveIndex))
+            .Select(position => horde.SpawnReinforcement(new EnemySpawn(
                 catalog.GetEnemy(random.PickWeighted(zone.Definition.Enemies, enemy => enemy.Weight).EnemyId),
                 level,
                 random.NextSingle() < tier.EliteChance,
-                ZoneLayout.ToPosition(cell),
+                position,
                 difficulty)))
             .ToList();
     }
 
-    private List<Vector2I> FindWaveCells(ZoneLayout layout, Vector2I origin, GuardedChestRules rules)
+    private List<Vector2> FindEmergePositions(ZoneLayout layout, Vector2 chestPosition, GuardedChestRules rules, int count)
     {
-        var ringCells = ZoneLayout.EnumerateCells(new Rect2I(origin, Vector2I.One).Grow(rules.MaximumSpawnDistance))
-            .Where(layout.IsWalkable)
-            .Where(cell => cell.DistanceTo(origin) is var distance
-                && distance >= rules.MinimumSpawnDistance
-                && distance <= rules.MaximumSpawnDistance)
+        var startAngle = random.NextSingle() * Mathf.Tau;
+        return Enumerable.Range(0, count)
+            .Select(index => FindEmergePosition(layout, chestPosition, rules, startAngle + Mathf.Tau * index / Math.Max(1, count)))
             .ToList();
-        var halfArc = Mathf.DegToRad(rules.SpawnArcDegrees) / 2f;
-        return Enumerable.Range(0, SpawnDirectionCount)
-            .Select(directionIndex => Vector2.FromAngle(Mathf.Tau * directionIndex / SpawnDirectionCount))
-            .Select(direction => ringCells
-                .Where(cell => Mathf.Abs(direction.AngleTo(cell - origin)) <= halfArc)
-                .OrderBy(_ => random.Next())
-                .ToList())
-            .MaxBy(cells => cells.Count) ?? [];
+    }
+
+    private Vector2 FindEmergePosition(ZoneLayout layout, Vector2 chestPosition, GuardedChestRules rules, float angle)
+    {
+        var radius = Mathf.Lerp(rules.EmergeRadiusMinimum, rules.EmergeRadiusMaximum, random.NextSingle()) * ZoneLayout.CellSize;
+        var position = chestPosition + Vector2.FromAngle(angle) * radius;
+        return layout.IsWalkable(ZoneLayout.ToCell(position)) ? position : chestPosition;
     }
 }
