@@ -12,6 +12,8 @@ public partial class CombatEffects : Node2D
     private const float ReducedFillOpacity = 0.3f;
     private const float ParticleDrag = 4f;
     private const float TextRiseSpeed = 46f;
+    private const int MaximumFloatingTexts = 80;
+    private const int TextOutlineSize = 6;
     private const float ExplosionSeconds = 0.32f;
     private const float ConeSeconds = 0.35f;
     private const int ConeSegments = 14;
@@ -57,7 +59,13 @@ public partial class CombatEffects : Node2D
     {
         const float lifetime = 0.7f;
         var jitter = new Vector2(_random.RandfRange(-14f, 14f), _random.RandfRange(-6f, 6f));
-        _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, lifetime, lifetime));
+        if (_floatingTexts.Count >= MaximumFloatingTexts)
+        {
+            _floatingTexts.RemoveAt(0);
+        }
+
+        var width = ThemeDB.FallbackFont.GetStringSize(text, fontSize: fontSize).X;
+        _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, width, lifetime, lifetime));
     }
 
     public void PlayImpact(Vector2 position, float radius, string style)
@@ -289,9 +297,8 @@ public partial class CombatEffects : Node2D
         foreach (var text in _floatingTexts)
         {
             var opacity = Mathf.Min(1f, text.RemainingSeconds / text.LifetimeSeconds * 2f);
-            var textWidth = font.GetStringSize(text.Content, fontSize: text.FontSize).X;
-            var textPosition = text.Position + Vector2.Left * textWidth / 2f;
-            DrawStringOutline(font, textPosition, text.Content, fontSize: text.FontSize, size: 6,
+            var textPosition = text.Position + Vector2.Left * text.Width / 2f;
+            DrawStringOutline(font, textPosition, text.Content, fontSize: text.FontSize, size: TextOutlineSize,
                 modulate: new Color(0f, 0f, 0f, opacity));
             DrawString(font, textPosition, text.Content, fontSize: text.FontSize,
                 modulate: new Color(text.Color, opacity));
@@ -398,6 +405,7 @@ public partial class CombatEffects : Node2D
         string Content,
         Color Color,
         int FontSize,
+        float Width,
         float RemainingSeconds,
         float LifetimeSeconds);
 }

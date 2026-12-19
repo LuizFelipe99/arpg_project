@@ -15,10 +15,12 @@ public partial class EnemyHorde : Node2D
     private const float DeathBlastDamageMultiplier = 1.5f;
     private const int AwakeningDistance = 9;
     private const int PursuitDistance = 30;
+    private const float GridCellSize = 96f;
 
     private readonly List<Enemy> _enemies = [];
     private readonly List<IEnemyTarget> _targets = [];
     private readonly Dictionary<Vector2I, List<Enemy>> _enemiesByCell = [];
+    private readonly EnemyGrid _grid = new(GridCellSize);
 
     [Export] private PackedScene _enemyScene = null!;
     [Export] private PackedScene _bossScene = null!;
@@ -106,6 +108,7 @@ public partial class EnemyHorde : Node2D
             return;
         }
 
+        _grid.MarkDirty();
         enemy.QueueFree();
     }
 
@@ -131,6 +134,7 @@ public partial class EnemyHorde : Node2D
         }
 
         _enemies.Clear();
+        _grid.MarkDirty();
         return detachedEnemies;
     }
 
@@ -141,6 +145,8 @@ public partial class EnemyHorde : Node2D
             _enemies.Add(enemy);
             AddChild(enemy);
         }
+
+        _grid.MarkDirty();
     }
 
     public Enemy Spawn(EnemySpawn spawn)
@@ -180,11 +186,15 @@ public partial class EnemyHorde : Node2D
             _enemies.Remove(enemy);
             enemy.QueueFree();
         }
+
+        _grid.MarkDirty();
     }
 
     public List<Enemy> FindWithin(Vector2 position, float radius)
     {
-        return _enemies.Where(enemy => enemy.Center.DistanceTo(position) <= radius + enemy.HurtRadius).ToList();
+        var results = new List<Enemy>();
+        _grid.FindWithin(_enemies, position, radius, results);
+        return results;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -224,6 +234,7 @@ public partial class EnemyHorde : Node2D
         enemy.DragReported += (draggedEnemy, destination, speed) =>
             EnemyDragReported?.Invoke(draggedEnemy, destination, speed);
         _enemies.Add(enemy);
+        _grid.MarkDirty();
         AddChild(enemy);
         return enemy;
     }
@@ -258,6 +269,7 @@ public partial class EnemyHorde : Node2D
         }
 
         _enemies.Clear();
+        _grid.MarkDirty();
         foreach (var fallenBody in GetChildren().OfType<FallenBody>())
         {
             fallenBody.QueueFree();
@@ -266,12 +278,22 @@ public partial class EnemyHorde : Node2D
 
     private void HandleEnemyDamaged(Enemy enemy, DamageHit hit)
     {
+        AlertAllies(enemy);
+        EnemyDamaged?.Invoke(enemy, hit);
+    }
+
+    private void AlertAllies(Enemy enemy)
+    {
+        if (enemy.HasAlertedAllies)
+        {
+            return;
+        }
+
+        enemy.HasAlertedAllies = true;
         foreach (var ally in FindWithin(enemy.Center, AlertRadius))
         {
             ally.IsAwake = true;
         }
-
-        EnemyDamaged?.Invoke(enemy, hit);
     }
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)

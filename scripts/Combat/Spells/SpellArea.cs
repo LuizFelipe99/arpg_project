@@ -238,13 +238,9 @@ public partial class SpellArea : Node2D
             return;
         }
 
-        DrawSetTransform(position, rotation, Vector2.One * size * 1.2f);
-        DrawColoredPolygon(outline, new Color(_spec.Palette.Edge, opacity));
-        DrawSetTransform(position, rotation, Vector2.One * size * 0.95f);
-        DrawColoredPolygon(outline, new Color(_spec.Palette.Main, opacity));
-        DrawSetTransform(position, rotation, Vector2.One * size * 0.45f);
-        DrawColoredPolygon(outline, new Color(_spec.Palette.Core, opacity));
-        DrawSetTransform(Vector2.Zero);
+        PolygonMeshCache.Draw(this, outline, position, rotation, size * 1.2f, new Color(_spec.Palette.Edge, opacity));
+        PolygonMeshCache.Draw(this, outline, position, rotation, size * 0.95f, new Color(_spec.Palette.Main, opacity));
+        PolygonMeshCache.Draw(this, outline, position, rotation, size * 0.45f, new Color(_spec.Palette.Core, opacity));
     }
 
     private void DrawFlames(float opacity)
@@ -279,8 +275,6 @@ public partial class SpellArea : Node2D
             return;
         }
 
-        DrawSetTransform(basePosition, 0f, Vector2.One * size);
-        DrawColoredPolygon(FlameOutline, color);
-        DrawSetTransform(Vector2.Zero);
+        PolygonMeshCache.Draw(this, FlameOutline, basePosition, 0f, size, color);
     }
 }
