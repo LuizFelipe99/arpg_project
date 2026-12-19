@@ -104,6 +104,8 @@ public partial class Enemy : CharacterBody2D
         return GameSettings.ReducesFlashes ? _baseTint * GetStatusTint() : HitTint;
     }
 
+    public bool HasAlertedAllies { get; set; }
+
     public void ScaleHealthForGroup(float multiplier)
     {
         if (!IsAlive || Mathf.IsEqualApprox(multiplier, _groupHealthMultiplier))

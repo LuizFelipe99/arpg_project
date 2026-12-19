@@ -36,6 +36,7 @@ public partial class CombatDirector : Node2D
     private DamageDealer _damageDealer = null!;
     private SpellCaster _spellCaster = null!;
     private CombatSounds _sounds = null!;
+    private readonly DamageNumberThrottle _damageNumbers = new();
 
     public void Initialize(GameCatalog catalog, Random random, SoundBoard soundBoard)
     {
@@ -68,6 +69,7 @@ public partial class CombatDirector : Node2D
 
     public void Clear()
     {
+        _damageNumbers.Clear();
         foreach (var projectile in GetChildren())
         {
             projectile.QueueFree();
@@ -173,7 +175,7 @@ public partial class CombatDirector : Node2D
     private void ShowEnemyDamage(Enemy enemy, DamageHit hit)
     {
         _sounds.PlayEnemyHit(hit);
-        if (hit.IsFromAlly)
+        if (hit.IsFromAlly || !_damageNumbers.ShouldShow(enemy, hit.IsCritical))
         {
             return;
         }
@@ -207,6 +209,7 @@ public partial class CombatDirector : Node2D
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
     {
+        _damageNumbers.Forget(enemy);
         _sounds.PlayEnemyDeath();
         var particleCount = enemy.IsElite ? 50 : 16;
         _effects.EmitBurst(enemy.Center, Color.FromHtml(enemy.Definition.BloodColor), particleCount, 300f);
