@@ -106,6 +106,7 @@ public partial class Hud : CanvasLayer
         ArrangeWindows();
         AddWeaponSwap(player.Character);
         AddBlessingIcons(player.Character.PotionBelt);
+        AddFrameRateCounter();
         player.Character.Changed += RefreshPointsHint;
         RefreshPointsHint();
         player.Damaged += _ => FlashDamage();
@@ -371,6 +372,21 @@ public partial class Hud : CanvasLayer
         var weaponSwapInput = new WeaponSwapInput();
         weaponSwapInput.Initialize(character, () => _gameMenu.Visible);
         AddChild(weaponSwapInput);
+    }
+
+    private void AddFrameRateCounter()
+    {
+        AddChild(new FrameRateCounter
+        {
+            AnchorLeft = 1f,
+            AnchorTop = 1f,
+            AnchorRight = 1f,
+            AnchorBottom = 1f,
+            OffsetLeft = -220f,
+            OffsetTop = -30f,
+            OffsetRight = -12f,
+            OffsetBottom = -8f
+        });
     }
 
     private void AddBlessingIcons(PotionBelt belt)
