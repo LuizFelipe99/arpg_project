@@ -2,13 +2,14 @@ using Godot;
 
 namespace ArpgBase.Enemies;
 
-public partial class EnemyAnimator : Node
+public sealed class EnemyAnimator
 {
     private Sprite2D _body = null!;
     private EnemyAnimation _animation = null!;
     private AnimationTrack _track = null!;
     private float _elapsedFrames;
     private float _speedMultiplier = 1f;
+    private Vector2I _shownFrame = new(-1, -1);
 
     private bool IsAttacking => _track == _animation.Attack;
 
@@ -40,9 +41,9 @@ public partial class EnemyAnimator : Node
         _elapsedFrames = 0f;
     }
 
-    public override void _Process(double delta)
+    public void Advance(float elapsedSeconds)
     {
-        _elapsedFrames += (float)delta * _track.FramesPerSecond * _speedMultiplier;
+        _elapsedFrames += elapsedSeconds * _track.FramesPerSecond * _speedMultiplier;
         if (IsAttacking && _elapsedFrames >= _track.FrameCount)
         {
             Play(_animation.Idle);
@@ -64,6 +65,13 @@ public partial class EnemyAnimator : Node
 
     private void ShowFrame()
     {
-        _body.FrameCoords = new Vector2I((int)_elapsedFrames % _track.FrameCount, _track.Row);
+        var frame = new Vector2I((int)_elapsedFrames % _track.FrameCount, _track.Row);
+        if (frame == _shownFrame)
+        {
+            return;
+        }
+
+        _shownFrame = frame;
+        _body.FrameCoords = frame;
     }
 }

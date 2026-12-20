@@ -554,13 +554,18 @@ public partial class Game : Node2D
     {
         if (_rifts.HandleDeath())
         {
-            GetTree().CreateTimer(RespawnDelaySeconds).Timeout += _rifts.Respawn;
+            GetTree().CreateTimer(RespawnDelaySeconds).Timeout += RespawnInRift;
             return;
         }
 
         var message = _groupTravel.IsInGroupMap ? "Você morreu\nVolte ao grupo pelo portal da cidade" : "Você morreu";
         _hud.Announce(message, DangerColor);
         GetTree().CreateTimer(RespawnDelaySeconds).Timeout += ReturnAfterDeath;
+    }
+
+    private void RespawnInRift()
+    {
+        _rifts.Respawn();
     }
 
     private void ReturnAfterDeath()

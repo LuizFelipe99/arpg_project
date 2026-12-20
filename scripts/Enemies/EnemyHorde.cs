@@ -16,6 +16,7 @@ public partial class EnemyHorde : Node2D
     private const int AwakeningDistance = 9;
     private const int PursuitDistance = 30;
     private const float GridCellSize = 96f;
+    private const float AnimationScreenMargin = 160f;
 
     private readonly List<Enemy> _enemies = [];
     private readonly List<IEnemyTarget> _targets = [];
@@ -195,6 +196,26 @@ public partial class EnemyHorde : Node2D
         var results = new List<Enemy>();
         _grid.FindWithin(_enemies, position, radius, results);
         return results;
+    }
+
+    public override void _Process(double delta)
+    {
+        var visibleArea = FindVisibleArea().Grow(AnimationScreenMargin);
+        foreach (var enemy in _enemies)
+        {
+            if (!visibleArea.HasPoint(enemy.GlobalPosition))
+            {
+                continue;
+            }
+
+            enemy.Animate((float)delta);
+        }
+    }
+
+    private Rect2 FindVisibleArea()
+    {
+        var screenToWorld = GetViewport().GetCanvasTransform().AffineInverse();
+        return screenToWorld * GetViewport().GetVisibleRect();
     }
 
     public override void _PhysicsProcess(double delta)

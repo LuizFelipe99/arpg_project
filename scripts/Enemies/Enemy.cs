@@ -208,6 +208,11 @@ public partial class Enemy : CharacterBody2D
         Collapse(finalHit);
     }
 
+    public void Animate(float elapsedSeconds)
+    {
+        _animator?.Advance(elapsedSeconds);
+    }
+
     public void Collapse(DamageHit hit)
     {
         if (IsQueuedForDeletion())
@@ -505,7 +510,6 @@ public partial class Enemy : CharacterBody2D
         _body.Offset = Vector2.Up * (frameHeight - bodyHeight * BodyLift) / 2f;
         _animator = new EnemyAnimator();
         _animator.Initialize(_body, animation);
-        AddChild(_animator);
     }
 
     private float GetAttackReach()
