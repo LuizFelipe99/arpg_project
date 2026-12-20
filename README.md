@@ -374,6 +374,7 @@ Com muitos monstros e muitas magias em área (Fendas altas), o combate segue alg
 - **Alerta uma vez só:** o primeiro golpe num monstro acorda os vizinhos num raio de 260 px; os golpes seguintes não repetem a busca (`Enemy.HasAlertedAllies`).
 - **Números de dano limitados:** no máximo 80 na tela (os mais antigos saem primeiro) e no máximo um por monstro a cada 0,12 s, menos os críticos, que sempre aparecem (`DamageNumberThrottle`). A largura de cada texto é calculada uma vez, ao criar.
 - **Formas em malha:** as chamas, lâminas e espinhos das áreas no chão e as peças do `WeaponPainter` viram triângulos uma vez só (`PolygonMeshCache`) e são reaproveitados a cada quadro, mudando só posição, escala e cor.
+- **Animação só na tela:** a `EnemyHorde` anima os monstros num laço só, e só os que estão na tela (com 160 px de folga). O quadro do sprite só é trocado quando muda. Num mapa com uns 600 monstros parados, o processamento caiu de 1,55 ms para 0,6 ms por quadro.
 
 Num teste com 280 monstros e 30 áreas de veneno pulsando a cada 0,25 s, o processamento caiu de 69 ms para 7,4 ms por quadro, e cada golpe de 44 para 15 microssegundos.
 
