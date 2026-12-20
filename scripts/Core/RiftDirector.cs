@@ -235,7 +235,7 @@ public sealed class RiftDirector(
             return;
         }
 
-        _run.Require(CountRequiredProgress());
+        _run.Require(CountRequiredProgress(), Rules.NormalProgress, Rules.EliteProgress);
     }
 
     private void EndRun()

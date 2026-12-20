@@ -4,6 +4,7 @@ public sealed class RiftRun(RiftPlan plan)
 {
     private int _progressPoints;
     private int _requiredPoints;
+    private int _pointsPerMonster = 1;
     private float _synchronizedProgress;
     private bool _hasAnnouncedTimeOut;
 
@@ -22,9 +23,17 @@ public sealed class RiftRun(RiftPlan plan)
         ? Math.Min(1f, _progressPoints / (float)_requiredPoints)
         : _synchronizedProgress;
 
-    public void Require(int points)
+    public int? RemainingMonsters => _requiredPoints > 0
+        ? (int)MathF.Ceiling(Math.Max(0, _requiredPoints - _progressPoints) / (float)_pointsPerMonster)
+        : null;
+
+    public int PointsPerElite { get; private set; } = 1;
+
+    public void Require(int points, int pointsPerMonster, int pointsPerElite)
     {
         _requiredPoints = Math.Max(1, points);
+        _pointsPerMonster = Math.Max(1, pointsPerMonster);
+        PointsPerElite = Math.Max(1, pointsPerElite);
     }
 
     public void Tick(float elapsedSeconds)
