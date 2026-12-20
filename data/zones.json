@@ -121,7 +121,7 @@
     "tileTexturePath": "res://assets/tiles/ember_rift.png",
     "ambientColor": "8a6058",
     "lightColor": "ff6a30",
-    "nextZoneId": "act1_boss",
+    "nextZoneId": "act1_map4",
     "isInitiallyUnlocked": false,
     "width": 144,
     "height": 102,
@@ -157,6 +157,56 @@
       "weightMultiplier": 3
     },
     "sceneryId": "ember_rift"
+  },
+  {
+    "id": "act1_map4",
+    "name": "Minas da Pedra Rubra",
+    "act": 1,
+    "kind": "Hunt",
+    "level": 8,
+    "tileTexturePath": "res://assets/tiles/red_mines.png",
+    "ambientColor": "6e625c",
+    "lightColor": "ffb070",
+    "nextZoneId": "act1_boss",
+    "isInitiallyUnlocked": false,
+    "width": 148,
+    "height": 104,
+    "roomCount": 34,
+    "roughness": 0.35,
+    "packCount": 64,
+    "minimumPackSize": 7,
+    "maximumPackSize": 13,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "ember_brute",
+        "weight": 30
+      },
+      {
+        "enemyId": "ember_cutthroat",
+        "weight": 30
+      },
+      {
+        "enemyId": "skeleton_warrior",
+        "weight": 20
+      },
+      {
+        "enemyId": "orc_stalker",
+        "weight": 20
+      }
+    ],
+    "mapPosition": {
+      "x": 0.2,
+      "y": 0.3
+    },
+    "sceneryId": "red_mines",
+    "specialty": {
+      "slots": [
+        "Armor",
+        "Helmet"
+      ],
+      "weightMultiplier": 3
+    }
   },
   {
     "id": "act1_boss",
@@ -311,7 +361,7 @@
     "tileTexturePath": "res://assets/tiles/drowned_temple.png",
     "ambientColor": "668a98",
     "lightColor": "5ae8d8",
-    "nextZoneId": "act2_boss",
+    "nextZoneId": "act2_map4",
     "isInitiallyUnlocked": false,
     "width": 148,
     "height": 106,
@@ -347,6 +397,52 @@
       "weightMultiplier": 3
     },
     "sceneryId": "drowned_temple"
+  },
+  {
+    "id": "act2_map4",
+    "name": "Gruta das Marés",
+    "act": 2,
+    "kind": "Hunt",
+    "level": 18,
+    "tileTexturePath": "res://assets/tiles/tide_grotto.png",
+    "ambientColor": "4e6870",
+    "lightColor": "7fd8d0",
+    "nextZoneId": "act2_boss",
+    "isInitiallyUnlocked": false,
+    "width": 152,
+    "height": 108,
+    "roomCount": 34,
+    "roughness": 0,
+    "packCount": 66,
+    "minimumPackSize": 7,
+    "maximumPackSize": 12,
+    "eliteChance": 0.05,
+    "enemies": [
+      {
+        "enemyId": "drowned",
+        "weight": 40
+      },
+      {
+        "enemyId": "shell_crab",
+        "weight": 35
+      },
+      {
+        "enemyId": "bog_spitter",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "sceneryId": "tide_grotto",
+    "specialty": {
+      "slots": [
+        "Ring",
+        "Boots"
+      ],
+      "weightMultiplier": 3
+    }
   },
   {
     "id": "act2_boss",
@@ -506,7 +602,7 @@
     "tileTexturePath": "res://assets/tiles/ice_citadel.png",
     "ambientColor": "6c80b4",
     "lightColor": "a8d8ff",
-    "nextZoneId": "act3_boss",
+    "nextZoneId": "act3_map4",
     "isInitiallyUnlocked": false,
     "width": 154,
     "height": 108,
@@ -542,6 +638,52 @@
       "weightMultiplier": 3
     },
     "sceneryId": "ice_citadel"
+  },
+  {
+    "id": "act3_map4",
+    "name": "Cavernas de Cristal",
+    "act": 3,
+    "kind": "Hunt",
+    "level": 28,
+    "tileTexturePath": "res://assets/tiles/crystal_caverns.png",
+    "ambientColor": "58668a",
+    "lightColor": "a0d8ff",
+    "nextZoneId": "act3_boss",
+    "isInitiallyUnlocked": false,
+    "width": 158,
+    "height": 110,
+    "roomCount": 37,
+    "roughness": 0,
+    "packCount": 74,
+    "minimumPackSize": 8,
+    "maximumPackSize": 13,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "ice_wraith",
+        "weight": 40
+      },
+      {
+        "enemyId": "ice_golem",
+        "weight": 30
+      },
+      {
+        "enemyId": "frost_wolf",
+        "weight": 30
+      }
+    ],
+    "mapPosition": {
+      "x": 0.76,
+      "y": 0.28
+    },
+    "sceneryId": "crystal_caverns",
+    "specialty": {
+      "slots": [
+        "Amulet",
+        "Belt"
+      ],
+      "weightMultiplier": 3
+    }
   },
   {
     "id": "act3_boss",
@@ -723,7 +865,7 @@
     "tileTexturePath": "res://assets/tiles/magma_forge.png",
     "ambientColor": "74504c",
     "lightColor": "ff6a30",
-    "nextZoneId": "act4_boss",
+    "nextZoneId": "act4_map4",
     "isInitiallyUnlocked": false,
     "width": 154,
     "height": 108,
@@ -769,6 +911,63 @@
       "lakeCount": 5,
       "riverCount": 2,
       "riverWidth": 2
+    }
+  },
+  {
+    "id": "act4_map4",
+    "name": "Caldeira de Obsidiana",
+    "act": 4,
+    "kind": "Hunt",
+    "level": 38,
+    "tileTexturePath": "res://assets/tiles/obsidian_caldera.png",
+    "ambientColor": "66485a",
+    "lightColor": "ff8a50",
+    "nextZoneId": "act4_boss",
+    "isInitiallyUnlocked": false,
+    "width": 158,
+    "height": 110,
+    "roomCount": 37,
+    "roughness": 0,
+    "packCount": 74,
+    "minimumPackSize": 8,
+    "maximumPackSize": 13,
+    "eliteChance": 0.07,
+    "enemies": [
+      {
+        "enemyId": "magma_golem",
+        "weight": 30
+      },
+      {
+        "enemyId": "ash_wraith",
+        "weight": 25
+      },
+      {
+        "enemyId": "ember_crawler",
+        "weight": 25
+      },
+      {
+        "enemyId": "cinder_hound",
+        "weight": 20
+      }
+    ],
+    "mapPosition": {
+      "x": 0.89,
+      "y": 0.37
+    },
+    "sceneryId": "obsidian_caldera",
+    "specialty": {
+      "slots": [
+        "Helmet",
+        "Pants"
+      ],
+      "weightMultiplier": 3
+    },
+    "liquid": {
+      "texturePath": "res://assets/tiles/lava_liquid.png",
+      "glowColor": "ff6a20",
+      "lakeCount": 8,
+      "riverCount": 1,
+      "riverWidth": 3
     }
   },
   {

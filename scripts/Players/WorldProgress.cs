@@ -15,6 +15,7 @@ public sealed class WorldProgress
     {
         _catalog = catalog;
         _unlockedZoneKeys = [.. save.UnlockedZoneIds];
+        RecoverSkippedZones();
         _clearedDifficultyIds = [.. save.ClearedDifficultyIds];
         Difficulty = catalog.GetDifficultyOrDefault(save.DifficultyId);
         HomeTownId = save.HomeTownId;
@@ -176,6 +177,32 @@ public sealed class WorldProgress
         {
             _unlockedMechanicIds.Add(mechanic.Id);
         }
+    }
+
+    private void RecoverSkippedZones()
+    {
+        foreach (var key in _unlockedZoneKeys.ToList())
+        {
+            var separatorIndex = key.LastIndexOf(':');
+            var keyPrefix = key[..(separatorIndex + 1)];
+            var zoneId = key[(separatorIndex + 1)..];
+            UnlockZonesBefore(keyPrefix, zoneId);
+        }
+    }
+
+    private void UnlockZonesBefore(string keyPrefix, string zoneId)
+    {
+        var previousZone = FindZoneBefore(zoneId);
+        while (previousZone is { IsTown: false })
+        {
+            _unlockedZoneKeys.Add(keyPrefix + previousZone.Id);
+            previousZone = FindZoneBefore(previousZone.Id);
+        }
+    }
+
+    private ZoneDefinition? FindZoneBefore(string zoneId)
+    {
+        return _catalog.Zones.FirstOrDefault(zone => zone.NextZoneId == zoneId);
     }
 
     private void RecoverHomeTown()

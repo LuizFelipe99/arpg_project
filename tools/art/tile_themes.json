@@ -14,5 +14,9 @@
   "cinder_village": { "seed": 23, "floor": "ash", "accents": ["8a7a6a"] },
   "ash_fields": { "seed": 24, "floor": "ash", "accents": ["ff8a3a"] },
   "lava_river": { "seed": 25, "floor": "basalt", "accents": ["ff7a2a", "ffb04a"] },
-  "magma_forge": { "seed": 26, "floor": "bricks", "brickWidth": 12, "brickHeight": 6 }
+  "magma_forge": { "seed": 26, "floor": "bricks", "brickWidth": 12, "brickHeight": 6 },
+  "red_mines": { "seed": 27, "floor": "dirt", "accents": ["c8603a", "ff9a4a"] },
+  "tide_grotto": { "seed": 28, "floor": "mud", "accents": ["e8dcc8", "6ab0a8"] },
+  "crystal_caverns": { "seed": 29, "floor": "basalt", "accents": ["8ae0ff", "c8f0ff"] },
+  "obsidian_caldera": { "seed": 30, "floor": "basalt", "accents": ["ff7a2a", "7a48a8"] }
 }
