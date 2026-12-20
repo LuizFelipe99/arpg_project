@@ -14,6 +14,8 @@ public partial class Enemy : CharacterBody2D
     private const float EliteDamageMultiplier = 1.6f;
     private const float EliteExperienceMultiplier = 6f;
     private const float EliteScaleMultiplier = 1.45f;
+    private const float EliteSpeedMultiplier = 1.25f;
+    private const float EliteMaximumSpeed = 235f;
     private const float KnockbackSpeed = 230f;
     private const float KnockbackDecay = 9f;
     private const float FlashDuration = 0.08f;
@@ -71,9 +73,7 @@ public partial class Enemy : CharacterBody2D
     public float DeathBlastRadius => EliteTrait == EliteTrait.Explosive
         ? Math.Max(Definition.DeathBlastRadius, EliteTraits.ExplosiveBlastRadius)
         : Definition.DeathBlastRadius;
-    private float MoveSpeed => Definition.Speed
-        * (EliteTrait == EliteTrait.Swift ? EliteTraits.SwiftSpeedMultiplier : 1f)
-        * Difficulty.MonsterSpeedMultiplier;
+    private float MoveSpeed => CalculateBaseSpeed() * Difficulty.MonsterSpeedMultiplier;
     public bool IsAwake { get; set; }
     public float FleeSpeed { get; set; }
     public float Health { get; private set; }
@@ -475,6 +475,18 @@ public partial class Enemy : CharacterBody2D
         var hurtShape = GetNode<CollisionShape2D>("Hurtbox/Shape");
         hurtShape.Shape = new CircleShape2D { Radius = HurtRadius };
         hurtShape.Position = _bodyRestPosition * 0.8f;
+    }
+
+    private float CalculateBaseSpeed()
+    {
+        if (!IsElite)
+        {
+            return Definition.Speed;
+        }
+
+        var traitMultiplier = EliteTrait == EliteTrait.Swift ? EliteTraits.SwiftSpeedMultiplier : 1f;
+        var eliteSpeed = Definition.Speed * EliteSpeedMultiplier * traitMultiplier;
+        return Math.Max(Definition.Speed, Math.Min(eliteSpeed, EliteMaximumSpeed));
     }
 
     private void ShowEliteTrait()
