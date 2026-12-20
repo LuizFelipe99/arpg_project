@@ -15,6 +15,18 @@ public static class RiftTexts
         return modifiers.Count == 0 ? string.Empty : string.Join("  •  ", modifiers.Select(modifier => modifier.Name));
     }
 
+    public static string DescribeRemainingMonsters(RiftRun run)
+    {
+        if (run.Phase != RiftPhase.Hunting || run.RemainingMonsters is not { } remaining)
+        {
+            return string.Empty;
+        }
+
+        var count = remaining == 1 ? "Falta 1 monstro" : $"Faltam {remaining} monstros";
+        var eliteHint = run.PointsPerElite > 1 ? $"  •  elite vale {run.PointsPerElite}" : string.Empty;
+        return $"{count}{eliteHint}";
+    }
+
     public static string DescribeStatus(RiftRun run)
     {
         if (run.IsCompleted)

@@ -8,6 +8,7 @@ public partial class RiftTracker : VBoxContainer
     private static readonly Color OverTimeColor = new(1f, 0.45f, 0.4f);
     private static readonly Color StatusColor = new(0.92f, 0.9f, 0.96f);
     private static readonly Color RulesColor = new(1f, 0.78f, 0.55f);
+    private static readonly Color RemainingColor = new(0.85f, 0.8f, 1f);
 
     private readonly Label _titleLabel = CreateLabel(16);
     private readonly ProgressBar _progressBar = new()
@@ -19,6 +20,7 @@ public partial class RiftTracker : VBoxContainer
         MouseFilter = MouseFilterEnum.Ignore
     };
     private readonly Label _statusLabel = CreateLabel(14);
+    private readonly Label _remainingLabel = CreateLabel(14);
     private readonly Label _rulesLabel = CreateLabel(13);
 
     private RiftRun? _run;
@@ -29,11 +31,13 @@ public partial class RiftTracker : VBoxContainer
         AddThemeConstantOverride("separation", 3);
         _titleLabel.Modulate = riftColor;
         _rulesLabel.Modulate = RulesColor;
+        _remainingLabel.Modulate = RemainingColor;
         _progressBar.AddThemeStyleboxOverride("background", CreateBox(new Color(0.08f, 0.06f, 0.1f, 0.85f)));
         _progressBar.AddThemeStyleboxOverride("fill", CreateBox(riftColor.Darkened(0.15f)));
         AddChild(_titleLabel);
         AddChild(_progressBar);
         AddChild(_statusLabel);
+        AddChild(_remainingLabel);
         AddChild(_rulesLabel);
         Visible = false;
     }
@@ -62,6 +66,8 @@ public partial class RiftTracker : VBoxContainer
         _progressBar.Value = _run.IsCompleted || _run.Phase == RiftPhase.GuardianAwake ? 1d : _run.Progress;
         _statusLabel.Text = RiftTexts.DescribeStatus(_run);
         _statusLabel.Modulate = _run.IsOverTime && !_run.WasCompletedInTime ? OverTimeColor : StatusColor;
+        _remainingLabel.Text = RiftTexts.DescribeRemainingMonsters(_run);
+        _remainingLabel.Visible = _remainingLabel.Text.Length > 0;
     }
 
     private static Label CreateLabel(int fontSize)
