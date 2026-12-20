@@ -21,6 +21,7 @@ public static class GameSettings
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
     public static bool ReducesFlashes => Current.ReducesFlashes;
+    public static bool ShowsFrameRate => Current.ShowsFrameRate;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
@@ -81,6 +82,12 @@ public static class GameSettings
     public static void ChangeFlashReduction(bool reducesFlashes)
     {
         _current = Current with { ReducesFlashes = reducesFlashes };
+        Save();
+    }
+
+    public static void ChangeFrameRateDisplay(bool showsFrameRate)
+    {
+        _current = Current with { ShowsFrameRate = showsFrameRate };
         Save();
     }
 
@@ -158,5 +165,6 @@ public static class GameSettings
         float MinimapZoom = 1f,
         float AreaMapZoom = 1f,
         float MusicVolume = 0.6f,
-        float EffectsVolume = 0.8f);
+        float EffectsVolume = 0.8f,
+        bool ShowsFrameRate = false);
 }
