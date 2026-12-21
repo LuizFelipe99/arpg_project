@@ -1062,5 +1062,281 @@
       }
     ],
     "houses": []
+  },
+  {
+    "id": "red_mines",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_red_mines.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/rock_tall.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/rock_dark_tall.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/rocks/boulder_tall.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/tree_burnt.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/rock.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/rubble.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/log.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/crypt/bones.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/firepit.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/crypt/spear_rack.png",
+        "weight": 1
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/rocks/boulder.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/rock_dark.png",
+        "weight": 2
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/pebbles.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/crypt/skull.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/embers.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/sticks.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "tide_grotto",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_tide_grotto.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/rock_tall_mossy.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/crystal_tall.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/rock_tall.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/tree_swamp.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/rock_mossy.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/crystal.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/driftwood.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/reeds.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/bush_small_swamp.png",
+        "weight": 1
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/rock_mossy.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/rock.png",
+        "weight": 2
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/shells.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/pebbles.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/sticks.png",
+        "weight": 1
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "crystal_caverns",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_crystal_caverns.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal_tall.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock_tall.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/tide/crystal_tall.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/crystal.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/shard.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rubble.png",
+        "weight": 1
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rock.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/rocks/boulder.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/shard.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/ember/pebbles.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/frost/rubble.png",
+        "weight": 1
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "obsidian_caldera",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_obsidian_caldera.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rock_tall_basalt.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/pine_charred.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/tree_charred.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rock_basalt.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rock_ash.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/firepit.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rubble.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rock_basalt.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rock_tall_basalt.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/embers.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/pebbles.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/cinder/rubble.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
   }
 ]
