@@ -48,6 +48,7 @@ public partial class Game : Node2D
     private TestGrounds _testGrounds = null!;
     private RiftPlanner _riftPlanner = null!;
     private RiftDirector _rifts = null!;
+    private RiftBossDirector _riftBosses = null!;
 
     public override void _Ready()
     {
@@ -117,6 +118,18 @@ public partial class Game : Node2D
             _random);
         _rifts.Initialize();
         _hud.RiftRequested += _rifts.Begin;
+        _riftBosses = new RiftBossDirector(
+            _catalog,
+            _riftPlanner,
+            _navigator,
+            _player,
+            _lootSpawner,
+            _groupTravel,
+            _hud,
+            Travel,
+            _random);
+        _riftBosses.Initialize();
+        _hud.RiftBossRequested += _riftBosses.Begin;
     }
 
     private SoundBoard CreateSoundBoard()
@@ -267,7 +280,7 @@ public partial class Game : Node2D
 
     private void ConnectZone(Zone zone)
     {
-        if (RiftZones.IsRift(zone.Definition))
+        if (RiftZones.IsRift(zone.Definition) || RiftZones.IsBossArena(zone.Definition))
         {
             return;
         }
@@ -484,7 +497,7 @@ public partial class Game : Node2D
         var zone = _navigator.CurrentZone;
         _hazards.Clear();
         _lootSpawner.DropBossReward(boss, _rifts.FindUniqueChanceBonus(zone.Definition));
-        var progress = _rifts.Complete(boss) ?? CompleteLair(zone.Definition);
+        var progress = _rifts.Complete(boss) ?? _riftBosses.Complete(boss) ?? CompleteLair(zone.Definition);
         _hud.Announce($"{boss.Definition.Name}: vitória!\n{progress}", BossColor);
         _autosave.SavePendingChanges();
         Callable.From(() =>

@@ -5,7 +5,11 @@ public enum BossPatternKind
     Ember,
     Tide,
     Winter,
-    Forge
+    Forge,
+    Seismic,
+    Void,
+    Plague,
+    Clockwork
 }
 
 public sealed record BossDefinition(
@@ -24,7 +28,21 @@ public sealed record BossDefinition(
     float SweepDamage,
     float SafeZoneRadius,
     int MinionCount,
-    int RewardCount)
+    int RewardCount,
+    float LeapDamage = 0f,
+    float LeapRadius = 0f,
+    float QuakeRadius = 0f,
+    float ParalysisSeconds = 0f,
+    float ShockwaveDamage = 0f,
+    float PoolDamage = 0f,
+    float PoolRadius = 0f,
+    float CollapseDamage = 0f,
+    float CloudDamage = 0f,
+    float SporeBurstDamage = 0f,
+    float ContagionDamage = 0f,
+    float RewindDamage = 0f,
+    float HandDamage = 0f,
+    float SandDamage = 0f)
 {
     public BossDefinition Strengthen(float damageRatio)
     {
@@ -33,7 +51,17 @@ public sealed record BossDefinition(
             BlastDamage = BlastDamage * damageRatio,
             LineDamage = LineDamage * damageRatio,
             OrbDamage = OrbDamage * damageRatio,
-            SweepDamage = SweepDamage * damageRatio
+            SweepDamage = SweepDamage * damageRatio,
+            LeapDamage = LeapDamage * damageRatio,
+            ShockwaveDamage = ShockwaveDamage * damageRatio,
+            PoolDamage = PoolDamage * damageRatio,
+            CollapseDamage = CollapseDamage * damageRatio,
+            CloudDamage = CloudDamage * damageRatio,
+            SporeBurstDamage = SporeBurstDamage * damageRatio,
+            ContagionDamage = ContagionDamage * damageRatio,
+            RewindDamage = RewindDamage * damageRatio,
+            HandDamage = HandDamage * damageRatio,
+            SandDamage = SandDamage * damageRatio
         };
     }
 }

@@ -148,9 +148,14 @@ public sealed class GroupTravel(
 
     private string DescribeDestination(Expedition expedition)
     {
-        if (expedition.Rift is { } rift)
+        if (expedition.Rift is { } rift && RiftZones.IsBossArena(expedition.ZoneId))
         {
-            return $"uma Fenda nível {rift.Level}";
+            return $"a luta contra o chefe da Fenda nível {rift.Level}";
+        }
+
+        if (expedition.Rift is { } riftTicket)
+        {
+            return $"uma Fenda nível {riftTicket.Level}";
         }
 
         return catalog.FindZone(expedition.ZoneId)?.Name ?? "um mapa";
@@ -174,6 +179,13 @@ public sealed class GroupTravel(
 
     private (ZoneDefinition Destination, ZoneVisit Visit)? ResolveVisit(Expedition expedition)
     {
+        if (expedition.Rift is { } bossTicket && RiftZones.IsBossArena(expedition.ZoneId))
+        {
+            return riftPlanner.PlanBossFight(bossTicket, expedition.Seed) is { } fight
+                ? (fight.Arena, fight.CreateVisit(true))
+                : null;
+        }
+
         if (expedition.Rift is { } rift)
         {
             var plan = riftPlanner.Plan(rift, expedition.Seed);

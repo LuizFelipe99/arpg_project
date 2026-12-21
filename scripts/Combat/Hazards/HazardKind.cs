@@ -10,5 +10,17 @@ public enum HazardKind
     LineBlast,
     Orb,
     TidalWave,
-    Whirlpool
+    Whirlpool,
+    SeismicLeap,
+    Stalactite,
+    Shockwave,
+    VoidPool,
+    VoidClone,
+    Collapse,
+    PlagueCloud,
+    SporeBurst,
+    Contagion,
+    Rewind,
+    ClockHands,
+    Hourglass
 }

@@ -9,9 +9,13 @@ public partial class HazardField : Node2D
 {
     public static readonly Color WarningColor = new(1f, 0.25f, 0.12f);
     public static readonly Color SafeColor = new(0.35f, 0.85f, 1f);
+    public static readonly Color RockDustColor = new(0.72f, 0.62f, 0.5f);
+
+    private const int MaximumRocks = 8;
 
     private readonly List<Player> _players = [];
     private readonly List<IHazard> _hazards = [];
+    private readonly List<HazardRock> _rocks = [];
 
     [Export] private CombatEffects _effects = null!;
 
@@ -19,6 +23,7 @@ public partial class HazardField : Node2D
 
     public CombatEffects Effects => _effects;
     public ZoneLayout Layout { get; private set; } = null!;
+    public IReadOnlyList<HazardRock> Rocks => _rocks;
 
     public void RegisterPlayer(Player player)
     {
@@ -34,6 +39,7 @@ public partial class HazardField : Node2D
     public void Clear()
     {
         _hazards.Clear();
+        _rocks.Clear();
         QueueRedraw();
     }
 
@@ -52,6 +58,43 @@ public partial class HazardField : Node2D
         }
 
         return hitPlayers.Count > 0;
+    }
+
+    public void StrikeAndParalyzePlayers(float damage, float paralysisSeconds, Func<Player, bool> isHit)
+    {
+        foreach (var player in _players.Where(player => player.IsAlive && isHit(player)).ToList())
+        {
+            player.StrikeAndParalyze(damage, paralysisSeconds);
+        }
+    }
+
+    public IEnumerable<Player> FindLivingPlayers()
+    {
+        return _players.Where(player => player.IsAlive);
+    }
+
+    public void PlaceRock(HazardRock rock)
+    {
+        if (_rocks.Count >= MaximumRocks)
+        {
+            var oldestRock = _rocks[0];
+            _effects.EmitBurst(oldestRock.Position, RockDustColor, 10, oldestRock.Radius * 2f);
+            _rocks.RemoveAt(0);
+        }
+
+        _rocks.Add(rock);
+    }
+
+    public bool HasRock(HazardRock rock) => _rocks.Contains(rock);
+
+    public void ShatterRocks()
+    {
+        foreach (var rock in _rocks)
+        {
+            _effects.EmitBurst(rock.Position, RockDustColor, 14, rock.Radius * 3f);
+        }
+
+        _rocks.Clear();
     }
 
     public void PullPlayers(Func<Player, Vector2> velocityOf)

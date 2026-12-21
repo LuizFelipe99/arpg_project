@@ -59,6 +59,7 @@ public partial class Hud : CanvasLayer
     public event Action? CharacterSwitchRequested;
     public event Action? QuitRequested;
     public event Action<int>? RiftRequested;
+    public event Action<string>? RiftBossRequested;
 
     public void Initialize(Player player, EnemyHorde horde, GameCatalog catalog, HudServices services)
     {
@@ -286,8 +287,9 @@ public partial class Hud : CanvasLayer
     private void CreateRiftWindows(Character character, GameCatalog catalog, HudServices services)
     {
         _riftPanel = CreateStyledPanel<RiftPanel>();
-        _riftPanel.Initialize(character, services.RiftPlanner, catalog.Rifts, () => FindRiftBlockReason(services.Room));
+        _riftPanel.Initialize(character, catalog, services.RiftPlanner, () => FindRiftBlockReason(services.Room));
         _riftPanel.RiftRequested += level => RiftRequested?.Invoke(level);
+        _riftPanel.BossRequested += bossId => RiftBossRequested?.Invoke(bossId);
         _riftLeavePrompt = new RiftLeavePrompt();
         AddChild(_riftLeavePrompt);
         _riftLeavePrompt.Initialize(_roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"));
@@ -487,6 +489,11 @@ public partial class Hud : CanvasLayer
 
     private static string DescribeZone(ZoneDefinition zone, DifficultyDefinition difficulty)
     {
+        if (RiftZones.IsBossArena(zone))
+        {
+            return $"{zone.Name}\nChefe da Fenda nível {difficulty.GetLevel(zone)}";
+        }
+
         if (RiftZones.IsRift(zone))
         {
             return RiftZones.IsArena(zone)

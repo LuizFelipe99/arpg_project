@@ -3,6 +3,7 @@ using System.Net.Sockets;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Online;
+using ArpgBase.Rifts;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -182,6 +183,12 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         _groupButton.Visible = _room.Expedition.CanJoin;
         if (_room.Expedition.Current is not { } expedition)
         {
+            return;
+        }
+
+        if (expedition.Rift is { } bossTicket && RiftZones.IsBossArena(expedition.ZoneId))
+        {
+            _groupButton.Text = $"Ir até o grupo: chefe da Fenda nível {bossTicket.Level}";
             return;
         }
 

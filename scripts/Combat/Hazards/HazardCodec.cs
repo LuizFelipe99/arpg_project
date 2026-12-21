@@ -32,6 +32,30 @@ public static class HazardCodec
             HazardKind.TidalWave when Has(message, 2, 2) =>
                 new TidalWaveHazard(new Rect2(points[0], points[1]), message.Flag, numbers[0], numbers[1]),
             HazardKind.Whirlpool when Has(message, 1, 2) => new WhirlpoolHazard(points[0], numbers[0], numbers[1]),
+            HazardKind.SeismicLeap when Has(message, 1, 5) =>
+                new SeismicLeapHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
+            HazardKind.Stalactite when Has(message, 1, 4) =>
+                new StalactiteHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.Shockwave when Has(message, 1, 4) =>
+                new ShockwaveHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.VoidPool when Has(message, 1, 4) =>
+                new VoidPoolHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.VoidClone when Has(message, 1, 4) =>
+                new VoidCloneHazard(points, numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.Collapse when Has(message, 1, 3) =>
+                new CollapseHazard(points, numbers[0], numbers[1], numbers[2]),
+            HazardKind.PlagueCloud when Has(message, 1, 4) =>
+                new PlagueCloudHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.SporeBurst when Has(message, 1, 3) =>
+                new SporeBurstHazard(points, numbers[0], numbers[1], numbers[2]),
+            HazardKind.Contagion when Has(message, 0, 4) =>
+                new ContagionHazard(numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.Rewind when Has(message, 0, 4) =>
+                new RewindHazard(numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.ClockHands when Has(message, 1, 5) =>
+                new ClockHandsHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
+            HazardKind.Hourglass when Has(message, 1, 4) =>
+                new HourglassHazard(points[0], Math.Clamp((int)numbers[0], 1, 12), numbers[1], numbers[2], numbers[3]),
             _ => null
         };
     }
