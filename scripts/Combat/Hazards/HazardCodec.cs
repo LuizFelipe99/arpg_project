@@ -32,6 +32,12 @@ public static class HazardCodec
             HazardKind.TidalWave when Has(message, 2, 2) =>
                 new TidalWaveHazard(new Rect2(points[0], points[1]), message.Flag, numbers[0], numbers[1]),
             HazardKind.Whirlpool when Has(message, 1, 2) => new WhirlpoolHazard(points[0], numbers[0], numbers[1]),
+            HazardKind.SeismicLeap when Has(message, 1, 5) =>
+                new SeismicLeapHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
+            HazardKind.Stalactite when Has(message, 1, 4) =>
+                new StalactiteHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.Shockwave when Has(message, 1, 4) =>
+                new ShockwaveHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
             _ => null
         };
     }

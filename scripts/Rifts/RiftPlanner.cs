@@ -51,6 +51,31 @@ public sealed class RiftPlanner(GameCatalog catalog)
             Rules.DeathPenaltySeconds);
     }
 
+    public RiftBossFight? PlanBossFight(RiftTicket ticket, int seed)
+    {
+        if (catalog.FindRiftBossAtLevel(ticket.Level) is not { } boss || catalog.FindZone(boss.BaseLairId) is not { } lair)
+        {
+            return null;
+        }
+
+        var arena = lair with
+        {
+            Id = RiftZones.BossArenaId,
+            Name = boss.ArenaName,
+            Act = ticket.Act,
+            Level = CalculateMonsterLevel(ticket.Level) - BaseDifficulty.LevelBonus,
+            NextZoneId = null,
+            IsInitiallyUnlocked = false,
+            TileTexturePath = boss.TileTexturePath,
+            SceneryId = boss.SceneryId,
+            AmbientColor = boss.AmbientColor,
+            LightColor = boss.LightColor,
+            EntranceTexturePath = null,
+            Enemies = [new ZoneEnemy(boss.EnemyId, 1f)]
+        };
+        return new RiftBossFight(ticket, seed, boss, arena, CreateDifficulty(ticket.Level, []));
+    }
+
     public RiftLevelPreview Preview(int level)
     {
         return new RiftLevelPreview(

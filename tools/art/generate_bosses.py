@@ -24,6 +24,9 @@ ICE = ((40, 60, 120), (66, 98, 170), (102, 144, 210), (150, 192, 236), (200, 228
 GOWN = ((60, 84, 150), (92, 124, 192), (132, 166, 222), (178, 206, 242), (216, 234, 252), (248, 252, 255))
 SKIN_PALE = ((120, 132, 170), (164, 176, 210), (204, 214, 238), (236, 242, 252))
 CAPE = ((24, 34, 80), (38, 54, 112), (58, 80, 150), (86, 112, 186), (122, 150, 214))
+GRANITE = ((30, 26, 24), (52, 46, 42), (78, 70, 62), (106, 96, 84), (136, 124, 108), (170, 158, 138))
+MOSS = ((34, 52, 26), (52, 78, 36), (76, 106, 48), (104, 136, 64))
+AMBER = ((120, 60, 16), (190, 110, 34), (236, 164, 70), (255, 214, 130), (255, 244, 206))
 
 
 def draw_devourer():
@@ -255,6 +258,50 @@ def draw_ice_mirror():
     return canvas
 
 
+def draw_gorrak():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 13, 1.5)
+    for leg_x in (11, 21):
+        shaded_polygon(canvas, [(leg_x - 3.6, 22), (leg_x + 3.6, 22), (leg_x + 4.2, 30), (leg_x - 4.2, 30)], GRANITE, base=1.9)
+        for x in range(round(leg_x) - 3, round(leg_x) + 4):
+            canvas.put(x, 30, ramp(GRANITE, 0.6))
+    sphere_ellipse(canvas, 16, 17, 9, 8.2, GRANITE, base=2.2)
+    for x in range(8, 25):
+        canvas.put(x, 9, ramp(GRANITE, 0.5))
+    for fist_x in (4, 28):
+        shaded_polygon(canvas, [(fist_x - 2.6, 11), (fist_x + 2.6, 11), (fist_x + 3.2, 20), (fist_x - 3.2, 20)], GRANITE, base=2.4)
+        sphere_ellipse(canvas, fist_x, 23, 4.1, 3.7, GRANITE, base=2.3)
+        for knuckle in range(3):
+            canvas.put(fist_x - 2 + knuckle * 2, 20, ramp(GRANITE, 4.4))
+    for fist_x, gap_x in ((4, 7), (28, 24)):
+        for y in range(12, 22):
+            canvas.put(gap_x, y, ramp(GRANITE, 0.2))
+    for shoulder_x in (6, 26):
+        sphere_ellipse(canvas, shoulder_x, 11, 4, 3.2, GRANITE, base=2.7)
+        for x in range(shoulder_x - 3, shoulder_x + 3):
+            canvas.put(x, 8, ramp(MOSS, 2 + (x % 2)))
+            canvas.put(x, 9, ramp(MOSS, 1.2))
+    sphere_ellipse(canvas, 16, 6.5, 4.6, 4.6, GRANITE, base=2.5)
+    for x in range(12, 21):
+        canvas.put(x, 5, ramp(GRANITE, 0.6))
+    for x in (13, 14, 18, 19):
+        canvas.put(x, 6, ramp(AMBER, 3.8))
+    canvas.put(14, 7, ramp(AMBER, 4.4))
+    canvas.put(18, 7, ramp(AMBER, 4.4))
+    for x in range(14, 19):
+        canvas.put(x, 9, ramp(GRANITE, 0.4))
+    crack_path = [(16, 12), (15, 13), (16, 14), (17, 15), (16, 16), (15, 17), (14, 18), (15, 19), (17, 19), (18, 20), (19, 21),
+                  (12, 15), (11, 16), (20, 14), (21, 15), (13, 21), (12, 22)]
+    for x, y in crack_path:
+        canvas.put(x, y, ramp(AMBER, 2.2 + ((x * 3 + y) % 3) * 0.6))
+    sphere_ellipse(canvas, 16, 16.5, 2.2, 2, AMBER, base=3, strength=1.4)
+    for x, y in ((10, 13), (22, 12), (11, 20), (21, 21)):
+        canvas.put(x, y, ramp(GRANITE, 0.4))
+        canvas.put(x + 1, y, ramp(GRANITE, 4.4))
+    canvas.outline()
+    return canvas
+
+
 SPRITES = {
     "ember_devourer": draw_devourer,
     "forge_heart": draw_forge_heart,
@@ -264,6 +311,7 @@ SPRITES = {
     "tide_tentacle": draw_tentacle,
     "winter_queen": draw_winter_queen,
     "ice_mirror": draw_ice_mirror,
+    "gorrak": draw_gorrak,
 }
 
 

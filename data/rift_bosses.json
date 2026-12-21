@@ -1,0 +1,21 @@
+[
+  {
+    "id": "gorrak",
+    "enemyId": "gorrak",
+    "unlockRiftLevel": 5,
+    "arenaName": "Caverna do Abalo",
+    "baseLairId": "act1_boss",
+    "tileTexturePath": "res://assets/tiles/ash_fields.png",
+    "sceneryId": "ash_fields",
+    "ambientColor": "6a625a",
+    "lightColor": "e0b080",
+    "colorHex": "d8a060",
+    "mechanics": [
+      { "name": "Salto Sísmico", "description": "Marca o chão e cai em cima. O centro causa dano alto e o anel de tremor paralisa." },
+      { "name": "Chuva de Estalactites", "description": "Pedras caem nos pontos marcados e ficam no chão como rochas." },
+      { "name": "Onda de Choque", "description": "Uma onda atravessa a arena: esconda-se atrás de uma rocha. Depois dela, Gorrak fica exposto." },
+      { "name": "Fúria", "description": "Na última fase, três saltos seguidos." }
+    ],
+    "reward": { "itemCount": 5, "bonusItemCountInTime": 0, "quality": "Boss", "goldMultiplier": 6, "essenceRolls": 3 }
+  }
+]

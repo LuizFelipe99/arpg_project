@@ -70,5 +70,28 @@
     "safeZoneRadius": 95,
     "minionCount": 4,
     "rewardCount": 7
+  },
+  {
+    "enemyId": "gorrak",
+    "pattern": "Seismic",
+    "minionEnemyId": "",
+    "shieldMessage": "",
+    "colorHex": "d8a060",
+    "blastDamage": 200,
+    "blastRadius": 72,
+    "blastCount": 0,
+    "lineDamage": 0,
+    "chargeSpeed": 0,
+    "orbDamage": 0,
+    "orbCount": 0,
+    "sweepDamage": 0,
+    "safeZoneRadius": 0,
+    "minionCount": 0,
+    "rewardCount": 6,
+    "leapDamage": 420,
+    "leapRadius": 110,
+    "quakeRadius": 230,
+    "paralysisSeconds": 1.6,
+    "shockwaveDamage": 900
   }
 ]

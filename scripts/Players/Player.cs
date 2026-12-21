@@ -19,11 +19,15 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float MessageInterval = 0.8f;
     private const float MinimumLeapSeconds = 0.15f;
     private const float Acceleration = 14f;
+    private const float ParalysisImmunitySeconds = 3f;
+    private const float ParalysisRingRadius = 24f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
     public static readonly Color DashTint = new(0.6f, 0.85f, 1f, 0.7f);
 
     private static readonly Color SlowedTint = new(0.55f, 0.8f, 1.3f);
+    private static readonly Color ParalyzedTint = new(1.1f, 0.95f, 0.55f);
+    private static readonly Color ParalysisRingColor = new(1f, 0.85f, 0.35f, 0.85f);
 
     private readonly Cooldown _attackCooldown = new();
     private readonly Cooldown _dashDuration = new();
@@ -35,6 +39,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private readonly Cooldown _slowDuration = new();
     private readonly Cooldown _wardDuration = new();
     private readonly Cooldown _leapDuration = new();
+    private readonly Cooldown _paralysisDuration = new();
+    private readonly Cooldown _paralysisImmunity = new();
     private readonly Dictionary<string, Cooldown> _skillCooldowns = [];
     private readonly WalkOrder _walkOrder = new();
     private readonly SustainedSkills _sustainedSkills = new();
@@ -50,6 +56,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private CanvasItem[] _concealableParts = [];
     private Action? _land;
     private bool _isVanished;
+    private bool _isShowingParalysis;
     private int _vanishId;
     private float _aimAngle;
     private int _attackCount;
@@ -75,6 +82,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public bool IsInTown { get; set; }
     public bool IsTraveling { get; set; }
     public bool IsEcho { get; private set; }
+    public bool IsParalyzed => !_paralysisDuration.IsReady;
     public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);
 
     private float LiftRatio => _leapDuration.IsReady ? 0f : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi);
@@ -148,6 +156,13 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         AdvanceTimers(elapsedSeconds);
         Character.PotionBelt.Advance(elapsedSeconds);
         Vitals.Regenerate(elapsedSeconds);
+        if (IsParalyzed && _leapDuration.IsReady)
+        {
+            StayParalyzed(command, aimDirection, elapsedSeconds);
+            return;
+        }
+
+        HideParalysis();
         AdvancePortalChannel(command, elapsedSeconds);
         UpdateMovement(command, elapsedSeconds);
         UsePotions(command);
@@ -156,10 +171,64 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _appearance.Lift(LiftRatio);
     }
 
+    public bool StrikeAndParalyze(float damage, float paralysisSeconds)
+    {
+        if (!IsAlive || IsTraveling || !_damageImmunity.IsReady)
+        {
+            return false;
+        }
+
+        TakeDamage(damage);
+        Paralyze(paralysisSeconds);
+        return true;
+    }
+
+    private void Paralyze(float seconds)
+    {
+        if (!IsAlive || !_paralysisImmunity.IsReady || seconds <= 0f)
+        {
+            return;
+        }
+
+        _paralysisDuration.Start(seconds);
+        _paralysisImmunity.Start(seconds + ParalysisImmunitySeconds);
+        _walkOrder.Cancel();
+        InterruptPortal("Portal interrompido");
+        MessageRaised?.Invoke("Paralisado!");
+        QueueRedraw();
+    }
+
+    private void HideParalysis()
+    {
+        if (!_isShowingParalysis)
+        {
+            return;
+        }
+
+        _isShowingParalysis = false;
+        QueueRedraw();
+    }
+
+    private void StayParalyzed(PlayerCommand command, Vector2 aimDirection, float elapsedSeconds)
+    {
+        _isShowingParalysis = true;
+        Velocity = Vector2.Zero;
+        UsePotions(command);
+        _appearance.Advance(Velocity, aimDirection, ParalyzedTint, elapsedSeconds);
+        _appearance.Lift(LiftRatio);
+        QueueRedraw();
+    }
+
     public override void _Draw()
     {
         DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
         DrawCircle(Vector2.Zero, 20f, new Color(0f, 0f, 0f, 0.4f));
+        if (IsParalyzed)
+        {
+            var paralysisSweep = Mathf.Tau * _paralysisDuration.RemainingRatio;
+            DrawArc(Vector2.Zero, ParalysisRingRadius, -Mathf.Pi / 2f, -Mathf.Pi / 2f + paralysisSweep, 40, ParalysisRingColor, 3f);
+        }
+
         foreach (var potion in Character.PotionBelt.ActivePotions)
         {
             DrawArc(Vector2.Zero, 26f, 0f, Mathf.Tau, 40, new Color(Color.FromHtml(potion.ColorHex), EffectGlowAlpha), 3f);
@@ -360,6 +429,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _slowDuration.Advance(elapsedSeconds);
         _wardDuration.Advance(elapsedSeconds);
         _leapDuration.Advance(elapsedSeconds);
+        _paralysisDuration.Advance(elapsedSeconds);
+        _paralysisImmunity.Advance(elapsedSeconds);
         DashCooldown.Advance(elapsedSeconds);
         foreach (var skillCooldown in _skillCooldowns.Values)
         {

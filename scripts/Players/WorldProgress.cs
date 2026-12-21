@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Persistence;
+using ArpgBase.Rifts;
 using ArpgBase.World;
 
 namespace ArpgBase.Players;
@@ -10,6 +11,7 @@ public sealed class WorldProgress
     private readonly HashSet<string> _unlockedZoneKeys;
     private readonly HashSet<string> _clearedDifficultyIds;
     private readonly HashSet<string> _unlockedMechanicIds;
+    private readonly HashSet<string> _defeatedRiftBossIds;
 
     public WorldProgress(GameCatalog catalog, CharacterSave save)
     {
@@ -27,6 +29,7 @@ public sealed class WorldProgress
         _unlockedMechanicIds = [.. save.UnlockedMapMechanicIds];
         RecoverMechanics();
         HighestRiftLevel = Math.Max(0, save.HighestRiftLevel);
+        _defeatedRiftBossIds = [.. save.DefeatedRiftBossIds.Where(id => catalog.FindRiftBoss(id) is not null)];
     }
 
     public event Action? Changed;
@@ -38,7 +41,29 @@ public sealed class WorldProgress
     public IReadOnlyCollection<string> UnlockedMechanicIds => _unlockedMechanicIds;
     public int HighestRiftLevel { get; private set; }
     public bool HasUnlockedRifts => _clearedDifficultyIds.Contains(_catalog.Rifts.RequiredDifficultyId);
-    public int HighestOpenableRiftLevel => HighestRiftLevel + 1;
+    public IReadOnlyCollection<string> DefeatedRiftBossIds => _defeatedRiftBossIds;
+    public int HighestOpenableRiftLevel => Math.Min(HighestRiftLevel + 1, FindBlockingRiftBoss()?.UnlockRiftLevel ?? int.MaxValue);
+
+    public RiftBossDefinition? FindBlockingRiftBoss()
+    {
+        return _catalog.RiftBosses.FirstOrDefault(boss =>
+            boss.UnlockRiftLevel >= HighestRiftLevel && !HasDefeated(boss));
+    }
+
+    public bool HasDefeated(RiftBossDefinition boss) => _defeatedRiftBossIds.Contains(boss.Id);
+
+    public bool HasUnlocked(RiftBossDefinition boss) => HasUnlockedRifts && HighestRiftLevel >= boss.UnlockRiftLevel;
+
+    public bool RecordRiftBossVictory(RiftBossDefinition boss)
+    {
+        if (!HasUnlocked(boss) || !_defeatedRiftBossIds.Add(boss.Id))
+        {
+            return false;
+        }
+
+        Changed?.Invoke();
+        return true;
+    }
 
     public bool CanOpenRift(int level) => HasUnlockedRifts && level >= 1 && level <= HighestOpenableRiftLevel;
 

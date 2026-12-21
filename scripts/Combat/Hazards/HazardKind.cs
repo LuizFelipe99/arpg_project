@@ -10,5 +10,8 @@ public enum HazardKind
     LineBlast,
     Orb,
     TidalWave,
-    Whirlpool
+    Whirlpool,
+    SeismicLeap,
+    Stalactite,
+    Shockwave
 }

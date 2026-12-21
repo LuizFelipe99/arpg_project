@@ -136,6 +136,7 @@ public sealed class Character
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,
+            DefeatedRiftBossIds = [.. World.DefeatedRiftBossIds],
             Potions = new Dictionary<PotionType, int>(_potions),
             Inventory = [.. _inventory],
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),

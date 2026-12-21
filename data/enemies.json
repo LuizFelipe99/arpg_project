@@ -659,6 +659,26 @@
     }
   },
   {
+    "id": "gorrak",
+    "name": "Gorrak, o Abalo da Terra",
+    "texturePath": "res://assets/sprites/gorrak.png",
+    "bloodColor": "b08860",
+    "health": 105000,
+    "damage": 30,
+    "speed": 96,
+    "attackRange": 80,
+    "attackInterval": 1.5,
+    "experience": 6000,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 6,
+    "resistances": {
+      "Physical": 0.25,
+      "Poison": 0.15,
+      "Lightning": -0.15
+    }
+  },
+  {
     "id": "magma_core",
     "name": "Núcleo de Magma",
     "texturePath": "res://assets/sprites/magma_core.png",

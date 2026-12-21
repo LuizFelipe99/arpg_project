@@ -18,7 +18,8 @@ public partial class Boss : Enemy
         [BossPatternKind.Ember] = new EmberPattern(),
         [BossPatternKind.Tide] = new TidePattern(),
         [BossPatternKind.Winter] = new WinterPattern(),
-        [BossPatternKind.Forge] = new ForgePattern()
+        [BossPatternKind.Forge] = new ForgePattern(),
+        [BossPatternKind.Seismic] = new SeismicPattern()
     };
 
     private readonly Queue<IBossAction> _plannedActions = [];
@@ -82,6 +83,11 @@ public partial class Boss : Enemy
         Pursue(target, new EnemySteering(pursuitDirection, Vector2.Zero, true), elapsedSeconds);
     }
 
+    public void Lift(float height)
+    {
+        AirHeight = Mathf.Max(0f, height);
+    }
+
     public void PlanAction(IBossAction action)
     {
         _plannedActions.Enqueue(action);
@@ -114,6 +120,8 @@ public partial class Boss : Enemy
         IsShielded = false;
         IsVulnerable = false;
         IsAwake = false;
+        Lift(0f);
+        Hazards.Clear();
         GlobalPosition = Layout.Bounds.GetCenter();
     }
 

@@ -84,6 +84,8 @@ public partial class Enemy : CharacterBody2D
     public float HealthRatio => Health / MaximumHealth;
     public Vector2 Center => GlobalPosition + _bodyRestPosition;
 
+    protected float AirHeight { get; set; }
+
     public float ExperienceReward => Definition.Experience
         * (1f + ExperienceGrowthPerLevel * (Level - 1))
         * Difficulty.ExperienceMultiplier
@@ -372,7 +374,7 @@ public partial class Enemy : CharacterBody2D
         _hopTime += elapsedSeconds * HopSpeed * Status.SpeedMultiplier;
         _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
         var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
-        _body.Position = _bodyRestPosition + Vector2.Up * Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight;
+        _body.Position = _bodyRestPosition + Vector2.Up * (Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight + AirHeight);
         _body.Modulate = _flashTimeLeft > 0f ? GetHitTint() : _baseTint * GetStatusTint();
         _body.FlipH = facesLeft;
         _animator?.UpdateMovement(Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);

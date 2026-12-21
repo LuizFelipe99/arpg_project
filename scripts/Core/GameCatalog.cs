@@ -66,6 +66,8 @@ public sealed class GameCatalog
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
     public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
+    public IReadOnlyList<Rifts.RiftBossDefinition> RiftBosses { get; } =
+        LoadTable<Rifts.RiftBossDefinition>("rift_bosses").OrderBy(boss => boss.UnlockRiftLevel).ToList();
     public ParagonRules Paragon { get; } = Load<ParagonRules>("paragon");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
     public IReadOnlyList<ItemDefinition> Items { get; }
@@ -164,6 +166,11 @@ public sealed class GameCatalog
     }
 
     public BossDefinition GetBoss(string enemyId) => Bosses.Single(boss => boss.EnemyId == enemyId);
+
+    public Rifts.RiftBossDefinition? FindRiftBoss(string id) => RiftBosses.FirstOrDefault(boss => boss.Id == id);
+
+    public Rifts.RiftBossDefinition? FindRiftBossAtLevel(int riftLevel) =>
+        RiftBosses.FirstOrDefault(boss => boss.UnlockRiftLevel == riftLevel);
 
     public DifficultyDefinition GetDifficultyOrDefault(string? difficultyId)
     {

@@ -161,6 +161,27 @@ O maior nível vencido fica salvo no personagem (`HighestRiftLevel`) e aparece n
 
 No co-op, quem abriu a sala abre a Fenda, e os amigos entram com Ir até o grupo (P) e montam a mesma Fenda pela semente. Quem abriu a sala conta os abates e o tempo e manda a barra e o relógio para os outros duas vezes por segundo. A morte de um amigo custa os mesmos 15 s para todos, e o amigo volta na entrada sem sair da Fenda. Quando o guardião desperta, o portal aparece para todos, mas só quem abriu a sala entra, e quem estiver na Fenda segue junto para o covil. Cada jogador rola os próprios drops do guardião, e o recorde conta para cada um, desde que o nível seja no máximo um acima do recorde dele. Um amigo que volta para a cidade sai da Fenda, e se quem abriu a sala voltar, todos voltam.
 
+### Chefes da Fenda
+
+A janela das Fendas tem duas abas: **Níveis** e **Chefes**. A aba Chefes mostra um caminho com os chefes da Fenda, como o mapa dos atos: bloqueado (silhueta escura), liberado (com a cor do chefe) e derrotado (dourado, com ✔), seguido de marcos "Em breve" para os próximos degraus. Clicar num chefe mostra as mecânicas dele e o botão para enfrentá-lo.
+
+- **Liberação:** vencer a Fenda do nível do chefe libera o chefe. O primeiro é o da Fenda 5, e os próximos vêm a cada 5 níveis.
+- **Trava:** sem derrotar o chefe do nível 5, a Fenda 6 não abre. O mesmo vale para os próximos chefes. A aba Níveis avisa qual chefe falta.
+- **Saves antigos:** a trava só vale daqui para a frente. Quem já tinha vencido uma Fenda acima do degrau continua abrindo o nível seguinte, e os chefes dos degraus já passados ficam disponíveis para enfrentar. Os chefes derrotados ficam salvos em `DefeatedRiftBossIds`; saves antigos abrem com a lista vazia.
+- **A luta:** a arena é um covil que já existe, com o piso e o cenário de cada chefe. O chefe tem a força da Fenda do nível dele, sem regras sorteadas e sem tempo limite. Morrer leva para a cidade, e dá para tentar de novo quando quiser. A vitória solta o drop normal de chefe e um baú com 5 itens de qualidade de chefe, ouro e essências. Os drops exclusivos ficam para depois (#185).
+- **Co-op:** quem abriu a sala abre a luta, e os amigos entram com Ir até o grupo (P). A luta é montada pelo nível e pela semente, como na Fenda. A vitória conta para quem já liberou aquele chefe.
+
+Os chefes ficam em `data/rift_bosses.json` (nível, arena, piso, cenário, cores, mecânicas mostradas na aba e recompensa). O monstro fica em `data/enemies.json` e os números das mecânicas em `data/bosses.json`.
+
+**Gorrak, o Abalo da Terra** (Fenda 5) é um colosso de pedra (`tools/art/generate_bosses.py`), com 2,5 vezes a vida base de Vulkhar:
+
+- **Salto Sísmico:** marca o lugar onde vai cair (círculo vermelho no centro e anel tracejado de tremor em volta) e cai 1,25 s depois. O centro causa dano alto e **paralisa** por 1,6 s. O anel causa 30% do dano e paralisa por 1 s. O dash desvia. Ao cair, o chão racha e sobe poeira; a câmera não treme.
+- **Chuva de Estalactites:** marca de 4 a 6 pontos, sendo até 2 perto do herói. As pedras caem depois de 1,6 s, causam dano e ficam no chão como rochas (no máximo 8; a mais antiga se desfaz).
+- **Onda de Choque** (fases 2 e 3): se houver menos de 3 rochas, ele derruba estalactites antes. Depois de 2,4 s de aviso, uma onda sai dele e atravessa a arena. As faixas azuis atrás de cada rocha mostram onde ficar protegido. A onda quebra as rochas, e Gorrak fica exposto por 3,5 s, tomando 50% a mais de dano.
+- **Fúria** (fase 3): três saltos seguidos.
+
+O status **Paralisado** é novo no herói (`Player.StrikeAndParalyze`): ele não anda, não ataca e não usa magias, mas pode tomar poção, e um anel amarelo mostra o tempo que falta. Depois de uma paralisia, ele fica 3 s sem poder ser paralisado de novo. As mecânicas novas são perigos novos (`SeismicLeapHazard`, `StalactiteHazard`, `ShockwaveHazard`) que vão pela rede como os outros, então `ProtocolVersion` subiu para 15.
+
 ## Bancada de Forja
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
