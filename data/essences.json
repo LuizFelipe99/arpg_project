@@ -2,6 +2,7 @@
   {
     "id": "chaos",
     "name": "Essência do Caos",
+    "shortName": "Caos",
     "effect": "RerollAffixes",
     "description": "Sorteia de novo todos os bônus do item, inclusive quais são.",
     "iconPath": "res://assets/essences/essence_chaos.png",
@@ -14,6 +15,7 @@
   {
     "id": "perfection",
     "name": "Essência da Perfeição",
+    "shortName": "Perfeição",
     "effect": "RerollValues",
     "description": "Mantém os bônus e sorteia de novo os valores, entre o mínimo e o máximo.",
     "iconPath": "res://assets/essences/essence_perfection.png",
@@ -26,6 +28,7 @@
   {
     "id": "opening",
     "name": "Essência da Abertura",
+    "shortName": "Abertura",
     "effect": "OpenSocket",
     "description": "Abre um encaixe novo no item, até o limite da raridade.",
     "iconPath": "res://assets/essences/essence_opening.png",
@@ -38,6 +41,7 @@
   {
     "id": "seal",
     "name": "Essência do Selo",
+    "shortName": "Selo",
     "effect": "SealSocket",
     "description": "Fecha um encaixe vazio e troca por um bônus extra. Só uma vez por item.",
     "iconPath": "res://assets/essences/essence_seal.png",
@@ -46,5 +50,47 @@
     "eliteDropChance": 0.08,
     "bossDropChance": 0.45,
     "stackLimit": 999
+  },
+  {
+    "id": "anchor",
+    "name": "Essência da Âncora",
+    "shortName": "Âncora",
+    "effect": "AnchorAffix",
+    "description": "Trava um bônus escolhido. O próximo Caos sorteia os outros e mantém esse.",
+    "iconPath": "res://assets/essences/essence_anchor.png",
+    "colorHex": "7fa8e0",
+    "goldCost": 90,
+    "eliteDropChance": 0.025,
+    "bossDropChance": 0.25,
+    "stackLimit": 999,
+    "riftBossDropChance": 0.4
+  },
+  {
+    "id": "mutation",
+    "name": "Essência da Mutação",
+    "shortName": "Mutação",
+    "effect": "MutateAffix",
+    "description": "Troca um bônus escolhido por outro sorteado. Os demais não mudam.",
+    "iconPath": "res://assets/essences/essence_mutation.png",
+    "colorHex": "7fe070",
+    "goldCost": 120,
+    "eliteDropChance": 0.02,
+    "bossDropChance": 0.2,
+    "stackLimit": 999,
+    "riftBossDropChance": 0.4
+  },
+  {
+    "id": "ascension",
+    "name": "Essência da Ascensão",
+    "shortName": "Ascensão",
+    "effect": "AscendRarity",
+    "description": "Sobe a raridade em um degrau (Mágico → Raro → Lendário), mantém os bônus e sorteia os que faltam.",
+    "iconPath": "res://assets/essences/essence_ascension.png",
+    "colorHex": "ff7a40",
+    "goldCost": 400,
+    "eliteDropChance": 0.002,
+    "bossDropChance": 0.03,
+    "stackLimit": 999,
+    "riftBossDropChance": 0.45
   }
 ]

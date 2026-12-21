@@ -101,7 +101,8 @@ public sealed record RarityDefinition(
     int MaximumSockets = 0,
     bool IsUnique = false,
     float MinimumRoll = 0f,
-    string? Description = null);
+    string? Description = null,
+    string? AscendsToId = null);
 
 public sealed record AffixDefinition(
     StatRange Range,

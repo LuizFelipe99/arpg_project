@@ -12,7 +12,8 @@ public sealed record ItemInstance(
     IReadOnlyList<StatRoll> Stats,
     int SocketCount = 0,
     IReadOnlyList<SocketedGem>? Gems = null,
-    bool IsSealed = false)
+    bool IsSealed = false,
+    StatType? AnchoredStat = null)
 {
     public IReadOnlyList<SocketedGem> SocketedGems => Gems ?? [];
     public int FreeSocketCount => Math.Max(0, SocketCount - SocketedGems.Count);

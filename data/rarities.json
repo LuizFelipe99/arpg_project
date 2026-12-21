@@ -21,7 +21,8 @@
     "saleValue": 10,
     "stockWeight": 35,
     "isSoldInBulk": true,
-    "maximumSockets": 1
+    "maximumSockets": 1,
+    "ascendsToId": "rare"
   },
   {
     "id": "rare",
@@ -33,7 +34,8 @@
     "saleValue": 35,
     "stockWeight": 15,
     "isSoldInBulk": false,
-    "maximumSockets": 2
+    "maximumSockets": 2,
+    "ascendsToId": "legendary"
   },
   {
     "id": "legendary",

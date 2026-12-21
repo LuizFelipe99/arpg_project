@@ -118,6 +118,11 @@ public partial class LootSpawner : Node2D
         GrantFragments(boss);
     }
 
+    public void DropRiftBossEssences(Vector2 position)
+    {
+        SpawnEssences(position, _catalog.Essences.Where(essence => _random.NextSingle() < essence.RiftBossDropChance));
+    }
+
     public void DropTreasure(Vector2 position, TreasureDrop treasure)
     {
         for (var itemIndex = 0; itemIndex < treasure.ItemCount; itemIndex++)
@@ -269,10 +274,12 @@ public partial class LootSpawner : Node2D
 
     private void DropEssences(Vector2 position, LootQuality quality)
     {
-        var droppedEssences = _catalog.Essences
-            .Where(essence => _random.NextSingle() < essence.GetDropChance(quality))
-            .ToList();
-        foreach (var essence in droppedEssences)
+        SpawnEssences(position, _catalog.Essences.Where(essence => _random.NextSingle() < essence.GetDropChance(quality)));
+    }
+
+    private void SpawnEssences(Vector2 position, IEnumerable<EssenceDefinition> essences)
+    {
+        foreach (var essence in essences.ToList())
         {
             var essencePosition = position + CalculateScatter();
             Callable.From(() => SpawnEssence(essence, essencePosition)).CallDeferred();
