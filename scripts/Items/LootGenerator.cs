@@ -66,7 +66,19 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         int itemLevel,
         int affixCount)
     {
-        var availableAffixes = ListAvailableAffixes(definition, rarity);
+        return RollAffixes(definition, rarity, itemLevel, affixCount, new HashSet<StatType>());
+    }
+
+    public IEnumerable<StatRoll> RollAffixes(
+        ItemDefinition definition,
+        RarityDefinition rarity,
+        int itemLevel,
+        int affixCount,
+        IReadOnlySet<StatType> excludedStats)
+    {
+        var availableAffixes = ListAvailableAffixes(definition, rarity)
+            .Where(affix => !excludedStats.Contains(affix.Range.Stat))
+            .ToList();
 
         for (var affixIndex = 0; affixIndex < affixCount && availableAffixes.Count > 0; affixIndex++)
         {

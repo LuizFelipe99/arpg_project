@@ -11,7 +11,7 @@ public sealed class EssencePreviewDescriber(GameCatalog catalog, EssenceCrafter 
 
     private readonly ItemStatMeasurer _measurer = new(catalog);
 
-    public string Describe(ItemInstance item, EssenceDefinition essence, long goldCost)
+    public string Describe(ItemInstance item, EssenceDefinition essence, long goldCost, StatType? chosenStat)
     {
         var definition = catalog.GetItem(item.DefinitionId);
         var rarity = catalog.GetRarity(item.RarityId);
@@ -27,6 +27,9 @@ public sealed class EssencePreviewDescriber(GameCatalog catalog, EssenceCrafter 
             EssenceEffect.RerollValues => header + DescribeValueReroll(item, keptPart),
             EssenceEffect.OpenSocket => header + DescribeOpening(item, keptPart),
             EssenceEffect.SealSocket => header + DescribeSeal(item, keptPart),
+            EssenceEffect.AnchorAffix => header + DescribeAnchor(chosenStat, keptPart),
+            EssenceEffect.MutateAffix => header + DescribeMutation(item, chosenStat, keptPart),
+            EssenceEffect.AscendRarity => header + DescribeAscension(item, baseStat),
             _ => header
         };
     }
@@ -41,6 +44,48 @@ public sealed class EssencePreviewDescriber(GameCatalog catalog, EssenceCrafter 
             + $"{keptPart}\n\n"
             + $"[color=#{MutedColorHex}]Bônus atuais:[/color]\n{DescribeCurrentAffixes(item)}\n\n"
             + $"[color=#{MutedColorHex}]Podem sair, sem repetir:[/color]\n{string.Join("\n", possibleLines)}";
+    }
+
+    private string DescribeAnchor(StatType? chosenStat, string keptPart)
+    {
+        var chosenLabel = chosenStat is { } stat ? StatFormatter.GetLabel(stat) : "o bônus escolhido";
+        return $"[color=#{ChangeColorHex}]Muda:[/color] trava {chosenLabel}. O próximo Caos sorteia os outros "
+            + "bônus e mantém este, com o mesmo valor. A trava some depois desse Caos.\n"
+            + $"{keptPart} e os valores atuais\n\n"
+            + $"[color=#{MutedColorHex}]Escolha abaixo qual bônus travar.[/color]";
+    }
+
+    private string DescribeMutation(ItemInstance item, StatType? chosenStat, string keptPart)
+    {
+        var chosenLabel = chosenStat is { } stat ? StatFormatter.GetLabel(stat) : "o bônus escolhido";
+        var possibleLines = crafter.ListMutationAffixes(item).Select(DescribeRangePreview);
+        return $"[color=#{ChangeColorHex}]Muda:[/color] troca {chosenLabel} por outro bônus sorteado\n"
+            + $"{keptPart} e os outros bônus\n\n"
+            + $"[color=#{MutedColorHex}]Pode sair, sem repetir:[/color]\n{string.Join("\n", possibleLines)}";
+    }
+
+    private string DescribeAscension(ItemInstance item, string baseStat)
+    {
+        if (crafter.FindAscendedRarity(item) is not { } ascendedRarity)
+        {
+            return string.Empty;
+        }
+
+        var currentRarity = catalog.GetRarity(item.RarityId);
+        var addedCount = crafter.CountAscensionAffixes(item, ascendedRarity);
+        var possibleLines = crafter.ListNewAffixes(item, ascendedRarity).Select(DescribeRangePreview);
+        return $"[color=#{ChangeColorHex}]Muda:[/color] raridade [color=#{currentRarity.ColorHex}]{currentRarity.Name}[/color] → "
+            + $"[color=#{ascendedRarity.ColorHex}]{ascendedRarity.Name}[/color] e ganha {addedCount} bônus novo(s). "
+            + $"Encaixes até {ascendedRarity.MaximumSockets}.\n"
+            + $"[color=#{MutedColorHex}]Não muda:[/color] {baseStat}, nível {item.ItemLevel}, os bônus atuais "
+            + "e os valores deles (a Perfeição sorteia de novo na faixa nova)\n\n"
+            + $"[color=#{MutedColorHex}]Podem sair, sem repetir:[/color]\n{string.Join("\n", possibleLines)}";
+    }
+
+    private static string DescribeRangePreview(StatRangePreview preview)
+    {
+        return $"{StatFormatter.GetLabel(preview.Stat)} "
+            + $"[color=#{RangeColorHex}]{StatFormatter.DescribeRange(preview.Stat, preview.Bounds)}[/color]";
     }
 
     private string DescribeOpening(ItemInstance item, string keptPart)

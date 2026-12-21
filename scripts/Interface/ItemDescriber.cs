@@ -9,6 +9,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private const string MutedColorHex = "9c95a8";
     private const string GainColorHex = "7fe08a";
     private const string LossColorHex = "ff7a6b";
+    private const string AnchorColorHex = "7fa8e0";
 
     private readonly ItemStatMeasurer _measurer = new(catalog);
 
@@ -25,7 +26,15 @@ public sealed class ItemDescriber(GameCatalog catalog)
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
             + DescribeUniqueEffect(definition)
-            + DescribeSockets(item);
+            + DescribeSockets(item)
+            + DescribeAnchor(item);
+    }
+
+    private static string DescribeAnchor(ItemInstance item)
+    {
+        return item.AnchoredStat is { } anchoredStat
+            ? $"\n\n[color=#{AnchorColorHex}]Âncora:[/color] {StatFormatter.GetLabel(anchoredStat)} fica no próximo Caos"
+            : string.Empty;
     }
 
     public string DescribeDifference(

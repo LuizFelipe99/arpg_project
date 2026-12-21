@@ -5,12 +5,16 @@ public enum EssenceEffect
     RerollAffixes,
     RerollValues,
     OpenSocket,
-    SealSocket
+    SealSocket,
+    AnchorAffix,
+    MutateAffix,
+    AscendRarity
 }
 
 public sealed record EssenceDefinition(
     string Id,
     string Name,
+    string ShortName,
     EssenceEffect Effect,
     string Description,
     string IconPath,
@@ -18,8 +22,11 @@ public sealed record EssenceDefinition(
     float GoldCost,
     float EliteDropChance,
     float BossDropChance,
-    int StackLimit)
+    int StackLimit,
+    float RiftBossDropChance = 0f)
 {
+    public bool RequiresAffixChoice => Effect is EssenceEffect.AnchorAffix or EssenceEffect.MutateAffix;
+
     public float GetDropChance(LootQuality quality)
     {
         return quality switch

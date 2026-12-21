@@ -84,6 +84,7 @@ public sealed class RiftBossDirector(
             reward.GoldMultiplier,
             reward.EssenceRolls);
         lootSpawner.DropTreasure(position, treasure);
+        lootSpawner.DropRiftBossEssences(position);
     }
 
     private string DescribeVictory(RiftBossDefinition boss)

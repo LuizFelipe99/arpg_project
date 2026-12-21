@@ -16,6 +16,9 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
     private const string ApplyFailure = "O item ou a essência não estão mais na mochila. O ouro voltou.";
     private const string MutedColorHex = "9c95a8";
 
+    private const int EssenceColumns = 2;
+    private const float ComparisonHeight = 240f;
+
     private static readonly Vector2 SelectedSlotSize = new(84f, 84f);
     private static readonly Vector2 EssenceIconSize = new(28f, 28f);
     private static readonly Color WarningColor = new(1f, 0.62f, 0.36f);
@@ -24,10 +27,14 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
     private readonly Dictionary<EssenceDefinition, Button> _essenceButtons = [];
     private readonly RichTextLabel _previewLabel = new();
     private readonly HBoxContainer _comparisonRow = new();
+    private readonly ScrollContainer _comparisonScroll = new();
     private readonly TooltipCard _beforeCard = new();
     private readonly TooltipCard _afterCard = new();
     private readonly Label _statusLabel = new();
     private readonly Button _applyButton = new();
+    private readonly HBoxContainer _affixChoiceRow = new();
+    private readonly OptionButton _affixPicker = new();
+    private readonly List<StatType> _choosableStats = [];
 
     private Character _character = null!;
     private GameCatalog _catalog = null!;
@@ -39,6 +46,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
     private ItemInstance? _selectedItem;
     private EssenceDefinition? _selectedEssence;
     private bool _isShowingComparison;
+    private StatType? _chosenStat;
 
     public event Action? ReservationsChanged;
     public event Action<ItemInstance>? ItemModified;
@@ -103,6 +111,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         content.AddChild(header);
         content.AddChild(tabs);
         content.AddChild(CreateSelectionRow());
+        content.AddChild(CreateAffixChoiceRow());
         content.AddChild(CreatePreviewArea());
         content.AddChild(CreateWarningLabel());
         content.AddChild(_statusLabel);
@@ -115,8 +124,9 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
 
     private HBoxContainer CreateSelectionRow()
     {
-        var essenceColumn = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        essenceColumn.AddThemeConstantOverride("separation", 4);
+        var essenceColumn = new GridContainer { Columns = EssenceColumns, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        essenceColumn.AddThemeConstantOverride("h_separation", 4);
+        essenceColumn.AddThemeConstantOverride("v_separation", 4);
         var essenceGroup = new ButtonGroup { AllowUnpress = true };
         foreach (var essence in _catalog.Essences)
         {
@@ -142,6 +152,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
             ButtonGroup = essenceGroup,
             FocusMode = FocusModeEnum.None,
             Alignment = HorizontalAlignment.Left,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
             CustomMinimumSize = new Vector2(0f, EssenceIconSize.Y + 8f),
             TextureFilter = TextureFilterEnum.LinearWithMipmaps
         };
@@ -152,6 +163,57 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         return essenceButton;
     }
 
+    private HBoxContainer CreateAffixChoiceRow()
+    {
+        var choiceLabel = new Label { Text = "Bônus escolhido:" };
+        choiceLabel.AddThemeFontSizeOverride("font_size", 14);
+        _affixPicker.FocusMode = FocusModeEnum.None;
+        _affixPicker.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _affixPicker.ItemSelected += SelectAffix;
+        _affixChoiceRow.AddThemeConstantOverride("separation", 8);
+        _affixChoiceRow.AddChild(choiceLabel);
+        _affixChoiceRow.AddChild(_affixPicker);
+        return _affixChoiceRow;
+    }
+
+    private void SelectAffix(long optionIndex)
+    {
+        if (optionIndex < 0 || optionIndex >= _choosableStats.Count)
+        {
+            return;
+        }
+
+        _chosenStat = _choosableStats[(int)optionIndex];
+        _isShowingComparison = false;
+        _statusLabel.Text = string.Empty;
+        Refresh();
+    }
+
+    private void RefreshAffixChoice()
+    {
+        _choosableStats.Clear();
+        _affixPicker.Clear();
+        if (_selectedItem is not { } item || _selectedEssence is not { RequiresAffixChoice: true } essence)
+        {
+            _affixChoiceRow.Visible = false;
+            _chosenStat = null;
+            return;
+        }
+
+        var choosableAffixes = _crafter.ListChoosableAffixes(item, essence);
+        foreach (var affix in choosableAffixes)
+        {
+            _choosableStats.Add(affix.Stat);
+            _affixPicker.AddItem(StatFormatter.Describe(affix));
+        }
+
+        _affixChoiceRow.Visible = _choosableStats.Count > 0;
+        _chosenStat = _chosenStat is { } stat && _choosableStats.Contains(stat)
+            ? stat
+            : _choosableStats.Cast<StatType?>().FirstOrDefault();
+        _affixPicker.Select(_chosenStat is { } chosen ? _choosableStats.IndexOf(chosen) : -1);
+    }
+
     private Control CreatePreviewArea()
     {
         _previewLabel.BbcodeEnabled = true;
@@ -159,11 +221,15 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         _previewLabel.AddThemeFontSizeOverride("normal_font_size", 13);
         _comparisonRow.AddThemeConstantOverride("separation", 6);
         _comparisonRow.Alignment = BoxContainer.AlignmentMode.Center;
+        _comparisonRow.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _comparisonRow.AddChild(_beforeCard);
         _comparisonRow.AddChild(_afterCard);
+        _comparisonScroll.CustomMinimumSize = new Vector2(0f, ComparisonHeight);
+        _comparisonScroll.HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled;
+        _comparisonScroll.AddChild(_comparisonRow);
         var previewArea = new VBoxContainer();
         previewArea.AddChild(_previewLabel);
-        previewArea.AddChild(_comparisonRow);
+        previewArea.AddChild(_comparisonScroll);
         return previewArea;
     }
 
@@ -209,7 +275,8 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
             return;
         }
 
-        if (FindRejection(essence) is not null || _crafter.Apply(originalItem, essence) is not { } modifiedItem)
+        if (FindRejection(essence) is not null
+            || _crafter.Apply(originalItem, essence, _chosenStat) is not { } modifiedItem)
         {
             return;
         }
@@ -237,12 +304,17 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
     {
         _selectedItem = modifiedItem;
         _isShowingComparison = true;
-        var rarityColor = Color.FromHtml(_catalog.GetRarity(modifiedItem.RarityId).ColorHex);
-        _beforeCard.Display("ANTES", _itemDescriber.Describe(originalItem, true), rarityColor);
-        _afterCard.Display("DEPOIS", _itemDescriber.Describe(modifiedItem, true), rarityColor);
+        _beforeCard.Display("ANTES", _itemDescriber.Describe(originalItem, true), FindRarityColor(originalItem));
+        _afterCard.Display("DEPOIS", _itemDescriber.Describe(modifiedItem, true), FindRarityColor(modifiedItem));
+        _comparisonScroll.ScrollVertical = 0;
         Refresh();
         _statusLabel.Text = $"{essence.Name} usada.";
         ReservationsChanged?.Invoke();
+    }
+
+    private Color FindRarityColor(ItemInstance item)
+    {
+        return Color.FromHtml(_catalog.GetRarity(item.RarityId).ColorHex);
     }
 
     private void HandleCharacterChange()
@@ -317,6 +389,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         }
 
         DeselectRejectedEssence();
+        RefreshAffixChoice();
         _selectedSlot.Display(_selectedItem, _catalog);
         foreach (var (essence, essenceButton) in _essenceButtons)
         {
@@ -324,7 +397,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         }
 
         _previewLabel.Visible = !_isShowingComparison;
-        _comparisonRow.Visible = _isShowingComparison;
+        _comparisonScroll.Visible = _isShowingComparison;
         _previewLabel.Text = DescribePreview();
         _applyButton.Disabled = !CanApply();
         _applyButton.Text = _selectedItem is { } item && _selectedEssence is { } essenceToUse
@@ -334,17 +407,20 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
 
     private bool CanApply()
     {
-        return _selectedItem is not null && _selectedEssence is { } essence && FindRejection(essence) is null;
+        return _selectedItem is not null
+            && _selectedEssence is { } essence
+            && FindRejection(essence) is null
+            && (!essence.RequiresAffixChoice || _chosenStat is not null);
     }
 
     private void RefreshEssenceButton(EssenceDefinition essence, Button essenceButton)
     {
         var rejection = FindRejection(essence);
-        essenceButton.Text = $"{essence.Name}  ×{_character.Essences.Count(essence.Id)}";
+        essenceButton.Text = $"{essence.ShortName}  ×{_character.Essences.Count(essence.Id)}";
         essenceButton.Disabled = rejection is not null;
         essenceButton.TooltipText = rejection is null
-            ? DescribeAvailableEssence(essence)
-            : $"{essence.Description}\n\n{rejection}";
+            ? $"{essence.Name}\n{DescribeAvailableEssence(essence)}"
+            : $"{essence.Name}\n{essence.Description}\n\n{rejection}";
     }
 
     private string DescribeAvailableEssence(EssenceDefinition essence)
@@ -367,6 +443,6 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         }
 
         var goldCost = CalculateCost(_selectedItem, _selectedEssence);
-        return _previewDescriber.Describe(_selectedItem, _selectedEssence, goldCost);
+        return _previewDescriber.Describe(_selectedItem, _selectedEssence, goldCost, _chosenStat);
     }
 }
