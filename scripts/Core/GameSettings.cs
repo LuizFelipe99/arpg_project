@@ -13,6 +13,7 @@ public static class GameSettings
     private static SettingsSave? _current;
 
     public static event Action? LootFilterChanged;
+    public static event Action? SpellBrightnessChanged;
 
     public static float Volume => Current.Volume;
     public static float MusicVolume => Current.MusicVolume;
@@ -21,6 +22,7 @@ public static class GameSettings
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
     public static bool ReducesFlashes => Current.ReducesFlashes;
+    public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
@@ -83,6 +85,12 @@ public static class GameSettings
     {
         _current = Current with { ReducesFlashes = reducesFlashes };
         Save();
+    }
+
+    public static void ChangeSpellBrightness(float spellBrightness)
+    {
+        _current = Current with { SpellBrightness = Mathf.Clamp(spellBrightness, 0f, 1f) };
+        SpellBrightnessChanged?.Invoke();
     }
 
     public static void ChangeFrameRateDisplay(bool showsFrameRate)
@@ -166,5 +174,6 @@ public static class GameSettings
         float AreaMapZoom = 1f,
         float MusicVolume = 0.6f,
         float EffectsVolume = 0.8f,
-        bool ShowsFrameRate = false);
+        bool ShowsFrameRate = false,
+        float SpellBrightness = 1f);
 }
