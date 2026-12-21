@@ -72,9 +72,20 @@ O ato 4 parte do Bastião das Brasas e tem quatro mapas de fogo: Campos de Cinza
 
 ### Itens únicos de chefe
 
-Cada chefe tem 2 itens **Únicos** (cor verde-água), um para cada classe, em `data/uniques.json`: cada um usa um item base de `items.json` e tem um efeito que muda uma habilidade (aplica um caminho de aprimoramento e um bônus, como a Bola de Fogo do Cajado de Ignaroth deixando o chão em chamas). O efeito aparece em destaque na descrição e entra no dano, na descrição da magia e no DPS, porque passa por `CharacterSkills.CreateProfile`; o caminho do Único se soma aos caminhos ativos da magia, mesmo que ela já tenha dois, e se for o mesmo caminho os valores somam. O Único não é o maior em números (esse papel continua do Profano), não é forjado nem usado para forjar, não aparece na mercadora nem no Vender tudo, e cai com o nível do chefe, então vem mais forte no Pesadelo e no Inferno.
+Cada chefe dos atos tem 3 itens **Únicos** (cor verde-água: Elementalista, Viking e Duelista), e cada chefe da Fenda tem 3, um por família (Mago, Guerreiro e Arqueiro), em `data/uniques.json`. Com eles, todas as 9 especializações têm pelo menos um único. Cada um cada um usa um item base de `items.json` e tem um efeito que muda uma habilidade (aplica um caminho de aprimoramento e um bônus, como a Bola de Fogo do Cajado de Ignaroth deixando o chão em chamas). O efeito aparece em destaque na descrição e entra no dano, na descrição da magia e no DPS, porque passa por `CharacterSkills.CreateProfile`; o caminho do Único se soma aos caminhos ativos da magia, mesmo que ela já tenha dois, e se for o mesmo caminho os valores somam. O Único não é o maior em números (esse papel continua do Profano), não é forjado nem usado para forjar, não aparece na mercadora nem no Vender tudo, e cai com o nível do chefe, então vem mais forte no Pesadelo e no Inferno.
 
-Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada vitória também dá fragmentos daquele chefe (1 no Normal, 2 no Pesadelo e 3 no Inferno), guardados no personagem; com 8, a mercadora troca por um único daquele chefe que sirva na sua classe. O mapa do mundo lista os únicos de cada chefe, com "???" nos que você ainda não encontrou.
+Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada vitória também dá fragmentos daquele chefe (1 no Normal, 2 no Pesadelo e 3 no Inferno), guardados no personagem; com 8, a mercadora troca por um único daquele chefe da sua especialização ou, se ela não tiver nenhum, da sua família. O mapa do mundo lista os únicos de cada chefe dos atos, e a aba Chefes da Fenda lista os de cada chefe da Fenda com o efeito, com "???" nos que você ainda não encontrou. A descrição do item diz de qual chefe ele é exclusivo.
+
+Únicos dos chefes da Fenda:
+
+| Chefe | Mago | Guerreiro | Arqueiro |
+|---|---|---|---|
+| Gorrak | Cajado do Abalo (Ceifador): Chuva de Almas colossal | Elmo de Gorrak (Guardião): Investida do Escudo solta estilhaços | Arco Sísmico (Saraivada): Armadilha de Estacas atordoa |
+| Vexara | Varinha da Tecelã (Ceifador): Abismo puxa os inimigos | Rapieira do Vazio (Duelista): Investida corta duas vezes | Arco das Cópias (Atirador): Flecha Perfurante volta |
+| Morvhal | Cajado do Arauto (Necromante): Nuvem Pestilenta persegue | Machado da Peste (Viking): Redemoinho dispara machados | Arco Pestilento (Peçonha): Veneno Saltitante se divide |
+| Kael'thar | Amuleto das Engrenagens (Necromante): esqueletos mais rápidos | Espada do Segundo Tique (Viking): Salto Esmagador repete | Arco do Relojoeiro (Atirador): Disparo Final dispara mais duas vezes |
+
+Eles somam de 15% (Gorrak) a 20% (Kael'thar) de dano à magia. No DPS estimado, ficam na mesma faixa do Coração Forjado, o único mais forte dos atos.
 
 Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento que caem 3 vezes mais (por exemplo, anéis e amuletos na Cripta, armas no Rio de Lava). Os outros tipos continuam caindo, com chance menor. O mapa do mundo mostra a especialidade ao passar o mouse sobre o mapa. Fica em `specialty` de `data/zones.json`; mapa novo só precisa da linha.
 

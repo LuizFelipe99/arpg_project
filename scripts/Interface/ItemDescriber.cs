@@ -46,11 +46,16 @@ public sealed class ItemDescriber(GameCatalog catalog)
         return $"\n\n[color=#{MutedColorHex}]Ao equipar:[/color]\n{string.Join("\n", differenceLines)}";
     }
 
-    private static string DescribeUniqueEffect(ItemDefinition definition)
+    private string DescribeUniqueEffect(ItemDefinition definition)
     {
-        return definition.Unique is { } unique
-            ? $"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
-            : string.Empty;
+        if (definition.Unique is not { } unique)
+        {
+            return string.Empty;
+        }
+
+        var bossName = catalog.GetEnemy(unique.BossEnemyId).Name;
+        return $"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
+            + $"\n[color=#{MutedColorHex}]Exclusivo de {bossName}[/color]";
     }
 
     private string DescribeSockets(ItemInstance item)
