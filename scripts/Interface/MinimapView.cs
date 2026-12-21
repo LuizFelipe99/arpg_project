@@ -104,8 +104,8 @@ public partial class MinimapView : Control
         DrawTextureRect(_zone.Exploration.Texture, new Rect2(ToView(Vector2.Zero), mapSize), false);
         DrawLandmarks(_zone);
         DrawEnemies(_zone);
-        DrawCircle(ToView(_player.GlobalPosition), PixelsPerCell * 1.1f + 1.5f, Colors.Black);
-        DrawCircle(ToView(_player.GlobalPosition), PixelsPerCell * 1.1f, PlayerColor);
+        DrawShape(ShapeTextures.Disc, ToView(_player.GlobalPosition), PixelsPerCell * 1.1f + 1.5f, Colors.Black);
+        DrawShape(ShapeTextures.Disc, ToView(_player.GlobalPosition), PixelsPerCell * 1.1f, PlayerColor);
         DrawRect(area, BorderColor, false, 2f);
     }
 
@@ -152,18 +152,14 @@ public partial class MinimapView : Control
     {
         var center = ToView(worldPosition);
         var radius = PixelsPerCell * 1.5f;
-        DrawDiamond(center, radius + 2f, Colors.Black);
-        DrawDiamond(center, radius, color);
+        DrawShape(ShapeTextures.Diamond, center, radius + 2f, Colors.Black);
+        DrawShape(ShapeTextures.Diamond, center, radius, color);
     }
 
-    private void DrawDiamond(Vector2 center, float radius, Color color)
+    private void DrawShape(Texture2D shape, Vector2 center, float radius, Color color)
     {
-        DrawColoredPolygon(
-            [
-                center + Vector2.Up * radius, center + Vector2.Right * radius,
-                center + Vector2.Down * radius, center + Vector2.Left * radius
-            ],
-            color);
+        var size = new Vector2(radius * 2f, radius * 2f);
+        DrawTextureRect(shape, new Rect2(center - size / 2f, size), false, color);
     }
 
     private void DrawEnemies(Zone zone)
@@ -176,7 +172,7 @@ public partial class MinimapView : Control
             }
 
             var radius = enemy is Boss or { IsElite: true } ? PixelsPerCell : PixelsPerCell * 0.45f;
-            DrawCircle(ToView(enemy.GlobalPosition), radius, EnemyColor);
+            DrawShape(ShapeTextures.Disc, ToView(enemy.GlobalPosition), radius, EnemyColor);
         }
     }
 }

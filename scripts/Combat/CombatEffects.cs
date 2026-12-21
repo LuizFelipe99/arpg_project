@@ -204,13 +204,21 @@ public partial class CombatEffects : Node2D
 
     private void DrawCones()
     {
-        foreach (var slash in _cones.Where(cone => cone.IsSlash))
+        foreach (var slash in _cones)
         {
-            DrawSlash(slash, slash.RemainingSeconds / ConeSeconds);
+            if (slash.IsSlash)
+            {
+                DrawSlash(slash, slash.RemainingSeconds / ConeSeconds);
+            }
         }
 
-        foreach (var cone in _cones.Where(cone => !cone.IsSlash))
+        foreach (var cone in _cones)
         {
+            if (cone.IsSlash)
+            {
+                continue;
+            }
+
             var remainingRatio = cone.RemainingSeconds / ConeSeconds;
             var fade = remainingRatio * cone.Intensity;
             var range = cone.Shape.Range * (1f - remainingRatio * remainingRatio * 0.7f);

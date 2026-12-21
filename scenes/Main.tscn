@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://scripts/Online/CombatEchoChannel.cs" id="47"]
 [ext_resource type="Script" path="res://scripts/Online/GroundItemChannel.cs" id="48"]
 [ext_resource type="Script" path="res://scripts/Online/BossFightChannel.cs" id="49"]
+[ext_resource type="Script" path="res://scripts/Enemies/EnemyGroundMarks.cs" id="50"]
+[ext_resource type="Script" path="res://scripts/Enemies/EnemyHealthBars.cs" id="51"]
 [ext_resource type="Script" path="res://scripts/Core/Game.cs" id="1"]
 [ext_resource type="Script" path="res://scripts/Items/LootSpawner.cs" id="2"]
 [ext_resource type="Script" path="res://scripts/Enemies/EnemyHorde.cs" id="3"]
@@ -60,18 +62,26 @@ _potionDropScene = ExtResource("14")
 _goldDropScene = ExtResource("42")
 _effects = NodePath("../CombatEffects")
 
+[node name="EnemyGroundMarks" type="Node2D" parent="."]
+script = ExtResource("50")
+
 [node name="Actors" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="EnemyHorde" type="Node2D" parent="Actors" node_paths=PackedStringArray("_hazards")]
+[node name="EnemyHorde" type="Node2D" parent="Actors" node_paths=PackedStringArray("_hazards", "_groundMarks", "_healthBars")]
 y_sort_enabled = true
 script = ExtResource("3")
 _enemyScene = ExtResource("10")
 _bossScene = ExtResource("11")
 _trainingDummyScene = ExtResource("17")
 _hazards = NodePath("../../HazardField")
+_groundMarks = NodePath("../../EnemyGroundMarks")
+_healthBars = NodePath("../../EnemyHealthBars")
 
 [node name="Player" parent="Actors" instance=ExtResource("9")]
+
+[node name="EnemyHealthBars" type="Node2D" parent="."]
+script = ExtResource("51")
 
 [node name="CombatDirector" type="Node2D" parent="." node_paths=PackedStringArray("_horde", "_effects", "_lootSpawner")]
 script = ExtResource("5")
