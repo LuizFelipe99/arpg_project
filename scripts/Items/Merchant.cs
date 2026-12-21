@@ -116,11 +116,18 @@ public sealed class Merchant(
             .ToList();
     }
 
+    private List<ItemDefinition> FindExchangeChoices(string bossEnemyId)
+    {
+        var familyUniques = catalog.FindBossUniques(bossEnemyId).Where(character.CanUse).ToList();
+        var specializationUniques = familyUniques.Where(unique => unique.ClassId == character.Class.Id).ToList();
+        return specializationUniques.Count > 0 ? specializationUniques : familyUniques;
+    }
+
     public MerchantResult ExchangeFragments(string bossEnemyId)
     {
         var fragmentId = UniqueRules.CreateFragmentId(bossEnemyId);
         var requiredCount = catalog.UniqueRules.FragmentsPerExchange;
-        var classUniques = catalog.FindBossUniques(bossEnemyId).Where(character.CanUse).ToList();
+        var classUniques = FindExchangeChoices(bossEnemyId);
         if (classUniques.Count == 0 || character.BossFragments.Count(fragmentId) < requiredCount)
         {
             return MerchantResult.Failed;

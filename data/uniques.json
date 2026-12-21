@@ -306,6 +306,290 @@
         ],
         "description": "Mil Cortes salta de inimigo em inimigo e causa 15% mais dano."
       }
+    },
+    {
+      "id": "unique_gorrak_staff",
+      "name": "Cajado do Abalo",
+      "bossEnemyId": "gorrak",
+      "classId": "reaper",
+      "baseItemId": "death_staff",
+      "effect": {
+        "skillId": "soul_rain",
+        "transformation": "Colossal",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 1.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Chuva de Almas vira uma única alma colossal que esmaga o chão e causa 15% mais dano."
+      }
+    },
+    {
+      "id": "unique_gorrak_helm",
+      "name": "Elmo de Gorrak",
+      "bossEnemyId": "gorrak",
+      "classId": "guardian",
+      "baseItemId": "great_helm",
+      "effect": {
+        "skillId": "shield_charge",
+        "transformation": "RadialShards",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 10
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Investida do Escudo lança estilhaços de pedra para todos os lados e causa 15% mais dano."
+      }
+    },
+    {
+      "id": "unique_gorrak_bow",
+      "name": "Arco Sísmico",
+      "bossEnemyId": "gorrak",
+      "classId": "volley",
+      "baseItemId": "long_bow",
+      "effect": {
+        "skillId": "spike_trap",
+        "transformation": "Stunning",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.35
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Armadilha de Estacas atordoa os inimigos atingidos e causa 15% mais dano."
+      }
+    },
+    {
+      "id": "unique_vexara_wand",
+      "name": "Varinha da Tecelã",
+      "bossEnemyId": "vexara",
+      "classId": "reaper",
+      "baseItemId": "death_wand",
+      "effect": {
+        "skillId": "void_orb",
+        "transformation": "Pulling",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 1.2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.16
+          }
+        ],
+        "description": "Abismo puxa os inimigos próximos para o centro e causa 16% mais dano."
+      }
+    },
+    {
+      "id": "unique_vexara_rapier",
+      "name": "Rapieira do Vazio",
+      "bossEnemyId": "vexara",
+      "classId": "duelist",
+      "baseItemId": "duelist_rapier",
+      "effect": {
+        "skillId": "lunge",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.16
+          }
+        ],
+        "description": "Investida corta uma segunda vez logo depois e causa 16% mais dano."
+      }
+    },
+    {
+      "id": "unique_vexara_bow",
+      "name": "Arco das Cópias",
+      "bossEnemyId": "vexara",
+      "classId": "marksman",
+      "baseItemId": "hunting_bow",
+      "effect": {
+        "skillId": "piercing_arrow",
+        "transformation": "Returning",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.16
+          }
+        ],
+        "description": "Flecha Perfurante volta até você e fere de novo quem estiver no caminho, e causa 16% mais dano."
+      }
+    },
+    {
+      "id": "unique_morvhal_staff",
+      "name": "Cajado do Arauto",
+      "bossEnemyId": "morvhal",
+      "classId": "necromancer",
+      "baseItemId": "poison_staff",
+      "effect": {
+        "skillId": "plague_cloud",
+        "transformation": "Seeking",
+        "modifiers": [
+          {
+            "modifier": "Duration",
+            "value": 0.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.18
+          }
+        ],
+        "description": "Nuvem Pestilenta persegue os inimigos sozinha e causa 18% mais dano."
+      }
+    },
+    {
+      "id": "unique_morvhal_axe",
+      "name": "Machado da Peste",
+      "bossEnemyId": "morvhal",
+      "classId": "viking",
+      "baseItemId": "iron_axe",
+      "effect": {
+        "skillId": "whirlwind",
+        "transformation": "HuntingSparks",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.18
+          }
+        ],
+        "description": "Redemoinho de Machados dispara machados contra os inimigos próximos a cada giro e causa 18% mais dano."
+      }
+    },
+    {
+      "id": "unique_morvhal_bow",
+      "name": "Arco Pestilento",
+      "bossEnemyId": "morvhal",
+      "classId": "venom",
+      "baseItemId": "venom_bow",
+      "effect": {
+        "skillId": "jumping_venom",
+        "transformation": "Fork",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.18
+          }
+        ],
+        "description": "Veneno Saltitante se divide em dois a cada salto e causa 18% mais dano."
+      }
+    },
+    {
+      "id": "unique_kaelthar_amulet",
+      "name": "Amuleto das Engrenagens",
+      "bossEnemyId": "kaelthar",
+      "classId": "necromancer",
+      "baseItemId": "amber_amulet",
+      "effect": {
+        "skillId": "raise_skeletons",
+        "transformation": "Swift",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.2
+          }
+        ],
+        "description": "Os esqueletos de Erguer Esqueletos atacam muito mais rápido e causam 20% mais dano."
+      }
+    },
+    {
+      "id": "unique_kaelthar_sword",
+      "name": "Espada do Segundo Tique",
+      "bossEnemyId": "kaelthar",
+      "classId": "viking",
+      "baseItemId": "north_sword",
+      "effect": {
+        "skillId": "leap_slam",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.2
+          }
+        ],
+        "description": "Salto Esmagador repete o impacto logo depois e causa 20% mais dano."
+      }
+    },
+    {
+      "id": "unique_kaelthar_bow",
+      "name": "Arco do Relojoeiro",
+      "bossEnemyId": "kaelthar",
+      "classId": "marksman",
+      "baseItemId": "long_bow",
+      "effect": {
+        "skillId": "final_shot",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.25
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.2
+          }
+        ],
+        "description": "Disparo Final dispara de novo duas vezes logo depois e causa 20% mais dano."
+      }
     }
   ]
 }

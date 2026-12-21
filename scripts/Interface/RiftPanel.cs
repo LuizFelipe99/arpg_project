@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Rifts;
 using Godot;
@@ -271,14 +272,37 @@ public partial class RiftPanel : PanelContainer
         _bossStatusLabel.Text = DescribeBossStatus(boss, world);
         _bossMechanicsScroll.ScrollVertical = 0;
         _bossMechanicsScroll.Visible = isUnlocked;
-        _bossMechanicsLabel.Text = isUnlocked
-            ? string.Join("\n", boss.Mechanics.Select(mechanic => $"• {mechanic.Name}: {mechanic.Description}"))
-            : string.Empty;
+        _bossMechanicsLabel.Text = isUnlocked ? DescribeMechanics(boss) + DescribeExclusiveDrops(boss) : string.Empty;
         var blockReason = _findBlockReason();
         _bossHintLabel.Text = blockReason ?? "Sem tempo limite. Morrer leva você para a cidade.";
         _fightButton.Visible = true;
         _fightButton.Text = isUnlocked ? $"Enfrentar {name.Split(',')[0]}" : $"Vença a Fenda nível {boss.UnlockRiftLevel}";
         _fightButton.Disabled = !isUnlocked || blockReason is not null;
+    }
+
+    private static string DescribeMechanics(RiftBossDefinition boss)
+    {
+        return string.Join("\n", boss.Mechanics.Select(mechanic => $"• {mechanic.Name}: {mechanic.Description}"));
+    }
+
+    private string DescribeExclusiveDrops(RiftBossDefinition boss)
+    {
+        var uniques = _catalog.FindBossUniques(boss.EnemyId);
+        if (uniques.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        var lines = uniques.Select(DescribeExclusiveDrop);
+        return $"\n\nDrops exclusivos (também pelos fragmentos na mercadora):\n{string.Join("\n", lines)}";
+    }
+
+    private string DescribeExclusiveDrop(ItemDefinition unique)
+    {
+        var familyName = _catalog.GetFamily(_catalog.GetClassOrDefault(unique.ClassId)).Name;
+        return _character.FoundUniqueIds.Contains(unique.Id)
+            ? $"• {unique.Name} ({familyName}): {unique.Unique!.Effect.Description}"
+            : $"• ??? ({familyName}, ainda não encontrado)";
     }
 
     private static string DescribeBossStatus(RiftBossDefinition boss, WorldProgress world)
