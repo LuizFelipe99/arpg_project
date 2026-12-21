@@ -2,6 +2,8 @@
   "oak_village": { "seed": 11, "floor": "grass", "accents": ["f4f0e0", "e8d25a", "7fb4f0"] },
   "dark_grove": { "seed": 12, "floor": "grass", "accents": ["d8b060", "b8d0a0"] },
   "catacombs": { "seed": 13, "floor": "flagstones", "plainFloor": "stone" },
+  "void_sanctum": { "seed": 31, "floor": "basalt", "accents": ["9a5ae0", "d8b0ff"] },
+  "clockwork_hall": { "seed": 32, "floor": "flagstones" },
   "ember_rift": { "seed": 14, "floor": "ash", "accents": ["ff8a3a", "ffb04a"] },
   "harbor_village": { "seed": 15, "floor": "dirt", "accents": ["9aa4a8"] },
   "shipwreck_beach": { "seed": 16, "floor": "sand", "accents": ["f0e6d0", "e0a090"] },

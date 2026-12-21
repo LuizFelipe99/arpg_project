@@ -679,6 +679,84 @@
     }
   },
   {
+    "id": "vexara",
+    "name": "Vexara, a Tecelã do Vazio",
+    "texturePath": "res://assets/sprites/vexara.png",
+    "bloodColor": "9a5ae0",
+    "health": 105000,
+    "damage": 28,
+    "speed": 112,
+    "attackRange": 75,
+    "attackInterval": 1.3,
+    "experience": 7000,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 5.5,
+    "resistances": {
+      "Death": 0.3,
+      "Arcane": 0.2,
+      "Fire": -0.15
+    }
+  },
+  {
+    "id": "morvhal",
+    "name": "Morvhal, o Arauto da Peste",
+    "texturePath": "res://assets/sprites/morvhal.png",
+    "bloodColor": "86e04a",
+    "health": 105000,
+    "damage": 30,
+    "speed": 100,
+    "attackRange": 80,
+    "attackInterval": 1.4,
+    "experience": 8000,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 5.8,
+    "resistances": {
+      "Poison": 0.4,
+      "Death": 0.15,
+      "Fire": -0.2
+    }
+  },
+  {
+    "id": "plague_spore",
+    "name": "Esporo da Peste",
+    "texturePath": "res://assets/sprites/plague_spore.png",
+    "bloodColor": "86e04a",
+    "health": 700,
+    "damage": 0,
+    "speed": 0,
+    "attackRange": 0,
+    "attackInterval": 9,
+    "experience": 0,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 3.5,
+    "resistances": {
+      "Poison": 0.5
+    }
+  },
+  {
+    "id": "kaelthar",
+    "name": "Kael'thar, o Relojoeiro Partido",
+    "texturePath": "res://assets/sprites/kaelthar.png",
+    "bloodColor": "f0c860",
+    "health": 105000,
+    "damage": 34,
+    "speed": 104,
+    "attackRange": 80,
+    "attackInterval": 1.3,
+    "experience": 9000,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 6,
+    "resistances": {
+      "Physical": 0.2,
+      "Lightning": 0.2,
+      "Ice": -0.15
+    }
+  },
+  {
     "id": "magma_core",
     "name": "Núcleo de Magma",
     "texturePath": "res://assets/sprites/magma_core.png",

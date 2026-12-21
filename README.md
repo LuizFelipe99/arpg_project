@@ -163,12 +163,12 @@ No co-op, quem abriu a sala abre a Fenda, e os amigos entram com Ir até o grupo
 
 ### Chefes da Fenda
 
-A janela das Fendas tem duas abas: **Níveis** e **Chefes**. A aba Chefes mostra um caminho com os chefes da Fenda, como o mapa dos atos: bloqueado (silhueta escura), liberado (com a cor do chefe) e derrotado (dourado, com ✔), seguido de marcos "Em breve" para os próximos degraus. Clicar num chefe mostra as mecânicas dele e o botão para enfrentá-lo.
+A janela das Fendas tem duas abas: **Níveis** e **Chefes**. A aba Chefes mostra um caminho com os chefes da Fenda, como o mapa dos atos: bloqueado (silhueta escura), liberado (com a cor do chefe) e derrotado (dourado, com ✔), seguido de um marco "Em breve" para o próximo degrau. Clicar num chefe mostra as mecânicas dele e o botão para enfrentá-lo.
 
-- **Liberação:** vencer a Fenda do nível do chefe libera o chefe. O primeiro é o da Fenda 5, e os próximos vêm a cada 5 níveis.
+- **Liberação:** vencer a Fenda do nível do chefe libera o chefe. São quatro: Gorrak (Fenda 5), Vexara (10), Morvhal (15) e Kael'thar (20). Acima da Fenda 20 não há mais trava.
 - **Trava:** sem derrotar o chefe do nível 5, a Fenda 6 não abre. O mesmo vale para os próximos chefes. A aba Níveis avisa qual chefe falta.
 - **Saves antigos:** a trava só vale daqui para a frente. Quem já tinha vencido uma Fenda acima do degrau continua abrindo o nível seguinte, e os chefes dos degraus já passados ficam disponíveis para enfrentar. Os chefes derrotados ficam salvos em `DefeatedRiftBossIds`; saves antigos abrem com a lista vazia.
-- **A luta:** a arena é um covil que já existe, com o piso e o cenário de cada chefe. O chefe tem a força da Fenda do nível dele, sem regras sorteadas e sem tempo limite. Morrer leva para a cidade, e dá para tentar de novo quando quiser. A vitória solta o drop normal de chefe e um baú com 5 itens de qualidade de chefe, ouro e essências. Os drops exclusivos ficam para depois (#185).
+- **A luta:** a arena é um covil que já existe, com o piso e o cenário de cada chefe (os pisos `void_sanctum` e `clockwork_hall` são novos, gerados por `generate_tiles.py`). O chefe tem a força da Fenda do nível dele, sem regras sorteadas e sem tempo limite. Morrer leva para a cidade, e dá para tentar de novo quando quiser. A vitória solta o drop normal de chefe e um baú com 5 itens de qualidade de chefe, ouro e essências. Os drops exclusivos ficam para depois (#185).
 - **Co-op:** quem abriu a sala abre a luta, e os amigos entram com Ir até o grupo (P). A luta é montada pelo nível e pela semente, como na Fenda. A vitória conta para quem já liberou aquele chefe.
 
 Os chefes ficam em `data/rift_bosses.json` (nível, arena, piso, cenário, cores, mecânicas mostradas na aba e recompensa). O monstro fica em `data/enemies.json` e os números das mecânicas em `data/bosses.json`.
@@ -180,7 +180,27 @@ Os chefes ficam em `data/rift_bosses.json` (nível, arena, piso, cenário, cores
 - **Onda de Choque** (fases 2 e 3): se houver menos de 3 rochas, ele derruba estalactites antes. Depois de 2,4 s de aviso, uma onda sai dele e atravessa a arena. As faixas azuis atrás de cada rocha mostram onde ficar protegido. A onda quebra as rochas, e Gorrak fica exposto por 3,5 s, tomando 50% a mais de dano.
 - **Fúria** (fase 3): três saltos seguidos.
 
-O status **Paralisado** é novo no herói (`Player.StrikeAndParalyze`): ele não anda, não ataca e não usa magias, mas pode tomar poção, e um anel amarelo mostra o tempo que falta. Depois de uma paralisia, ele fica 3 s sem poder ser paralisado de novo. As mecânicas novas são perigos novos (`SeismicLeapHazard`, `StalactiteHazard`, `ShockwaveHazard`) que vão pela rede como os outros, então `ProtocolVersion` subiu para 15.
+**Vexara, a Tecelã do Vazio** (Fenda 10), no Santuário do Vazio:
+
+- **Poças do Vazio:** marca o chão embaixo do herói de 4 a 6 vezes seguidas, a cada 0,55 s. Cada marca vira, depois de 0,9 s, uma poça que causa dano e deixa lento por 22 s, então a arena vai encolhendo.
+- **Cópias do Vazio:** ela some e reaparece num dos quatro cantos da arena, com três cópias nos outros. Só a verdadeira faz sombra no chão. As cópias explodem depois de 6 s (5 s na última fase), com dano alto em volta.
+- **Colapso** (fases 2 e 3): a arena escurece e só um círculo azul fica seguro. A cada 2 s (1,7 s na última fase) ele muda de lugar, e o próximo aparece tracejado. São 3 passos, ou 4 na última fase.
+
+**Morvhal, o Arauto da Peste** (Fenda 15), no Charco da Peste:
+
+- **Nuvem da Peste:** uma nuvem venenosa sai dele e persegue o herói mais perto por 12 s, a 120 de velocidade (o herói anda mais rápido). No co-op, cada jogador vê a nuvem atrás de si.
+- **Esporos:** brotam quatro esporos nos cantos (`plague_spore`). Os que não forem destruídos em 8 s (7 s na fase 2 e 6 s na 3) estouram, com dano alto num raio grande, e somem.
+- **Contágio** (fases 2 e 3): por 5 s o herói deixa poças de veneno por onde passa. As poças duram 6 s e só machucam depois de um instante, então quem anda para a frente não se machuca.
+- **Peste** (abertura da fase 3): duas nuvens e o Contágio ao mesmo tempo.
+
+**Kael'thar, o Relojoeiro Partido** (Fenda 20), no Salão das Engrenagens:
+
+- **Rebobinar:** um relógio marca onde o herói está. 4 s depois ele volta para lá (`Player.ReturnTo`), e o relógio explode 0,9 s depois, com dano alto: é preciso sair correndo ou usar o dash.
+- **Ponteiros:** dois ponteiros saem dele, um curto e lento e outro longo e rápido, girando por 6 a 7 s depois de 1,3 s de aviso.
+- **Ampulheta** (fases 2 e 3): a arena se divide em quatro. A areia cai em dois cantos opostos, causa dano e deixa lento, e depois troca para os outros dois, 4 vezes (6 na última fase, mais rápido).
+- **Hora Final** (abertura da fase 3): Ponteiros e Rebobinar ao mesmo tempo.
+
+O status **Paralisado** é novo no herói (`Player.StrikeAndParalyze`): ele não anda, não ataca e não usa magias, mas pode tomar poção, e um anel amarelo mostra o tempo que falta. Depois de uma paralisia, ele fica 3 s sem poder ser paralisado de novo. As mecânicas novas são perigos novos (em `scripts/Combat/Hazards`: `SeismicLeap`, `Stalactite`, `Shockwave`, `VoidPool`, `VoidClone`, `Collapse`, `PlagueCloud`, `SporeBurst`, `Contagion`, `Rewind`, `ClockHands` e `Hourglass`) que vão pela rede como os outros, então `ProtocolVersion` subiu para 15. A Nuvem, o Contágio e o Rebobinar acompanham os heróis de cada jogo, então no co-op cada um lida com os seus.
 
 ## Bancada de Forja
 

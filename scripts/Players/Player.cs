@@ -171,7 +171,21 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _appearance.Lift(LiftRatio);
     }
 
-    public bool StrikeAndParalyze(float damage, float paralysisSeconds)
+    public void ReturnTo(Vector2 position)
+    {
+        if (!IsAlive || IsTraveling)
+        {
+            return;
+        }
+
+        _portalChannel.Cancel();
+        _walkOrder.Cancel();
+        GlobalPosition = position;
+        Velocity = Vector2.Zero;
+        MessageRaised?.Invoke("Rebobinado!");
+    }
+
+        public bool StrikeAndParalyze(float damage, float paralysisSeconds)
     {
         if (!IsAlive || IsTraveling || !_damageImmunity.IsReady)
         {

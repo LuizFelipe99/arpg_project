@@ -11,11 +11,140 @@
     "lightColor": "e0b080",
     "colorHex": "d8a060",
     "mechanics": [
-      { "name": "Salto Sísmico", "description": "Marca o chão e cai em cima. O centro causa dano alto e o anel de tremor paralisa." },
-      { "name": "Chuva de Estalactites", "description": "Pedras caem nos pontos marcados e ficam no chão como rochas." },
-      { "name": "Onda de Choque", "description": "Uma onda atravessa a arena: esconda-se atrás de uma rocha. Depois dela, Gorrak fica exposto." },
-      { "name": "Fúria", "description": "Na última fase, três saltos seguidos." }
+      {
+        "name": "Salto Sísmico",
+        "description": "Marca o chão e cai em cima. O centro causa dano alto e o anel de tremor paralisa."
+      },
+      {
+        "name": "Chuva de Estalactites",
+        "description": "Pedras caem nos pontos marcados e ficam no chão como rochas."
+      },
+      {
+        "name": "Onda de Choque",
+        "description": "Uma onda atravessa a arena: esconda-se atrás de uma rocha. Depois dela, Gorrak fica exposto."
+      },
+      {
+        "name": "Fúria",
+        "description": "Na última fase, três saltos seguidos."
+      }
     ],
-    "reward": { "itemCount": 5, "bonusItemCountInTime": 0, "quality": "Boss", "goldMultiplier": 6, "essenceRolls": 3 }
+    "reward": {
+      "itemCount": 5,
+      "bonusItemCountInTime": 0,
+      "quality": "Boss",
+      "goldMultiplier": 6,
+      "essenceRolls": 3
+    }
+  },
+  {
+    "id": "vexara",
+    "enemyId": "vexara",
+    "unlockRiftLevel": 10,
+    "arenaName": "Santuário do Vazio",
+    "baseLairId": "act2_boss",
+    "tileTexturePath": "res://assets/tiles/void_sanctum.png",
+    "sceneryId": "void_sanctum",
+    "ambientColor": "5a4a72",
+    "lightColor": "c090ff",
+    "colorHex": "9a5ae0",
+    "mechanics": [
+      {
+        "name": "Poças do Vazio",
+        "description": "Marca o chão embaixo do herói várias vezes seguidas. Cada marca vira uma poça que machuca e deixa lento por 22 s, então a arena encolhe."
+      },
+      {
+        "name": "Cópias do Vazio",
+        "description": "Some e reaparece com três cópias. Só a verdadeira faz sombra no chão; as cópias explodem depois de alguns segundos."
+      },
+      {
+        "name": "Colapso",
+        "description": "A arena vira vazio e só um círculo azul fica seguro. O círculo muda de lugar: siga o tracejado até o próximo."
+      },
+      {
+        "name": "Última fase",
+        "description": "Mais poças, cópias que explodem antes e um Colapso de quatro passos mais rápido."
+      }
+    ],
+    "reward": {
+      "itemCount": 5,
+      "bonusItemCountInTime": 0,
+      "quality": "Boss",
+      "goldMultiplier": 7,
+      "essenceRolls": 3
+    }
+  },
+  {
+    "id": "morvhal",
+    "enemyId": "morvhal",
+    "unlockRiftLevel": 15,
+    "arenaName": "Charco da Peste",
+    "baseLairId": "act1_boss",
+    "tileTexturePath": "res://assets/tiles/sunken_swamp.png",
+    "sceneryId": "sunken_swamp",
+    "ambientColor": "5a6a48",
+    "lightColor": "b8e070",
+    "colorHex": "86e04a",
+    "mechanics": [
+      {
+        "name": "Nuvem da Peste",
+        "description": "Uma nuvem venenosa lenta persegue cada herói por 12 s. Não pare de andar."
+      },
+      {
+        "name": "Esporos",
+        "description": "Brotam quatro esporos na arena. Os que não forem destruídos a tempo estouram com dano alto em volta."
+      },
+      {
+        "name": "Contágio",
+        "description": "Por 5 s o herói deixa poças de veneno por onde passa: não volte pelo mesmo caminho."
+      },
+      {
+        "name": "Peste",
+        "description": "Na última fase, duas nuvens e o Contágio ao mesmo tempo, e os esporos estouram mais rápido."
+      }
+    ],
+    "reward": {
+      "itemCount": 6,
+      "bonusItemCountInTime": 0,
+      "quality": "Boss",
+      "goldMultiplier": 8,
+      "essenceRolls": 4
+    }
+  },
+  {
+    "id": "kaelthar",
+    "enemyId": "kaelthar",
+    "unlockRiftLevel": 20,
+    "arenaName": "Salão das Engrenagens",
+    "baseLairId": "act2_boss",
+    "tileTexturePath": "res://assets/tiles/clockwork_hall.png",
+    "sceneryId": "clockwork_hall",
+    "ambientColor": "6a5e4e",
+    "lightColor": "f0d090",
+    "colorHex": "f0c860",
+    "mechanics": [
+      {
+        "name": "Rebobinar",
+        "description": "Um relógio marca onde o herói está. 4 s depois ele volta para lá, e o relógio explode logo em seguida: saia correndo ou use o dash."
+      },
+      {
+        "name": "Ponteiros",
+        "description": "Dois ponteiros saem dele e giram em velocidades diferentes. Fique entre eles."
+      },
+      {
+        "name": "Ampulheta",
+        "description": "A arena se divide em quatro. A areia cai em dois cantos opostos e troca de lado: fique nos limpos."
+      },
+      {
+        "name": "Hora Final",
+        "description": "Na última fase, Ponteiros e Rebobinar ao mesmo tempo, e a areia troca mais rápido."
+      }
+    ],
+    "reward": {
+      "itemCount": 6,
+      "bonusItemCountInTime": 0,
+      "quality": "Boss",
+      "goldMultiplier": 9,
+      "essenceRolls": 4
+    }
   }
 ]

@@ -19,7 +19,10 @@ public partial class Boss : Enemy
         [BossPatternKind.Tide] = new TidePattern(),
         [BossPatternKind.Winter] = new WinterPattern(),
         [BossPatternKind.Forge] = new ForgePattern(),
-        [BossPatternKind.Seismic] = new SeismicPattern()
+        [BossPatternKind.Seismic] = new SeismicPattern(),
+        [BossPatternKind.Void] = new VoidPattern(),
+        [BossPatternKind.Plague] = new PlaguePattern(),
+        [BossPatternKind.Clockwork] = new ClockworkPattern()
     };
 
     private readonly Queue<IBossAction> _plannedActions = [];

@@ -13,5 +13,14 @@ public enum HazardKind
     Whirlpool,
     SeismicLeap,
     Stalactite,
-    Shockwave
+    Shockwave,
+    VoidPool,
+    VoidClone,
+    Collapse,
+    PlagueCloud,
+    SporeBurst,
+    Contagion,
+    Rewind,
+    ClockHands,
+    Hourglass
 }

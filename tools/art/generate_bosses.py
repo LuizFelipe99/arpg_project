@@ -27,6 +27,16 @@ CAPE = ((24, 34, 80), (38, 54, 112), (58, 80, 150), (86, 112, 186), (122, 150, 2
 GRANITE = ((30, 26, 24), (52, 46, 42), (78, 70, 62), (106, 96, 84), (136, 124, 108), (170, 158, 138))
 MOSS = ((34, 52, 26), (52, 78, 36), (76, 106, 48), (104, 136, 64))
 AMBER = ((120, 60, 16), (190, 110, 34), (236, 164, 70), (255, 214, 130), (255, 244, 206))
+VOID_ROBE = ((14, 8, 22), (30, 16, 46), (52, 28, 78), (78, 44, 112), (108, 66, 150), (146, 98, 190))
+VOID_GLOW = ((90, 30, 140), (150, 70, 220), (200, 130, 255), (236, 200, 255), (252, 240, 255))
+VOID_SKIN = ((70, 60, 96), (108, 98, 140), (150, 140, 180), (196, 188, 220))
+ROT_CLOTH = ((24, 16, 18), (44, 30, 30), (66, 46, 42), (90, 66, 56), (116, 90, 72))
+ROT_FLESH = ((70, 82, 48), (104, 122, 66), (140, 160, 88), (180, 196, 120))
+PLAGUE_GLOW = ((60, 110, 20), (110, 180, 40), (170, 230, 80), (220, 255, 150), (246, 255, 210))
+FUNGUS = ((90, 40, 40), (140, 66, 60), (186, 100, 84), (226, 150, 120), (250, 210, 180))
+BONE_MASK = ((110, 100, 80), (160, 148, 120), (206, 196, 168), (240, 234, 214))
+CLOCK_FACE = ((150, 140, 120), (200, 190, 168), (232, 224, 204), (250, 246, 232))
+TIME_GLOW = ((120, 80, 20), (200, 150, 50), (245, 205, 100), (255, 240, 180))
 
 
 def draw_devourer():
@@ -302,6 +312,129 @@ def draw_gorrak():
     return canvas
 
 
+def draw_vexara():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 8, 1.1)
+    for side in (-1, 1):
+        for leg in range(3):
+            base_x = round(16 + side * (4 + leg * 2.5))
+            base_y = 13 + leg * 2
+            tip_x = 16 + side * (10 + leg * 3)
+            tip_y = 6 + leg * 6
+            line(canvas, (base_x, base_y), (tip_x, tip_y), ramp(VOID_ROBE, 1.4))
+            line(canvas, (tip_x, tip_y), (tip_x + side * 2, tip_y + 5), ramp(VOID_ROBE, 0.8))
+            canvas.put(tip_x, tip_y, ramp(VOID_GLOW, 2))
+    robe = [(16, 8), (21, 11), (23, 18), (24.5, 27), (21, 25.5), (19, 28), (16, 26), (13, 28), (11, 25.5), (7.5, 27), (9, 18), (11, 11)]
+    shaded_polygon(canvas, robe, VOID_ROBE, base=2.4, strength=1.9)
+    for x, y in ((12, 20), (13, 22), (19, 21), (20, 23), (16, 18), (15, 24), (17, 25)):
+        canvas.put(x, y, ramp(VOID_GLOW, 1 + (x + y) % 2))
+    sphere_ellipse(canvas, 16, 17, 2.6, 2.6, VOID_GLOW, base=2.8, strength=1.5)
+    for side in (-1, 1):
+        sphere_ellipse(canvas, 16 + side * 4.5, 16.5, 1.3, 1.3, VOID_SKIN, base=2.4)
+    hood = [(16, 1.5), (20.5, 4), (22, 9), (20, 12.5), (12, 12.5), (10, 9), (11.5, 4)]
+    shaded_polygon(canvas, hood, VOID_ROBE, base=2.8, strength=1.8)
+    for x in range(13, 20):
+        for y in range(6, 11):
+            canvas.put(x, y, ramp(VOID_ROBE, 0.15))
+    for x, y in ((14, 8), (18, 8), (15, 9), (17, 9), (16, 7)):
+        canvas.put(x, y, ramp(VOID_GLOW, 3.4 if y < 9 else 2.4))
+    canvas.outline()
+    return canvas
+
+
+def draw_morvhal():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 11, 1.3)
+    robe = [(16, 9), (22, 11), (25, 18), (26.5, 28), (22, 27), (19, 29), (16, 27.5), (13, 29), (10, 27), (5.5, 28), (7, 18), (10, 11)]
+    shaded_polygon(canvas, robe, ROT_CLOTH, base=2.3, strength=1.8)
+    for x, y in ((9, 25), (12, 26), (20, 26), (23, 25), (14, 22), (18, 21), (11, 19), (21, 18)):
+        canvas.put(x, y, ramp(ROT_CLOTH, 0.4))
+        canvas.put(x, y + 1, ramp(ROT_FLESH, 1))
+    for side in (-1, 1):
+        sphere_ellipse(canvas, 16 + side * 8.5, 11.5, 4.2, 3.4, ROT_FLESH, base=2.2)
+        for cap in range(3):
+            cap_x = 16 + side * (6 + cap * 2.5)
+            sphere_ellipse(canvas, cap_x, 8.5 - cap * 0.8, 1.8, 1.2, FUNGUS, base=2.6)
+            canvas.put(round(cap_x), round(9.6 - cap * 0.8), ramp(BONE_MASK, 2))
+    arm_points = [(24, 13), (27, 17), (28, 21)]
+    for start, end in zip(arm_points, arm_points[1:]):
+        line(canvas, start, end, ramp(ROT_FLESH, 1.2))
+    line(canvas, (28, 21), (28, 25), ramp(IRON, 2))
+    sphere_ellipse(canvas, 28, 26.5, 2.4, 2.2, IRON, base=2.2)
+    for x, y in ((27, 26), (28, 25), (29, 26), (28, 27)):
+        canvas.put(x, y, ramp(PLAGUE_GLOW, 3))
+    hood = [(16, 2), (20.5, 4.5), (21.5, 10), (19, 13), (13, 13), (10.5, 10), (11.5, 4.5)]
+    shaded_polygon(canvas, hood, ROT_CLOTH, base=2.7, strength=1.8)
+    for x in range(12, 21):
+        for y in range(6, 10):
+            canvas.put(x, y, ramp(ROT_CLOTH, 0.1))
+    beak = [(14, 9.5), (18, 9.5), (17.2, 13.5), (16, 16), (14.8, 13.5)]
+    shaded_polygon(canvas, beak, BONE_MASK, base=2.6, strength=1.6)
+    for x, y in ((13, 7), (14, 7), (18, 7), (19, 7)):
+        canvas.put(x, y, ramp(PLAGUE_GLOW, 4))
+    sphere_ellipse(canvas, 15, 20, 2.6, 2.4, PLAGUE_GLOW, base=2.4, strength=1.4)
+    canvas.outline()
+    return canvas
+
+
+def draw_plague_spore():
+    canvas = PixelCanvas(16, 16)
+    canvas.shadow(8, 14.5, 4.5, 0.9)
+    sphere_ellipse(canvas, 8, 9, 5, 5, FUNGUS, base=2.4, strength=1.8)
+    for x, y in ((6, 7), (10, 8), (8, 11), (5, 10), (11, 11)):
+        canvas.put(x, y, ramp(PLAGUE_GLOW, 3))
+    for stalk in range(3):
+        canvas.put(6 + stalk * 2, 13, ramp(ROT_FLESH, 1.5))
+    canvas.put(8, 3, ramp(PLAGUE_GLOW, 4))
+    canvas.put(7, 4, ramp(PLAGUE_GLOW, 2))
+    canvas.outline()
+    return canvas
+
+
+def draw_kaelthar():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 11, 1.3)
+    for leg_x in (11.5, 20.5):
+        shaded_polygon(canvas, [(leg_x - 2.2, 22), (leg_x + 2.2, 22), (leg_x + 2.8, 30), (leg_x - 2.8, 30)], BRASS, base=2.0)
+        canvas.put(round(leg_x), 26, ramp(IRON, 2))
+    for arm_x, side in ((5, -1), (27, 1)):
+        shaded_polygon(canvas, [(arm_x - 2, 10), (arm_x + 2, 10), (arm_x + 2.5, 20), (arm_x - 2.5, 20)], BRASS, base=2.3)
+        sphere_ellipse(canvas, arm_x, 10.5, 2.8, 2.4, IRON, base=2.4)
+    line(canvas, (27, 20), (30, 27), ramp(IRON, 3))
+    line(canvas, (28, 20), (31, 27), ramp(IRON, 1.6))
+    line(canvas, (5, 20), (2, 25), ramp(IRON, 3))
+    shaded_polygon(canvas, [(8, 9), (24, 9), (25.5, 23), (6.5, 23)], BRASS, base=2.5)
+    for x in range(8, 25):
+        canvas.put(x, 9, ramp(BRASS, 4.4))
+    center_x, center_y, radius = 16, 15.5, 5.6
+    for x in range(9, 24):
+        for y in range(9, 23):
+            distance = math.hypot(x + 0.5 - center_x, y + 0.5 - center_y)
+            if distance <= radius - 0.4:
+                canvas.put(x, y, ramp(CLOCK_FACE, 3 - distance * 0.25))
+            elif distance <= radius + 0.6:
+                canvas.put(x, y, ramp(IRON, 2.6))
+    for tick in range(12):
+        angle = math.tau * tick / 12
+        canvas.put(round(center_x - 0.5 + math.cos(angle) * 4.3), round(center_y - 0.5 + math.sin(angle) * 4.3), ramp(IRON, 1))
+    line(canvas, (15, 15), (15, 11), ramp(IRON, 0.4))
+    line(canvas, (15, 15), (18, 17), ramp(IRON, 0.4))
+    canvas.put(15, 15, ramp(TIME_GLOW, 3))
+    for x, y in ((18, 11), (18, 12), (19, 13), (19, 14), (20, 15), (21, 16), (20, 13)):
+        canvas.put(x, y, ramp(IRON, 0.2))
+    for x, y in ((7, 12), (25, 12), (7, 20), (25, 20)):
+        canvas.put(x, y, ramp(TIME_GLOW, 2.6))
+    shaded_polygon(canvas, [(11.5, 2), (20.5, 2), (21, 8.5), (11, 8.5)], IRON, base=2.6)
+    for x in range(12, 21):
+        canvas.put(x, 2, ramp(BRASS, 4))
+    for x, y in ((13, 5), (14, 5), (18, 5), (19, 5)):
+        canvas.put(x, y, ramp(TIME_GLOW, 3.6))
+    for x, y in ((14, 0), (15, 0), (16, 0), (17, 0), (15, 1), (16, 1)):
+        canvas.put(x, y, ramp(BRASS, 3.4))
+    canvas.outline()
+    return canvas
+
+
 SPRITES = {
     "ember_devourer": draw_devourer,
     "forge_heart": draw_forge_heart,
@@ -312,6 +445,10 @@ SPRITES = {
     "winter_queen": draw_winter_queen,
     "ice_mirror": draw_ice_mirror,
     "gorrak": draw_gorrak,
+    "vexara": draw_vexara,
+    "morvhal": draw_morvhal,
+    "plague_spore": draw_plague_spore,
+    "kaelthar": draw_kaelthar,
 }
 
 
