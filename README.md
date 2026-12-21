@@ -165,7 +165,7 @@ No co-op, quem abriu a sala abre a Fenda, e os amigos entram com Ir até o grupo
 
 ### Chefes da Fenda
 
-A janela das Fendas tem duas abas: **Níveis** e **Chefes**. A aba Chefes mostra um caminho com os chefes da Fenda, como o mapa dos atos: bloqueado (silhueta escura), liberado (com a cor do chefe) e derrotado (dourado, com ✔), seguido de um marco "Em breve" para o próximo degrau. Clicar num chefe mostra as mecânicas dele e o botão para enfrentá-lo.
+A janela das Fendas tem duas abas: **Níveis** e **Chefes**. A aba Chefes mostra um caminho com os chefes da Fenda, como o mapa dos atos: bloqueado (silhueta escura), liberado (com a cor do chefe) e derrotado (dourado, com ✔), seguido de um marco "Em breve" para o próximo degrau. Clicar num chefe mostra as mecânicas dele, numa área com rolagem de altura fixa para o botão de enfrentar ficar sempre visível, e o botão para enfrentá-lo.
 
 - **Liberação:** vencer a Fenda do nível do chefe libera o chefe. São quatro: Gorrak (Fenda 5), Vexara (10), Morvhal (15) e Kael'thar (20). Acima da Fenda 20 não há mais trava.
 - **Trava:** sem derrotar o chefe do nível 5, a Fenda 6 não abre. O mesmo vale para os próximos chefes. A aba Níveis avisa qual chefe falta.

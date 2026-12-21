@@ -9,6 +9,7 @@ public partial class RiftPanel : PanelContainer
 {
     private const int FontSize = 14;
     private const float TextWidth = 380f;
+    private const float MechanicsScrollHeight = 150f;
 
     private static readonly Vector2 StepButtonSize = new(40f, 34f);
     private static readonly Color RecordColor = new(0.93f, 0.72f, 0.28f);
@@ -31,6 +32,11 @@ public partial class RiftPanel : PanelContainer
     private readonly Label _bossTitleLabel = CreateText(string.Empty);
     private readonly Label _bossStatusLabel = CreateText(string.Empty);
     private readonly Label _bossMechanicsLabel = CreateText(string.Empty, HorizontalAlignment.Left);
+    private readonly ScrollContainer _bossMechanicsScroll = new()
+    {
+        CustomMinimumSize = new Vector2(TextWidth + 16f, MechanicsScrollHeight),
+        HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+    };
     private readonly Label _bossHintLabel = CreateText(string.Empty);
     private readonly Button _fightButton = CreateButton(string.Empty, new Vector2(320f, 40f));
 
@@ -147,7 +153,8 @@ public partial class RiftPanel : PanelContainer
         _bossStatusLabel.Modulate = RecordColor;
         _bossesPage.AddChild(_bossStatusLabel);
         _bossMechanicsLabel.Modulate = MechanicColor;
-        _bossesPage.AddChild(_bossMechanicsLabel);
+        _bossMechanicsScroll.AddChild(_bossMechanicsLabel);
+        _bossesPage.AddChild(_bossMechanicsScroll);
         _bossHintLabel.Modulate = HintColor;
         _bossesPage.AddChild(_bossHintLabel);
         _bossesPage.AddChild(CreateCentered(_fightButton));
@@ -262,6 +269,8 @@ public partial class RiftPanel : PanelContainer
         _bossTitleLabel.Text = isUnlocked ? name : "Chefe bloqueado";
         _bossTitleLabel.Modulate = Color.FromHtml(boss.ColorHex);
         _bossStatusLabel.Text = DescribeBossStatus(boss, world);
+        _bossMechanicsScroll.ScrollVertical = 0;
+        _bossMechanicsScroll.Visible = isUnlocked;
         _bossMechanicsLabel.Text = isUnlocked
             ? string.Join("\n", boss.Mechanics.Select(mechanic => $"• {mechanic.Name}: {mechanic.Description}"))
             : string.Empty;
