@@ -9,6 +9,7 @@ public partial class SettingsPage : VBoxContainer
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
     private readonly Label _areaMapOpacityLabel = new();
+    private readonly Label _spellBrightnessLabel = new();
 
     public void Initialize(Action close)
     {
@@ -25,6 +26,8 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
         AddChild(CreateToggle(
             "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
+        AddChild(_spellBrightnessLabel);
+        AddChild(CreateSpellBrightnessSlider());
         AddChild(CreateToggle(
             "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
         AddChild(CreateLeftClickRow());
@@ -32,6 +35,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateAreaMapOpacitySlider());
         AddChild(CreateBackButton(close));
         ShowAreaMapOpacity();
+        ShowSpellBrightness();
     }
 
     private static CheckButton CreateToggle(string text, bool isOn, Action<bool> change)
@@ -116,5 +120,30 @@ public partial class SettingsPage : VBoxContainer
     private void ShowAreaMapOpacity()
     {
         _areaMapOpacityLabel.Text = $"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%";
+    }
+
+    private HSlider CreateSpellBrightnessSlider()
+    {
+        var slider = new HSlider
+        {
+            MaxValue = 1d,
+            Step = 0.05d,
+            Value = GameSettings.SpellBrightness,
+            Scrollable = false,
+            FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(0f, 24f)
+        };
+        slider.ValueChanged += brightness =>
+        {
+            GameSettings.ChangeSpellBrightness((float)brightness);
+            ShowSpellBrightness();
+        };
+        slider.DragEnded += _ => GameSettings.Save();
+        return slider;
+    }
+
+    private void ShowSpellBrightness()
+    {
+        _spellBrightnessLabel.Text = $"Brilho das magias  {GameSettings.SpellBrightness * 100f:0}%";
     }
 }

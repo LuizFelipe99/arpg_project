@@ -36,16 +36,26 @@ public partial class CombatDirector : Node2D
     private DamageDealer _damageDealer = null!;
     private SpellCaster _spellCaster = null!;
     private CombatSounds _sounds = null!;
+    private SpellVisuals _spellVisuals = null!;
+    private CombatEffects _spellEffects = null!;
     private readonly DamageNumberThrottle _damageNumbers = new();
 
     public void Initialize(GameCatalog catalog, Random random, SoundBoard soundBoard)
     {
         _sounds = new CombatSounds(soundBoard);
-        _damageDealer = new DamageDealer(catalog, _horde, _effects, random);
+        _spellVisuals = new SpellVisuals(catalog.SpellBrightness);
+        _spellEffects = CreateSpellEffects();
+        _damageDealer = new DamageDealer(catalog, _horde, _spellEffects, random);
         _spellCaster = new SpellCaster(new SpellToolkit(
-            _damageDealer, _horde, _effects, random, LaunchProjectile, AddArea));
+            _damageDealer, _horde, _spellEffects, random, LaunchProjectile, AddArea));
         _horde.EnemyDamaged += ShowEnemyDamage;
         _horde.EnemyDied += HandleEnemyDeath;
+        GameSettings.SpellBrightnessChanged += RefreshSpellVisuals;
+    }
+
+    public override void _ExitTree()
+    {
+        GameSettings.SpellBrightnessChanged -= RefreshSpellVisuals;
     }
 
     public void RegisterPlayer(Player player)
@@ -70,10 +80,24 @@ public partial class CombatDirector : Node2D
     public void Clear()
     {
         _damageNumbers.Clear();
+        _spellEffects.Clear();
         foreach (var projectile in GetChildren())
         {
             projectile.QueueFree();
         }
+    }
+
+    private CombatEffects CreateSpellEffects()
+    {
+        var spellEffects = new CombatEffects { UseParentMaterial = true, ShowBehindParent = true };
+        _spellVisuals.Register(spellEffects);
+        _effects.CallDeferred(Node.MethodName.AddChild, spellEffects);
+        return spellEffects;
+    }
+
+    private void RefreshSpellVisuals()
+    {
+        _spellVisuals.Refresh(GetTree());
     }
 
     private void CastSpell(SkillCast cast)
@@ -105,7 +129,7 @@ public partial class CombatDirector : Node2D
         var element = attacker.Character.AttackElement;
         var shape = new ConeShape(
             request.Origin, request.Direction, attacker.Character.Class.AttackRange, SwingHalfAngle);
-        _effects.ShowSlash(shape, attacker.Character.GetPalette(element));
+        _spellEffects.ShowSlash(shape, attacker.Character.GetPalette(element));
         foreach (var enemy in _horde.FindWithin(shape.Origin, shape.Range).Where(enemy => shape.Contains(enemy)))
         {
             _damageDealer.Strike(enemy, attacker, request.Direction, CreateAttackPower(attacker, element));
@@ -134,7 +158,7 @@ public partial class CombatDirector : Node2D
                     IsInfused: element != Element.Physical));
             projectile.Impacted += (position, enemy) =>
             {
-                _effects.EmitBurst(position, palette.Main, 5, 170f);
+                _spellEffects.EmitBurst(position, palette.Main, 5, 170f);
                 HitWithShot(enemy, shooter, direction, element);
             };
         }
@@ -162,6 +186,7 @@ public partial class CombatDirector : Node2D
     {
         var projectile = _projectileScene.Instantiate<Projectile>();
         projectile.Initialize(spec);
+        _spellVisuals.Register(projectile);
         CallDeferred(Node.MethodName.AddChild, projectile);
         return projectile;
     }
@@ -169,6 +194,11 @@ public partial class CombatDirector : Node2D
     private void AddArea(Node2D area)
     {
         area.Material = UnshadedMaterial;
+        if (area is not Minion)
+        {
+            _spellVisuals.Register(area);
+        }
+
         AddChild(area);
     }
 
