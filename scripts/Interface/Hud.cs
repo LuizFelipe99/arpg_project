@@ -46,6 +46,8 @@ public partial class Hud : CanvasLayer
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
     private GemPanel _gemPanel = null!;
+    private HunterPanel _hunterPanel = null!;
+    private ContractTrackerView _contractTrackerView = null!;
     private CurrencyUseChecker _currencyUseChecker = null!;
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
@@ -98,6 +100,7 @@ public partial class Hud : CanvasLayer
         _areaMap.Initialize(player, horde);
         _bossBar.Initialize(horde);
         CreateRiftWindows(player.Character, catalog, services);
+        CreateContractWindows(catalog, services);
         _windowsByAction = new Dictionary<string, Control>
         {
             ["toggle_inventory"] = _inventoryPanel,
@@ -174,6 +177,11 @@ public partial class Hud : CanvasLayer
         OpenCounter(_merchantPanel);
     }
 
+    public void OpenHunter()
+    {
+        OpenCounter(_hunterPanel);
+    }
+
     public void OpenStash()
     {
         OpenCounter(_stashPanel);
@@ -186,6 +194,7 @@ public partial class Hud : CanvasLayer
         _gemPanel.Visible = false;
         _stashPanel.Visible = false;
         _merchantPanel.Visible = false;
+        _hunterPanel.Visible = false;
     }
 
     public void PlayTransition(Action changeZone)
@@ -258,7 +267,7 @@ public partial class Hud : CanvasLayer
         return _windowsByAction.Values
             .Concat([
                 _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel,
-                _riftPanel, _riftLeavePrompt
+                _riftPanel, _riftLeavePrompt, _hunterPanel
             ])
             .Where(window => window.Visible)
             .ToList();
@@ -312,6 +321,25 @@ public partial class Hud : CanvasLayer
         _riftTracker.Initialize(Color.FromHtml(catalog.Rifts.ColorHex));
         AddChild(_riftTracker);
         MoveChild(_riftTracker, _zoneLabel.GetIndex() + 1);
+    }
+
+    private void CreateContractWindows(GameCatalog catalog, HudServices services)
+    {
+        _hunterPanel = CreateStyledPanel<HunterPanel>();
+        _hunterPanel.Initialize(services.Contracts, services.HunterShop, services.Wallet, catalog);
+        _contractTrackerView = new ContractTrackerView
+        {
+            AnchorLeft = 1f,
+            AnchorRight = 1f,
+            OffsetLeft = -300f,
+            OffsetTop = _zoneLabel.OffsetBottom + 8f,
+            OffsetRight = _zoneLabel.OffsetRight
+        };
+        _contractTrackerView.Initialize(services.Contracts);
+        AddChild(_contractTrackerView);
+        MoveChild(_contractTrackerView, _zoneLabel.GetIndex() + 1);
+        _riftTracker.VisibilityChanged += () => _contractTrackerView.Visible = !_riftTracker.Visible;
+        _contractTrackerView.Visible = !_riftTracker.Visible;
     }
 
     private static string? FindRiftBlockReason(GameRoom room)
@@ -411,7 +439,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel
+            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows)

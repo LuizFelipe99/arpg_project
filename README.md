@@ -233,6 +233,25 @@ O topo do endgame. Regras em `data/torment.json`:
 - **Chefe final:** com os quatro Selos, abre-se **Nyxhar, o Coração da Fenda**, o quinto ponto do caminho. Não gasta chave e tem a força de uma Fenda 30 (`finalFightRiftLevel`). Mistura as mecânicas dos quatro (`ConvergencePattern`): na fase 1, Salto Sísmico, Poças do Vazio e Estalactites; na fase 2, Nuvem da Peste, Ponteiros, Esporos e Cópias do Vazio; na fase 3, as quatro mecânicas do Tormento, dois Saltos e o Colapso. Sempre solta um item Profano e 2 Essências da Ascensão, além dos três únicos exclusivos dele (Coração Partido das Fendas, Elmo dos Quatro Selos e Arco da Convergência), que também saem pelos fragmentos na mercadora. A arte é própria, em `tools/art/generate_bosses.py`: `python tools/art/generate_bosses.py 0 nyxhar` gera só ele.
 - **Co-op:** quem abre a sala usa a chave, e os amigos entram com Ir até o grupo, que mostra "chefe da Fenda nível 5 no Tormento" ou "chefe final das Fendas". O modo da luta vai junto com a expedição, então `ProtocolVersion` subiu para 17. Cada jogador ganha o próprio Selo.
 
+### Contratos da semana e Caçadora
+
+Toda semana (de segunda a domingo, pelo calendário ISO, no horário UTC) aparecem **3 contratos**, sorteados pelo número da semana. Por isso são os mesmos para todos os jogadores (`ContractBoard`). Tipos (`data/contracts.json`):
+
+| Contrato | Conta quando |
+|---|---|
+| Vencer uma Fenda nível X ou mais sem ninguém morrer | a Fenda termina sem nenhuma morte no grupo (`RiftRun.DeathCount`) |
+| Abrir N Strongbox do tipo Raro ou melhor | uma Strongbox de raridade Rara, Lendária ou Profana é aberta |
+| Derrotar um chefe da Fenda em menos de 2:30 | o tempo conta da chegada na arena até a vitória |
+| Derrotar o chefe de um ato numa dificuldade | o chefe do covil daquele ato cai naquela dificuldade |
+| Derrotar N monstros elite | cada elite morto |
+| Completar N mecânicas de mapa | Strongbox, Altar, Covil do Campeão ou Tesouro (`MapMechanicSite.Completed`) |
+
+Cada contrato cumprido paga na hora as **Marcas do Caçador** dele, com um aviso na tela. As Marcas ficam na carteira da conta, junto com o ouro (`wallet.json`), e valem para todos os personagens. O progresso fica salvo no personagem (`Contracts` no save) e zera na virada da semana. Saves antigos começam sem progresso. No co-op, cada jogador conta o próprio progresso com o que acontece na tela dele.
+
+O quadro **Contratos da semana** fica embaixo do minimapa, com o progresso de cada um (fica escondido durante a Fenda, quando o painel da Fenda ocupa o lugar).
+
+A **Caçadora** fica em todas as cidades, ao lado da praça (`HunterCell` em `TownLayoutGenerator`, cena `scenes/Hunter.tscn`). A janela dela mostra as Marcas, os contratos, o tempo até a próxima semana e a troca: pacotes de essências (Caos, Perfeição, Âncora, Mutação e Ascensão) e o **Baú do Caçador**, que entrega um item de chefe do tipo escolhido (arma, elmo, anel...), de uma classe que o personagem pode usar, e a **Chave do Tormento** do chefe escolhido (só a partir da Fenda 25). Preços e quantidades ficam em `offers`, em `data/contracts.json`. A arte é a barraca da mercadora do Pixel Crawler alterada (a licença permite alterar): madeira escurecida, capuz verde, troféus no lugar dos frascos e um cartaz de contrato pregado no balcão. Ela é gerada por `tools/art/generate_hunter.py`: `python tools/art/generate_hunter.py`.
+
 ## Bancada de Forja
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.

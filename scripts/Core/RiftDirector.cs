@@ -34,6 +34,8 @@ public sealed class RiftDirector(
     private Portal? _guardianPortal;
     private float _snapshotCountdown;
 
+    public event Action<int, int>? RiftCompleted;
+
     private RiftRules Rules => catalog.Rifts;
     private Color RiftColor => Color.FromHtml(Rules.ColorHex);
     private ZoneDefinition CurrentZone => navigator.CurrentZone.Definition;
@@ -111,6 +113,7 @@ public sealed class RiftDirector(
         }
 
         _run.Complete();
+        RiftCompleted?.Invoke(_run.Plan.Level, _run.DeathCount);
         DropCompletionReward(boss.GlobalPosition + CompletionRewardOffset);
         return DescribeCompletion(_run) + DescribeTormentKey(GrantTormentKey(_run.Plan.Level));
     }

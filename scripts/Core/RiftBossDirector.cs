@@ -21,6 +21,10 @@ public sealed class RiftBossDirector(
 {
     private static readonly Vector2 RewardOffset = new(0f, 110f);
 
+    private ulong _arrivalMilliseconds;
+
+    public event Action<RiftBossDefinition, float>? BossDefeated;
+
     private ZoneDefinition CurrentZone => navigator.CurrentZone.Definition;
     private WorldProgress World => player.Character.World;
 
@@ -83,6 +87,7 @@ public sealed class RiftBossDirector(
         }
 
         DropReward(fight, boss.GlobalPosition + RewardOffset);
+        BossDefeated?.Invoke(fight.Boss, (Time.GetTicksMsec() - _arrivalMilliseconds) / 1000f);
         return fight.Ticket.IsTormented ? DescribeTormentVictory(fight.Boss) : DescribeVictory(fight.Boss);
     }
 
@@ -99,6 +104,7 @@ public sealed class RiftBossDirector(
             return;
         }
 
+        _arrivalMilliseconds = Time.GetTicksMsec();
         var name = catalog.GetEnemy(fight.Boss.EnemyId).Name;
         var subtitle = fight.Ticket.Mode switch
         {
