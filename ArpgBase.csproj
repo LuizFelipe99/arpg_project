@@ -6,5 +6,6 @@
     <AssemblyName>ArpgBase</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);launcher/**</DefaultItemExcludes>
   </PropertyGroup>
 </Project>

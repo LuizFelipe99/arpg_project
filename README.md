@@ -17,7 +17,23 @@ Importe `project.godot` no Godot e pressione F5.
 
 O GitHub compila cada Pull Request e a `main`, e falha se houver erro ou aviso (`.github/workflows/build.yml`).
 
+## Launcher e atualização automática
+
+Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_project/releases/latest/download/ArpgLauncher.exe>. Ele instala o jogo, procura versão nova ao abrir e ao clicar em **Jogar**, e se atualiza sozinho. Não precisa de Godot, .NET nem conta no GitHub.
+
+**Publicar é fazer o merge.** A cada merge na `main` (menos os que só mudam `.md` ou `docs/`), `.github/workflows/release.yml` exporta o jogo, compila o launcher e publica a versão `0.1.N` nas Releases do GitHub, em poucos minutos. A versão aparece no launcher e no canto da tela de personagens; pelo editor, aparece "Versão de desenvolvimento".
+
+- **O que é baixado:** `tools/release/create_release.py` separa o jogo em `game.zip` (`.pck` e `ArpgBase.dll`, cerca de 11 MB, muda sempre) e `runtime.zip` (motor e .NET, cerca de 75 MB, muda raramente). O `manifest.json` lista o hash de cada arquivo, e o launcher baixa só o pacote com arquivo diferente ou ausente. Isso também repara instalação quebrada. Não mude `file_version` e `product_version` em `export_presets.cfg`: eles ficam gravados no `.exe`, e um valor novo faz todos baixarem o motor de novo.
+- **Pastas:** o jogo fica em `%LOCALAPPDATA%\ARPG Base\game`. Os saves continuam em `%APPDATA%\Godot\app_userdata\ARPG Base` e o launcher não mexe neles.
+- **Falhas:** o download é conferido antes de trocar qualquer arquivo. Com o jogo aberto, o launcher pede para fechar. Sem internet, deixa jogar na versão instalada e avisa que ela pode ser antiga.
+- **Mudou algo em `launcher/`?** Aumente `Version` em `launcher/Directory.Build.props`; sem isso, os launchers já instalados não se atualizam.
+- **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
+- O repositório precisa continuar público: o launcher baixa sem login.
+
 ## Gerar o executável para Windows
+
+Só para gerar na mão; os jogadores recebem pelo launcher.
+
 
 A configuração fica em `export_presets.cfg` (preset **Windows Desktop**), que já inclui as tabelas de `data/*.json` no pacote. A pasta gerada, `build/windows`, fica fora do Git.
 
