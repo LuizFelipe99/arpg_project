@@ -11,14 +11,18 @@ public partial class CurrencySlotButton : Button
     private static readonly Color EmptyTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color CountColor = new(1f, 0.95f, 0.8f);
     private static readonly Color CountOutlineColor = new(0f, 0f, 0f, 0.9f);
+    private static readonly Color HeldBorderColor = new(1f, 0.82f, 0.35f);
+    private const float HeldBorderWidth = 2f;
 
     private Texture2D _icon = null!;
     private int _count;
+    private bool _isHeld;
 
     public event Action<CurrencyDisplay, bool>? PrimaryClicked;
     public event Action<CurrencyDisplay>? SecondaryClicked;
 
     public CurrencyDisplay Currency { get; private set; } = null!;
+    public Texture2D CurrencyIcon => _icon;
 
     public void Initialize(CurrencyDisplay currency, Vector2 slotSize)
     {
@@ -39,8 +43,24 @@ public partial class CurrencySlotButton : Button
         QueueRedraw();
     }
 
+    public void DisplayHeld(bool isHeld)
+    {
+        if (_isHeld == isHeld)
+        {
+            return;
+        }
+
+        _isHeld = isHeld;
+        QueueRedraw();
+    }
+
     public override void _Draw()
     {
+        if (_isHeld)
+        {
+            DrawRect(new Rect2(Vector2.Zero, Size), HeldBorderColor, false, HeldBorderWidth);
+        }
+
         var iconRect = new Rect2(Vector2.One * IconMargin, Size - Vector2.One * IconMargin * 2f);
         DrawTextureRect(_icon, iconRect, false, _count == 0 ? EmptyTint : Colors.White);
         if (_count == 0)

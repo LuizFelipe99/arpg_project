@@ -91,6 +91,16 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         ReservationsChanged?.Invoke();
     }
 
+    public void Prepare(ItemInstance item, string currencyId)
+    {
+        _selectedItem = item;
+        _isShowingComparison = false;
+        _statusLabel.Text = string.Empty;
+        Refresh();
+        ReservationsChanged?.Invoke();
+        ReceiveCurrency(currencyId, false);
+    }
+
     public void ReceiveCurrency(string currencyId, bool isMovingAll)
     {
         var essence = _essenceButtons.Keys.FirstOrDefault(candidate => candidate.Id == currencyId);
