@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Contracts;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Paragon;
@@ -57,6 +58,8 @@ public sealed class Character
         Gems.Changed += NotifyChange;
         BossFragments = new CurrencyPouch(save.BossFragments ?? [], FindFragmentLimit);
         BossFragments.Changed += NotifyChange;
+        Contracts = new ContractProgress(save.Contracts);
+        Contracts.Changed += NotifyChange;
         _foundUniqueIds = [.. (save.FoundUniqueIds ?? []).Where(uniqueId => catalog.FindItem(uniqueId)?.IsUnique == true)];
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
         PotionBelt = new PotionBelt(
@@ -90,6 +93,7 @@ public sealed class Character
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
+    public ContractProgress Contracts { get; }
     public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
     public ParagonProgress Paragon { get; }
@@ -137,6 +141,7 @@ public sealed class Character
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,
             DefeatedRiftBossIds = [.. World.DefeatedRiftBossIds],
+            Contracts = Contracts.ToSave(),
             Potions = new Dictionary<PotionType, int>(_potions),
             Inventory = [.. _inventory],
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),

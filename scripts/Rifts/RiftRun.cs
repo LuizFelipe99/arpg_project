@@ -63,6 +63,8 @@ public sealed class RiftRun(RiftPlan plan)
         AwakenGuardian();
     }
 
+    public int DeathCount { get; private set; }
+
     public void ApplyDeathPenalty()
     {
         if (IsCompleted)
@@ -70,6 +72,7 @@ public sealed class RiftRun(RiftPlan plan)
             return;
         }
 
+        DeathCount++;
         ElapsedSeconds += Plan.DeathPenaltySeconds;
         AnnounceTimeOutOnce();
     }

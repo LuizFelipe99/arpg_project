@@ -1,0 +1,119 @@
+{
+  "contractsPerWeek": 3,
+  "templates": [
+    {
+      "id": "rift_without_death",
+      "kind": "RiftWithoutDeath",
+      "marks": 6,
+      "amounts": [
+        10,
+        15,
+        20
+      ],
+      "options": []
+    },
+    {
+      "id": "rare_strongboxes",
+      "kind": "OpenStrongboxes",
+      "marks": 5,
+      "amounts": [
+        2
+      ],
+      "options": [
+        "rare"
+      ]
+    },
+    {
+      "id": "rift_boss_in_time",
+      "kind": "RiftBossInTime",
+      "marks": 6,
+      "amounts": [
+        150
+      ],
+      "options": [
+        "gorrak",
+        "vexara",
+        "morvhal",
+        "kaelthar"
+      ]
+    },
+    {
+      "id": "lair_on_difficulty",
+      "kind": "LairOnDifficulty",
+      "marks": 5,
+      "amounts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "options": [
+        "nightmare",
+        "hell"
+      ]
+    },
+    {
+      "id": "elite_hunt",
+      "kind": "KillElites",
+      "marks": 4,
+      "amounts": [
+        40,
+        60
+      ],
+      "options": []
+    },
+    {
+      "id": "map_mechanics",
+      "kind": "CompleteMechanics",
+      "marks": 4,
+      "amounts": [
+        6,
+        8
+      ],
+      "options": []
+    }
+  ],
+  "offers": [
+    {
+      "id": "chaos_bundle",
+      "kind": "Essence",
+      "price": 3,
+      "essenceId": "chaos",
+      "amount": 5
+    },
+    {
+      "id": "perfection_bundle",
+      "kind": "Essence",
+      "price": 3,
+      "essenceId": "perfection",
+      "amount": 3
+    },
+    {
+      "id": "anchor",
+      "kind": "Essence",
+      "price": 4,
+      "essenceId": "anchor",
+      "amount": 1
+    },
+    {
+      "id": "mutation",
+      "kind": "Essence",
+      "price": 4,
+      "essenceId": "mutation",
+      "amount": 1
+    },
+    {
+      "id": "ascension",
+      "kind": "Essence",
+      "price": 12,
+      "essenceId": "ascension",
+      "amount": 1
+    },
+    {
+      "id": "hunter_crate",
+      "kind": "Crate",
+      "price": 8,
+      "amount": 1
+    }
+  ]
+}

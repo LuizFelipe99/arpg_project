@@ -217,6 +217,25 @@ Os chefes ficam em `data/rift_bosses.json` (nível, arena, piso, cenário, cores
 
 O status **Paralisado** é novo no herói (`Player.StrikeAndParalyze`): ele não anda, não ataca e não usa magias, mas pode tomar poção, e um anel amarelo mostra o tempo que falta. Depois de uma paralisia, ele fica 3 s sem poder ser paralisado de novo. As mecânicas novas são perigos novos (em `scripts/Combat/Hazards`: `SeismicLeap`, `Stalactite`, `Shockwave`, `VoidPool`, `VoidClone`, `Collapse`, `PlagueCloud`, `SporeBurst`, `Contagion`, `Rewind`, `ClockHands` e `Hourglass`) que vão pela rede como os outros, então `ProtocolVersion` subiu para 15. A Nuvem, o Contágio e o Rebobinar acompanham os heróis de cada jogo, então no co-op cada um lida com os seus.
 
+### Contratos da semana e Caçadora
+
+Toda semana (de segunda a domingo, pelo calendário ISO, no horário UTC) aparecem **3 contratos**, sorteados pelo número da semana. Por isso são os mesmos para todos os jogadores (`ContractBoard`). Tipos (`data/contracts.json`):
+
+| Contrato | Conta quando |
+|---|---|
+| Vencer uma Fenda nível X ou mais sem ninguém morrer | a Fenda termina sem nenhuma morte no grupo (`RiftRun.DeathCount`) |
+| Abrir N Strongbox do tipo Raro ou melhor | uma Strongbox de raridade Rara, Lendária ou Profana é aberta |
+| Derrotar um chefe da Fenda em menos de 2:30 | o tempo conta da chegada na arena até a vitória |
+| Derrotar o chefe de um ato numa dificuldade | o chefe do covil daquele ato cai naquela dificuldade |
+| Derrotar N monstros elite | cada elite morto |
+| Completar N mecânicas de mapa | Strongbox, Altar, Covil do Campeão ou Tesouro (`MapMechanicSite.Completed`) |
+
+Cada contrato cumprido paga na hora as **Marcas do Caçador** dele, com um aviso na tela. As Marcas ficam na carteira da conta, junto com o ouro (`wallet.json`), e valem para todos os personagens. O progresso fica salvo no personagem (`Contracts` no save) e zera na virada da semana. Saves antigos começam sem progresso. No co-op, cada jogador conta o próprio progresso com o que acontece na tela dele.
+
+O quadro **Contratos da semana** fica embaixo do minimapa, com o progresso de cada um (fica escondido durante a Fenda, quando o painel da Fenda ocupa o lugar).
+
+A **Caçadora** fica em todas as cidades, ao lado da praça (`HunterCell` em `TownLayoutGenerator`, cena `scenes/Hunter.tscn`). A janela dela mostra as Marcas, os contratos, o tempo até a próxima semana e a troca: pacotes de essências (Caos, Perfeição, Âncora, Mutação e Ascensão) e o **Baú do Caçador**, que entrega um item de chefe do tipo escolhido (arma, elmo, anel...), de uma classe que o personagem pode usar. Preços e quantidades ficam em `offers`, em `data/contracts.json`. A arte é a barraca da mercadora do Pixel Crawler alterada (a licença permite alterar): madeira escurecida, capuz verde, troféus no lugar dos frascos e um cartaz de contrato pregado no balcão. Ela é gerada por `tools/art/generate_hunter.py`: `python tools/art/generate_hunter.py`.
+
 ## Bancada de Forja
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.

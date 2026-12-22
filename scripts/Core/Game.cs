@@ -1,6 +1,7 @@
 using System.Globalization;
 using ArpgBase.Audio;
 using ArpgBase.Combat;
+using ArpgBase.Contracts;
 using ArpgBase.Enemies;
 using ArpgBase.Interface;
 using ArpgBase.Items;
@@ -39,6 +40,7 @@ public partial class Game : Node2D
 
     private GameCatalog _catalog = null!;
     private AccountWallet _wallet = null!;
+    private ContractTracker _contracts = null!;
     private Merchant _merchant = null!;
     private bool _hasLeftTown = true;
     private GroupTravel _groupTravel = null!;
@@ -74,6 +76,8 @@ public partial class Game : Node2D
         _player.Character.DropRequested += DropFromInventory;
         _merchant = new Merchant(
             _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
+        _contracts = new ContractTracker(_catalog, _player.Character, _wallet);
+        _contracts.RefreshWeek();
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
         _hud.ItemForged += CelebrateForge;
         _hud.DestinationSelected += zone => TravelOnOwn(zone, true);
@@ -98,6 +102,7 @@ public partial class Game : Node2D
         _navigator.ZoneEntered += HandleZoneEntered;
         new AudioCues(soundBoard, CreateMusicPlayer()).Connect(_player, _lootSpawner, _navigator);
         InitializeRifts();
+        ConnectContracts();
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
     }
 
@@ -130,6 +135,29 @@ public partial class Game : Node2D
             _random);
         _riftBosses.Initialize();
         _hud.RiftBossRequested += _riftBosses.Begin;
+    }
+
+    private void ConnectContracts()
+    {
+        _contracts.ContractCompleted += AnnounceContract;
+        _rifts.RiftCompleted += _contracts.RecordRiftCompleted;
+        _riftBosses.BossDefeated += (boss, fightSeconds) => _contracts.RecordRiftBoss(boss.Id, fightSeconds);
+        _mapMechanics.MechanicCompleted += RecordMechanic;
+    }
+
+    private void AnnounceContract(WeeklyContract contract)
+    {
+        _hud.Announce($"Contrato cumprido!\n{contract.Description}\n+{contract.Marks} Marcas do Caçador", RewardColor);
+        _autosave.SavePendingChanges();
+    }
+
+    private void RecordMechanic(MapMechanicSite site)
+    {
+        _contracts.RecordMechanic();
+        if (site is GuardedChest)
+        {
+            _contracts.RecordStrongbox(site.RarityId);
+        }
     }
 
     private SoundBoard CreateSoundBoard()
@@ -166,7 +194,9 @@ public partial class Game : Node2D
             _merchant,
             _room,
             _riftPlanner,
-            _autosave.SavePendingChanges);
+            _autosave.SavePendingChanges,
+            _contracts,
+            new HunterShop(_catalog, _player.Character, _wallet, lootGenerator));
     }
 
     private AccountCurrencyStash CreateCurrencyStash()
@@ -362,6 +392,8 @@ public partial class Game : Node2D
         town.Stash.PlayerLeft += _hud.CloseCounters;
         town.MerchantStand!.Interacted += _hud.OpenMerchant;
         town.MerchantStand.PlayerLeft += _hud.CloseCounters;
+        town.HunterStand!.Interacted += _hud.OpenHunter;
+        town.HunterStand.PlayerLeft += _hud.CloseCounters;
         _rifts.PlaceEntrance(town);
         if (_navigator.SuspendedDefinition is not { } suspendedDefinition)
         {
@@ -489,12 +521,18 @@ public partial class Game : Node2D
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
     {
         _rifts.HandleEnemyDeath(enemy);
+        if (enemy.IsElite)
+        {
+            _contracts.RecordElite();
+        }
+
         if (enemy is not Boss boss)
         {
             return;
         }
 
         var zone = _navigator.CurrentZone;
+        RecordLairForContracts(zone.Definition);
         _hazards.Clear();
         _lootSpawner.DropBossReward(boss, _rifts.FindUniqueChanceBonus(zone.Definition));
         var progress = _rifts.Complete(boss) ?? _riftBosses.Complete(boss) ?? CompleteLair(zone.Definition);
@@ -505,6 +543,16 @@ public partial class Game : Node2D
             _horde.ClearMinions();
             OpenExit(zone);
         }).CallDeferred();
+    }
+
+    private void RecordLairForContracts(ZoneDefinition zone)
+    {
+        if (zone.Kind != ZoneKind.Boss || RiftZones.IsBossArena(zone) || RiftZones.IsRift(zone))
+        {
+            return;
+        }
+
+        _contracts.RecordLair(zone.Act, _navigator.CurrentVisit.Difficulty.Id);
     }
 
     private string CompleteLair(ZoneDefinition lair)
