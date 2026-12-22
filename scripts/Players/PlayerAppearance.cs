@@ -14,6 +14,10 @@ public sealed class PlayerAppearance
     private const float LeapHeight = 46f;
     private const float BobSpeed = 14f;
     private const float WalkingSpeedSquared = 400f;
+    private const float VerticalDominance = 1.15f;
+    private const int IdleRow = 0;
+    private const int WalkRow = 1;
+    private const int BackRowOffset = 2;
 
     private readonly Sprite2D _body;
     private readonly Sprite2D _weapon;
@@ -56,7 +60,8 @@ public sealed class PlayerAppearance
     public void Advance(Vector2 velocity, Vector2 aimDirection, Color tint, float elapsedSeconds)
     {
         _recoil = Mathf.MoveToward(_recoil, 0f, elapsedSeconds * (_isSwinging ? SwingRecovery : RecoilRecovery));
-        AdvanceBody(velocity.LengthSquared() > WalkingSpeedSquared, elapsedSeconds);
+        var isWalking = velocity.LengthSquared() > WalkingSpeedSquared;
+        AdvanceBody(isWalking, IsFacingAway(isWalking ? velocity : aimDirection), elapsedSeconds);
         _body.FlipH = aimDirection.X < 0f;
         _body.Modulate = new Color(tint * _skin.Brightness, tint.A);
         if (_isSwinging)
@@ -76,7 +81,17 @@ public sealed class PlayerAppearance
         return _recoil <= 0f ? -0.5f * side : (0.5f - _recoil) * SwingRadians * side;
     }
 
-    private void AdvanceBody(bool isWalking, float elapsedSeconds)
+    private bool IsFacingAway(Vector2 direction)
+    {
+        if (!_skin.HasBackView || direction.Y >= 0f)
+        {
+            return false;
+        }
+
+        return Mathf.Abs(direction.Y) >= Mathf.Abs(direction.X) * VerticalDominance;
+    }
+
+    private void AdvanceBody(bool isWalking, bool isFacingAway, float elapsedSeconds)
     {
         _animationSeconds = isWalking == _isWalking ? _animationSeconds + elapsedSeconds : 0f;
         _isWalking = isWalking;
@@ -90,7 +105,8 @@ public sealed class PlayerAppearance
         var frameCount = isWalking ? _skin.WalkFrameCount : _skin.IdleFrameCount;
         var framesPerSecond = isWalking ? _skin.WalkFramesPerSecond : _skin.IdleFramesPerSecond;
         var frameIndex = (int)(_animationSeconds * framesPerSecond) % frameCount;
-        _body.FrameCoords = new Vector2I(frameIndex, isWalking ? 1 : 0);
+        var row = (isWalking ? WalkRow : IdleRow) + (isFacingAway ? BackRowOffset : 0);
+        _body.FrameCoords = new Vector2I(frameIndex, row);
     }
 
     private void WearSkin(SkinDefinition skin)
@@ -99,7 +115,7 @@ public sealed class PlayerAppearance
         _body.Frame = 0;
         _body.Texture = GD.Load<Texture2D>(skin.BodyTexturePath);
         _body.Hframes = Math.Max(skin.IdleFrameCount, skin.WalkFrameCount);
-        _body.Vframes = skin.IsAnimated ? 2 : 1;
+        _body.Vframes = skin.SheetRowCount;
         _body.Scale = Vector2.One * skin.BodyScale;
         _body.Position = Vector2.Up * skin.BodyHeight;
         _weapon.Modulate = new Color(Colors.White * skin.Brightness, 1f);

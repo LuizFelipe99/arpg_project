@@ -110,7 +110,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/undead/drowned_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -131,6 +131,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -202,7 +212,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/undead/bog_spitter_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -223,6 +233,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -248,7 +268,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/beasts/frost_wolf_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 24,
       "idle": {
         "row": 0,
@@ -269,6 +289,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -296,7 +326,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/undead/ice_wraith_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -317,6 +347,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -342,7 +382,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/beasts/ice_golem_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 5,
       "bodyHeight": 34,
       "idle": {
         "row": 0,
@@ -363,6 +403,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -468,7 +518,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/undead/ember_crawler_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -489,6 +539,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -514,7 +574,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/beasts/cinder_hound_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 24,
       "idle": {
         "row": 0,
@@ -535,6 +595,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -562,7 +632,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/undead/ash_wraith_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -583,6 +653,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -609,7 +689,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/beasts/magma_golem_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 5,
       "bodyHeight": 34,
       "idle": {
         "row": 0,
@@ -630,6 +710,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -806,7 +896,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/orcs/raider_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 28,
       "idle": {
         "row": 0,
@@ -827,6 +917,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -851,7 +951,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/orcs/stalker_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 28,
       "idle": {
         "row": 0,
@@ -872,6 +972,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 15
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 15
       }
     },
     "resistances": {
@@ -896,7 +1006,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/skeletons/grunt_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -917,6 +1027,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -941,7 +1061,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/skeletons/rogue_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -962,6 +1082,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -986,7 +1116,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/skeletons/warrior_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 26,
       "idle": {
         "row": 0,
@@ -1007,6 +1137,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -1031,7 +1171,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/ember_orcs/shaman_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 28,
       "idle": {
         "row": 0,
@@ -1052,6 +1192,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -1076,7 +1226,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/ember_orcs/cutthroat_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 28,
       "idle": {
         "row": 0,
@@ -1097,6 +1247,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {
@@ -1121,7 +1281,7 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/ember_orcs/brute_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
       "bodyHeight": 28,
       "idle": {
         "row": 0,
@@ -1142,6 +1302,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {

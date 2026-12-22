@@ -359,7 +359,7 @@ public partial class Enemy : CharacterBody2D
         _body.Position = _bodyRestPosition + Vector2.Up * (Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight + AirHeight);
         _body.Modulate = _flashTimeLeft > 0f ? GetHitTint() : _baseTint * GetStatusTint();
         _body.FlipH = facesLeft;
-        _animator?.UpdateMovement(Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
+        _animator?.UpdateMovement(Velocity, Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }
 
     private Color GetStatusTint()
