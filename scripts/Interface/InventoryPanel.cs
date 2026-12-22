@@ -274,8 +274,7 @@ public partial class InventoryPanel : PanelContainer
 
     private void UseHeldCurrency(ItemSlotButton sourceButton, ItemInstance item, CurrencyDisplay currency)
     {
-        var rejection = _character.IsLocked(item) ? LockedHint : _currencyUseChecker.FindRejection(currency.Id, item);
-        if (rejection is not null)
+        if (FindHeldCurrencyRejection(currency, item) is { } rejection)
         {
             sourceButton.Shake();
             ShowHint(rejection, WarningColor);
@@ -299,8 +298,18 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
-        var rejection = _character.IsLocked(item) ? LockedHint : _currencyUseChecker.FindRejection(currency.Id, item);
-        ShowHint(rejection ?? $"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.", rejection is null ? HintColor : WarningColor);
+        if (FindHeldCurrencyRejection(currency, item) is { } rejection)
+        {
+            ShowHint(rejection, WarningColor);
+            return;
+        }
+
+        ShowHint($"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.", HintColor);
+    }
+
+    private string? FindHeldCurrencyRejection(CurrencyDisplay currency, ItemInstance item)
+    {
+        return _character.IsLocked(item) ? LockedHint : _currencyUseChecker.FindRejection(currency.Id, item);
     }
 
     private static string DescribeHeldCurrency(CurrencyDisplay currency)
@@ -474,7 +483,10 @@ public partial class InventoryPanel : PanelContainer
         RefreshCapacity();
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         _potionSlotBar.Display();
-        ShowHint(_heldCurrency.Currency is { } heldCurrency ? DescribeHeldCurrency(heldCurrency) : DescribeShortcuts(receiver), HintColor);
+        var hint = _heldCurrency.Currency is { } heldCurrency
+            ? DescribeHeldCurrency(heldCurrency)
+            : DescribeShortcuts(receiver);
+        ShowHint(hint, HintColor);
         RefreshStats();
         _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
     }
@@ -483,7 +495,7 @@ public partial class InventoryPanel : PanelContainer
     {
         if (_heldCurrency.Currency is { } heldCurrency)
         {
-            return item is not null && !_character.IsLocked(item) && _currencyUseChecker.FindRejection(heldCurrency.Id, item) is null
+            return item is not null && FindHeldCurrencyRejection(heldCurrency, item) is null
                 ? ItemSearchState.Match
                 : ItemSearchState.Miss;
         }
