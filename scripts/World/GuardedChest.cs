@@ -27,6 +27,8 @@ public partial class GuardedChest : MapMechanicSite
 
     private GuardedChestRules _rules = null!;
     private StrongboxTier _tier = null!;
+
+    public override string? RarityId => _tier.RarityId;
     private Func<int, IReadOnlyList<Enemy>> _summonWave = null!;
     private Action<Vector2> _grantReward = null!;
     private Sprite2D _body = null!;
@@ -44,7 +46,6 @@ public partial class GuardedChest : MapMechanicSite
     public int NetworkId { get; set; }
     public GuardedChestState State { get; private set; }
     public GuardedChestProgress Progress => new(State, _calledWaves);
-    public string TierRarityId => _tier.RarityId;
 
     public void Prepare(
         GuardedChestRules rules,
@@ -89,6 +90,7 @@ public partial class GuardedChest : MapMechanicSite
         if (hasJustOpened)
         {
             Explode();
+            ReportCompletion();
             return;
         }
 
@@ -255,6 +257,7 @@ public partial class GuardedChest : MapMechanicSite
         Explode();
         _grantReward(GlobalPosition);
         ProgressChanged?.Invoke(this);
+        ReportCompletion();
     }
 
     private void Explode()

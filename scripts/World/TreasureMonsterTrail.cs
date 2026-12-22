@@ -38,6 +38,7 @@ public partial class TreasureMonsterTrail : MapMechanicSite
         {
             Finish("Tesouro conquistado");
             _grantReward(GlobalPosition);
+            ReportCompletion();
             return;
         }
 

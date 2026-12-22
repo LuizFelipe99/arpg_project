@@ -18,6 +18,7 @@ public sealed class MapMechanicDirector(
 {
     public event Action<GuardedChest>? StrongboxPlaced;
     public event Action<Vector2, TreasureDrop>? TreasureGranted;
+    public event Action<MapMechanicSite>? MechanicCompleted;
 
     public void Populate(Zone zone, WorldProgress progress, DifficultyDefinition difficulty)
     {
@@ -57,21 +58,21 @@ public sealed class MapMechanicDirector(
         }
 
         var boost = findBoost(mechanic.Id);
-        switch (mechanic.Kind)
+        MapMechanicSite? site = mechanic.Kind switch
         {
-            case MapMechanicKind.GuardedChest:
-                zone.PlaceMechanic(CreateGuardedChest(zone, mechanic, difficulty, cell, boost), cell);
-                return;
-            case MapMechanicKind.Altar:
-                zone.PlaceMechanic(CreateAltar(mechanic, boost), cell);
-                return;
-            case MapMechanicKind.MiniBoss:
-                zone.PlaceMechanic(CreateMiniBossLair(zone, mechanic, difficulty, cell, boost), cell);
-                return;
-            case MapMechanicKind.TreasureMonster:
-                zone.PlaceMechanic(CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell, boost), cell);
-                return;
+            MapMechanicKind.GuardedChest => CreateGuardedChest(zone, mechanic, difficulty, cell, boost),
+            MapMechanicKind.Altar => CreateAltar(mechanic, boost),
+            MapMechanicKind.MiniBoss => CreateMiniBossLair(zone, mechanic, difficulty, cell, boost),
+            MapMechanicKind.TreasureMonster => CreateTreasureMonsterTrail(zone, mechanic, difficulty, cell, boost),
+            _ => null
+        };
+        if (site is null)
+        {
+            return;
         }
+
+        site.Completed += completedSite => MechanicCompleted?.Invoke(completedSite);
+        zone.PlaceMechanic(site, cell);
     }
 
     private Vector2I? FindSiteCell(Zone zone)

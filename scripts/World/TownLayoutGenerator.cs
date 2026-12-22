@@ -58,6 +58,7 @@ public static class TownLayoutGenerator
         layout.WorkbenchCell = center + Vector2I.Up * 4;
         layout.StashCell = center + new Vector2I(4, -4);
         layout.MerchantCell = center + new Vector2I(-4, -4);
+        layout.HunterCell = center + new Vector2I(5, 4);
         layout.WaypointCell = center + Vector2I.Right * 4;
         layout.RiftCell = center + new Vector2I(0, -7);
         layout.TrainingCell = center + new Vector2I(-5, 5);

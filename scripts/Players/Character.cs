@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Contracts;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Paragon;
@@ -58,6 +59,8 @@ public sealed class Character
         Gems.Changed += NotifyChange;
         BossFragments = new CurrencyPouch(save.BossFragments ?? [], FindFragmentLimit);
         BossFragments.Changed += NotifyChange;
+        Contracts = new ContractProgress(save.Contracts);
+        Contracts.Changed += NotifyChange;
         TormentKeys = new CurrencyPouch(save.TormentKeys ?? [], FindTormentKeyLimit);
         TormentKeys.Changed += NotifyChange;
         _foundUniqueIds = [.. (save.FoundUniqueIds ?? []).Where(uniqueId => catalog.FindItem(uniqueId)?.IsUnique == true)];
@@ -93,6 +96,7 @@ public sealed class Character
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
+    public ContractProgress Contracts { get; }
     public CurrencyPouch TormentKeys { get; }
     public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
@@ -141,6 +145,7 @@ public sealed class Character
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,
             DefeatedRiftBossIds = [.. World.DefeatedRiftBossIds],
+            Contracts = Contracts.ToSave(),
             TormentVictoryIds = [.. World.TormentVictoryIds],
             TormentKeys = new Dictionary<string, int>(TormentKeys.Counts),
             Potions = new Dictionary<PotionType, int>(_potions),

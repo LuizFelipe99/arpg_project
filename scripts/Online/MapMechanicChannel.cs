@@ -22,6 +22,8 @@ public partial class MapMechanicChannel : Node
     private int _expeditionId;
     private int _lastNetworkId;
 
+    public event Action<MapMechanicSite>? MirroredMechanicCompleted;
+
     private int SenderId => Multiplayer.GetRemoteSenderId();
     private bool IsVisitingGroupMap => _room.IsGuest && _role == HordeRole.Shared;
 
@@ -176,6 +178,7 @@ public partial class MapMechanicChannel : Node
         chest.PrepareMirror(rules, tier, _catalog.GetRarity(rarityId), Color.FromHtml(mechanic.ColorHex));
         chest.Restore(progress);
         chest.OpeningRequested += RequestOpening;
+        chest.Completed += site => MirroredMechanicCompleted?.Invoke(site);
         zone.PlaceMechanic(chest, cell);
         _mirroredChests[networkId] = chest;
     }
@@ -211,7 +214,7 @@ public partial class MapMechanicChannel : Node
             MethodName.ReceiveChest,
             expeditionId,
             chest.NetworkId,
-            chest.TierRarityId,
+            chest.RarityId ?? string.Empty,
             ZoneLayout.ToCell(chest.Position),
             (int)chest.Progress.State,
             chest.Progress.CalledWaves);
