@@ -18,12 +18,13 @@ public partial class InventoryPanel : PanelContainer
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
     private const float AlmostFullRatio = 0.9f;
     private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
-    private const string CurrencyIdleHint = "Botão direito: pegar e usar direto num item da mochila.";
-    private const string EquippedItemRefusal = "Tire o item para usar nele: a bancada só mexe em itens da mochila.";
+    private const string CurrencyIdleHint = "Botão direito: pegar e usar na hora num item da mochila.";
+    private const string EquippedItemRefusal = "Tire o item para usar nele: só funciona em itens da mochila.";
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
+    private static readonly Color SuccessColor = new(0.5f, 0.88f, 0.54f);
     private static readonly Color CapacityColor = new(0.94f, 0.81f, 0.53f);
 
     private static readonly Vector2[] WeaponSetTabPositions = [new(24f, 36f), new(312f, 36f)];
@@ -68,10 +69,9 @@ public partial class InventoryPanel : PanelContainer
     private DamageEstimator _damageEstimator = null!;
     private ItemSearchQuery _searchQuery = null!;
     private ItemSearch _itemSearch = null!;
-    private CurrencyUseChecker _currencyUseChecker = null!;
+    private CurrencyApplier _currencyApplier = null!;
     private readonly HeldCurrency _heldCurrency = new();
-
-    public event Action<string, ItemInstance>? CurrencyUseRequested;
+    private readonly AffixChoiceMenu _affixChoiceMenu = new();
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
 
@@ -85,9 +85,10 @@ public partial class InventoryPanel : PanelContainer
         IReadOnlyList<IItemReceiver> itemReceivers,
         ItemSearchQuery searchQuery,
         ItemTooltip tooltip,
-        CurrencyUseChecker currencyUseChecker)
+        CurrencyApplier currencyApplier)
     {
-        _currencyUseChecker = currencyUseChecker;
+        _currencyApplier = currencyApplier;
+        AddChild(_affixChoiceMenu);
         _searchQuery = searchQuery;
         _itemSearch = new ItemSearch(catalog);
         _hintLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
@@ -281,8 +282,50 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
-        _heldCurrency.Release();
-        CurrencyUseRequested?.Invoke(currency.Id, item);
+        var isKeepingCurrency = Input.IsKeyPressed(Key.Shift);
+        var choosableAffixes = _currencyApplier.ListChoosableAffixes(item, currency.Id);
+        if (choosableAffixes.Count == 0)
+        {
+            ApplyHeldCurrency(sourceButton, item, currency, null, isKeepingCurrency);
+            return;
+        }
+
+        ShowHint($"Escolha o bônus para {currency.Name}.", HintColor);
+        _affixChoiceMenu.Offer(
+            sourceButton,
+            choosableAffixes,
+            chosenStat => ApplyHeldCurrency(sourceButton, item, currency, chosenStat, isKeepingCurrency));
+    }
+
+    private void ApplyHeldCurrency(
+        ItemSlotButton sourceButton,
+        ItemInstance item,
+        CurrencyDisplay currency,
+        StatType? chosenStat,
+        bool isKeepingCurrency)
+    {
+        var goldCost = _currencyApplier.CalculateCost(item, currency.Id);
+        var result = _currencyApplier.Use(item, currency.Id, chosenStat);
+        if (result.ModifiedItem is not { } modifiedItem)
+        {
+            sourceButton.Shake();
+            ShowHint(result.FailureReason, WarningColor);
+            return;
+        }
+
+        if (!isKeepingCurrency || _character.FindCurrencyPouch(currency.Id).Count(currency.Id) == 0)
+        {
+            _heldCurrency.Release();
+        }
+
+        sourceButton.Glow(Color.FromHtml(_catalog.GetRarity(modifiedItem.RarityId).ColorHex));
+        ShowHint(DescribeCurrencyUse(currency, modifiedItem, goldCost), SuccessColor);
+    }
+
+    private string DescribeCurrencyUse(CurrencyDisplay currency, ItemInstance modifiedItem, long goldCost)
+    {
+        var costText = goldCost > 0L ? $" (-{goldCost:N0} ouro)" : string.Empty;
+        return $"{currency.Name} em {_catalog.GetItem(modifiedItem.DefinitionId).Name}: pronto{costText}.";
     }
 
     private void ShowHeldCurrencyVerdict(ItemSlotButton hoveredButton)
@@ -304,17 +347,21 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
-        ShowHint($"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.", HintColor);
+        var goldCost = _currencyApplier.CalculateCost(item, currency.Id);
+        var costText = goldCost > 0L ? $" Custa {goldCost:N0} ouro." : string.Empty;
+        ShowHint(
+            $"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.{costText}\nNão dá para desfazer.",
+            HintColor);
     }
 
     private string? FindHeldCurrencyRejection(CurrencyDisplay currency, ItemInstance item)
     {
-        return _character.IsLocked(item) ? LockedHint : _currencyUseChecker.FindRejection(currency.Id, item);
+        return _character.IsLocked(item) ? LockedHint : _currencyApplier.FindRejection(item, currency.Id);
     }
 
     private static string DescribeHeldCurrency(CurrencyDisplay currency)
     {
-        return $"Na mão: {currency.Name}. Clique num item da mochila para usar.\nBotão direito ou Esc: soltar.";
+        return $"Na mão: {currency.Name}. Clique num item da mochila para usar.\nShift + clique: usar e continuar na mão   •   Botão direito ou Esc: soltar.";
     }
 
     private void Activate(ItemSlotButton sourceButton, ItemInstance item)
@@ -441,6 +488,7 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
+        _affixChoiceMenu.Hide();
         _heldCurrency.Release();
         _flightLayer.LandAll();
         _attackReadout.ForgetShownValues();

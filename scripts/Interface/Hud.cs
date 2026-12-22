@@ -48,7 +48,7 @@ public partial class Hud : CanvasLayer
     private GemPanel _gemPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private ContractTrackerView _contractTrackerView = null!;
-    private CurrencyUseChecker _currencyUseChecker = null!;
+    private CurrencyApplier _currencyApplier = null!;
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
     private RiftLeavePrompt _riftLeavePrompt = null!;
@@ -70,6 +70,8 @@ public partial class Hud : CanvasLayer
         _playerFrame.Initialize(player, catalog.PlayerFrame);
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
+        _currencyApplier = new CurrencyApplier(
+            player.Character, catalog, services.EssenceCrafter, services.Wallet, services.SaveCharacter);
         InitializeWorkbench(player.Character, catalog, services);
         var searchQuery = new ItemSearchQuery();
         _stashPanel.Initialize(
@@ -87,8 +89,7 @@ public partial class Hud : CanvasLayer
             [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _roomPanel],
             searchQuery,
             _itemTooltip,
-            _currencyUseChecker = new CurrencyUseChecker(catalog, services.EssenceCrafter));
-        _inventoryPanel.CurrencyUseRequested += OpenCurrencyUse;
+            _currencyApplier);
         _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
@@ -283,13 +284,19 @@ public partial class Hud : CanvasLayer
             catalog,
             services.EssenceCrafter,
             services.Wallet,
-            services.SaveCharacter,
+            _currencyApplier,
             _itemTooltip,
             CreateWorkbenchTabs(1));
         _essencePanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
         _gemPanel = CreateGemPanel();
         _gemPanel.Initialize(
-            character, catalog, services.Wallet, services.SaveCharacter, _itemTooltip, CreateWorkbenchTabs(2));
+            character,
+            catalog,
+            services.Wallet,
+            services.SaveCharacter,
+            _currencyApplier,
+            _itemTooltip,
+            CreateWorkbenchTabs(2));
         _gemPanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
         _forgePanel.VisibilityChanged += UpdateItemComparison;
         _essencePanel.VisibilityChanged += UpdateItemComparison;
@@ -464,20 +471,6 @@ public partial class Hud : CanvasLayer
     {
         wideWindow.VisibilityChanged += () => _inventoryPanel.Visible &= !wideWindow.Visible;
         _inventoryPanel.VisibilityChanged += () => wideWindow.Visible &= !_inventoryPanel.Visible;
-    }
-
-    private void OpenCurrencyUse(string currencyId, ItemInstance item)
-    {
-        CloseCounters();
-        if (_currencyUseChecker.IsEssence(currencyId))
-        {
-            OpenCounter(_essencePanel);
-            _essencePanel.Prepare(item, currencyId);
-            return;
-        }
-
-        OpenCounter(_gemPanel);
-        _gemPanel.Prepare(item, currencyId);
     }
 
     private void OpenCounter(Control counter)

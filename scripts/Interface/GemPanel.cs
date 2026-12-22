@@ -29,6 +29,7 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
     private GameCatalog _catalog = null!;
     private AccountWallet _wallet = null!;
     private Action _saveCharacter = null!;
+    private CurrencyApplier _currencyApplier = null!;
     private GemSocketer _socketer = null!;
     private ItemInstance? _selectedItem;
     private GemDefinition? _selectedGem;
@@ -45,6 +46,7 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         GameCatalog catalog,
         AccountWallet wallet,
         Action saveCharacter,
+        CurrencyApplier currencyApplier,
         ItemTooltip tooltip,
         PanelTabs tabs)
     {
@@ -52,6 +54,7 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         _catalog = catalog;
         _wallet = wallet;
         _saveCharacter = saveCharacter;
+        _currencyApplier = currencyApplier;
         _socketer = new GemSocketer(catalog);
         _selectedSlot.Initialize(SelectedSlotSize);
         _selectedSlot.PrimaryClicked += Receive;
@@ -70,15 +73,6 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         _statusLabel.Text = string.Empty;
         Refresh();
         ReservationsChanged?.Invoke();
-    }
-
-    public void Prepare(ItemInstance item, string currencyId)
-    {
-        _selectedItem = item;
-        _statusLabel.Text = string.Empty;
-        Refresh();
-        ReservationsChanged?.Invoke();
-        ReceiveCurrency(currencyId, false);
     }
 
     public void ReceiveCurrency(string currencyId, bool isMovingAll)
@@ -184,14 +178,13 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
             return;
         }
 
-        if (_socketer.Socket(originalItem, gem) is not { } socketedItem
-            || !_character.TrySocketGem(originalItem, socketedItem, gem.Id))
+        var result = _currencyApplier.Use(originalItem, gem.Id);
+        if (result.ModifiedItem is not { } socketedItem)
         {
-            _statusLabel.Text = "Não foi possível engastar. Nada mudou.";
+            _statusLabel.Text = result.FailureReason;
             return;
         }
 
-        _saveCharacter();
         _selectedItem = socketedItem;
         _statusLabel.Text = $"{gem.Name} engastado em {_catalog.GetItem(socketedItem.DefinitionId).Name}.";
         ReservationsChanged?.Invoke();
