@@ -4,6 +4,8 @@ namespace ArpgBase.Enemies;
 
 public sealed class EnemyAnimator
 {
+    private const float VerticalDominance = 1.15f;
+
     private Sprite2D _body = null!;
     private EnemyAnimation _animation = null!;
     private AnimationTrack _track = null!;
@@ -24,7 +26,7 @@ public sealed class EnemyAnimator
         ShowFrame();
     }
 
-    public void UpdateMovement(bool isMoving, float speedMultiplier)
+    public void UpdateMovement(Vector2 velocity, bool isMoving, float speedMultiplier)
     {
         _speedMultiplier = speedMultiplier;
         if (IsAttacking)
@@ -32,8 +34,38 @@ public sealed class EnemyAnimator
             return;
         }
 
-        Play(isMoving ? _animation.Run : _animation.Idle);
+        if (!isMoving)
+        {
+            Play(_animation.Idle);
+            return;
+        }
+
+        PlayRun(FindRunTrack(velocity));
     }
+
+    private AnimationTrack FindRunTrack(Vector2 velocity)
+    {
+        if (Mathf.Abs(velocity.Y) < Mathf.Abs(velocity.X) * VerticalDominance)
+        {
+            return _animation.Run;
+        }
+
+        return (velocity.Y > 0f ? _animation.RunDown : _animation.RunUp) ?? _animation.Run;
+    }
+
+    private void PlayRun(AnimationTrack track)
+    {
+        if (_track == track)
+        {
+            return;
+        }
+
+        var isSwitchingRunDirection = IsRunning;
+        _track = track;
+        _elapsedFrames = isSwitchingRunDirection ? _elapsedFrames : 0f;
+    }
+
+    private bool IsRunning => _track == _animation.Run || _track == _animation.RunDown || _track == _animation.RunUp;
 
     public void PlayAttack()
     {

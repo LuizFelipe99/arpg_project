@@ -63,7 +63,8 @@
     "isSmooth": true,
     "skillFolder": null,
     "elementColors": {},
-    "classId": "viking"
+    "classId": "viking",
+    "hasBackView": true
   },
   {
     "id": "viking_frost",

@@ -806,7 +806,8 @@
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/orcs/raider_elite.png",
       "columnCount": 6,
-      "rowCount": 4,
+      "rowCount": 6,
+      "eliteRowCount": 4,
       "bodyHeight": 28,
       "idle": {
         "row": 0,
@@ -827,6 +828,16 @@
         "row": 3,
         "frameCount": 6,
         "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
       }
     },
     "resistances": {

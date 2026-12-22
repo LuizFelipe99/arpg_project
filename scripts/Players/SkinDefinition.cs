@@ -21,9 +21,12 @@ public sealed record SkinDefinition(
     bool IsSmooth,
     string? SkillFolder,
     IReadOnlyDictionary<Element, ElementColors> ElementColors,
-    string ClassId)
+    string ClassId,
+    bool HasBackView = false)
 {
     public bool IsAnimated => WalkFrameCount > 1;
+
+    public int SheetRowCount => HasBackView ? 4 : IsAnimated ? 2 : 1;
 
     public string FindSkillIcon(string iconPath, Element element)
     {

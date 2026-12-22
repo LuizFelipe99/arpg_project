@@ -10,4 +10,13 @@ public sealed record EnemyAnimation(
     AnimationTrack Run,
     AnimationTrack Attack,
     AnimationTrack Death,
-    string? EliteTexturePath = null);
+    string? EliteTexturePath = null,
+    AnimationTrack? RunDown = null,
+    AnimationTrack? RunUp = null,
+    int? EliteRowCount = null)
+{
+    public EnemyAnimation ForTexture(bool isEliteTexture)
+    {
+        return isEliteTexture ? this with { RowCount = EliteRowCount ?? RowCount, RunDown = null, RunUp = null } : this;
+    }
+}

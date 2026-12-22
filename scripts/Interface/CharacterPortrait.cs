@@ -9,7 +9,7 @@ public partial class CharacterPortrait : TextureRect
     {
         var sheet = GD.Load<Texture2D>(skin.BodyTexturePath);
         var frameSize = skin.IsAnimated
-            ? new Vector2(sheet.GetWidth() / (float)skin.IdleFrameCount, sheet.GetHeight() / 2f)
+            ? new Vector2(sheet.GetWidth() / (float)skin.IdleFrameCount, sheet.GetHeight() / (float)skin.SheetRowCount)
             : sheet.GetSize();
         Texture = new AtlasTexture { Atlas = sheet, Region = new Rect2(Vector2.Zero, frameSize) };
         TextureFilter = skin.IsSmooth ? TextureFilterEnum.LinearWithMipmaps : TextureFilterEnum.Nearest;
