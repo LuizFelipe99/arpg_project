@@ -164,7 +164,7 @@ Elites (os monstros maiores, com o anel dourado) andam 25% mais rápido que o mo
 
 ## Paragon
 
-O nível 100 continua sendo o máximo para atributos e pontos de magia. Depois dele, toda a experiência vai para o **Paragon**, com níveis próprios: cada nível de Paragon dá 1 ponto (até o Paragon 100). A experiência do primeiro nível é parecida com a do nível 99 para o 100 e cresce 5% a cada nível. A subida de Paragon toca o som e enche vida e mana, como um nível normal. A experiência que sobra ao chegar no 100 já entra no Paragon.
+O nível 100 continua sendo o máximo para atributos e pontos de magia. As janelas mostram os pontos livres e o total ganho (no máximo 200 de magia, 100 de aprimoramento e 400 de atributo). Um save acima do nível 100 abre no 100; se ele tinha gasto mais pontos do que o nível permite, os pontos voltam para distribuir. Depois dele, toda a experiência vai para o **Paragon**, com níveis próprios: cada nível de Paragon dá 1 ponto (até o Paragon 100). A experiência do primeiro nível é parecida com a do nível 99 para o 100 e cresce 5% a cada nível. A subida de Paragon toca o som e enche vida e mana, como um nível normal. A experiência que sobra ao chegar no 100 já entra no Paragon.
 
 Os pontos vão na segunda aba da janela do personagem (C ou K), **Paragon**, numa árvore chamada **Constelação**, inspirada no Atlas do Path of Exile 1. Ela fortalece as mecânicas de mapa: o centro, **Despertar**, dá 2% de chance de cada mecânica liberada aparecer a mais, e dele saem quatro ramos, um por mecânica, cada um com 5 nós:
 

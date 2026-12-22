@@ -27,6 +27,11 @@ public sealed class AugmentBook
         {
             _ranks[augment.Id] = Math.Clamp(savedRanks[augment.Id], 0, GetTier(augment).GetRankLimit(level));
         }
+
+        if (_ranks.Values.Sum() > PointsPerLevel * level)
+        {
+            _ranks.Clear();
+        }
     }
 
     public IReadOnlyDictionary<string, int> Ranks => _ranks;

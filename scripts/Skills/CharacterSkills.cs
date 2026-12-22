@@ -47,6 +47,8 @@ public sealed class CharacterSkills
     public SkillLoadout Loadout { get; }
     public int AvailableSkillPoints => Book.CountAvailablePoints(_readLevel());
     public int AvailableAugmentPoints => Augments.CountAvailablePoints(_readLevel());
+    public int EarnedSkillPoints => SkillBook.PointsPerLevel * _readLevel();
+    public int EarnedAugmentPoints => AugmentBook.PointsPerLevel * _readLevel();
 
     public bool CanInvestSkillPoint()
     {
