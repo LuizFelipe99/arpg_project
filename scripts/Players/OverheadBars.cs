@@ -17,13 +17,13 @@ public partial class OverheadBars : Node2D
     private static readonly Color HealthColor = new("d9413a");
     private static readonly Color ManaColor = new("4b8fe0");
 
-    private PlayerVitals _vitals = null!;
-    private Character _character = null!;
+    private Func<float> _readHealthRatio = null!;
+    private Func<float>? _readManaRatio;
 
-    public void Initialize(PlayerVitals vitals, Character character)
+    public void Initialize(Func<float> readHealthRatio, Func<float>? readManaRatio = null)
     {
-        _vitals = vitals;
-        _character = character;
+        _readHealthRatio = readHealthRatio;
+        _readManaRatio = readManaRatio;
         Position = Vector2.Up * HeightAboveFeet;
         ZIndex = 10;
         Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
@@ -31,7 +31,7 @@ public partial class OverheadBars : Node2D
 
     public override void _Process(double delta)
     {
-        Visible = GameSettings.ShowsHealthBar && _vitals.IsAlive;
+        Visible = GameSettings.ShowsHealthBar && _readHealthRatio() > 0f;
         if (Visible)
         {
             QueueRedraw();
@@ -40,17 +40,16 @@ public partial class OverheadBars : Node2D
 
     public override void _Draw()
     {
-        var stats = _character.Stats;
-        var showsMana = GameSettings.ShowsManaBar;
-        var frameHeight = HealthHeight + (showsMana ? BarGap + ManaHeight : 0f) + Border * 2f;
+        var manaRatio = GameSettings.ShowsManaBar ? _readManaRatio?.Invoke() : null;
+        var frameHeight = HealthHeight + (manaRatio is not null ? BarGap + ManaHeight : 0f) + Border * 2f;
         DrawRect(new Rect2(-BarWidth / 2f - Border, -Border, BarWidth + Border * 2f, frameHeight), FrameColor);
-        DrawFill(0f, HealthHeight, _vitals.Health / stats.MaximumHealth, HealthColor);
-        if (!showsMana)
+        DrawFill(0f, HealthHeight, _readHealthRatio(), HealthColor);
+        if (manaRatio is not { } shownManaRatio)
         {
             return;
         }
 
-        DrawFill(HealthHeight + BarGap, ManaHeight, _vitals.Mana / stats.MaximumMana, ManaColor);
+        DrawFill(HealthHeight + BarGap, ManaHeight, shownManaRatio, ManaColor);
     }
 
     private void DrawFill(float top, float height, float ratio, Color color)

@@ -20,6 +20,8 @@ public sealed class PlayerVitals
     public float Mana { get; private set; }
     public float HealingMultiplier { get; set; } = 1f;
     public bool IsAlive => Health > 0f;
+    public float HealthRatio => Health / _character.Stats.MaximumHealth;
+    public float ManaRatio => Mana / _character.Stats.MaximumMana;
     public bool IsHealthFull => Health >= _character.Stats.MaximumHealth;
     public bool IsManaFull => Mana >= _character.Stats.MaximumMana;
 

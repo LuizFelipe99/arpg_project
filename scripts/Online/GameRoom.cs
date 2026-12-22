@@ -6,7 +6,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 17;
+    private const int ProtocolVersion = 19;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -34,6 +34,7 @@ public partial class GameRoom : Node
     [Export] public BossFightChannel BossFight { get; private set; } = null!;
 
     public RiftChannel Rifts { get; private set; } = null!;
+    public MapMechanicChannel Mechanics { get; private set; } = null!;
 
     public void Initialize(Character character)
     {
@@ -41,6 +42,8 @@ public partial class GameRoom : Node
         Rifts = new RiftChannel { Name = "RiftChannel" };
         AddChild(Rifts);
         Rifts.Initialize(this);
+        Mechanics = new MapMechanicChannel { Name = "MapMechanicChannel" };
+        AddChild(Mechanics);
         Multiplayer.PeerConnected += GreetMember;
         Multiplayer.PeerDisconnected += ForgetMember;
         Multiplayer.ConnectedToServer += HandleConnection;

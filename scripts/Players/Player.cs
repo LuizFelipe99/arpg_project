@@ -372,7 +372,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private OverheadBars AddOverheadBars()
     {
         var overheadBars = new OverheadBars();
-        overheadBars.Initialize(Vitals, Character);
+        overheadBars.Initialize(() => Vitals.HealthRatio, () => Vitals.ManaRatio);
         AddChild(overheadBars);
         return overheadBars;
     }

@@ -11,6 +11,8 @@ public enum GuardedChestState
     Opened
 }
 
+public readonly record struct GuardedChestProgress(GuardedChestState State, int CalledWaves);
+
 public partial class GuardedChest : MapMechanicSite
 {
     private const float SpriteScale = 3f;
@@ -35,8 +37,15 @@ public partial class GuardedChest : MapMechanicSite
     private float _nextWaveCountdown;
     private float _shakeSecondsLeft;
     private float _bodyRestX;
+    private Func<bool> _isPaused = null!;
+    private bool _isMirror;
 
+    public event Action<GuardedChest>? ProgressChanged;
+    public event Action<GuardedChest>? OpeningRequested;
+
+    public int NetworkId { get; set; }
     public GuardedChestState State { get; private set; }
+    public GuardedChestProgress Progress => new(State, _calledWaves);
 
     public void Prepare(
         GuardedChestRules rules,
@@ -44,12 +53,75 @@ public partial class GuardedChest : MapMechanicSite
         RarityDefinition rarity,
         Color markerColor,
         Func<int, IReadOnlyList<Enemy>> summonWave,
-        Action<Vector2> grantReward)
+        Action<Vector2> grantReward,
+        Func<bool> isPaused)
+    {
+        _summonWave = summonWave;
+        _grantReward = grantReward;
+        _isPaused = isPaused;
+        Dress(rules, tier, rarity, markerColor);
+        Interacted += Open;
+    }
+
+    public void PrepareMirror(GuardedChestRules rules, StrongboxTier tier, RarityDefinition rarity, Color markerColor)
+    {
+        _isMirror = true;
+        Dress(rules, tier, rarity, markerColor);
+        Interacted += RequestOpening;
+    }
+
+    public void Restore(GuardedChestProgress progress)
+    {
+        State = progress.State;
+        _calledWaves = progress.CalledWaves;
+        ShowProgress();
+    }
+
+    public void Follow(GuardedChestProgress progress)
+    {
+        if (progress == Progress)
+        {
+            return;
+        }
+
+        var hasNewWave = progress.CalledWaves > _calledWaves;
+        var hasJustOpened = progress.State == GuardedChestState.Opened && State != GuardedChestState.Opened;
+        Restore(progress);
+        if (hasJustOpened)
+        {
+            Explode();
+            ReportCompletion();
+            return;
+        }
+
+        if (hasNewWave)
+        {
+            ReleaseWave();
+        }
+    }
+
+    public void Open()
+    {
+        if (_isMirror || State != GuardedChestState.Closed)
+        {
+            return;
+        }
+
+        State = GuardedChestState.Fighting;
+        _nextWaveCountdown = 0f;
+        ShowProgress();
+        ProgressChanged?.Invoke(this);
+    }
+
+    private void RequestOpening()
+    {
+        OpeningRequested?.Invoke(this);
+    }
+
+    private void Dress(GuardedChestRules rules, StrongboxTier tier, RarityDefinition rarity, Color markerColor)
     {
         _rules = rules;
         _tier = tier;
-        _summonWave = summonWave;
-        _grantReward = grantReward;
         _rarityColor = Color.FromHtml(rarity.ColorHex);
         var title = $"Strongbox {rarity.Name}";
         BuildSite(markerColor, $"[F] Abrir ({tier.WaveCount} ondas)");
@@ -58,14 +130,13 @@ public partial class GuardedChest : MapMechanicSite
         _bodyRestX = _body.Position.X;
         AddChild(_body);
         AddChild(CreateTitle(title, _body));
-        Interacted += Open;
     }
 
     public override void _Process(double delta)
     {
         base._Process(delta);
         Shake((float)delta);
-        if (State != GuardedChestState.Fighting)
+        if (_isMirror || State != GuardedChestState.Fighting || _isPaused())
         {
             return;
         }
@@ -129,18 +200,6 @@ public partial class GuardedChest : MapMechanicSite
         return label;
     }
 
-    private void Open()
-    {
-        if (State != GuardedChestState.Closed)
-        {
-            return;
-        }
-
-        Interacted -= Open;
-        State = GuardedChestState.Fighting;
-        _nextWaveCountdown = 0f;
-    }
-
     private void Shake(float elapsed)
     {
         if (_shakeSecondsLeft <= 0f)
@@ -167,17 +226,37 @@ public partial class GuardedChest : MapMechanicSite
         _waveEnemies.AddRange(_summonWave(_calledWaves));
         _calledWaves++;
         _nextWaveCountdown = _rules.NextWaveDelaySeconds;
-        SetPrompt($"Onda {_calledWaves} de {_tier.WaveCount}");
+        ShowProgress();
+        ProgressChanged?.Invoke(this);
+    }
+
+    private void ShowProgress()
+    {
+        if (State == GuardedChestState.Closed)
+        {
+            return;
+        }
+
+        Interacted -= Open;
+        Interacted -= RequestOpening;
+        if (State == GuardedChestState.Fighting)
+        {
+            SetPrompt($"Onda {Math.Max(1, _calledWaves)} de {_tier.WaveCount}");
+            return;
+        }
+
+        IsMarked = false;
+        _body.Texture = GD.Load<Texture2D>(_rules.BrokenTexturePath);
+        SetPrompt("Strongbox destruído");
     }
 
     private void Finish()
     {
         State = GuardedChestState.Opened;
-        IsMarked = false;
-        _body.Texture = GD.Load<Texture2D>(_rules.BrokenTexturePath);
+        ShowProgress();
         Explode();
-        SetPrompt("Strongbox destruído");
         _grantReward(GlobalPosition);
+        ProgressChanged?.Invoke(this);
         ReportCompletion();
     }
 

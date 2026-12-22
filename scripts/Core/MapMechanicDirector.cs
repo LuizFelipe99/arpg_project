@@ -16,6 +16,8 @@ public sealed class MapMechanicDirector(
     Random random,
     Func<string, MechanicBoost> findBoost)
 {
+    public event Action<GuardedChest>? StrongboxPlaced;
+    public event Action<Vector2, TreasureDrop>? TreasureGranted;
     public event Action<MapMechanicSite>? MechanicCompleted;
 
     public void Populate(Zone zone, WorldProgress progress, DifficultyDefinition difficulty)
@@ -109,8 +111,17 @@ public sealed class MapMechanicDirector(
             catalog.GetRarity(tier.RarityId),
             Color.FromHtml(mechanic.ColorHex),
             waveIndex => SummonWave(zone, difficulty, cell, rules, tier, waveIndex),
-            position => lootSpawner.DropTreasure(position, treasure));
+            position => GrantTreasure(position, treasure),
+            () => horde.IsMirroringAuthority);
+        chest.Position = ZoneLayout.ToPosition(cell);
+        StrongboxPlaced?.Invoke(chest);
         return chest;
+    }
+
+    private void GrantTreasure(Vector2 position, TreasureDrop treasure)
+    {
+        lootSpawner.DropTreasure(position, treasure);
+        TreasureGranted?.Invoke(position, treasure);
     }
 
     private Altar CreateAltar(MapMechanicDefinition mechanic, MechanicBoost boost)
@@ -145,7 +156,7 @@ public sealed class MapMechanicDirector(
             Color.FromHtml(mechanic.ColorHex),
             miniBoss,
             hazards,
-            position => lootSpawner.DropTreasure(position, treasure));
+            position => GrantTreasure(position, treasure));
         return lair;
     }
 
@@ -171,7 +182,7 @@ public sealed class MapMechanicDirector(
             rules,
             Color.FromHtml(mechanic.ColorHex),
             monster,
-            position => lootSpawner.DropTreasure(position, treasure),
+            position => GrantTreasure(position, treasure),
             horde.Dismiss);
         return trail;
     }
