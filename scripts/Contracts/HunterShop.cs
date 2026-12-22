@@ -2,6 +2,7 @@ using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.Rifts;
 
 namespace ArpgBase.Contracts;
 
@@ -15,6 +16,7 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
         {
             HunterOfferKind.Essence => $"{catalog.GetEssence(offer.EssenceId!).Name} ×{offer.Amount}",
             HunterOfferKind.Crate => "Baú do Caçador: um item de chefe do tipo escolhido",
+            HunterOfferKind.TormentKey => "Chave do Tormento do chefe escolhido",
             _ => offer.Id
         };
     }
@@ -31,18 +33,31 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
             HunterOfferKind.Essence when character.CountCurrencyRoom(offer.EssenceId!) < offer.Amount =>
                 "Não cabe na mochila.",
             HunterOfferKind.Crate when character.IsInventoryFull => "Libere um espaço na mochila.",
+            HunterOfferKind.TormentKey when !character.World.HasReachedTorment =>
+                $"As chaves só servem a partir da Fenda nível {catalog.Torment.MinimumRiftLevel}.",
             _ => null
         };
     }
 
-    public ItemInstance? Buy(HunterOffer offer, EquipmentSlot slot)
+    public ItemInstance? Buy(HunterOffer offer, HunterChoice choice)
     {
         if (FindRejection(offer) is not null || !wallet.TrySpendHunterMarks(offer.Price))
         {
             return null;
         }
 
-        return offer.Kind == HunterOfferKind.Crate ? DeliverCrate(slot) : DeliverEssence(offer);
+        return offer.Kind switch
+        {
+            HunterOfferKind.Crate => DeliverCrate(choice.Slot),
+            HunterOfferKind.TormentKey => DeliverTormentKey(choice.BossId, offer.Amount),
+            _ => DeliverEssence(offer)
+        };
+    }
+
+    private ItemInstance? DeliverTormentKey(string bossId, int amount)
+    {
+        character.TormentKeys.TryAdd(TormentRules.FindKeyId(bossId), amount);
+        return null;
     }
 
     private ItemInstance? DeliverEssence(HunterOffer offer)

@@ -114,6 +114,12 @@
       "kind": "Crate",
       "price": 8,
       "amount": 1
+    },
+    {
+      "id": "torment_key",
+      "kind": "TormentKey",
+      "price": 10,
+      "amount": 1
     }
   ]
 }

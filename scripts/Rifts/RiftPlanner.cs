@@ -53,17 +53,19 @@ public sealed class RiftPlanner(GameCatalog catalog)
 
     public RiftBossFight? PlanBossFight(RiftTicket ticket, int seed)
     {
-        if (catalog.FindRiftBossAtLevel(ticket.Level) is not { } boss || catalog.FindZone(boss.BaseLairId) is not { } lair)
+        if (FindFightBoss(ticket) is not { } boss || catalog.FindZone(boss.BaseLairId) is not { } lair)
         {
             return null;
         }
+
+        var fightLevel = FindFightLevel(ticket);
 
         var arena = lair with
         {
             Id = RiftZones.BossArenaId,
             Name = boss.ArenaName,
             Act = ticket.Act,
-            Level = CalculateMonsterLevel(ticket.Level) - BaseDifficulty.LevelBonus,
+            Level = CalculateMonsterLevel(fightLevel) - BaseDifficulty.LevelBonus,
             NextZoneId = null,
             IsInitiallyUnlocked = false,
             TileTexturePath = boss.TileTexturePath,
@@ -73,7 +75,33 @@ public sealed class RiftPlanner(GameCatalog catalog)
             EntranceTexturePath = null,
             Enemies = [new ZoneEnemy(boss.EnemyId, 1f)]
         };
-        return new RiftBossFight(ticket, seed, boss, arena, CreateDifficulty(ticket.Level, []));
+        var difficulty = CreateDifficulty(fightLevel, []);
+        return new RiftBossFight(ticket, seed, boss, arena, difficulty with { Name = DescribeFightName(ticket, difficulty) });
+    }
+
+    private static string DescribeFightName(RiftTicket ticket, DifficultyDefinition difficulty)
+    {
+        return ticket.Mode switch
+        {
+            RiftFightMode.Torment => "Tormento",
+            RiftFightMode.Final => "Coração da Fenda",
+            _ => difficulty.Name
+        };
+    }
+
+    private RiftBossDefinition? FindFightBoss(RiftTicket ticket)
+    {
+        return ticket.Mode == RiftFightMode.Final ? catalog.Torment.FinalBoss : catalog.FindRiftBossAtLevel(ticket.Level);
+    }
+
+    private int FindFightLevel(RiftTicket ticket)
+    {
+        return ticket.Mode switch
+        {
+            RiftFightMode.Torment => Math.Max(ticket.Level, catalog.Torment.FightRiftLevel),
+            RiftFightMode.Final => catalog.Torment.FinalFightRiftLevel,
+            _ => ticket.Level
+        };
     }
 
     public RiftLevelPreview Preview(int level)

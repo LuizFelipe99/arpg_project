@@ -34,6 +34,10 @@
       "quality": "Boss",
       "goldMultiplier": 6,
       "essenceRolls": 3
+    },
+    "tormentMechanic": {
+      "name": "Desabamento",
+      "description": "No Tormento, o chão desaba em faixas que atravessam a arena. Fique na faixa que ainda não foi marcada."
     }
   },
   {
@@ -71,6 +75,10 @@
       "quality": "Boss",
       "goldMultiplier": 7,
       "essenceRolls": 3
+    },
+    "tormentMechanic": {
+      "name": "Cópias que Atacam",
+      "description": "No Tormento, três ecos do Vazio cercam o herói e cada um dispara um raio que atravessa a arena. Saia das três linhas."
     }
   },
   {
@@ -108,6 +116,10 @@
       "quality": "Boss",
       "goldMultiplier": 8,
       "essenceRolls": 4
+    },
+    "tormentMechanic": {
+      "name": "Florada",
+      "description": "No Tormento, anéis de esporos estouram em volta de Morvhal, um depois do outro. Encoste nele ou fuja para longe."
     }
   },
   {
@@ -145,6 +157,10 @@
       "quality": "Boss",
       "goldMultiplier": 9,
       "essenceRolls": 4
+    },
+    "tormentMechanic": {
+      "name": "Badaladas",
+      "description": "No Tormento, as doze horas do relógio explodem uma a uma em volta da arena e o centro bate no fim. Ande atrás do ponteiro."
     }
   }
 ]

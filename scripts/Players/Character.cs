@@ -4,6 +4,7 @@ using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Paragon;
 using ArpgBase.Persistence;
+using ArpgBase.Rifts;
 using ArpgBase.Skills;
 
 namespace ArpgBase.Players;
@@ -60,6 +61,8 @@ public sealed class Character
         BossFragments.Changed += NotifyChange;
         Contracts = new ContractProgress(save.Contracts);
         Contracts.Changed += NotifyChange;
+        TormentKeys = new CurrencyPouch(save.TormentKeys ?? [], FindTormentKeyLimit);
+        TormentKeys.Changed += NotifyChange;
         _foundUniqueIds = [.. (save.FoundUniqueIds ?? []).Where(uniqueId => catalog.FindItem(uniqueId)?.IsUnique == true)];
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
         PotionBelt = new PotionBelt(
@@ -94,6 +97,7 @@ public sealed class Character
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
     public ContractProgress Contracts { get; }
+    public CurrencyPouch TormentKeys { get; }
     public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
     public ParagonProgress Paragon { get; }
@@ -142,6 +146,8 @@ public sealed class Character
             HighestRiftLevel = World.HighestRiftLevel,
             DefeatedRiftBossIds = [.. World.DefeatedRiftBossIds],
             Contracts = Contracts.ToSave(),
+            TormentVictoryIds = [.. World.TormentVictoryIds],
+            TormentKeys = new Dictionary<string, int>(TormentKeys.Counts),
             Potions = new Dictionary<PotionType, int>(_potions),
             Inventory = [.. _inventory],
             Equipment = new Dictionary<EquipmentSlot, ItemInstance>(_equipment),
@@ -271,6 +277,11 @@ public sealed class Character
         {
             _foundUniqueIds.Add(item.DefinitionId);
         }
+    }
+
+    private int? FindTormentKeyLimit(string keyId)
+    {
+        return _catalog.RiftBosses.Any(boss => TormentRules.FindKeyId(boss.Id) == keyId) ? 999 : null;
     }
 
     private int? FindFragmentLimit(string fragmentId)

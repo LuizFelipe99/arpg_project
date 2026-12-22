@@ -20,4 +20,6 @@ public sealed class SeismicPattern : IBossPattern
     {
         return phase < Boss.FinalPhase ? new ShockwaveAction() : new FuryOpeningAction();
     }
+
+    public IBossAction? CreateTormentAttack(int phase) => new FloorCollapseAction();
 }

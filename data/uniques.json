@@ -590,6 +590,80 @@
         ],
         "description": "Disparo Final dispara de novo duas vezes logo depois e causa 20% mais dano."
       }
+    },
+    {
+      "id": "unique_nyxhar_amulet",
+      "name": "Coração Partido das Fendas",
+      "bossEnemyId": "nyxhar",
+      "classId": "arcanist",
+      "baseItemId": "moon_amulet",
+      "effect": {
+        "skillId": "frost_nova",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.45
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.25
+          }
+        ],
+        "description": "Nova de Gelo explode de novo duas vezes logo depois e causa 25% mais dano."
+      }
+    },
+    {
+      "id": "unique_nyxhar_helm",
+      "name": "Elmo dos Quatro Selos",
+      "bossEnemyId": "nyxhar",
+      "classId": "guardian",
+      "baseItemId": "great_helm",
+      "effect": {
+        "skillId": "shield_charge",
+        "transformation": "RadialShards",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 14
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.25
+          }
+        ],
+        "description": "Investida com Escudo solta 14 estilhaços em volta no fim e causa 25% mais dano."
+      }
+    },
+    {
+      "id": "unique_nyxhar_bow",
+      "name": "Arco da Convergência",
+      "bossEnemyId": "nyxhar",
+      "classId": "venom",
+      "baseItemId": "venom_bow",
+      "effect": {
+        "skillId": "jumping_venom",
+        "transformation": "Fork",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 8
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.25
+          }
+        ],
+        "description": "Veneno Saltitante se divide em 8 ao atingir e causa 25% mais dano."
+      }
     }
   ]
 }

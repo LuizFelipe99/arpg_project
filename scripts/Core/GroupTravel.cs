@@ -1,3 +1,4 @@
+using ArpgBase.Interface;
 using ArpgBase.Online;
 using ArpgBase.Players;
 using ArpgBase.Rifts;
@@ -150,7 +151,7 @@ public sealed class GroupTravel(
     {
         if (expedition.Rift is { } rift && RiftZones.IsBossArena(expedition.ZoneId))
         {
-            return $"a luta contra o chefe da Fenda nível {rift.Level}";
+            return $"a luta contra o {RiftTexts.DescribeBossFight(rift)}";
         }
 
         if (expedition.Rift is { } riftTicket)

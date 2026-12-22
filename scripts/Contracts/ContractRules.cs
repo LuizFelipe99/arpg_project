@@ -1,3 +1,5 @@
+using ArpgBase.Items;
+
 namespace ArpgBase.Contracts;
 
 public enum ContractKind
@@ -13,8 +15,11 @@ public enum ContractKind
 public enum HunterOfferKind
 {
     Essence,
-    Crate
+    Crate,
+    TormentKey
 }
+
+public readonly record struct HunterChoice(EquipmentSlot Slot, string BossId);
 
 public sealed record ContractTemplate(
     string Id,

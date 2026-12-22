@@ -188,7 +188,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
 
         if (expedition.Rift is { } bossTicket && RiftZones.IsBossArena(expedition.ZoneId))
         {
-            _groupButton.Text = $"Ir até o grupo: chefe da Fenda nível {bossTicket.Level}";
+            _groupButton.Text = $"Ir até o grupo: {RiftTexts.DescribeBossFight(bossTicket)}";
             return;
         }
 

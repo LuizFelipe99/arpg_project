@@ -21,6 +21,7 @@ public partial class HunterPanel : PanelContainer
     private readonly VBoxContainer _contractList = new();
     private readonly VBoxContainer _offerList = new();
     private readonly OptionButton _slotPicker = new() { FocusMode = FocusModeEnum.None };
+    private readonly OptionButton _bossPicker = new() { FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = CreateText();
     private readonly Dictionary<HunterOffer, Button> _offerButtons = [];
 
@@ -73,18 +74,24 @@ public partial class HunterPanel : PanelContainer
             _slotPicker.AddItem(SlotNames.DescribeSingular(slot), (int)slot);
         }
 
+        foreach (var boss in _catalog.RiftBosses)
+        {
+            _bossPicker.AddItem(_catalog.GetEnemy(boss.EnemyId).Name.Split(',')[0]);
+            _bossPicker.SetItemMetadata(_bossPicker.ItemCount - 1, boss.Id);
+        }
+
         foreach (var offer in _catalog.Contracts.Offers)
         {
             var row = new HBoxContainer();
             row.AddThemeConstantOverride("separation", 8);
             var nameLabel = CreateText(HorizontalAlignment.Left);
-            nameLabel.CustomMinimumSize = new Vector2(offer.Kind == HunterOfferKind.Crate ? 150f : 250f, 0f);
+            nameLabel.CustomMinimumSize = new Vector2(offer.Kind == HunterOfferKind.Essence ? 250f : 150f, 0f);
             nameLabel.Text = _shop.DescribeOffer(offer);
             row.AddChild(nameLabel);
-            if (offer.Kind == HunterOfferKind.Crate)
+            if (FindPicker(offer.Kind) is { } picker)
             {
-                _slotPicker.CustomMinimumSize = new Vector2(100f, 0f);
-                row.AddChild(_slotPicker);
+                picker.CustomMinimumSize = new Vector2(100f, 0f);
+                row.AddChild(picker);
             }
 
             var buyButton = new Button
@@ -100,6 +107,16 @@ public partial class HunterPanel : PanelContainer
         }
     }
 
+    private OptionButton? FindPicker(HunterOfferKind kind)
+    {
+        return kind switch
+        {
+            HunterOfferKind.Crate => _slotPicker,
+            HunterOfferKind.TormentKey => _bossPicker,
+            _ => null
+        };
+    }
+
     private void Buy(HunterOffer offer)
     {
         if (_shop.FindRejection(offer) is { } rejection)
@@ -108,8 +125,10 @@ public partial class HunterPanel : PanelContainer
             return;
         }
 
-        var slot = (EquipmentSlot)_slotPicker.GetSelectedId();
-        var item = _shop.Buy(offer, slot);
+        var choice = new HunterChoice(
+            (EquipmentSlot)_slotPicker.GetSelectedId(),
+            _bossPicker.GetItemMetadata(_bossPicker.Selected).AsString());
+        var item = _shop.Buy(offer, choice);
         if (item is null)
         {
             ShowStatus($"Troca feita: {_shop.DescribeOffer(offer)}", DoneColor);

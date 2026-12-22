@@ -9,7 +9,8 @@ public enum BossPatternKind
     Seismic,
     Void,
     Plague,
-    Clockwork
+    Clockwork,
+    Convergence
 }
 
 public sealed record BossDefinition(
@@ -42,7 +43,10 @@ public sealed record BossDefinition(
     float ContagionDamage = 0f,
     float RewindDamage = 0f,
     float HandDamage = 0f,
-    float SandDamage = 0f)
+    float SandDamage = 0f,
+    float TormentDamage = 0f,
+    float TormentRadius = 0f,
+    bool IsTormented = false)
 {
     public BossDefinition Strengthen(float damageRatio)
     {
@@ -61,7 +65,8 @@ public sealed record BossDefinition(
             ContagionDamage = ContagionDamage * damageRatio,
             RewindDamage = RewindDamage * damageRatio,
             HandDamage = HandDamage * damageRatio,
-            SandDamage = SandDamage * damageRatio
+            SandDamage = SandDamage * damageRatio,
+            TormentDamage = TormentDamage * damageRatio
         };
     }
 }
