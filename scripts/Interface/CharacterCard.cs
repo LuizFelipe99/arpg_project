@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Persistence;
+using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -32,7 +33,7 @@ public partial class CharacterCard : PanelContainer
             SizeFlagsVertical = SizeFlags.ShrinkCenter
         };
         description.AddChild(CreateLabel(save.Name, 20, Colors.White));
-        description.AddChild(CreateLabel($"{characterClass.Name}  •  Nível {save.Level}", 14, DetailColor));
+        description.AddChild(CreateLabel($"{characterClass.Name}  •  Nível {Character.LimitLevel(save.Level)}", 14, DetailColor));
         description.AddChild(CreateLabel(
             $"{difficulty.Name}  •  Ato {town.Act}, {town.Name}", 13, Color.FromHtml(difficulty.ColorHex)));
         if (save.HighestRiftLevel > 0)

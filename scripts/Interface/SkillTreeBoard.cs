@@ -74,8 +74,10 @@ public partial class SkillTreeBoard : VBoxContainer
 
     public void Refresh()
     {
-        _pointsLabel.Text = $"Pontos de magia: {_character.Skills.AvailableSkillPoints}"
-            + $"   •   Aprimoramento: {_character.Skills.AvailableAugmentPoints}";
+        var skills = _character.Skills;
+        _pointsLabel.Text = $"Pontos de magia: {skills.AvailableSkillPoints} de {skills.EarnedSkillPoints}"
+            + $"   •   Aprimoramento: {skills.AvailableAugmentPoints} de {skills.EarnedAugmentPoints}"
+            + DescribePointLimit();
         foreach (var (tree, titleLabel) in _titleLabelsByTree)
         {
             titleLabel.AddThemeColorOverride("font_color", _character.GetPalette(tree.Element).Main);
@@ -90,6 +92,13 @@ public partial class SkillTreeBoard : VBoxContainer
         {
             treeView.Refresh();
         }
+    }
+
+    private string DescribePointLimit()
+    {
+        return _character.IsAtMaximumLevel
+            ? $"   •   Total máximo: depois do nível {Character.MaximumLevel}, só Paragon"
+            : string.Empty;
     }
 
     private void RefreshAccess(SkillTreeDefinition tree, Label accessLabel)

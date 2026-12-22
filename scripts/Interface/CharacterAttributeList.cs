@@ -43,7 +43,7 @@ public partial class CharacterAttributeList : VBoxContainer
     public void Refresh()
     {
         var availablePoints = _character.AvailableAttributePoints;
-        _pointsLabel.Text = $"Pontos de atributo: {availablePoints}";
+        _pointsLabel.Text = $"Pontos de atributo: {availablePoints} de {_character.EarnedAttributePoints}";
         foreach (var attributeRow in _attributeRows)
         {
             attributeRow.Refresh(_character, availablePoints > 0);

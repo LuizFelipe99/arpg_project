@@ -30,8 +30,9 @@ public sealed class Character
 
     private readonly GameCatalog _catalog;
 
-    public Character(CharacterSave save, GameCatalog catalog)
+    public Character(CharacterSave storedSave, GameCatalog catalog)
     {
+        var save = storedSave with { Level = LimitLevel(storedSave.Level) };
         _catalog = catalog;
         Class = catalog.GetClassOrDefault(save.ClassId);
         Attributes = new AttributeAllocation(Class, save.AttributePoints, save.Level);
@@ -105,6 +106,7 @@ public sealed class Character
     public float ExperienceRatio => IsAtMaximumLevel ? Paragon.ExperienceRatio : Experience / ExperienceToNextLevel;
     public StashTransferLedger StashTransfers { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
+    public int EarnedAttributePoints => AttributeAllocation.PointsPerLevel * Level;
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipment => _equipment;
     public IReadOnlyDictionary<EquipmentSlot, ItemInstance> ReserveWeapons => _reserveWeapons;
@@ -169,6 +171,8 @@ public sealed class Character
             ParagonRanks = new Dictionary<string, int>(Paragon.Ranks)
         };
     }
+
+    public static int LimitLevel(int level) => Math.Clamp(level, 1, MaximumLevel);
 
     public void GainExperience(float amount)
     {
