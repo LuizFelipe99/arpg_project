@@ -39,6 +39,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private readonly Cooldown _slowDuration = new();
     private readonly Cooldown _wardDuration = new();
     private readonly Cooldown _leapDuration = new();
+    private readonly Cooldown _advanceDuration = new();
     private readonly Cooldown _paralysisDuration = new();
     private readonly Cooldown _paralysisImmunity = new();
     private readonly Dictionary<string, Cooldown> _skillCooldowns = [];
@@ -322,13 +323,14 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _damageImmunity.Start(leapSeconds);
     }
 
-    public int Vanish(float seconds)
+    public int Vanish(float seconds, Vector2 advanceOffset, float advanceSeconds)
     {
         _isVanished = true;
         Conceal(true);
         Velocity = Vector2.Zero;
         _walkOrder.Cancel();
-        _leapVelocity = Vector2.Zero;
+        _leapVelocity = advanceOffset / advanceSeconds;
+        _advanceDuration.Start(advanceSeconds);
         _leapDuration.Start(seconds);
         return ++_vanishId;
     }
@@ -443,6 +445,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _slowDuration.Advance(elapsedSeconds);
         _wardDuration.Advance(elapsedSeconds);
         _leapDuration.Advance(elapsedSeconds);
+        _advanceDuration.Advance(elapsedSeconds);
         _paralysisDuration.Advance(elapsedSeconds);
         _paralysisImmunity.Advance(elapsedSeconds);
         DashCooldown.Advance(elapsedSeconds);
@@ -466,7 +469,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     {
         if (!_leapDuration.IsReady)
         {
-            Velocity = _leapVelocity;
+            Velocity = _isVanished && _advanceDuration.IsReady ? Vector2.Zero : _leapVelocity;
             MoveAndSlide();
             return;
         }

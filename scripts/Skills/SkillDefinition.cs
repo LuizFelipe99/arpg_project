@@ -57,7 +57,9 @@ public sealed record SkillDefinition(
     float ResourceGain = 0f,
     float ResourceOnCast = 0f,
     bool ConsumesResource = false,
-    float DamagePerResourceSpent = 0f)
+    float DamagePerResourceSpent = 0f,
+    float TargetRange = 0f,
+    float AdvanceDistance = 0f)
 {
     public bool IsQuick => Pace == SkillPace.Quick;
 

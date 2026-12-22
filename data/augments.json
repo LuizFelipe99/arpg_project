@@ -8725,7 +8725,7 @@
       }
     ],
     "transformation": "ChainingTargets",
-    "description": "Salta para mais inimigos antes de voltar."
+    "description": "Dá mais saltos antes de você reaparecer."
   },
   {
     "id": "flicker_strike_chaining_targets_1",

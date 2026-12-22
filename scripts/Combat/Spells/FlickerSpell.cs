@@ -7,20 +7,21 @@ namespace ArpgBase.Combat.Spells;
 
 public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
-    private const float FlickerRange = 480f;
+    private const float AdvanceStopDistance = 55f;
     private const float ArrivalDistance = 26f;
     private const float JumpInterval = 0.25f;
     private const float TravelSeconds = 0.12f;
-    private const float ReturnSeconds = 0.25f;
+    private const float RejoinSeconds = 0.25f;
     private const float VanishSafetySeconds = 1f;
     private const float LandingWardSeconds = 3f;
 
     public void Cast(SkillCast cast)
     {
         var origin = cast.Caster.GlobalPosition;
-        if (FindNearestTarget(cast.Caster) is not { } target)
+        if (FindNearestTarget(cast) is not { } target)
         {
-            toolkit.Explode(origin, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+            toolkit.Effects.PlayImpact(origin, cast.Profile.Radius, ImpactStyles.For(cast.Profile.Skill));
+            toolkit.StrikeReachable(origin, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
             Finish(cast, origin);
             return;
         }
@@ -29,13 +30,22 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         var ghost = new FlickerGhost();
         ghost.Initialize(cast.Caster.BodySprite, origin);
         toolkit.AddArea(ghost);
-        var vanishId = cast.Caster.Vanish(jumpCount * JumpInterval + ReturnSeconds + VanishSafetySeconds);
+        var advanceSeconds = (jumpCount - 1) * JumpInterval + TravelSeconds + RejoinSeconds;
+        var vanishId = cast.Caster.Vanish(
+            advanceSeconds + VanishSafetySeconds, CalculateAdvance(cast, target), advanceSeconds);
         var sequence = new FlickerSequence(origin, target, jumpCount, vanishId, ghost);
         Jump(cast, sequence);
         if (jumpCount > 1)
         {
             toolkit.Repeat(jumpCount - 1, JumpInterval, () => Jump(cast, sequence));
         }
+    }
+
+    private static Vector2 CalculateAdvance(SkillCast cast, Enemy target)
+    {
+        var offset = target.GlobalPosition - cast.Caster.GlobalPosition;
+        var distance = Mathf.Clamp(offset.Length() - AdvanceStopDistance, 0f, cast.Profile.Skill.AdvanceDistance);
+        return offset.Normalized() * distance;
     }
 
     private void Jump(SkillCast cast, FlickerSequence sequence)
@@ -46,9 +56,9 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
             return;
         }
 
-        if (!cast.Caster.IsAlive || !TryKeepTarget(cast.Caster, sequence))
+        if (!cast.Caster.IsAlive || !TryKeepTarget(cast, sequence))
         {
-            Return(cast, sequence);
+            Rejoin(cast, sequence);
             return;
         }
 
@@ -58,14 +68,14 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         sequence.Ghost.TravelTo(arrival, TravelSeconds, () => Strike(cast, sequence, arrival, isLastJump));
     }
 
-    private bool TryKeepTarget(Player caster, FlickerSequence sequence)
+    private bool TryKeepTarget(SkillCast cast, FlickerSequence sequence)
     {
-        if (sequence.Target.IsAlive)
+        if (sequence.Target.IsAlive && toolkit.CanReach(cast.Caster.GlobalPosition, sequence.Target))
         {
             return true;
         }
 
-        if (FindNearestTarget(caster) is not { } nextTarget)
+        if (FindNearestTarget(cast) is not { } nextTarget)
         {
             return false;
         }
@@ -91,7 +101,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         }
 
         sequence.Position = arrival;
-        var struckEnemies = toolkit.StrikeWithin(arrival, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        var struckEnemies = toolkit.StrikeReachable(arrival, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
         impactEffects.AffectStruck(struckEnemies, cast);
         if (!isLastJump)
         {
@@ -99,10 +109,10 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         }
 
         toolkit.Effects.ShowExplosion(arrival, cast.Profile.Radius, SpellToolkit.GetPalette(cast));
-        Return(cast, sequence);
+        Rejoin(cast, sequence);
     }
 
-    private void Return(SkillCast cast, FlickerSequence sequence)
+    private void Rejoin(SkillCast cast, FlickerSequence sequence)
     {
         sequence.IsOver = true;
         Finish(cast, sequence.Position);
@@ -113,7 +123,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
             return;
         }
 
-        ghost.TravelTo(sequence.Origin, ReturnSeconds, () =>
+        ghost.Rejoin(cast.Caster, RejoinSeconds, () =>
         {
             ghost.QueueFree();
             cast.Caster.EndVanish(sequence.VanishId);
@@ -130,10 +140,12 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         impactEffects.Erupt(position, cast);
     }
 
-    private Enemy? FindNearestTarget(Player caster)
+    private Enemy? FindNearestTarget(SkillCast cast)
     {
-        return toolkit.FindNearest(caster.GlobalPosition, FlickerRange)
-            .FirstOrDefault(enemy => enemy.IsAlive && caster.Camera.CanSee(enemy.GlobalPosition));
+        var caster = cast.Caster;
+        return toolkit.FindNearest(caster.GlobalPosition, cast.Profile.Skill.TargetRange)
+            .Where(enemy => enemy.IsAlive && caster.Camera.CanSee(enemy.GlobalPosition))
+            .FirstOrDefault(enemy => toolkit.CanReach(caster.GlobalPosition, enemy));
     }
 
     private sealed class FlickerSequence(Vector2 origin, Enemy target, int jumpCount, int vanishId, FlickerGhost ghost)

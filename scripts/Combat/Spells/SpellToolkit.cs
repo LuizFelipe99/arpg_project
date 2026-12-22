@@ -13,6 +13,7 @@ public sealed class SpellToolkit(
     Action<Node2D> addArea)
 {
     private const float AimedCastRange = 520f;
+    private const float ReachClearance = 4f;
 
     public DamageDealer DamageDealer => damageDealer;
     public EnemyHorde Horde => horde;
@@ -57,7 +58,23 @@ public sealed class SpellToolkit(
 
     public IReadOnlyList<Enemy> StrikeWithin(Vector2 position, float radius, SkillCast cast, HitPower power)
     {
-        var struckEnemies = horde.FindWithin(position, radius).ToList();
+        return Strike(horde.FindWithin(position, radius).ToList(), position, cast, power);
+    }
+
+    public IReadOnlyList<Enemy> StrikeReachable(Vector2 position, float radius, SkillCast cast, HitPower power)
+    {
+        var reachableEnemies = horde.FindWithin(position, radius).Where(enemy => CanReach(position, enemy)).ToList();
+        return Strike(reachableEnemies, position, cast, power);
+    }
+
+    public bool CanReach(Vector2 position, Enemy enemy)
+    {
+        return horde.HasClearPath(position, enemy.GlobalPosition, ReachClearance);
+    }
+
+    private IReadOnlyList<Enemy> Strike(
+        IReadOnlyList<Enemy> struckEnemies, Vector2 position, SkillCast cast, HitPower power)
+    {
         foreach (var enemy in struckEnemies)
         {
             damageDealer.Strike(enemy, cast.Caster, position.DirectionTo(enemy.Center), power);

@@ -196,6 +196,11 @@ public partial class EnemyHorde : Node2D
         _grid.MarkDirty();
     }
 
+    public bool HasClearPath(Vector2 origin, Vector2 destination, float clearance)
+    {
+        return _layout.HasClearPath(origin, destination, clearance);
+    }
+
     public List<Enemy> FindWithin(Vector2 position, float radius)
     {
         var results = new List<Enemy>();

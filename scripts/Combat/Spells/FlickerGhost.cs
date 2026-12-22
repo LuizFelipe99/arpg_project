@@ -52,19 +52,37 @@ public partial class FlickerGhost : Node2D
 
     public void TravelTo(Vector2 destination, float seconds, Action arrived)
     {
-        var isFacingLeft = destination.X < GlobalPosition.X;
-        _ghost.FlipH = isFacingLeft;
-        foreach (var trailSprite in _trail)
-        {
-            trailSprite.FlipH = isFacingLeft;
-        }
-
+        Face(destination);
         _travel?.Kill();
         _travel = CreateTween();
         _travel.TweenProperty(this, "global_position", destination, seconds)
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.Out);
         _travel.TweenCallback(Callable.From(arrived));
+    }
+
+    public void Rejoin(Node2D owner, float seconds, Action arrived)
+    {
+        var departure = GlobalPosition;
+        Face(owner.GlobalPosition);
+        _travel?.Kill();
+        _travel = CreateTween();
+        _travel.TweenMethod(
+            Callable.From<float>(progress => GlobalPosition = departure.Lerp(owner.GlobalPosition, progress)),
+            0f,
+            1f,
+            seconds);
+        _travel.TweenCallback(Callable.From(arrived));
+    }
+
+    private void Face(Vector2 destination)
+    {
+        var isFacingLeft = destination.X < GlobalPosition.X;
+        _ghost.FlipH = isFacingLeft;
+        foreach (var trailSprite in _trail)
+        {
+            trailSprite.FlipH = isFacingLeft;
+        }
     }
 
     private Sprite2D AddCopy(Sprite2D template, float opacity)
