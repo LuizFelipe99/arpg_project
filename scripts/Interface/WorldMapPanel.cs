@@ -154,7 +154,8 @@ public partial class WorldMapPanel : PanelContainer
             MapZoneState.Hidden => "Área desconhecida. Ache a saída da área anterior para chegar até aqui.",
             MapZoneState.Current => $"{zone.Name}: você está aqui.",
             MapZoneState.BossLair => $"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé."
-                + DescribeBossUniques(zone),
+                + DescribeBossUniques(zone)
+                + DescribeBossBuilds(zone),
             _ => $"{DescribeAvailableZone(zone)} {(IsTravelAllowed ? ZoneTravelHint : ZoneViewOnlyHint)}"
         };
     }
@@ -168,6 +169,15 @@ public partial class WorldMapPanel : PanelContainer
         return uniqueNames.Count == 0 ? string.Empty : $" Únicos: {string.Join(", ", uniqueNames)}.";
     }
 
+    private string DescribeBossBuilds(ZoneDefinition zone)
+    {
+        var buildNames = zone.Enemies
+            .SelectMany(enemy => _catalog.FindBossBuilds(enemy.EnemyId))
+            .Select(build => build.Name)
+            .ToList();
+        return buildNames.Count == 0 ? string.Empty : $" Itens de build: {string.Join(", ", buildNames)}.";
+    }
+
     private string DescribeAvailableZone(ZoneDefinition zone)
     {
         if (zone.IsTown)
@@ -179,7 +189,8 @@ public partial class WorldMapPanel : PanelContainer
         return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)})."
             + DescribeSpecialty(zone)
             + DescribeMechanics(zone)
-            + DescribeBossUniques(zone);
+            + DescribeBossUniques(zone)
+            + DescribeBossBuilds(zone);
     }
 
     private string DescribeMechanics(ZoneDefinition zone)

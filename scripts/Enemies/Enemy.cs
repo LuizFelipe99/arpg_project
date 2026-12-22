@@ -102,6 +102,7 @@ public partial class Enemy : CharacterBody2D
     protected virtual bool ResistsControl => Definition.Speed <= 0f;
     protected virtual float HealthGrowthPerLevel => 0.38f;
     protected virtual float HealthMultiplier => Difficulty.HealthMultiplier;
+    protected virtual ProgressionStep ProgressionStep => Difficulty.FindProgressionStep(Level);
     protected virtual bool ShowsHealthBar => true;
 
     protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
@@ -142,11 +143,13 @@ public partial class Enemy : CharacterBody2D
         MaximumHealth = Definition.Health
             * (1f + HealthGrowthPerLevel * (Level - 1))
             * HealthMultiplier
+            * ProgressionStep.HealthMultiplier
             * (IsElite ? EliteHealthMultiplier : 1f);
         Health = MaximumHealth;
         _damage = Definition.Damage
             * CalculateDamageGrowth(Level)
             * Difficulty.DamageMultiplier
+            * ProgressionStep.DamageMultiplier
             * (IsElite ? EliteDamageMultiplier : 1f);
         _hopTime = GD.Randf() * Mathf.Tau;
         ConfigureBody();

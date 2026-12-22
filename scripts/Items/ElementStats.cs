@@ -29,9 +29,13 @@ public static class ElementStats
         return SkillLevelStats.TryGetValue(element, out var stat) ? stat : null;
     }
 
-    public static Element? FindSkillLevelElement(StatType stat)
+    public static Element? FindElement(StatType stat)
     {
-        return SkillLevelStats.Where(entry => entry.Value == stat).Select(entry => (Element?)entry.Key).FirstOrDefault();
+        return DamageStats
+            .Concat(SkillLevelStats)
+            .Where(entry => entry.Value == stat)
+            .Select(entry => (Element?)entry.Key)
+            .FirstOrDefault();
     }
 
     public static StatType? FindDamageStat(Element element)

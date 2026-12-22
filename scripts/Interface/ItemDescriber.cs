@@ -23,6 +23,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
             + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n"
             + DescribeRarity(rarity)
             + DescribeFocus(definition)
+            + DescribeBuild(definition)
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
             + DescribeUniqueEffect(definition)
@@ -107,6 +108,13 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private static string DescribeFocus(ItemDefinition definition)
     {
         return definition.Focus is null ? string.Empty : $"[color=#{MutedColorHex}]{definition.Focus}[/color]\n";
+    }
+
+    private string DescribeBuild(ItemDefinition definition)
+    {
+        return definition.Build is { } build
+            ? $"[color=#{catalog.GetElement(build.Element).ColorHex}]Build {build.Name}:[/color] {build.Description}\n"
+            : string.Empty;
     }
 
     private string DescribeClass(ItemDefinition definition)

@@ -357,7 +357,14 @@ public partial class RiftPanel : PanelContainer
         }
 
         var lines = uniques.Select(DescribeExclusiveDrop);
-        return $"\n\nDrops exclusivos (também pelos fragmentos na mercadora):\n{string.Join("\n", lines)}";
+        return $"\n\nDrops exclusivos (também pelos fragmentos na mercadora):\n{string.Join("\n", lines)}"
+            + DescribeBuildDrops(boss);
+    }
+
+    private string DescribeBuildDrops(RiftBossDefinition boss)
+    {
+        var buildNames = _catalog.FindBossBuilds(boss.EnemyId).Select(build => build.Name).ToList();
+        return buildNames.Count == 0 ? string.Empty : $"\nItens de build: {string.Join(", ", buildNames)}";
     }
 
     private string DescribeExclusiveDrop(ItemDefinition unique)

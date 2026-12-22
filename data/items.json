@@ -174,7 +174,8 @@
       "stat": "BlockChance",
       "minimum": 0.08,
       "maximum": 0.15,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "element": null,
     "isTwoHanded": false,
@@ -414,7 +415,8 @@
       "stat": "CriticalDamage",
       "minimum": 0.1,
       "maximum": 0.2,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "element": null,
     "isTwoHanded": false,
@@ -446,7 +448,8 @@
       "stat": "CriticalChance",
       "minimum": 0.02,
       "maximum": 0.05,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "element": null,
     "isTwoHanded": false,

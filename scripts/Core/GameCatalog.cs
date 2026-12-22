@@ -47,9 +47,13 @@ public sealed class GameCatalog
             Id = unique.Id,
             Name = unique.Name,
             ClassId = unique.ClassId,
+            AffixClassId = GetClassOrDefault(unique.ClassId).LootClassId,
             Unique = unique
         });
-        Items = [.. baseItems, .. uniqueItems];
+        var buildItems = BuildRules.Builds.SelectMany(build => build.BaseItemIds.Select(baseItemId =>
+            build.CreateItem(baseItemsById[baseItemId], GetClassOrDefault(build.ClassId).LootClassId)));
+        Items = [.. baseItems, .. uniqueItems, .. buildItems];
+        BuildItems = Items.Where(item => item.Build is not null).ToList();
         _itemsById = Items.ToDictionary(item => item.Id);
         _raritiesById = Rarities.ToDictionary(rarity => rarity.Id);
         _skillsById = Skills.ToDictionary(skill => skill.Id);
@@ -66,6 +70,7 @@ public sealed class GameCatalog
     public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
+    public BuildRules BuildRules { get; } = Load<BuildRules>("builds");
     public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
     public Contracts.ContractRules Contracts { get; } = Load<Contracts.ContractRules>("contracts");
     public Rifts.TormentRules Torment { get; } = Load<Rifts.TormentRules>("torment");
@@ -74,6 +79,7 @@ public sealed class GameCatalog
     public ParagonRules Paragon { get; } = Load<ParagonRules>("paragon");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
     public IReadOnlyList<ItemDefinition> Items { get; }
+    public IReadOnlyList<ItemDefinition> BuildItems { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
     public IReadOnlyList<AffixDefinition> Affixes { get; } = LoadTable<AffixDefinition>("affixes");
     public IReadOnlyList<PotionDefinition> Potions { get; } = LoadTable<PotionDefinition>("potions");
@@ -201,6 +207,20 @@ public sealed class GameCatalog
     public IReadOnlyList<ItemDefinition> FindBossUniques(string bossEnemyId)
     {
         return Items.Where(item => item.Unique?.BossEnemyId == bossEnemyId).ToList();
+    }
+
+    public IReadOnlyList<ItemDefinition> FindBossBuildItems(string bossEnemyId)
+    {
+        return BuildRules.FindBossDrop(bossEnemyId) is { } drop
+            ? BuildItems.Where(item => drop.BuildIds.Contains(item.Build!.Id)).ToList()
+            : [];
+    }
+
+    public IReadOnlyList<BuildDefinition> FindBossBuilds(string bossEnemyId)
+    {
+        return BuildRules.FindBossDrop(bossEnemyId) is { } drop
+            ? BuildRules.Builds.Where(build => drop.BuildIds.Contains(build.Id)).ToList()
+            : [];
     }
 
     public EssenceDefinition GetEssence(string essenceId) => _essencesById[essenceId];

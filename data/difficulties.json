@@ -9,7 +9,24 @@
     "experienceMultiplier": 1,
     "rarityBonus": 0,
     "bossHealthMultiplier": 0.79,
-    "resistanceBonus": 0
+    "resistanceBonus": 0,
+    "progressionSteps": [
+      {
+        "minimumLevel": 10,
+        "healthMultiplier": 1.25,
+        "damageMultiplier": 1.12
+      },
+      {
+        "minimumLevel": 20,
+        "healthMultiplier": 1.4,
+        "damageMultiplier": 1.18
+      },
+      {
+        "minimumLevel": 30,
+        "healthMultiplier": 1.6,
+        "damageMultiplier": 1.25
+      }
+    ]
   },
   {
     "id": "nightmare",

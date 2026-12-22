@@ -117,6 +117,7 @@ public partial class LootSpawner : Node2D
         DropEssences(position, LootQuality.Boss);
         DropGem(position, LootQuality.Boss);
         DropUnique(boss, position, uniqueChanceBonus);
+        DropBuildItem(boss, position);
         GrantFragments(boss);
     }
 
@@ -182,6 +183,23 @@ public partial class LootSpawner : Node2D
         {
             SpawnItem(item, position);
             _effects.ShowText(position + Vector2.Up * 60f, "Item único!", Color.FromHtml(_catalog.UniqueRarity.ColorHex), 24);
+        }).CallDeferred();
+    }
+
+    private void DropBuildItem(Boss boss, Vector2 position)
+    {
+        var item = _lootGenerator.GenerateBossBuildItem(boss.Definition.Id, boss.Level, boss.Difficulty.RarityBonus);
+        if (item is null)
+        {
+            return;
+        }
+
+        var itemPosition = position + Vector2.Down * ScatterDistance;
+        var rarityColor = Color.FromHtml(_catalog.GetRarity(item.RarityId).ColorHex);
+        Callable.From(() =>
+        {
+            SpawnItem(item, itemPosition);
+            _effects.ShowText(itemPosition + Vector2.Down * 40f, "Item de build!", rarityColor, 20);
         }).CallDeferred();
     }
 

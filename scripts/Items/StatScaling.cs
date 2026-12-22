@@ -3,6 +3,7 @@ namespace ArpgBase.Items;
 public static class StatScaling
 {
     private const float PowerGrowthPerLevel = 0.12f;
+    private const float StartingPercentagePower = 0.4f;
 
     private static readonly HashSet<StatType> WholeNumberStats =
     [
@@ -25,11 +26,22 @@ public static class StatScaling
 
         if (!range.ScalesWithLevel)
         {
-            return MathF.Round(baseValue, 3);
+            return MathF.Round(baseValue * CalculatePercentagePower(range, itemLevel), 3);
         }
 
         var levelMultiplier = 1f + PowerGrowthPerLevel * (itemLevel - 1);
         return MathF.Max(1f, MathF.Round(baseValue * levelMultiplier * rarity.PowerMultiplier));
+    }
+
+    private static float CalculatePercentagePower(StatRange range, int itemLevel)
+    {
+        if (itemLevel >= range.FullPowerLevel)
+        {
+            return 1f;
+        }
+
+        var levelProgress = (itemLevel - 1f) / (range.FullPowerLevel - 1f);
+        return StartingPercentagePower + (1f - StartingPercentagePower) * levelProgress;
     }
 
     public static float ScaleWithItemLevel(StatRange range, int itemLevel, float baseValue)

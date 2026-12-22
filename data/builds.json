@@ -1,0 +1,382 @@
+{
+  "worldDropChance": 0.2,
+  "minimumWorldLevel": 11,
+  "minimumAffixCount": 3,
+  "focusedAffixRatio": 0.5,
+  "bosses": [
+    {
+      "enemyId": "ember_devourer",
+      "dropChance": 0.35,
+      "buildIds": [
+        "pyre",
+        "raider",
+        "volley"
+      ]
+    },
+    {
+      "enemyId": "tide_mother",
+      "dropChance": 0.35,
+      "buildIds": [
+        "storm",
+        "bulwark",
+        "venom"
+      ]
+    },
+    {
+      "enemyId": "winter_queen",
+      "dropChance": 0.35,
+      "buildIds": [
+        "frost",
+        "duelist",
+        "marksman"
+      ]
+    },
+    {
+      "enemyId": "forge_heart",
+      "dropChance": 0.35,
+      "buildIds": [
+        "harvest",
+        "crypt",
+        "raider"
+      ]
+    },
+    {
+      "enemyId": "gorrak",
+      "dropChance": 0.6,
+      "buildIds": [
+        "harvest",
+        "bulwark",
+        "volley"
+      ]
+    },
+    {
+      "enemyId": "vexara",
+      "dropChance": 0.6,
+      "buildIds": [
+        "storm",
+        "duelist",
+        "marksman"
+      ]
+    },
+    {
+      "enemyId": "morvhal",
+      "dropChance": 0.6,
+      "buildIds": [
+        "crypt",
+        "raider",
+        "venom"
+      ]
+    },
+    {
+      "enemyId": "kaelthar",
+      "dropChance": 0.6,
+      "buildIds": [
+        "frost",
+        "pyre",
+        "duelist",
+        "marksman"
+      ]
+    },
+    {
+      "enemyId": "nyxhar",
+      "dropChance": 1,
+      "buildIds": [
+        "pyre",
+        "frost",
+        "storm",
+        "harvest",
+        "crypt",
+        "raider",
+        "bulwark",
+        "duelist",
+        "volley",
+        "venom",
+        "marksman"
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "id": "pyre",
+      "name": "Fogo",
+      "suffix": "da Pira",
+      "classId": "arcanist",
+      "element": "Fire",
+      "description": "dano de Fogo, queimadura e conjuração",
+      "focusStats": [
+        "FireDamage",
+        "FireSkillLevels",
+        "SkillDamage",
+        "CastSpeed",
+        "Intelligence",
+        "ManaRegeneration",
+        "CriticalChance"
+      ],
+      "baseItemIds": [
+        "ember_staff",
+        "fire_wand",
+        "silk_hood",
+        "sapphire_ring",
+        "bone_ring",
+        "moon_amulet",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "Gelo",
+      "suffix": "da Geada",
+      "classId": "arcanist",
+      "element": "Ice",
+      "description": "dano de Gelo, controle e recarga",
+      "focusStats": [
+        "IceDamage",
+        "IceSkillLevels",
+        "SkillDamage",
+        "CastSpeed",
+        "Intelligence",
+        "ManaRegeneration",
+        "CooldownReduction"
+      ],
+      "baseItemIds": [
+        "ice_staff",
+        "ice_wand",
+        "silk_hood",
+        "sapphire_ring",
+        "bone_ring",
+        "moon_amulet",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "storm",
+      "name": "Raio",
+      "suffix": "da Tormenta",
+      "classId": "arcanist",
+      "element": "Lightning",
+      "description": "dano de Raio, crítico e conjuração",
+      "focusStats": [
+        "LightningDamage",
+        "LightningSkillLevels",
+        "SkillDamage",
+        "CastSpeed",
+        "Intelligence",
+        "ManaRegeneration",
+        "CriticalChance",
+        "CriticalDamage"
+      ],
+      "baseItemIds": [
+        "lightning_staff",
+        "lightning_wand",
+        "silk_hood",
+        "sapphire_ring",
+        "bone_ring",
+        "moon_amulet",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "harvest",
+      "name": "Ceifador",
+      "suffix": "da Ceifa",
+      "classId": "reaper",
+      "element": "Death",
+      "description": "dano de Morte, crítico e vida por abate",
+      "focusStats": [
+        "DeathDamage",
+        "DeathSkillLevels",
+        "SkillDamage",
+        "CastSpeed",
+        "Intelligence",
+        "ManaRegeneration",
+        "CriticalDamage",
+        "LifeOnKill"
+      ],
+      "baseItemIds": [
+        "death_staff",
+        "death_wand",
+        "silk_hood",
+        "runic_robe",
+        "sapphire_ring",
+        "bone_ring",
+        "moon_amulet",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "crypt",
+      "name": "Necromante",
+      "suffix": "da Cripta",
+      "classId": "necromancer",
+      "element": "Poison",
+      "description": "dano de Veneno, esqueletos e mana",
+      "focusStats": [
+        "PoisonDamage",
+        "PoisonSkillLevels",
+        "SkillDamage",
+        "CastSpeed",
+        "Intelligence",
+        "ManaRegeneration",
+        "MaximumMana"
+      ],
+      "baseItemIds": [
+        "poison_staff",
+        "poison_wand",
+        "silk_hood",
+        "sapphire_ring",
+        "bone_ring",
+        "moon_amulet",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "raider",
+      "name": "Viking",
+      "suffix": "do Saqueador",
+      "classId": "viking",
+      "element": "Physical",
+      "description": "dano Físico, dano crítico e vida por abate",
+      "focusStats": [
+        "PhysicalDamage",
+        "PhysicalSkillLevels",
+        "AttackSpeed",
+        "CriticalDamage",
+        "Strength",
+        "LifeOnKill",
+        "SkillDamage"
+      ],
+      "baseItemIds": [
+        "great_axe",
+        "war_hammer",
+        "iron_axe",
+        "iron_helmet",
+        "leather_armor",
+        "ruby_ring",
+        "bone_ring",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "bulwark",
+      "name": "Guardião",
+      "suffix": "da Muralha",
+      "classId": "guardian",
+      "element": "Physical",
+      "description": "armadura, bloqueio e vida",
+      "focusStats": [
+        "Armor",
+        "BlockChance",
+        "MaximumHealth",
+        "Vitality",
+        "Strength",
+        "HealthRegeneration",
+        "PhysicalDamage",
+        "PhysicalSkillLevels"
+      ],
+      "baseItemIds": [
+        "north_sword",
+        "iron_axe",
+        "tower_shield",
+        "oak_shield",
+        "great_helm",
+        "plate_armor",
+        "ruby_ring",
+        "wolf_amulet"
+      ]
+    },
+    {
+      "id": "duelist",
+      "name": "Duelista",
+      "suffix": "do Duelo",
+      "classId": "duelist",
+      "element": "Physical",
+      "description": "chance crítica, dano crítico e velocidade de ataque",
+      "focusStats": [
+        "CriticalChance",
+        "CriticalDamage",
+        "AttackSpeed",
+        "Dexterity",
+        "PhysicalDamage",
+        "PhysicalSkillLevels"
+      ],
+      "baseItemIds": [
+        "duelist_rapier",
+        "duelist_saber",
+        "iron_helmet",
+        "bone_ring",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "volley",
+      "name": "Saraivada",
+      "suffix": "da Saraivada",
+      "classId": "volley",
+      "element": "Physical",
+      "description": "projéteis, velocidade de ataque e mana",
+      "focusStats": [
+        "ProjectileCount",
+        "AttackSpeed",
+        "PhysicalDamage",
+        "PhysicalSkillLevels",
+        "ManaRegeneration",
+        "MaximumMana",
+        "Dexterity"
+      ],
+      "baseItemIds": [
+        "short_bow",
+        "hunting_bow",
+        "iron_helmet",
+        "leather_armor",
+        "sapphire_ring",
+        "moon_amulet"
+      ]
+    },
+    {
+      "id": "venom",
+      "name": "Peçonha",
+      "suffix": "da Víbora",
+      "classId": "venom",
+      "element": "Poison",
+      "description": "dano de Veneno, velocidade de ataque e nível das magias",
+      "focusStats": [
+        "PoisonDamage",
+        "PoisonSkillLevels",
+        "AttackSpeed",
+        "SkillDamage",
+        "Dexterity",
+        "ManaRegeneration"
+      ],
+      "baseItemIds": [
+        "venom_bow",
+        "iron_helmet",
+        "bone_ring",
+        "amber_amulet"
+      ]
+    },
+    {
+      "id": "marksman",
+      "name": "Atirador de Elite",
+      "suffix": "do Atirador",
+      "classId": "marksman",
+      "element": "Physical",
+      "description": "crítico, dano bruto e ignorar resistência",
+      "focusStats": [
+        "CriticalChance",
+        "CriticalDamage",
+        "Damage",
+        "ResistancePenetration",
+        "PhysicalDamage",
+        "PhysicalSkillLevels",
+        "Dexterity"
+      ],
+      "baseItemIds": [
+        "long_bow",
+        "hunting_bow",
+        "iron_helmet",
+        "bone_ring",
+        "amber_amulet"
+      ]
+    }
+  ]
+}
