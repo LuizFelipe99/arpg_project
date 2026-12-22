@@ -83,5 +83,6 @@ public partial class MiniBossLair : MapMechanicSite
         SetPrompt(string.Empty);
         QueueRedraw();
         _grantReward(GlobalPosition);
+        ReportCompletion();
     }
 }

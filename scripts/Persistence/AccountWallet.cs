@@ -12,12 +12,42 @@ public sealed class AccountWallet
     {
         _path = Path.Combine(accountDirectory, "wallet.json");
         _backupPath = Path.Combine(accountDirectory, "wallet.backup.json");
-        Gold = Math.Max(0L, SafeJsonFile.Read<WalletSave>(_path, _backupPath)?.Gold ?? 0L);
+        var save = SafeJsonFile.Read<WalletSave>(_path, _backupPath);
+        Gold = Math.Max(0L, save?.Gold ?? 0L);
+        HunterMarks = Math.Max(0L, save?.HunterMarks ?? 0L);
     }
 
     public event Action? Changed;
 
     public long Gold { get; private set; }
+    public long HunterMarks { get; private set; }
+
+    public void EarnHunterMarks(long amount)
+    {
+        HunterMarks += Math.Max(0L, amount);
+        _hasPendingChanges = true;
+        Changed?.Invoke();
+        TrySavePendingChanges();
+    }
+
+    public bool TrySpendHunterMarks(long amount)
+    {
+        if (amount < 0L || HunterMarks < amount)
+        {
+            return false;
+        }
+
+        HunterMarks -= amount;
+        _hasPendingChanges = true;
+        if (TrySavePendingChanges())
+        {
+            Changed?.Invoke();
+            return true;
+        }
+
+        HunterMarks += amount;
+        return false;
+    }
 
     public void Earn(long amount)
     {
@@ -62,7 +92,7 @@ public sealed class AccountWallet
 
         try
         {
-            SafeJsonFile.Write(_path, _backupPath, new WalletSave(Gold));
+            SafeJsonFile.Write(_path, _backupPath, new WalletSave(Gold, HunterMarks));
             _hasPendingChanges = false;
             return true;
         }
@@ -73,5 +103,5 @@ public sealed class AccountWallet
         }
     }
 
-    private sealed record WalletSave(long Gold);
+    private sealed record WalletSave(long Gold, long HunterMarks = 0L);
 }

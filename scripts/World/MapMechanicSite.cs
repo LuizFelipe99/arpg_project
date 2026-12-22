@@ -12,6 +12,14 @@ public partial class MapMechanicSite : Interactable
 
     public Color MarkerColor { get; private set; } = Colors.White;
     public bool IsMarked { get; protected set; } = true;
+    public virtual string? RarityId => null;
+
+    public event Action<MapMechanicSite>? Completed;
+
+    protected void ReportCompletion()
+    {
+        Completed?.Invoke(this);
+    }
 
     protected void BuildSite(Color markerColor, string prompt)
     {

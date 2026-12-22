@@ -25,6 +25,8 @@ public partial class GuardedChest : MapMechanicSite
 
     private GuardedChestRules _rules = null!;
     private StrongboxTier _tier = null!;
+
+    public override string? RarityId => _tier.RarityId;
     private Func<int, IReadOnlyList<Enemy>> _summonWave = null!;
     private Action<Vector2> _grantReward = null!;
     private Sprite2D _body = null!;
@@ -176,6 +178,7 @@ public partial class GuardedChest : MapMechanicSite
         Explode();
         SetPrompt("Strongbox destruído");
         _grantReward(GlobalPosition);
+        ReportCompletion();
     }
 
     private void Explode()

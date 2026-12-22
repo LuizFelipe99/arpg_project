@@ -57,6 +57,7 @@ public partial class Altar : MapMechanicSite
         IsUsed = true;
         IsMarked = false;
         Interacted -= Accept;
+        ReportCompletion();
         _visitor.Character.PotionBelt.Bless(
         [
             CreateEffect("altar_boon", _offer.Boon, _rules.BoonColorHex),
