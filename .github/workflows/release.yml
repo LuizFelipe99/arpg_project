@@ -38,7 +38,7 @@ jobs:
       - id: version
         shell: bash
         run: echo "version=$(dotnet msbuild launcher/ArpgLauncher.App -getProperty:Version)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: launcher
           path: build/launcher/ArpgLauncher.exe
@@ -54,7 +54,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - id: godot
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/godot
@@ -79,7 +79,7 @@ jobs:
           "$godot" --headless --path . --import
           "$godot" --headless --path . --export-release "Windows Desktop" "build/windows/ARPG Base.exe"
           test -f "build/windows/ARPG Base.pck"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: game
           path: build/windows
