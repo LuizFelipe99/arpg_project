@@ -9,6 +9,7 @@ namespace ArpgBase.Interface;
 public partial class CharacterSelection : Control
 {
     private const int MaximumCharacterCount = 12;
+    private const int VersionLabelMargin = 12;
     private const float ClassPortraitSize = 130f;
 
     private static readonly Vector2 ClassButtonSize = new(170f, 196f);
@@ -39,6 +40,14 @@ public partial class CharacterSelection : Control
         _nameField.TextSubmitted += _ => CreateCharacter();
         _createButton.Pressed += CreateCharacter;
         ShowCharacters();
+        AddChild(CreateVersionLabel());
+    }
+
+    private static Label CreateVersionLabel()
+    {
+        var versionLabel = new Label { Text = GameVersion.Describe(), Modulate = new Color(1f, 1f, 1f, 0.6f) };
+        versionLabel.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomLeft, LayoutPresetMode.Minsize, VersionLabelMargin);
+        return versionLabel;
     }
 
     private void BuildFamilyPicker()
