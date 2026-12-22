@@ -497,7 +497,7 @@ public partial class Enemy : CharacterBody2D
 
     private void ConfigureAnimation(int bodyHeight)
     {
-        if (Definition.Animation?.ForTexture(HasEliteTexture) is not { } animation)
+        if (Definition.Animation is not { } animation)
         {
             return;
         }

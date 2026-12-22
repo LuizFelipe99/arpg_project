@@ -23,7 +23,8 @@
         "coreColorHex": "d2ffa0"
       }
     },
-    "classId": "arcanist"
+    "classId": "arcanist",
+    "hasBackView": true
   },
   {
     "id": "classic",
@@ -90,7 +91,8 @@
         "coreColorHex": "ffffff"
       }
     },
-    "classId": "viking"
+    "classId": "viking",
+    "hasBackView": true
   },
   {
     "id": "duelist_blade",
@@ -116,7 +118,8 @@
         "coreColorHex": "a898c8"
       }
     },
-    "classId": "duelist"
+    "classId": "duelist",
+    "hasBackView": true
   },
   {
     "id": "duelist_shadow",
@@ -142,7 +145,8 @@
         "coreColorHex": "9cb4c0"
       }
     },
-    "classId": "duelist"
+    "classId": "duelist",
+    "hasBackView": true
   },
   {
     "id": "ranger",
@@ -168,6 +172,7 @@
         "coreColorHex": "d8c8a0"
       }
     },
-    "classId": "volley"
+    "classId": "volley",
+    "hasBackView": true
   }
 ]

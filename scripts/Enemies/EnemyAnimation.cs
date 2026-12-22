@@ -12,11 +12,4 @@ public sealed record EnemyAnimation(
     AnimationTrack Death,
     string? EliteTexturePath = null,
     AnimationTrack? RunDown = null,
-    AnimationTrack? RunUp = null,
-    int? EliteRowCount = null)
-{
-    public EnemyAnimation ForTexture(bool isEliteTexture)
-    {
-        return isEliteTexture ? this with { RowCount = EliteRowCount ?? RowCount, RunDown = null, RunUp = null } : this;
-    }
-}
+    AnimationTrack? RunUp = null);
