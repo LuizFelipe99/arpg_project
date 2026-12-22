@@ -54,7 +54,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 
 A roda do mouse muda o zoom da câmera em passos de 10%, de 60% (mais afastado) a 120% (mais perto), com uma transição suave de 0,25 s. Ela não age com o ponteiro sobre janelas, e o zoom escolhido fica em `user://settings.json` para todos os personagens; configurações antigas começam em 100%. Com a câmera mais afastada, o salto e o deslize do Golpe Cintilante parecem menores na tela, e ele passa a mirar também os inimigos que só aparecem com o zoom afastado, sempre dentro do alcance de 480.
 
-O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. A barra ainda não aparece sobre os amigos, porque a vida deles não passa pela rede.
+O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. No co-op, a barra de vida também aparece sobre os amigos que estão no mesmo lugar, com a mesma opção; a mana deles não aparece. A vida vai junto com o movimento, 20 vezes por segundo (`TownPresence`), então `ProtocolVersion` subiu para 18.
 
 **Mostrar FPS no canto da tela** (desligado por padrão) mostra no canto de baixo à direita os quadros por segundo e o tempo de cada quadro, atualizados 4 vezes por segundo (`FrameRateCounter`). A cor é verde a partir de 55 FPS, amarela a partir de 30 e vermelha abaixo disso.
 

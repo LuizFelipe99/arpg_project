@@ -77,7 +77,8 @@ public partial class TownPresence : Node
                 motion.AimAngle,
                 motion.LiftRatio,
                 motion.IsDashing,
-                motion.AttackCount);
+                motion.AttackCount,
+                _player.Vitals.HealthRatio);
         }
     }
 
@@ -106,10 +107,16 @@ public partial class TownPresence : Node
         TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered,
         TransferChannel = MotionTransferChannel)]
     private void ReceiveMotion(
-        double sentSeconds, Vector2 position, float aimAngle, float liftRatio, bool isDashing, int attackCount)
+        double sentSeconds,
+        Vector2 position,
+        float aimAngle,
+        float liftRatio,
+        bool isDashing,
+        int attackCount,
+        float healthRatio)
     {
         var isValid = double.IsFinite(sentSeconds) && position.IsFinite()
-            && float.IsFinite(aimAngle) && float.IsFinite(liftRatio);
+            && float.IsFinite(aimAngle) && float.IsFinite(liftRatio) && float.IsFinite(healthRatio);
         if (!isValid || !_remotePlayers.TryGetValue(Multiplayer.GetRemoteSenderId(), out var remotePlayer))
         {
             return;
@@ -118,6 +125,7 @@ public partial class TownPresence : Node
         remotePlayer.Follow(
             sentSeconds,
             new PlayerMotion(position, aimAngle, Mathf.Clamp(liftRatio, 0f, 1f), isDashing, attackCount));
+        remotePlayer.ShowHealth(Mathf.Clamp(healthRatio, 0f, 1f));
     }
 
     private void UpdateOwnSummary(CharacterSummary summary)

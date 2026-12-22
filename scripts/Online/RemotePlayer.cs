@@ -11,6 +11,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
     private PlayerAppearance _appearance = null!;
     private string _memberName = string.Empty;
     private int _shownAttackCount;
+    private float _healthRatio = 1f;
 
     public event Action<float, float>? Struck;
 
@@ -22,6 +23,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look);
         Visible = false;
         Wear(look);
+        AddHealthBar();
     }
 
     public void Wear(PlayerLook look)
@@ -43,6 +45,11 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         }
 
         _playback.Add(sentSeconds, motion);
+    }
+
+    public void ShowHealth(float healthRatio)
+    {
+        _healthRatio = healthRatio;
     }
 
     public override void _Process(double delta)
@@ -69,6 +76,13 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
     {
         DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
         DrawCircle(Vector2.Zero, 20f, new Color(0f, 0f, 0f, 0.4f));
+    }
+
+    private void AddHealthBar()
+    {
+        var healthBar = new OverheadBars();
+        healthBar.Initialize(() => _healthRatio);
+        AddChild(healthBar);
     }
 
     private void ShowAttack(int attackCount)
