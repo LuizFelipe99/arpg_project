@@ -119,7 +119,7 @@ O nome fica sempre visível sobre ele, na cor da raridade (por exemplo "Strongbo
 
 A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
 
-No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, mas o Strongbox e o tesouro final ainda existem só no jogo de quem abriu a sala.
+No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, e o Strongbox também: todos o veem no mapa e no minimapa, com a mesma raridade e a mesma onda, e qualquer um pode abri-lo. O tesouro final do Strongbox, do Mini-chefe e do Monstro do tesouro cai para todos que estiverem no mapa, e cada um rola o próprio, com os bônus de Paragon de quem abriu a sala. Se quem abriu a sala for para a cidade pelo portal, as ondas esperam ele voltar, e um Strongbox fechado só abre com ele no mapa. O Altar e os losangos do Mini-chefe e do Monstro do tesouro ainda aparecem só para quem abriu a sala. O código fica em `MapMechanicChannel`, e `ProtocolVersion` subiu para 19.
 
 ### Campo de Testes
 

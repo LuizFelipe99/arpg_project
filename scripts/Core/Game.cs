@@ -156,6 +156,9 @@ public partial class Game : Node2D
         _room.Horde.Initialize(_room, _horde, _navigator, _catalog, _player);
         _room.Echoes.Initialize(_room, _player, _catalog, _combatDirector);
         _room.BossFight.Initialize(_room, _hazards, _horde);
+        _room.Mechanics.Initialize(_room, _navigator, _catalog, _lootSpawner);
+        _mapMechanics.StrongboxPlaced += _room.Mechanics.Track;
+        _mapMechanics.TreasureGranted += _room.Mechanics.ShareTreasure;
         _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
         _room.GroundItems.Initialize(_room, _lootSpawner, _player, _catalog, _autosave.SavePendingChanges);
         return new HudServices(

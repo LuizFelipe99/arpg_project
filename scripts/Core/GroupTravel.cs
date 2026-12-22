@@ -62,6 +62,7 @@ public sealed class GroupTravel(
 
         room.Presence.EnterPlace(DescribePlace(zone));
         room.Horde.EnterZone(DescribeHordeRole(zone), Expedition.ActiveId ?? 0, navigator.CurrentVisit.Difficulty);
+        room.Mechanics.EnterZone(DescribeHordeRole(zone), Expedition.ActiveId ?? 0);
     }
 
     private Vector2 LocateLeader()
