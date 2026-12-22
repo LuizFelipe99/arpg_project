@@ -60,7 +60,7 @@ public partial class Hud : CanvasLayer
     public event Action? CharacterSwitchRequested;
     public event Action? QuitRequested;
     public event Action<int>? RiftRequested;
-    public event Action<string>? RiftBossRequested;
+    public event Action<string, RiftFightMode>? RiftBossRequested;
 
     public void Initialize(Player player, EnemyHorde horde, GameCatalog catalog, HudServices services)
     {
@@ -287,12 +287,17 @@ public partial class Hud : CanvasLayer
         _gemPanel.VisibilityChanged += UpdateItemComparison;
     }
 
+    public void InitializeRiftBossRules(Func<RiftBossDefinition, RiftFightMode, string?> findBossBlockReason)
+    {
+        _riftPanel.SetBossRules(findBossBlockReason);
+    }
+
     private void CreateRiftWindows(Character character, GameCatalog catalog, HudServices services)
     {
         _riftPanel = CreateStyledPanel<RiftPanel>();
         _riftPanel.Initialize(character, catalog, services.RiftPlanner, () => FindRiftBlockReason(services.Room));
         _riftPanel.RiftRequested += level => RiftRequested?.Invoke(level);
-        _riftPanel.BossRequested += bossId => RiftBossRequested?.Invoke(bossId);
+        _riftPanel.BossRequested += (bossId, mode) => RiftBossRequested?.Invoke(bossId, mode);
         _riftLeavePrompt = new RiftLeavePrompt();
         AddChild(_riftLeavePrompt);
         _riftLeavePrompt.Initialize(_roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"));

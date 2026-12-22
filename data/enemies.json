@@ -1149,5 +1149,27 @@
       "Physical": 0.15,
       "Ice": -0.2
     }
+  },
+  {
+    "id": "nyxhar",
+    "name": "Nyxhar, o Coração da Fenda",
+    "texturePath": "res://assets/sprites/nyxhar.png",
+    "bloodColor": "e04a7a",
+    "health": 140000,
+    "damage": 38,
+    "speed": 104,
+    "attackRange": 84,
+    "attackInterval": 1.25,
+    "experience": 15000,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 6,
+    "resistances": {
+      "Physical": 0.2,
+      "Fire": 0.2,
+      "Ice": 0.2,
+      "Lightning": 0.2,
+      "Poison": 0.2
+    }
   }
 ]

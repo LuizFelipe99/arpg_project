@@ -217,6 +217,22 @@ Os chefes ficam em `data/rift_bosses.json` (nível, arena, piso, cenário, cores
 
 O status **Paralisado** é novo no herói (`Player.StrikeAndParalyze`): ele não anda, não ataca e não usa magias, mas pode tomar poção, e um anel amarelo mostra o tempo que falta. Depois de uma paralisia, ele fica 3 s sem poder ser paralisado de novo. As mecânicas novas são perigos novos (em `scripts/Combat/Hazards`: `SeismicLeap`, `Stalactite`, `Shockwave`, `VoidPool`, `VoidClone`, `Collapse`, `PlagueCloud`, `SporeBurst`, `Contagion`, `Rewind`, `ClockHands` e `Hourglass`) que vão pela rede como os outros, então `ProtocolVersion` subiu para 15. A Nuvem, o Contágio e o Rebobinar acompanham os heróis de cada jogo, então no co-op cada um lida com os seus.
 
+### Tormento e chefe final
+
+O topo do endgame. Regras em `data/torment.json`:
+
+- **Chaves:** vencer uma Fenda de nível 25 ou mais tem 25% de chance de dar uma **Chave do Tormento** de um dos quatro chefes, sorteado. A chave vai direto para o personagem, como os fragmentos de chefe (`TormentKeys` no save), e aparece na aba Chefes. Cada jogador sorteia a própria chave no co-op.
+- **Enfrentar no Tormento:** a partir da Fenda 25, a aba Chefes mostra o botão **Tormento**, ao lado de **Enfrentar**, com o número de chaves daquele chefe. É preciso ter derrotado o chefe normal. Entrar gasta 1 chave. A luta tem a força de uma Fenda 28 (`fightRiftLevel`) e cada chefe ganha uma mecânica a mais, que a aba mostra quando o herói chega à Fenda 25:
+  - **Gorrak, Desabamento:** o chão desaba em faixas que atravessam a arena, uma depois da outra. Uma faixa vizinha à do herói fica de fora.
+  - **Vexara, Cópias que Atacam:** três ecos cercam o herói e disparam raios que se cruzam nele, duas vezes.
+  - **Morvhal, Florada:** quatro anéis de esporos estouram em volta dele, do mais perto ao mais longe.
+  - **Kael'thar, Badaladas:** as doze horas de um relógio em volta do centro da arena explodem uma a uma, e o centro bate no fim.
+  As quatro usam explosões, raios e esporos que já existiam (`HazardSequenceAction`), então o co-op já mostra tudo igual para todos. O dano e o raio de cada uma ficam em `tormentDamage` e `tormentRadius`, em `data/bosses.json`.
+- **Drops do Tormento:** o baú do Tormento (`reward`), chance de item Profano (35%), +30% de chance do único do chefe e 1 Essência da Ascensão.
+- **Selos:** a primeira vitória no Tormento de cada chefe dá um Selo (`TormentVictoryIds` no save, marcado com um ponto rosa no caminho). Saves antigos abrem sem Selos e sem chaves.
+- **Chefe final:** com os quatro Selos, abre-se **Nyxhar, o Coração da Fenda**, o quinto ponto do caminho. Não gasta chave e tem a força de uma Fenda 30 (`finalFightRiftLevel`). Mistura as mecânicas dos quatro (`ConvergencePattern`): na fase 1, Salto Sísmico, Poças do Vazio e Estalactites; na fase 2, Nuvem da Peste, Ponteiros, Esporos e Cópias do Vazio; na fase 3, as quatro mecânicas do Tormento, dois Saltos e o Colapso. Sempre solta um item Profano e 2 Essências da Ascensão, além dos três únicos exclusivos dele (Coração Partido das Fendas, Elmo dos Quatro Selos e Arco da Convergência), que também saem pelos fragmentos na mercadora. A arte é própria, em `tools/art/generate_bosses.py`: `python tools/art/generate_bosses.py 0 nyxhar` gera só ele.
+- **Co-op:** quem abre a sala usa a chave, e os amigos entram com Ir até o grupo, que mostra "chefe da Fenda nível 5 no Tormento" ou "chefe final das Fendas". O modo da luta vai junto com a expedição, então `ProtocolVersion` subiu para 17. Cada jogador ganha o próprio Selo.
+
 ## Bancada de Forja
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.

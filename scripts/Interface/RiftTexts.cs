@@ -10,6 +10,16 @@ public static class RiftTexts
         return $"{totalSeconds / 60}:{totalSeconds % 60:00}";
     }
 
+    public static string DescribeBossFight(RiftTicket ticket)
+    {
+        return ticket.Mode switch
+        {
+            RiftFightMode.Torment => $"chefe da Fenda nível {ticket.Level} no Tormento",
+            RiftFightMode.Final => "chefe final das Fendas",
+            _ => $"chefe da Fenda nível {ticket.Level}"
+        };
+    }
+
     public static string DescribeModifiers(IReadOnlyList<RiftModifierDefinition> modifiers)
     {
         return modifiers.Count == 0 ? string.Empty : string.Join("  •  ", modifiers.Select(modifier => modifier.Name));

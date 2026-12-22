@@ -18,4 +18,6 @@ public sealed class ClockworkPattern : IBossPattern
     {
         return phase < Boss.FinalPhase ? new HourglassAction(4, 1f, 1.8f) : new FinalHourAction();
     }
+
+    public IBossAction? CreateTormentAttack(int phase) => new ChimeAction();
 }

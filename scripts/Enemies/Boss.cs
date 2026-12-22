@@ -22,7 +22,8 @@ public partial class Boss : Enemy
         [BossPatternKind.Seismic] = new SeismicPattern(),
         [BossPatternKind.Void] = new VoidPattern(),
         [BossPatternKind.Plague] = new PlaguePattern(),
-        [BossPatternKind.Clockwork] = new ClockworkPattern()
+        [BossPatternKind.Clockwork] = new ClockworkPattern(),
+        [BossPatternKind.Convergence] = new ConvergencePattern()
     };
 
     private readonly Queue<IBossAction> _plannedActions = [];
@@ -184,7 +185,10 @@ public partial class Boss : Enemy
             return new PursueAction(Phase);
         }
 
-        var attacks = Patterns[Traits.Pattern].CreateAttacks(Phase);
+        var pattern = Patterns[Traits.Pattern];
+        IReadOnlyList<IBossAction> attacks = Traits.IsTormented && pattern.CreateTormentAttack(Phase) is { } tormentAttack
+            ? [.. pattern.CreateAttacks(Phase), tormentAttack]
+            : pattern.CreateAttacks(Phase);
         return attacks[_rotationIndex / 2 % attacks.Count];
     }
 

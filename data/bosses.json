@@ -92,7 +92,9 @@
     "leapRadius": 110,
     "quakeRadius": 230,
     "paralysisSeconds": 1.6,
-    "shockwaveDamage": 900
+    "shockwaveDamage": 900,
+    "tormentDamage": 520,
+    "tormentRadius": 110
   },
   {
     "enemyId": "vexara",
@@ -113,7 +115,9 @@
     "rewardCount": 6,
     "poolDamage": 70,
     "poolRadius": 72,
-    "collapseDamage": 950
+    "collapseDamage": 950,
+    "tormentDamage": 560,
+    "tormentRadius": 26
   },
   {
     "enemyId": "morvhal",
@@ -134,7 +138,9 @@
     "rewardCount": 6,
     "cloudDamage": 85,
     "sporeBurstDamage": 900,
-    "contagionDamage": 75
+    "contagionDamage": 75,
+    "tormentDamage": 600,
+    "tormentRadius": 80
   },
   {
     "enemyId": "kaelthar",
@@ -155,6 +161,42 @@
     "rewardCount": 7,
     "rewindDamage": 1100,
     "handDamage": 160,
-    "sandDamage": 95
+    "sandDamage": 95,
+    "tormentDamage": 620,
+    "tormentRadius": 110
+  },
+  {
+    "enemyId": "nyxhar",
+    "pattern": "Convergence",
+    "minionEnemyId": "plague_spore",
+    "shieldMessage": "",
+    "colorHex": "e04a7a",
+    "blastDamage": 560,
+    "blastRadius": 80,
+    "blastCount": 0,
+    "lineDamage": 0,
+    "chargeSpeed": 0,
+    "orbDamage": 0,
+    "orbCount": 0,
+    "sweepDamage": 0,
+    "safeZoneRadius": 0,
+    "minionCount": 3,
+    "rewardCount": 8,
+    "leapDamage": 460,
+    "leapRadius": 110,
+    "quakeRadius": 230,
+    "paralysisSeconds": 1.4,
+    "shockwaveDamage": 950,
+    "poolDamage": 75,
+    "poolRadius": 72,
+    "collapseDamage": 980,
+    "cloudDamage": 90,
+    "sporeBurstDamage": 920,
+    "contagionDamage": 80,
+    "rewindDamage": 1150,
+    "handDamage": 170,
+    "sandDamage": 100,
+    "tormentDamage": 600,
+    "tormentRadius": 95
   }
 ]

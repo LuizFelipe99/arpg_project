@@ -35,7 +35,13 @@ public partial class ExpeditionChannel : Node
     {
         var previousId = Current?.Id ?? 0;
         Current = new Expedition(
-            ++_lastExpeditionId, zoneId, difficultyId, seed, rift?.Level ?? 0, rift?.Act ?? 0);
+            ++_lastExpeditionId,
+            zoneId,
+            difficultyId,
+            seed,
+            rift?.Level ?? 0,
+            rift?.Act ?? 0,
+            rift?.Mode ?? RiftFightMode.Normal);
         if (!_room.IsHost)
         {
             return;
@@ -96,15 +102,16 @@ public partial class ExpeditionChannel : Node
         int seed,
         int riftLevel,
         int riftAct,
+        int riftMode,
         int previousId,
         Vector2 leaderPosition)
     {
-        if (SenderId != LeaderId || !leaderPosition.IsFinite() || riftLevel < 0)
+        if (SenderId != LeaderId || !leaderPosition.IsFinite() || riftLevel < 0 || !Enum.IsDefined((RiftFightMode)riftMode))
         {
             return;
         }
 
-        Current = new Expedition(expeditionId, zoneId, difficultyId, seed, riftLevel, riftAct);
+        Current = new Expedition(expeditionId, zoneId, difficultyId, seed, riftLevel, riftAct, (RiftFightMode)riftMode);
         Started?.Invoke(Current, previousId, leaderPosition);
         _room.Refresh();
     }
@@ -179,6 +186,7 @@ public partial class ExpeditionChannel : Node
             expedition.Seed,
             expedition.RiftLevel,
             expedition.RiftAct,
+            (int)expedition.RiftMode,
             previousId,
             leaderPosition);
     }

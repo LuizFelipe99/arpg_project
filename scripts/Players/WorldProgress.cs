@@ -12,6 +12,7 @@ public sealed class WorldProgress
     private readonly HashSet<string> _clearedDifficultyIds;
     private readonly HashSet<string> _unlockedMechanicIds;
     private readonly HashSet<string> _defeatedRiftBossIds;
+    private readonly HashSet<string> _tormentVictoryIds;
 
     public WorldProgress(GameCatalog catalog, CharacterSave save)
     {
@@ -31,6 +32,7 @@ public sealed class WorldProgress
         RecoverMechanics();
         HighestRiftLevel = Math.Max(0, save.HighestRiftLevel);
         _defeatedRiftBossIds = [.. save.DefeatedRiftBossIds.Where(id => catalog.FindRiftBoss(id) is not null)];
+        _tormentVictoryIds = [.. (save.TormentVictoryIds ?? []).Where(IsTormentBossId)];
     }
 
     public event Action? Changed;
@@ -43,6 +45,10 @@ public sealed class WorldProgress
     public int HighestRiftLevel { get; private set; }
     public bool HasUnlockedRifts => _clearedDifficultyIds.Contains(_catalog.Rifts.RequiredDifficultyId);
     public IReadOnlyCollection<string> DefeatedRiftBossIds => _defeatedRiftBossIds;
+    public IReadOnlyCollection<string> TormentVictoryIds => _tormentVictoryIds;
+    public int TormentSealCount => _catalog.RiftBosses.Count(boss => _tormentVictoryIds.Contains(boss.Id));
+    public bool HasAllTormentSeals => TormentSealCount == _catalog.RiftBosses.Count;
+    public bool HasReachedTorment => HighestRiftLevel >= _catalog.Torment.MinimumRiftLevel;
     public int HighestOpenableRiftLevel => Math.Min(HighestRiftLevel + 1, FindBlockingRiftBoss()?.UnlockRiftLevel ?? int.MaxValue);
 
     public RiftBossDefinition? FindBlockingRiftBoss()
@@ -51,9 +57,29 @@ public sealed class WorldProgress
             boss.UnlockRiftLevel >= HighestRiftLevel && !HasDefeated(boss));
     }
 
-    public bool HasDefeated(RiftBossDefinition boss) => _defeatedRiftBossIds.Contains(boss.Id);
+    public bool HasDefeated(RiftBossDefinition boss) =>
+        boss.IsFinal ? _tormentVictoryIds.Contains(boss.Id) : _defeatedRiftBossIds.Contains(boss.Id);
 
-    public bool HasUnlocked(RiftBossDefinition boss) => HasUnlockedRifts && HighestRiftLevel >= boss.UnlockRiftLevel;
+    public bool HasUnlocked(RiftBossDefinition boss) =>
+        boss.IsFinal ? HasAllTormentSeals : HasUnlockedRifts && HighestRiftLevel >= boss.UnlockRiftLevel;
+
+    public bool HasTormentSeal(RiftBossDefinition boss) => !boss.IsFinal && _tormentVictoryIds.Contains(boss.Id);
+
+    public bool RecordTormentVictory(RiftBossDefinition boss)
+    {
+        if (!_tormentVictoryIds.Add(boss.Id))
+        {
+            return false;
+        }
+
+        Changed?.Invoke();
+        return true;
+    }
+
+    private bool IsTormentBossId(string bossId)
+    {
+        return _catalog.FindRiftBoss(bossId) is not null || _catalog.Torment.FinalBoss.Id == bossId;
+    }
 
     public bool RecordRiftBossVictory(RiftBossDefinition boss)
     {
