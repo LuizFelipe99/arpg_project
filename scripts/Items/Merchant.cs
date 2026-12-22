@@ -33,7 +33,7 @@ public sealed class Merchant(
     {
         _stock.Clear();
         var offeredGroups = catalog.Items
-            .Where(definition => !definition.IsUnique && character.CanUse(definition))
+            .Where(definition => !definition.IsExclusive && character.CanUse(definition))
             .GroupBy(definition => definition.Slot)
             .OrderBy(_ => random.Next())
             .Take(catalog.Economy.StockSize);

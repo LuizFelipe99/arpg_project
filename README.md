@@ -89,6 +89,21 @@ Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada
 
 Eles somam de 15% (Gorrak) a 20% (Kael'thar) de dano à magia. No DPS estimado, ficam na mesma faixa do Coração Forjado, o único mais forte dos atos.
 
+### Itens de build e progressão
+
+A lista completa de atributos, bônus, builds e degraus está em `docs/ITENS.md`.
+
+**Itens de build** são versões das peças de `items.json` voltadas a uma das 11 builds (por exemplo, Cajado de Gelo **da Geada**). Metade dos bônus, arredondada para cima (`focusedAffixRatio`), sai dos `focusStats` da build; os outros são sorteados, sem bônus de outro elemento nem a velocidade que a classe não usa. As faixas são as mesmas dos itens normais: a vantagem é a combinação. Eles ficam em `data/builds.json` e são montados em `GameCatalog`, como os Únicos. Forja, essências, gemas, baú e troca funcionam neles; a mercadora e o Baú do Caçador não os oferecem.
+
+- **Mundo:** do nível 11 em diante, um item Raro ou melhor tem 20% de chance de virar a versão de build, quando a peça sorteada tem uma.
+- **Chefes:** cada chefe solta, além do drop normal, um item das builds dele: 35% nos atos, 60% nas Fendas e 100% em Nyxhar. O mapa do mundo e a aba Chefes da Fenda mostram as builds de cada um.
+
+**Armas de um elemento** não sorteiam mais dano de outro elemento.
+
+**Progressão dos itens.** Bônus em porcentagem de poder começam em 40% da faixa no nível 1 e chegam à faixa cheia no nível 60 (`fullPowerLevel` de cada bônus). Projéteis, recarga, níveis de magia e ignorar resistência têm nível mínimo (`minimumItemLevel` em `data/affixes.json`). Lendário e Profano ganham peso com o nível (`minimumItemLevel` e `fullWeightLevel` em `data/rarities.json`). Itens de saves antigos mantêm os valores que já tinham.
+
+**Degraus do Normal.** `progressionSteps` em `data/difficulties.json` dá mais vida e dano aos monstros comuns nos níveis 10, 20 e 30, para cada ato pedir equipamento novo. Não vale para chefes nem para Pesadelo e Inferno.
+
 Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento que caem 3 vezes mais (por exemplo, anéis e amuletos na Cripta, armas no Rio de Lava). Os outros tipos continuam caindo, com chance menor. O mapa do mundo mostra a especialidade ao passar o mouse sobre o mapa. Fica em `specialty` de `data/zones.json`; mapa novo só precisa da linha.
 
 **Lava.** Uma zona pode ter `liquid` em `data/zones.json` (textura, cor do brilho, quantidade de lagos e de rios e largura dos rios). No ato 4, os Campos de Cinza têm poças de lava, o Rio de Lava tem rios que cortam o mapa e lagos, a Forja tem canais e poças, o Bastião das Brasas tem as piscinas de lava da praça e o Coração da Forja tem um fosso de lava em volta da arena, com passagem na entrada e na saída. A lava fica em `ZoneLayout.LiquidCells`: ninguém anda nela (jogadores e monstros colidem na camada de física 5, e o caminho dos monstros evita), mas projéteis e magias passam por cima. Os lagos e rios ficam longe do centro das clareiras, e `LiquidPlanner` abre pontes onde um rio separaria clareiras que antes eram ligadas, sempre pelo menor trecho de lava. `LiquidPainter` desenha a borda de rocha conforme os vizinhos, com três variações do miolo, sem sombra do ambiente e com algumas luzes de brilho.

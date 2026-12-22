@@ -51,8 +51,11 @@ public sealed record CharacterClass(
     float SkillDamageScale = 1f,
     string FamilyId = "",
     string? StartingShieldId = null,
-    ProjectileLook ProjectileLook = ProjectileLook.Orb)
+    ProjectileLook ProjectileLook = ProjectileLook.Orb,
+    string? AffixClassId = null)
 {
+    public string LootClassId => AffixClassId ?? Id;
+
     public bool IsMelee => AttackRange > 0f;
 
     public StatType ResolveStat(StatType stat) => stat == StatType.ClassSpeed ? SpeedStat : stat;

@@ -15,22 +15,56 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
 
     public ItemInstance Generate(int itemLevel, LootQuality quality, float rarityBonus, LootSpecialty? specialty)
     {
-        var definition = PickBaseItem(specialty);
-        var rarity = random.PickWeighted(
-            catalog.Rarities, candidate => CalculateRarityWeight(candidate, quality, rarityBonus));
-        return Create(definition, rarity, itemLevel);
+        var rarity = RollRarity(itemLevel, quality, rarityBonus);
+        return Create(PickWorldItem(specialty, rarity, itemLevel), rarity, itemLevel);
     }
 
     public ItemInstance GenerateWithRarity(int itemLevel, RarityDefinition rarity)
     {
-        return Create(PickBaseItem(null), rarity, itemLevel);
+        return Create(PickWorldItem(null, rarity, itemLevel), rarity, itemLevel);
+    }
+
+    public ItemInstance? GenerateBossBuildItem(string bossEnemyId, int itemLevel, float rarityBonus)
+    {
+        var candidates = catalog.FindBossBuildItems(bossEnemyId);
+        var drop = catalog.BuildRules.FindBossDrop(bossEnemyId);
+        if (candidates.Count == 0 || drop is null || random.NextSingle() >= drop.DropChance)
+        {
+            return null;
+        }
+
+        var buildId = drop.BuildIds[random.Next(drop.BuildIds.Count)];
+        var buildItems = candidates.Where(item => item.Build!.Id == buildId).ToList();
+        var definition = buildItems[random.Next(buildItems.Count)];
+        return Create(definition, RollRarity(itemLevel, LootQuality.Boss, rarityBonus), itemLevel);
+    }
+
+    private RarityDefinition RollRarity(int itemLevel, LootQuality quality, float rarityBonus)
+    {
+        return random.PickWeighted(
+            catalog.Rarities, candidate => CalculateRarityWeight(candidate, itemLevel, quality, rarityBonus));
+    }
+
+    private ItemDefinition PickWorldItem(LootSpecialty? specialty, RarityDefinition rarity, int itemLevel)
+    {
+        var baseItem = PickBaseItem(specialty);
+        var rules = catalog.BuildRules;
+        if (itemLevel < rules.MinimumWorldLevel
+            || rarity.AffixCount < rules.MinimumAffixCount
+            || random.NextSingle() >= rules.WorldDropChance)
+        {
+            return baseItem;
+        }
+
+        var buildVersions = catalog.BuildItems.Where(item => item.Build!.IsMadeFrom(item, baseItem)).ToList();
+        return buildVersions.Count == 0 ? baseItem : buildVersions[random.Next(buildVersions.Count)];
     }
 
     private ItemDefinition PickBaseItem(LootSpecialty? specialty)
     {
         var slot = random.PickWeighted(Enum.GetValues<EquipmentSlot>(), candidate => WeighSlot(candidate, specialty));
         var classGroups = catalog.Items
-            .Where(item => item.Slot == slot && !item.IsUnique)
+            .Where(item => item.Slot == slot && !item.IsExclusive)
             .GroupBy(item => item.ClassId)
             .ToList();
         var candidates = classGroups[random.Next(classGroups.Count)].ToList();
@@ -40,16 +74,14 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     public ItemInstance GenerateForSlot(
         int itemLevel, LootQuality quality, float rarityBonus, EquipmentSlot slot, Func<ItemDefinition, bool> isUsable)
     {
-        var candidates = catalog.Items.Where(item => item.Slot == slot && !item.IsUnique && isUsable(item)).ToList();
+        var candidates = catalog.Items.Where(item => item.Slot == slot && !item.IsExclusive && isUsable(item)).ToList();
         if (candidates.Count == 0)
         {
-            candidates = catalog.Items.Where(item => item.Slot == slot && !item.IsUnique).ToList();
+            candidates = catalog.Items.Where(item => item.Slot == slot && !item.IsExclusive).ToList();
         }
 
         var definition = candidates[random.Next(candidates.Count)];
-        var rarity = random.PickWeighted(
-            catalog.Rarities, candidate => CalculateRarityWeight(candidate, quality, rarityBonus));
-        return Create(definition, rarity, itemLevel);
+        return Create(definition, RollRarity(itemLevel, quality, rarityBonus), itemLevel);
     }
 
     private static float WeighSlot(EquipmentSlot slot, LootSpecialty? specialty)
@@ -101,36 +133,54 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         int affixCount,
         IReadOnlySet<StatType> excludedStats)
     {
-        var availableAffixes = ListAvailableAffixes(definition, rarity)
+        var availableAffixes = ListAvailableAffixes(definition, rarity, itemLevel)
             .Where(affix => !excludedStats.Contains(affix.Range.Stat))
             .ToList();
 
+        var focusedAffixCount = definition.Build is null ? 0 : catalog.BuildRules.CountFocusedAffixes(affixCount);
         for (var affixIndex = 0; affixIndex < affixCount && availableAffixes.Count > 0; affixIndex++)
         {
-            var selectedAffix = random.PickWeighted(availableAffixes, affix => affix.Weight);
+            var candidates = affixIndex < focusedAffixCount
+                ? PreferFocusedAffixes(availableAffixes, definition.Build!)
+                : availableAffixes;
+            var selectedAffix = random.PickWeighted(candidates, affix => affix.Weight);
             availableAffixes.RemoveAll(affix => affix.Range.Stat == selectedAffix.Range.Stat);
             yield return RollStat(selectedAffix.Range, rarity, itemLevel);
         }
     }
 
-    public List<AffixDefinition> ListAvailableAffixes(ItemDefinition definition, RarityDefinition rarity)
+    private static List<AffixDefinition> PreferFocusedAffixes(List<AffixDefinition> affixes, BuildDefinition build)
+    {
+        var focusedAffixes = affixes.Where(affix => build.FocusStats.Contains(affix.Range.Stat)).ToList();
+        return focusedAffixes.Count > 0 ? focusedAffixes : affixes;
+    }
+
+    public List<AffixDefinition> ListAvailableAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
         return catalog.Affixes
             .Where(affix => affix.CanRollOn(definition) && affix.Range.Stat != definition.BaseStat.Stat)
             .Where(affix => ReachesMinimumRarity(affix, rarity))
-            .Where(affix => MatchesWeaponElement(affix, definition))
+            .Where(affix => itemLevel >= affix.MinimumItemLevel)
+            .Where(affix => MatchesFocusElement(affix, definition))
+            .Where(affix => SuitsBuild(affix, definition))
             .ToList();
     }
 
-    private static bool MatchesWeaponElement(AffixDefinition affix, ItemDefinition definition)
+    private static bool MatchesFocusElement(AffixDefinition affix, ItemDefinition definition)
     {
-        if (definition.Slot != EquipmentSlot.Weapon || definition.Element is not { } weaponElement)
+        if (definition.FocusElement is not { } focusElement)
         {
             return true;
         }
 
-        var affixElement = ElementStats.FindSkillLevelElement(affix.Range.Stat);
-        return affixElement is null || affixElement == weaponElement;
+        var affixElement = ElementStats.FindElement(affix.Range.Stat);
+        return affixElement is null || affixElement == focusElement;
+    }
+
+    private bool SuitsBuild(AffixDefinition affix, ItemDefinition definition)
+    {
+        return definition.Build is not { } build
+            || catalog.GetClassOrDefault(build.ClassId).BenefitsFrom(affix.Range.Stat);
     }
 
     private bool ReachesMinimumRarity(AffixDefinition affix, RarityDefinition rarity)
@@ -151,9 +201,10 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return new StatRoll(range.Stat, StatScaling.Scale(range, rarity, itemLevel, rolledValue));
     }
 
-    private static float CalculateRarityWeight(RarityDefinition rarity, LootQuality quality, float rarityBonus)
+    private static float CalculateRarityWeight(
+        RarityDefinition rarity, int itemLevel, LootQuality quality, float rarityBonus)
     {
-        var weight = rarity.Weight * (1f + rarityBonus * rarity.AffixCount);
+        var weight = rarity.CalculateLevelWeight(itemLevel) * (1f + rarityBonus * rarity.AffixCount);
         return quality switch
         {
             LootQuality.Boss => rarity.AffixCount >= MinimumBossAffixCount ? weight : 0f,

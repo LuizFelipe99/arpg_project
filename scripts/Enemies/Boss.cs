@@ -50,6 +50,7 @@ public partial class Boss : Enemy
     protected override bool ShowsHealthBar => false;
     protected override float HealthGrowthPerLevel => 0.22f;
     protected override float HealthMultiplier => Difficulty.BossHealthMultiplier;
+    protected override ProgressionStep ProgressionStep => DifficultyDefinition.InitialStep;
     protected override Color HitTint => new(1.35f, 1.3f, 1.3f);
 
     private float NextPhaseThreshold => Phase >= FinalPhase ? 0f : 1f - Phase / (float)FinalPhase;

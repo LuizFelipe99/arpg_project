@@ -18,7 +18,8 @@
       "stat": "AttackSpeed",
       "minimum": 0.06,
       "maximum": 0.14,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -32,7 +33,8 @@
       "stat": "CastSpeed",
       "minimum": 0.06,
       "maximum": 0.14,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -46,7 +48,8 @@
       "stat": "CriticalChance",
       "minimum": 0.03,
       "maximum": 0.07,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -109,7 +112,8 @@
       "stat": "AttackSpeed",
       "minimum": 0.03,
       "maximum": 0.07,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Armor",
@@ -123,7 +127,8 @@
       "stat": "CastSpeed",
       "minimum": 0.03,
       "maximum": 0.07,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Armor",
@@ -158,7 +163,8 @@
       "Weapon"
     ],
     "weight": 8,
-    "classId": "arcanist"
+    "classId": "arcanist",
+    "minimumItemLevel": 20
   },
   {
     "range": {
@@ -218,7 +224,8 @@
       "stat": "BlockChance",
       "minimum": 0.02,
       "maximum": 0.04,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Shield"
@@ -231,7 +238,8 @@
       "stat": "FireDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -247,7 +255,8 @@
       "stat": "IceDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -263,7 +272,8 @@
       "stat": "LightningDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -279,7 +289,8 @@
       "stat": "DeathDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -295,7 +306,8 @@
       "stat": "PoisonDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -394,7 +406,8 @@
       "stat": "SkillDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -409,7 +422,8 @@
       "stat": "CriticalDamage",
       "minimum": 0.08,
       "maximum": 0.2,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -441,7 +455,8 @@
       "stat": "PhysicalDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -509,7 +524,8 @@
       "stat": "CooldownReduction",
       "minimum": 0.03,
       "maximum": 0.08,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Helmet",
@@ -519,7 +535,8 @@
     ],
     "weight": 10,
     "classId": null,
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 10
   },
   {
     "range": {
@@ -535,7 +552,8 @@
     ],
     "weight": 4,
     "classId": null,
-    "minimumRarityId": "legendary"
+    "minimumRarityId": "legendary",
+    "minimumItemLevel": 30
   },
   {
     "range": {
@@ -551,7 +569,8 @@
     ],
     "weight": 5,
     "classId": "arcanist",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
@@ -567,7 +586,8 @@
     ],
     "weight": 5,
     "classId": "arcanist",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
@@ -583,7 +603,8 @@
     ],
     "weight": 5,
     "classId": "arcanist",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
@@ -599,14 +620,16 @@
     ],
     "weight": 5,
     "classId": "viking",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
       "stat": "ResistancePenetration",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -614,14 +637,16 @@
     ],
     "weight": 6,
     "classId": null,
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 20
   },
   {
     "range": {
       "stat": "AttackSpeed",
       "minimum": 0.06,
       "maximum": 0.14,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -635,7 +660,8 @@
       "stat": "PhysicalDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -660,7 +686,8 @@
     ],
     "weight": 5,
     "classId": "duelist",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
@@ -676,7 +703,8 @@
     ],
     "weight": 5,
     "classId": "arcanist",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
@@ -692,14 +720,16 @@
     ],
     "weight": 5,
     "classId": "arcanist",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
       "stat": "AttackSpeed",
       "minimum": 0.06,
       "maximum": 0.14,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -719,14 +749,16 @@
       "Weapon"
     ],
     "weight": 8,
-    "classId": "volley"
+    "classId": "volley",
+    "minimumItemLevel": 20
   },
   {
     "range": {
       "stat": "PhysicalDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -742,7 +774,8 @@
       "stat": "PoisonDamage",
       "minimum": 0.05,
       "maximum": 0.12,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Weapon",
@@ -783,7 +816,8 @@
     ],
     "weight": 5,
     "classId": "volley",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   },
   {
     "range": {
@@ -799,6 +833,7 @@
     ],
     "weight": 5,
     "classId": "volley",
-    "minimumRarityId": "rare"
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 15
   }
 ]

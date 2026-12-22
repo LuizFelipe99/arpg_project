@@ -68,7 +68,12 @@ public enum LootQuality
     Boss
 }
 
-public sealed record StatRange(StatType Stat, float Minimum, float Maximum, bool ScalesWithLevel);
+public sealed record StatRange(
+    StatType Stat,
+    float Minimum,
+    float Maximum,
+    bool ScalesWithLevel,
+    int FullPowerLevel = 0);
 
 public sealed record ItemDefinition(
     string Id,
@@ -80,9 +85,17 @@ public sealed record ItemDefinition(
     bool IsTwoHanded,
     string? ClassId,
     UniqueDefinition? Unique = null,
-    string? Focus = null)
+    string? Focus = null,
+    BuildDefinition? Build = null,
+    string? AffixClassId = null)
 {
     public bool IsUnique => Unique is not null;
+
+    public bool IsExclusive => IsUnique || Build is not null;
+
+    public string? AffixSourceClassId => AffixClassId ?? ClassId;
+
+    public Element? FocusElement => Build?.Element ?? (Slot == EquipmentSlot.Weapon ? Element : null);
 
     public bool IsSameTypeAs(ItemDefinition other) => Slot == other.Slot && IsTwoHanded == other.IsTwoHanded;
 }
@@ -102,18 +115,33 @@ public sealed record RarityDefinition(
     bool IsUnique = false,
     float MinimumRoll = 0f,
     string? Description = null,
-    string? AscendsToId = null);
+    string? AscendsToId = null,
+    int MinimumItemLevel = 0,
+    int FullWeightLevel = 0)
+{
+    public float CalculateLevelWeight(int itemLevel)
+    {
+        if (itemLevel >= FullWeightLevel)
+        {
+            return Weight;
+        }
+
+        var unlockedLevels = Math.Max(0, itemLevel - MinimumItemLevel);
+        return Weight * unlockedLevels / (FullWeightLevel - MinimumItemLevel);
+    }
+}
 
 public sealed record AffixDefinition(
     StatRange Range,
     EquipmentSlot[] Slots,
     float Weight,
     string? ClassId,
-    string? MinimumRarityId = null)
+    string? MinimumRarityId = null,
+    int MinimumItemLevel = 0)
 {
     public bool CanRollOn(ItemDefinition definition)
     {
         return Slots.Contains(definition.Slot)
-            && (ClassId is null || definition.ClassId is null || ClassId == definition.ClassId);
+            && (ClassId is null || definition.AffixSourceClassId is null || ClassId == definition.AffixSourceClassId);
     }
 }

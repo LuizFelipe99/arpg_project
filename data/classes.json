@@ -61,7 +61,8 @@
     "attackRange": 0,
     "startingItemId": "death_wand",
     "titleSkinId": "archmage",
-    "familyId": "mage"
+    "familyId": "mage",
+    "affixClassId": "arcanist"
   },
   {
     "id": "necromancer",
@@ -93,7 +94,8 @@
     "attackRange": 0,
     "startingItemId": "poison_wand",
     "titleSkinId": "classic",
-    "familyId": "mage"
+    "familyId": "mage",
+    "affixClassId": "arcanist"
   },
   {
     "id": "viking",
@@ -166,7 +168,8 @@
     "startingItemId": "north_sword",
     "titleSkinId": "viking_frost",
     "familyId": "warrior",
-    "startingShieldId": "oak_shield"
+    "startingShieldId": "oak_shield",
+    "affixClassId": "viking"
   },
   {
     "id": "duelist",
@@ -264,7 +267,8 @@
     "titleSkinId": "ranger",
     "familyId": "archer",
     "startingItemId": "venom_bow",
-    "projectileLook": "Arrow"
+    "projectileLook": "Arrow",
+    "affixClassId": "volley"
   },
   {
     "id": "marksman",
@@ -297,6 +301,7 @@
     "titleSkinId": "ranger",
     "familyId": "archer",
     "startingItemId": "long_bow",
-    "projectileLook": "Arrow"
+    "projectileLook": "Arrow",
+    "affixClassId": "volley"
   }
 ]
