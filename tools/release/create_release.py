@@ -39,6 +39,8 @@ def create_package(name, files, game_directory, output_directory, base_url):
             archive.write(path, entry_name)
 
     described_files = [describe_file(path, entry_name) for path, entry_name in entries]
+    content_hash = hashlib.sha256("".join(file["sha256"] for file in described_files).encode()).hexdigest()
+    print(f"{name}: {archive_path.stat().st_size} bytes, conteúdo {content_hash}")
     return {"name": name, **describe_asset(archive_path, base_url), "files": described_files}
 
 
