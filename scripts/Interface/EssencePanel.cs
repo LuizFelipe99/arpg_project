@@ -12,8 +12,6 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         + "Itens equipados precisam ser tirados antes.";
     private const string ChooseEssenceText = "Escolha uma essência.";
     private const string IrreversibleWarning = "O resultado não pode ser desfeito, mesmo que saia pior.";
-    private const string PaymentFailure = "Não foi possível pagar o ouro. Nada mudou.";
-    private const string ApplyFailure = "O item ou a essência não estão mais na mochila. O ouro voltou.";
     private const string MutedColorHex = "9c95a8";
 
     private const int EssenceColumns = 2;
@@ -40,7 +38,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
     private GameCatalog _catalog = null!;
     private EssenceCrafter _crafter = null!;
     private AccountWallet _wallet = null!;
-    private Action _saveCharacter = null!;
+    private CurrencyApplier _currencyApplier = null!;
     private EssencePreviewDescriber _previewDescriber = null!;
     private ItemDescriber _itemDescriber = null!;
     private ItemInstance? _selectedItem;
@@ -60,7 +58,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         GameCatalog catalog,
         EssenceCrafter crafter,
         AccountWallet wallet,
-        Action saveCharacter,
+        CurrencyApplier currencyApplier,
         ItemTooltip tooltip,
         PanelTabs tabs)
     {
@@ -68,7 +66,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         _catalog = catalog;
         _crafter = crafter;
         _wallet = wallet;
-        _saveCharacter = saveCharacter;
+        _currencyApplier = currencyApplier;
         _previewDescriber = new EssencePreviewDescriber(catalog, crafter);
         _itemDescriber = new ItemDescriber(catalog);
         _selectedSlot.Initialize(SelectedSlotSize);
@@ -89,16 +87,6 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         _statusLabel.Text = string.Empty;
         Refresh();
         ReservationsChanged?.Invoke();
-    }
-
-    public void Prepare(ItemInstance item, string currencyId)
-    {
-        _selectedItem = item;
-        _isShowingComparison = false;
-        _statusLabel.Text = string.Empty;
-        Refresh();
-        ReservationsChanged?.Invoke();
-        ReceiveCurrency(currencyId, false);
     }
 
     public void ReceiveCurrency(string currencyId, bool isMovingAll)
@@ -285,27 +273,13 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
             return;
         }
 
-        if (FindRejection(essence) is not null
-            || _crafter.Apply(originalItem, essence, _chosenStat) is not { } modifiedItem)
+        var result = _currencyApplier.Use(originalItem, essence.Id, _chosenStat);
+        if (result.ModifiedItem is not { } modifiedItem)
         {
+            _statusLabel.Text = result.FailureReason;
             return;
         }
 
-        var goldCost = CalculateCost(originalItem, essence);
-        if (!_wallet.TryExchange(-goldCost))
-        {
-            _statusLabel.Text = PaymentFailure;
-            return;
-        }
-
-        if (!_character.TryApplyEssence(originalItem, modifiedItem, essence.Id))
-        {
-            _wallet.TryExchange(goldCost);
-            _statusLabel.Text = ApplyFailure;
-            return;
-        }
-
-        _saveCharacter();
         ShowComparison(originalItem, modifiedItem, essence);
         ItemModified?.Invoke(modifiedItem);
     }
