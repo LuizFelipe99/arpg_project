@@ -72,6 +72,15 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         ReservationsChanged?.Invoke();
     }
 
+    public void Prepare(ItemInstance item, string currencyId)
+    {
+        _selectedItem = item;
+        _statusLabel.Text = string.Empty;
+        Refresh();
+        ReservationsChanged?.Invoke();
+        ReceiveCurrency(currencyId, false);
+    }
+
     public void ReceiveCurrency(string currencyId, bool isMovingAll)
     {
         if (_catalog.FindGem(currencyId) is not { } gem || gem == _selectedGem)

@@ -48,6 +48,7 @@ public partial class Hud : CanvasLayer
     private GemPanel _gemPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private ContractTrackerView _contractTrackerView = null!;
+    private CurrencyUseChecker _currencyUseChecker = null!;
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
     private RiftLeavePrompt _riftLeavePrompt = null!;
@@ -85,7 +86,9 @@ public partial class Hud : CanvasLayer
             services.Wallet,
             [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _roomPanel],
             searchQuery,
-            _itemTooltip);
+            _itemTooltip,
+            _currencyUseChecker = new CurrencyUseChecker(catalog, services.EssenceCrafter));
+        _inventoryPanel.CurrencyUseRequested += OpenCurrencyUse;
         _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
@@ -461,6 +464,20 @@ public partial class Hud : CanvasLayer
     {
         wideWindow.VisibilityChanged += () => _inventoryPanel.Visible &= !wideWindow.Visible;
         _inventoryPanel.VisibilityChanged += () => wideWindow.Visible &= !_inventoryPanel.Visible;
+    }
+
+    private void OpenCurrencyUse(string currencyId, ItemInstance item)
+    {
+        CloseCounters();
+        if (_currencyUseChecker.IsEssence(currencyId))
+        {
+            OpenCounter(_essencePanel);
+            _essencePanel.Prepare(item, currencyId);
+            return;
+        }
+
+        OpenCounter(_gemPanel);
+        _gemPanel.Prepare(item, currencyId);
     }
 
     private void OpenCounter(Control counter)

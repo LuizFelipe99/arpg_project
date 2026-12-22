@@ -274,6 +274,8 @@ O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. A
 - **Mutação:** não troca o bônus travado, e o bônus novo nunca repete um que o item já tem.
 - **Ascensão:** não funciona em Comum, Lendário, Profano nem Único. Os bônus atuais e os valores deles ficam iguais; os que faltam saem na faixa da raridade nova, e a Perfeição depois sorteia todos de novo nessa faixa. Item selado continua com o bônus extra. O degrau seguinte de cada raridade fica em `ascendsToId`, em `data/rarities.json`.
 
+**Usar direto da mochila:** fora da bancada, botão direito numa essência ou gema da mochila "pega" ela. O cursor vira o ícone, o ícone na mochila ganha borda dourada e a mochila destaca os itens em que ela serve e escurece os outros. Passar o mouse num item mostra o motivo quando não serve (o mesmo texto da bancada, ou "Item travado"). Clicar num item que serve abre a aba **Essências** ou **Gemas** da bancada em qualquer lugar do mundo, já com o item e a essência ou gema escolhidos, para conferir a prévia e o custo e apertar **Usar essência** ou **Engastar**. A bancada continua no item modificado, então dá para usar várias vezes seguidas (vários Caos, por exemplo). Botão direito, Esc ou um clique fora da interface soltam o que está na mão. Itens equipados não recebem: a bancada só mexe em itens da mochila, e o aviso pede para tirar o item. A regra de "serve ou não" é a mesma da bancada (`CurrencyUseChecker`, que usa `EssenceCrafter` e `GemSocketer`).
+
 Uma essência que não serve para o item fica desativada. O que cada essência faz, o custo e o motivo de estar desativada aparecem ao passar o mouse sobre ela, para a bancada caber na tela. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
 
 ### Gemas

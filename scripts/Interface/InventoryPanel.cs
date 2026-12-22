@@ -18,7 +18,8 @@ public partial class InventoryPanel : PanelContainer
     private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
     private const float AlmostFullRatio = 0.9f;
     private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
-    private const string CurrencyIdleHint = "Use na bancada (essências e gemas) ou guarde no baú.";
+    private const string CurrencyIdleHint = "Botão direito: pegar e usar direto num item da mochila.";
+    private const string EquippedItemRefusal = "Tire o item para usar nele: a bancada só mexe em itens da mochila.";
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
@@ -67,6 +68,10 @@ public partial class InventoryPanel : PanelContainer
     private DamageEstimator _damageEstimator = null!;
     private ItemSearchQuery _searchQuery = null!;
     private ItemSearch _itemSearch = null!;
+    private CurrencyUseChecker _currencyUseChecker = null!;
+    private readonly HeldCurrency _heldCurrency = new();
+
+    public event Action<string, ItemInstance>? CurrencyUseRequested;
 
     private IItemReceiver? ActiveReceiver => _itemReceivers.FirstOrDefault(receiver => receiver.IsReceiving);
 
@@ -79,8 +84,10 @@ public partial class InventoryPanel : PanelContainer
         AccountWallet wallet,
         IReadOnlyList<IItemReceiver> itemReceivers,
         ItemSearchQuery searchQuery,
-        ItemTooltip tooltip)
+        ItemTooltip tooltip,
+        CurrencyUseChecker currencyUseChecker)
     {
+        _currencyUseChecker = currencyUseChecker;
         _searchQuery = searchQuery;
         _itemSearch = new ItemSearch(catalog);
         _hintLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
@@ -103,6 +110,7 @@ public partial class InventoryPanel : PanelContainer
         wallet.Changed += RefreshWhenVisible;
         searchQuery.Changed += RefreshWhenVisible;
         VisibilityChanged += HandleVisibilityChanged;
+        _heldCurrency.Changed += RefreshWhenVisible;
         foreach (var receiver in itemReceivers)
         {
             receiver.ReservationsChanged += RefreshWhenVisible;
@@ -116,7 +124,7 @@ public partial class InventoryPanel : PanelContainer
             var slotButton = new ItemSlotButton();
             slotButton.Initialize(layout.Area.Size, $"res://assets/items/{layout.GhostIcon}.png");
             slotButton.Position = layout.Area.Position;
-            slotButton.PrimaryClicked += item => Unequip(layout.Slot, item);
+            slotButton.PrimaryClicked += item => HandleEquipmentClick(layout.Slot, item);
             slotButton.Hovered += tooltip.Track;
             _equipmentButtons[layout.Slot] = slotButton;
             _equipmentArea.AddChild(slotButton);
@@ -129,10 +137,11 @@ public partial class InventoryPanel : PanelContainer
         {
             var inventoryButton = new ItemSlotButton();
             inventoryButton.Initialize(InventorySlotSize);
-            inventoryButton.PrimaryClicked += item => Activate(inventoryButton, item);
-            inventoryButton.QuickMoveClicked += item => QuickMove(inventoryButton, item);
+            inventoryButton.PrimaryClicked += item => HandleInventoryClick(inventoryButton, item, Activate);
+            inventoryButton.QuickMoveClicked += item => HandleInventoryClick(inventoryButton, item, QuickMove);
             inventoryButton.LockToggleClicked += _character.ToggleLock;
-            inventoryButton.SecondaryClicked += item => Equip(inventoryButton, item);
+            inventoryButton.SecondaryClicked += item => HandleInventorySecondaryClick(inventoryButton, item);
+            inventoryButton.Hovered += ShowHeldCurrencyVerdict;
             inventoryButton.DiscardClicked += item => DropOnGround(inventoryButton, item);
             inventoryButton.Hovered += tooltip.Track;
             _inventoryButtons.Add(inventoryButton);
@@ -156,7 +165,7 @@ public partial class InventoryPanel : PanelContainer
             var currencyButton = new CurrencySlotButton { Visible = false };
             currencyButton.Initialize(currency, InventorySlotSize);
             currencyButton.PrimaryClicked += SendCurrency;
-            currencyButton.SecondaryClicked += clickedCurrency => SendCurrency(clickedCurrency, false);
+            currencyButton.SecondaryClicked += _ => HandleCurrencySecondaryClick(currencyButton);
             _currencyButtons.Add(currencyButton);
             _inventoryGrid.AddChild(currencyButton);
         }
@@ -185,6 +194,127 @@ public partial class InventoryPanel : PanelContainer
             _catalog);
         _attackReadout = StatReadout.ReplacePlaceholder(_attackLabel);
         _defenseReadout = StatReadout.ReplacePlaceholder(_defenseLabel);
+    }
+
+    public override void _Input(InputEvent inputEvent)
+    {
+        if (!_heldCurrency.IsHolding || !IsCancelingHeldCurrency(inputEvent))
+        {
+            return;
+        }
+
+        _heldCurrency.Release();
+        GetViewport().SetInputAsHandled();
+    }
+
+    private bool IsCancelingHeldCurrency(InputEvent inputEvent)
+    {
+        if (inputEvent is InputEventKey { Pressed: true, Keycode: Key.Escape })
+        {
+            return true;
+        }
+
+        return inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right }
+            && GetViewport().GuiGetHoveredControl() is null;
+    }
+
+    private void HandleCurrencySecondaryClick(CurrencySlotButton currencyButton)
+    {
+        if (ActiveCurrencyReceiver is not null)
+        {
+            SendCurrency(currencyButton.Currency, false);
+            return;
+        }
+
+        if (_heldCurrency.Currency == currencyButton.Currency)
+        {
+            _heldCurrency.Release();
+            return;
+        }
+
+        _heldCurrency.Hold(currencyButton);
+    }
+
+    private void HandleInventoryClick(
+        ItemSlotButton sourceButton,
+        ItemInstance item,
+        Action<ItemSlotButton, ItemInstance> handleWithoutCurrency)
+    {
+        if (_heldCurrency.Currency is not { } currency)
+        {
+            handleWithoutCurrency(sourceButton, item);
+            return;
+        }
+
+        UseHeldCurrency(sourceButton, item, currency);
+    }
+
+    private void HandleInventorySecondaryClick(ItemSlotButton sourceButton, ItemInstance item)
+    {
+        if (_heldCurrency.IsHolding)
+        {
+            _heldCurrency.Release();
+            return;
+        }
+
+        Equip(sourceButton, item);
+    }
+
+    private void HandleEquipmentClick(EquipmentSlot slot, ItemInstance item)
+    {
+        if (!_heldCurrency.IsHolding)
+        {
+            Unequip(slot, item);
+            return;
+        }
+
+        _equipmentButtons[slot].Shake();
+        ShowHint(EquippedItemRefusal, WarningColor);
+    }
+
+    private void UseHeldCurrency(ItemSlotButton sourceButton, ItemInstance item, CurrencyDisplay currency)
+    {
+        if (FindHeldCurrencyRejection(currency, item) is { } rejection)
+        {
+            sourceButton.Shake();
+            ShowHint(rejection, WarningColor);
+            return;
+        }
+
+        _heldCurrency.Release();
+        CurrencyUseRequested?.Invoke(currency.Id, item);
+    }
+
+    private void ShowHeldCurrencyVerdict(ItemSlotButton hoveredButton)
+    {
+        if (_heldCurrency.Currency is not { } currency)
+        {
+            return;
+        }
+
+        if (hoveredButton.Item is not { } item)
+        {
+            ShowHint(DescribeHeldCurrency(currency), HintColor);
+            return;
+        }
+
+        if (FindHeldCurrencyRejection(currency, item) is { } rejection)
+        {
+            ShowHint(rejection, WarningColor);
+            return;
+        }
+
+        ShowHint($"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.", HintColor);
+    }
+
+    private string? FindHeldCurrencyRejection(CurrencyDisplay currency, ItemInstance item)
+    {
+        return _character.IsLocked(item) ? LockedHint : _currencyUseChecker.FindRejection(currency.Id, item);
+    }
+
+    private static string DescribeHeldCurrency(CurrencyDisplay currency)
+    {
+        return $"Na mão: {currency.Name}. Clique num item da mochila para usar.\nBotão direito ou Esc: soltar.";
     }
 
     private void Activate(ItemSlotButton sourceButton, ItemInstance item)
@@ -311,6 +441,7 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
+        _heldCurrency.Release();
         _flightLayer.LandAll();
         _attackReadout.ForgetShownValues();
         _defenseReadout.ForgetShownValues();
@@ -332,6 +463,12 @@ public partial class InventoryPanel : PanelContainer
         }
 
         var receiver = ActiveReceiver;
+        if (receiver is not null && _heldCurrency.IsHolding)
+        {
+            _heldCurrency.Release();
+            return;
+        }
+
         RefreshEquipment();
         for (var buttonIndex = 0; buttonIndex < _inventoryButtons.Count; buttonIndex++)
         {
@@ -346,13 +483,23 @@ public partial class InventoryPanel : PanelContainer
         RefreshCapacity();
         _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
         _potionSlotBar.Display();
-        ShowHint(DescribeShortcuts(receiver), HintColor);
+        var hint = _heldCurrency.Currency is { } heldCurrency
+            ? DescribeHeldCurrency(heldCurrency)
+            : DescribeShortcuts(receiver);
+        ShowHint(hint, HintColor);
         RefreshStats();
         _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
     }
 
     private ItemSearchState DescribeSearchState(ItemInstance? item)
     {
+        if (_heldCurrency.Currency is { } heldCurrency)
+        {
+            return item is not null && FindHeldCurrencyRejection(heldCurrency, item) is null
+                ? ItemSearchState.Match
+                : ItemSearchState.Miss;
+        }
+
         if (!_searchQuery.IsActive)
         {
             return ItemSearchState.Neutral;
