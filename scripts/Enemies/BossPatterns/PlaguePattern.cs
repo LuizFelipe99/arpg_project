@@ -18,4 +18,6 @@ public sealed class PlaguePattern : IBossPattern
     {
         return phase < Boss.FinalPhase ? new SporeAction(7f) : new PlagueStormAction();
     }
+
+    public IBossAction? CreateTormentAttack(int phase) => new SporeBloomAction();
 }

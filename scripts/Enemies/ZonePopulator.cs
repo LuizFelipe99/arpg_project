@@ -13,10 +13,12 @@ public sealed class ZonePopulator(GameCatalog catalog, EnemyHorde horde, HazardF
     private const int GuardianDistance = 2;
 
     private DifficultyDefinition _difficulty = catalog.Difficulties[0];
+    private bool _isTormented;
 
-    public void Populate(Zone zone, DifficultyDefinition difficulty)
+    public void Populate(Zone zone, DifficultyDefinition difficulty, bool isTormented = false)
     {
         _difficulty = difficulty;
+        _isTormented = isTormented;
         switch (zone.Definition.Kind)
         {
             case ZoneKind.Town:
@@ -63,7 +65,7 @@ public sealed class ZonePopulator(GameCatalog catalog, EnemyHorde horde, HazardF
         var damageRatio = _difficulty.DamageMultiplier
             * Enemy.CalculateDamageGrowth(_difficulty.GetLevel(definition))
             / Enemy.CalculateDamageGrowth(definition.Level);
-        var traits = catalog.GetBoss(definition.Enemies[0].EnemyId).Strengthen(damageRatio);
+        var traits = catalog.GetBoss(definition.Enemies[0].EnemyId).Strengthen(damageRatio) with { IsTormented = _isTormented };
         var boss = horde.SpawnBoss(CreateSpawn(zone, traits.EnemyId, false, zone.Layout.Bounds.GetCenter()));
         boss.Prepare(traits, hazards, zone.Layout, SpawnMinion, random);
 

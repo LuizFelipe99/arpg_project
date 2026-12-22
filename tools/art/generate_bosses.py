@@ -37,6 +37,8 @@ FUNGUS = ((90, 40, 40), (140, 66, 60), (186, 100, 84), (226, 150, 120), (250, 21
 BONE_MASK = ((110, 100, 80), (160, 148, 120), (206, 196, 168), (240, 234, 214))
 CLOCK_FACE = ((150, 140, 120), (200, 190, 168), (232, 224, 204), (250, 246, 232))
 TIME_GLOW = ((120, 80, 20), (200, 150, 50), (245, 205, 100), (255, 240, 180))
+RIFT_HEART = ((90, 14, 48), (150, 30, 82), (210, 64, 122), (246, 120, 168), (255, 186, 214), (255, 236, 246))
+RIFT_ROBE = ((16, 8, 20), (32, 14, 36), (54, 22, 56), (80, 34, 80), (110, 50, 104))
 
 
 def draw_devourer():
@@ -435,6 +437,50 @@ def draw_kaelthar():
     return canvas
 
 
+def draw_nyxhar():
+    canvas = PixelCanvas(32, 32)
+    canvas.shadow(16, 30.5, 12, 1.4)
+    shaded_polygon(canvas, [(9, 14), (23, 14), (27, 30), (5, 30)], RIFT_ROBE, base=2.1)
+    for x in range(6, 27):
+        canvas.put(x, 29, ramp(RIFT_ROBE, 0.6 + (x % 3) * 0.4))
+    for fold_x in (10, 14, 18, 22):
+        for y in range(18, 29):
+            canvas.put(fold_x, y, ramp(RIFT_ROBE, 0.8))
+    shaded_polygon(canvas, [(9, 9), (23, 9), (26, 16), (6, 16)], RIFT_ROBE, base=2.6)
+    for shoulder_x in (8, 24):
+        sphere_ellipse(canvas, shoulder_x, 11, 3.2, 2.6, RIFT_ROBE, base=3.0)
+    for horn_x, tip_x in ((12, 9), (20, 23)):
+        line(canvas, (horn_x, 4), (tip_x, 0), ramp(RIFT_HEART, 2.4))
+        line(canvas, (horn_x, 5), (tip_x, 1), ramp(RIFT_HEART, 1.4))
+        canvas.put(tip_x, 0, ramp(RIFT_HEART, 5))
+    sphere_ellipse(canvas, 16, 6, 4.4, 4.6, RIFT_ROBE, base=2.0)
+    for x, y in ((14, 6), (18, 6)):
+        canvas.put(x, y, ramp(RIFT_HEART, 4.6))
+        canvas.put(x, y + 1, ramp(RIFT_HEART, 3.2))
+    core = [(16, 9.5), (20, 14.5), (16, 20.5), (12, 14.5)]
+    shaded_polygon(canvas, core, RIFT_HEART, base=3.2, strength=2.4)
+    line(canvas, (16, 11), (16, 19), ramp(RIFT_HEART, 5.4))
+    line(canvas, (14, 14), (18, 15), ramp(RIFT_HEART, 4.6))
+    shards = (
+        ((4, 9), GRANITE, 2.4),
+        ((28, 9), VOID_GLOW, 2.6),
+        ((4, 21), PLAGUE_GLOW, 2.4),
+        ((28, 21), BRASS, 3.0),
+    )
+    for (shard_x, shard_y), palette, level in shards:
+        shaded_polygon(
+            canvas,
+            [(shard_x, shard_y - 3.2), (shard_x + 2.4, shard_y), (shard_x, shard_y + 3.2), (shard_x - 2.4, shard_y)],
+            palette,
+            base=level,
+        )
+        canvas.put(shard_x, shard_y - 1, ramp(palette, 4.8))
+    for x, y in ((7, 10), (25, 10), (7, 20), (25, 20), (9, 13), (23, 13), (9, 18), (23, 18)):
+        canvas.put(x, y, ramp(RIFT_HEART, 3.6))
+    canvas.outline()
+    return canvas
+
+
 SPRITES = {
     "ember_devourer": draw_devourer,
     "forge_heart": draw_forge_heart,
@@ -449,11 +495,15 @@ SPRITES = {
     "morvhal": draw_morvhal,
     "plague_spore": draw_plague_spore,
     "kaelthar": draw_kaelthar,
+    "nyxhar": draw_nyxhar,
 }
 
 
-def main(preview_scale):
+def main(preview_scale, names):
     for name, draw in SPRITES.items():
+        if names and name not in names:
+            continue
+
         canvas = draw()
         canvas.save(SPRITES_DIRECTORY / f"{name}.png")
         print(f"arte {name}.png {canvas.width}x{canvas.height}")
@@ -462,4 +512,4 @@ def main(preview_scale):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0, sys.argv[2:])

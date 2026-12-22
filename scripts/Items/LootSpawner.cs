@@ -10,6 +10,8 @@ namespace ArpgBase.Items;
 
 public partial class LootSpawner : Node2D
 {
+    private const string ProfaneRarityId = "profane";
+    private const string AscensionEssenceId = "ascension";
     private const float ScatterDistance = 34f;
     private const float BossRewardDistance = 110f;
     private const string GoldColorHex = "ffd466";
@@ -116,6 +118,25 @@ public partial class LootSpawner : Node2D
         DropGem(position, LootQuality.Boss);
         DropUnique(boss, position, uniqueChanceBonus);
         GrantFragments(boss);
+    }
+
+    public void DropTormentSpoils(Vector2 position, int itemLevel, float profaneChance, int ascensionEssenceCount)
+    {
+        if (_random.NextSingle() < profaneChance)
+        {
+            var profaneRarity = _catalog.GetRarity(ProfaneRarityId);
+            var item = _lootGenerator.GenerateWithRarity(itemLevel, profaneRarity);
+            Callable.From(() =>
+            {
+                SpawnItem(item, position);
+                _effects.ShowText(position + Vector2.Up * 90f, "Item profano!", Color.FromHtml(profaneRarity.ColorHex), 24);
+            }).CallDeferred();
+        }
+
+        if (_catalog.FindEssence(AscensionEssenceId) is { } ascension)
+        {
+            SpawnEssences(position, Enumerable.Repeat(ascension, ascensionEssenceCount));
+        }
     }
 
     public void DropRiftBossEssences(Vector2 position)

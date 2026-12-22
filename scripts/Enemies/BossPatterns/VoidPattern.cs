@@ -18,4 +18,6 @@ public sealed class VoidPattern : IBossPattern
     {
         return phase < Boss.FinalPhase ? new CollapseAction(3, 2f) : new CollapseAction(4, 1.7f);
     }
+
+    public IBossAction? CreateTormentAttack(int phase) => new EchoVolleyAction();
 }

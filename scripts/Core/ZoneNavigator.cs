@@ -130,7 +130,7 @@ public partial class ZoneNavigator : Node
             return;
         }
 
-        _populator.Populate(zone, CurrentVisit.Difficulty);
+        _populator.Populate(zone, CurrentVisit.Difficulty, CurrentVisit.Rift?.IsTormented == true);
     }
 
     private void PlacePlayer(Zone zone, Vector2 position)

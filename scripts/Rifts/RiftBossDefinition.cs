@@ -14,4 +14,6 @@ public sealed record RiftBossDefinition(
     string LightColor,
     string ColorHex,
     IReadOnlyList<RiftBossMechanic> Mechanics,
-    RiftReward Reward);
+    RiftReward Reward,
+    RiftBossMechanic? TormentMechanic = null,
+    bool IsFinal = false);

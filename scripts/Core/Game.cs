@@ -130,6 +130,7 @@ public partial class Game : Node2D
             _random);
         _riftBosses.Initialize();
         _hud.RiftBossRequested += _riftBosses.Begin;
+        _hud.InitializeRiftBossRules(_riftBosses.FindBlockReason);
     }
 
     private SoundBoard CreateSoundBoard()
@@ -496,7 +497,8 @@ public partial class Game : Node2D
 
         var zone = _navigator.CurrentZone;
         _hazards.Clear();
-        _lootSpawner.DropBossReward(boss, _rifts.FindUniqueChanceBonus(zone.Definition));
+        _lootSpawner.DropBossReward(
+            boss, _rifts.FindUniqueChanceBonus(zone.Definition) + _riftBosses.FindUniqueChanceBonus());
         var progress = _rifts.Complete(boss) ?? _riftBosses.Complete(boss) ?? CompleteLair(zone.Definition);
         _hud.Announce($"{boss.Definition.Name}: vitória!\n{progress}", BossColor);
         _autosave.SavePendingChanges();

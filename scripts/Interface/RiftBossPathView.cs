@@ -27,6 +27,7 @@ public partial class RiftBossPathView : Control
     private static readonly Color HiddenRouteColor = new(0.6f, 0.58f, 0.66f, 0.5f);
     private static readonly Color LockedSpriteTint = new(0.08f, 0.07f, 0.1f);
     private static readonly Color HiddenLabelColor = new(0.68f, 0.66f, 0.74f);
+    private static readonly Color TormentSealColor = new(0.95f, 0.35f, 0.55f);
 
     private readonly Dictionary<string, Texture2D> _textures = [];
 
@@ -40,16 +41,17 @@ public partial class RiftBossPathView : Control
 
     public RiftBossDefinition? SelectedBoss { get; private set; }
 
-    private IReadOnlyList<RiftBossDefinition> Bosses => _catalog.RiftBosses;
-    private int SlotCount => Math.Max(Bosses.Count + 1, MinimumSlotCount);
+    private IReadOnlyList<RiftBossDefinition> Bosses { get; set; } = [];
+    private int SlotCount => Math.Max(Bosses.Count, MinimumSlotCount);
     private float SlotSpacing => Mathf.Min(MaximumSlotSpacing, (Size.X - SideMargin * 2f) / (SlotCount - 1));
 
     public void Initialize(Character character, GameCatalog catalog)
     {
         _character = character;
         _catalog = catalog;
+        Bosses = [.. catalog.RiftBosses, catalog.Torment.FinalBoss];
         _riftColor = Color.FromHtml(catalog.Rifts.ColorHex);
-        _upcomingLevelStep = Bosses.Count > 0 ? Bosses[0].UnlockRiftLevel : 5;
+        _upcomingLevelStep = catalog.RiftBosses.Count > 0 ? catalog.RiftBosses[0].UnlockRiftLevel : 5;
         CustomMinimumSize = ViewSize;
         ClipContents = true;
         MouseFilter = MouseFilterEnum.Stop;
@@ -183,7 +185,13 @@ public partial class RiftBossPathView : Control
 
         var name = isUnlocked ? _catalog.GetEnemy(boss.EnemyId).Name.Split(',')[0] : "Bloqueado";
         DrawCenteredText(name, position + Vector2.Down * (MarkerRadius + 17f), LabelFontSize, isUnlocked ? Colors.White : HiddenLabelColor);
-        DrawCenteredText($"Nível {boss.UnlockRiftLevel}", position + Vector2.Down * (MarkerRadius + 32f), LabelFontSize - 2, HiddenLabelColor);
+        var subtitle = boss.IsFinal ? $"Selos {world.TormentSealCount}/{_catalog.RiftBosses.Count}" : $"Nível {boss.UnlockRiftLevel}";
+        DrawCenteredText(subtitle, position + Vector2.Down * (MarkerRadius + 32f), LabelFontSize - 2, HiddenLabelColor);
+        if (world.HasTormentSeal(boss))
+        {
+            DrawCircle(position + new Vector2(-MarkerRadius + 4f, -MarkerRadius + 6f), 6f, OutlineColor);
+            DrawCircle(position + new Vector2(-MarkerRadius + 4f, -MarkerRadius + 6f), 4.5f, TormentSealColor);
+        }
     }
 
     private void DrawUpcoming(int slotIndex)

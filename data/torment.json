@@ -1,0 +1,51 @@
+{
+  "minimumRiftLevel": 25,
+  "keyDropChance": 0.25,
+  "fightRiftLevel": 28,
+  "finalFightRiftLevel": 30,
+  "profaneDropChance": 0.35,
+  "uniqueChanceBonus": 0.3,
+  "ascensionEssenceCount": 1,
+  "finalAscensionEssenceCount": 2,
+  "reward": {
+    "itemCount": 7,
+    "bonusItemCountInTime": 0,
+    "quality": "Boss",
+    "goldMultiplier": 10,
+    "essenceRolls": 4
+  },
+  "finalBoss": {
+    "id": "nyxhar",
+    "enemyId": "nyxhar",
+    "unlockRiftLevel": 25,
+    "arenaName": "Coração da Fenda",
+    "baseLairId": "act4_boss",
+    "tileTexturePath": "res://assets/tiles/void_sanctum.png",
+    "sceneryId": "void_sanctum",
+    "ambientColor": "5a2a48",
+    "lightColor": "ff7aa8",
+    "colorHex": "e04a7a",
+    "mechanics": [
+      {
+        "name": "Fase 1: Terra e Vazio",
+        "description": "Salta como Gorrak e deixa Poças do Vazio no caminho."
+      },
+      {
+        "name": "Fase 2: Peste e Tempo",
+        "description": "Nuvens da Peste e os Ponteiros de Kael'thar, com esporos que estouram."
+      },
+      {
+        "name": "Fase 3: Convergência",
+        "description": "Usa as quatro mecânicas do Tormento: Desabamento, Cópias que Atacam, Florada e Badaladas."
+      }
+    ],
+    "reward": {
+      "itemCount": 10,
+      "bonusItemCountInTime": 0,
+      "quality": "Boss",
+      "goldMultiplier": 16,
+      "essenceRolls": 6
+    },
+    "isFinal": true
+  }
+}
