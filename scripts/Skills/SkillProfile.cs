@@ -88,7 +88,7 @@ public sealed record SkillProfile(
         return Math.Max(reducedCooldown, shortestCooldown);
     }
 
-    public bool Has(SkillTransformation kind) => Transformations.Any(transformation => transformation.Kind == kind);
+    public bool Has(SkillTransformation kind) => FindActive(kind) is not null;
 
     public float FindPower(SkillTransformation kind) => FindActive(kind)?.Power ?? 0f;
 
@@ -103,9 +103,15 @@ public sealed record SkillProfile(
 
     private ActiveTransformation? FindActive(SkillTransformation kind)
     {
-        return Transformations.Where(transformation => transformation.Kind == kind)
-            .Select(transformation => (ActiveTransformation?)transformation)
-            .FirstOrDefault();
+        for (var transformationIndex = 0; transformationIndex < Transformations.Count; transformationIndex++)
+        {
+            if (Transformations[transformationIndex].Kind == kind)
+            {
+                return Transformations[transformationIndex];
+            }
+        }
+
+        return null;
     }
 
     private SkillProfile Reshape(ActiveTransformation transformation)

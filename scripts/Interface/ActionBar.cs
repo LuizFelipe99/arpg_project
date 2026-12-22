@@ -19,6 +19,10 @@ public partial class ActionBar : HBoxContainer
     private GameCatalog _catalog = null!;
     private SkillDescriber _describer = null!;
     private SkillTooltip _tooltip = null!;
+    private readonly List<ActionSlot> _slots = [];
+    private readonly ActionBarLayer _smoothIconLayer = new() { TextureFilter = TextureFilterEnum.LinearWithMipmaps };
+    private readonly ActionBarLayer _overlayLayer = new();
+    private ActionBarPainter _painter = null!;
 
     public void Initialize(Player player, GameCatalog catalog, SkillTooltip tooltip)
     {
@@ -39,13 +43,48 @@ public partial class ActionBar : HBoxContainer
 
         AddSlot("Espaço", () => new ActionSlotState(DashIconPath, _player.DashCooldown.RemainingRatio, true, ""));
         AddSlot("T", () => new ActionSlotState(PortalIconPath, 0f, !_player.IsInTown, ""));
+        _painter = new ActionBarPainter(_slots);
+        _smoothIconLayer.Initialize(_painter.PaintSmoothIcons);
+        _overlayLayer.Initialize(_painter.PaintOverlays);
+        AddChild(_smoothIconLayer);
+        AddChild(_overlayLayer);
+    }
+
+    public override void _Process(double delta)
+    {
+        var hasChanged = false;
+        foreach (var slot in _slots)
+        {
+            hasChanged |= slot.RefreshState();
+        }
+
+        if (!hasChanged)
+        {
+            return;
+        }
+
+        RedrawLayers();
+    }
+
+    public override void _Draw()
+    {
+        _painter?.PaintBackgroundsAndPixelIcons(this);
+    }
+
+    private void RedrawLayers()
+    {
+        QueueRedraw();
+        _smoothIconLayer.QueueRedraw();
+        _overlayLayer.QueueRedraw();
     }
 
     private void AddSkillSlot(int slotIndex)
     {
-        var slot = AddSlot(
-            SkillInput.KeyNames[slotIndex], () => ReadSkillState(slotIndex), () => DescribeSkillSlot(slotIndex));
-        slot.TextureFilter = TextureFilterEnum.LinearWithMipmaps;
+        AddSlot(
+            SkillInput.KeyNames[slotIndex],
+            () => ReadSkillState(slotIndex),
+            () => DescribeSkillSlot(slotIndex),
+            usesSmoothIcon: true);
     }
 
     private void AddPotionSlot(int slotIndex)
@@ -97,19 +136,24 @@ public partial class ActionBar : HBoxContainer
             + $"\n[color=#8c879c]{EffectPotionTexts.DescribeCharging(rules)}[/color]";
     }
 
-    private ActionSlot AddSlot(string keyName, Func<ActionSlotState> readState, Func<string>? describe = null)
+    private void AddSlot(
+        string keyName,
+        Func<ActionSlotState> readState,
+        Func<string>? describe = null,
+        bool usesSmoothIcon = false)
     {
         var slot = new ActionSlot();
-        slot.Initialize(keyName, readState);
+        slot.Initialize(keyName, readState, usesSmoothIcon);
+        slot.ItemRectChanged += RedrawLayers;
         AddChild(slot);
+        _slots.Add(slot);
         if (describe is null)
         {
-            return slot;
+            return;
         }
 
         slot.PointerEntered += () => _tooltip.Track(slot, describe);
         slot.PointerLeft += () => _tooltip.Release(slot);
-        return slot;
     }
 
     private string DescribeSkillSlot(int slotIndex)

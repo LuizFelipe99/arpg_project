@@ -13,7 +13,7 @@ public sealed class SceneryPainter(ZoneLayout layout, SceneryDefinition scenery,
 
     private readonly SceneryPlanter _planter = new(layout, scenery, random);
 
-    public void Paint(Node2D ground, Node2D standingProps, Rect2I area)
+    public IReadOnlyList<Sprite2D> Paint(Node2D ground, Node2D standingProps, Rect2I area)
     {
         ground.AddChild(CreateFringes());
         foreach (var detail in _planter.PlantDetails(area))
@@ -21,10 +21,13 @@ public sealed class SceneryPainter(ZoneLayout layout, SceneryDefinition scenery,
             ground.AddChild(CreateSprite(detail));
         }
 
-        foreach (var prop in _planter.PlantStandingProps(area))
+        var standingSprites = _planter.PlantStandingProps(area).Select(CreateSprite).ToList();
+        foreach (var standingSprite in standingSprites)
         {
-            standingProps.AddChild(CreateSprite(prop));
+            standingProps.AddChild(standingSprite);
         }
+
+        return standingSprites;
     }
 
     private TileMapLayer CreateFringes()

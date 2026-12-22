@@ -36,6 +36,7 @@ public partial class Enemy : CharacterBody2D
     private static readonly Color CursedTint = new(0.85f, 0.6f, 1.25f);
     private static readonly Color FallbackBurningTint = new(1.35f, 0.85f, 0.55f);
     private static readonly Action<float, Element> IgnorePeriodicDamage = (_, _) => { };
+    private Action<float, Element>? _takePeriodicDamage;
 
     private Sprite2D _body = null!;
     private EnemyAnimator? _animator;
@@ -82,6 +83,9 @@ public partial class Enemy : CharacterBody2D
     public float AttackDamage => _damage;
     public bool IsAlive => Health > 0f;
     public float HealthRatio => Health / MaximumHealth;
+    public float ShadowRadius => _halfSize * 0.8f;
+    public Vector2 HealthBarOffset => new(-ShadowRadius, _bodyRestPosition.Y * 2f - 10f);
+    public bool DisplaysHealthBar => ShowsHealthBar && Health < MaximumHealth;
     public Vector2 Center => GlobalPosition + _bodyRestPosition;
 
     protected float AirHeight { get; set; }
@@ -99,6 +103,7 @@ public partial class Enemy : CharacterBody2D
     protected virtual float HealthGrowthPerLevel => 0.38f;
     protected virtual float HealthMultiplier => Difficulty.HealthMultiplier;
     protected virtual bool ShowsHealthBar => true;
+
     protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
 
     private Color GetHitTint()
@@ -169,7 +174,8 @@ public partial class Enemy : CharacterBody2D
 
     public void AdvanceStatus(float elapsedSeconds)
     {
-        Status.Advance(elapsedSeconds, IsReplica ? IgnorePeriodicDamage : TakePeriodicDamage);
+        _takePeriodicDamage ??= TakePeriodicDamage;
+        Status.Advance(elapsedSeconds, IsReplica ? IgnorePeriodicDamage : _takePeriodicDamage);
     }
 
     public virtual void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
@@ -312,30 +318,6 @@ public partial class Enemy : CharacterBody2D
 
         var offset = destination - Center;
         _knockback = offset.Normalized() * Mathf.Min(speed, offset.Length() * KnockbackDecay);
-    }
-
-    public override void _Draw()
-    {
-        var shadowRadius = _halfSize * 0.8f;
-        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.45f));
-        DrawCircle(Vector2.Zero, shadowRadius, new Color(0f, 0f, 0f, 0.4f));
-        if (IsElite)
-        {
-            DrawArc(Vector2.Zero, shadowRadius + 5f, 0f, Mathf.Tau, 28, EliteTint, 3f);
-        }
-
-        DrawSetTransform(Vector2.Zero);
-        if (!ShowsHealthBar || Health >= MaximumHealth)
-        {
-            return;
-        }
-
-        var barWidth = shadowRadius * 2f;
-        var barPosition = new Vector2(-shadowRadius, _bodyRestPosition.Y * 2f - 10f);
-        DrawRect(new Rect2(barPosition, new Vector2(barWidth, 5f)), new Color(0f, 0f, 0f, 0.7f));
-        DrawRect(
-            new Rect2(barPosition, new Vector2(barWidth * Mathf.Max(0f, HealthRatio), 5f)),
-            new Color(0.95f, 0.25f, 0.25f));
     }
 
     protected virtual float LimitDamage(float amount) => amount;

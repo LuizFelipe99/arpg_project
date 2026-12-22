@@ -445,6 +445,16 @@ Com muitos monstros e muitas magias em área (Fendas altas), o combate segue alg
 
 Num teste com 280 monstros e 30 áreas de veneno pulsando a cada 0,25 s, o processamento caiu de 69 ms para 7,4 ms por quadro, e cada golpe de 44 para 15 microssegundos.
 
+Desenho e memória:
+
+- **Sombras e barras dos monstros em lote:** a sombra e o anel de elite de todos os monstros na tela são desenhados juntos por `EnemyGroundMarks`, logo abaixo dos atores, e as barras de vida por `EnemyHealthBars`, logo acima deles e abaixo das magias e dos números de dano. Antes, cada monstro desenhava os dele no meio dos outros, e o Godot não conseguia juntar nada (2 a 3 chamadas de desenho por monstro). As formas (disco, anel e losango) são texturas geradas uma vez em `ShapeTextures`.
+- **Barra de ações em camadas:** `ActionBarPainter` desenha todos os botões em fases (fundos e ícones, ícones das magias, recarga, bordas e textos) e só redesenha quando algum botão muda. Os ícones são carregados uma vez.
+- **Minimapa:** os monstros, o herói e os marcos são desenhados com as texturas de `ShapeTextures`, que se juntam num lote só, em vez de um círculo ou polígono por ponto.
+- **Cenário fora da tela:** `SceneryCuller` esconde árvores, pedras e o resto do cenário em blocos de 512 px longe da câmera (com 320 px de folga), para o Godot não recolher e ordenar por Y milhares de sprites a cada quadro. Só troca quando a câmera muda de bloco.
+- **Menos lixo na memória:** as somas das passivas (`SkillBook`), o laço de física da horda, o dano periódico dos monstros, as transformações das magias e os cones do `CombatEffects` não usam mais LINQ nem criam listas e delegates a cada quadro. Isso evita as coletas grandes do .NET, que travavam o jogo por uns 150 ms.
+
+Num teste com 220 monstros e o herói lançando Bola de Fogo, Chuva de Meteoros e Sopro do Dragão sem parar, as chamadas de desenho por quadro caíram de cerca de 1.180 para cerca de 580, e a memória alocada pelo jogo, de 27,6 MB/s para 3,3 MB/s, sem nenhuma coleta grande em 10 segundos.
+
 ## Créditos
 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).

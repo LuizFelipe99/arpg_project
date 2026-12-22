@@ -93,14 +93,33 @@ public sealed class SkillBook
 
     public float GetPassiveBonus(PassiveEffectKind kind, Element? element = null)
     {
-        return SumEffects(effect => effect.Kind == kind && effect.Element == element);
+        return SumEffects(PassiveEffectQuery.ForKind(kind, element));
     }
 
-    public float GetStatBonus(StatType stat) => SumEffects(effect => effect.Stat == stat);
+    public float GetStatBonus(StatType stat) => SumEffects(PassiveEffectQuery.ForStat(stat));
 
-    private float SumEffects(Func<PassiveEffect, bool> isRelevant)
+    private float SumEffects(PassiveEffectQuery query)
     {
-        return _passives.Sum(passive =>
-            passive.Effects.Where(isRelevant).Sum(effect => effect.CalculateValue(GetRank(passive.Id))));
+        var total = 0f;
+        for (var passiveIndex = 0; passiveIndex < _passives.Count; passiveIndex++)
+        {
+            var passive = _passives[passiveIndex];
+            var rank = GetRank(passive.Id);
+            if (rank <= 0)
+            {
+                continue;
+            }
+
+            for (var effectIndex = 0; effectIndex < passive.Effects.Count; effectIndex++)
+            {
+                var effect = passive.Effects[effectIndex];
+                if (query.Matches(effect))
+                {
+                    total += effect.CalculateValue(rank);
+                }
+            }
+        }
+
+        return total;
     }
 }

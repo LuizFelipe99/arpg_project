@@ -167,7 +167,10 @@ public partial class Zone : Node2D
             return;
         }
 
-        new SceneryPainter(Layout, _scenery, _random).Paint(this, _standingProps, PaintedArea);
+        var standingSprites = new SceneryPainter(Layout, _scenery, _random).Paint(this, _standingProps, PaintedArea);
+        var sceneryCuller = new SceneryCuller();
+        sceneryCuller.Track(standingSprites);
+        AddChild(sceneryCuller);
     }
 
     private TileSet CreateTileSet()
