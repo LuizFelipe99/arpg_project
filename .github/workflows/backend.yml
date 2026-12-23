@@ -25,14 +25,36 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet build server/Arpg.Server.slnx
-      - name: TEMPORARIO gerar migration
+      - run: dotnet test server/Arpg.Server.slnx --logger "console;verbosity=normal"
+      - name: Conferir se falta migration
+        working-directory: server/Arpg.Api
         env:
           ConnectionStrings__Database: Host=localhost
         run: |
-          dotnet tool install --global dotnet-ef --version "10.0.*"
-          cd server/Arpg.Api
-          dotnet ef migrations add CreateAccounts --output-dir Persistence/Migrations
-          for file in Persistence/Migrations/*.cs; do echo "@@FILE $file"; cat "$file"; done
-          echo "@@END"
-          cd .. && dotnet list Arpg.Server.slnx package
-      - run: dotnet test server/Arpg.Server.slnx --logger "console;verbosity=normal"
+          dotnet tool install --global dotnet-ef --version 10.0.16
+          dotnet ef migrations has-pending-model-changes
+
+  compose:
+    name: Subir com Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v5
+      - run: cp .env.example .env
+      - run: docker compose up --detach --build
+      - name: Criar conta, reiniciar e entrar de novo
+        run: |
+          wait_for_api() { curl -sSf --retry 30 --retry-delay 1 --retry-all-errors http://localhost:5080/health; }
+          credentials='{"name":"teste_ci","password":"senha-de-teste"}'
+          wait_for_api
+          curl -sSf --json "$credentials" http://localhost:5080/accounts > /dev/null
+          docker compose down
+          docker compose up --detach
+          wait_for_api
+          token="$(curl -sSf --json "$credentials" http://localhost:5080/sessions | jq -r .token)"
+          curl -sSf -H "Authorization: Bearer $token" http://localhost:5080/accounts/me
+      - if: failure()
+        run: docker compose logs

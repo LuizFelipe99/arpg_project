@@ -30,6 +30,41 @@ Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_pr
 - **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
 - O repositório precisa continuar público: o launcher baixa sem login.
 
+## Backend (em desenvolvimento)
+
+API de contas do modo online, em C# (ASP.NET Core) com PostgreSQL. O jogo ainda não usa a API: ele continua salvando em arquivo. As etapas estão nas issues #212 a #216.
+
+| Pasta | Papel |
+|---|---|
+| `rules/ArpgBase.Rules` | Compila as regras do jogo sem abrir o Godot. Os arquivos continuam em `scripts/`: o projeto só aponta para eles, então jogo e servidor usam a mesma regra |
+| `rules/ArpgBase.Rules.Tests` | Testes das regras fora do Godot |
+| `server/Arpg.Api` | API: contas e sessões |
+| `server/Arpg.Api.Tests` | Testes da API, com um PostgreSQL em contêiner |
+
+**Rodar no PC** (precisa do Docker Desktop aberto), na pasta `server`:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build
+Invoke-RestMethod http://localhost:5080/health
+```
+
+O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da primeira vez que subir, usando só letras, números e hífen: ela fica gravada no banco quando ele é criado. `docker compose down` para tudo e mantém os dados; com `-v`, apaga o banco.
+
+| Rota | O que faz |
+|---|---|
+| `GET /health` | Diz se a API e o banco respondem |
+| `POST /accounts` | Cria a conta e já abre a sessão. Corpo: `name` e `password` |
+| `POST /sessions` | Entra e devolve o `token`, que vale 30 dias |
+| `GET /accounts/me` | Conta da sessão. Cabeçalho: `Authorization: Bearer <token>` |
+| `DELETE /sessions/current` | Sai e invalida o token |
+
+- **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
+- **Segurança:** a senha é guardada só como hash Argon2id, e o banco guarda só o hash do token. São no máximo 10 tentativas por minuto por endereço (`Credentials:AttemptsPerMinute`).
+- **Acesso de outro PC:** por padrão a API só responde no próprio computador. Para um amigo na mesma VPN, ponha em `API_ADDRESS`, no `.env`, o IP do seu PC nela. A API usa HTTP sem criptografia: não abra a porta dela no roteador.
+- **Regra nova que usa o Godot:** se um arquivo das pastas de regras passar a depender de uma cena, o projeto `ArpgBase.Rules` para de compilar e o GitHub avisa. `GameTables` e `GameLog` têm uma versão para o jogo e outra para o servidor.
+- **Mudou uma tabela do banco?** Crie a migration em `server/Arpg.Api`: `dotnet ef migrations add NomeDaMudanca --output-dir Persistence/Migrations`. A API aplica as migrations ao abrir.
+
 ## Gerar o executável para Windows
 
 Só para gerar na mão; os jogadores recebem pelo launcher.
