@@ -555,7 +555,7 @@
   {
     "id": "flicker_strike",
     "name": "Golpe Cintilante",
-    "description": "Some, golpeia o inimigo mais perto que estiver em caminho livre, ferindo quem estiver ao redor dele, e avança na direção dele. Não atravessa paredes.",
+    "description": "Salta até o inimigo mais perto que estiver em caminho livre e fere quem estiver ao redor. Você termina ao lado dele. Não atravessa paredes.",
     "element": "Physical",
     "iconPath": "res://assets/skills/path_chaining_targets.png",
     "kind": "Flicker",
@@ -565,7 +565,14 @@
     "damagePerRank": 0.11,
     "radius": 90,
     "targetRange": 280,
-    "advanceDistance": 140,
+    "flicker": {
+      "jumpInterval": 0.25,
+      "jumpSeconds": 0.12,
+      "recoverySeconds": 0.25,
+      "cameraSlack": 110,
+      "cameraGlideSeconds": 0.2,
+      "cameraMaximumSpeed": 900
+    },
     "pace": "Quick",
     "tags": [
       "Attack",

@@ -7,65 +7,68 @@ namespace ArpgBase.Combat.Spells;
 
 public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
-    private const float AdvanceStopDistance = 55f;
     private const float ArrivalDistance = 26f;
-    private const float JumpInterval = 0.25f;
-    private const float TravelSeconds = 0.12f;
-    private const float RejoinSeconds = 0.25f;
-    private const float VanishSafetySeconds = 1f;
+    private const float CloseEnoughDistance = 45f;
+    private const float FlickerSafetySeconds = 1f;
     private const float LandingWardSeconds = 3f;
 
     public void Cast(SkillCast cast)
     {
-        var origin = cast.Caster.GlobalPosition;
+        var caster = cast.Caster;
         if (FindNearestTarget(cast) is not { } target)
         {
+            var origin = caster.GlobalPosition;
             toolkit.Effects.PlayImpact(origin, cast.Profile.Radius, ImpactStyles.For(cast.Profile.Skill));
             toolkit.StrikeReachable(origin, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
-            Finish(cast, origin);
+            Finish(cast);
             return;
         }
 
+        var tuning = cast.Profile.Skill.Flicker
+            ?? throw new InvalidOperationException($"{cast.Profile.Skill.Id} não tem o bloco flicker em skills.json");
         var jumpCount = 1 + cast.Profile.FindCount(SkillTransformation.ChainingTargets);
-        var ghost = new FlickerGhost();
-        ghost.Initialize(cast.Caster.BodySprite, origin);
-        toolkit.AddArea(ghost);
-        var advanceSeconds = (jumpCount - 1) * JumpInterval + TravelSeconds + RejoinSeconds;
-        var vanishId = cast.Caster.Vanish(
-            advanceSeconds + VanishSafetySeconds, CalculateAdvance(cast, target), advanceSeconds);
-        var sequence = new FlickerSequence(origin, target, jumpCount, vanishId, ghost);
+        var flickerId = caster.BeginFlicker(tuning, jumpCount * tuning.JumpInterval + FlickerSafetySeconds);
+        if (!caster.IsEcho)
+        {
+            var trail = new FlickerTrail();
+            trail.Initialize(caster, flickerId);
+            toolkit.AddArea(trail);
+        }
+
+        var sequence = new FlickerSequence(target, jumpCount, flickerId, tuning);
         Jump(cast, sequence);
         if (jumpCount > 1)
         {
-            toolkit.Repeat(jumpCount - 1, JumpInterval, () => Jump(cast, sequence));
+            toolkit.Repeat(jumpCount - 1, tuning.JumpInterval, () => JumpAgain(cast, sequence));
         }
     }
 
-    private static Vector2 CalculateAdvance(SkillCast cast, Enemy target)
+    private void JumpAgain(SkillCast cast, FlickerSequence sequence)
     {
-        var offset = target.GlobalPosition - cast.Caster.GlobalPosition;
-        var distance = Mathf.Clamp(offset.Length() - AdvanceStopDistance, 0f, cast.Profile.Skill.AdvanceDistance);
-        return offset.Normalized() * distance;
+        if (!cast.Caster.IsInFlicker(sequence.FlickerId))
+        {
+            return;
+        }
+
+        if (!TryKeepTarget(cast, sequence))
+        {
+            End(cast, sequence);
+            return;
+        }
+
+        cast.Caster.ShowAttack();
+        Jump(cast, sequence);
     }
 
     private void Jump(SkillCast cast, FlickerSequence sequence)
     {
-        if (sequence.IsOver || !GodotObject.IsInstanceValid(sequence.Ghost))
-        {
-            sequence.IsOver = true;
-            return;
-        }
-
-        if (!cast.Caster.IsAlive || !TryKeepTarget(cast, sequence))
-        {
-            Rejoin(cast, sequence);
-            return;
-        }
-
         sequence.RemainingJumps--;
         var isLastJump = sequence.RemainingJumps == 0;
-        var arrival = FindArrival(sequence);
-        sequence.Ghost.TravelTo(arrival, TravelSeconds, () => Strike(cast, sequence, arrival, isLastJump));
+        var travelSeconds = Math.Min(sequence.Tuning.JumpSeconds, sequence.Tuning.JumpInterval);
+        cast.Caster.FlickTo(
+            FindArrival(cast.Caster.GlobalPosition, sequence.Target.GlobalPosition),
+            travelSeconds,
+            () => Strike(cast, sequence, isLastJump));
     }
 
     private bool TryKeepTarget(SkillCast cast, FlickerSequence sequence)
@@ -84,60 +87,42 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         return true;
     }
 
-    private static Vector2 FindArrival(FlickerSequence sequence)
+    private static Vector2 FindArrival(Vector2 heroPosition, Vector2 targetPosition)
     {
-        var targetPosition = sequence.Target.GlobalPosition;
-        var side = sequence.Origin.IsEqualApprox(targetPosition)
-            ? Vector2.Left
-            : targetPosition.DirectionTo(sequence.Origin);
-        return targetPosition + side * ArrivalDistance;
+        return heroPosition.DistanceTo(targetPosition) <= CloseEnoughDistance
+            ? heroPosition
+            : targetPosition + targetPosition.DirectionTo(heroPosition) * ArrivalDistance;
     }
 
-    private void Strike(SkillCast cast, FlickerSequence sequence, Vector2 arrival, bool isLastJump)
+    private void Strike(SkillCast cast, FlickerSequence sequence, bool isLastJump)
     {
-        if (sequence.IsOver)
-        {
-            return;
-        }
-
-        sequence.Position = arrival;
-        var struckEnemies = toolkit.StrikeReachable(arrival, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
+        var position = cast.Caster.GlobalPosition;
+        var power = SpellToolkit.CreatePower(cast);
+        var struckEnemies = toolkit.StrikeReachable(position, cast.Profile.Radius, cast, power);
         impactEffects.AffectStruck(struckEnemies, cast);
         if (!isLastJump)
         {
             return;
         }
 
-        toolkit.Effects.ShowExplosion(arrival, cast.Profile.Radius, SpellToolkit.GetPalette(cast));
-        Rejoin(cast, sequence);
+        toolkit.Effects.ShowExplosion(position, cast.Profile.Radius, SpellToolkit.GetPalette(cast));
+        End(cast, sequence);
     }
 
-    private void Rejoin(SkillCast cast, FlickerSequence sequence)
+    private void End(SkillCast cast, FlickerSequence sequence)
     {
-        sequence.IsOver = true;
-        Finish(cast, sequence.Position);
-        var ghost = sequence.Ghost;
-        if (!GodotObject.IsInstanceValid(ghost))
-        {
-            cast.Caster.EndVanish(sequence.VanishId);
-            return;
-        }
-
-        ghost.Rejoin(cast.Caster, RejoinSeconds, () =>
-        {
-            ghost.QueueFree();
-            cast.Caster.EndVanish(sequence.VanishId);
-        });
+        cast.Caster.EndFlicker(sequence.Tuning.RecoverySeconds);
+        Finish(cast);
     }
 
-    private void Finish(SkillCast cast, Vector2 position)
+    private void Finish(SkillCast cast)
     {
         if (cast.Profile.WardFraction > 0f)
         {
             cast.Caster.Ward(cast.Profile.WardFraction, Math.Max(LandingWardSeconds, cast.Profile.Duration));
         }
 
-        impactEffects.Erupt(position, cast);
+        impactEffects.Erupt(cast.Caster.GlobalPosition, cast);
     }
 
     private Enemy? FindNearestTarget(SkillCast cast)
@@ -148,20 +133,14 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
             .FirstOrDefault(enemy => toolkit.CanReach(caster.GlobalPosition, enemy));
     }
 
-    private sealed class FlickerSequence(Vector2 origin, Enemy target, int jumpCount, int vanishId, FlickerGhost ghost)
+    private sealed class FlickerSequence(Enemy target, int jumpCount, int flickerId, FlickerTuning tuning)
     {
-        public Vector2 Origin { get; } = origin;
+        public int FlickerId { get; } = flickerId;
 
-        public int VanishId { get; } = vanishId;
-
-        public FlickerGhost Ghost { get; } = ghost;
-
-        public Vector2 Position { get; set; } = origin;
+        public FlickerTuning Tuning { get; } = tuning;
 
         public Enemy Target { get; set; } = target;
 
         public int RemainingJumps { get; set; } = jumpCount;
-
-        public bool IsOver { get; set; }
     }
 }
