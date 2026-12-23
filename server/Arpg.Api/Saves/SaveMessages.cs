@@ -12,12 +12,14 @@ public sealed record AccountSnapshot(
     JsonElement? Wallet);
 
 public sealed record SaveBatch(
-    Guid BatchId,
-    long Revision,
     IReadOnlyList<CharacterDocument>? Characters,
     IReadOnlyList<Guid>? ArchivedCharacterIds,
     JsonElement? Stash,
     JsonElement? Currencies,
     JsonElement? Wallet);
 
-public sealed record SaveReceipt(long Revision);
+public sealed record ActionRequest(
+    Guid RequestId, long Revision, SaveBatch? Changes, Guid? CharacterId, JsonElement? Action);
+
+public sealed record ActionReply(
+    long Revision, JsonElement? Outcome, JsonElement? Change, CharacterDocument? CreatedCharacter);

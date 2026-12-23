@@ -76,9 +76,9 @@ public partial class Hud : CanvasLayer
         var searchQuery = new ItemSearchQuery();
         _stashPanel.Initialize(
             new StashServices(
-                player.Character, catalog, services.Stash, services.CurrencyStash, services.Wallet, searchQuery),
+                player.Character, catalog, services.Stash, services.CurrencyStash, services.Wallet, searchQuery, services.Actions),
             _itemTooltip);
-        _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, _itemTooltip);
+        _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, services.Actions, _itemTooltip);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;
         services.Room.Notified += AnnounceRoomMessage;
@@ -89,7 +89,8 @@ public partial class Hud : CanvasLayer
             [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _roomPanel],
             searchQuery,
             _itemTooltip,
-            _currencyApplier);
+            _currencyApplier,
+            services.Actions);
         _gameMenu.Initialize(catalog);
         _gameMenu.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
         _gameMenu.QuitRequested += () => QuitRequested?.Invoke();
@@ -276,7 +277,7 @@ public partial class Hud : CanvasLayer
 
     private void InitializeWorkbench(Character character, GameCatalog catalog, HudServices services)
     {
-        _forgePanel.Initialize(character, catalog, services.ItemForge, _itemTooltip);
+        _forgePanel.Initialize(character, catalog, services.ItemForge, services.Actions, _itemTooltip);
         _forgePanel.AttachTabs(CreateWorkbenchTabs(0));
         _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
         _essencePanel.Initialize(
@@ -284,7 +285,7 @@ public partial class Hud : CanvasLayer
             catalog,
             services.EssenceCrafter,
             services.Wallet,
-            _currencyApplier,
+            services.Actions,
             _itemTooltip,
             CreateWorkbenchTabs(1));
         _essencePanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
@@ -293,8 +294,7 @@ public partial class Hud : CanvasLayer
             character,
             catalog,
             services.Wallet,
-            services.SaveCharacter,
-            _currencyApplier,
+            services.Actions,
             _itemTooltip,
             CreateWorkbenchTabs(2));
         _gemPanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
@@ -333,7 +333,7 @@ public partial class Hud : CanvasLayer
     private void CreateContractWindows(GameCatalog catalog, HudServices services)
     {
         _hunterPanel = CreateStyledPanel<HunterPanel>();
-        _hunterPanel.Initialize(services.Contracts, services.HunterShop, services.Wallet, catalog);
+        _hunterPanel.Initialize(services.Contracts, services.HunterShop, services.Wallet, catalog, services.Actions);
         _contractTrackerView = new ContractTrackerView
         {
             AnchorLeft = 1f,

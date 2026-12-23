@@ -67,13 +67,6 @@ public sealed class RiftBossDirector(
         };
     }
 
-    public float FindUniqueChanceBonus()
-    {
-        return RiftZones.IsBossArena(CurrentZone) && navigator.CurrentVisit.Rift?.IsTormented == true
-            ? catalog.Torment.UniqueChanceBonus
-            : 0f;
-    }
-
     private RiftBossDefinition? FindRequestedBoss(string bossId, RiftFightMode mode)
     {
         return mode == RiftFightMode.Final ? catalog.Torment.FinalBoss : catalog.FindRiftBoss(bossId);
@@ -86,7 +79,7 @@ public sealed class RiftBossDirector(
             return null;
         }
 
-        DropReward(fight, boss.GlobalPosition + RewardOffset);
+        lootSpawner.DropRiftBossReward(boss.GlobalPosition + RewardOffset);
         BossDefeated?.Invoke(fight.Boss, (Time.GetTicksMsec() - _arrivalMilliseconds) / 1000f);
         return fight.Ticket.IsTormented ? DescribeTormentVictory(fight.Boss) : DescribeVictory(fight.Boss);
     }
@@ -113,32 +106,6 @@ public sealed class RiftBossDirector(
             _ => $"Chefe da Fenda nível {fight.Boss.UnlockRiftLevel}"
         };
         hud.Announce($"{name}\n{subtitle}", Color.FromHtml(fight.Boss.ColorHex));
-    }
-
-    private void DropReward(RiftBossFight fight, Vector2 position)
-    {
-        var torment = catalog.Torment;
-        var reward = fight.Ticket.Mode == RiftFightMode.Torment ? torment.Reward : fight.Boss.Reward;
-        var treasure = new TreasureDrop(
-            fight.Difficulty.GetLevel(fight.Arena),
-            fight.Difficulty,
-            reward.ItemCount,
-            reward.Quality,
-            reward.GoldMultiplier,
-            reward.EssenceRolls);
-        lootSpawner.DropTreasure(position, treasure);
-        lootSpawner.DropRiftBossEssences(position);
-        if (!fight.Ticket.IsTormented)
-        {
-            return;
-        }
-
-        var isFinal = fight.Ticket.Mode == RiftFightMode.Final;
-        lootSpawner.DropTormentSpoils(
-            position,
-            fight.Difficulty.GetLevel(fight.Arena),
-            isFinal ? 1f : torment.ProfaneDropChance,
-            isFinal ? torment.FinalAscensionEssenceCount : torment.AscensionEssenceCount);
     }
 
     private string DescribeTormentVictory(RiftBossDefinition boss)

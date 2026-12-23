@@ -29,6 +29,31 @@ public sealed class Merchant(
     public IReadOnlyList<ItemInstance> Stock => _stock;
     public IReadOnlyList<ItemInstance> SoldItems => _soldItems;
 
+    public MerchantSave ToSave()
+    {
+        return new MerchantSave
+        {
+            Stock = [.. _stock],
+            SoldItems = [.. _soldItems],
+            AgreedPrices = new Dictionary<Guid, long>(_agreedPrices)
+        };
+    }
+
+    public void Load(MerchantSave save)
+    {
+        _stock.Clear();
+        _stock.AddRange(save.Stock);
+        _soldItems.Clear();
+        _soldItems.AddRange(save.SoldItems);
+        _agreedPrices.Clear();
+        foreach (var (itemId, price) in save.AgreedPrices)
+        {
+            _agreedPrices[itemId] = price;
+        }
+
+        Changed?.Invoke();
+    }
+
     public void Restock()
     {
         _stock.Clear();

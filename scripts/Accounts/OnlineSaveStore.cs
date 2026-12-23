@@ -1,6 +1,8 @@
 using System.Text.Json;
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Persistence;
+using ArpgBase.Players;
 
 namespace ArpgBase.Accounts;
 
@@ -14,7 +16,6 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
     private readonly HashSet<AccountDocument> _changedDocuments = [];
 
     private long _revision;
-    private SaveBatch? _batchInFlight;
 
     public OnlineSaveStore(AccountSnapshot snapshot)
     {
@@ -33,9 +34,7 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
 
     public ICharacterRepository Characters => this;
 
-    public bool HasUnsentChanges => _batchInFlight is not null || HasNewChanges;
-
-    private bool HasNewChanges =>
+    public bool HasUnsentChanges =>
         _changedSlotNames.Count > 0 || _archivedSlotNames.Count > 0 || _changedDocuments.Count > 0;
 
     public TContent? Read<TContent>(AccountDocument document)
@@ -77,16 +76,63 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
         _archivedSlotNames.Add(slotName);
     }
 
-    public SaveBatch? TakeBatch()
+    public ActionRequest? TakeRequest(Guid? characterId = null, GameAction? action = null)
     {
-        if (_batchInFlight is not null || !HasNewChanges)
+        if (action is null && !HasUnsentChanges)
         {
-            return _batchInFlight;
+            return null;
         }
 
-        _batchInFlight = new SaveBatch(
+        return new ActionRequest(
             Guid.NewGuid(),
             _revision,
+            HasUnsentChanges ? TakeChanges() : null,
+            characterId,
+            action is null ? null : Serialize(action));
+    }
+
+    public void Confirm(ActionReply reply)
+    {
+        _revision = reply.Revision;
+        if (reply.CreatedCharacter is not { } character)
+        {
+            return;
+        }
+
+        var slotName = ToSlotName(character.Id);
+        _slotNames.Add(slotName);
+        _characters[slotName] = character.Content;
+    }
+
+    public ActionOutcome ReadOutcome(ActionReply reply)
+    {
+        var outcome = reply.Outcome is { } content ? Deserialize<ActionOutcome>(content) : null;
+        return outcome ?? ActionOutcome.Fail("O servidor não explicou o resultado.");
+    }
+
+    public AccountChange? ReadChange(ActionReply reply)
+    {
+        return reply.Change is { } content ? Deserialize<AccountChange>(content) : null;
+    }
+
+    public void Apply(AccountChange change, Guid characterId, GameCatalog catalog)
+    {
+        var slotName = ToSlotName(characterId);
+        if (Find(slotName) is not { } save)
+        {
+            return;
+        }
+
+        var character = new Character(save, catalog);
+        var stash = new AccountStash(this, catalog, () => { });
+        stash.Reload();
+        change.ApplyTo(character, new AccountWallet(this), stash);
+        Store(slotName, character.ToSave());
+    }
+
+    private SaveBatch TakeChanges()
+    {
+        var changes = new SaveBatch(
             _changedSlotNames.Select(slotName => new CharacterDocument(Guid.Parse(slotName), _characters[slotName])).ToList(),
             _archivedSlotNames.Select(Guid.Parse).ToList(),
             FindChanged(AccountDocument.StashTabs),
@@ -95,13 +141,7 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
         _changedSlotNames.Clear();
         _archivedSlotNames.Clear();
         _changedDocuments.Clear();
-        return _batchInFlight;
-    }
-
-    public void ConfirmBatch(SaveReceipt receipt)
-    {
-        _revision = receipt.Revision;
-        _batchInFlight = null;
+        return changes;
     }
 
     private JsonElement? FindChanged(AccountDocument document)

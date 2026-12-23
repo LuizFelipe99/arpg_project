@@ -130,10 +130,4 @@ public sealed class AccountCurrencyStash(ISaveStore saves, GameCatalog catalog, 
         Changed?.Invoke();
         return true;
     }
-
-    private sealed record CurrencyStashSave
-    {
-        public Dictionary<string, int> Counts { get; init; } = [];
-        public List<CurrencyTransfer> PendingTransfers { get; init; } = [];
-    }
 }

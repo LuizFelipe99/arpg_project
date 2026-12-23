@@ -57,6 +57,23 @@ public sealed class ParagonProgress
         }
     }
 
+    public void Synchronize(int level, float experience)
+    {
+        if (Level == level && Experience.Equals(experience))
+        {
+            return;
+        }
+
+        var hasLeveledUp = level > Level;
+        Level = Math.Clamp(level, 0, _rules.MaximumLevel);
+        Experience = experience;
+        Changed?.Invoke();
+        if (hasLeveledUp)
+        {
+            LeveledUp?.Invoke();
+        }
+    }
+
     public int GetRank(ParagonNode node) => _ranks.GetValueOrDefault(node.Id);
 
     public bool IsReachable(ParagonNode node)

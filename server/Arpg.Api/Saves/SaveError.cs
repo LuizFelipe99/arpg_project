@@ -3,7 +3,6 @@ namespace Arpg.Api.Saves;
 public enum SaveError
 {
     InvalidSave,
-    TooManyCharacters,
     SaveConflict,
     ImpossibleSave
 }
@@ -25,8 +24,6 @@ public static class SaveErrors
         {
             SaveError.SaveConflict =>
                 (StatusCodes.Status409Conflict, "Esta conta foi salva por outro jogo aberto."),
-            SaveError.TooManyCharacters =>
-                (StatusCodes.Status400BadRequest, $"A conta pode ter até {CharacterDocumentReader.MaximumCharacterCount} personagens."),
             SaveError.ImpossibleSave =>
                 (StatusCodes.Status422UnprocessableEntity,
                     "O servidor recusou o último save. Entre de novo para voltar ao anterior."),
@@ -35,9 +32,9 @@ public static class SaveErrors
     }
 }
 
-public sealed record SaveResult(SaveReceipt? Receipt, SaveError? Error)
+public sealed record SaveResult(ActionReply? Reply, SaveError? Error)
 {
-    public static SaveResult Succeed(long revision) => new(new SaveReceipt(revision), null);
+    public static SaveResult Succeed(ActionReply reply) => new(reply, null);
 
     public static SaveResult Fail(SaveError error) => new(null, error);
 }

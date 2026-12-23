@@ -20,6 +20,7 @@ public static class GameSession
 
     public static ISaveStore Saves => _link?.Saves ?? OfflineSaves;
     public static bool IsOnline => _link is not null;
+    public static OnlineLink? Link => _link;
     public static string? AccountName => _link?.AccountName;
 
     public static void PlayOffline(SceneTree tree)
@@ -47,7 +48,7 @@ public static class GameSession
                 return;
             }
 
-            if (link.IsDisconnected && link.Saves.HasUnsentChanges)
+            if (link.IsDisconnected && link.HasUnsentWork)
             {
                 return;
             }

@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
@@ -19,19 +20,27 @@ public partial class GroundItemChannel : Node
     private LootSpawner _lootSpawner = null!;
     private Player _player = null!;
     private TradeOfferSerializer _serializer = null!;
+    private IActionRunner _actions = null!;
     private Action _saveCharacter = null!;
     private int _lastGroundItemId;
     private double _cleanupCountdown;
 
-    public bool IsSharing => !GameSession.IsOnline && _room.IsOpen && OwnPlaceKey.Length > 0;
+    public bool IsSharing => _room.IsOpen && OwnPlaceKey.Length > 0;
 
     private string OwnPlaceKey => _room.Presence.OwnPlaceKey;
     private int OwnId => Multiplayer.GetUniqueId();
     private int SenderId => Multiplayer.GetRemoteSenderId();
     private Character Character => _player.Character;
 
-    public void Initialize(GameRoom room, LootSpawner lootSpawner, Player player, GameCatalog catalog, Action saveCharacter)
+    public void Initialize(
+        GameRoom room,
+        LootSpawner lootSpawner,
+        Player player,
+        GameCatalog catalog,
+        IActionRunner actions,
+        Action saveCharacter)
     {
+        _actions = actions;
         _room = room;
         _lootSpawner = lootSpawner;
         _player = player;
@@ -187,7 +196,7 @@ public partial class GroundItemChannel : Node
         RpcId(ownerId, MethodName.ReceiveReleaseRequest, groundItem.Id, serializedItem);
     }
 
-    private void Release(int groundItemId, string serializedItem)
+    private async void Release(int groundItemId, string serializedItem)
     {
         var offeredItem = _serializer.Deserialize(serializedItem).FirstOrDefault();
         var ownedItem = Character.Inventory.FirstOrDefault(item => item.Id == offeredItem?.Id);
@@ -196,8 +205,23 @@ public partial class GroundItemChannel : Node
             return;
         }
 
+        if (GameSession.IsOnline)
+        {
+            var outcome = await _actions.RunAsync(new DropItem(ownedItem.Id));
+            if (!outcome.IsCompleted)
+            {
+                _player.RaiseMessage(outcome.FailureReason);
+                return;
+            }
+        }
+
         Character.Discard(ownedItem);
         _saveCharacter();
+        if (!_room.IsOpen)
+        {
+            return;
+        }
+
         if (_room.IsHost)
         {
             Publish(groundItemId);
@@ -296,6 +320,12 @@ public partial class GroundItemChannel : Node
             return;
         }
 
+        if (GameSession.IsOnline)
+        {
+            CollectFromServer(item);
+            return;
+        }
+
         if (!Character.TryCollect(item))
         {
             Offer(item);
@@ -303,6 +333,19 @@ public partial class GroundItemChannel : Node
         }
 
         _lootSpawner.CelebrateCollection(_player, item);
+        _saveCharacter();
+    }
+
+    private async void CollectFromServer(ItemInstance item)
+    {
+        var outcome = await _actions.RunAsync(new PickUpItem(item.Id));
+        if (outcome.Item is not { } collectedItem)
+        {
+            _player.RaiseMessage(outcome.FailureReason);
+            return;
+        }
+
+        _lootSpawner.CelebrateCollection(_player, collectedItem);
         _saveCharacter();
     }
 

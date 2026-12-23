@@ -35,9 +35,9 @@ public sealed class AccountApi(HttpClient client)
 
     public Task<ApiResult<AccountSnapshot>> LoadSavesAsync() => SendAsync<AccountSnapshot>(HttpMethod.Get, "saves");
 
-    public Task<ApiResult<SaveReceipt>> StoreSavesAsync(SaveBatch batch)
+    public Task<ApiResult<ActionReply>> RunAsync(ActionRequest request)
     {
-        return SendAsync<SaveReceipt>(HttpMethod.Put, "saves", batch);
+        return SendAsync<ActionReply>(HttpMethod.Post, "actions", request);
     }
 
     public async Task SignOutAsync()

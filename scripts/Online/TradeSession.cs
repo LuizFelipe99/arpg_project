@@ -11,6 +11,7 @@ public sealed class TradeSession(int partnerId)
 
     public int PartnerId => partnerId;
     public bool IsPartnerPresent { get; set; }
+    public bool HasPartnerRefused { get; set; }
     public bool IsOwnConfirmed { get; private set; }
     public bool IsPartnerConfirmed { get; private set; }
     public bool IsSettling { get; private set; }
@@ -76,6 +77,7 @@ public sealed class TradeSession(int partnerId)
         _ownOffer.Clear();
         _partnerOffer = [];
         IsSettling = false;
+        HasPartnerRefused = false;
         ClearConfirmations();
     }
 

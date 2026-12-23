@@ -79,6 +79,16 @@ public sealed class RiftPlanner(GameCatalog catalog)
         return new RiftBossFight(ticket, seed, boss, arena, difficulty with { Name = DescribeFightName(ticket, difficulty) });
     }
 
+    public DifficultyDefinition FindDifficulty(RiftTicket ticket, string zoneId)
+    {
+        return CreateDifficulty(RiftZones.IsBossArena(zoneId) ? FindFightLevel(ticket) : ticket.Level, []);
+    }
+
+    public int FindMonsterLevel(RiftTicket ticket, string zoneId)
+    {
+        return CalculateMonsterLevel(RiftZones.IsBossArena(zoneId) ? FindFightLevel(ticket) : ticket.Level);
+    }
+
     private static string DescribeFightName(RiftTicket ticket, DifficultyDefinition difficulty)
     {
         return ticket.Mode switch
@@ -89,7 +99,7 @@ public sealed class RiftPlanner(GameCatalog catalog)
         };
     }
 
-    private RiftBossDefinition? FindFightBoss(RiftTicket ticket)
+    public RiftBossDefinition? FindFightBoss(RiftTicket ticket)
     {
         return ticket.Mode == RiftFightMode.Final ? catalog.Torment.FinalBoss : catalog.FindRiftBossAtLevel(ticket.Level);
     }

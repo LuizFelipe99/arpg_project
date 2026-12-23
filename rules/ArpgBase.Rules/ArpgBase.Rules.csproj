@@ -8,6 +8,7 @@
     <PackageReference Include="GodotSharp" Version="4.7.2" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="$(Scripts)Actions/*.cs" LinkBase="Actions" />
     <Compile Include="$(Scripts)Contracts/*.cs" LinkBase="Contracts" />
     <Compile Include="$(Scripts)Items/*.cs" Exclude="$(Scripts)Items/*Drop.cs;$(Scripts)Items/LootSpawner.cs;$(Scripts)Items/Pickup.cs" LinkBase="Items" />
     <Compile Include="$(Scripts)Paragon/*.cs" LinkBase="Paragon" />
@@ -42,6 +43,8 @@
     <Compile Include="$(Scripts)Players/ClassFamily.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CompanionDefinition.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CurrencyPouch.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/ExperienceRules.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/ExperienceScaling.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PlayerLook.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBelt.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBeltSave.cs" LinkBase="Players" />

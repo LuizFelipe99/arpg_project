@@ -44,6 +44,17 @@ public partial class ConnectionNotice : CanvasLayer
         Display("Sem conexão com o servidor. Seu progresso não está sendo salvo. Tentando de novo...", WarningColor);
     }
 
+    public void ShowWaiting()
+    {
+        _remainingSeconds = 0d;
+        Display("Aguardando o servidor...", Colors.White);
+    }
+
+    public void HideWaiting()
+    {
+        Visible = false;
+    }
+
     public void ShowReconnected()
     {
         _remainingSeconds = SuccessSeconds;

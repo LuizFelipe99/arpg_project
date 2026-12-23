@@ -190,14 +190,53 @@ public sealed class AccountStash(ISaveStore saves, GameCatalog catalog, Action s
             return false;
         }
 
-        var tabs = _save.Tabs.Append(CreateTab(_save.Tabs.Count)).ToList();
-        if (TryReplaceSave(_save with { Tabs = tabs }))
+        if (AddTab())
         {
             return true;
         }
 
         wallet.TryExchange(price);
         return false;
+    }
+
+    public bool AddTab()
+    {
+        return TryReplaceSave(_save with { Tabs = _save.Tabs.Append(CreateTab(_save.Tabs.Count)).ToList() });
+    }
+
+    public void ReplaceItems(IReadOnlyCollection<ItemInstance> changedItems)
+    {
+        ChangeStoredItems(changedItems.ToDictionary(item => item.Id, ItemInstance? (item) => item));
+    }
+
+    public void RemoveItems(IReadOnlyCollection<Guid> itemIds)
+    {
+        ChangeStoredItems(itemIds.ToDictionary(itemId => itemId, ItemInstance? (_) => null));
+    }
+
+    private void ChangeStoredItems(Dictionary<Guid, ItemInstance?> replacements)
+    {
+        if (!_save.Tabs.Any(tab => tab.Items.Values.Any(item => replacements.ContainsKey(item.Id))))
+        {
+            return;
+        }
+
+        var tabs = CopyTabs();
+        foreach (var items in tabs.Select(tab => tab.Items))
+        {
+            foreach (var position in items.Keys.Where(position => replacements.ContainsKey(items[position].Id)).ToList())
+            {
+                if (replacements[items[position].Id] is { } changedItem)
+                {
+                    items[position] = changedItem;
+                    continue;
+                }
+
+                items.Remove(position);
+            }
+        }
+
+        TryReplaceSave(_save with { Tabs = tabs });
     }
 
     private List<StashTabSave> CopyTabs()

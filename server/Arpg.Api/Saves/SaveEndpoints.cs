@@ -6,14 +6,14 @@ namespace Arpg.Api.Saves;
 
 public static class SaveEndpoints
 {
-    private const long MaximumBatchBytes = 8 * 1024 * 1024;
+    private const long MaximumRequestBytes = 8 * 1024 * 1024;
 
     public static void MapSaves(this IEndpointRouteBuilder routes)
     {
         routes.MapGet("/saves", LoadAsync).RequireAuthorization();
-        routes.MapPut("/saves", StoreAsync)
+        routes.MapPost("/actions", RunAsync)
             .RequireAuthorization()
-            .WithMetadata(new RequestSizeLimitAttribute(MaximumBatchBytes));
+            .WithMetadata(new RequestSizeLimitAttribute(MaximumRequestBytes));
     }
 
     private static Task<AccountSnapshot> LoadAsync(
@@ -22,10 +22,10 @@ public static class SaveEndpoints
         return saves.LoadAsync(user.GetAccountId(), cancellationToken);
     }
 
-    private static async Task<IResult> StoreAsync(
-        SaveBatch batch, ClaimsPrincipal user, SaveService saves, CancellationToken cancellationToken)
+    private static async Task<IResult> RunAsync(
+        ActionRequest request, ClaimsPrincipal user, SaveService saves, CancellationToken cancellationToken)
     {
-        var result = await saves.StoreAsync(user.GetAccountId(), batch, cancellationToken);
-        return result.Error?.ToProblem() ?? Results.Ok(result.Receipt);
+        var result = await saves.RunAsync(user.GetAccountId(), request, cancellationToken);
+        return result.Error?.ToProblem() ?? Results.Ok(result.Reply);
     }
 }

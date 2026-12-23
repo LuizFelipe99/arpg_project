@@ -69,6 +69,18 @@ public sealed class AccountWallet
         return false;
     }
 
+    public void ApplyChange(long gold, long hunterMarks)
+    {
+        if (gold == 0L && hunterMarks == 0L)
+        {
+            return;
+        }
+
+        HunterMarks = Math.Max(0L, HunterMarks + hunterMarks);
+        SetGold(Math.Max(0L, Gold + gold));
+        TrySavePendingChanges();
+    }
+
     public void SavePendingChanges()
     {
         TrySavePendingChanges();
@@ -100,6 +112,4 @@ public sealed class AccountWallet
             return false;
         }
     }
-
-    public sealed record WalletSave(long Gold, long HunterMarks = 0L);
 }

@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
@@ -8,7 +9,7 @@ namespace ArpgBase.Interface;
 
 public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 {
-    private const int UpgradeRequiredCount = 3;
+    private const int UpgradeRequiredCount = ActionExecutor.GemUpgradeRequiredCount;
     private const int GemColumnCount = 8;
     private const string MutedColorHex = "9c95a8";
     private const string NoGemsText = "Você ainda não tem gemas. Elas caem de monstros, mais de elites e chefes.";
@@ -28,8 +29,7 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
     private Character _character = null!;
     private GameCatalog _catalog = null!;
     private AccountWallet _wallet = null!;
-    private Action _saveCharacter = null!;
-    private CurrencyApplier _currencyApplier = null!;
+    private IActionRunner _actions = null!;
     private GemSocketer _socketer = null!;
     private ItemInstance? _selectedItem;
     private GemDefinition? _selectedGem;
@@ -45,16 +45,14 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         Character character,
         GameCatalog catalog,
         AccountWallet wallet,
-        Action saveCharacter,
-        CurrencyApplier currencyApplier,
+        IActionRunner actions,
         ItemTooltip tooltip,
         PanelTabs tabs)
     {
         _character = character;
         _catalog = catalog;
         _wallet = wallet;
-        _saveCharacter = saveCharacter;
-        _currencyApplier = currencyApplier;
+        _actions = actions;
         _socketer = new GemSocketer(catalog);
         _selectedSlot.Initialize(SelectedSlotSize);
         _selectedSlot.PrimaryClicked += Receive;
@@ -171,15 +169,15 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         Refresh();
     }
 
-    private void SocketSelectedGem()
+    private async void SocketSelectedGem()
     {
-        if (_selectedItem is not { } originalItem || _selectedGem is not { } gem)
+        if (_actions.IsBusy || _selectedItem is not { } originalItem || _selectedGem is not { } gem)
         {
             return;
         }
 
-        var result = _currencyApplier.Use(originalItem, gem.Id);
-        if (result.ModifiedItem is not { } socketedItem)
+        var result = await _actions.RunAsync(new UseCurrency(originalItem.Id, gem.Id));
+        if (result.Item is not { } socketedItem)
         {
             _statusLabel.Text = result.FailureReason;
             return;
@@ -192,28 +190,20 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         Refresh();
     }
 
-    private void UpgradeSelectedGem()
+    private async void UpgradeSelectedGem()
     {
-        if (_selectedGem is not { } gem || _socketer.FindUpgrade(gem) is not { } upgradedGem)
+        if (_actions.IsBusy || _selectedGem is not { } gem || _socketer.FindUpgrade(gem) is not { } upgradedGem)
         {
             return;
         }
 
-        var goldCost = _catalog.GemRules.UpgradeGoldCost;
-        if (!_wallet.TryExchange(-goldCost))
+        var outcome = await _actions.RunAsync(new UpgradeGem(gem.Id));
+        if (!outcome.IsCompleted)
         {
-            _statusLabel.Text = $"Falta ouro: custa {goldCost:N0}.";
+            _statusLabel.Text = outcome.FailureReason;
             return;
         }
 
-        if (!_character.TryUpgradeGem(gem.Id, upgradedGem.Id, UpgradeRequiredCount))
-        {
-            _wallet.TryExchange(goldCost);
-            _statusLabel.Text = $"Precisa de {UpgradeRequiredCount} {gem.Name}. O ouro voltou.";
-            return;
-        }
-
-        _saveCharacter();
         _statusLabel.Text = $"{UpgradeRequiredCount} {gem.Name} viraram 1 {upgradedGem.Name}.";
         _selectedGem = _character.Gems.Count(gem.Id) > 0 ? gem : upgradedGem;
         Refresh();

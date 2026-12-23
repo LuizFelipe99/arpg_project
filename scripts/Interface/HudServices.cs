@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Contracts;
 using ArpgBase.Items;
 using ArpgBase.Online;
@@ -17,4 +18,5 @@ public sealed record HudServices(
     RiftPlanner RiftPlanner,
     Action SaveCharacter,
     ContractTracker Contracts,
-    HunterShop HunterShop);
+    HunterShop HunterShop,
+    IActionRunner Actions);

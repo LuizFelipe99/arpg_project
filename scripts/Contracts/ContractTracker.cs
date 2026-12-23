@@ -1,10 +1,9 @@
 using ArpgBase.Core;
-using ArpgBase.Persistence;
 using ArpgBase.Players;
 
 namespace ArpgBase.Contracts;
 
-public sealed class ContractTracker(GameCatalog catalog, Character character, AccountWallet wallet)
+public sealed class ContractTracker(GameCatalog catalog, Character character, Action<WeeklyContract> reward)
 {
     private readonly ContractBoard _board = new(catalog);
     private IReadOnlyList<WeeklyContract> _contracts = [];
@@ -81,7 +80,7 @@ public sealed class ContractTracker(GameCatalog catalog, Character character, Ac
                 continue;
             }
 
-            wallet.EarnHunterMarks(contract.Marks);
+            reward(contract);
             ContractCompleted?.Invoke(contract);
         }
 

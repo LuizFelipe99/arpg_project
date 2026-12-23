@@ -68,7 +68,7 @@ public partial class CharacterAutosave : Node
         }
     }
 
-    private void SaveEverything()
+    public void SaveEverything()
     {
         SavePendingChanges();
         Saving?.Invoke();

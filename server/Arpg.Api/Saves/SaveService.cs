@@ -1,87 +1,191 @@
 using System.Text.Json;
 using Arpg.Api.Persistence;
+using ArpgBase.Actions;
+using ArpgBase.Authority;
+using ArpgBase.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace Arpg.Api.Saves;
 
-public sealed class SaveService(ArpgDatabase database, SaveInspector inspector, TimeProvider clock)
+public sealed class SaveService(
+    ArpgDatabase database,
+    SaveGate gate,
+    AccountAuthority authority,
+    DatabaseItemExchange exchange,
+    TimeProvider clock,
+    ILogger<SaveService> logger)
 {
     public async Task<AccountSnapshot> LoadAsync(Guid accountId, CancellationToken cancellationToken)
     {
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
         var save = await LockAsync(accountId, cancellationToken);
-        var characters = await database.Characters
-            .AsNoTracking()
-            .Where(character => character.AccountId == accountId && character.ArchivedAt == null)
-            .OrderBy(character => character.CreatedAt)
-            .ToListAsync(cancellationToken);
+        var characters = await FindCharactersAsync(accountId, cancellationToken);
+        var state = await authority.OpenAsync(CreateState(save, characters), exchange);
+        StoreState(save, characters, state);
+        await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         return new AccountSnapshot(
             save.Revision,
-            characters.Select(character => new CharacterDocument(character.Id, Parse(character.Content))).ToList(),
-            ParseOptional(save.Stash),
-            ParseOptional(save.Currencies),
-            ParseOptional(save.Wallet));
+            characters.Select(character => new CharacterDocument(character.Id, SaveDocuments.Parse(character.Content))).ToList(),
+            SaveDocuments.ParseOptional(save.Stash),
+            SaveDocuments.ParseOptional(save.Currencies),
+            SaveDocuments.ParseOptional(save.Wallet));
     }
 
-    public async Task<SaveResult> StoreAsync(Guid accountId, SaveBatch batch, CancellationToken cancellationToken)
+    public async Task<SaveResult> RunAsync(Guid accountId, ActionRequest request, CancellationToken cancellationToken)
     {
-        var characters = batch.Characters ?? [];
-        var archivedIds = (batch.ArchivedCharacterIds ?? []).ToHashSet();
-        var summaries = characters.Select(character => CharacterDocumentReader.Read(character.Content)).ToList();
-        if (summaries.Contains(null) || !HasUniqueIds(characters) || !HasStorableDocuments(batch))
+        if (!TryReceive(request, out var changes, out var action))
         {
             return SaveResult.Fail(SaveError.InvalidSave);
         }
 
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
         var save = await LockAsync(accountId, cancellationToken);
-        if (save.LastBatchId == batch.BatchId)
+        if (save.LastRequestId == request.RequestId && save.LastReply is { } lastReply)
         {
-            return SaveResult.Succeed(save.Revision);
+            return SaveResult.Succeed(SaveDocuments.Read<ActionReply>(lastReply));
         }
 
-        if (save.Revision != batch.Revision)
+        if (save.Revision != request.Revision)
         {
             return SaveResult.Fail(SaveError.SaveConflict);
         }
 
-        var storedCharacters = await database.Characters
-            .Where(character => character.AccountId == accountId)
-            .ToDictionaryAsync(character => character.Id, cancellationToken);
-        if (storedCharacters.Values.Any(character =>
-            character.ArchivedAt is not null && characters.Any(document => document.Id == character.Id)))
+        var characters = await FindCharactersAsync(accountId, cancellationToken);
+        var review = gate.Review(CreateState(save, characters), changes);
+        if (review.State is not { } state)
         {
-            return SaveResult.Fail(SaveError.InvalidSave);
+            logger.LogWarning("Save recusado na conta {AccountId}: {Problem}", accountId, review.Problem);
+            return SaveResult.Fail(SaveError.ImpossibleSave);
         }
 
-        var activeCharacters = storedCharacters.Values.Where(character => character.ArchivedAt is null).ToList();
-        if (inspector.FindError(save, activeCharacters, batch) is { } error)
+        var result = action is null
+            ? null
+            : await authority.RunAsync(state, request.CharacterId, action, exchange, clock.GetUtcNow());
+        if (result?.PaceWarning is { } paceWarning)
         {
-            return SaveResult.Fail(error);
+            logger.LogWarning("Ritmo suspeito na conta {AccountId}: {Pace}", accountId, paceWarning);
         }
 
-        foreach (var (document, summary) in characters.Zip(summaries))
-        {
-            StoreCharacter(accountId, document, summary!, storedCharacters);
-        }
-
-        ArchiveCharacters(archivedIds, storedCharacters);
-        if (storedCharacters.Values.Count(character => character.ArchivedAt is null)
-            > CharacterDocumentReader.MaximumCharacterCount)
-        {
-            return SaveResult.Fail(SaveError.TooManyCharacters);
-        }
-
-        save.Stash = batch.Stash?.GetRawText() ?? save.Stash;
-        save.Currencies = batch.Currencies?.GetRawText() ?? save.Currencies;
-        save.Wallet = batch.Wallet?.GetRawText() ?? save.Wallet;
         save.Revision++;
-        save.LastBatchId = batch.BatchId;
+        StoreState(save, characters, result?.State ?? state);
+        var reply = CreateReply(save.Revision, result);
+        save.LastRequestId = request.RequestId;
+        save.LastReply = SaveDocuments.Write(reply);
         save.UpdatedAt = clock.GetUtcNow();
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
-        return SaveResult.Succeed(save.Revision);
+        return SaveResult.Succeed(reply);
+    }
+
+    private static bool TryReceive(ActionRequest request, out ReceivedChanges changes, out GameAction? action)
+    {
+        changes = new ReceivedChanges();
+        action = null;
+        try
+        {
+            if (request.Changes is { } batch)
+            {
+                changes = Receive(batch);
+            }
+
+            action = request.Action is { } content ? SaveDocuments.Receive<GameAction>(content) : null;
+            return true;
+        }
+        catch (Exception exception) when (exception is JsonException or NotSupportedException or ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    private static ReceivedChanges Receive(SaveBatch batch)
+    {
+        return new ReceivedChanges
+        {
+            Characters = (batch.Characters ?? []).ToDictionary(
+                character => character.Id, character => SaveDocuments.Receive<CharacterSave>(character.Content)),
+            ArchivedCharacterIds = batch.ArchivedCharacterIds ?? [],
+            Stash = batch.Stash is { } stash ? SaveDocuments.Receive<StashSave>(stash) : null,
+            Currencies = batch.Currencies is { } currencies ? SaveDocuments.Receive<CurrencyStashSave>(currencies) : null,
+            Wallet = batch.Wallet is { } wallet ? SaveDocuments.Receive<WalletSave>(wallet) : null
+        };
+    }
+
+    private static ActionReply CreateReply(long revision, ActionResult? result)
+    {
+        if (result is null)
+        {
+            return new ActionReply(revision, null, null, null);
+        }
+
+        var createdCharacter = result.Outcome.CreatedCharacterId is { } characterId
+            ? new CharacterDocument(characterId, SaveDocuments.ToElement(result.State.Characters[characterId]))
+            : null;
+        return new ActionReply(
+            revision,
+            SaveDocuments.ToElement(result.Outcome),
+            result.Change is { } change ? SaveDocuments.ToElement(change) : null,
+            createdCharacter);
+    }
+
+    private static AccountState CreateState(AccountSave save, List<SavedCharacter> characters)
+    {
+        return new AccountState(
+            save.AccountId,
+            characters.ToDictionary(
+                character => character.Id, character => SaveDocuments.Read<CharacterSave>(character.Content)))
+        {
+            Stash = SaveDocuments.ReadOptional<StashSave>(save.Stash),
+            Currencies = SaveDocuments.ReadOptional<CurrencyStashSave>(save.Currencies),
+            Wallet = SaveDocuments.ReadOptional<WalletSave>(save.Wallet) ?? new WalletSave(0L),
+            Ledger = SaveDocuments.ReadOptional<AccountLedger>(save.Ledger) ?? new AccountLedger()
+        };
+    }
+
+    private void StoreState(AccountSave save, List<SavedCharacter> characters, AccountState state)
+    {
+        var now = clock.GetUtcNow();
+        foreach (var character in characters)
+        {
+            if (!state.Characters.TryGetValue(character.Id, out var content))
+            {
+                character.ArchivedAt = now;
+                continue;
+            }
+
+            character.Level = content.Level;
+            character.Content = SaveDocuments.Write(content);
+            character.UpdatedAt = now;
+        }
+
+        var knownIds = characters.Select(character => character.Id).ToHashSet();
+        foreach (var (characterId, content) in state.Characters.Where(entry => !knownIds.Contains(entry.Key)))
+        {
+            database.Characters.Add(new SavedCharacter
+            {
+                AccountId = save.AccountId,
+                Id = characterId,
+                Name = content.Name,
+                ClassId = content.ClassId,
+                Level = content.Level,
+                Content = SaveDocuments.Write(content),
+                CreatedAt = now,
+                UpdatedAt = now
+            });
+        }
+
+        save.Stash = state.Stash is null ? null : SaveDocuments.Write(state.Stash);
+        save.Currencies = state.Currencies is null ? null : SaveDocuments.Write(state.Currencies);
+        save.Wallet = SaveDocuments.Write(state.Wallet);
+        save.Ledger = SaveDocuments.Write(state.Ledger);
+    }
+
+    private Task<List<SavedCharacter>> FindCharactersAsync(Guid accountId, CancellationToken cancellationToken)
+    {
+        return database.Characters
+            .Where(character => character.AccountId == accountId && character.ArchivedAt == null)
+            .OrderBy(character => character.CreatedAt)
+            .ToListAsync(cancellationToken);
     }
 
     private async Task<AccountSave> LockAsync(Guid accountId, CancellationToken cancellationToken)
@@ -93,62 +197,4 @@ public sealed class SaveService(ArpgDatabase database, SaveInspector inspector, 
             .FromSql($"SELECT * FROM account_saves WHERE account_id = {accountId} FOR UPDATE")
             .SingleAsync(cancellationToken);
     }
-
-    private void StoreCharacter(
-        Guid accountId,
-        CharacterDocument document,
-        CharacterSummary summary,
-        Dictionary<Guid, SavedCharacter> storedCharacters)
-    {
-        var now = clock.GetUtcNow();
-        if (!storedCharacters.TryGetValue(document.Id, out var character))
-        {
-            character = new SavedCharacter
-            {
-                AccountId = accountId,
-                Id = document.Id,
-                Name = summary.Name,
-                ClassId = summary.ClassId,
-                Level = summary.Level,
-                Content = document.Content.GetRawText(),
-                CreatedAt = now,
-                UpdatedAt = now
-            };
-            storedCharacters[document.Id] = character;
-            database.Characters.Add(character);
-            return;
-        }
-
-        character.Name = summary.Name;
-        character.ClassId = summary.ClassId;
-        character.Level = summary.Level;
-        character.Content = document.Content.GetRawText();
-        character.UpdatedAt = now;
-    }
-
-    private void ArchiveCharacters(HashSet<Guid> archivedIds, Dictionary<Guid, SavedCharacter> storedCharacters)
-    {
-        foreach (var archivedId in archivedIds)
-        {
-            if (storedCharacters.TryGetValue(archivedId, out var character))
-            {
-                character.ArchivedAt ??= clock.GetUtcNow();
-            }
-        }
-    }
-
-    private static bool HasUniqueIds(IReadOnlyList<CharacterDocument> characters)
-    {
-        return characters.DistinctBy(character => character.Id).Count() == characters.Count;
-    }
-
-    private static bool HasStorableDocuments(SaveBatch batch)
-    {
-        return new[] { batch.Stash, batch.Currencies, batch.Wallet }
-            .All(document => document is not { } content || CharacterDocumentReader.IsStorable(content));
-    }
-
-    private static JsonElement Parse(string content) => JsonSerializer.Deserialize<JsonElement>(content);
-
-    private static JsonElement? ParseOptional(string? content) => content is null ? null : Parse(content);
 }

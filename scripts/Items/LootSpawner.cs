@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
@@ -10,8 +11,6 @@ namespace ArpgBase.Items;
 
 public partial class LootSpawner : Node2D
 {
-    private const string ProfaneRarityId = "profane";
-    private const string AscensionEssenceId = "ascension";
     private const float ScatterDistance = 34f;
     private const float BossRewardDistance = 110f;
     private const string GoldColorHex = "ffd466";
@@ -29,12 +28,12 @@ public partial class LootSpawner : Node2D
     [Export] private CombatEffects _effects = null!;
 
     private GameCatalog _catalog = null!;
-    private LootGenerator _lootGenerator = null!;
+    private IActionRunner _actions = null!;
     private AccountWallet _wallet = null!;
     private Random _random = null!;
     private Player _player = null!;
     private PackedScene _essenceDropScene = null!;
-    private LootSpecialty? _currentSpecialty;
+    private LootPlace _place = new(string.Empty, string.Empty, 1);
     private bool _hasWarnedAboutDroppedItems;
 
     public event Action? ItemCollected;
@@ -43,7 +42,7 @@ public partial class LootSpawner : Node2D
 
     public void Initialize(
         GameCatalog catalog,
-        LootGenerator lootGenerator,
+        IActionRunner actions,
         AccountWallet wallet,
         Random random,
         Player player)
@@ -52,7 +51,7 @@ public partial class LootSpawner : Node2D
         _catalog = catalog;
         _wallet = wallet;
         _random = random;
-        _lootGenerator = lootGenerator;
+        _actions = actions;
         _essenceDropScene = GD.Load<PackedScene>(EssenceDropScenePath);
     }
 
@@ -67,163 +66,143 @@ public partial class LootSpawner : Node2D
         CollectItem(lootDrop, _player);
     }
 
-    public void UseZone(ZoneDefinition zone)
+    public void UseZone(ZoneDefinition zone, ZoneVisit visit)
     {
-        _currentSpecialty = zone.Specialty;
+        _place = new LootPlace(zone.Id, visit.Difficulty.Id, visit.Difficulty.GetLevel(zone), visit.Rift);
     }
 
     public void DropFrom(Enemy enemy)
     {
-        var position = enemy.GlobalPosition;
-        if (enemy.IsElite || _random.NextSingle() < enemy.Definition.DropChance)
-        {
-            var item = _lootGenerator.Generate(
-                enemy.Level,
-                enemy.IsElite ? LootQuality.Elite : LootQuality.Normal,
-                enemy.Difficulty.RarityBonus,
-                _currentSpecialty);
-            Callable.From(() => SpawnItem(item, position)).CallDeferred();
-        }
-
-        foreach (var potion in _catalog.Potions.Where(potion => _random.NextSingle() < potion.DropChance))
-        {
-            var potionPosition = position + CalculateScatter();
-            Callable.From(() => SpawnPotion(potion, potionPosition)).CallDeferred();
-        }
-
-        DropEssences(position, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal);
-        DropGem(position, enemy.IsElite ? LootQuality.Elite : LootQuality.Normal);
-        if (!_catalog.Economy.IsDroppingGold(enemy, _random))
-        {
-            return;
-        }
-
-        var gold = _catalog.Economy.CalculateGold(enemy, _random);
-        var goldPosition = position + CalculateScatter();
-        Callable.From(() => SpawnGold(gold, goldPosition)).CallDeferred();
+        Collect(new KillLoot(_place, enemy.Definition.Id, enemy.IsElite, enemy is Boss), enemy.GlobalPosition);
     }
 
-    public void DropBossReward(Boss boss, float uniqueChanceBonus = 0f)
+    public void DropBossReward(Boss boss)
     {
-        var position = boss.GlobalPosition;
-        var itemCount = boss.Traits.RewardCount;
-        for (var itemIndex = 0; itemIndex < itemCount; itemIndex++)
-        {
-            var offset = Vector2.FromAngle(Mathf.Tau * itemIndex / itemCount) * BossRewardDistance;
-            var item = _lootGenerator.Generate(boss.Level, LootQuality.Boss, boss.Difficulty.RarityBonus);
-            Callable.From(() => SpawnItem(item, position + offset)).CallDeferred();
-        }
-
-        DropEssences(position, LootQuality.Boss);
-        DropGem(position, LootQuality.Boss);
-        DropUnique(boss, position, uniqueChanceBonus);
-        DropBuildItem(boss, position);
-        GrantFragments(boss);
+        Collect(new BossLoot(_place, boss.Definition.Id), boss.GlobalPosition);
     }
 
-    public void DropTormentSpoils(Vector2 position, int itemLevel, float profaneChance, int ascensionEssenceCount)
+    public void DropRiftCompletion(Vector2 position, bool isInTime)
     {
-        if (_random.NextSingle() < profaneChance)
-        {
-            var profaneRarity = _catalog.GetRarity(ProfaneRarityId);
-            var item = _lootGenerator.GenerateWithRarity(itemLevel, profaneRarity);
-            Callable.From(() =>
-            {
-                SpawnItem(item, position);
-                _effects.ShowText(position + Vector2.Up * 90f, "Item profano!", Color.FromHtml(profaneRarity.ColorHex), 24);
-            }).CallDeferred();
-        }
-
-        if (_catalog.FindEssence(AscensionEssenceId) is { } ascension)
-        {
-            SpawnEssences(position, Enumerable.Repeat(ascension, ascensionEssenceCount));
-        }
+        Collect(new RiftCompletionLoot(_place, isInTime), position);
     }
 
-    public void DropRiftBossEssences(Vector2 position)
+    public void DropRiftBossReward(Vector2 position)
     {
-        SpawnEssences(position, _catalog.Essences.Where(essence => _random.NextSingle() < essence.RiftBossDropChance));
+        Collect(new RiftBossLoot(_place), position);
     }
 
     public void DropTreasure(Vector2 position, TreasureDrop treasure)
     {
-        for (var itemIndex = 0; itemIndex < treasure.ItemCount; itemIndex++)
-        {
-            var offset = Vector2.FromAngle(Mathf.Tau * itemIndex / treasure.ItemCount) * BossRewardDistance;
-            var item = _lootGenerator.Generate(
-                treasure.Level,
+        Collect(
+            new TreasureLoot(
+                _place,
+                treasure.ItemCount,
                 treasure.Quality,
-                treasure.Difficulty.RarityBonus + treasure.ExtraRarityBonus,
-                _currentSpecialty);
-            Callable.From(() => SpawnItem(item, position + offset)).CallDeferred();
-        }
-
-        for (var essenceRoll = 0; essenceRoll < treasure.EssenceRolls; essenceRoll++)
-        {
-            DropEssences(position, treasure.Quality);
-        }
-
-        DropGem(position, treasure.Quality);
-        var gold = _catalog.Economy.CalculateGold(treasure.Level, treasure.GoldMultiplier, _random);
-        var goldPosition = position + CalculateScatter();
-        Callable.From(() => SpawnGold(gold, goldPosition)).CallDeferred();
+                treasure.GoldMultiplier,
+                treasure.EssenceRolls,
+                treasure.ExtraRarityBonus),
+            position);
     }
 
-    private void DropUnique(Boss boss, Vector2 position, float uniqueChanceBonus)
+    private void Collect(LootSource source, Vector2 position)
     {
-        var bossUniques = _catalog.FindBossUniques(boss.Definition.Id);
-        if (bossUniques.Count == 0 || _random.NextSingle() >= _catalog.UniqueRules.DropChance + uniqueChanceBonus)
+        _actions.Collect(source, bundle =>
         {
-            return;
-        }
-
-        var definition = bossUniques[_random.Next(bossUniques.Count)];
-        var item = _lootGenerator.Create(definition, _catalog.UniqueRarity, boss.Level);
-        Callable.From(() =>
-        {
-            SpawnItem(item, position);
-            _effects.ShowText(position + Vector2.Up * 60f, "Item único!", Color.FromHtml(_catalog.UniqueRarity.ColorHex), 24);
-        }).CallDeferred();
+            var landingPosition = source.Place == _place ? position : _player.GlobalPosition;
+            Callable.From(() => Spawn(bundle, landingPosition)).CallDeferred();
+        });
     }
 
-    private void DropBuildItem(Boss boss, Vector2 position)
+    private void Spawn(LootBundle bundle, Vector2 position)
     {
-        var item = _lootGenerator.GenerateBossBuildItem(boss.Definition.Id, boss.Level, boss.Difficulty.RarityBonus);
-        if (item is null)
+        foreach (var lootItem in bundle.Items)
         {
-            return;
+            SpawnLootItem(lootItem, position);
         }
 
-        var itemPosition = position + Vector2.Down * ScatterDistance;
+        foreach (var potionType in bundle.Potions)
+        {
+            SpawnPotion(_catalog.GetPotion(potionType), position + CalculateScatter());
+        }
+
+        foreach (var currencyId in bundle.CurrencyIds)
+        {
+            SpawnCurrency(currencyId, position + CalculateScatter());
+        }
+
+        foreach (var gold in bundle.Gold)
+        {
+            SpawnGold(gold, position + CalculateScatter());
+        }
+
+        ShowGrantedRewards(bundle);
+    }
+
+    private void SpawnLootItem(LootItem lootItem, Vector2 position)
+    {
+        var (item, highlight, spreadIndex, spreadCount) = lootItem;
         var rarityColor = Color.FromHtml(_catalog.GetRarity(item.RarityId).ColorHex);
-        Callable.From(() =>
+        switch (highlight)
         {
-            SpawnItem(item, itemPosition);
-            _effects.ShowText(itemPosition + Vector2.Down * 40f, "Item de build!", rarityColor, 20);
-        }).CallDeferred();
+            case LootHighlight.Unique:
+                SpawnItem(item, position);
+                _effects.ShowText(position + Vector2.Up * 60f, "Item único!", rarityColor, 24);
+                return;
+            case LootHighlight.Profane:
+                SpawnItem(item, position);
+                _effects.ShowText(position + Vector2.Up * 90f, "Item profano!", rarityColor, 24);
+                return;
+            case LootHighlight.Build:
+                var buildPosition = position + Vector2.Down * ScatterDistance;
+                SpawnItem(item, buildPosition);
+                _effects.ShowText(buildPosition + Vector2.Down * 40f, "Item de build!", rarityColor, 20);
+                return;
+            default:
+                SpawnItem(item, position + CalculateSpread(spreadIndex, spreadCount));
+                return;
+        }
     }
 
-    private void GrantFragments(Boss boss)
+    private static Vector2 CalculateSpread(int spreadIndex, int spreadCount)
     {
-        if (_catalog.FindBossUniques(boss.Definition.Id).Count == 0)
+        return spreadCount == 0
+            ? Vector2.Zero
+            : Vector2.FromAngle(Mathf.Tau * spreadIndex / spreadCount) * BossRewardDistance;
+    }
+
+    private void SpawnCurrency(string currencyId, Vector2 position)
+    {
+        if (_catalog.FindEssence(currencyId) is { } essence)
         {
+            SpawnEssence(essence, position);
             return;
         }
 
-        var difficultyIndex = _catalog.Difficulties.ToList().FindIndex(difficulty => difficulty.Id == boss.Difficulty.Id);
-        if (difficultyIndex < 0)
+        if (_catalog.FindGem(currencyId) is { } gem)
         {
-            difficultyIndex = _catalog.Difficulties.Count - 1;
+            SpawnGem(gem, position);
+        }
+    }
+
+    private void ShowGrantedRewards(LootBundle bundle)
+    {
+        if (bundle is { FragmentBossId: { } bossId, FragmentCount: > 0 })
+        {
+            ShowCollected(
+                _player,
+                $"+{bundle.FragmentCount} fragmento(s) de {_catalog.GetEnemy(bossId).Name}",
+                _catalog.UniqueRarity.ColorHex);
         }
 
-        var fragmentCount = _catalog.UniqueRules.CountFragments(difficultyIndex);
-        var fragmentId = UniqueRules.CreateFragmentId(boss.Definition.Id);
-        if (!_player.Character.BossFragments.TryAdd(fragmentId, fragmentCount))
+        if (bundle.TormentKeyBossId is { } keyBossId && _catalog.FindRiftBoss(keyBossId) is { } keyBoss)
         {
-            return;
+            var bossName = _catalog.GetEnemy(keyBoss.EnemyId).Name.Split(',')[0];
+            _effects.ShowText(
+                _player.GlobalPosition + Vector2.Up * 110f,
+                $"+1 Chave do Tormento: {bossName}",
+                Color.FromHtml(keyBoss.ColorHex),
+                22);
         }
-
-        ShowCollected(_player, $"+{fragmentCount} fragmento(s) de {boss.Definition.Name}", _catalog.UniqueRarity.ColorHex);
     }
 
     public void DropNear(Player player, ItemInstance item)
@@ -309,32 +288,6 @@ public partial class LootSpawner : Node2D
             .Where(lootDrop => !lootDrop.IsQueuedForDeletion() && lootDrop.IsRevealed)
             .Where(lootDrop => lootDrop.GlobalPosition.DistanceTo(playerPosition) <= InteractReach)
             .MinBy(lootDrop => lootDrop.GlobalPosition.DistanceSquaredTo(playerPosition));
-    }
-
-    private void DropEssences(Vector2 position, LootQuality quality)
-    {
-        SpawnEssences(position, _catalog.Essences.Where(essence => _random.NextSingle() < essence.GetDropChance(quality)));
-    }
-
-    private void SpawnEssences(Vector2 position, IEnumerable<EssenceDefinition> essences)
-    {
-        foreach (var essence in essences.ToList())
-        {
-            var essencePosition = position + CalculateScatter();
-            Callable.From(() => SpawnEssence(essence, essencePosition)).CallDeferred();
-        }
-    }
-
-    private void DropGem(Vector2 position, LootQuality quality)
-    {
-        if (_random.NextSingle() >= _catalog.GemRules.GetDropChance(quality))
-        {
-            return;
-        }
-
-        var gem = _lootGenerator.RollGem();
-        var gemPosition = position + CalculateScatter();
-        Callable.From(() => SpawnGem(gem, gemPosition)).CallDeferred();
     }
 
     private void SpawnGem(GemDefinition gem, Vector2 position)

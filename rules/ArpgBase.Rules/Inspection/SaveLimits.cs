@@ -4,26 +4,21 @@ using ArpgBase.Core;
 namespace ArpgBase.Inspection;
 
 public sealed record SaveLimits(
-    int MaximumFirstLevel,
-    int UnsuspiciousLevelGain,
-    float UnsuspiciousLevelsPerMinute,
-    long UnsuspiciousGoldGain,
-    float UnsuspiciousGoldPerMinute)
+    int MaximumRiftLevel,
+    int MaximumTreasureItems,
+    float MaximumTreasureGoldMultiplier,
+    int MaximumEssenceRolls,
+    float MaximumExtraRarityBonus,
+    int LootSourcesPerRequest,
+    int LooseItemCapacity,
+    int UnsuspiciousKillsPerMinute,
+    int UnsuspiciousItemsPerMinute,
+    long UnsuspiciousGoldPerMinute)
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
     public static SaveLimits Load()
     {
         return JsonSerializer.Deserialize<SaveLimits>(GameTables.ReadText("save_limits"), SerializerOptions)!;
-    }
-
-    public bool IsLevelGainSuspicious(int gainedLevels, TimeSpan elapsedTime)
-    {
-        return gainedLevels > UnsuspiciousLevelGain + UnsuspiciousLevelsPerMinute * elapsedTime.TotalMinutes;
-    }
-
-    public bool IsGoldGainSuspicious(long gainedGold, TimeSpan elapsedTime)
-    {
-        return gainedGold > UnsuspiciousGoldGain + UnsuspiciousGoldPerMinute * elapsedTime.TotalMinutes;
     }
 }

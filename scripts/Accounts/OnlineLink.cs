@@ -1,18 +1,30 @@
+using ArpgBase.Actions;
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.Accounts;
 
 public partial class OnlineLink : Node
 {
-    private const double SendIntervalSeconds = 1d;
+    private const double SaveIntervalSeconds = 1d;
     private const double RetryIntervalSeconds = 4d;
+    private const double PatienceSeconds = 0.7d;
+    private const int LootSourcesPerRequest = 100;
 
     private static readonly TimeSpan FinalSendTimeout = TimeSpan.FromSeconds(6);
 
     private readonly ConnectionNotice _notice = new();
     private readonly AccountApi _api;
 
-    private double _nextSendCountdown;
+    private readonly Queue<PendingRequest> _playerRequests = [];
+    private readonly List<PendingLoot> _pendingLoot = [];
+
+    private PendingRequest? _current;
+    private ILiveAccount? _liveAccount;
+    private GameCatalog? _catalog;
+    private double _saveCountdown;
+    private double _retryCountdown;
+    private double _waitingSeconds;
     private Task? _sending;
     private bool _isClosed;
 
@@ -30,6 +42,8 @@ public partial class OnlineLink : Node
     public string AccountName { get; }
     public OnlineSaveStore Saves { get; }
     public bool IsDisconnected { get; private set; }
+    public bool IsBusy => _current?.IsRequestedByPlayer == true || _playerRequests.Count > 0;
+    public bool HasUnsentWork => _current is not null || _playerRequests.Count > 0 || Saves.HasUnsentChanges;
 
     public override void _Ready()
     {
@@ -47,14 +61,40 @@ public partial class OnlineLink : Node
 
     public override void _Process(double delta)
     {
-        _nextSendCountdown -= delta;
-        if (_isClosed || _nextSendCountdown > 0d || _sending is { IsCompleted: false })
+        _saveCountdown -= delta;
+        _retryCountdown -= delta;
+        ReportSlowReply(delta);
+        if (_isClosed || _retryCountdown > 0d || _sending is { IsCompleted: false })
         {
             return;
         }
 
-        _nextSendCountdown = SendIntervalSeconds;
-        _sending = SendChangesAsync();
+        _sending = SendNextAsync();
+    }
+
+    public void Attach(ILiveAccount account)
+    {
+        _liveAccount = account;
+    }
+
+    public void Detach(ILiveAccount account)
+    {
+        if (_liveAccount == account)
+        {
+            _liveAccount = null;
+        }
+    }
+
+    public Task<ActionOutcome> RunAsync(Guid? characterId, GameAction action)
+    {
+        var completion = new TaskCompletionSource<ActionOutcome>();
+        _playerRequests.Enqueue(new PendingRequest(_liveAccount, characterId, action, completion.SetResult));
+        return completion.Task;
+    }
+
+    public void Collect(Guid characterId, LootSource source, Action<LootBundle> deliver)
+    {
+        _pendingLoot.Add(new PendingLoot(characterId, source, deliver, _liveAccount));
     }
 
     public override void _ExitTree()
@@ -71,7 +111,7 @@ public partial class OnlineLink : Node
 
     public void RequestQuit()
     {
-        if (!IsDisconnected || !Saves.HasUnsentChanges)
+        if (!IsDisconnected || !HasUnsentWork)
         {
             GetTree().Quit();
             return;
@@ -87,8 +127,13 @@ public partial class OnlineLink : Node
             await sending;
         }
 
-        _sending = SendChangesAsync();
-        await _sending;
+        while (!IsDisconnected && !_isClosed && HasUnsentWork)
+        {
+            _saveCountdown = 0d;
+            _sending = SendNextAsync();
+            await _sending;
+        }
+
         if (!IsDisconnected)
         {
             await _api.SignOutAsync();
@@ -101,27 +146,121 @@ public partial class OnlineLink : Node
         QueueFree();
     }
 
-    private async Task SendChangesAsync()
+    private async Task SendNextAsync()
     {
-        if (_isClosed || Saves.TakeBatch() is not { } batch)
+        _current ??= PrepareNext();
+        if (_current?.Request is not { } request)
         {
             return;
         }
 
-        var result = await _api.StoreSavesAsync(batch);
+        var result = await _api.RunAsync(request);
         if (_isClosed)
         {
             return;
         }
 
-        if (result.Content is { } receipt)
+        if (result.Content is { } reply)
         {
-            Saves.ConfirmBatch(receipt);
             ShowConnection();
+            Finish(_current, reply);
             return;
         }
 
         HandleFailure(result.Failure!);
+    }
+
+    private PendingRequest? PrepareNext()
+    {
+        if (_playerRequests.TryDequeue(out var playerRequest))
+        {
+            _liveAccount?.SaveEverything();
+            return CreateRequest(playerRequest);
+        }
+
+        _pendingLoot.RemoveAll(loot => loot.Owner != _liveAccount);
+        if (_pendingLoot.Count > 0)
+        {
+            return CreateRequest(TakeLoot());
+        }
+
+        if (_saveCountdown > 0d || !Saves.HasUnsentChanges)
+        {
+            return null;
+        }
+
+        _saveCountdown = SaveIntervalSeconds;
+        return CreateRequest(new PendingRequest(_liveAccount, null, null, _ => { }));
+    }
+
+    private PendingRequest CreateRequest(PendingRequest pending)
+    {
+        return pending with { Request = Saves.TakeRequest(pending.CharacterId, pending.Action) };
+    }
+
+    private PendingRequest TakeLoot()
+    {
+        var loot = _pendingLoot.Take(LootSourcesPerRequest).ToList();
+        _pendingLoot.RemoveRange(0, loot.Count);
+        return new PendingRequest(
+            _liveAccount,
+            loot[0].CharacterId,
+            new CollectLoot(loot.Select(entry => entry.Source).ToList()),
+            outcome =>
+            {
+                foreach (var (entry, bundle) in loot.Zip(outcome.Loot))
+                {
+                    entry.Deliver(bundle);
+                }
+            });
+    }
+
+    private void Finish(PendingRequest finished, ActionReply reply)
+    {
+        _current = null;
+        Saves.Confirm(reply);
+        ApplyChange(finished, reply);
+        if (finished.Owner == _liveAccount)
+        {
+            finished.Complete(Saves.ReadOutcome(reply));
+        }
+    }
+
+    private void ApplyChange(PendingRequest finished, ActionReply reply)
+    {
+        if (finished.CharacterId is not { } characterId || Saves.ReadChange(reply) is not { } change)
+        {
+            return;
+        }
+
+        if (_liveAccount?.CharacterId == characterId)
+        {
+            _liveAccount.Apply(change);
+            return;
+        }
+
+        Saves.Apply(change, characterId, _catalog ??= new GameCatalog());
+    }
+
+    private void ReportSlowReply(double delta)
+    {
+        if (!IsBusy)
+        {
+            if (_waitingSeconds >= PatienceSeconds && !IsDisconnected)
+            {
+                _notice.HideWaiting();
+            }
+
+            _waitingSeconds = 0d;
+            return;
+        }
+
+        var wasPatient = _waitingSeconds < PatienceSeconds;
+        _waitingSeconds += delta;
+        if (wasPatient && _waitingSeconds >= PatienceSeconds && !IsDisconnected)
+        {
+            _notice.ShowWaiting();
+        }
     }
 
     private void HandleFailure(ApiFailure failure)
@@ -129,7 +268,7 @@ public partial class OnlineLink : Node
         if (failure.Kind == ApiFailureKind.Unreachable)
         {
             IsDisconnected = true;
-            _nextSendCountdown = RetryIntervalSeconds;
+            _retryCountdown = RetryIntervalSeconds;
             _notice.ShowDisconnected();
             return;
         }
@@ -151,20 +290,33 @@ public partial class OnlineLink : Node
 
     private void SendFinalChanges()
     {
-        var finalSending = Task.Run(async () =>
+        if (_current is { IsRequestedByPlayer: true } or { Action: CollectLoot })
         {
-            while (Saves.TakeBatch() is { } batch)
-            {
-                var result = await _api.StoreSavesAsync(batch);
-                if (result.Content is not { } receipt)
-                {
-                    return;
-                }
+            _catalog ??= new GameCatalog();
+        }
 
-                Saves.ConfirmBatch(receipt);
+        Task.Run(SendRemainingAsync).Wait(FinalSendTimeout);
+    }
+
+    private async Task SendRemainingAsync()
+    {
+        while ((_current ??= TakeRemaining()) is { Request: { } request } remaining)
+        {
+            var result = await _api.RunAsync(request);
+            if (result.Content is not { } reply)
+            {
+                return;
             }
-        });
-        finalSending.Wait(FinalSendTimeout);
+
+            _current = null;
+            Saves.Confirm(reply);
+            ApplyChange(remaining, reply);
+        }
+    }
+
+    private PendingRequest? TakeRemaining()
+    {
+        return Saves.HasUnsentChanges ? CreateRequest(new PendingRequest(null, null, null, _ => { })) : null;
     }
 
     private void ConfirmLosingChanges(Action confirmed)
