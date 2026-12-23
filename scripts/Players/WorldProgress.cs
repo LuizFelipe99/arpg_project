@@ -20,6 +20,7 @@ public sealed class WorldProgress
         _unlockedZoneKeys = [.. save.UnlockedZoneIds];
         RecoverSkippedZones();
         _clearedDifficultyIds = [.. save.ClearedDifficultyIds];
+        RecoverFinalTowns();
         Difficulty = catalog.GetDifficultyOrDefault(save.DifficultyId);
         HomeTownId = save.HomeTownId;
         RecoverHomeTown();
@@ -256,6 +257,15 @@ public sealed class WorldProgress
         return _catalog.Zones.FirstOrDefault(zone => zone.NextZoneId == zoneId);
     }
 
+    private void RecoverFinalTowns()
+    {
+        var finalTown = _catalog.GetTownOfAct(_catalog.FinalLair.Act);
+        foreach (var difficulty in _catalog.Difficulties.Where(difficulty => _clearedDifficultyIds.Contains(difficulty.Id)))
+        {
+            _unlockedZoneKeys.Add(CreateKey(difficulty, finalTown));
+        }
+    }
+
     private void RecoverHomeTown()
     {
         var homeTown = _catalog.Zones.FirstOrDefault(zone => zone.IsTown && zone.Id == HomeTownId);
@@ -279,8 +289,10 @@ public sealed class WorldProgress
             && (HomeTownId == finalTownId || HasUnlocked(_catalog.GetZone(finalTownId)));
     }
 
-    private string CreateKey(ZoneDefinition zone)
+    private string CreateKey(ZoneDefinition zone) => CreateKey(Difficulty, zone);
+
+    private string CreateKey(DifficultyDefinition difficulty, ZoneDefinition zone)
     {
-        return FindPrevious(Difficulty) is null ? zone.Id : $"{Difficulty.Id}:{zone.Id}";
+        return FindPrevious(difficulty) is null ? zone.Id : $"{difficulty.Id}:{zone.Id}";
     }
 }

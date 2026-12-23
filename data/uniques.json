@@ -664,6 +664,80 @@
         ],
         "description": "Veneno Saltitante se divide em 8 ao atingir e causa 25% mais dano."
       }
+    },
+    {
+      "id": "unique_umbrael_staff",
+      "name": "Cajado do Eclipse",
+      "bossEnemyId": "umbrael",
+      "classId": "reaper",
+      "baseItemId": "death_staff",
+      "effect": {
+        "skillId": "harvest",
+        "transformation": "BurstingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.16
+          }
+        ],
+        "description": "Colheita faz os inimigos atingidos explodirem em sombras e causa 16% mais dano."
+      }
+    },
+    {
+      "id": "unique_umbrael_shield",
+      "name": "Égide sem Luz",
+      "bossEnemyId": "umbrael",
+      "classId": "guardian",
+      "baseItemId": "tower_shield",
+      "effect": {
+        "skillId": "retaliation",
+        "transformation": "RadialShards",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 12
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.16
+          }
+        ],
+        "description": "Retaliação lança 12 estilhaços para todos os lados e causa 16% mais dano."
+      }
+    },
+    {
+      "id": "unique_umbrael_bow",
+      "name": "Arco da Noite Eterna",
+      "bossEnemyId": "umbrael",
+      "classId": "volley",
+      "baseItemId": "hunting_bow",
+      "effect": {
+        "skillId": "arrow_rain",
+        "transformation": "BouncingImpact",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.16
+          }
+        ],
+        "description": "As flechas de Chuva de Flechas quicam e caem de novo mais adiante, e causam 16% mais dano."
+      }
     }
   ]
 }

@@ -16,6 +16,8 @@ public sealed record DifficultyDefinition(
     float MonsterSpeedMultiplier = 1f,
     IReadOnlyList<ProgressionStep>? ProgressionSteps = null)
 {
+    private const int MaximumMonsterLevel = 100;
+
     public static readonly ProgressionStep InitialStep = new(0, 1f, 1f);
 
     public ProgressionStep FindProgressionStep(int level)
@@ -23,5 +25,5 @@ public sealed record DifficultyDefinition(
         return ProgressionSteps?.LastOrDefault(step => level >= step.MinimumLevel) ?? InitialStep;
     }
 
-    public int GetLevel(ZoneDefinition zone) => zone.Level + LevelBonus;
+    public int GetLevel(ZoneDefinition zone) => Math.Min(MaximumMonsterLevel, zone.Level + LevelBonus);
 }

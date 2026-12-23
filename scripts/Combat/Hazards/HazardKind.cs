@@ -22,5 +22,6 @@ public enum HazardKind
     Contagion,
     Rewind,
     ClockHands,
-    Hourglass
+    Hourglass,
+    Eclipse
 }
