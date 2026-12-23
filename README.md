@@ -30,15 +30,34 @@ Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_pr
 - **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
 - O repositório precisa continuar público: o launcher baixa sem login.
 
+## Online e offline
+
+O jogo abre na tela de login (`scenes/Login.tscn`).
+
+| | Offline | Online |
+|---|---|---|
+| Entrada | Botão **Jogar offline** | Conta com nome e senha |
+| Personagens, baú e ouro | Arquivos deste computador, os mesmos de antes | Servidor da conta, abre em qualquer computador |
+| Sem internet | Funciona | Não funciona |
+| Sala (P) | Só com quem está offline | Só com quem está online |
+| Trocar itens e pegar item largado por outro jogador | Sim | Ainda não: depende da #215 |
+
+- O personagem online começa do zero: nada do offline é enviado, porque o arquivo pode ter sido editado.
+- **Lembrar minha conta** guarda neste computador uma sessão que vale 30 dias, nunca a senha.
+- O endereço do servidor fica na tela de login. O padrão está em `data/online.json`.
+- As mudanças são enviadas a cada segundo, juntas: um item que vai da mochila para o baú é gravado de uma vez nos dois.
+- Se o servidor cair, aparece um aviso no topo e o jogo tenta de novo a cada 4 segundos. Fechar o jogo nesse momento perde o que ainda não foi enviado, e o jogo pergunta antes.
+- Cada conta joga em um lugar por vez: entrar em outro computador encerra o primeiro.
+
 ## Backend (em desenvolvimento)
 
-API de contas do modo online, em C# (ASP.NET Core) com PostgreSQL. O jogo ainda não usa a API: ele continua salvando em arquivo. As etapas estão nas issues #212 a #216.
+API do modo online, em C# (ASP.NET Core) com PostgreSQL. As etapas estão nas issues #212 a #216.
 
 | Pasta | Papel |
 |---|---|
-| `rules/ArpgBase.Rules` | Compila as regras do jogo sem abrir o Godot. Os arquivos continuam em `scripts/`: o projeto só aponta para eles, então jogo e servidor usam a mesma regra |
+| `rules/ArpgBase.Rules` | Compila as regras do jogo sem abrir o Godot. Os arquivos continuam em `scripts/`: o projeto só aponta para eles, então jogo e servidor usam a mesma regra. Em `Inspection` fica a conferência dos saves |
 | `rules/ArpgBase.Rules.Tests` | Testes das regras fora do Godot |
-| `server/Arpg.Api` | API: contas e sessões |
+| `server/Arpg.Api` | API: contas, sessões e saves |
 | `server/Arpg.Api.Tests` | Testes da API, com um PostgreSQL em contêiner |
 
 **Rodar no PC** (precisa do Docker Desktop aberto), na pasta `server`:
@@ -58,9 +77,22 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 | `POST /sessions` | Entra e devolve o `token`, que vale 30 dias |
 | `GET /accounts/me` | Conta da sessão. Cabeçalho: `Authorization: Bearer <token>` |
 | `DELETE /sessions/current` | Sai e invalida o token |
+| `GET /saves` | Personagens, baú, moedas e ouro da conta |
+| `PUT /saves` | Grava um lote de mudanças, tudo ou nada. Um lote repetido não é aplicado duas vezes, e um lote baseado em versão antiga é recusado |
 
 - **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
 - **Segurança:** a senha é guardada só como hash Argon2id, e o banco guarda só o hash do token. São no máximo 10 tentativas por minuto por endereço (`Credentials:AttemptsPerMinute`).
+- **Conferência dos saves:** o servidor recusa item que não existe, bônus acima da faixa, encaixe ou gema a mais, o mesmo item em dois lugares, pontos acima do nível e personagem novo já acima do nível 20. O jogo volta ao login, e a conta continua no último save válido. Item já aceito continua válido se o balanceamento mudar.
+- **Ritmo:** ganho de nível ou ouro rápido demais só aparece no registro (`docker compose logs api`). Os limites ficam em `data/save_limits.json`.
+- **Mudou item, bônus ou regra?** Atualize também o servidor, com `docker compose up -d --build`. Se ele ficar com as tabelas antigas, recusa os itens novos.
+- **Backup:** o contêiner `backup` copia o banco ao subir e a cada 6 horas em `server/backups`, um arquivo por dia, por 14 dias. A pasta fica no mesmo computador: guarde uma cópia em outro lugar. Para restaurar, troque a data:
+
+```powershell
+docker compose stop api
+docker compose exec database pg_restore -U arpg -d arpg --clean --if-exists /backups/arpg-2026-12-23.dump
+docker compose start api
+```
+
 - **Acesso de outro PC:** por padrão a API só responde no próprio computador. Para um amigo na mesma VPN, ponha em `API_ADDRESS`, no `.env`, o IP do seu PC nela. A API usa HTTP sem criptografia: não abra a porta dela no roteador.
 - **Regra nova que usa o Godot:** se um arquivo das pastas de regras passar a depender de uma cena, o projeto `ArpgBase.Rules` para de compilar e o GitHub avisa. `GameTables` e `GameLog` têm uma versão para o jogo e outra para o servidor.
 - **Mudou uma tabela do banco?** Crie a migration em `server/Arpg.Api`: `dotnet ef migrations add NomeDaMudanca --output-dir Persistence/Migrations`. A API aplica as migrations ao abrir.
@@ -553,13 +585,14 @@ O segundo comando gera só os sons e músicas com esses nomes.
 | `scripts/Items` | Geração de loot, poções e coleta |
 | `scripts/Online` | Sala, jogadores juntos na cidade e nos mapas, e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
+| `scripts/Accounts` | Login, envio dos saves ao servidor e aviso de conexão |
 | `scripts/Interface` | HUD, barra de ações e janelas |
 | `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
 | `tools/audio` | Gerador dos sons e das músicas |
 
 ## Save
 
-No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
+No modo online os saves ficam no servidor (veja [Backend](#backend-em-desenvolvimento)). No offline, no Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
 
 ## Cenário e animações
 

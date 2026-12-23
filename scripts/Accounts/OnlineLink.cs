@@ -188,5 +188,6 @@ public partial class OnlineLink : Node
         _notice.AddChild(dialog);
         _notice.Visible = true;
         dialog.PopupCentered();
+        dialog.GetCancelButton().GrabFocus();
     }
 }
