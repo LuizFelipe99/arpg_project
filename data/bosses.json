@@ -72,6 +72,24 @@
     "rewardCount": 7
   },
   {
+    "enemyId": "umbrael",
+    "pattern": "Eclipse",
+    "minionEnemyId": "shadow_lantern",
+    "shieldMessage": "Apague as lanternas sombrias para quebrar o escudo!",
+    "colorHex": "b070ff",
+    "blastDamage": 290,
+    "blastRadius": 74,
+    "blastCount": 0,
+    "lineDamage": 315,
+    "chargeSpeed": 800,
+    "orbDamage": 162,
+    "orbCount": 22,
+    "sweepDamage": 720,
+    "safeZoneRadius": 105,
+    "minionCount": 4,
+    "rewardCount": 7
+  },
+  {
     "enemyId": "gorrak",
     "pattern": "Seismic",
     "minionEnemyId": "",

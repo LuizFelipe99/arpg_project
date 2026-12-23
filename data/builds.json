@@ -41,6 +41,15 @@
       ]
     },
     {
+      "enemyId": "umbrael",
+      "dropChance": 0.35,
+      "buildIds": [
+        "harvest",
+        "bulwark",
+        "volley"
+      ]
+    },
+    {
       "enemyId": "gorrak",
       "dropChance": 0.6,
       "buildIds": [

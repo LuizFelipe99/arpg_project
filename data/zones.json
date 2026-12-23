@@ -20,7 +20,7 @@
     "eliteChance": 0,
     "enemies": [],
     "mapPosition": {
-      "x": 0.06,
+      "x": 0.0462,
       "y": 0.7259
     },
     "sceneryId": "oak_village"
@@ -55,7 +55,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.115,
+      "x": 0.0885,
       "y": 0.5111
     },
     "sceneryId": "dark_grove",
@@ -100,7 +100,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.1766,
+      "x": 0.1358,
       "y": 0.7037
     },
     "specialty": {
@@ -146,7 +146,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.23,
+      "x": 0.1769,
       "y": 0.4519
     },
     "specialty": {
@@ -196,7 +196,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.2,
+      "x": 0.1538,
       "y": 0.3
     },
     "sceneryId": "red_mines",
@@ -234,7 +234,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.27,
+      "x": 0.2077,
       "y": 0.3185
     },
     "sceneryId": "ember_rift"
@@ -260,7 +260,7 @@
     "eliteChance": 0,
     "enemies": [],
     "mapPosition": {
-      "x": 0.3283,
+      "x": 0.2525,
       "y": 0.6222
     },
     "sceneryId": "harbor_village"
@@ -295,7 +295,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.3866,
+      "x": 0.2974,
       "y": 0.7926
     },
     "specialty": {
@@ -341,7 +341,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.4566,
+      "x": 0.3512,
       "y": 0.563
     },
     "specialty": {
@@ -386,7 +386,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.5166,
+      "x": 0.3974,
       "y": 0.763
     },
     "specialty": {
@@ -432,7 +432,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.5,
+      "x": 0.3846,
       "y": 0.45
     },
     "sceneryId": "tide_grotto",
@@ -471,7 +471,7 @@
     ],
     "entranceTexturePath": "res://assets/sprites/gate_temple.png",
     "mapPosition": {
-      "x": 0.5634,
+      "x": 0.4334,
       "y": 0.5407
     },
     "sceneryId": "drowned_temple"
@@ -497,7 +497,7 @@
     "eliteChance": 0,
     "enemies": [],
     "mapPosition": {
-      "x": 0.6117,
+      "x": 0.4705,
       "y": 0.7333
     },
     "sceneryId": "frost_village"
@@ -536,7 +536,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.65,
+      "x": 0.5,
       "y": 0.437
     },
     "specialty": {
@@ -581,7 +581,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.705,
+      "x": 0.5423,
       "y": 0.6889
     },
     "specialty": {
@@ -627,7 +627,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.7517,
+      "x": 0.5782,
       "y": 0.4444
     },
     "specialty": {
@@ -673,7 +673,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.76,
+      "x": 0.5846,
       "y": 0.28
     },
     "sceneryId": "crystal_caverns",
@@ -712,7 +712,7 @@
     ],
     "entranceTexturePath": "res://assets/sprites/gate_citadel.png",
     "mapPosition": {
-      "x": 0.705,
+      "x": 0.5423,
       "y": 0.2222
     },
     "sceneryId": "ice_citadel"
@@ -738,7 +738,7 @@
     "eliteChance": 0,
     "enemies": [],
     "mapPosition": {
-      "x": 0.8367,
+      "x": 0.6436,
       "y": 0.7037
     },
     "houseTexturePath": "res://assets/sprites/house_basalt.png",
@@ -785,7 +785,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.8717,
+      "x": 0.6705,
       "y": 0.5185
     },
     "specialty": {
@@ -838,7 +838,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.9183,
+      "x": 0.7064,
       "y": 0.6889
     },
     "specialty": {
@@ -894,7 +894,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.9517,
+      "x": 0.7321,
       "y": 0.463
     },
     "specialty": {
@@ -951,7 +951,7 @@
       }
     ],
     "mapPosition": {
-      "x": 0.89,
+      "x": 0.6846,
       "y": 0.37
     },
     "sceneryId": "obsidian_caldera",
@@ -979,7 +979,7 @@
     "tileTexturePath": "res://assets/tiles/magma_forge.png",
     "ambientColor": "7a4a40",
     "lightColor": "ff7a3a",
-    "nextZoneId": null,
+    "nextZoneId": "act5_town",
     "isInitiallyUnlocked": false,
     "width": 40,
     "height": 32,
@@ -997,13 +997,305 @@
     ],
     "entranceTexturePath": "res://assets/sprites/gate_citadel.png",
     "mapPosition": {
-      "x": 0.9733,
+      "x": 0.7487,
       "y": 0.3333
     },
     "sceneryId": "magma_forge",
     "liquid": {
       "texturePath": "res://assets/tiles/lava_liquid.png",
       "glowColor": "ff6a20",
+      "lakeCount": 0,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
+  },
+  {
+    "id": "act5_town",
+    "name": "Santuário da Última Luz",
+    "act": 5,
+    "kind": "Town",
+    "level": 1,
+    "tileTexturePath": "res://assets/tiles/umbral_sanctuary.png",
+    "ambientColor": "8a7cae",
+    "lightColor": "ffd9a0",
+    "nextZoneId": "act5_map1",
+    "isInitiallyUnlocked": false,
+    "width": 44,
+    "height": 40,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [],
+    "mapPosition": {
+      "x": 0.8231,
+      "y": 0.7407
+    },
+    "houseTexturePath": "res://assets/pixel_crawler/umbral/house_night_roof.png",
+    "sceneryId": "umbral_sanctuary",
+    "liquid": {
+      "texturePath": "res://assets/tiles/umbral_liquid.png",
+      "glowColor": "8a3cff",
+      "lakeCount": 0,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
+  },
+  {
+    "id": "act5_map1",
+    "name": "Bosque sem Aurora",
+    "act": 5,
+    "kind": "Hunt",
+    "level": 41,
+    "tileTexturePath": "res://assets/tiles/dawnless_grove.png",
+    "ambientColor": "7c70a4",
+    "lightColor": "b48aff",
+    "nextZoneId": "act5_map2",
+    "isInitiallyUnlocked": false,
+    "width": 150,
+    "height": 104,
+    "roomCount": 33,
+    "roughness": 0.5,
+    "packCount": 62,
+    "minimumPackSize": 7,
+    "maximumPackSize": 12,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "shade_stalker",
+        "weight": 45
+      },
+      {
+        "enemyId": "night_hound",
+        "weight": 45
+      },
+      {
+        "enemyId": "hollow_acolyte",
+        "weight": 10
+      }
+    ],
+    "mapPosition": {
+      "x": 0.8282,
+      "y": 0.4593
+    },
+    "sceneryId": "dawnless_grove",
+    "specialty": {
+      "slots": [
+        "Armor",
+        "Belt"
+      ],
+      "weightMultiplier": 3
+    },
+    "liquid": {
+      "texturePath": "res://assets/tiles/umbral_liquid.png",
+      "glowColor": "8a3cff",
+      "lakeCount": 6,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
+  },
+  {
+    "id": "act5_map2",
+    "name": "Necrópole do Eclipse",
+    "act": 5,
+    "kind": "Hunt",
+    "level": 44,
+    "tileTexturePath": "res://assets/tiles/eclipse_necropolis.png",
+    "ambientColor": "786c9c",
+    "lightColor": "c89aff",
+    "nextZoneId": "act5_map3",
+    "isInitiallyUnlocked": false,
+    "width": 152,
+    "height": 108,
+    "roomCount": 36,
+    "roughness": 0,
+    "packCount": 68,
+    "minimumPackSize": 7,
+    "maximumPackSize": 13,
+    "eliteChance": 0.06,
+    "enemies": [
+      {
+        "enemyId": "shade_stalker",
+        "weight": 40
+      },
+      {
+        "enemyId": "hollow_acolyte",
+        "weight": 35
+      },
+      {
+        "enemyId": "umbral_colossus",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.8821,
+      "y": 0.763
+    },
+    "sceneryId": "eclipse_necropolis",
+    "specialty": {
+      "slots": [
+        "Shield",
+        "Helmet"
+      ],
+      "weightMultiplier": 3
+    },
+    "liquid": {
+      "texturePath": "res://assets/tiles/umbral_liquid.png",
+      "glowColor": "8a3cff",
+      "lakeCount": 4,
+      "riverCount": 0,
+      "riverWidth": 0
+    }
+  },
+  {
+    "id": "act5_map3",
+    "name": "Abismo Violeta",
+    "act": 5,
+    "kind": "Hunt",
+    "level": 47,
+    "tileTexturePath": "res://assets/tiles/violet_abyss.png",
+    "ambientColor": "7464a0",
+    "lightColor": "a050ff",
+    "nextZoneId": "act5_map4",
+    "isInitiallyUnlocked": false,
+    "width": 156,
+    "height": 110,
+    "roomCount": 36,
+    "roughness": 0.5,
+    "packCount": 70,
+    "minimumPackSize": 8,
+    "maximumPackSize": 13,
+    "eliteChance": 0.07,
+    "enemies": [
+      {
+        "enemyId": "shade_stalker",
+        "weight": 20
+      },
+      {
+        "enemyId": "night_hound",
+        "weight": 25
+      },
+      {
+        "enemyId": "hollow_acolyte",
+        "weight": 30
+      },
+      {
+        "enemyId": "umbral_colossus",
+        "weight": 25
+      }
+    ],
+    "mapPosition": {
+      "x": 0.8885,
+      "y": 0.3926
+    },
+    "sceneryId": "violet_abyss",
+    "specialty": {
+      "slots": [
+        "Weapon"
+      ],
+      "weightMultiplier": 3
+    },
+    "liquid": {
+      "texturePath": "res://assets/tiles/umbral_liquid.png",
+      "glowColor": "8a3cff",
+      "lakeCount": 6,
+      "riverCount": 3,
+      "riverWidth": 4
+    }
+  },
+  {
+    "id": "act5_map4",
+    "name": "Catedral sem Sol",
+    "act": 5,
+    "kind": "Hunt",
+    "level": 48,
+    "tileTexturePath": "res://assets/tiles/sunless_cathedral.png",
+    "ambientColor": "6e6094",
+    "lightColor": "d09cff",
+    "nextZoneId": "act5_boss",
+    "isInitiallyUnlocked": false,
+    "width": 158,
+    "height": 110,
+    "roomCount": 37,
+    "roughness": 0,
+    "packCount": 74,
+    "minimumPackSize": 8,
+    "maximumPackSize": 13,
+    "eliteChance": 0.07,
+    "enemies": [
+      {
+        "enemyId": "umbral_colossus",
+        "weight": 30
+      },
+      {
+        "enemyId": "hollow_acolyte",
+        "weight": 25
+      },
+      {
+        "enemyId": "shade_stalker",
+        "weight": 25
+      },
+      {
+        "enemyId": "night_hound",
+        "weight": 20
+      }
+    ],
+    "mapPosition": {
+      "x": 0.9308,
+      "y": 0.5704
+    },
+    "sceneryId": "sunless_cathedral",
+    "specialty": {
+      "slots": [
+        "Ring",
+        "Amulet"
+      ],
+      "weightMultiplier": 3
+    },
+    "liquid": {
+      "texturePath": "res://assets/tiles/umbral_liquid.png",
+      "glowColor": "8a3cff",
+      "lakeCount": 5,
+      "riverCount": 1,
+      "riverWidth": 3
+    }
+  },
+  {
+    "id": "act5_boss",
+    "name": "Trono do Eclipse",
+    "act": 5,
+    "kind": "Boss",
+    "level": 50,
+    "tileTexturePath": "res://assets/tiles/sunless_cathedral.png",
+    "ambientColor": "7060a0",
+    "lightColor": "b070ff",
+    "nextZoneId": null,
+    "isInitiallyUnlocked": false,
+    "width": 40,
+    "height": 32,
+    "roomCount": 0,
+    "roughness": 0,
+    "packCount": 0,
+    "minimumPackSize": 0,
+    "maximumPackSize": 0,
+    "eliteChance": 0,
+    "enemies": [
+      {
+        "enemyId": "umbrael",
+        "weight": 1
+      }
+    ],
+    "entranceTexturePath": "res://assets/sprites/gate_eclipse.png",
+    "mapPosition": {
+      "x": 0.9308,
+      "y": 0.2444
+    },
+    "sceneryId": "sunless_cathedral",
+    "liquid": {
+      "texturePath": "res://assets/tiles/umbral_liquid.png",
+      "glowColor": "8a3cff",
       "lakeCount": 0,
       "riverCount": 0,
       "riverWidth": 0

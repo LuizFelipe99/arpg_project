@@ -23,7 +23,8 @@ public partial class Boss : Enemy
         [BossPatternKind.Void] = new VoidPattern(),
         [BossPatternKind.Plague] = new PlaguePattern(),
         [BossPatternKind.Clockwork] = new ClockworkPattern(),
-        [BossPatternKind.Convergence] = new ConvergencePattern()
+        [BossPatternKind.Convergence] = new ConvergencePattern(),
+        [BossPatternKind.Eclipse] = new EclipsePattern()
     };
 
     private readonly Queue<IBossAction> _plannedActions = [];

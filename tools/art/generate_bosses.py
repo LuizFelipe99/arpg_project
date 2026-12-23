@@ -38,6 +38,10 @@ BONE_MASK = ((110, 100, 80), (160, 148, 120), (206, 196, 168), (240, 234, 214))
 CLOCK_FACE = ((150, 140, 120), (200, 190, 168), (232, 224, 204), (250, 246, 232))
 TIME_GLOW = ((120, 80, 20), (200, 150, 50), (245, 205, 100), (255, 240, 180))
 RIFT_HEART = ((90, 14, 48), (150, 30, 82), (210, 64, 122), (246, 120, 168), (255, 186, 214), (255, 236, 246))
+ECLIPSE_CLOTH = ((8, 6, 16), (18, 12, 32), (32, 22, 56), (50, 36, 84), (74, 56, 116), (104, 82, 150))
+ECLIPSE_GLOW = ((58, 18, 110), (108, 42, 186), (158, 82, 240), (200, 138, 255), (230, 194, 255), (252, 244, 255))
+ECLIPSE_CORE = ((4, 3, 8), (8, 6, 14), (14, 10, 24))
+PALE_GOLD = ((90, 66, 60), (146, 112, 92), (200, 164, 126), (236, 210, 168), (255, 244, 216))
 RIFT_ROBE = ((16, 8, 20), (32, 14, 36), (54, 22, 56), (80, 34, 80), (110, 50, 104))
 
 
@@ -481,6 +485,80 @@ def draw_nyxhar():
     return canvas
 
 
+def draw_umbrael():
+    canvas = PixelCanvas(40, 40)
+    canvas.shadow(20, 38.5, 14, 1.4)
+    for x in range(8, 33):
+        for y in range(0, 24):
+            distance = math.hypot(x + 0.5 - 20, y + 0.5 - 11.5)
+            if 9.6 <= distance <= 11.4:
+                canvas.put(x, y, ramp(ECLIPSE_GLOW, 4.6 - abs(distance - 10.5) * 2.4))
+    for ray in range(12):
+        angle = math.tau * ray / 12 + math.pi / 12
+        for step, level in ((12.4, 3), (13.4, 2)):
+            ray_x, ray_y = round(19.5 + math.cos(angle) * step), round(11 + math.sin(angle) * step)
+            if 0 <= ray_y < 22:
+                canvas.put(ray_x, ray_y, ramp(ECLIPSE_GLOW, level))
+    for side in (-1, 1):
+        wing = [(20 + side * 5, 14), (20 + side * 13, 17), (20 + side * 18, 27), (20 + side * 16, 37), (20 + side * 12, 32), (20 + side * 8, 37)]
+        shaded_polygon(canvas, wing, ECLIPSE_CLOTH, base=1.7, strength=1.6)
+        for step in range(8):
+            canvas.put(20 + side * (9 + step), 20 + step * 2, ramp(ECLIPSE_GLOW, 0.6))
+    robe = [(14, 15), (26, 15), (29, 27), (31, 38), (27, 36), (24, 38), (20, 36), (16, 38), (13, 36), (9, 38), (11, 27)]
+    shaded_polygon(canvas, robe, ECLIPSE_CLOTH, base=2.7, strength=1.8)
+    for fold_x in (14, 17, 23, 26):
+        for y in range(24, 36):
+            canvas.put(fold_x + round((y - 24) * (fold_x - 20) / 26), y, ramp(ECLIPSE_CLOTH, 0.9))
+    for y in range(20, 36):
+        canvas.put(19, y, ramp(ECLIPSE_GLOW, 1.4 + (y % 3) * 0.5))
+        canvas.put(20, y, ramp(ECLIPSE_GLOW, 0.8 + (y % 2) * 0.5))
+    for shoulder_x, side in ((12.5, -1), (27.5, 1)):
+        sphere_ellipse(canvas, shoulder_x, 16.5, 4, 3, ECLIPSE_CLOTH, base=3.6)
+        shaded_polygon(canvas, [(shoulder_x - 1.4, 15), (shoulder_x + side * 4, 9.5), (shoulder_x + 1.6, 15)], PALE_GOLD, base=1.8)
+    for arm_x, side in ((9.5, -1), (30.5, 1)):
+        shaded_polygon(canvas, [(arm_x - 2, 18), (arm_x + 2, 18), (arm_x + 2 + side, 25), (arm_x - 2 + side, 25)], ECLIPSE_CLOTH, base=2.9)
+        sphere_ellipse(canvas, arm_x + side, 26.5, 1.9, 1.7, PALE_GOLD, base=1.6)
+        sphere_ellipse(canvas, arm_x + side, 30, 2.4, 2.4, ECLIPSE_CORE, base=1)
+        for angle_step in range(10):
+            angle = math.tau * angle_step / 10
+            canvas.put(round(arm_x + side - 0.5 + math.cos(angle) * 3), round(29.5 + math.sin(angle) * 3), ramp(ECLIPSE_GLOW, 2.6))
+    sphere_ellipse(canvas, 20, 20, 3.2, 3.2, ECLIPSE_GLOW, base=2.8, strength=1.6)
+    sphere_ellipse(canvas, 20, 20, 2, 2, ECLIPSE_CORE, base=1)
+    hood = [(20, 4), (24.5, 6.5), (25.5, 12), (23.5, 16), (16.5, 16), (14.5, 12), (15.5, 6.5)]
+    shaded_polygon(canvas, hood, ECLIPSE_CLOTH, base=3.4, strength=1.8)
+    for x in range(17, 23):
+        for y in range(8, 15):
+            canvas.put(x, y, ramp(ECLIPSE_CORE, 0.4))
+    for x, y, level in ((17, 10, 4), (18, 11, 5), (22, 10, 4), (21, 11, 5), (17, 11, 2), (22, 11, 2)):
+        canvas.put(x, y, ramp(ECLIPSE_GLOW, level))
+    for spike_x, height in ((15, 4), (17, 5), (20, 7), (23, 5), (25, 4)):
+        shaded_polygon(canvas, [(spike_x - 1.1, 7), (spike_x + 0.5, 7 - height), (spike_x + 1.7, 7)], PALE_GOLD, base=2.6, strength=1.8)
+    for x in range(15, 26):
+        canvas.put(x, 7, ramp(PALE_GOLD, 1.6 + (x < 20) * 0.8))
+    canvas.put(20, 5, ramp(ECLIPSE_GLOW, 4))
+    canvas.outline()
+    return canvas
+
+
+def draw_shadow_lantern():
+    canvas = PixelCanvas(16, 16)
+    canvas.shadow(8, 14.6, 5, 1)
+    for x in range(4, 12):
+        canvas.put(x, 14, ramp(ECLIPSE_CLOTH, 3))
+        canvas.put(x, 13, ramp(ECLIPSE_CLOTH, 4 if x < 8 else 2.4))
+        canvas.put(x, 4, ramp(ECLIPSE_CLOTH, 4 if x < 8 else 2.4))
+    sphere_ellipse(canvas, 8, 8.6, 3.6, 4.2, ECLIPSE_GLOW, base=2.8, strength=2)
+    sphere_ellipse(canvas, 8, 8.6, 1.8, 2.2, ECLIPSE_CORE, base=1)
+    for y in range(5, 13):
+        canvas.put(4, y, ramp(ECLIPSE_CLOTH, 4))
+        canvas.put(11, y, ramp(ECLIPSE_CLOTH, 2))
+    shaded_polygon(canvas, [(5, 4), (8, 1), (11, 4)], ECLIPSE_CLOTH, base=3.4)
+    canvas.put(7, 0, ramp(PALE_GOLD, 3))
+    canvas.put(8, 0, ramp(PALE_GOLD, 2))
+    canvas.outline()
+    return canvas
+
+
 SPRITES = {
     "ember_devourer": draw_devourer,
     "forge_heart": draw_forge_heart,
@@ -496,6 +574,8 @@ SPRITES = {
     "plague_spore": draw_plague_spore,
     "kaelthar": draw_kaelthar,
     "nyxhar": draw_nyxhar,
+    "umbrael": draw_umbrael,
+    "shadow_lantern": draw_shadow_lantern,
 }
 
 

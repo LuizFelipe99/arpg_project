@@ -1452,5 +1452,314 @@
       }
     ],
     "houses": []
+  },
+  {
+    "id": "umbral_sanctuary",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_umbral_sanctuary.png",
+    "detailChance": 0.05,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tree_pale.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pine_shade.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tree_withered.png",
+        "weight": 2
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/bush_shade.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/bush_small_shade.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rubble.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/dead_fern.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/mushroom.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pebbles.png",
+        "weight": 2
+      }
+    ],
+    "houses": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/house_night_roof.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/house_violet_roof.png",
+        "weight": 2
+      }
+    ],
+    "workbenchTexturePath": "res://assets/pixel_crawler/cinder/workbench.png"
+  },
+  {
+    "id": "dawnless_grove",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_dawnless_grove.png",
+    "detailChance": 0.07,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tree_withered.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tree_pale.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pine_shade.png",
+        "weight": 4
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/bush_shade.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/bush_small_shade.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 1
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_tall_dusk.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/dead_fern.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/mushroom.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pebbles.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "eclipse_necropolis",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_eclipse_necropolis.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tomb.png",
+        "weight": 5
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/sword_stand.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_tall_dusk.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tree_withered.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tomb.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/stone_slab.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 2
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/skull.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rubble.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pebbles.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/dead_fern.png",
+        "weight": 1
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "violet_abyss",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_violet_abyss.png",
+    "detailChance": 0.06,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/crystal_tall.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_tall_dusk.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tree_withered.png",
+        "weight": 1
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/crystal.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 3
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_tall_dusk.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/shard.png",
+        "weight": 4
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pebbles.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rubble.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
+  },
+  {
+    "id": "sunless_cathedral",
+    "propScale": 2,
+    "fringeTexturePath": "res://assets/pixel_crawler/fringe_sunless_cathedral.png",
+    "detailChance": 0.05,
+    "trees": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/crystal_tall.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/weapon_rack.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/sword_stand.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/tomb.png",
+        "weight": 3
+      }
+    ],
+    "bushes": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/crystal.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/stone_slab.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 2
+      }
+    ],
+    "boulders": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rock_dusk.png",
+        "weight": 1
+      }
+    ],
+    "details": [
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/shard.png",
+        "weight": 2
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/rubble.png",
+        "weight": 3
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/skull.png",
+        "weight": 1
+      },
+      {
+        "texturePath": "res://assets/pixel_crawler/umbral/pebbles.png",
+        "weight": 2
+      }
+    ],
+    "houses": []
   }
 ]

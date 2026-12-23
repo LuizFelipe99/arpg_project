@@ -1341,5 +1341,271 @@
       "Lightning": 0.2,
       "Poison": 0.2
     }
+  },
+  {
+    "id": "shade_stalker",
+    "name": "Sombra Rastejante",
+    "texturePath": "res://assets/pixel_crawler/umbral/shade_stalker.png",
+    "bloodColor": "b07aff",
+    "health": 33,
+    "damage": 10,
+    "speed": 122,
+    "attackRange": 34,
+    "attackInterval": 0.9,
+    "experience": 11,
+    "dropChance": 0.1,
+    "knockbackFactor": 1.0,
+    "scale": 2,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/umbral/shade_stalker_elite.png",
+      "columnCount": 6,
+      "rowCount": 6,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      }
+    },
+    "resistances": {
+      "Death": 0.25,
+      "Lightning": -0.2
+    }
+  },
+  {
+    "id": "night_hound",
+    "name": "Cão da Noite",
+    "texturePath": "res://assets/pixel_crawler/umbral/night_hound.png",
+    "bloodColor": "9a5cff",
+    "health": 37,
+    "damage": 12,
+    "speed": 210,
+    "attackRange": 36,
+    "attackInterval": 0.8,
+    "experience": 22,
+    "dropChance": 0.09,
+    "knockbackFactor": 1.2,
+    "scale": 2.2,
+    "slowOnHit": 0,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/umbral/night_hound_elite.png",
+      "columnCount": 6,
+      "rowCount": 6,
+      "bodyHeight": 24,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      }
+    },
+    "resistances": {
+      "Death": 0.2,
+      "Fire": -0.2
+    }
+  },
+  {
+    "id": "hollow_acolyte",
+    "name": "Acólito do Vazio",
+    "texturePath": "res://assets/pixel_crawler/umbral/hollow_acolyte.png",
+    "bloodColor": "c08aff",
+    "health": 39,
+    "damage": 12,
+    "speed": 106,
+    "attackRange": 370,
+    "attackInterval": 1.8,
+    "experience": 29,
+    "dropChance": 0.11,
+    "knockbackFactor": 1,
+    "scale": 2,
+    "projectileSpeed": 300,
+    "projectileColor": "f08cff",
+    "slowOnHit": 0,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/umbral/hollow_acolyte_elite.png",
+      "columnCount": 6,
+      "rowCount": 6,
+      "bodyHeight": 26,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 5,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      }
+    },
+    "resistances": {
+      "Death": 0.3,
+      "Ice": 0.1,
+      "Fire": -0.2
+    }
+  },
+  {
+    "id": "umbral_colossus",
+    "name": "Colosso Umbral",
+    "texturePath": "res://assets/pixel_crawler/umbral/umbral_colossus.png",
+    "bloodColor": "a45cff",
+    "health": 163,
+    "damage": 22,
+    "speed": 72,
+    "attackRange": 50,
+    "attackInterval": 1.4,
+    "experience": 59,
+    "dropChance": 0.2,
+    "knockbackFactor": 0.15,
+    "scale": 2.6,
+    "deathBlastRadius": 110,
+    "animation": {
+      "eliteTexturePath": "res://assets/pixel_crawler/umbral/umbral_colossus_elite.png",
+      "columnCount": 6,
+      "rowCount": 5,
+      "bodyHeight": 34,
+      "idle": {
+        "row": 0,
+        "frameCount": 4,
+        "framesPerSecond": 6
+      },
+      "run": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "attack": {
+        "row": 2,
+        "frameCount": 5,
+        "framesPerSecond": 14
+      },
+      "death": {
+        "row": 3,
+        "frameCount": 6,
+        "framesPerSecond": 12
+      },
+      "runDown": {
+        "row": 1,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      },
+      "runUp": {
+        "row": 4,
+        "frameCount": 6,
+        "framesPerSecond": 11
+      }
+    },
+    "resistances": {
+      "Death": 0.2,
+      "Physical": 0.25,
+      "Lightning": -0.2
+    }
+  },
+  {
+    "id": "umbrael",
+    "name": "Umbrael, o Eclipse Eterno",
+    "texturePath": "res://assets/sprites/umbrael.png",
+    "bloodColor": "b070ff",
+    "health": 52000,
+    "damage": 24,
+    "speed": 104,
+    "attackRange": 76,
+    "attackInterval": 1.3,
+    "experience": 3900,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 4.6,
+    "resistances": {
+      "Death": 0.25,
+      "Physical": 0.1,
+      "Fire": -0.2,
+      "Lightning": -0.1
+    }
+  },
+  {
+    "id": "shadow_lantern",
+    "name": "Lanterna Sombria",
+    "texturePath": "res://assets/sprites/shadow_lantern.png",
+    "bloodColor": "b070ff",
+    "health": 1000,
+    "damage": 0,
+    "speed": 0,
+    "attackRange": 0,
+    "attackInterval": 9,
+    "experience": 45,
+    "dropChance": 0,
+    "knockbackFactor": 0,
+    "scale": 3.5,
+    "resistances": {
+      "Death": 0.3
+    }
   }
 ]

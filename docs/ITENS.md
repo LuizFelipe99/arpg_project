@@ -9,12 +9,12 @@ Referência para criar e equilibrar itens. Os números valem o que está em `dat
 | **Fogo** (da Pira) | Elementalista | Dano de Fogo, nível nas magias de Fogo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica | Cajado de Brasa, Varinha de Brasa, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Ignaroth, Kael'thar |
 | **Gelo** (da Geada) | Elementalista | Dano de Gelo, nível nas magias de Gelo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Redução de recarga | Cajado de Gelo, Varinha de Gelo, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Eiravel, Kael'thar |
 | **Raio** (da Tormenta) | Elementalista | Dano de Raio, nível nas magias de Raio, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Dano crítico | Cajado de Trovão, Varinha de Trovão, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Morvanna, Vexara |
-| **Ceifador** (da Ceifa) | Ceifador | Dano de Morte, nível nas magias de Morte, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Dano crítico, Vida por abate | Cajado de Ossos, Varinha de Ossos, Diadema de Seda, Túnica Rúnica, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Gorrak |
+| **Ceifador** (da Ceifa) | Ceifador | Dano de Morte, nível nas magias de Morte, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Dano crítico, Vida por abate | Cajado de Ossos, Varinha de Ossos, Diadema de Seda, Túnica Rúnica, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Umbrael, Gorrak |
 | **Necromante** (da Cripta) | Necromante | Dano de Veneno, nível nas magias de Veneno, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Mana máxima | Cajado de Peçonha, Varinha de Peçonha, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Morvhal |
 | **Viking** (do Saqueador) | Viking | Dano Físico, nível nas magias Físicas, Velocidade de ataque, Dano crítico, Força, Vida por abate, Dano de habilidade | Machado de Guerra, Martelo Rúnico, Machado de Ferro, Elmo de Ferro, Couraça Remendada, Anel de Rubi, Anel de Osso, Amuleto de Âmbar | Ignaroth, Vulkhar, Morvhal |
-| **Guardião** (da Muralha) | Guardião | Armadura, Chance de bloqueio, Vida máxima, Vitalidade, Força, Vida por segundo, Dano Físico, nível nas magias Físicas | Espada do Norte, Machado de Ferro, Escudo Longo, Escudo de Carvalho, Elmo Fechado, Armadura de Placas, Anel de Rubi, Amuleto do Lobo | Morvanna, Gorrak |
+| **Guardião** (da Muralha) | Guardião | Armadura, Chance de bloqueio, Vida máxima, Vitalidade, Força, Vida por segundo, Dano Físico, nível nas magias Físicas | Espada do Norte, Machado de Ferro, Escudo Longo, Escudo de Carvalho, Elmo Fechado, Armadura de Placas, Anel de Rubi, Amuleto do Lobo | Morvanna, Umbrael, Gorrak |
 | **Duelista** (do Duelo) | Duelista | Chance crítica, Dano crítico, Velocidade de ataque, Destreza, Dano Físico, nível nas magias Físicas | Rapieira, Sabre, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
-| **Saraivada** (da Saraivada) | Saraivada | Projéteis, Velocidade de ataque, Dano Físico, nível nas magias Físicas, Mana por segundo, Mana máxima, Destreza | Arco Curto, Arco de Caça, Elmo de Ferro, Couraça Remendada, Anel de Safira, Amuleto Lunar | Ignaroth, Gorrak |
+| **Saraivada** (da Saraivada) | Saraivada | Projéteis, Velocidade de ataque, Dano Físico, nível nas magias Físicas, Mana por segundo, Mana máxima, Destreza | Arco Curto, Arco de Caça, Elmo de Ferro, Couraça Remendada, Anel de Safira, Amuleto Lunar | Ignaroth, Umbrael, Gorrak |
 | **Peçonha** (da Víbora) | Peçonha | Dano de Veneno, nível nas magias de Veneno, Velocidade de ataque, Dano de habilidade, Destreza, Mana por segundo | Arco Peçonhento, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Morvanna, Morvhal |
 | **Atirador de Elite** (do Atirador) | Atirador de Elite | Chance crítica, Dano crítico, Dano, Ignora resistência, Dano Físico, nível nas magias Físicas, Destreza | Arco Longo, Arco de Caça, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
 
@@ -90,8 +90,26 @@ O atributo principal também aumenta o dano total da especialização.
 | Ato 2 | 10 a 19 | ×1,25 | ×1,12 | 38% no nível 19 |
 | Ato 3 | 20 a 29 | ×1,4 | ×1,18 | 68% no nível 29 |
 | Ato 4 | 30 a 40 | ×1,6 | ×1,25 | 100% no nível 40 |
+| Ato 5 | 40 a 50 | ×2 | ×1,32 | 100% |
 
 O Profano começa a cair acima do nível 30 e chega ao peso cheio no nível 70. Os chefes não usam esses degraus: a vida deles já cresce de ato em ato.
+
+## Progressão no Pesadelo e no Inferno
+
+O herói chega de uma dificuldade com nível e itens acima dos primeiros mapas da seguinte. Os degraus abaixo multiplicam os números da dificuldade nos monstros comuns:
+
+| Dificuldade | Ato | Níveis | Vida | Dano |
+|---|---|---|---|---|
+| Pesadelo | 1 | 31 a 40 | ×1,4 | ×1,18 |
+| Pesadelo | 2 | 41 a 50 | ×1,25 | ×1,12 |
+| Pesadelo | 3 | 51 a 60 | ×1,12 | ×1,06 |
+| Pesadelo | 4 | 61 a 70 | ×1 | ×1 |
+| Pesadelo | 5 | 71 a 80 | ×1,1 | ×1 |
+| Inferno | 1 | 61 a 70 | ×1,2 | ×1,12 |
+| Inferno | 2 | 71 a 80 | ×1,18 | ×1,08 |
+| Inferno | 3 a 5 | 81 a 100 | ×1 | ×1 |
+
+O nível dos monstros para em 100. No Inferno, o ato 5 inteiro é nível 100, e a dificuldade maior vem dos números base dos monstros dele.
 
 ## Criar uma build nova
 

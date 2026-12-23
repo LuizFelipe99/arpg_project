@@ -10,7 +10,8 @@ public enum BossPatternKind
     Void,
     Plague,
     Clockwork,
-    Convergence
+    Convergence,
+    Eclipse
 }
 
 public sealed record BossDefinition(

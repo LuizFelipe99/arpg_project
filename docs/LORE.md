@@ -31,6 +31,7 @@ Da rachadura escaparam pedaços de chama viva. Cada um caiu num lugar e tomou pa
 | Uma brasa afogada | No mar, diante do Porto Cinzento | **Morvanna, a Mãe das Marés**, que puxa os vivos para o Templo Afogado |
 | Uma brasa congelada | No trono do norte | **Eiravel, a Rainha do Inverno**, presa no próprio gelo |
 | O resto do coração | Na forja, sob o Bastião das Brasas | **Vulkhar, o Coração da Forja**, que bate sem controle e quer queimar tudo de novo |
+| O vazio que a rachadura deixou | No leste, onde a chama se apagou de vez | **Umbrael, o Eclipse Eterno**, que não é um pedaço da chama, é a falta dela |
 
 A terra esfriou onde devia estar quente e pegou fogo onde devia estar calma. Os mortos das catacumbas levantaram, puxados pelo calor errado. Os orcs, que viviam nas bordas do bosque, foram atrás das brasas como mariposas e passaram a guardá-las.
 
@@ -75,7 +76,7 @@ Ela não odeia ninguém. Acha que está protegendo o porto do fogo que vem de ba
 
 O norte sempre foi frio, mas era um frio que guardava. O **Refúgio da Geada** é o último abrigo antes da **Tundra Uivante**, onde os lobos da geada caçam em bando. O **Lago Congelado** guarda no gelo os que tentaram atravessar, e a **Cidadela de Gelo** era a casa da guarda do norte.
 
-Eiravel, a Rainha do Inverno, sentiu a brasa chegar e fez a única coisa que sabia fazer: congelou. Congelou o trono, a cidadela e a si mesma, e espalhou **reflexos de gelo** para ninguém chegar perto. Ela é a única dos quatro que ainda luta contra a chama dentro de si. Por isso é a mais triste de derrotar.
+Eiravel, a Rainha do Inverno, sentiu a brasa chegar e fez a única coisa que sabia fazer: congelou. Congelou o trono, a cidadela e a si mesma, e espalhou **reflexos de gelo** para ninguém chegar perto. Ela é a única entre os pedaços da chama que ainda luta contra a chama dentro de si. Por isso é a mais triste de derrotar.
 
 Quando cai, o gelo do norte começa a derreter, e o caminho para o sul quente se abre. Ela avisa que o calor que vem agora não é o de antes.
 
@@ -85,9 +86,19 @@ O **Bastião das Brasas** foi construído sobre a forja pelos ferreiros que tent
 
 No fundo bate **Vulkhar, o Coração da Forja**. Ele não tem raiva nem plano: bate, e cada batida espalha fogo. Seus **núcleos de magma** o protegem. O **Martelo de Vulkhar** e a **Lâmina de Vulkhar** carregam um pouco das batidas dele.
 
-## Depois de Vulkhar: Pesadelo e Inferno
+Quando o coração para, o fogo do sul se apaga de uma vez. A leste, onde ninguém olhava, a escuridão começa a andar.
 
-Derrotar Vulkhar não fecha a rachadura. O coração sem controle para de bater, mas a Forja Primeva continua partida, e o mundo **se repete**: as mesmas vilas e os mesmos caminhos, num calor mais forte e mais errado.
+## Ato 5: Santuário da Última Luz
+
+Há um lugar que a Ruptura apagou de vez. Quando a forja rachou, a chama daquelas terras não caiu nem fugiu: acabou. Não sobrou calor, dia nem cor, só um roxo de brasa morta. O **Santuário da Última Luz** é a única vila que resistiu, em volta de lamparinas que os moradores nunca deixam apagar.
+
+No **Bosque sem Aurora** as árvores esperam um amanhecer que não vem, e as sombras aprenderam a andar sozinhas. A **Necrópole do Eclipse** guarda os que morreram no primeiro dia escuro. No **Abismo Violeta** a escuridão ficou tão densa que escorre como água. Na **Catedral sem Sol**, os **Acólitos do Vazio** rezam para que a chama nunca volte.
+
+No trono está **Umbrael, o Eclipse Eterno**. Ele nasceu do espaço que o coração deixou ao rachar. Suas **Lanternas Sombrias** não iluminam: guardam a luz que ele tomou. Cada pedaço da chama que os Despertos apagaram, de Ignaroth a Vulkhar, deixou Umbrael maior. O **Cajado do Eclipse**, a **Égide sem Luz** e o **Arco da Noite Eterna** ainda são frios ao toque.
+
+## Depois de Umbrael: Pesadelo e Inferno
+
+Derrotar Umbrael não fecha a rachadura. A escuridão recua, mas a Forja Primeva continua partida, e o mundo **se repete**: as mesmas vilas e os mesmos caminhos, num calor mais forte e mais errado.
 
 - **Pesadelo**: a primeira volta. Os pedaços da chama voltam mais fortes, porque agora sabem que podem morrer.
 - **Inferno**: a segunda volta. A chama já não finge ser brasa, maré ou inverno.
@@ -117,10 +128,10 @@ Depois do Inferno sobram só as **Fendas** (issue #37): rachaduras menores, que 
 
 ## Ganchos para depois
 
-- **Quem rachou a forja?** As vilas contam histórias diferentes. Dá para revelar aos poucos, ato a ato, e guardar a resposta para um ato 5 ou para o fundo das Fendas.
+- **Quem rachou a forja?** As vilas contam histórias diferentes. Dá para revelar aos poucos, ato a ato, e guardar a resposta para o fundo das Fendas.
 - **Os antigos ferreiros do Bastião** tentaram consertar a forja e falharam. Algum deles pode ainda estar vivo, como personagem de cidade ou como chefe.
 - **Eiravel** pode voltar como aliada numa versão futura, se for salva em vez de derrotada.
-- **A terceira e a quarta cidade** ficam no gelo e no fogo. Um ato 5 pode ser o lugar que a Ruptura apagou de vez: sem calor nenhum.
+- **Os Acólitos do Vazio** já foram gente. Quem os convenceu a rezar contra a chama pode ser quem rachou a forja.
 
 ## Onde a lore pode entrar no jogo
 
