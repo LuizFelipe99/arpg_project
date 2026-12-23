@@ -39,7 +39,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private readonly Cooldown _slowDuration = new();
     private readonly Cooldown _wardDuration = new();
     private readonly Cooldown _leapDuration = new();
-    private readonly Cooldown _advanceDuration = new();
+    private readonly Cooldown _flickDuration = new();
+    private readonly Cooldown _flickerRecovery = new();
     private readonly Cooldown _paralysisDuration = new();
     private readonly Cooldown _paralysisImmunity = new();
     private readonly Dictionary<string, Cooldown> _skillCooldowns = [];
@@ -54,11 +55,13 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private float _slow;
     private float _wardFraction;
     private Vector2 _leapVelocity;
-    private CanvasItem[] _concealableParts = [];
     private Action? _land;
-    private bool _isVanished;
+    private bool _isFlickering;
+    private Vector2 _flickDestination;
+    private float _flickSpeed;
+    private Action? _flickArrived;
     private bool _isShowingParalysis;
-    private int _vanishId;
+    private int _flickerId;
     private float _aimAngle;
     private int _attackCount;
 
@@ -86,7 +89,9 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public bool IsParalyzed => !_paralysisDuration.IsReady;
     public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);
 
-    private float LiftRatio => _leapDuration.IsReady ? 0f : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi);
+    private float LiftRatio => _isFlickering || _leapDuration.IsReady
+        ? 0f
+        : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi);
 
     public void Initialize(Character character, GameCatalog catalog, IPlayerCommandSource commandSource)
     {
@@ -99,7 +104,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var weapon = GetNode<Sprite2D>("Staff");
         BodySprite = body;
         _appearance = new PlayerAppearance(body, weapon, character.Look);
-        _concealableParts = [this, body, weapon, AddOverheadBars()];
+        AddOverheadBars();
         character.Changed += () => _appearance.Wear(character.Look);
         character.PotionBelt.EffectsChanged += QueueRedraw;
         foreach (var skill in catalog.Skills)
@@ -182,6 +187,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _portalChannel.Cancel();
         _walkOrder.Cancel();
         GlobalPosition = position;
+        _flickDestination = position;
         Velocity = Vector2.Zero;
         MessageRaised?.Invoke("Rebobinado!");
     }
@@ -302,6 +308,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
+        StopFlicker();
         Visible = false;
         _sustainedSkills.Clear();
         Character.PotionBelt.EndEffects();
@@ -323,47 +330,67 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _damageImmunity.Start(leapSeconds);
     }
 
-    public int Vanish(float seconds, Vector2 advanceOffset, float advanceSeconds)
+    public int BeginFlicker(FlickerTuning tuning, float maximumSeconds)
     {
-        _isVanished = true;
-        Conceal(true);
+        _isFlickering = true;
+        _flickArrived = null;
+        _flickDestination = GlobalPosition;
         Velocity = Vector2.Zero;
         _walkOrder.Cancel();
-        _leapVelocity = advanceOffset / advanceSeconds;
-        _advanceDuration.Start(advanceSeconds);
-        _leapDuration.Start(seconds);
-        return ++_vanishId;
+        _leapDuration.Start(maximumSeconds);
+        Camera.FollowLoosely(tuning.CameraSlack, tuning.CameraGlideSeconds, tuning.CameraMaximumSpeed);
+        return ++_flickerId;
     }
 
-    public void EndVanish(int vanishId)
+    public bool IsInFlicker(int flickerId) => _isFlickering && flickerId == _flickerId;
+
+    public void FlickTo(Vector2 destination, float seconds, Action arrived)
     {
-        if (vanishId != _vanishId)
+        _flickDestination = destination;
+        _flickSpeed = GlobalPosition.DistanceTo(destination) / seconds;
+        _flickArrived = arrived;
+        _flickDuration.Start(seconds);
+    }
+
+    public void EndFlicker(float recoverySeconds)
+    {
+        if (!_isFlickering)
         {
             return;
         }
 
+        _flickerRecovery.Start(recoverySeconds);
+        StopFlicker();
+    }
+
+    private void StopFlicker()
+    {
+        if (!_isFlickering)
+        {
+            return;
+        }
+
+        _isFlickering = false;
+        _flickArrived = null;
         _leapDuration.Start(0f);
-        Reappear();
+        Velocity = Vector2.Zero;
+        Camera.Settle();
     }
 
-    private void Reappear()
+    private void AdvanceFlick(float elapsedSeconds)
     {
-        if (!_isVanished)
+        var offset = _flickDestination - GlobalPosition;
+        Velocity = offset.LimitLength(_flickSpeed * elapsedSeconds) / elapsedSeconds;
+        MoveAndSlide();
+        if (!_flickDuration.IsReady)
         {
             return;
         }
 
-        _isVanished = false;
-        Conceal(false);
-    }
-
-    private void Conceal(bool isConcealed)
-    {
-        var tint = new Color(1f, 1f, 1f, isConcealed ? 0f : 1f);
-        foreach (var part in _concealableParts)
-        {
-            part.SelfModulate = tint;
-        }
+        Velocity = Vector2.Zero;
+        var arrived = _flickArrived;
+        _flickArrived = null;
+        arrived?.Invoke();
     }
 
     public void WalkTo(Node2D target, float reachDistance, Action reached)
@@ -371,12 +398,11 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _walkOrder.Start(target, reachDistance, reached);
     }
 
-    private OverheadBars AddOverheadBars()
+    private void AddOverheadBars()
     {
         var overheadBars = new OverheadBars();
         overheadBars.Initialize(() => Vitals.HealthRatio, () => Vitals.ManaRatio);
         AddChild(overheadBars);
-        return overheadBars;
     }
 
     public void Pull(Vector2 velocity)
@@ -393,8 +419,9 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         Velocity = Vector2.Zero;
         _land = null;
         _leapDuration.Start(0f);
+        StopFlicker();
+        Camera.Recenter();
         ResetPhysicsInterpolation();
-        Reappear();
         if (IsAlive)
         {
             return;
@@ -445,7 +472,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _slowDuration.Advance(elapsedSeconds);
         _wardDuration.Advance(elapsedSeconds);
         _leapDuration.Advance(elapsedSeconds);
-        _advanceDuration.Advance(elapsedSeconds);
+        _flickDuration.Advance(elapsedSeconds);
+        _flickerRecovery.Advance(elapsedSeconds);
         _paralysisDuration.Advance(elapsedSeconds);
         _paralysisImmunity.Advance(elapsedSeconds);
         DashCooldown.Advance(elapsedSeconds);
@@ -467,9 +495,15 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     private void UpdateMovement(PlayerCommand command, float elapsedSeconds)
     {
+        if (_isFlickering && !_leapDuration.IsReady)
+        {
+            AdvanceFlick(elapsedSeconds);
+            return;
+        }
+
         if (!_leapDuration.IsReady)
         {
-            Velocity = _isVanished && _advanceDuration.IsReady ? Vector2.Zero : _leapVelocity;
+            Velocity = _leapVelocity;
             MoveAndSlide();
             return;
         }
@@ -494,7 +528,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var land = _land;
         _land = null;
         land?.Invoke();
-        Reappear();
+        StopFlicker();
     }
 
     private void StartDash(PlayerCommand command)
@@ -579,7 +613,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             PortalRequested?.Invoke(this);
         }
 
-        if (_isVanished)
+        if (_isFlickering || !_flickerRecovery.IsReady)
         {
             return;
         }
@@ -699,7 +733,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         return profile with { DamageMultiplier = profile.DamageMultiplier * bonus };
     }
 
-    private void ShowAttack()
+    public void ShowAttack()
     {
         _attackCount++;
         _appearance.Recoil();
