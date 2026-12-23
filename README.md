@@ -499,7 +499,7 @@ Para criar outra classe, acrescente linhas em `classes.json`, `items.json`, `ski
 
 ## Personagens
 
-O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomeia o arquivo para `.json.excluido`, então dá para recuperar.
+Depois do login ou de **Jogar offline**, o jogo abre a tela de personagens. Cada um tem o próprio save. No offline, excluir renomeia o arquivo para `.json.excluido`, então dá para recuperar. No online, o personagem some da lista e fica arquivado no banco, com limite de 12 por conta.
 
 ## Magias
 
