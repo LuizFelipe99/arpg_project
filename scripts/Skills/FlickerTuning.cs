@@ -6,4 +6,6 @@ public sealed record FlickerTuning(
     float RecoverySeconds,
     float CameraSlack,
     float CameraGlideSeconds,
-    float CameraMaximumSpeed);
+    float CameraMaximumSpeed,
+    float TrailSeconds,
+    float TrailOpacity);
