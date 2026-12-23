@@ -571,7 +571,9 @@
       "recoverySeconds": 0.25,
       "cameraSlack": 110,
       "cameraGlideSeconds": 0.2,
-      "cameraMaximumSpeed": 900
+      "cameraMaximumSpeed": 900,
+      "trailSeconds": 0.3,
+      "trailOpacity": 0.35
     },
     "pace": "Quick",
     "tags": [

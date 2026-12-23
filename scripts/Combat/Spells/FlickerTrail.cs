@@ -1,38 +1,35 @@
 using ArpgBase.Players;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
 public partial class FlickerTrail : Node2D
 {
-    private const int TrailLength = 5;
-    private const int HistorySpacing = 2;
-    private const float TrailOpacity = 0.4f;
-    private const float MinimumVisibleDistance = 6f;
+    private const float CopySpacing = 16f;
 
-    private readonly List<Sprite2D> _copies = [];
-    private readonly List<Vector2> _history = [];
+    private readonly List<FadingCopy> _copies = [];
     private Player _hero = null!;
+    private FlickerTuning _tuning = null!;
     private int _flickerId;
     private Vector2 _previousPosition;
     private Vector2 _currentPosition;
+    private Vector2 _lastCopyPosition;
 
-    public void Initialize(Player hero, int flickerId)
+    public void Initialize(Player hero, int flickerId, FlickerTuning tuning)
     {
         _hero = hero;
         _flickerId = flickerId;
+        _tuning = tuning;
         _previousPosition = hero.GlobalPosition;
         _currentPosition = hero.GlobalPosition;
+        _lastCopyPosition = hero.GlobalPosition;
         PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
-        for (var trailIndex = 1; trailIndex <= TrailLength; trailIndex++)
-        {
-            AddCopy(TrailOpacity * (1f - (float)trailIndex / (TrailLength + 1)));
-        }
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        if (!IsInstanceValid(_hero))
+        if (!IsHeroFlickering())
         {
             return;
         }
@@ -43,42 +40,70 @@ public partial class FlickerTrail : Node2D
 
     public override void _Process(double delta)
     {
-        if (!IsInstanceValid(_hero) || !_hero.IsInFlicker(_flickerId))
+        FadeCopies((float)delta);
+        if (IsHeroFlickering())
         {
-            QueueFree();
+            FollowHero();
             return;
         }
 
+        if (_copies.Count == 0)
+        {
+            QueueFree();
+        }
+    }
+
+    private bool IsHeroFlickering() => IsInstanceValid(_hero) && _hero.IsInFlicker(_flickerId);
+
+    private void FollowHero()
+    {
         var heroPosition = _previousPosition.Lerp(
             _currentPosition, (float)Engine.GetPhysicsInterpolationFraction());
-        GlobalPosition = heroPosition;
-        _history.Insert(0, heroPosition);
-        if (_history.Count > TrailLength * HistorySpacing + 1)
+        while (_lastCopyPosition.DistanceTo(heroPosition) >= CopySpacing)
         {
-            _history.RemoveAt(_history.Count - 1);
-        }
-
-        for (var copyIndex = 0; copyIndex < _copies.Count; copyIndex++)
-        {
-            var historyIndex = Math.Min((copyIndex + 1) * HistorySpacing, _history.Count - 1);
-            ShowCopy(_copies[copyIndex], _history[historyIndex] - heroPosition);
+            AddCopy(_lastCopyPosition);
+            _lastCopyPosition = _lastCopyPosition.MoveToward(heroPosition, CopySpacing);
         }
     }
 
-    private void ShowCopy(Sprite2D copy, Vector2 offset)
+    private void FadeCopies(float elapsedSeconds)
     {
-        copy.Visible = offset.Length() > MinimumVisibleDistance;
-        copy.Position = _hero.BodySprite.Position + offset;
-        copy.FlipH = _hero.BodySprite.FlipH;
+        for (var copyIndex = _copies.Count - 1; copyIndex >= 0; copyIndex--)
+        {
+            var copy = _copies[copyIndex];
+            copy.RemainingSeconds -= elapsedSeconds;
+            if (copy.RemainingSeconds <= 0f)
+            {
+                copy.Sprite.QueueFree();
+                _copies.RemoveAt(copyIndex);
+                continue;
+            }
+
+            SetOpacity(copy);
+        }
     }
 
-    private void AddCopy(float opacity)
+    private void AddCopy(Vector2 heroPosition)
     {
-        var copy = (Sprite2D)_hero.BodySprite.Duplicate();
-        copy.SelfModulate = new Color(1f, 1f, 1f, opacity);
-        copy.PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
-        copy.Visible = false;
-        AddChild(copy);
+        var sprite = (Sprite2D)_hero.BodySprite.Duplicate();
+        sprite.PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
+        AddChild(sprite);
+        sprite.GlobalPosition = heroPosition + _hero.BodySprite.Position;
+        var copy = new FadingCopy(sprite, _tuning.TrailSeconds);
+        SetOpacity(copy);
         _copies.Add(copy);
+    }
+
+    private void SetOpacity(FadingCopy copy)
+    {
+        var opacity = _tuning.TrailOpacity * copy.RemainingSeconds / _tuning.TrailSeconds;
+        copy.Sprite.SelfModulate = new Color(1f, 1f, 1f, opacity);
+    }
+
+    private sealed class FadingCopy(Sprite2D sprite, float seconds)
+    {
+        public Sprite2D Sprite { get; } = sprite;
+
+        public float RemainingSeconds { get; set; } = seconds;
     }
 }

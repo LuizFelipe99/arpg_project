@@ -9,6 +9,9 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
 {
     private const float ArrivalDistance = 26f;
     private const float CloseEnoughDistance = 45f;
+    private const float CrossingDistance = 40f;
+    private const float CrossingAngle = Mathf.Tau * 0.4f;
+    private const float SamePlaceDistance = 8f;
     private const float FlickerSafetySeconds = 1f;
     private const float LandingWardSeconds = 3f;
 
@@ -31,7 +34,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         if (!caster.IsEcho)
         {
             var trail = new FlickerTrail();
-            trail.Initialize(caster, flickerId);
+            trail.Initialize(caster, flickerId, tuning);
             toolkit.AddArea(trail);
         }
 
@@ -66,7 +69,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         var isLastJump = sequence.RemainingJumps == 0;
         var travelSeconds = Math.Min(sequence.Tuning.JumpSeconds, sequence.Tuning.JumpInterval);
         cast.Caster.FlickTo(
-            FindArrival(cast.Caster.GlobalPosition, sequence.Target.GlobalPosition),
+            FindArrival(cast.Caster.GlobalPosition, sequence, isLastJump),
             travelSeconds,
             () => Strike(cast, sequence, isLastJump));
     }
@@ -84,14 +87,54 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         }
 
         sequence.Target = nextTarget;
+        sequence.LandingPosition = null;
         return true;
     }
 
-    private static Vector2 FindArrival(Vector2 heroPosition, Vector2 targetPosition)
+    private Vector2 FindArrival(Vector2 heroPosition, FlickerSequence sequence, bool isLastJump)
     {
-        return heroPosition.DistanceTo(targetPosition) <= CloseEnoughDistance
-            ? heroPosition
-            : targetPosition + targetPosition.DirectionTo(heroPosition) * ArrivalDistance;
+        var targetPosition = sequence.Target.GlobalPosition;
+        if (heroPosition.DistanceTo(targetPosition) > CloseEnoughDistance)
+        {
+            var arrival = targetPosition + targetPosition.DirectionTo(heroPosition) * ArrivalDistance;
+            sequence.LandingPosition = arrival;
+            return arrival;
+        }
+
+        var isFirstJumpAtTarget = sequence.LandingPosition is null;
+        var landing = sequence.LandingPosition ?? heroPosition;
+        sequence.LandingPosition = landing;
+        if (!isLastJump)
+        {
+            return CrossTarget(heroPosition, targetPosition);
+        }
+
+        if (isFirstJumpAtTarget)
+        {
+            return heroPosition;
+        }
+
+        return CanReturnTo(landing, heroPosition, targetPosition)
+            ? landing
+            : CrossTarget(heroPosition, targetPosition);
+    }
+
+    private bool CanReturnTo(Vector2 landing, Vector2 heroPosition, Vector2 targetPosition)
+    {
+        return landing.DistanceTo(heroPosition) > SamePlaceDistance
+            && landing.DistanceTo(targetPosition) <= CloseEnoughDistance
+            && toolkit.IsPathClear(heroPosition, landing);
+    }
+
+    private Vector2 CrossTarget(Vector2 heroPosition, Vector2 targetPosition)
+    {
+        var side = heroPosition.IsEqualApprox(targetPosition)
+            ? Vector2.Left
+            : targetPosition.DirectionTo(heroPosition);
+        var crossing = targetPosition + side.Rotated(CrossingAngle) * CrossingDistance;
+        return toolkit.IsPathClear(heroPosition, crossing) && toolkit.IsPathClear(targetPosition, crossing)
+            ? crossing
+            : heroPosition;
     }
 
     private void Strike(SkillCast cast, FlickerSequence sequence, bool isLastJump)
@@ -140,6 +183,8 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         public FlickerTuning Tuning { get; } = tuning;
 
         public Enemy Target { get; set; } = target;
+
+        public Vector2? LandingPosition { get; set; }
 
         public int RemainingJumps { get; set; } = jumpCount;
     }

@@ -72,6 +72,8 @@ public sealed class SpellToolkit(
         return horde.HasClearPath(position, enemy.GlobalPosition, ReachClearance);
     }
 
+    public bool IsPathClear(Vector2 start, Vector2 end) => horde.HasClearPath(start, end, ReachClearance);
+
     private IReadOnlyList<Enemy> Strike(
         IReadOnlyList<Enemy> struckEnemies, Vector2 position, SkillCast cast, HitPower power)
     {
