@@ -10,6 +10,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copie .env.example para .env e escolha uma senha}
     volumes:
       - database:/var/lib/postgresql/data
+      - ./backups:/backups
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U arpg -d arpg"]
       interval: 2s
@@ -18,8 +19,8 @@ services:
 
   api:
     build:
-      context: .
-      dockerfile: Arpg.Api/Dockerfile
+      context: ..
+      dockerfile: server/Arpg.Api/Dockerfile
     restart: unless-stopped
     depends_on:
       database:
@@ -28,6 +29,31 @@ services:
       ConnectionStrings__Database: Host=database;Database=arpg;Username=arpg;Password=${POSTGRES_PASSWORD}
     ports:
       - "${API_ADDRESS:-127.0.0.1}:${API_PORT:-5080}:8080"
+
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      PGHOST: database
+      PGUSER: arpg
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      KEPT_DAYS: 14
+    volumes:
+      - ./backups:/backups
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          name="arpg-$$(date +%Y-%m-%d)"
+          if pg_dump --format=custom --file="/backups/$$name.partial" arpg; then
+            mv "/backups/$$name.partial" "/backups/$$name.dump"
+            find /backups -name 'arpg-*.dump' -mtime "+$$KEPT_DAYS" -delete
+          fi
+          sleep 21600
+        done
 
 volumes:
   database:

@@ -99,15 +99,24 @@ public sealed class AccountTests(ApiFixture fixture) : IClassFixture<ApiFixture>
     }
 
     [Fact]
-    public async Task SigningOutRevokesOnlyThatSession()
+    public async Task SigningOutRevokesTheSession()
+    {
+        var signIn = await RegisterAsync(CreateName());
+
+        var signOut = await SendWithTokenAsync(HttpMethod.Delete, "/sessions/current", signIn.Token);
+
+        Assert.Equal(HttpStatusCode.NoContent, signOut.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, await ReadStatusAsync(signIn.Token));
+    }
+
+    [Fact]
+    public async Task SigningInAgainClosesThePreviousSession()
     {
         var name = CreateName();
         var first = await RegisterAsync(name);
+
         var second = await (await SendAsync("/sessions", name, Password)).Content.ReadFromJsonAsync<SignInResponse>();
 
-        var signOut = await SendWithTokenAsync(HttpMethod.Delete, "/sessions/current", first.Token);
-
-        Assert.Equal(HttpStatusCode.NoContent, signOut.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, await ReadStatusAsync(first.Token));
         Assert.Equal(HttpStatusCode.OK, await ReadStatusAsync(second!.Token));
     }

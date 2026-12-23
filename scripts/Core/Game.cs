@@ -62,7 +62,7 @@ public partial class Game : Node2D
         _combatDirector.Initialize(_catalog, _random, soundBoard);
         InitializePlayer();
         var lootGenerator = new LootGenerator(_catalog, _random);
-        _wallet = new AccountWallet(GameSession.AccountDirectory);
+        _wallet = new AccountWallet(GameSession.Saves);
         _autosave.Saving += _wallet.SavePendingChanges;
         _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
@@ -83,7 +83,7 @@ public partial class Game : Node2D
         _hud.DestinationSelected += zone => TravelOnOwn(zone, true);
         _hud.CharacterSwitchRequested += () =>
             GetTree().ChangeSceneToFile(GameSession.CharacterSelectionScenePath);
-        _hud.QuitRequested += () => GetTree().Quit();
+        _hud.QuitRequested += () => GameSession.Quit(GetTree());
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
         _bossChargeTracker = new BossChargeTracker(_player.Character.PotionBelt);
@@ -193,7 +193,7 @@ public partial class Game : Node2D
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
             new EssenceCrafter(_catalog, lootGenerator),
-            new AccountStash(GameSession.AccountDirectory, _catalog, _autosave.SavePendingChanges),
+            new AccountStash(GameSession.Saves, _catalog, _autosave.SavePendingChanges),
             CreateCurrencyStash(),
             _wallet,
             _merchant,
@@ -207,7 +207,7 @@ public partial class Game : Node2D
     private AccountCurrencyStash CreateCurrencyStash()
     {
         var currencyStash = new AccountCurrencyStash(
-            GameSession.AccountDirectory, _catalog, _autosave.TrySavePendingChanges);
+            GameSession.Saves, _catalog, _autosave.TrySavePendingChanges);
         currencyStash.Reload(_player.Character);
         return currencyStash;
     }

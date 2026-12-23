@@ -5,4 +5,7 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../rules/ArpgBase.Rules/ArpgBase.Rules.csproj" />
+  </ItemGroup>
 </Project>

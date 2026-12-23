@@ -1,0 +1,200 @@
+using System.Globalization;
+using ArpgBase.Accounts;
+using ArpgBase.Core;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class LoginScreen : Control
+{
+    private const int VersionLabelMargin = 12;
+
+    private static readonly Color ErrorColor = new(1f, 0.6f, 0.45f);
+    private static readonly Color ProgressColor = new(0.85f, 0.85f, 0.95f);
+
+    [Export] private LineEdit _nameField = null!;
+    [Export] private LineEdit _passwordField = null!;
+    [Export] private LineEdit _serverField = null!;
+    [Export] private CheckBox _rememberBox = null!;
+    [Export] private Button _continueButton = null!;
+    [Export] private Button _signInButton = null!;
+    [Export] private Button _registerButton = null!;
+    [Export] private Button _offlineButton = null!;
+    [Export] private Button _quitButton = null!;
+    [Export] private Label _statusLabel = null!;
+
+    private bool _isBusy;
+
+    public override void _Ready()
+    {
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
+        GameSettings.Apply();
+        _nameField.Text = OnlineSettings.AccountName;
+        _serverField.Text = OnlineSettings.ServerAddress;
+        _rememberBox.ButtonPressed = OnlineSettings.Token is not null;
+        _nameField.TextSubmitted += _ => _passwordField.GrabFocus();
+        _passwordField.TextSubmitted += _ => SignIn();
+        _continueButton.Pressed += ContinueSession;
+        _signInButton.Pressed += SignIn;
+        _registerButton.Pressed += Register;
+        _offlineButton.Pressed += () => GameSession.PlayOffline(GetTree());
+        _quitButton.Pressed += () => GetTree().Quit();
+        ShowError(GameSession.LoginNotice ?? string.Empty);
+        ShowContinueButton();
+        AddChild(CreateVersionLabel());
+        FocusFirstEmptyField();
+    }
+
+    private static Label CreateVersionLabel()
+    {
+        var versionLabel = new Label { Text = GameVersion.Describe(), Modulate = new Color(1f, 1f, 1f, 0.6f) };
+        versionLabel.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomLeft, LayoutPresetMode.Minsize, VersionLabelMargin);
+        return versionLabel;
+    }
+
+    private void ShowContinueButton()
+    {
+        _continueButton.Visible = OnlineSettings.Token is not null;
+        _continueButton.Text = $"Continuar como {OnlineSettings.AccountName}";
+    }
+
+    private void FocusFirstEmptyField()
+    {
+        if (_continueButton.Visible)
+        {
+            _continueButton.GrabFocus();
+            return;
+        }
+
+        var firstField = _nameField.Text.Length == 0 ? _nameField : _passwordField;
+        firstField.GrabFocus();
+    }
+
+    private void SignIn()
+    {
+        EnterWithCredentials((api, credentials) => api.SignInAsync(credentials), "Entrando...");
+    }
+
+    private void Register()
+    {
+        EnterWithCredentials((api, credentials) => api.RegisterAsync(credentials), "Criando a conta...");
+    }
+
+    private async void EnterWithCredentials(
+        Func<AccountApi, Credentials, Task<ApiResult<SignedInAccount>>> requestSession, string progressText)
+    {
+        var credentials = new Credentials(_nameField.Text.Trim(), _passwordField.Text);
+        if (_isBusy || !HasCredentials(credentials) || FindApi() is not { } api)
+        {
+            return;
+        }
+
+        ShowProgress(progressText);
+        var result = await requestSession(api, credentials);
+        if (result.Content is not { } session)
+        {
+            ShowFailure(result.Failure!);
+            return;
+        }
+
+        _passwordField.Clear();
+        api.UseToken(session.Token);
+        OnlineSettings.Remember(
+            _serverField.Text.Trim(), session.Account.Name, _rememberBox.ButtonPressed ? session.Token : null);
+        await OpenAccountAsync(api, session.Account.Name);
+    }
+
+    private async void ContinueSession()
+    {
+        if (_isBusy || OnlineSettings.Token is not { } token || FindApi() is not { } api)
+        {
+            return;
+        }
+
+        ShowProgress("Entrando...");
+        api.UseToken(token);
+        await OpenAccountAsync(api, OnlineSettings.AccountName);
+    }
+
+    private async Task OpenAccountAsync(AccountApi api, string accountName)
+    {
+        ShowProgress("Carregando os personagens...");
+        var result = await api.LoadSavesAsync();
+        if (result.Content is not { } snapshot)
+        {
+            ShowFailure(result.Failure!);
+            return;
+        }
+
+        GameSession.PlayOnline(GetTree(), new OnlineLink(api, accountName, new OnlineSaveStore(snapshot)));
+    }
+
+    private bool HasCredentials(Credentials credentials)
+    {
+        if (credentials.Name.Length == 0)
+        {
+            ShowError("Digite o nome da conta.");
+            _nameField.GrabFocus();
+            return false;
+        }
+
+        if (credentials.Password.Length == 0)
+        {
+            ShowError("Digite a senha.");
+            _passwordField.GrabFocus();
+            return false;
+        }
+
+        return true;
+    }
+
+    private AccountApi? FindApi()
+    {
+        var api = AccountApi.Connect(_serverField.Text);
+        if (api is null)
+        {
+            ShowError("O endereço do servidor não é válido.");
+        }
+
+        return api;
+    }
+
+    private void ShowFailure(ApiFailure failure)
+    {
+        if (failure.Kind == ApiFailureKind.SignedOut)
+        {
+            OnlineSettings.ForgetToken();
+        }
+
+        ChangeBusy(false);
+        ShowContinueButton();
+        ShowError(failure.Message);
+    }
+
+    private void ShowProgress(string text)
+    {
+        ChangeBusy(true);
+        _statusLabel.Text = text;
+        _statusLabel.AddThemeColorOverride("font_color", ProgressColor);
+    }
+
+    private void ShowError(string text)
+    {
+        _statusLabel.Text = text;
+        _statusLabel.AddThemeColorOverride("font_color", ErrorColor);
+    }
+
+    private void ChangeBusy(bool isBusy)
+    {
+        _isBusy = isBusy;
+        foreach (var button in new[] { _continueButton, _signInButton, _registerButton, _offlineButton })
+        {
+            button.Disabled = isBusy;
+        }
+
+        foreach (var field in new[] { _nameField, _passwordField, _serverField })
+        {
+            field.Editable = !isBusy;
+        }
+    }
+}

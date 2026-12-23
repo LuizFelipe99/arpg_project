@@ -4,10 +4,8 @@ using ArpgBase.Players;
 
 namespace ArpgBase.Persistence;
 
-public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog catalog, Func<bool> saveCharacter)
+public sealed class AccountCurrencyStash(ISaveStore saves, GameCatalog catalog, Func<bool> saveCharacter)
 {
-    private readonly string _path = Path.Combine(accountDirectory, "stash_currencies.json");
-    private readonly string _backupPath = Path.Combine(accountDirectory, "stash_currencies.backup.json");
     private CurrencyStashSave _save = new();
 
     public event Action? Changed;
@@ -16,7 +14,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
 
     public void Reload(Character character)
     {
-        var storedSave = SafeJsonFile.Read<CurrencyStashSave>(_path, _backupPath) ?? new CurrencyStashSave();
+        var storedSave = saves.Read<CurrencyStashSave>(AccountDocument.StashCurrencies) ?? new CurrencyStashSave();
         _save = storedSave with
         {
             Counts = storedSave.Counts
@@ -120,7 +118,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
         var cleanSave = save with { Counts = save.Counts.Where(entry => entry.Value > 0).ToDictionary() };
         try
         {
-            SafeJsonFile.Write(_path, _backupPath, cleanSave);
+            saves.Write(AccountDocument.StashCurrencies, cleanSave);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

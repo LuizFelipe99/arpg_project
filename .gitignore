@@ -9,3 +9,4 @@ build/
 *.translation
 __pycache__/
 .env
+server/backups/

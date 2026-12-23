@@ -4,14 +4,10 @@ using ArpgBase.Players;
 
 namespace ArpgBase.Persistence;
 
-public sealed class AccountStash(string accountDirectory, GameCatalog catalog, Action saveCharacter)
+public sealed class AccountStash(ISaveStore saves, GameCatalog catalog, Action saveCharacter)
 {
     private const int MaximumNameLength = 24;
 
-    private readonly string _path = Path.Combine(accountDirectory, "stash_tabs.json");
-    private readonly string _backupPath = Path.Combine(accountDirectory, "stash_tabs.backup.json");
-    private readonly string _legacyPath = Path.Combine(accountDirectory, "stash.json");
-    private readonly string _legacyBackupPath = Path.Combine(accountDirectory, "stash.backup.json");
     private StashSave _save = new();
 
     public event Action? Changed;
@@ -23,7 +19,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
     public void Reload()
     {
-        var storedSave = SafeJsonFile.Read<StashSave>(_path, _backupPath) ?? ConvertLegacyStash();
+        var storedSave = saves.Read<StashSave>(AccountDocument.StashTabs) ?? ConvertLegacyStash();
         _save = new StashSave { Tabs = PrepareTabs(storedSave.Tabs) };
         Changed?.Invoke();
     }
@@ -248,7 +244,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
     private StashSave ConvertLegacyStash()
     {
-        var legacyItems = SafeJsonFile.Read<List<ItemInstance>>(_legacyPath, _legacyBackupPath) ?? [];
+        var legacyItems = saves.Read<List<ItemInstance>>(AccountDocument.LegacyStash) ?? [];
         var tabCount = Math.Max(Rules.StartingTabCount, (legacyItems.Count + Rules.TabCapacity - 1) / Rules.TabCapacity);
         var tabs = Enumerable.Range(0, tabCount)
             .Select(tabIndex => CreateTab(tabIndex) with
@@ -322,7 +318,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
     {
         try
         {
-            SafeJsonFile.Write(_path, _backupPath, save);
+            saves.Write(AccountDocument.StashTabs, save);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

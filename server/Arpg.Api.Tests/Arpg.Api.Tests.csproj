@@ -9,4 +9,10 @@
   <ItemGroup>
     <ProjectReference Include="../Arpg.Api/Arpg.Api.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../scripts/Accounts/AccountApi.cs" LinkBase="Client" />
+    <Compile Include="../../scripts/Accounts/ApiMessages.cs" LinkBase="Client" />
+    <Compile Include="../../scripts/Accounts/ApiResult.cs" LinkBase="Client" />
+    <Compile Include="../../scripts/Accounts/OnlineSaveStore.cs" LinkBase="Client" />
+  </ItemGroup>
 </Project>

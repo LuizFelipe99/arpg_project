@@ -40,11 +40,10 @@ public sealed class SessionService(ArpgDatabase database, TimeProvider clock)
         return database.Sessions.Where(session => session.Id == sessionId).ExecuteDeleteAsync(cancellationToken);
     }
 
-    public Task RemoveExpiredAsync(Guid accountId, CancellationToken cancellationToken)
+    public Task CloseAllAsync(Guid accountId, CancellationToken cancellationToken)
     {
-        var now = clock.GetUtcNow();
         return database.Sessions
-            .Where(session => session.AccountId == accountId && session.ExpiresAt <= now)
+            .Where(session => session.AccountId == accountId)
             .ExecuteDeleteAsync(cancellationToken);
     }
 }

@@ -1,0 +1,7 @@
+{
+  "maximumFirstLevel": 20,
+  "unsuspiciousLevelGain": 5,
+  "unsuspiciousLevelsPerMinute": 3,
+  "unsuspiciousGoldGain": 500000,
+  "unsuspiciousGoldPerMinute": 100000
+}

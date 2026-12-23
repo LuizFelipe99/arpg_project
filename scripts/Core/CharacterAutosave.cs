@@ -10,7 +10,7 @@ public partial class CharacterAutosave : Node
     private const double SaveIntervalSeconds = 5d;
 
     private readonly string _slotName = GameSession.SlotName;
-    private readonly ICharacterRepository _repository = GameSession.CreateRepository();
+    private readonly ICharacterRepository _repository = GameSession.Saves.Characters;
 
     private Character? _character;
     private bool _hasPendingChanges;

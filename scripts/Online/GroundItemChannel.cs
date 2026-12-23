@@ -23,7 +23,7 @@ public partial class GroundItemChannel : Node
     private int _lastGroundItemId;
     private double _cleanupCountdown;
 
-    public bool IsSharing => _room.IsOpen && OwnPlaceKey.Length > 0;
+    public bool IsSharing => !GameSession.IsOnline && _room.IsOpen && OwnPlaceKey.Length > 0;
 
     private string OwnPlaceKey => _room.Presence.OwnPlaceKey;
     private int OwnId => Multiplayer.GetUniqueId();

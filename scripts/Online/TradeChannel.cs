@@ -29,6 +29,12 @@ public partial class TradeChannel : Node
 
     public void Start(int partnerId)
     {
+        if (GameSession.IsOnline)
+        {
+            _room.Notify("No modo online, a troca de itens ainda não está disponível.");
+            return;
+        }
+
         if (Session?.PartnerId == partnerId || Session?.IsSettling == true)
         {
             return;
@@ -84,7 +90,7 @@ public partial class TradeChannel : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveRequest()
     {
-        if (!_room.MemberNames.TryGetValue(SenderId, out var memberName))
+        if (GameSession.IsOnline || !_room.MemberNames.TryGetValue(SenderId, out var memberName))
         {
             return;
         }

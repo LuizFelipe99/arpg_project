@@ -55,7 +55,7 @@ public sealed class AccountService(
             return SignInResult.Fail(AccountError.WrongCredentials);
         }
 
-        await sessions.RemoveExpiredAsync(account.Id, cancellationToken);
+        await sessions.CloseAllAsync(account.Id, cancellationToken);
         var session = sessions.Open(account);
         await database.SaveChangesAsync(cancellationToken);
         return SignInResult.Succeed(account, session);

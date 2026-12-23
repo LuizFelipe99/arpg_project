@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Interface/LoginScreen.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/window.png" id="2"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/maps/world.png" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("2")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[node name="Login" type="Control" node_paths=PackedStringArray("_nameField", "_passwordField", "_serverField", "_rememberBox", "_continueButton", "_signInButton", "_registerButton", "_offlineButton", "_quitButton", "_statusLabel")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("3")
+script = ExtResource("1")
+_nameField = NodePath("Center/Panel/Content/NameField")
+_passwordField = NodePath("Center/Panel/Content/PasswordField")
+_serverField = NodePath("Center/Panel/Content/ServerRow/ServerField")
+_rememberBox = NodePath("Center/Panel/Content/RememberBox")
+_continueButton = NodePath("Center/Panel/Content/ContinueButton")
+_signInButton = NodePath("Center/Panel/Content/SessionButtons/SignInButton")
+_registerButton = NodePath("Center/Panel/Content/SessionButtons/RegisterButton")
+_offlineButton = NodePath("Center/Panel/Content/OfflineButton")
+_quitButton = NodePath("Center/Panel/Content/QuitButton")
+_statusLabel = NodePath("Center/Panel/Content/StatusLabel")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.34, 0.31, 0.4, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(460, 0)
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel"]
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Content"]
+theme_type_variation = &"WindowTitle"
+text = "Entrar"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Center/Panel/Content"]
+visible = false
+custom_minimum_size = Vector2(0, 48)
+theme_override_font_sizes/font_size = 18
+text = "Continuar"
+
+[node name="NameField" type="LineEdit" parent="Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 42)
+placeholder_text = "Nome da conta"
+max_length = 20
+
+[node name="PasswordField" type="LineEdit" parent="Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 42)
+placeholder_text = "Senha"
+max_length = 128
+secret = true
+
+[node name="RememberBox" type="CheckBox" parent="Center/Panel/Content"]
+text = "Lembrar minha conta neste computador"
+
+[node name="SessionButtons" type="HBoxContainer" parent="Center/Panel/Content"]
+theme_override_constants/separation = 10
+
+[node name="SignInButton" type="Button" parent="Center/Panel/Content/SessionButtons"]
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Entrar"
+
+[node name="RegisterButton" type="Button" parent="Center/Panel/Content/SessionButtons"]
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Criar conta"
+
+[node name="StatusLabel" type="Label" parent="Center/Panel/Content"]
+custom_minimum_size = Vector2(420, 44)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ServerRow" type="HBoxContainer" parent="Center/Panel/Content"]
+theme_override_constants/separation = 10
+
+[node name="ServerLabel" type="Label" parent="Center/Panel/Content/ServerRow"]
+text = "Servidor"
+
+[node name="ServerField" type="LineEdit" parent="Center/Panel/Content/ServerRow"]
+size_flags_horizontal = 3
+
+[node name="Separator" type="HSeparator" parent="Center/Panel/Content"]
+
+[node name="OfflineButton" type="Button" parent="Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 42)
+text = "Jogar offline"
+
+[node name="OfflineLabel" type="Label" parent="Center/Panel/Content"]
+modulate = Color(1, 1, 1, 0.65)
+theme_override_font_sizes/font_size = 13
+text = "Os personagens offline ficam só neste computador."
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="Center/Panel/Content"]
+text = "Sair do jogo"
