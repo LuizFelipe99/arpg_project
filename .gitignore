@@ -8,3 +8,4 @@ build/
 *.user
 *.translation
 __pycache__/
+.env

@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Godot;
+using ArpgBase.Core;
 
 namespace ArpgBase.Persistence;
 
@@ -46,7 +46,7 @@ public static class SafeJsonFile
         }
         catch (JsonException exception)
         {
-            GD.PushWarning($"Save corrompido em {path}: {exception.Message}");
+            GameLog.Warn($"Save corrompido em {path}: {exception.Message}");
             return null;
         }
     }

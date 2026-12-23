@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Arpg.Api/Arpg.Api.csproj" />
+  <Project Path="Arpg.Api.Tests/Arpg.Api.Tests.csproj" />
+  <Project Path="../rules/ArpgBase.Rules/ArpgBase.Rules.csproj" />
+  <Project Path="../rules/ArpgBase.Rules.Tests/ArpgBase.Rules.Tests.csproj" />
+</Solution>

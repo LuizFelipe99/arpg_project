@@ -1,4 +1,4 @@
-using Godot;
+using ArpgBase.Core;
 
 namespace ArpgBase.Persistence;
 
@@ -98,7 +98,7 @@ public sealed class AccountWallet
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            GD.PushError($"Não foi possível salvar o ouro: {exception.Message}");
+            GameLog.ReportError($"Não foi possível salvar o ouro: {exception.Message}");
             return false;
         }
     }

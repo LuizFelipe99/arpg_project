@@ -1,7 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
-using Godot;
 
 namespace ArpgBase.Persistence;
 
@@ -327,7 +326,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            GD.PushError($"Não foi possível salvar o baú: {exception.Message}");
+            GameLog.ReportError($"Não foi possível salvar o baú: {exception.Message}");
             return false;
         }
 

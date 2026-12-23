@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>ArpgBase</RootNamespace>
+    <Scripts>$(MSBuildThisFileDirectory)../../scripts/</Scripts>
+    <Tables>$(MSBuildThisFileDirectory)../../data/</Tables>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="GodotSharp" Version="4.7.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)Contracts/*.cs" LinkBase="Contracts" />
+    <Compile Include="$(Scripts)Items/*.cs" Exclude="$(Scripts)Items/*Drop.cs;$(Scripts)Items/LootSpawner.cs;$(Scripts)Items/Pickup.cs" LinkBase="Items" />
+    <Compile Include="$(Scripts)Paragon/*.cs" LinkBase="Paragon" />
+    <Compile Include="$(Scripts)Rifts/*.cs" LinkBase="Rifts" />
+    <Compile Include="$(Scripts)Skills/*.cs" LinkBase="Skills" />
+    <Compile Include="$(Scripts)Persistence/*.cs" LinkBase="Persistence" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)Audio/AudioRules.cs" LinkBase="Audio" />
+    <Compile Include="$(Scripts)Combat/DamageFormula.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/ElementDefinition.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/ElementPalette.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/HitPower.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/ProjectileLook.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/SpellBrightnessRules.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/StatusApplication.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/StatusEffects.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Core/CharacterFactory.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/GameCatalog.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/RandomExtensions.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/SearchText.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Enemies/BossDefinition.cs" LinkBase="Enemies" />
+    <Compile Include="$(Scripts)Enemies/EnemyAnimation.cs" LinkBase="Enemies" />
+    <Compile Include="$(Scripts)Enemies/EnemyDefinition.cs" LinkBase="Enemies" />
+    <Compile Include="$(Scripts)Interface/PlayerFrameLayout.cs" LinkBase="Interface" />
+    <Compile Include="$(Scripts)Items/TreasureDrop.cs" LinkBase="Items" />
+    <Compile Include="$(Scripts)Online/GroupDefinition.cs" LinkBase="Online" />
+    <Compile Include="$(Scripts)Players/AttributeAllocation.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/Character.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/CharacterClass.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/CharacterStats.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/ClassFamily.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/CompanionDefinition.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/CurrencyPouch.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/PlayerLook.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/PotionBelt.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/PotionBeltSave.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/SkinDefinition.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/StashTransferLedger.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/StatLimits.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/WorldProgress.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)World/DifficultyDefinition.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/LiquidFeature.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/LootSpecialty.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/MapMechanicDefinition.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/SceneryDefinition.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/TownPortalRules.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/ZoneDefinition.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/ZoneVisit.cs" LinkBase="World" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="$(Tables)*.json" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

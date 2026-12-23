@@ -1,0 +1,38 @@
+name: Backend
+
+on:
+  pull_request:
+    paths: ["server/**", "rules/**", "scripts/**", "data/**", ".github/workflows/backend.yml"]
+  push:
+    branches: [main, backend]
+    paths: ["server/**", "rules/**", "scripts/**", "data/**", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Testar regras e API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build server/Arpg.Server.slnx
+      - name: TEMPORARIO gerar migration
+        env:
+          ConnectionStrings__Database: Host=localhost
+        run: |
+          dotnet tool install --global dotnet-ef --version "10.0.*"
+          cd server/Arpg.Api
+          dotnet ef migrations add CreateAccounts --output-dir Persistence/Migrations
+          for file in Persistence/Migrations/*.cs; do echo "@@FILE $file"; cat "$file"; done
+          echo "@@END"
+          cd .. && dotnet list Arpg.Server.slnx package
+      - run: dotnet test server/Arpg.Server.slnx --logger "console;verbosity=normal"

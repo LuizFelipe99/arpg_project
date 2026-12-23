@@ -1,0 +1,45 @@
+using System.Text.Json.Serialization;
+using Arpg.Api.Accounts;
+using Arpg.Api.Health;
+using Arpg.Api.Passwords;
+using Arpg.Api.Persistence;
+using Arpg.Api.Security;
+using Arpg.Api.Sessions;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Database")
+    ?? throw new InvalidOperationException("Defina ConnectionStrings__Database com o endereço do banco.");
+
+builder.Services.AddDbContext<ArpgDatabase>(options => options.UseNpgsql(connectionString));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<PasswordHasher>();
+builder.Services.AddScoped<SessionService>();
+builder.Services.AddScoped<AccountService>();
+builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddCredentialRateLimit(builder.Configuration);
+builder.Services
+    .AddAuthentication(SessionAuthenticationHandler.SchemeName)
+    .AddScheme<SessionAuthenticationOptions, SessionAuthenticationHandler>(SessionAuthenticationHandler.SchemeName, null);
+builder.Services.AddAuthorization();
+
+var application = builder.Build();
+application.UseExceptionHandler();
+application.UseStatusCodePages();
+application.UseRateLimiter();
+application.UseAuthentication();
+application.UseAuthorization();
+application.MapHealth();
+application.MapAccounts();
+application.MapSessions();
+
+await using (var scope = application.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<ArpgDatabase>().Database.MigrateAsync();
+}
+
+await application.RunAsync();
+
+public partial class Program;

@@ -10,7 +10,6 @@ using ArpgBase.Paragon;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using ArpgBase.World;
-using FileAccess = Godot.FileAccess;
 
 namespace ArpgBase.Core;
 
@@ -134,7 +133,7 @@ public sealed class GameCatalog
     {
         foreach (var problem in Skills.SelectMany(SkillTagRules.FindProblems))
         {
-            Godot.GD.PushError($"Tags de magia em skills.json: {problem}");
+            GameLog.ReportError($"Tags de magia em skills.json: {problem}");
         }
     }
 
@@ -263,14 +262,13 @@ public sealed class GameCatalog
 
     private static TContent Load<TContent>(string tableName)
     {
-        var tablePath = $"res://data/{tableName}.json";
-        var tableContent = FileAccess.GetFileAsString(tablePath);
+        var tableContent = GameTables.ReadText(tableName);
         if (string.IsNullOrEmpty(tableContent))
         {
-            throw new InvalidOperationException($"Tabela vazia ou ausente: {tablePath}");
+            throw new InvalidOperationException($"Tabela vazia ou ausente: {tableName}");
         }
 
         return JsonSerializer.Deserialize<TContent>(tableContent, SerializerOptions)
-            ?? throw new InvalidOperationException($"Tabela inválida: {tablePath}");
+            ?? throw new InvalidOperationException($"Tabela inválida: {tableName}");
     }
 }

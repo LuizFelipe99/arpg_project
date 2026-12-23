@@ -1,7 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
-using Godot;
 
 namespace ArpgBase.Persistence;
 
@@ -110,7 +109,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
         foreach (var transfer in failedTransfers)
         {
             counts[transfer.EssenceId] = counts.GetValueOrDefault(transfer.EssenceId) + transfer.CharacterChange;
-            GD.PushWarning($"Transferência de {transfer.EssenceId} desfeita: o personagem não pôde recebê-la.");
+            GameLog.Warn($"Transferência de {transfer.EssenceId} desfeita: o personagem não pôde recebê-la.");
         }
 
         return counts;
@@ -125,7 +124,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            GD.PushError($"Não foi possível salvar as moedas do baú: {exception.Message}");
+            GameLog.ReportError($"Não foi possível salvar as moedas do baú: {exception.Message}");
             return false;
         }
 
