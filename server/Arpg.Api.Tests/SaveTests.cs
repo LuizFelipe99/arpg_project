@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using ArpgBase.Accounts;
 using ArpgBase.Core;
 using ArpgBase.Persistence;
@@ -44,7 +45,7 @@ public sealed class SaveTests(ApiFixture fixture) : IClassFixture<ApiFixture>
 
         var reopenedSaves = await OpenAsync(await SignInAsync(name));
         Assert.Equal([slotName], reopenedSaves.ListSlots());
-        Assert.Equal(Describe(character), Describe(reopenedSaves.Find(slotName)!));
+        Assert.True(JsonNode.DeepEquals(Describe(character), Describe(reopenedSaves.Find(slotName)!)));
         Assert.Equal(7, new AccountWallet(reopenedSaves).HunterMarks);
         var reopenedStash = new AccountStash(reopenedSaves, Catalog, () => { });
         reopenedStash.Reload();
@@ -213,7 +214,7 @@ public sealed class SaveTests(ApiFixture fixture) : IClassFixture<ApiFixture>
 
     private static string CreateName() => $"t_{Guid.NewGuid():N}"[..16];
 
-    private static string Describe(CharacterSave save) => JsonSerializer.Serialize(save, SafeJsonFile.SerializerOptions);
+    private static JsonNode? Describe(CharacterSave save) => JsonSerializer.SerializeToNode(save, SafeJsonFile.SerializerOptions);
 
     private static CharacterSave CreateCharacter(string name)
     {

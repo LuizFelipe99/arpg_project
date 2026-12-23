@@ -57,6 +57,87 @@ namespace Arpg.Api.Persistence.Migrations
                     b.ToTable("accounts", (string)null);
                 });
 
+            modelBuilder.Entity("Arpg.Api.Saves.AccountSave", b =>
+                {
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<string>("Currencies")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("currencies");
+
+                    b.Property<Guid?>("LastBatchId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("last_batch_id");
+
+                    b.Property<long>("Revision")
+                        .HasColumnType("bigint")
+                        .HasColumnName("revision");
+
+                    b.Property<string>("Stash")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("stash");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("Wallet")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("wallet");
+
+                    b.HasKey("AccountId");
+
+                    b.ToTable("account_saves", (string)null);
+                });
+
+            modelBuilder.Entity("Arpg.Api.Saves.SavedCharacter", b =>
+                {
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("archived_at");
+
+                    b.Property<string>("ClassId")
+                        .HasColumnType("text")
+                        .HasColumnName("class_id");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("content");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer")
+                        .HasColumnName("level");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("AccountId", "Id");
+
+                    b.ToTable("characters", (string)null);
+                });
+
             modelBuilder.Entity("Arpg.Api.Sessions.AccountSession", b =>
                 {
                     b.Property<Guid>("Id")
@@ -88,6 +169,24 @@ namespace Arpg.Api.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("sessions", (string)null);
+                });
+
+            modelBuilder.Entity("Arpg.Api.Saves.AccountSave", b =>
+                {
+                    b.HasOne("Arpg.Api.Accounts.Account", null)
+                        .WithOne()
+                        .HasForeignKey("Arpg.Api.Saves.AccountSave", "AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Arpg.Api.Saves.SavedCharacter", b =>
+                {
+                    b.HasOne("Arpg.Api.Accounts.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Arpg.Api.Sessions.AccountSession", b =>
