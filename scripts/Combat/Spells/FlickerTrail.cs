@@ -14,16 +14,31 @@ public partial class FlickerTrail : Node2D
     private readonly List<Vector2> _history = [];
     private Player _hero = null!;
     private int _flickerId;
+    private Vector2 _previousPosition;
+    private Vector2 _currentPosition;
 
     public void Initialize(Player hero, int flickerId)
     {
         _hero = hero;
         _flickerId = flickerId;
+        _previousPosition = hero.GlobalPosition;
+        _currentPosition = hero.GlobalPosition;
         PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
         for (var trailIndex = 1; trailIndex <= TrailLength; trailIndex++)
         {
             AddCopy(TrailOpacity * (1f - (float)trailIndex / (TrailLength + 1)));
         }
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!IsInstanceValid(_hero))
+        {
+            return;
+        }
+
+        _previousPosition = _currentPosition;
+        _currentPosition = _hero.GlobalPosition;
     }
 
     public override void _Process(double delta)
@@ -34,7 +49,8 @@ public partial class FlickerTrail : Node2D
             return;
         }
 
-        var heroPosition = _hero.GetGlobalTransformInterpolated().Origin;
+        var heroPosition = _previousPosition.Lerp(
+            _currentPosition, (float)Engine.GetPhysicsInterpolationFraction());
         GlobalPosition = heroPosition;
         _history.Insert(0, heroPosition);
         if (_history.Count > TrailLength * HistorySpacing + 1)
