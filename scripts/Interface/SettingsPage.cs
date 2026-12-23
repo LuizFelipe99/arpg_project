@@ -15,7 +15,7 @@ public partial class SettingsPage : VBoxContainer
     {
         var header = new PanelHeader();
         header.Initialize("Configurações", close);
-        AddThemeConstantOverride("separation", 12);
+        AddThemeConstantOverride("separation", 8);
         AddChild(header);
         AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
         AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
@@ -28,6 +28,10 @@ public partial class SettingsPage : VBoxContainer
             "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
         AddChild(_spellBrightnessLabel);
         AddChild(CreateSpellBrightnessSlider());
+        AddChild(CreateToggle(
+            "Partículas do cenário (folhas, neve, brasas)",
+            GameSettings.ShowsAmbientParticles,
+            GameSettings.ChangeAmbientParticles));
         AddChild(CreateToggle(
             "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
         AddChild(CreateLeftClickRow());

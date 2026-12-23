@@ -109,11 +109,17 @@ public sealed class GameCatalog
 
     public ZoneDefinition FinalLair => Zones.Last(zone => zone.Kind == ZoneKind.Boss);
     public IReadOnlyList<SceneryDefinition> Sceneries { get; } = LoadTable<SceneryDefinition>("sceneries");
+    public IReadOnlyList<AtmosphereDefinition> Atmospheres { get; } = LoadTable<AtmosphereDefinition>("atmospheres");
     public IReadOnlyList<ZoneDefinition> Zones { get; } = LoadTable<ZoneDefinition>("zones");
 
     public SceneryDefinition? FindScenery(ZoneDefinition zone)
     {
         return Sceneries.SingleOrDefault(scenery => scenery.Id == zone.SceneryId);
+    }
+
+    public AtmosphereDefinition? FindAtmosphere(ZoneDefinition zone)
+    {
+        return Atmospheres.SingleOrDefault(atmosphere => atmosphere.SceneryIds.Any(id => id == zone.SceneryId));
     }
 
     public EnemyDefinition GetEnemy(string enemyId) => _enemiesById[enemyId];

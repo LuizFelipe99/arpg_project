@@ -23,6 +23,12 @@ public static class ShapeTextures
         return Cover(OuterRadius - (offset.X + offset.Y));
     });
 
+    public static Texture2D Glow { get; } = Paint(position =>
+    {
+        var closeness = Cover(1f - position.DistanceTo(CenterPoint) / OuterRadius);
+        return closeness * closeness;
+    });
+
     private static Vector2 CenterPoint => new(Center, Center);
 
     private static float Cover(float distanceInside)

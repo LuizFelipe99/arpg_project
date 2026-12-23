@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/torch.png" id="1"]
+[ext_resource type="Script" path="res://scripts/World/TorchFlicker.cs" id="2"]
 
 [sub_resource type="CanvasItemMaterial" id="unshaded"]
 light_mode = 1
@@ -28,3 +29,4 @@ texture = ExtResource("1")
 position = Vector2(0, 14)
 texture = SubResource("light")
 texture_scale = 2.4
+script = ExtResource("2")

@@ -21,6 +21,10 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float Acceleration = 14f;
     private const float ParalysisImmunitySeconds = 3f;
     private const float ParalysisRingRadius = 24f;
+    private const float DarkestZoneLightEnergy = 1.6f;
+    private const float LightEnergyPerLuminance = 1.1f;
+    private const float MinimumLightEnergy = 0.45f;
+    private const float MaximumLightEnergy = 1.1f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
     public static readonly Color DashTint = new(0.6f, 0.85f, 1f, 0.7f);
@@ -127,6 +131,19 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         Character = character;
         Vitals = new PlayerVitals(character);
+    }
+
+    public void AdaptLight(Color ambientColor, float? zoneLightEnergy)
+    {
+        GetNode<PointLight2D>("Light").Energy = zoneLightEnergy ?? CalculateLightEnergy(ambientColor);
+    }
+
+    private static float CalculateLightEnergy(Color ambientColor)
+    {
+        return Mathf.Clamp(
+            DarkestZoneLightEnergy - ambientColor.Luminance * LightEnergyPerLuminance,
+            MinimumLightEnergy,
+            MaximumLightEnergy);
     }
 
     public void Shadow(Vector2 position)

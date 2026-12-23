@@ -34,6 +34,7 @@ public partial class Zone : Node2D
     private Node2D _standingProps = null!;
     private Random _random = null!;
     private SceneryDefinition? _scenery;
+    private AtmosphereDefinition? _atmosphere;
 
     public ZoneDefinition Definition { get; private set; } = null!;
     public ZoneLayout Layout { get; private set; } = null!;
@@ -51,10 +52,16 @@ public partial class Zone : Node2D
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 
-    public void Build(ZoneDefinition definition, SceneryDefinition? scenery, Node2D actors, Random random)
+    public void Build(
+        ZoneDefinition definition,
+        SceneryDefinition? scenery,
+        AtmosphereDefinition? atmosphere,
+        Node2D actors,
+        Random random)
     {
         Definition = definition;
         _scenery = scenery;
+        _atmosphere = atmosphere;
         _random = random;
         Layout = GenerateLayout(definition, random);
         Exploration = new ExplorationMap(Layout, definition.Kind != ZoneKind.Hunt);
@@ -64,10 +71,13 @@ public partial class Zone : Node2D
         BuildTiles();
         PaintLiquid();
         PaintScenery();
+        var groundLayerCount = GetChildCount();
         PlaceTorches();
         PlaceHouses();
         PlacePools();
         PlaceLandmarks();
+        ShadeGround(groundLayerCount);
+        FillAir();
     }
 
     public void Detach()
@@ -173,6 +183,26 @@ public partial class Zone : Node2D
         var sceneryCuller = new SceneryCuller();
         sceneryCuller.Track(standingSprites);
         AddChild(sceneryCuller);
+    }
+
+    private void ShadeGround(int groundLayerCount)
+    {
+        var shadePainter = new GroundShadePainter(Layout, PaintedArea, Color.FromHtml(Definition.AmbientColor));
+        var groundShade = shadePainter.Paint(ShadowCaster.FindIn(_standingProps));
+        AddChild(groundShade);
+        MoveChild(groundShade, groundLayerCount);
+    }
+
+    private void FillAir()
+    {
+        if (_atmosphere is null)
+        {
+            return;
+        }
+
+        var ambientParticles = new AmbientParticles();
+        ambientParticles.Initialize(_atmosphere);
+        AddChild(ambientParticles);
     }
 
     private TileSet CreateTileSet()

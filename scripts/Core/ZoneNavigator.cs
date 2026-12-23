@@ -60,7 +60,12 @@ public partial class ZoneNavigator : Node
         CurrentVisit = visit ?? new ZoneVisit(_random.Next(), _player.Character.World.Difficulty);
         var zone = _zoneScene.Instantiate<Zone>();
         _ground.AddChild(zone);
-        zone.Build(definition, _catalog.FindScenery(definition), _actors, new Random(CurrentVisit.Seed));
+        zone.Build(
+            definition,
+            _catalog.FindScenery(definition),
+            _catalog.FindAtmosphere(definition),
+            _actors,
+            new Random(CurrentVisit.Seed));
         Activate(zone);
         PopulateUnlessMirrored(zone);
         ZoneBuilt?.Invoke(zone);
@@ -119,6 +124,7 @@ public partial class ZoneNavigator : Node
     {
         CurrentZone = zone;
         _ambientLight.Color = Color.FromHtml(zone.Definition.AmbientColor);
+        _player.AdaptLight(_ambientLight.Color, zone.Definition.HeroLightEnergy);
         _horde.EnterZone(zone.Layout);
         _hazards.EnterZone(zone.Layout);
     }

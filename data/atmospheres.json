@@ -1,0 +1,254 @@
+[
+  {
+    "id": "falling_leaves",
+    "sceneryIds": [
+      "oak_village"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "8fbf4a",
+          "c9a23c",
+          "6e9c3a"
+        ],
+        "particleCount": 70,
+        "lifetimeSeconds": 9,
+        "directionDegrees": 70,
+        "spreadDegrees": 25,
+        "minimumSpeed": 18,
+        "maximumSpeed": 40,
+        "minimumSize": 3,
+        "maximumSize": 5
+      }
+    ]
+  },
+  {
+    "id": "fireflies",
+    "sceneryIds": [
+      "dark_grove",
+      "sunken_swamp"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "5c8a3c",
+          "47702f"
+        ],
+        "particleCount": 50,
+        "lifetimeSeconds": 10,
+        "directionDegrees": 75,
+        "spreadDegrees": 30,
+        "minimumSpeed": 10,
+        "maximumSpeed": 26,
+        "minimumSize": 3,
+        "maximumSize": 4
+      },
+      {
+        "colors": [
+          "c8f07a",
+          "e8f0a0"
+        ],
+        "particleCount": 90,
+        "lifetimeSeconds": 7,
+        "directionDegrees": -90,
+        "spreadDegrees": 180,
+        "minimumSpeed": 6,
+        "maximumSpeed": 18,
+        "minimumSize": 10,
+        "maximumSize": 18,
+        "isGlowing": true
+      }
+    ]
+  },
+  {
+    "id": "dust",
+    "sceneryIds": [
+      "crypt",
+      "red_mines",
+      "clockwork_hall"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "c8b89a66",
+          "a89c8a55"
+        ],
+        "particleCount": 130,
+        "lifetimeSeconds": 10,
+        "directionDegrees": -60,
+        "spreadDegrees": 80,
+        "minimumSpeed": 4,
+        "maximumSpeed": 14,
+        "minimumSize": 2,
+        "maximumSize": 3
+      }
+    ]
+  },
+  {
+    "id": "sea_breeze",
+    "sceneryIds": [
+      "harbor_village",
+      "shipwreck_beach"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "fff4d855",
+          "e8dcc055"
+        ],
+        "particleCount": 110,
+        "lifetimeSeconds": 7,
+        "directionDegrees": 15,
+        "spreadDegrees": 12,
+        "minimumSpeed": 30,
+        "maximumSpeed": 60,
+        "minimumSize": 2,
+        "maximumSize": 3
+      }
+    ]
+  },
+  {
+    "id": "bubbles",
+    "sceneryIds": [
+      "drowned_temple",
+      "tide_grotto"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "7ff0e4",
+          "5ac8e8"
+        ],
+        "particleCount": 90,
+        "lifetimeSeconds": 8,
+        "directionDegrees": -90,
+        "spreadDegrees": 18,
+        "minimumSpeed": 10,
+        "maximumSpeed": 24,
+        "minimumSize": 7,
+        "maximumSize": 13,
+        "isGlowing": true
+      }
+    ]
+  },
+  {
+    "id": "snowfall",
+    "sceneryIds": [
+      "frost_village",
+      "tundra",
+      "frozen_lake",
+      "ice_citadel"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "ffffff",
+          "e4f0ff"
+        ],
+        "particleCount": 260,
+        "lifetimeSeconds": 8,
+        "directionDegrees": 72,
+        "spreadDegrees": 14,
+        "minimumSpeed": 35,
+        "maximumSpeed": 75,
+        "minimumSize": 2,
+        "maximumSize": 4
+      }
+    ]
+  },
+  {
+    "id": "crystal_dust",
+    "sceneryIds": [
+      "crystal_caverns"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "9ce4ff",
+          "c8b4ff"
+        ],
+        "particleCount": 100,
+        "lifetimeSeconds": 8,
+        "directionDegrees": -90,
+        "spreadDegrees": 180,
+        "minimumSpeed": 4,
+        "maximumSpeed": 12,
+        "minimumSize": 7,
+        "maximumSize": 13,
+        "isGlowing": true
+      }
+    ]
+  },
+  {
+    "id": "embers",
+    "sceneryIds": [
+      "ember_rift",
+      "cinder_village",
+      "ash_fields",
+      "lava_river",
+      "magma_forge",
+      "obsidian_caldera"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "ff8a3c",
+          "ffb450",
+          "ff5a24"
+        ],
+        "particleCount": 110,
+        "lifetimeSeconds": 6,
+        "directionDegrees": -80,
+        "spreadDegrees": 24,
+        "minimumSpeed": 22,
+        "maximumSpeed": 50,
+        "minimumSize": 7,
+        "maximumSize": 12,
+        "isGlowing": true
+      },
+      {
+        "colors": [
+          "8a807a88",
+          "6a625e88"
+        ],
+        "particleCount": 70,
+        "lifetimeSeconds": 9,
+        "directionDegrees": 80,
+        "spreadDegrees": 25,
+        "minimumSpeed": 12,
+        "maximumSpeed": 28,
+        "minimumSize": 2,
+        "maximumSize": 4
+      }
+    ]
+  },
+  {
+    "id": "void_motes",
+    "sceneryIds": [
+      "umbral_sanctuary",
+      "dawnless_grove",
+      "eclipse_necropolis",
+      "violet_abyss",
+      "sunless_cathedral",
+      "void_sanctum"
+    ],
+    "layers": [
+      {
+        "colors": [
+          "a060ff",
+          "c890ff",
+          "7c50e0"
+        ],
+        "particleCount": 120,
+        "lifetimeSeconds": 8,
+        "directionDegrees": -90,
+        "spreadDegrees": 35,
+        "minimumSpeed": 8,
+        "maximumSpeed": 22,
+        "minimumSize": 8,
+        "maximumSize": 15,
+        "isGlowing": true
+      }
+    ]
+  }
+]
