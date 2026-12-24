@@ -129,6 +129,7 @@ public partial class Game : Node2D, ILiveAccount
     {
         var character = _player.Character;
         _stash = new AccountStash(GameSession.Saves, _catalog, _autosave.SavePendingChanges);
+        _stash.Reload();
         _merchant = new Merchant(_catalog, lootGenerator, _wallet, character, _autosave.SavePendingChanges, _random);
         if (GameSession.Link is { } link)
         {
