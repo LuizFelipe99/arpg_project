@@ -41,6 +41,7 @@ O jogo abre na tela de login (`scenes/Login.tscn`).
 | Sem internet | Funciona | Não funciona |
 | Sala (P) | Só com quem está offline | Só com quem está online |
 | Sorteio de loot, craft, loja e trocas | No próprio jogo | No servidor |
+| Mercado dos jogadores | Não tem | Na Mercadora de qualquer cidade |
 
 - O personagem online começa do zero: nada do offline é enviado, porque o arquivo pode ter sido editado.
 - **Lembrar minha conta** guarda neste computador uma sessão que vale 30 dias, nunca a senha.
@@ -80,6 +81,8 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 | `DELETE /sessions/current` | Sai e invalida o token |
 | `GET /saves` | Personagens, baú, moedas e ouro da conta |
 | `POST /actions` | Envia as arrumações feitas no jogo e, se houver, uma ação (craft, compra, loot, troca). Vale tudo ou nada. Um pedido repetido devolve a mesma resposta sem cobrar de novo |
+| `GET /market` | Anúncios à venda, em páginas. Filtros: `text`, `slot`, `rarityId`, `order` e `page` |
+| `GET /market/own` | Anúncios da própria conta, com os vendidos que ainda não foram recebidos |
 
 - **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
 - **Segurança:** a senha é guardada só como hash Argon2id, e o banco guarda só o hash do token. São no máximo 10 tentativas por minuto por endereço (`Credentials:AttemptsPerMinute`).
@@ -87,6 +90,7 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 - **Ordem do jogo:** o servidor recusa dificuldade, mapa ou nível de Fenda fora de ordem e pontos acima do nível. O jogo volta ao login, e a conta continua no último save válido.
 - **O que ainda é na confiança:** o servidor sorteia o loot, mas acredita no jogo quando ele diz que matou o monstro. Isso só muda com o servidor de jogo (#216).
 - **Trocas:** os itens de quem confirma primeiro ficam guardados no servidor até o outro confirmar. Se a troca não acontecer, eles voltam, mesmo que o jogo tenha fechado.
+- **Mercado:** o item anunciado sai da mochila e fica só no servidor, em `market_listings`. Anunciar, comprar, retirar e receber são ações de `/actions`, cada uma em uma transação que trava o anúncio: se dois compram juntos, ou o dono retira na hora da compra, só o primeiro consegue. O banco também recusa dois anúncios abertos do mesmo item. O vendedor aparece pelo nome do personagem, nunca pelo da conta.
 - **Ritmo:** abates, itens ou ouro demais em um minuto só aparecem no registro (`docker compose logs api`). Os limites ficam em `data/save_limits.json`.
 - **Mudou item, bônus ou regra?** Atualize também o servidor, com `docker compose up -d --build`. Se ele ficar com as tabelas antigas, recusa os itens novos.
 - **Backup:** o contêiner `backup` copia o banco ao subir e a cada 6 horas em `server/backups`, um arquivo por dia, por 14 dias. A pasta fica no mesmo computador: guarde uma cópia em outro lugar. Para restaurar, troque a data:
@@ -450,7 +454,16 @@ Monstros derrubam ouro, coletado ao passar perto. Elites e chefes sempre derruba
 
 A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos da classe e do level do personagem, até Raro, além de poções acima das que a fonte repõe, até o limite que o personagem carrega; o botão mostra quantas ele tem e o limite. O estoque muda quando o personagem volta de um mapa. Um botão vende de uma vez os itens das raridades com `isSoldInBulk` em `data/rarities.json`, menos os comprados ou recuperados na mesma visita. Enquanto a janela está aberta, os últimos 64 itens vendidos podem ser recuperados pelo mesmo preço, e um item comprado pode ser devolvido pelo que custou.
 
-`data/economy.json` controla ouro e preços, `saleValue` e `stockWeight` em `data/rarities.json` definem valor e chance no estoque, e `price` em `data/potions.json` define o preço das poções. Ouro ainda não entra na troca entre jogadores.
+`data/economy.json` controla ouro e preços, `saleValue` e `stockWeight` em `data/rarities.json` definem valor e chance no estoque, e `price` em `data/potions.json` define o preço das poções. Ouro ainda não entra na troca direta entre jogadores, só no mercado.
+
+### Mercado dos jogadores
+
+Só no online. Na Mercadora, a aba **Mercado dos jogadores** tem duas partes:
+
+- **Comprar:** busca por nome, tipo, classe ou atributo, com filtro de tipo e raridade e ordem por novidade, preço ou nível. A compra pede um segundo clique em Confirmar, tira o ouro e põe o item na mochila.
+- **Vender:** com a janela aberta, clique em um item da mochila (sem cadeado), escolha o preço e anuncie. Dá para retirar o item enquanto ninguém comprou. Quando ele é vendido, o ouro espera em **Receber**, mesmo que você esteja fora do jogo.
+
+O anúncio dura 7 dias. Depois disso ele some da busca, mas o item continua guardado até o dono retirar. Não há taxa. Por enquanto só equipamentos entram: essências, gemas e outras moedas não. `data/market.json` guarda o prazo, o limite de anúncios por conta, o preço máximo e o tamanho da página.
 
 ### Bolsinho
 

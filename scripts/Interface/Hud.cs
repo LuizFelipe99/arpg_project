@@ -17,6 +17,7 @@ public partial class Hud : CanvasLayer
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
     private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
+    private static readonly string[] TradeTabTitles = ["Mercadora", "Mercado dos jogadores"];
 
     [Export] private PlayerFrame _playerFrame = null!;
     [Export] private Label _zoneLabel = null!;
@@ -46,6 +47,7 @@ public partial class Hud : CanvasLayer
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
     private GemPanel _gemPanel = null!;
+    private MarketPanel _marketPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private ContractTrackerView _contractTrackerView = null!;
     private CurrencyApplier _currencyApplier = null!;
@@ -79,6 +81,7 @@ public partial class Hud : CanvasLayer
                 player.Character, catalog, services.Stash, services.CurrencyStash, services.Wallet, searchQuery, services.Actions),
             _itemTooltip);
         _merchantPanel.Initialize(services.Merchant, services.Wallet, catalog, services.Actions, _itemTooltip);
+        CreateMarketWindow(player.Character, catalog, services);
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;
         services.Room.Notified += AnnounceRoomMessage;
@@ -86,7 +89,7 @@ public partial class Hud : CanvasLayer
             player.Character,
             catalog,
             services.Wallet,
-            [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _roomPanel],
+            [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _marketPanel, _roomPanel],
             searchQuery,
             _itemTooltip,
             _currencyApplier,
@@ -196,6 +199,7 @@ public partial class Hud : CanvasLayer
         _gemPanel.Visible = false;
         _stashPanel.Visible = false;
         _merchantPanel.Visible = false;
+        _marketPanel.Visible = false;
         _hunterPanel.Visible = false;
     }
 
@@ -268,7 +272,7 @@ public partial class Hud : CanvasLayer
     {
         return _windowsByAction.Values
             .Concat([
-                _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel,
+                _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _marketPanel, _augmentPanel,
                 _riftPanel, _riftLeavePrompt, _hunterPanel
             ])
             .Where(window => window.Visible)
@@ -306,6 +310,25 @@ public partial class Hud : CanvasLayer
     public void InitializeRiftBossRules(Func<RiftBossDefinition, RiftFightMode, string?> findBossBlockReason)
     {
         _riftPanel.SetBossRules(findBossBlockReason);
+    }
+
+    private void CreateMarketWindow(Character character, GameCatalog catalog, HudServices services)
+    {
+        var marketServices = services.Market is { } market
+            ? new MarketServices(character, catalog, services.Wallet, services.Actions, market)
+            : null;
+        _merchantPanel.AttachTabs(CreateTradeTabs(0));
+        _marketPanel = CreateStyledPanel<MarketPanel>();
+        _marketPanel.Initialize(marketServices, _itemTooltip, CreateTradeTabs(1));
+        MoveChild(_marketPanel, _merchantPanel.GetIndex() + 1);
+    }
+
+    private PanelTabs CreateTradeTabs(int activeIndex)
+    {
+        var tabs = new PanelTabs();
+        tabs.Initialize(TradeTabTitles, activeIndex);
+        tabs.TabSelected += tabIndex => OpenCounter(tabIndex == 0 ? _merchantPanel : _marketPanel);
+        return tabs;
     }
 
     private void CreateRiftWindows(Character character, GameCatalog catalog, HudServices services)
@@ -446,7 +469,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
+            _merchantPanel, _marketPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows)

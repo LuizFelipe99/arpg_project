@@ -40,6 +40,16 @@ public sealed class AccountApi(HttpClient client)
         return SendAsync<ActionReply>(HttpMethod.Post, "actions", request);
     }
 
+    public Task<ApiResult<MarketPageDocument>> SearchMarketAsync(string query)
+    {
+        return SendAsync<MarketPageDocument>(HttpMethod.Get, $"market?{query}");
+    }
+
+    public Task<ApiResult<OwnMarketDocument>> ListOwnMarketAsync()
+    {
+        return SendAsync<OwnMarketDocument>(HttpMethod.Get, "market/own");
+    }
+
     public async Task SignOutAsync()
     {
         try

@@ -238,7 +238,8 @@ public partial class Game : Node2D, ILiveAccount
             _autosave.SavePendingChanges,
             _contracts,
             new HunterShop(_catalog, _player.Character, _wallet, lootGenerator),
-            _actions);
+            _actions,
+            GameSession.Link?.OpenMarket(_catalog));
     }
 
     private AccountCurrencyStash CreateCurrencyStash()

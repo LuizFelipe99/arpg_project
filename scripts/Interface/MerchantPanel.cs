@@ -58,6 +58,13 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         VisibilityChanged += HandleVisibility;
     }
 
+    public void AttachTabs(PanelTabs tabs)
+    {
+        var content = _statusLabel.GetParent();
+        content.AddChild(tabs);
+        content.MoveChild(tabs, 1);
+    }
+
     public bool Reserves(ItemInstance item) => false;
 
     public bool RefusesLockedItems => !_gemRemovalToggle.ButtonPressed;

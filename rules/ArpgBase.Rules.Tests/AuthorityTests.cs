@@ -22,6 +22,7 @@ public sealed class AuthorityTests
     private readonly SaveGate _gate = new(Catalog, Limits);
     private readonly AccountAuthority _authority = new(Catalog, Limits);
     private readonly MemoryItemExchange _exchange = new();
+    private readonly MemoryMarketBoard _market = new();
     private readonly LootGenerator _lootGenerator = new(Catalog, new Random(7));
 
     [Fact]
@@ -282,7 +283,7 @@ public sealed class AuthorityTests
 
     private Task<ActionResult> RunAsync(AccountState state, GameAction action)
     {
-        return _authority.RunAsync(state, state.Characters.Keys.FirstOrDefault(), Transfer(action), _exchange, Now);
+        return _authority.RunAsync(state, state.Characters.Keys.FirstOrDefault(), Transfer(action), _exchange, _market, Now);
     }
 
     private async Task<AccountState> CreateAccountAsync()

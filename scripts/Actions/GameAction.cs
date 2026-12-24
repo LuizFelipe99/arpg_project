@@ -25,6 +25,10 @@ namespace ArpgBase.Actions;
 [JsonDerivedType(typeof(OfferTrade), "offerTrade")]
 [JsonDerivedType(typeof(CheckTrade), "checkTrade")]
 [JsonDerivedType(typeof(CancelTrade), "cancelTrade")]
+[JsonDerivedType(typeof(ListOnMarket), "listOnMarket")]
+[JsonDerivedType(typeof(BuyFromMarket), "buyFromMarket")]
+[JsonDerivedType(typeof(WithdrawFromMarket), "withdrawFromMarket")]
+[JsonDerivedType(typeof(CollectMarketSales), "collectMarketSales")]
 public abstract record GameAction;
 
 public sealed record UseCurrency(Guid ItemId, string CurrencyId, StatType? ChosenStat = null) : GameAction;
