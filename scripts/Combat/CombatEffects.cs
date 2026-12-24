@@ -1,8 +1,9 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Core;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Combat;
-
 
 public partial class CombatEffects : Node2D
 {
@@ -15,26 +16,34 @@ public partial class CombatEffects : Node2D
     private const int MaximumFloatingTexts = 80;
     private const int TextOutlineSize = 6;
     private const float ExplosionSeconds = 0.32f;
-    private const float ConeSeconds = 0.35f;
-    private const int ConeSegments = 14;
+    private const float SlashSeconds = 0.35f;
     private const float SlashThickness = 0.42f;
     private const int SlashSegments = 22;
-    private const float BoltSeconds = 0.16f;
+    private const float BoltSeconds = 0.26f;
+    private const float ReducedBoltOpacity = 0.6f;
     private const float BoltSegmentLength = 26f;
     private const float BoltJitter = 11f;
     private const int MaximumImpacts = 30;
     private const float ImpactOpacity = 0.95f;
     private const float ReducedImpactOpacity = 0.5f;
+    private const int MaximumSpellEffects = 24;
+    private const int MaximumWaves = 3;
+    private const float WaveMergeSeconds = 0.3f;
+    private const float WaveMergeRatio = 0.6f;
+    private const float ReducedWaveOpacity = 0.65f;
+    private const float LinkSeconds = 0.34f;
 
     private readonly List<Particle> _particles = [];
     private readonly List<FloatingText> _floatingTexts = [];
     private readonly List<Explosion> _explosions = [];
-    private readonly List<Cone> _cones = [];
+    private readonly List<Slash> _slashes = [];
     private readonly List<Bolt> _bolts = [];
+    private readonly List<SpellEffect> _spellEffects = [];
+    private readonly List<SpellEffect> _waves = [];
     private readonly RandomNumberGenerator _random = new();
     private readonly FlashLimiter _flashLimiter = new();
 
-    private int ActiveFlashCount => _explosions.Count + _cones.Count;
+    private int ActiveFlashCount => _explosions.Count + _slashes.Count;
 
     public void EmitBurst(Vector2 position, Color color, int particleCount, float speed)
     {
@@ -97,28 +106,6 @@ public partial class CombatEffects : Node2D
         return true;
     }
 
-    public void ShowCone(ConeShape shape, ElementPalette palette)
-    {
-        if (GameSettings.ReducesFlashes)
-        {
-            return;
-        }
-
-        var intensity = _flashLimiter.Admit(shape.Origin, shape.Range, ActiveFlashCount);
-        if (intensity <= 0f)
-        {
-            return;
-        }
-
-        _cones.Add(new Cone(shape, palette, ConeSeconds, Intensity: intensity));
-        var particleCount = Mathf.CeilToInt(10 * intensity);
-        for (var burstIndex = 1; burstIndex <= 3; burstIndex++)
-        {
-            var burstPosition = shape.Origin + shape.Direction * shape.Range * burstIndex / 3.5f;
-            EmitBurst(burstPosition, palette.Main, particleCount, 300f);
-        }
-    }
-
     public void ShowSlash(ConeShape shape, ElementPalette palette)
     {
         var intensity = _flashLimiter.Admit(shape.Origin, shape.Range, ActiveFlashCount);
@@ -127,7 +114,7 @@ public partial class CombatEffects : Node2D
             return;
         }
 
-        _cones.Add(new Cone(shape, palette, ConeSeconds, true, intensity));
+        _slashes.Add(new Slash(shape, palette, SlashSeconds, intensity));
     }
 
     public void ShowBolt(Vector2 origin, Vector2 destination, ElementPalette palette)
@@ -147,19 +134,64 @@ public partial class CombatEffects : Node2D
         _bolts.Add(new Bolt(points, palette, BoltSeconds));
     }
 
+    public void ShowLink(Vector2 origin, Vector2 destination, ElementPalette palette, SkillVisual visual, Element element)
+    {
+        if (SpellPainters.ForLink(visual, element) is not { } painter)
+        {
+            ShowBolt(origin, destination, palette);
+            return;
+        }
+
+        ShowSpell(new SpellEffectSpec(
+            painter, origin, origin.DistanceTo(destination), palette, LinkSeconds, origin.AngleToPoint(destination)));
+    }
+
+    public void ShowWave(SpellEffectSpec spec)
+    {
+        _waves.RemoveAll(wave => !IsInstanceValid(wave));
+        if (_waves.Count >= MaximumWaves || _waves.Any(wave => IsMergedWith(wave, spec)))
+        {
+            return;
+        }
+
+        if (ShowSpell(spec) is not { } effect)
+        {
+            return;
+        }
+
+        effect.Modulate = new Color(1f, 1f, 1f, GameSettings.ReducesFlashes ? ReducedWaveOpacity : 1f);
+        _waves.Add(effect);
+    }
+
+    public SpellEffect? ShowSpell(SpellEffectSpec spec)
+    {
+        _spellEffects.RemoveAll(effect => !IsInstanceValid(effect));
+        if (_spellEffects.Count >= MaximumSpellEffects)
+        {
+            return null;
+        }
+
+        var spellEffect = new SpellEffect();
+        spellEffect.Initialize(spec);
+        AddChild(spellEffect);
+        _spellEffects.Add(spellEffect);
+        return spellEffect;
+    }
+
     public void Clear()
     {
-        _cones.Clear();
+        _slashes.Clear();
         _bolts.Clear();
         _particles.Clear();
         _floatingTexts.Clear();
         _explosions.Clear();
+        ClearSpellEffects();
         QueueRedraw();
     }
 
     public override void _Process(double delta)
     {
-        if (_particles.Count + _floatingTexts.Count + _explosions.Count + _cones.Count + _bolts.Count == 0)
+        if (_particles.Count + _floatingTexts.Count + _explosions.Count + _slashes.Count + _bolts.Count == 0)
         {
             return;
         }
@@ -168,7 +200,7 @@ public partial class CombatEffects : Node2D
         AdvanceParticles(elapsedSeconds);
         AdvanceFloatingTexts(elapsedSeconds);
         AdvanceExplosions(elapsedSeconds);
-        AdvanceCones(elapsedSeconds);
+        AdvanceSlashes(elapsedSeconds);
         AdvanceBolts(elapsedSeconds);
         QueueRedraw();
     }
@@ -176,10 +208,27 @@ public partial class CombatEffects : Node2D
     public override void _Draw()
     {
         DrawExplosions();
-        DrawCones();
+        DrawSlashes();
         DrawBolts();
         DrawParticles();
         DrawFloatingTexts();
+    }
+
+    private static bool IsMergedWith(SpellEffect wave, SpellEffectSpec spec)
+    {
+        return wave.ElapsedSeconds < WaveMergeSeconds
+            && wave.Center.DistanceTo(spec.Position) < Mathf.Max(wave.Radius, spec.Radius) * WaveMergeRatio;
+    }
+
+    private void ClearSpellEffects()
+    {
+        foreach (var effect in _spellEffects.Where(effect => IsInstanceValid(effect)))
+        {
+            effect.QueueFree();
+        }
+
+        _spellEffects.Clear();
+        _waves.Clear();
     }
 
     private void DrawExplosions()
@@ -202,37 +251,15 @@ public partial class CombatEffects : Node2D
         }
     }
 
-    private void DrawCones()
+    private void DrawSlashes()
     {
-        foreach (var slash in _cones)
+        foreach (var slash in _slashes)
         {
-            if (slash.IsSlash)
-            {
-                DrawSlash(slash, slash.RemainingSeconds / ConeSeconds);
-            }
-        }
-
-        foreach (var cone in _cones)
-        {
-            if (cone.IsSlash)
-            {
-                continue;
-            }
-
-            var remainingRatio = cone.RemainingSeconds / ConeSeconds;
-            var fade = remainingRatio * cone.Intensity;
-            var range = cone.Shape.Range * (1f - remainingRatio * remainingRatio * 0.7f);
-            DrawColoredPolygon(CreateConeOutline(cone.Shape, range, 1f), new Color(cone.Palette.Edge, 0.7f * fade));
-            DrawColoredPolygon(
-                CreateConeOutline(cone.Shape, range * 0.75f, 0.6f),
-                new Color(cone.Palette.Main, 0.75f * fade));
-            DrawColoredPolygon(
-                CreateConeOutline(cone.Shape, range * 0.45f, 0.35f),
-                new Color(cone.Palette.Core, 0.7f * fade));
+            DrawSlash(slash, slash.RemainingSeconds / SlashSeconds);
         }
     }
 
-    private void DrawSlash(Cone slash, float remainingRatio)
+    private void DrawSlash(Slash slash, float remainingRatio)
     {
         var sweepRatio = Mathf.Min(1f, (1f - remainingRatio) * 2.2f);
         var palette = slash.Palette;
@@ -265,25 +292,12 @@ public partial class CombatEffects : Node2D
         return (shape.Origin + direction * shape.Range, shape.Origin + direction * (shape.Range - thickness));
     }
 
-    private static Vector2[] CreateConeOutline(ConeShape shape, float range, float widthRatio)
-    {
-        var outline = new Vector2[ConeSegments + 2];
-        outline[0] = shape.Origin;
-        for (var segmentIndex = 0; segmentIndex <= ConeSegments; segmentIndex++)
-        {
-            var angle = shape.HalfAngle * widthRatio * (2f * segmentIndex / ConeSegments - 1f);
-            var flicker = segmentIndex % 2 == 0 ? 1f : 0.88f;
-            outline[segmentIndex + 1] = shape.Origin + shape.Direction.Rotated(angle) * range * flicker;
-        }
-
-        return outline;
-    }
-
     private void DrawBolts()
     {
+        var strength = GameSettings.ReducesFlashes ? ReducedBoltOpacity : 1f;
         foreach (var bolt in _bolts)
         {
-            var opacity = bolt.RemainingSeconds / BoltSeconds;
+            var opacity = bolt.RemainingSeconds / BoltSeconds * strength;
             DrawPolyline(bolt.Points, new Color(bolt.Palette.Main, opacity * 0.5f), 9f);
             DrawPolyline(bolt.Points, new Color(bolt.Palette.Core, opacity), 3f);
         }
@@ -359,15 +373,15 @@ public partial class CombatEffects : Node2D
         _explosions.RemoveAll(explosion => explosion.RemainingSeconds <= 0f);
     }
 
-    private void AdvanceCones(float elapsedSeconds)
+    private void AdvanceSlashes(float elapsedSeconds)
     {
-        for (var coneIndex = 0; coneIndex < _cones.Count; coneIndex++)
+        for (var slashIndex = 0; slashIndex < _slashes.Count; slashIndex++)
         {
-            var cone = _cones[coneIndex];
-            _cones[coneIndex] = cone with { RemainingSeconds = cone.RemainingSeconds - elapsedSeconds };
+            var slash = _slashes[slashIndex];
+            _slashes[slashIndex] = slash with { RemainingSeconds = slash.RemainingSeconds - elapsedSeconds };
         }
 
-        _cones.RemoveAll(cone => cone.RemainingSeconds <= 0f);
+        _slashes.RemoveAll(slash => slash.RemainingSeconds <= 0f);
     }
 
     private void AdvanceBolts(float elapsedSeconds)
@@ -381,12 +395,11 @@ public partial class CombatEffects : Node2D
         _bolts.RemoveAll(bolt => bolt.RemainingSeconds <= 0f);
     }
 
-    private readonly record struct Cone(
+    private readonly record struct Slash(
         ConeShape Shape,
         ElementPalette Palette,
         float RemainingSeconds,
-        bool IsSlash = false,
-        float Intensity = 1f);
+        float Intensity);
 
     private readonly record struct Bolt(
         Vector2[] Points,

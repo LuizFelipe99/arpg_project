@@ -22,7 +22,9 @@ public sealed record SkinDefinition(
     string? SkillFolder,
     IReadOnlyDictionary<Element, ElementColors> ElementColors,
     string ClassId,
-    bool HasBackView = false)
+    bool HasBackView = false,
+    string? SpinTexturePath = null,
+    int SpinFrameCount = 0)
 {
     public bool IsAnimated => WalkFrameCount > 1;
 

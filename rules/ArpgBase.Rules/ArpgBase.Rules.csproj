@@ -45,6 +45,7 @@
     <Compile Include="$(Scripts)Players/CurrencyPouch.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/ExperienceRules.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/ExperienceScaling.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/Motions/Hero*.cs" LinkBase="Players/Motions" />
     <Compile Include="$(Scripts)Players/PlayerLook.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBelt.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBeltSave.cs" LinkBase="Players" />

@@ -24,7 +24,9 @@
       }
     },
     "classId": "arcanist",
-    "hasBackView": true
+    "hasBackView": true,
+    "spinTexturePath": "res://assets/skins/archmage/spin.png",
+    "spinFrameCount": 16
   },
   {
     "id": "classic",
@@ -65,7 +67,9 @@
     "skillFolder": null,
     "elementColors": {},
     "classId": "viking",
-    "hasBackView": true
+    "hasBackView": true,
+    "spinTexturePath": "res://assets/skins/viking_raider/spin.png",
+    "spinFrameCount": 16
   },
   {
     "id": "viking_frost",
@@ -92,7 +96,9 @@
       }
     },
     "classId": "viking",
-    "hasBackView": true
+    "hasBackView": true,
+    "spinTexturePath": "res://assets/skins/viking_frost/spin.png",
+    "spinFrameCount": 16
   },
   {
     "id": "duelist_blade",
@@ -119,7 +125,9 @@
       }
     },
     "classId": "duelist",
-    "hasBackView": true
+    "hasBackView": true,
+    "spinTexturePath": "res://assets/skins/duelist_blade/spin.png",
+    "spinFrameCount": 16
   },
   {
     "id": "duelist_shadow",
@@ -146,7 +154,9 @@
       }
     },
     "classId": "duelist",
-    "hasBackView": true
+    "hasBackView": true,
+    "spinTexturePath": "res://assets/skins/duelist_shadow/spin.png",
+    "spinFrameCount": 16
   },
   {
     "id": "ranger",
@@ -173,6 +183,8 @@
       }
     },
     "classId": "volley",
-    "hasBackView": true
+    "hasBackView": true,
+    "spinTexturePath": "res://assets/skins/ranger/spin.png",
+    "spinFrameCount": 16
   }
 ]

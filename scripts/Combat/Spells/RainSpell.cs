@@ -20,7 +20,7 @@ public sealed class RainSpell(SpellToolkit toolkit, SecondaryStrikes secondarySt
                 profile.Radius,
                 SpellToolkit.GetPalette(cast),
                 profile.Skill.Visual,
-                profile.Skill.Element != Element.Physical),
+                profile.Skill.Element),
             () => ChooseTarget(FindCenter(cast, aimPosition), profile.Radius * SpreadRatio),
             position => Land(position, cast));
         toolkit.AddArea(rain);

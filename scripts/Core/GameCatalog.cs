@@ -8,6 +8,7 @@ using ArpgBase.Rifts;
 using ArpgBase.Online;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
+using ArpgBase.Players.Motions;
 using ArpgBase.Skills;
 using ArpgBase.World;
 
@@ -77,6 +78,7 @@ public sealed class GameCatalog
         LoadTable<Rifts.RiftBossDefinition>("rift_bosses").OrderBy(boss => boss.UnlockRiftLevel).ToList();
     public ParagonRules Paragon { get; } = Load<ParagonRules>("paragon");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
+    public HeroMotionRules HeroMotions { get; } = Load<HeroMotionRules>("hero_motions");
     public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<ItemDefinition> BuildItems { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");

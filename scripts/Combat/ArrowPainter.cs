@@ -13,11 +13,6 @@ public static class ArrowPainter
     private static readonly Color Steel = new(0.78f, 0.8f, 0.84f);
     private static readonly Color Feather = new(0.92f, 0.89f, 0.81f);
 
-    public static void Paint(CanvasItem canvas, ProjectileSpec spec)
-    {
-        Paint(canvas, spec.VisualScale, spec.Palette, spec.IsInfused);
-    }
-
     public static void Paint(CanvasItem canvas, float scale, ElementPalette palette, bool isInfused)
     {
         var tail = -Length * 0.6f * scale;
