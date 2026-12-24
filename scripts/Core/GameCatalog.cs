@@ -8,6 +8,7 @@ using ArpgBase.Rifts;
 using ArpgBase.Online;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
+using ArpgBase.Players.Motions;
 using ArpgBase.Skills;
 using ArpgBase.World;
 
@@ -96,6 +97,7 @@ public sealed class GameCatalog
     public IReadOnlyList<AugmentDefinition> Augments { get; } = LoadTable<AugmentDefinition>("augments");
     public IReadOnlyList<AugmentTier> AugmentTiers { get; } = LoadTable<AugmentTier>("augment_tiers");
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
+    public HeroMotionRules HeroMotions { get; } = Load<HeroMotionRules>("hero_motions");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
     public IReadOnlyList<ClassFamily> ClassFamilies { get; } = LoadTable<ClassFamily>("class_families");

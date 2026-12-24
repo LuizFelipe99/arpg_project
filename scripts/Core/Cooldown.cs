@@ -6,6 +6,7 @@ public sealed class Cooldown
     private float _remainingSeconds;
 
     public bool IsReady => _remainingSeconds <= 0f;
+    public float RemainingSeconds => _remainingSeconds;
     public float RemainingRatio => _remainingSeconds / _duration;
 
     public void Start(float duration)

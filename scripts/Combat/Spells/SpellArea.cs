@@ -25,9 +25,13 @@ public partial class SpellArea : Node2D
     private const float AuraTurnSpeed = 0.8f;
     private const float MinimumFlameSize = 0.05f;
     private const float GoldenAngle = 2.39996f;
-    private const float WhirlTurnSpeed = 9f;
-    private const int WhirlGustCount = 3;
-    private const float WhirlGustSweep = 1.9f;
+    private const float WhirlTurnSpeed = 7.9f;
+    private const int GustSteps = 12;
+    private const float GustSweep = 2.3f;
+    private const float GustOpacity = 0.34f;
+    private const float GustHeadSharpness = 5f;
+    private const float OuterGustOffset = 0.5f;
+    private const float BladeFollowRatio = 0.5f;
     private const int WhirlAxeCount = 2;
     private const float WhirlAxeScale = 1.6f;
 
@@ -49,6 +53,8 @@ public partial class SpellArea : Node2D
     private Vector2 _followOffset;
     private Vector2? _destination;
     private Func<Vector2, Vector2?>? _findPrey;
+    private Func<float?>? _findWhirlAngle;
+    private float _whirlAngle;
     private int _pulsesDone;
     private float _activeSeconds;
     private float _elapsedSeconds;
@@ -72,6 +78,12 @@ public partial class SpellArea : Node2D
         Position = node.GlobalPosition + offset;
     }
 
+    public void TurnWith(Func<float?> findWhirlAngle)
+    {
+        _findWhirlAngle = findWhirlAngle;
+        _whirlAngle = findWhirlAngle() ?? 0f;
+    }
+
     public void Travel(Vector2 origin, Vector2 destination)
     {
         Position = origin;
@@ -93,6 +105,7 @@ public partial class SpellArea : Node2D
 
         var elapsedSeconds = (float)delta;
         _elapsedSeconds += elapsedSeconds;
+        Turn(elapsedSeconds);
         QueueRedraw();
         Move(elapsedSeconds);
         if (_destination is not null)
@@ -150,6 +163,17 @@ public partial class SpellArea : Node2D
         return _followedNode is not null && !IsInstanceValid(_followedNode);
     }
 
+    private void Turn(float elapsedSeconds)
+    {
+        if (_findWhirlAngle?.Invoke() is not { } whirlAngle)
+        {
+            _whirlAngle += (IsWhirlwind ? WhirlTurnSpeed : BladeTurnSpeed / BladeFollowRatio) * elapsedSeconds;
+            return;
+        }
+
+        _whirlAngle = whirlAngle;
+    }
+
     private void Move(float elapsedSeconds)
     {
         if (_followedNode is not null)
@@ -187,23 +211,47 @@ public partial class SpellArea : Node2D
 
     private void DrawWhirlwind(float opacity)
     {
-        var spin = _elapsedSeconds * WhirlTurnSpeed;
-        for (var gustIndex = 0; gustIndex < WhirlGustCount; gustIndex++)
-        {
-            var start = spin * 0.8f + Mathf.Tau * gustIndex / WhirlGustCount;
-            var radius = _spec.Radius * (0.5f + 0.17f * gustIndex);
-            DrawArc(Vector2.Zero, radius, start, start + WhirlGustSweep, 18, new Color(_spec.Palette.Core, 0.28f * opacity), 3f);
-            DrawArc(Vector2.Zero, radius, start + 0.3f, start + WhirlGustSweep * 0.7f, 14, new Color(_spec.Palette.Main, 0.22f * opacity), 6f);
-        }
-
         for (var axeIndex = 0; axeIndex < WhirlAxeCount; axeIndex++)
         {
-            var orbitAngle = spin + Mathf.Tau * axeIndex / WhirlAxeCount;
-            DrawSetTransform(Vector2.FromAngle(orbitAngle) * _spec.Radius * 0.55f, orbitAngle + Mathf.Pi / 2f, Vector2.One);
+            var orbitAngle = _whirlAngle + Mathf.Tau * (axeIndex + 0.5f) / WhirlAxeCount;
+            DrawGust(orbitAngle, 0.42f, 0.72f, _spec.Palette.Core, opacity);
+            DrawGust(orbitAngle - OuterGustOffset, 0.82f, 0.96f, _spec.Palette.Main, opacity * 0.7f);
+            DrawSetTransform(
+                Vector2.FromAngle(orbitAngle) * _spec.Radius * 0.55f, orbitAngle + Mathf.Pi / 2f, Vector2.One);
             WeaponPainter.PaintAxe(this, WhirlAxeScale);
+            DrawSetTransform(Vector2.Zero);
         }
+    }
 
-        DrawSetTransform(Vector2.Zero);
+    private void DrawGust(float headAngle, float innerRatio, float outerRatio, Color color, float opacity)
+    {
+        var middle = (innerRatio + outerRatio) / 2f * _spec.Radius;
+        var halfWidth = (outerRatio - innerRatio) / 2f * _spec.Radius;
+        for (var stepIndex = 0; stepIndex < GustSteps; stepIndex++)
+        {
+            var startFade = 1f - (float)stepIndex / GustSteps;
+            var endFade = 1f - (stepIndex + 1f) / GustSteps;
+            var startWidth = halfWidth * TaperGust(startFade);
+            var endWidth = halfWidth * TaperGust(endFade);
+            var start = Vector2.FromAngle(headAngle - GustSweep * (1f - startFade));
+            var end = Vector2.FromAngle(headAngle - GustSweep * (1f - endFade));
+            var startColor = new Color(color, GustOpacity * startFade * opacity);
+            var endColor = new Color(color, GustOpacity * endFade * opacity);
+            DrawPrimitive(
+                [
+                    start * (middle + startWidth),
+                    end * (middle + endWidth),
+                    end * (middle - endWidth),
+                    start * (middle - startWidth)
+                ],
+                [startColor, endColor, endColor, startColor],
+                []);
+        }
+    }
+
+    private static float TaperGust(float fade)
+    {
+        return fade * Mathf.Min(1f, (1f - fade) * GustHeadSharpness);
     }
 
     private void DrawOrb(float opacity)
@@ -221,7 +269,7 @@ public partial class SpellArea : Node2D
         var pieceCount = isOrbiting ? BladeCount : FlameCount;
         for (var pieceIndex = 0; pieceIndex < pieceCount; pieceIndex++)
         {
-            var orbitAngle = Mathf.Tau * pieceIndex / pieceCount + _elapsedSeconds * BladeTurnSpeed;
+            var orbitAngle = Mathf.Tau * pieceIndex / pieceCount + _whirlAngle * BladeFollowRatio;
             var position = isOrbiting
                 ? Vector2.FromAngle(orbitAngle) * _spec.Radius * 0.8f
                 : FindFlamePosition(pieceIndex);

@@ -178,7 +178,7 @@ public partial class TownPresence : Node
     private RemotePlayer CreateRemotePlayer(string memberName, PlayerLook look)
     {
         var remotePlayer = _remotePlayerScene.Instantiate<RemotePlayer>();
-        remotePlayer.Initialize(memberName, look);
+        remotePlayer.Initialize(memberName, look, _catalog.HeroMotions);
         _actors.AddChild(remotePlayer);
         return remotePlayer;
     }

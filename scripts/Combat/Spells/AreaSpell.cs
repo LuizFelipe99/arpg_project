@@ -47,6 +47,7 @@ public sealed class AreaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
         {
             case SkillKind.Aura:
                 area.Follow(cast.Caster, AuraOffset);
+                area.TurnWith(() => cast.Caster.WhirlAngle);
                 break;
             case SkillKind.Orb:
                 area.Travel(cast.Origin, SpellToolkit.ClampAim(cast));
