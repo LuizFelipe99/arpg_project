@@ -31,7 +31,8 @@ public static class SpellPainters
     private static readonly IEffectPainter SpinCut = new SpinCutPainter();
     private static readonly IEffectPainter LandingCuts = new CutsPainter(3);
     private static readonly IEffectPainter Dust = new DustPainter();
-    private static readonly IEffectPainter Blast = new BlastPainter();
+    private static readonly IEffectPainter Blast = new BlastPainter(false);
+    private static readonly IEffectPainter FieryBlast = new BlastPainter(true);
     private static readonly IEffectPainter Breath = new BreathPainter();
     private static readonly IEffectPainter Sweep = new SweepPainter();
     private static readonly IEffectPainter Stab = new StabPainter();
@@ -55,8 +56,6 @@ public static class SpellPainters
     private static readonly IEffectPainter SoulFlight = new FlightPainter(SoulMissile, 6f);
 
     public static IEffectPainter Dusty => Dust;
-
-    public static IEffectPainter Burst => Blast;
 
     public static IEffectPainter Summoning => Rot;
 
@@ -109,6 +108,8 @@ public static class SpellPainters
             _ => Breath
         };
     }
+
+    public static IEffectPainter ForBlast(Element element) => element == Element.Physical ? FieryBlast : Blast;
 
     public static IEffectPainter ForArrow(bool isInfused) => isInfused ? InfusedArrow : SteelArrow;
 

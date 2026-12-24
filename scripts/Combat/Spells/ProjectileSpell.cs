@@ -75,7 +75,7 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
     private void Explode(Vector2 position, Enemy? directEnemy, SkillCast cast)
     {
         toolkit.Effects.ShowWave(new SpellEffectSpec(
-            SpellPainters.Burst, position, cast.Profile.Radius, SpellToolkit.GetPalette(cast), BlastSeconds));
+            SpellPainters.ForBlast(cast.Profile.Skill.Element), position, cast.Profile.Radius, SpellToolkit.GetPalette(cast), BlastSeconds));
         var struckEnemies = toolkit.Explode(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
         impactEffects.AffectStruck(struckEnemies, cast);
         impactEffects.Erupt(position, cast);

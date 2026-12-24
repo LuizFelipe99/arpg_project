@@ -29,7 +29,7 @@ public partial class CombatEffects : Node2D
     private const int MaximumWaves = 3;
     private const float WaveMergeSeconds = 0.3f;
     private const float WaveMergeRatio = 0.6f;
-    private const float ReducedWaveOpacity = 0.75f;
+    private const float ReducedWaveOpacity = 0.65f;
     private const float LinkSeconds = 0.34f;
 
     private readonly List<Particle> _particles = [];

@@ -2,7 +2,7 @@ using Godot;
 
 namespace ArpgBase.Combat.Visuals;
 
-public sealed class BlastPainter : IEffectPainter
+public sealed class BlastPainter(bool isFiery) : IEffectPainter
 {
     private const int PuffCount = 14;
     private const int SparkCount = 12;
@@ -10,6 +10,11 @@ public sealed class BlastPainter : IEffectPainter
     private static readonly Color Smoke = new(0.16f, 0.13f, 0.13f);
 
     public void Paint(CanvasItem canvas, EffectMoment moment)
+    {
+        PaintBlast(canvas, isFiery ? moment with { Palette = ElementPalette.Ember } : moment);
+    }
+
+    private static void PaintBlast(CanvasItem canvas, EffectMoment moment)
     {
         var spread = EffectMoment.EaseOut(moment.Progress * 1.15f);
         SoftMeshes.DrawRing(canvas, Vector2.Zero, moment.Radius * spread, new Color(moment.Palette.Main, 0.4f));

@@ -12,14 +12,12 @@ public sealed class CrackPainter(bool isBurning) : IEffectPainter
 
     private static readonly Color Earth = new(0.09f, 0.06f, 0.05f, 0.85f);
     private static readonly Color Dust = new(0.72f, 0.64f, 0.52f);
-    private static readonly ElementPalette Ember = new(
-        new Color(0.78f, 0.22f, 0.05f), new Color(1f, 0.52f, 0.14f), new Color(1f, 0.88f, 0.5f));
 
     public void Paint(CanvasItem canvas, EffectMoment moment)
     {
         var reach = EffectMoment.EaseOut(moment.ElapsedSeconds / GrowSeconds);
-        var glow = isBurning ? Ember.Main : moment.Palette.Main;
-        SoftMeshes.DrawGlow(canvas, Vector2.Zero, moment.Radius * reach, new Color(isBurning ? Ember.Edge : Earth, 0.3f));
+        var glow = isBurning ? ElementPalette.Ember.Main : moment.Palette.Main;
+        SoftMeshes.DrawGlow(canvas, Vector2.Zero, moment.Radius * reach, new Color(isBurning ? ElementPalette.Ember.Edge : Earth, 0.3f));
         SoftMeshes.DrawRing(
             canvas, Vector2.Zero, moment.Radius * (isBurning ? 1f : reach), new Color(glow, isBurning ? 0.35f : 0.45f));
         for (var crackIndex = 0; crackIndex < CrackCount; crackIndex++)
@@ -38,7 +36,7 @@ public sealed class CrackPainter(bool isBurning) : IEffectPainter
         var angle = moment.Angle + Mathf.Tau * (crackIndex + 0.3f * EffectMoment.Vary(crackIndex)) / CrackCount;
         var length = moment.Radius * (0.72f + 0.26f * EffectMoment.Vary(crackIndex + 3)) * reach;
         var warmth = 0.7f + 0.3f * Mathf.Sin(moment.ElapsedSeconds * EmberSpeed + crackIndex);
-        var glow = isBurning ? new Color(Ember.Main, warmth) : new Color(moment.Palette.Main, 0.55f);
+        var glow = isBurning ? new Color(ElementPalette.Ember.Main, warmth) : new Color(moment.Palette.Main, 0.55f);
         var start = Vector2.Zero;
         for (var segmentIndex = 1; segmentIndex <= SegmentCount; segmentIndex++)
         {
@@ -60,7 +58,7 @@ public sealed class CrackPainter(bool isBurning) : IEffectPainter
         var life = moment.Cycle(index, 0.9f);
         var sway = Mathf.Sin(moment.ElapsedSeconds * 3f + index) * 0.14f;
         var size = Mathf.Sin(life * Mathf.Pi) * (0.55f + 0.45f * EffectMoment.Vary(index));
-        FlamePainter.PaintFlame(canvas, new Flame(position + Vector2.Up * life * 8f, sway, size), Ember);
+        FlamePainter.PaintFlame(canvas, new Flame(position + Vector2.Up * life * 8f, sway, size), ElementPalette.Ember);
     }
 
     private static void PaintDust(CanvasItem canvas, EffectMoment moment)

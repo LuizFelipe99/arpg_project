@@ -122,7 +122,7 @@ public sealed class AreaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
         var power = SpellToolkit.CreatePower(cast);
         var blastPower = power with { Multiplier = power.Multiplier * cast.Profile.FinalBlast, SkipsEffect = true };
         toolkit.Effects.ShowWave(new SpellEffectSpec(
-            SpellPainters.Burst, position, cast.Profile.Radius, SpellToolkit.GetPalette(cast), BlastSeconds));
+            SpellPainters.ForBlast(cast.Profile.Skill.Element), position, cast.Profile.Radius, SpellToolkit.GetPalette(cast), BlastSeconds));
         toolkit.Explode(position, cast.Profile.Radius, cast, blastPower);
     }
 }

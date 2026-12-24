@@ -16,7 +16,7 @@ public sealed class VoidOrbPainter : OrbPainter
         for (var swirlIndex = 0; swirlIndex < SwirlCount; swirlIndex++)
         {
             var angle = moment.ElapsedSeconds * 2.2f + Mathf.Tau * swirlIndex / SwirlCount;
-            SoftMeshes.DrawRibbon(canvas, CoreRadius * 2.1f, angle, new Color(moment.Palette.Main, 0.55f));
+            SoftMeshes.DrawRibbon(canvas, CoreRadius * 2.5f, angle, new Color(moment.Palette.Main, 0.8f));
         }
 
         for (var moteIndex = 0; moteIndex < MoteCount; moteIndex++)

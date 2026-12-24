@@ -6,7 +6,7 @@ namespace ArpgBase.Players.Motions;
 
 public partial class CastSigil : Node2D
 {
-    private const float Opacity = 0.7f;
+    private const float Opacity = 0.9f;
 
     private ElementPalette _palette;
     private float _strength;

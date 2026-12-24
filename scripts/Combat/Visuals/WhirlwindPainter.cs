@@ -15,9 +15,9 @@ public sealed class WhirlwindPainter : IEffectPainter
         for (var axeIndex = 0; axeIndex < AxeCount; axeIndex++)
         {
             var orbitAngle = moment.Angle + Mathf.Tau * (axeIndex + 0.5f) / AxeCount;
-            SoftMeshes.DrawRibbon(canvas, moment.Radius * 0.7f, orbitAngle, new Color(moment.Palette.Core, 0.42f));
-            SoftMeshes.DrawRibbon(canvas, moment.Radius * 0.98f, orbitAngle - 0.5f, new Color(moment.Palette.Main, 0.32f));
-            SoftMeshes.DrawRibbon(canvas, moment.Radius * 0.42f, orbitAngle - 0.9f, new Color(moment.Palette.Core, 0.2f));
+            SoftMeshes.DrawRibbon(canvas, moment.Radius * 0.7f, orbitAngle, new Color(moment.Palette.Core, 0.62f));
+            SoftMeshes.DrawRibbon(canvas, moment.Radius * 0.98f, orbitAngle - 0.5f, new Color(moment.Palette.Main, 0.5f));
+            SoftMeshes.DrawRibbon(canvas, moment.Radius * 0.42f, orbitAngle - 0.9f, new Color(moment.Palette.Core, 0.32f));
             moment.Place(canvas, Vector2.FromAngle(orbitAngle) * moment.Radius * AxeOrbit, orbitAngle + Mathf.Pi / 2f, 1f);
             WeaponPainter.PaintAxe(canvas, AxeScale);
             moment.Release(canvas);

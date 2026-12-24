@@ -114,7 +114,7 @@ public sealed class VenomMissilePainter : IEffectPainter
 public sealed class ShieldMissilePainter : IEffectPainter
 {
     private const float TurnsPerSecond = 1.8f;
-    private const float ReferenceRadius = 6f;
+    private const float ReferenceRadius = 9f;
 
     public void Paint(CanvasItem canvas, EffectMoment moment)
     {
