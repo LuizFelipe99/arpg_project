@@ -163,6 +163,23 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task ACharacterFromAnOlderPointRuleGetsThePointsBackAndKeepsSaving()
+    {
+        var state = await CreateAccountAsync();
+        var skillId = Catalog.FindTrees(Catalog.Classes[0])[0].Nodes.First(node => node.RequiredLevel == 1).Id;
+        var veteran = Hero(state) with { Level = 6, SkillRanks = new() { [skillId] = 7 } };
+        state = state.WithCharacter(veteran.Id, veteran);
+
+        Assert.NotNull(Review(state, veteran, null).Problem);
+        var reopened = new Character(veteran, Catalog).ToSave();
+
+        Assert.Equal(0, reopened.SkillRanks.Values.Sum());
+        Assert.Null(Review(state, reopened, null).Problem);
+        state = await RunAndMirrorAsync(state, new CollectLoot([new KillLoot(HuntPlace, "crawler", true, false)]));
+        Assert.Equal(0, Hero(state).SkillRanks.Values.Sum());
+    }
+
+    [Fact]
     public async Task ProgressFollowsTheOrderOfTheGame()
     {
         var state = await CreateAccountAsync();
