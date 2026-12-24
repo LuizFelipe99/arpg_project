@@ -78,6 +78,7 @@ public sealed class GameCatalog
         LoadTable<Rifts.RiftBossDefinition>("rift_bosses").OrderBy(boss => boss.UnlockRiftLevel).ToList();
     public ParagonRules Paragon { get; } = Load<ParagonRules>("paragon");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
+    public HeroMotionRules HeroMotions { get; } = Load<HeroMotionRules>("hero_motions");
     public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<ItemDefinition> BuildItems { get; }
     public IReadOnlyList<RarityDefinition> Rarities { get; } = LoadTable<RarityDefinition>("rarities");
@@ -97,7 +98,6 @@ public sealed class GameCatalog
     public IReadOnlyList<AugmentDefinition> Augments { get; } = LoadTable<AugmentDefinition>("augments");
     public IReadOnlyList<AugmentTier> AugmentTiers { get; } = LoadTable<AugmentTier>("augment_tiers");
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
-    public HeroMotionRules HeroMotions { get; } = Load<HeroMotionRules>("hero_motions");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
     public IReadOnlyList<ClassFamily> ClassFamilies { get; } = LoadTable<ClassFamily>("class_families");
