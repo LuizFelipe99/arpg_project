@@ -44,14 +44,14 @@ public sealed class BreathPainter : IEffectPainter
             return;
         }
 
-        var distance = moment.Radius * Mathf.Lerp(StartDistance, 0.92f, EffectMoment.EaseOut(life));
+        var distance = moment.Radius * Mathf.Lerp(StartDistance, 0.95f, Mathf.Lerp(life, EffectMoment.EaseOut(life), 0.35f));
         var sway = Mathf.Sin(moment.ElapsedSeconds * 9f + puffIndex) * 0.05f;
         var angle = moment.Angle + (EffectMoment.Vary(puffIndex) * 2f - 1f) * HalfAngle * 0.85f + sway;
         var size = moment.Radius * Mathf.Lerp(0.07f, 0.24f, life);
-        var fade = 1f - life * life;
+        var fade = 1f - life;
         var color = life < 0.35f
             ? moment.Palette.Core.Lerp(moment.Palette.Main, life / 0.35f)
             : moment.Palette.Main.Lerp(moment.Palette.Edge, (life - 0.35f) / 0.65f);
-        SoftMeshes.DrawGlow(canvas, Vector2.FromAngle(angle) * distance, size, new Color(color, 0.55f * fade));
+        SoftMeshes.DrawGlow(canvas, Vector2.FromAngle(angle) * distance, size, new Color(color, 0.7f * fade));
     }
 }

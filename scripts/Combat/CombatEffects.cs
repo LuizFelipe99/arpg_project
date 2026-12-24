@@ -20,6 +20,7 @@ public partial class CombatEffects : Node2D
     private const float SlashThickness = 0.42f;
     private const int SlashSegments = 22;
     private const float BoltSeconds = 0.26f;
+    private const float ReducedBoltOpacity = 0.6f;
     private const float BoltSegmentLength = 26f;
     private const float BoltJitter = 11f;
     private const int MaximumImpacts = 30;
@@ -293,9 +294,10 @@ public partial class CombatEffects : Node2D
 
     private void DrawBolts()
     {
+        var strength = GameSettings.ReducesFlashes ? ReducedBoltOpacity : 1f;
         foreach (var bolt in _bolts)
         {
-            var opacity = bolt.RemainingSeconds / BoltSeconds;
+            var opacity = bolt.RemainingSeconds / BoltSeconds * strength;
             DrawPolyline(bolt.Points, new Color(bolt.Palette.Main, opacity * 0.5f), 9f);
             DrawPolyline(bolt.Points, new Color(bolt.Palette.Core, opacity), 3f);
         }
