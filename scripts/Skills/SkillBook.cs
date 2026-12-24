@@ -5,7 +5,7 @@ namespace ArpgBase.Skills;
 
 public sealed class SkillBook
 {
-    public const int PointsPerLevel = 2;
+    public const int PointsPerLevel = 1;
     public const int MaximumRank = 20;
 
     private const int InitialRankLimit = 5;
