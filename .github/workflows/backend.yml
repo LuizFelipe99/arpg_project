@@ -24,15 +24,6 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - name: TEMP migration
-        working-directory: server/Arpg.Api
-        env:
-          ConnectionStrings__Database: Host=localhost
-        run: |
-          dotnet tool install --global dotnet-ef --version 10.0.16
-          dotnet restore
-          dotnet ef migrations add AddActions --output-dir Persistence/Migrations
-          for file in Persistence/Migrations/*.cs; do echo "@@FILE $file"; cat "$file"; echo; echo "@@END"; done
       - run: dotnet build server/Arpg.Server.slnx
       - run: dotnet test server/Arpg.Server.slnx --logger "console;verbosity=normal"
       - name: Conferir se falta migration
@@ -40,6 +31,7 @@ jobs:
         env:
           ConnectionStrings__Database: Host=localhost
         run: |
+          dotnet tool install --global dotnet-ef --version 10.0.16
           dotnet ef migrations has-pending-model-changes
 
   compose:
