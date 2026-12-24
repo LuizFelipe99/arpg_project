@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players.Motions;
 using ArpgBase.Skills;
@@ -15,6 +16,9 @@ public sealed class PlayerAppearance
     private const float RaisedWeaponLift = 10f;
     private const float LeapHeight = 46f;
     private const float BobSpeed = 14f;
+    private const float WalkSway = 4.5f;
+    private const float IdleSway = 2.5f;
+    private const float IdleSwaySpeed = 2.2f;
     private const float WalkingSpeedSquared = 400f;
     private const float VerticalDominance = 1.15f;
     private const float RunLeanPerSpeed = 0.018f;
@@ -30,9 +34,16 @@ public sealed class PlayerAppearance
 
     private static readonly Color PaleSteel = new(0.86f, 0.89f, 0.94f);
 
+    private static readonly CanvasItemMaterial UnshadedMaterial = new()
+    {
+        LightMode = CanvasItemMaterial.LightModeEnum.Unshaded
+    };
+
     private readonly Sprite2D _body;
     private readonly Sprite2D _weapon;
-    private readonly WeaponTrail _trail = new();
+    private readonly WeaponTrail _trail = new() { Material = UnshadedMaterial };
+    private readonly CastSigil _sigil = new() { ShowBehindParent = true, Material = UnshadedMaterial };
+    private readonly GameCatalog _catalog;
     private readonly HeroMotionRules _motionRules;
     private readonly HeroMotionPlayback _playback = new();
 
@@ -47,12 +58,14 @@ public sealed class PlayerAppearance
     private bool _isShowingSpin;
     private int _attackIndex;
 
-    public PlayerAppearance(Sprite2D body, Sprite2D weapon, PlayerLook look, HeroMotionRules motionRules)
+    public PlayerAppearance(Sprite2D body, Sprite2D weapon, PlayerLook look, GameCatalog catalog)
     {
         _body = body;
         _weapon = weapon;
-        _motionRules = motionRules;
-        body.GetParent().AddChild(_trail);
+        _catalog = catalog;
+        _motionRules = catalog.HeroMotions;
+        AddEffect(_sigil);
+        AddEffect(_trail);
         Wear(look);
     }
 
@@ -92,6 +105,7 @@ public sealed class PlayerAppearance
             return;
         }
 
+        ShowElement(profile.Skill.Element);
         if (motion.IsWhirl)
         {
             _playback.PlaySkill(motion, profile.Duration, aimAngle);
@@ -109,6 +123,7 @@ public sealed class PlayerAppearance
             return;
         }
 
+        ShowElement(skill.Element);
         _playback.PlaySkill(motion, seconds, aimAngle);
     }
 
@@ -137,7 +152,22 @@ public sealed class PlayerAppearance
         PlaceBody(stance);
         ShowBodyFrame(velocity, aimDirection, pose, side);
         _body.Modulate = new Color(tint * _skin.Brightness, tint.A);
+        _sigil.Advance(_playback.SigilStrength, elapsedSeconds);
         PlaceWeapon(stance, FindWeaponAngle(pose, side) + stance.Roll, pose);
+    }
+
+    private void AddEffect(CanvasItem effect)
+    {
+        new SpellVisuals(_catalog.SpellBrightness).Register(effect);
+        _body.GetParent().AddChild(effect);
+    }
+
+    private void ShowElement(Element element)
+    {
+        var colors = _skin.ElementColors.GetValueOrDefault(element) ?? _catalog.GetElement(element).Colors;
+        var palette = ElementPalette.Create(colors);
+        _sigil.Show(palette);
+        _trail.TintGlow(palette.Main);
     }
 
     private static float FitSeconds(HeroMotion motion, float maximumSeconds)
@@ -169,6 +199,7 @@ public sealed class PlayerAppearance
         _weapon.Position = hand + direction * (WeaponDistance + pose.WeaponReach);
         _weapon.Rotation = angle + WeaponArtAngle;
         _weapon.ShowBehindParent = direction.Y < 0f;
+        _trail.Glow(hand + direction * (WeaponDistance + pose.WeaponReach + WeaponTipDistance * 0.7f), _playback.GlowStrength);
         _trail.Record(
             hand,
             angle,
@@ -183,9 +214,16 @@ public sealed class PlayerAppearance
             return whirlAngle;
         }
 
-        var restAngle = _class.IsMelee ? MeleeRestAngle : 0f;
+        var restAngle = (_class.IsMelee ? MeleeRestAngle : 0f) + FindSway();
         var angle = _aimAngle + Mathf.DegToRad((restAngle + pose.WeaponAngle + pose.Turn) * side);
         return Mathf.LerpAngle(angle, Vector2.Up.Angle(), pose.WeaponRaise);
+    }
+
+    private float FindSway()
+    {
+        return _isWalking
+            ? Mathf.Sin(_animationSeconds * BobSpeed) * WalkSway
+            : Mathf.Sin(_animationSeconds * IdleSwaySpeed) * IdleSway;
     }
 
     private void ShowBodyFrame(Vector2 velocity, Vector2 aimDirection, HeroPose pose, float side)

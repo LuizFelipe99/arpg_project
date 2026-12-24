@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Enemies;
 using Godot;
 
@@ -6,21 +7,23 @@ namespace ArpgBase.Combat.Spells;
 public partial class HomingBolt : Node2D
 {
     private const float Speed = 620f;
-    private const float CoreRadius = 7f;
-    private const float TrailLength = 42f;
+    private const float CoreRadius = 6f;
 
     private Enemy? _target;
     private Vector2 _destination;
     private ElementPalette _palette;
+    private IEffectPainter _painter = null!;
+    private float _elapsedSeconds;
 
     public event Action<Vector2, Enemy?>? Arrived;
 
-    public void Initialize(Vector2 origin, Vector2 destination, Enemy? target, ElementPalette palette)
+    public void Initialize(Vector2 origin, Vector2 destination, Enemy? target, SkillCast cast)
     {
         Position = origin;
         _destination = destination;
         _target = target;
-        _palette = palette;
+        _palette = SpellToolkit.GetPalette(cast);
+        _painter = SpellPainters.ForMissile(cast.Profile.Skill.Visual, cast.Profile.Skill.Element);
         Rotation = origin.AngleToPoint(destination);
     }
 
@@ -39,15 +42,15 @@ public partial class HomingBolt : Node2D
         QueueFree();
     }
 
+    public override void _Process(double delta)
+    {
+        _elapsedSeconds += (float)delta;
+        QueueRedraw();
+    }
+
     public override void _Draw()
     {
-        var tailColor = new Color(_palette.Main, 0f);
-        DrawPolygon(
-            [new Vector2(0f, -CoreRadius), new Vector2(0f, CoreRadius), new Vector2(-TrailLength, 0f)],
-            [_palette.Main, _palette.Main, tailColor]);
-        DrawCircle(Vector2.Zero, CoreRadius * 1.5f, _palette.Edge);
-        DrawCircle(Vector2.Zero, CoreRadius, _palette.Main);
-        DrawCircle(Vector2.Zero, CoreRadius * 0.5f, _palette.Core);
+        _painter.Paint(this, new EffectMoment(CoreRadius, _palette, _elapsedSeconds));
     }
 
     private Enemy? FindLivingTarget()

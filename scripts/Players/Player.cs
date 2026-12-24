@@ -91,6 +91,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);
 
     public float? WhirlAngle => _appearance.WhirlAngle;
+    public bool IsLeaping => !_leapDuration.IsReady;
     public float SkillMotionSeconds => _appearance.SkillSeconds;
 
     private float LiftRatio => _isFlickering || _leapDuration.IsReady
@@ -107,7 +108,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var body = GetNode<Sprite2D>("Body");
         var weapon = GetNode<Sprite2D>("Staff");
         BodySprite = body;
-        _appearance = new PlayerAppearance(body, weapon, character.Look, catalog.HeroMotions);
+        _appearance = new PlayerAppearance(body, weapon, character.Look, catalog);
         SkillCast += cast => ShowSkill(cast.Profile, cast.Direction);
         AddOverheadBars();
         character.Changed += () => _appearance.Wear(character.Look);

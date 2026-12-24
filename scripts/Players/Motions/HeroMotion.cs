@@ -9,7 +9,9 @@ public sealed record HeroMotion(
     float LeapShare = 0f,
     float LeapHeight = 1f,
     float TurnsPerSecond = 0f,
-    bool HasTrail = false)
+    bool HasTrail = false,
+    bool HasSigil = false,
+    bool HasGlow = false)
 {
     public bool IsWhirl => TurnsPerSecond > 0f;
 

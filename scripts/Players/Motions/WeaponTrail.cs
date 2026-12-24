@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using Godot;
 
 namespace ArpgBase.Players.Motions;
@@ -9,13 +10,35 @@ public partial class WeaponTrail : Node2D
     private const float Opacity = 0.3f;
     private const float InnerRatio = 0.45f;
     private const float MinimumSweep = 0.02f;
+    private const float GlowRadius = 34f;
+    private const float GlowOpacity = 0.6f;
 
     private readonly List<Sample> _samples = [];
     private Color _color = Colors.White;
+    private Color _glowColor = Colors.White;
+    private Vector2 _tip;
+    private float _glowStrength;
 
     public void Tint(Color color)
     {
         _color = color;
+    }
+
+    public void TintGlow(Color color)
+    {
+        _glowColor = color;
+    }
+
+    public void Glow(Vector2 tip, float strength)
+    {
+        if (strength <= 0f && _glowStrength <= 0f)
+        {
+            return;
+        }
+
+        _tip = tip;
+        _glowStrength = strength;
+        QueueRedraw();
     }
 
     public void Record(Vector2 hand, float angle, float reach, bool isActive)
@@ -37,6 +60,12 @@ public partial class WeaponTrail : Node2D
 
     public override void _Draw()
     {
+        if (_glowStrength > 0f)
+        {
+            SoftMeshes.DrawGlow(
+                this, _tip, GlowRadius * (0.6f + 0.4f * _glowStrength), new Color(_glowColor, GlowOpacity * _glowStrength));
+        }
+
         for (var sampleIndex = 0; sampleIndex < _samples.Count - 1; sampleIndex++)
         {
             DrawSweep(sampleIndex);

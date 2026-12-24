@@ -21,7 +21,11 @@ public sealed class HeroMotionPlayback
     public float SkillSeconds { get; private set; }
     public float? WhirlAngle { get; private set; }
     public float LeapHeight => _motion is { IsLeap: true } leap ? leap.LeapHeight : 1f;
+    public float SigilStrength => _motion is { HasSigil: true } ? CastStrength : 0f;
+    public float GlowStrength => _motion is { HasGlow: true } ? CastStrength : 0f;
     public bool HasTrail => WhirlAngle is not null || _motion is { HasTrail: true };
+
+    private float CastStrength => _isSkill ? Mathf.Sin(Mathf.Clamp(Progress, 0f, 1f) * Mathf.Pi) : 0f;
 
     private float Progress => _seconds > 0f ? _elapsedSeconds / _seconds : 1f;
 

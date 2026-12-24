@@ -1,6 +1,6 @@
+using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Players;
-using ArpgBase.Players.Motions;
 using ArpgBase.Skills;
 using Godot;
 
@@ -21,10 +21,10 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
 
     public bool CanBeTargeted => _playback.HasStarted;
 
-    public void Initialize(string memberName, PlayerLook look, HeroMotionRules motionRules)
+    public void Initialize(string memberName, PlayerLook look, GameCatalog catalog)
     {
         _memberName = memberName;
-        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look, motionRules);
+        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look, catalog);
         Visible = false;
         Wear(look);
         AddHealthBar();

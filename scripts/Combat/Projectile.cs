@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Enemies;
 using Godot;
 
@@ -12,6 +13,8 @@ public partial class Projectile : Area2D
     private ProjectileSpec _spec;
     private float _remainingSeconds;
     private bool _isSpent;
+    private float _elapsedSeconds;
+    private IEffectPainter _painter = null!;
 
     public event Action<Vector2, Enemy?>? Impacted;
     public event Action<Vector2>? Expired;
@@ -20,6 +23,9 @@ public partial class Projectile : Area2D
     {
         _spec = spec;
         _remainingSeconds = spec.LifetimeSeconds;
+        _painter = spec.Look == ProjectileLook.Arrow
+            ? SpellPainters.ForArrow(spec.IsInfused)
+            : SpellPainters.ForMissile(spec.Visual, spec.Element);
         Position = spec.Origin;
         Rotation = spec.Direction.Angle();
         BodyEntered += _ => Impact(null);
@@ -55,24 +61,15 @@ public partial class Projectile : Area2D
         QueueFree();
     }
 
+    public override void _Process(double delta)
+    {
+        _elapsedSeconds += (float)delta;
+        QueueRedraw();
+    }
+
     public override void _Draw()
     {
-        if (_spec.Look == ProjectileLook.Arrow)
-        {
-            ArrowPainter.Paint(this, _spec);
-            return;
-        }
-
-        var coreRadius = CoreRadius * _spec.VisualScale;
-        var palette = _spec.Palette;
-        var trailColor = new Color(palette.Main, 0.7f);
-        DrawPolygon(
-            [new Vector2(0f, -coreRadius), new Vector2(0f, coreRadius), new Vector2(-coreRadius * 8f, 0f)],
-            [trailColor, trailColor, new Color(palette.Edge, 0f)]);
-        DrawCircle(Vector2.Zero, coreRadius * 2.6f, new Color(palette.Main, 0.2f));
-        DrawCircle(Vector2.Zero, coreRadius * 1.45f, palette.Edge);
-        DrawCircle(Vector2.Zero, coreRadius, palette.Main);
-        DrawCircle(Vector2.Zero, coreRadius * 0.55f, palette.Core);
+        _painter.Paint(this, new EffectMoment(CoreRadius * _spec.VisualScale, _spec.Palette, _elapsedSeconds));
     }
 
     private void HandleAreaEntered(Area2D area)

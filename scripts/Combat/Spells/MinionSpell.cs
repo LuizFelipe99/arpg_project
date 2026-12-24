@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Players;
 using Godot;
 
@@ -6,6 +7,8 @@ namespace ArpgBase.Combat.Spells;
 public sealed class MinionSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
     private const float FormationRadius = 60f;
+    private const float SummoningRadius = 48f;
+    private const float SummoningSeconds = 0.8f;
 
     private readonly Dictionary<Player, List<Minion>> _minionsByCaster = [];
 
@@ -19,7 +22,8 @@ public sealed class MinionSpell(SpellToolkit toolkit, ImpactEffects impactEffect
             var minion = new Minion();
             minion.Initialize(cast, toolkit, impactEffects, CreateSlot(index, cast.Profile.Count));
             toolkit.AddArea(minion);
-            toolkit.Effects.EmitBurst(minion.GlobalPosition, palette.Main, 8, 90f);
+            toolkit.Effects.ShowSpell(new SpellEffectSpec(
+                SpellPainters.Summoning, minion.GlobalPosition, SummoningRadius, palette, SummoningSeconds));
             minions.Add(minion);
         }
 

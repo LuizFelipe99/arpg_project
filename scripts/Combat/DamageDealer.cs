@@ -7,7 +7,7 @@ using Godot;
 
 namespace ArpgBase.Combat;
 
-public readonly record struct ChainPath(int TargetCount, int Width = 1);
+public readonly record struct ChainPath(int TargetCount, int Width = 1, SkillVisual Visual = SkillVisual.Default);
 
 public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEffects effects, Random random)
 {
@@ -57,7 +57,7 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
             {
                 struckEnemies.Add(nextEnemy);
                 pendingEnemies.Enqueue(nextEnemy);
-                effects.ShowBolt(origin, nextEnemy.Center, palette);
+                effects.ShowLink(origin, nextEnemy.Center, palette, path.Visual, power.Element);
                 Strike(nextEnemy, source, origin.DirectionTo(nextEnemy.Center), power);
             }
         }

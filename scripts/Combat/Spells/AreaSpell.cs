@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Skills;
 using Godot;
 
@@ -7,6 +8,7 @@ public sealed class AreaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
 {
     private const float HuntingRange = 460f;
     private const float SeekingRange = 420f;
+    private const float BlastSeconds = 0.7f;
 
     private static readonly Vector2 AuraOffset = new(0f, -14f);
     private static readonly Vector2 CompanionOffset = new(0f, -90f);
@@ -22,7 +24,7 @@ public sealed class AreaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
             profile.Skill.PulseInterval,
             SpellToolkit.GetPalette(cast),
             profile.Skill.ProjectileSpeed,
-            profile.Skill.Element == Element.Physical,
+            profile.Skill.Element,
             profile.IsSustained,
             profile.Skill.Visual));
         area.Pulsed += position => Pulse(position, cast);
@@ -119,6 +121,8 @@ public sealed class AreaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
 
         var power = SpellToolkit.CreatePower(cast);
         var blastPower = power with { Multiplier = power.Multiplier * cast.Profile.FinalBlast, SkipsEffect = true };
+        toolkit.Effects.ShowWave(new SpellEffectSpec(
+            SpellPainters.Burst, position, cast.Profile.Radius, SpellToolkit.GetPalette(cast), BlastSeconds));
         toolkit.Explode(position, cast.Profile.Radius, cast, blastPower);
     }
 }
