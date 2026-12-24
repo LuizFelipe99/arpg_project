@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
@@ -7,17 +8,23 @@ namespace ArpgBase.Online;
 
 public partial class TradeChannel : Node
 {
+    private const int MaximumPartnerChecks = 15;
+    private const double PartnerCheckSeconds = 1d;
+
     private GameRoom _room = null!;
     private Character _character = null!;
     private TradeOfferSerializer _offerSerializer = null!;
+    private IActionRunner _actions = null!;
     private Action _saveCharacter = null!;
 
     public TradeSession? Session { get; private set; }
 
     private int SenderId => Multiplayer.GetRemoteSenderId();
 
-    public void Initialize(GameRoom room, Character character, GameCatalog catalog, Action saveCharacter)
+    public void Initialize(
+        GameRoom room, Character character, GameCatalog catalog, IActionRunner actions, Action saveCharacter)
     {
+        _actions = actions;
         _room = room;
         _character = character;
         _offerSerializer = new TradeOfferSerializer(catalog);
@@ -175,6 +182,59 @@ public partial class TradeChannel : Node
         Finish(session, isSettled);
     }
 
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+    private void ReceiveServerSettlement(string tradeIdText, string agreement)
+    {
+        if (!GameSession.IsOnline
+            || FindSenderSession() is not { IsSettling: false } session
+            || !Guid.TryParse(tradeIdText, out var tradeId))
+        {
+            return;
+        }
+
+        session.ConfirmPartner(agreement);
+        if (!session.IsAgreed)
+        {
+            RpcId(SenderId, MethodName.ReceiveServerRefusal);
+            Finish(session, false);
+            return;
+        }
+
+        session.BeginSettlement();
+        SettleOnServer(session, tradeId);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+    private void ReceiveServerRefusal()
+    {
+        if (FindSenderSession() is { IsSettling: true } session)
+        {
+            session.HasPartnerRefused = true;
+        }
+    }
+
+    private async void SettleOnServer(TradeSession session, Guid tradeId)
+    {
+        var outcome = await _actions.RunAsync(new OfferTrade(
+            tradeId,
+            session.OwnOffer.Select(item => item.Id).ToList(),
+            session.PartnerOffer.Select(ItemFingerprint.Create).ToList()));
+        for (var check = 0; outcome.IsWaitingForPartner; check++)
+        {
+            await ToSignal(GetTree().CreateTimer(PartnerCheckSeconds), SceneTreeTimer.SignalName.Timeout);
+            var isGivingUp = session.HasPartnerRefused || check >= MaximumPartnerChecks;
+            outcome = await _actions.RunAsync(isGivingUp ? new CancelTrade(tradeId) : new CheckTrade(tradeId));
+        }
+
+        var isSettled = outcome.IsCompleted && outcome.FailureReason.Length == 0;
+        if (!outcome.IsCompleted && Session == session && _room.MemberNames.ContainsKey(session.PartnerId))
+        {
+            RpcId(session.PartnerId, MethodName.ReceiveServerRefusal);
+        }
+
+        Finish(session, isSettled);
+    }
+
     private TradeSession? FindSenderSession() => Session?.PartnerId == SenderId ? Session : null;
 
     private void WelcomePartner(TradeSession session)
@@ -202,6 +262,14 @@ public partial class TradeChannel : Node
         }
 
         session.BeginSettlement();
+        if (GameSession.IsOnline)
+        {
+            var tradeId = Guid.NewGuid();
+            RpcId(session.PartnerId, MethodName.ReceiveServerSettlement, tradeId.ToString(), session.DescribeOwnAgreement());
+            SettleOnServer(session, tradeId);
+            return;
+        }
+
         _character.TryExchange(session.OwnOffer, []);
         RpcId(session.PartnerId, MethodName.ReceiveSettlement, session.DescribeOwnAgreement());
     }
@@ -257,7 +325,7 @@ public partial class TradeChannel : Node
         }
 
         Session = null;
-        if (!session.IsSettling)
+        if (!session.IsSettling || GameSession.IsOnline)
         {
             return;
         }

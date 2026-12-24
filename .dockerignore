@@ -1,0 +1,9 @@
+*
+!data/*.json
+!rules/
+!scripts/**/*.cs
+!server/
+**/bin/
+**/obj/
+**/.env
+server/backups/

@@ -9,10 +9,8 @@ namespace ArpgBase.Enemies;
 public partial class Enemy : CharacterBody2D
 {
     private const float DamageGrowthPerLevel = 0.13f;
-    private const float ExperienceGrowthPerLevel = 0.15f;
     private const float EliteHealthMultiplier = 5f;
     private const float EliteDamageMultiplier = 1.6f;
-    private const float EliteExperienceMultiplier = 6f;
     private const float EliteScaleMultiplier = 1.45f;
     private const float EliteSpeedMultiplier = 1.25f;
     private const float EliteMaximumSpeed = 235f;
@@ -89,11 +87,6 @@ public partial class Enemy : CharacterBody2D
     public Vector2 Center => GlobalPosition + _bodyRestPosition;
 
     protected float AirHeight { get; set; }
-
-    public float ExperienceReward => Definition.Experience
-        * (1f + ExperienceGrowthPerLevel * (Level - 1))
-        * Difficulty.ExperienceMultiplier
-        * (IsElite ? EliteExperienceMultiplier : 1f);
 
     private Player? PeriodicSource => LastAttacker ?? _allyPeriodicSource;
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ARPG Base"
-run/main_scene="res://scenes/CharacterSelection.tscn"
+run/main_scene="res://scenes/Login.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 boot_splash/bg_color=Color(0.05, 0.045, 0.07, 1)
 boot_splash/show_image=false

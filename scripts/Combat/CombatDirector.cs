@@ -244,8 +244,6 @@ public partial class CombatDirector : Node2D
         var particleCount = enemy.IsElite ? 50 : 16;
         _effects.EmitBurst(enemy.Center, Color.FromHtml(enemy.Definition.BloodColor), particleCount, 300f);
         var character = hit.Source.Character;
-        character.GainExperience(
-            enemy.ExperienceReward * ExperienceScaling.CalculateRatio(character.Level, enemy.Level));
         _lootSpawner.DropFrom(enemy);
         ChargeEffectPotions(character, enemy);
         if (hit.IsFromAlly)

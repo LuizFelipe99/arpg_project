@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Contracts;
 using ArpgBase.Core;
 using ArpgBase.Items;
@@ -27,11 +28,13 @@ public partial class HunterPanel : PanelContainer
 
     private ContractTracker _tracker = null!;
     private HunterShop _shop = null!;
+    private IActionRunner _actions = null!;
     private AccountWallet _wallet = null!;
     private GameCatalog _catalog = null!;
 
-    public void Initialize(ContractTracker tracker, HunterShop shop, AccountWallet wallet, GameCatalog catalog)
+    public void Initialize(ContractTracker tracker, HunterShop shop, AccountWallet wallet, GameCatalog catalog, IActionRunner actions)
     {
+        _actions = actions;
         _tracker = tracker;
         _shop = shop;
         _wallet = wallet;
@@ -117,19 +120,30 @@ public partial class HunterPanel : PanelContainer
         };
     }
 
-    private void Buy(HunterOffer offer)
+    private async void Buy(HunterOffer offer)
     {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
         if (_shop.FindRejection(offer) is { } rejection)
         {
             ShowStatus(rejection, WarningColor);
             return;
         }
 
-        var choice = new HunterChoice(
+        var outcome = await _actions.RunAsync(new BuyHunterOffer(
+            offer.Id,
             (EquipmentSlot)_slotPicker.GetSelectedId(),
-            _bossPicker.GetItemMetadata(_bossPicker.Selected).AsString());
-        var item = _shop.Buy(offer, choice);
-        if (item is null)
+            _bossPicker.GetItemMetadata(_bossPicker.Selected).AsString()));
+        if (!outcome.IsCompleted)
+        {
+            ShowStatus(outcome.FailureReason, WarningColor);
+            return;
+        }
+
+        if (outcome.Item is not { } item)
         {
             ShowStatus($"Troca feita: {_shop.DescribeOffer(offer)}", DoneColor);
             return;

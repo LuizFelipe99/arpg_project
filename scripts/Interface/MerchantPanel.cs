@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
@@ -31,6 +32,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     };
 
     private Merchant _merchant = null!;
+    private IActionRunner _actions = null!;
     private AccountWallet _wallet = null!;
     private GameCatalog _catalog = null!;
     private ItemTooltip _tooltip = null!;
@@ -42,8 +44,9 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         ? "Clique: retirar as gemas do item (a gema e o item continuam inteiros)"
         : "Clique: vender";
 
-    public void Initialize(Merchant merchant, AccountWallet wallet, GameCatalog catalog, ItemTooltip tooltip)
+    public void Initialize(Merchant merchant, AccountWallet wallet, GameCatalog catalog, IActionRunner actions, ItemTooltip tooltip)
     {
+        _actions = actions;
         _merchant = merchant;
         _wallet = wallet;
         _catalog = catalog;
@@ -68,7 +71,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         }
 
         var price = _merchant.GetSalePrice(item);
-        ShowResult(_merchant.Sell([item]), $"Vendido por {price:N0} de ouro.");
+        Trade(new SellItems([item.Id]), $"Vendido por {price:N0} de ouro.");
     }
 
     private static Label CreateText(string text)
@@ -150,15 +153,21 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
             || _merchant.CountFragments(_fragmentBossIds[selectedIndex]) < requiredCount;
     }
 
-    private void ExchangeFragments()
+    private async void ExchangeFragments()
     {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
         var selectedIndex = _fragmentBossOption.Selected;
         if (selectedIndex < 0 || selectedIndex >= _fragmentBossIds.Count)
         {
             return;
         }
 
-        _statusLabel.Text = _merchant.ExchangeFragments(_fragmentBossIds[selectedIndex]) switch
+        var outcome = await _actions.RunAsync(new ExchangeFragments(_fragmentBossIds[selectedIndex]));
+        _statusLabel.Text = outcome.MerchantResult switch
         {
             MerchantResult.Completed => "Item único trocado. Confira a mochila.",
             MerchantResult.NoRoom => "Sua mochila está cheia.",
@@ -175,8 +184,13 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         return _gemRemovalToggle;
     }
 
-    private void RemoveGems(ItemInstance item)
+    private async void RemoveGems(ItemInstance item)
     {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
         var price = _merchant.GetGemRemovalPrice(item);
         if (price == 0)
         {
@@ -184,7 +198,8 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
             return;
         }
 
-        _statusLabel.Text = _merchant.RemoveGems(item) switch
+        var outcome = await _actions.RunAsync(new RemoveGems(item.Id));
+        _statusLabel.Text = outcome.MerchantResult switch
         {
             MerchantResult.Completed => $"Gemas retiradas por {price:N0} de ouro.",
             MerchantResult.NotEnoughGold => $"Falta ouro: custa {price:N0}.",
@@ -275,28 +290,28 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
 
     private void BuyEffectPotion(EffectPotionDefinition potion)
     {
-        ShowResult(
-            _merchant.BuyEffectPotion(potion),
+        Trade(
+            new BuyEffectPotion(potion.Id),
             $"{potion.Name} comprada por {potion.Price:N0} de ouro. Escolha o espaço dela no inventário (I).");
     }
 
     private void Buy(ItemInstance item)
     {
         var price = _merchant.GetPurchasePrice(item);
-        ShowResult(_merchant.Buy(item), $"Comprado por {price:N0} de ouro.");
+        Trade(new BuyItem(item.Id), $"Comprado por {price:N0} de ouro.");
     }
 
     private void BuyPotion(PotionDefinition potion)
     {
         var price = _merchant.GetPotionPrice(potion);
-        ShowResult(_merchant.BuyPotion(potion), $"{potion.Name} comprada por {price:N0} de ouro.");
+        Trade(new BuyPotion(potion.Type), $"{potion.Name} comprada por {price:N0} de ouro.");
     }
 
     private void SellInBulk()
     {
         var items = _merchant.FindBulkItems();
         var total = items.Sum(_merchant.GetSalePrice);
-        ShowResult(_merchant.Sell(items), $"{items.Count} itens vendidos por {total:N0} de ouro.");
+        Trade(new SellItems(items.Select(item => item.Id).ToList()), $"{items.Count} itens vendidos por {total:N0} de ouro.");
     }
 
     private void RefreshBulkSale()
@@ -308,14 +323,20 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         _bulkSaleButton.Disabled = items.Count == 0;
     }
 
-    private void ShowResult(MerchantResult result, string completedStatus)
+    private async void Trade(GameAction action, string completedStatus)
     {
-        _statusLabel.Text = result switch
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
+        var outcome = await _actions.RunAsync(action);
+        _statusLabel.Text = outcome.MerchantResult switch
         {
             MerchantResult.Completed => completedStatus,
             MerchantResult.NotEnoughGold => "Você não tem ouro suficiente.",
             MerchantResult.NoRoom => "Não cabe mais nada. Libere espaço primeiro.",
-            _ => "Não foi possível salvar. Nada mudou."
+            _ => "Não deu certo. Nada mudou."
         };
     }
 
@@ -330,10 +351,18 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         else
         {
             _gemRemovalToggle.ButtonPressed = false;
-            _merchant.EndVisit();
+            EndVisit();
         }
 
         ReservationsChanged?.Invoke();
+    }
+
+    private void EndVisit()
+    {
+        if (_merchant.SoldItems.Count > 0)
+        {
+            _actions.RunAsync(new EndMerchantVisit());
+        }
     }
 
     private string DescribePrice(ItemInstance item)

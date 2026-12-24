@@ -1,14 +1,11 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
-using Godot;
 
 namespace ArpgBase.Persistence;
 
-public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog catalog, Func<bool> saveCharacter)
+public sealed class AccountCurrencyStash(ISaveStore saves, GameCatalog catalog, Func<bool> saveCharacter)
 {
-    private readonly string _path = Path.Combine(accountDirectory, "stash_currencies.json");
-    private readonly string _backupPath = Path.Combine(accountDirectory, "stash_currencies.backup.json");
     private CurrencyStashSave _save = new();
 
     public event Action? Changed;
@@ -17,7 +14,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
 
     public void Reload(Character character)
     {
-        var storedSave = SafeJsonFile.Read<CurrencyStashSave>(_path, _backupPath) ?? new CurrencyStashSave();
+        var storedSave = saves.Read<CurrencyStashSave>(AccountDocument.StashCurrencies) ?? new CurrencyStashSave();
         _save = storedSave with
         {
             Counts = storedSave.Counts
@@ -110,7 +107,7 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
         foreach (var transfer in failedTransfers)
         {
             counts[transfer.EssenceId] = counts.GetValueOrDefault(transfer.EssenceId) + transfer.CharacterChange;
-            GD.PushWarning($"Transferência de {transfer.EssenceId} desfeita: o personagem não pôde recebê-la.");
+            GameLog.Warn($"Transferência de {transfer.EssenceId} desfeita: o personagem não pôde recebê-la.");
         }
 
         return counts;
@@ -121,22 +118,16 @@ public sealed class AccountCurrencyStash(string accountDirectory, GameCatalog ca
         var cleanSave = save with { Counts = save.Counts.Where(entry => entry.Value > 0).ToDictionary() };
         try
         {
-            SafeJsonFile.Write(_path, _backupPath, cleanSave);
+            saves.Write(AccountDocument.StashCurrencies, cleanSave);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            GD.PushError($"Não foi possível salvar as moedas do baú: {exception.Message}");
+            GameLog.ReportError($"Não foi possível salvar as moedas do baú: {exception.Message}");
             return false;
         }
 
         _save = cleanSave;
         Changed?.Invoke();
         return true;
-    }
-
-    private sealed record CurrencyStashSave
-    {
-        public Dictionary<string, int> Counts { get; init; } = [];
-        public List<CurrencyTransfer> PendingTransfers { get; init; } = [];
     }
 }

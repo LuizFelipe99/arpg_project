@@ -50,11 +50,6 @@ public sealed class RiftDirector(
         room.Rifts.DeathReported += PenalizeRemoteDeath;
     }
 
-    public float FindUniqueChanceBonus(ZoneDefinition zone)
-    {
-        return RiftZones.IsRift(zone) ? Rules.UniqueChanceBonus : 0f;
-    }
-
     public void PlaceEntrance(Zone town)
     {
         if (!player.Character.World.HasUnlockedRifts || town.Layout.RiftCell is not { } riftCell)
@@ -114,25 +109,8 @@ public sealed class RiftDirector(
 
         _run.Complete();
         RiftCompleted?.Invoke(_run.Plan.Level, _run.DeathCount);
-        DropCompletionReward(boss.GlobalPosition + CompletionRewardOffset);
-        return DescribeCompletion(_run) + DescribeTormentKey(GrantTormentKey(_run.Plan.Level));
-    }
-
-    private RiftBossDefinition? GrantTormentKey(int riftLevel)
-    {
-        var torment = catalog.Torment;
-        if (riftLevel < torment.MinimumRiftLevel || catalog.RiftBosses.Count == 0 || random.NextSingle() >= torment.KeyDropChance)
-        {
-            return null;
-        }
-
-        var boss = catalog.RiftBosses[random.Next(catalog.RiftBosses.Count)];
-        return player.Character.TormentKeys.TryAdd(TormentRules.FindKeyId(boss.Id), 1) ? boss : null;
-    }
-
-    private string DescribeTormentKey(RiftBossDefinition? boss)
-    {
-        return boss is null ? string.Empty : $"\nChave do Tormento: {catalog.GetEnemy(boss.EnemyId).Name.Split(',')[0]}";
+        lootSpawner.DropRiftCompletion(boss.GlobalPosition + CompletionRewardOffset, _run.WasCompletedInTime);
+        return DescribeCompletion(_run);
     }
 
     public bool HandleDeath()
@@ -363,21 +341,6 @@ public sealed class RiftDirector(
 
         _snapshotCountdown = SnapshotIntervalSeconds;
         room.Rifts.Broadcast(_run!.CreateSnapshot());
-    }
-
-    private void DropCompletionReward(Vector2 position)
-    {
-        var plan = _run!.Plan;
-        var reward = Rules.CompletionReward;
-        var itemCount = reward.ItemCount + (_run.WasCompletedInTime ? reward.BonusItemCountInTime : 0);
-        var treasure = new TreasureDrop(
-            plan.Difficulty.GetLevel(plan.Arena),
-            plan.Difficulty,
-            itemCount,
-            reward.Quality,
-            reward.GoldMultiplier,
-            reward.EssenceRolls);
-        lootSpawner.DropTreasure(position, treasure);
     }
 
     private string DescribeCompletion(RiftRun run)

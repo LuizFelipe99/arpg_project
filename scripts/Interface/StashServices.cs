@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
@@ -10,4 +11,5 @@ public sealed record StashServices(
     AccountStash Stash,
     AccountCurrencyStash CurrencyStash,
     AccountWallet Wallet,
-    ItemSearchQuery SearchQuery);
+    ItemSearchQuery SearchQuery,
+    IActionRunner Actions);

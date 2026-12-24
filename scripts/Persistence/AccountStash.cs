@@ -1,18 +1,13 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
-using Godot;
 
 namespace ArpgBase.Persistence;
 
-public sealed class AccountStash(string accountDirectory, GameCatalog catalog, Action saveCharacter)
+public sealed class AccountStash(ISaveStore saves, GameCatalog catalog, Action saveCharacter)
 {
     private const int MaximumNameLength = 24;
 
-    private readonly string _path = Path.Combine(accountDirectory, "stash_tabs.json");
-    private readonly string _backupPath = Path.Combine(accountDirectory, "stash_tabs.backup.json");
-    private readonly string _legacyPath = Path.Combine(accountDirectory, "stash.json");
-    private readonly string _legacyBackupPath = Path.Combine(accountDirectory, "stash.backup.json");
     private StashSave _save = new();
 
     public event Action? Changed;
@@ -24,7 +19,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
     public void Reload()
     {
-        var storedSave = SafeJsonFile.Read<StashSave>(_path, _backupPath) ?? ConvertLegacyStash();
+        var storedSave = saves.Read<StashSave>(AccountDocument.StashTabs) ?? ConvertLegacyStash();
         _save = new StashSave { Tabs = PrepareTabs(storedSave.Tabs) };
         Changed?.Invoke();
     }
@@ -195,14 +190,53 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
             return false;
         }
 
-        var tabs = _save.Tabs.Append(CreateTab(_save.Tabs.Count)).ToList();
-        if (TryReplaceSave(_save with { Tabs = tabs }))
+        if (AddTab())
         {
             return true;
         }
 
         wallet.TryExchange(price);
         return false;
+    }
+
+    public bool AddTab()
+    {
+        return TryReplaceSave(_save with { Tabs = _save.Tabs.Append(CreateTab(_save.Tabs.Count)).ToList() });
+    }
+
+    public void ReplaceItems(IReadOnlyCollection<ItemInstance> changedItems)
+    {
+        ChangeStoredItems(changedItems.ToDictionary(item => item.Id, ItemInstance? (item) => item));
+    }
+
+    public void RemoveItems(IReadOnlyCollection<Guid> itemIds)
+    {
+        ChangeStoredItems(itemIds.ToDictionary(itemId => itemId, ItemInstance? (_) => null));
+    }
+
+    private void ChangeStoredItems(Dictionary<Guid, ItemInstance?> replacements)
+    {
+        if (!_save.Tabs.Any(tab => tab.Items.Values.Any(item => replacements.ContainsKey(item.Id))))
+        {
+            return;
+        }
+
+        var tabs = CopyTabs();
+        foreach (var items in tabs.Select(tab => tab.Items))
+        {
+            foreach (var position in items.Keys.Where(position => replacements.ContainsKey(items[position].Id)).ToList())
+            {
+                if (replacements[items[position].Id] is { } changedItem)
+                {
+                    items[position] = changedItem;
+                    continue;
+                }
+
+                items.Remove(position);
+            }
+        }
+
+        TryReplaceSave(_save with { Tabs = tabs });
     }
 
     private List<StashTabSave> CopyTabs()
@@ -249,7 +283,7 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
 
     private StashSave ConvertLegacyStash()
     {
-        var legacyItems = SafeJsonFile.Read<List<ItemInstance>>(_legacyPath, _legacyBackupPath) ?? [];
+        var legacyItems = saves.Read<List<ItemInstance>>(AccountDocument.LegacyStash) ?? [];
         var tabCount = Math.Max(Rules.StartingTabCount, (legacyItems.Count + Rules.TabCapacity - 1) / Rules.TabCapacity);
         var tabs = Enumerable.Range(0, tabCount)
             .Select(tabIndex => CreateTab(tabIndex) with
@@ -323,11 +357,11 @@ public sealed class AccountStash(string accountDirectory, GameCatalog catalog, A
     {
         try
         {
-            SafeJsonFile.Write(_path, _backupPath, save);
+            saves.Write(AccountDocument.StashTabs, save);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            GD.PushError($"Não foi possível salvar o baú: {exception.Message}");
+            GameLog.ReportError($"Não foi possível salvar o baú: {exception.Message}");
             return false;
         }
 

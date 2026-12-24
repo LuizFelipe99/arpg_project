@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Combat;
 using ArpgBase.Contracts;
 using ArpgBase.Core;
@@ -515,6 +516,79 @@ public sealed class Character
 
         NotifyChange();
         ItemDropped?.Invoke(item);
+    }
+
+    public bool Carries(Guid itemId)
+    {
+        return IsCarried(itemId) || _reserveWeapons.Values.Any(item => item.Id == itemId);
+    }
+
+    public void ApplyChange(AccountChange change)
+    {
+        _inventory.RemoveAll(item => change.RemovedItemIds.Contains(item.Id));
+        RemoveEquipped(_equipment, change.RemovedItemIds);
+        RemoveEquipped(_reserveWeapons, change.RemovedItemIds);
+        change.ChangedItems.ForEach(ReplaceCarried);
+        _inventory.AddRange(change.AddedItems);
+        change.AddedItems.ForEach(RememberUnique);
+        Essences.ApplyChange(change.Essences);
+        Gems.ApplyChange(change.Gems);
+        BossFragments.ApplyChange(change.BossFragments);
+        TormentKeys.ApplyChange(change.TormentKeys);
+        foreach (var (potionType, amount) in change.Potions)
+        {
+            _potions[potionType] = Math.Max(0, CountPotions(potionType) + amount);
+        }
+
+        foreach (var potion in change.EffectPotionIds.Select(_catalog.EffectPotions.Find).OfType<EffectPotionDefinition>())
+        {
+            PotionBelt.Unlock(potion);
+        }
+
+        SynchronizeExperience(change);
+    }
+
+    private void SynchronizeExperience(AccountChange change)
+    {
+        var hasLeveledUp = change.Level > Level;
+        Level = LimitLevel(change.Level);
+        Experience = change.Experience;
+        NotifyChange();
+        if (hasLeveledUp)
+        {
+            LeveledUp?.Invoke();
+        }
+
+        Paragon.Synchronize(change.ParagonLevel, change.ParagonExperience);
+    }
+
+    private void ReplaceCarried(ItemInstance changedItem)
+    {
+        var inventoryIndex = _inventory.FindIndex(item => item.Id == changedItem.Id);
+        if (inventoryIndex >= 0)
+        {
+            _inventory[inventoryIndex] = changedItem;
+            return;
+        }
+
+        ReplaceEquipped(_equipment, changedItem);
+        ReplaceEquipped(_reserveWeapons, changedItem);
+    }
+
+    private static void ReplaceEquipped(Dictionary<EquipmentSlot, ItemInstance> equipment, ItemInstance changedItem)
+    {
+        foreach (var slot in equipment.Keys.Where(slot => equipment[slot].Id == changedItem.Id).ToList())
+        {
+            equipment[slot] = changedItem;
+        }
+    }
+
+    private static void RemoveEquipped(Dictionary<EquipmentSlot, ItemInstance> equipment, IReadOnlyCollection<Guid> itemIds)
+    {
+        foreach (var slot in equipment.Keys.Where(slot => itemIds.Contains(equipment[slot].Id)).ToList())
+        {
+            equipment.Remove(slot);
+        }
     }
 
     public bool TryApplyEssence(ItemInstance originalItem, ItemInstance modifiedItem, string essenceId)

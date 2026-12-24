@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
@@ -38,7 +39,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
     private GameCatalog _catalog = null!;
     private EssenceCrafter _crafter = null!;
     private AccountWallet _wallet = null!;
-    private CurrencyApplier _currencyApplier = null!;
+    private IActionRunner _actions = null!;
     private EssencePreviewDescriber _previewDescriber = null!;
     private ItemDescriber _itemDescriber = null!;
     private ItemInstance? _selectedItem;
@@ -58,7 +59,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         GameCatalog catalog,
         EssenceCrafter crafter,
         AccountWallet wallet,
-        CurrencyApplier currencyApplier,
+        IActionRunner actions,
         ItemTooltip tooltip,
         PanelTabs tabs)
     {
@@ -66,7 +67,7 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         _catalog = catalog;
         _crafter = crafter;
         _wallet = wallet;
-        _currencyApplier = currencyApplier;
+        _actions = actions;
         _previewDescriber = new EssencePreviewDescriber(catalog, crafter);
         _itemDescriber = new ItemDescriber(catalog);
         _selectedSlot.Initialize(SelectedSlotSize);
@@ -266,15 +267,15 @@ public partial class EssencePanel : PanelContainer, IItemReceiver, ICurrencyRece
         Refresh();
     }
 
-    private void ApplyEssence()
+    private async void ApplyEssence()
     {
-        if (_selectedItem is not { } originalItem || _selectedEssence is not { } essence)
+        if (_actions.IsBusy || _selectedItem is not { } originalItem || _selectedEssence is not { } essence)
         {
             return;
         }
 
-        var result = _currencyApplier.Use(originalItem, essence.Id, _chosenStat);
-        if (result.ModifiedItem is not { } modifiedItem)
+        var result = await _actions.RunAsync(new UseCurrency(originalItem.Id, essence.Id, _chosenStat));
+        if (result.Item is not { } modifiedItem)
         {
             _statusLabel.Text = result.FailureReason;
             return;

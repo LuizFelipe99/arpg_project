@@ -1,0 +1,12 @@
+{
+  "maximumRiftLevel": 200,
+  "maximumTreasureItems": 20,
+  "maximumTreasureGoldMultiplier": 100,
+  "maximumEssenceRolls": 20,
+  "maximumExtraRarityBonus": 5,
+  "lootSourcesPerRequest": 200,
+  "looseItemCapacity": 1000,
+  "unsuspiciousKillsPerMinute": 600,
+  "unsuspiciousItemsPerMinute": 200,
+  "unsuspiciousGoldPerMinute": 500000
+}

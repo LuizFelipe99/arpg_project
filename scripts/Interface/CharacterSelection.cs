@@ -1,4 +1,6 @@
 using System.Globalization;
+using ArpgBase.Accounts;
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
@@ -15,7 +17,7 @@ public partial class CharacterSelection : Control
     private static readonly Vector2 ClassButtonSize = new(170f, 196f);
     private static readonly Vector2 FamilyButtonSize = new(150f, 36f);
 
-    private readonly ICharacterRepository _repository = GameSession.CreateRepository();
+    private readonly ICharacterRepository _repository = GameSession.Saves.Characters;
     private readonly Dictionary<CharacterClass, Button> _classButtons = [];
     private readonly Dictionary<ClassFamily, Button> _familyButtons = [];
     private readonly HBoxContainer _specializationRow = new();
@@ -41,6 +43,39 @@ public partial class CharacterSelection : Control
         _createButton.Pressed += CreateCharacter;
         ShowCharacters();
         AddChild(CreateVersionLabel());
+        AddChild(CreateAccountRow());
+    }
+
+    private HBoxContainer CreateAccountRow()
+    {
+        var accountLabel = new Label
+        {
+            Text = GameSession.IsOnline ? $"Conta: {GameSession.AccountName}" : "Modo offline"
+        };
+        var switchButton = new Button { Text = GameSession.IsOnline ? "Trocar de conta" : "Voltar ao login" };
+        switchButton.Pressed += () => SwitchAccount(switchButton);
+        var accountRow = new HBoxContainer();
+        accountRow.AddThemeConstantOverride("separation", 12);
+        accountRow.AddChild(accountLabel);
+        accountRow.AddChild(switchButton);
+        accountRow.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft, LayoutPresetMode.Minsize, VersionLabelMargin);
+        return accountRow;
+    }
+
+    private async void SwitchAccount(Button switchButton)
+    {
+        switchButton.Disabled = true;
+        await GameSession.SwitchAccountAsync(GetTree());
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        switchButton.Disabled = false;
+        if (GameSession.IsOnline)
+        {
+            _statusLabel.Text = "Espere a conexão voltar para trocar de conta.";
+        }
     }
 
     private static Label CreateVersionLabel()
@@ -164,7 +199,7 @@ public partial class CharacterSelection : Control
         _characterList.AddChild(card);
     }
 
-    private void CreateCharacter()
+    private async void CreateCharacter()
     {
         var characterName = _nameField.Text.Trim();
         if (characterName.Length == 0)
@@ -179,9 +214,34 @@ public partial class CharacterSelection : Control
             return;
         }
 
+        if (GameSession.Link is { } link)
+        {
+            await CreateOnlineAsync(link, characterName);
+            return;
+        }
+
         var slotName = Guid.NewGuid().ToString("N");
         _repository.Store(slotName, new CharacterFactory(_catalog, new Random()).Create(characterName, _selectedClass));
         Play(slotName);
+    }
+
+    private async Task CreateOnlineAsync(OnlineLink link, string characterName)
+    {
+        _createButton.Disabled = true;
+        var outcome = await link.RunAsync(null, new CreateCharacter(characterName, _selectedClass.Id));
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        if (outcome.CreatedCharacterId is { } characterId)
+        {
+            Play(characterId.ToString("N"));
+            return;
+        }
+
+        _createButton.Disabled = false;
+        _statusLabel.Text = outcome.FailureReason;
     }
 
     private void Delete(string slotName)

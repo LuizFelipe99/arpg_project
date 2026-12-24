@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
@@ -33,6 +34,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
     };
 
     private Character _character = null!;
+    private IActionRunner _actions = null!;
     private GameCatalog _catalog = null!;
     private AccountStash _stash = null!;
     private AccountCurrencyStash _currencyStash = null!;
@@ -55,6 +57,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
     public void Initialize(StashServices services, ItemTooltip tooltip)
     {
         _character = services.Character;
+        _actions = services.Actions;
         _catalog = services.Catalog;
         _stash = services.Stash;
         _currencyStash = services.CurrencyStash;
@@ -93,6 +96,11 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
 
     public void ReceiveCurrency(string currencyId, bool isMovingAll)
     {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
         ShowTab(StashTabBar.CurrencyTabIndex);
         _currencyView.Deposit(currencyId, isMovingAll);
     }
@@ -294,8 +302,13 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
         _statusLabel.Text = payload.Source.TabIndex == tabIndex ? string.Empty : "Essa aba está cheia.";
     }
 
-    private void BuyTab()
+    private async void BuyTab()
     {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
         var price = _stash.NextTabPrice;
         if (_wallet.Gold < price)
         {
@@ -303,9 +316,10 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
             return;
         }
 
-        if (!_stash.TryBuyTab(_wallet))
+        var outcome = await _actions.RunAsync(new BuyStashTab());
+        if (!outcome.IsCompleted)
         {
-            _statusLabel.Text = FailureStatus;
+            _statusLabel.Text = outcome.FailureReason;
             return;
         }
 

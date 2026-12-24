@@ -38,6 +38,25 @@ public sealed class CurrencyPouch
         return true;
     }
 
+    public void ApplyChange(IReadOnlyDictionary<string, int> changes)
+    {
+        if (changes.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var (currencyId, amount) in changes)
+        {
+            _counts[currencyId] = Count(currencyId) + amount;
+            if (_counts[currencyId] <= 0)
+            {
+                _counts.Remove(currencyId);
+            }
+        }
+
+        Changed?.Invoke();
+    }
+
     public bool TryRemove(string currencyId, int amount)
     {
         if (amount <= 0 || Count(currencyId) < amount)

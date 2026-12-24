@@ -66,7 +66,8 @@ Ajustes pequenos pedidos na conversa não precisam de issue.
 - Conforto visual: câmera fixa no jogador, sem tremor e sem seguir o mouse. Evite giros rápidos e clarões fortes.
 - Arte original ou de pacotes com licença que permita usar e alterar. Guarde os termos junto dos arquivos, registre o autor no `README.md` e inclua só o que for usado. Outros jogos servem só de inspiração.
 - Saves ficam fora do projeto, em `%APPDATA%\Godot\app_userdata\ARPG Base`. Nunca apague nem edite. Mudanças no formato precisam continuar abrindo os saves antigos.
-- O baú da conta é privado: nunca envie o conteúdo dele pela rede.
+- O baú da conta é privado: nunca envie o conteúdo dele a outros jogadores. No modo online, só o servidor da conta recebe.
+- Item, ouro, essência, gema, Marca ou XP novos só nascem em uma ação de `scripts/Actions`. No online ela roda no servidor, que recusa o save com qualquer coisa criada fora dela.
 - Se mudar as mensagens de rede em `scripts/Online`, aumente `ProtocolVersion` em `GameRoom`.
 - Plano do co-op: quem abre a sala controla monstros, dano e drops. Cada jogador salva o próprio personagem no próprio computador.
 

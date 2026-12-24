@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
@@ -70,6 +71,7 @@ public partial class InventoryPanel : PanelContainer
     private ItemSearchQuery _searchQuery = null!;
     private ItemSearch _itemSearch = null!;
     private CurrencyApplier _currencyApplier = null!;
+    private IActionRunner _actions = null!;
     private readonly HeldCurrency _heldCurrency = new();
     private readonly AffixChoiceMenu _affixChoiceMenu = new();
 
@@ -85,8 +87,10 @@ public partial class InventoryPanel : PanelContainer
         IReadOnlyList<IItemReceiver> itemReceivers,
         ItemSearchQuery searchQuery,
         ItemTooltip tooltip,
-        CurrencyApplier currencyApplier)
+        CurrencyApplier currencyApplier,
+        IActionRunner actions)
     {
+        _actions = actions;
         _currencyApplier = currencyApplier;
         AddChild(_affixChoiceMenu);
         _searchQuery = searchQuery;
@@ -275,6 +279,11 @@ public partial class InventoryPanel : PanelContainer
 
     private void UseHeldCurrency(ItemSlotButton sourceButton, ItemInstance item, CurrencyDisplay currency)
     {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
         if (FindHeldCurrencyRejection(currency, item) is { } rejection)
         {
             sourceButton.Shake();
@@ -297,7 +306,7 @@ public partial class InventoryPanel : PanelContainer
             chosenStat => ApplyHeldCurrency(sourceButton, item, currency, chosenStat, isKeepingCurrency));
     }
 
-    private void ApplyHeldCurrency(
+    private async void ApplyHeldCurrency(
         ItemSlotButton sourceButton,
         ItemInstance item,
         CurrencyDisplay currency,
@@ -305,8 +314,8 @@ public partial class InventoryPanel : PanelContainer
         bool isKeepingCurrency)
     {
         var goldCost = _currencyApplier.CalculateCost(item, currency.Id);
-        var result = _currencyApplier.Use(item, currency.Id, chosenStat);
-        if (result.ModifiedItem is not { } modifiedItem)
+        var result = await _actions.RunAsync(new UseCurrency(item.Id, currency.Id, chosenStat));
+        if (result.Item is not { } modifiedItem)
         {
             sourceButton.Shake();
             ShowHint(result.FailureReason, WarningColor);

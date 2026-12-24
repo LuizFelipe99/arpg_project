@@ -1,3 +1,4 @@
+using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players;
@@ -30,13 +31,15 @@ public partial class ForgePanel : PanelContainer, IItemReceiver
     private Character _character = null!;
     private GameCatalog _catalog = null!;
     private ItemForge _itemForge = null!;
+    private IActionRunner _actions = null!;
     private ItemInstance? _result;
 
     public event Action? ReservationsChanged;
     public event Action<ItemInstance>? ItemForged;
 
-    public void Initialize(Character character, GameCatalog catalog, ItemForge itemForge, ItemTooltip tooltip)
+    public void Initialize(Character character, GameCatalog catalog, ItemForge itemForge, IActionRunner actions, ItemTooltip tooltip)
     {
+        _actions = actions;
         _character = character;
         _catalog = catalog;
         _itemForge = itemForge;
@@ -146,23 +149,24 @@ public partial class ForgePanel : PanelContainer, IItemReceiver
         UpdateIngredients();
     }
 
-    private void Forge()
+    private async void Forge()
     {
-        var consumedItems = _ingredients.ToList();
-        if (_itemForge.Forge(consumedItems) is not { } forgedItem)
+        if (_actions.IsBusy)
         {
+            return;
+        }
+
+        var outcome = await _actions.RunAsync(new ForgeItems(_ingredients.Select(ingredient => ingredient.Id).ToList()));
+        if (outcome.Item is not { } forgedItem)
+        {
+            UpdateIngredients();
+            _statusLabel.Text = outcome.FailureReason;
             return;
         }
 
         _ingredients.Clear();
-        if (!_character.TryExchange(consumedItems, [forgedItem]))
-        {
-            UpdateIngredients();
-            return;
-        }
-
         _result = forgedItem;
-        var returnedGemCount = _character.ReturnGems(consumedItems);
+        var returnedGemCount = outcome.ReturnedGemCount;
         Refresh();
         _statusLabel.Text = $"Forjado: {_catalog.GetItem(forgedItem.DefinitionId).Name}"
             + $" ({_catalog.GetRarity(forgedItem.RarityId).Name})"

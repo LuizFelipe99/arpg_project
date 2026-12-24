@@ -1,5 +1,3 @@
-using ArpgBase.Enemies;
-
 namespace ArpgBase.Items;
 
 public sealed record EconomyDefinition(
@@ -14,25 +12,10 @@ public sealed record EconomyDefinition(
 {
     public float CalculateGrowth(int level) => 1f + GrowthPerLevel * (level - 1);
 
-    public long CalculateGold(Enemy enemy, Random random)
-    {
-        return CalculateGold(enemy.Level, GetMultiplier(enemy), random);
-    }
-
     public long CalculateGold(int level, float multiplier, Random random)
     {
         var variation = 1f + (random.NextSingle() * 2f - 1f) * GoldVariation;
         return RoundPrice(GoldPerDrop * CalculateGrowth(level) * multiplier * variation);
-    }
-
-    public bool IsDroppingGold(Enemy enemy, Random random)
-    {
-        if (enemy is Boss || enemy.IsElite)
-        {
-            return true;
-        }
-
-        return enemy.Definition.DropChance > 0f && random.NextSingle() < GoldDropChance;
     }
 
     public long CalculateSalePrice(RarityDefinition rarity, int itemLevel)
@@ -56,14 +39,4 @@ public sealed record EconomyDefinition(
     }
 
     private static long RoundPrice(float price) => Math.Max(1L, (long)MathF.Round(price));
-
-    private float GetMultiplier(Enemy enemy)
-    {
-        if (enemy is Boss)
-        {
-            return BossGoldMultiplier;
-        }
-
-        return enemy.IsElite ? EliteGoldMultiplier : 1f;
-    }
 }

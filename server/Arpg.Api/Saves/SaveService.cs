@@ -1,0 +1,200 @@
+using System.Text.Json;
+using Arpg.Api.Persistence;
+using ArpgBase.Actions;
+using ArpgBase.Authority;
+using ArpgBase.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace Arpg.Api.Saves;
+
+public sealed class SaveService(
+    ArpgDatabase database,
+    SaveGate gate,
+    AccountAuthority authority,
+    DatabaseItemExchange exchange,
+    TimeProvider clock,
+    ILogger<SaveService> logger)
+{
+    public async Task<AccountSnapshot> LoadAsync(Guid accountId, CancellationToken cancellationToken)
+    {
+        await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
+        var save = await LockAsync(accountId, cancellationToken);
+        var characters = await FindCharactersAsync(accountId, cancellationToken);
+        var state = await authority.OpenAsync(CreateState(save, characters), exchange);
+        StoreState(save, characters, state);
+        await database.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return new AccountSnapshot(
+            save.Revision,
+            characters.Select(character => new CharacterDocument(character.Id, SaveDocuments.Parse(character.Content))).ToList(),
+            SaveDocuments.ParseOptional(save.Stash),
+            SaveDocuments.ParseOptional(save.Currencies),
+            SaveDocuments.ParseOptional(save.Wallet));
+    }
+
+    public async Task<SaveResult> RunAsync(Guid accountId, ActionRequest request, CancellationToken cancellationToken)
+    {
+        if (!TryReceive(request, out var changes, out var action))
+        {
+            return SaveResult.Fail(SaveError.InvalidSave);
+        }
+
+        await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
+        var save = await LockAsync(accountId, cancellationToken);
+        if (save.LastRequestId == request.RequestId && save.LastReply is { } lastReply)
+        {
+            return SaveResult.Succeed(SaveDocuments.Read<ActionReply>(lastReply));
+        }
+
+        if (save.Revision != request.Revision)
+        {
+            return SaveResult.Fail(SaveError.SaveConflict);
+        }
+
+        var characters = await FindCharactersAsync(accountId, cancellationToken);
+        var review = gate.Review(CreateState(save, characters), changes);
+        if (review.State is not { } state)
+        {
+            logger.LogWarning("Save recusado na conta {AccountId}: {Problem}", accountId, review.Problem);
+            return SaveResult.Fail(SaveError.ImpossibleSave);
+        }
+
+        var result = action is null
+            ? null
+            : await authority.RunAsync(state, request.CharacterId, action, exchange, clock.GetUtcNow());
+        if (result?.PaceWarning is { } paceWarning)
+        {
+            logger.LogWarning("Ritmo suspeito na conta {AccountId}: {Pace}", accountId, paceWarning);
+        }
+
+        save.Revision++;
+        StoreState(save, characters, result?.State ?? state);
+        var reply = CreateReply(save.Revision, result);
+        save.LastRequestId = request.RequestId;
+        save.LastReply = SaveDocuments.Write(reply);
+        save.UpdatedAt = clock.GetUtcNow();
+        await database.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return SaveResult.Succeed(reply);
+    }
+
+    private static bool TryReceive(ActionRequest request, out ReceivedChanges changes, out GameAction? action)
+    {
+        changes = new ReceivedChanges();
+        action = null;
+        try
+        {
+            if (request.Changes is { } batch)
+            {
+                changes = Receive(batch);
+            }
+
+            action = request.Action is { } content ? SaveDocuments.Receive<GameAction>(content) : null;
+            return true;
+        }
+        catch (Exception exception) when (exception is JsonException or NotSupportedException or ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    private static ReceivedChanges Receive(SaveBatch batch)
+    {
+        return new ReceivedChanges
+        {
+            Characters = (batch.Characters ?? []).ToDictionary(
+                character => character.Id, character => SaveDocuments.Receive<CharacterSave>(character.Content)),
+            ArchivedCharacterIds = batch.ArchivedCharacterIds ?? [],
+            Stash = batch.Stash is { } stash ? SaveDocuments.Receive<StashSave>(stash) : null,
+            Currencies = batch.Currencies is { } currencies ? SaveDocuments.Receive<CurrencyStashSave>(currencies) : null,
+            Wallet = batch.Wallet is { } wallet ? SaveDocuments.Receive<WalletSave>(wallet) : null
+        };
+    }
+
+    private static ActionReply CreateReply(long revision, ActionResult? result)
+    {
+        if (result is null)
+        {
+            return new ActionReply(revision, null, null, null);
+        }
+
+        var createdCharacter = result.Outcome.CreatedCharacterId is { } characterId
+            ? new CharacterDocument(characterId, SaveDocuments.ToElement(result.State.Characters[characterId]))
+            : null;
+        return new ActionReply(
+            revision,
+            SaveDocuments.ToElement(result.Outcome),
+            result.Change is { } change ? SaveDocuments.ToElement(change) : null,
+            createdCharacter);
+    }
+
+    private static AccountState CreateState(AccountSave save, List<SavedCharacter> characters)
+    {
+        return new AccountState(
+            save.AccountId,
+            characters.ToDictionary(
+                character => character.Id, character => SaveDocuments.Read<CharacterSave>(character.Content)))
+        {
+            Stash = SaveDocuments.ReadOptional<StashSave>(save.Stash),
+            Currencies = SaveDocuments.ReadOptional<CurrencyStashSave>(save.Currencies),
+            Wallet = SaveDocuments.ReadOptional<WalletSave>(save.Wallet) ?? new WalletSave(0L),
+            Ledger = SaveDocuments.ReadOptional<AccountLedger>(save.Ledger) ?? new AccountLedger()
+        };
+    }
+
+    private void StoreState(AccountSave save, List<SavedCharacter> characters, AccountState state)
+    {
+        var now = clock.GetUtcNow();
+        foreach (var character in characters)
+        {
+            if (!state.Characters.TryGetValue(character.Id, out var content))
+            {
+                character.ArchivedAt = now;
+                continue;
+            }
+
+            character.Level = content.Level;
+            character.Content = SaveDocuments.Write(content);
+            character.UpdatedAt = now;
+        }
+
+        var knownIds = characters.Select(character => character.Id).ToHashSet();
+        foreach (var (characterId, content) in state.Characters.Where(entry => !knownIds.Contains(entry.Key)))
+        {
+            database.Characters.Add(new SavedCharacter
+            {
+                AccountId = save.AccountId,
+                Id = characterId,
+                Name = content.Name,
+                ClassId = content.ClassId,
+                Level = content.Level,
+                Content = SaveDocuments.Write(content),
+                CreatedAt = now,
+                UpdatedAt = now
+            });
+        }
+
+        save.Stash = state.Stash is null ? null : SaveDocuments.Write(state.Stash);
+        save.Currencies = state.Currencies is null ? null : SaveDocuments.Write(state.Currencies);
+        save.Wallet = SaveDocuments.Write(state.Wallet);
+        save.Ledger = SaveDocuments.Write(state.Ledger);
+    }
+
+    private Task<List<SavedCharacter>> FindCharactersAsync(Guid accountId, CancellationToken cancellationToken)
+    {
+        return database.Characters
+            .Where(character => character.AccountId == accountId && character.ArchivedAt == null)
+            .OrderBy(character => character.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    private async Task<AccountSave> LockAsync(Guid accountId, CancellationToken cancellationToken)
+    {
+        await database.Database.ExecuteSqlAsync(
+            $"INSERT INTO account_saves (account_id, revision, updated_at) VALUES ({accountId}, 0, {clock.GetUtcNow()}) ON CONFLICT DO NOTHING",
+            cancellationToken);
+        return await database.AccountSaves
+            .FromSql($"SELECT * FROM account_saves WHERE account_id = {accountId} FOR UPDATE")
+            .SingleAsync(cancellationToken);
+    }
+}

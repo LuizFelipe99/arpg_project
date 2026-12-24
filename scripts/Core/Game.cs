@@ -1,4 +1,6 @@
 using System.Globalization;
+using ArpgBase.Accounts;
+using ArpgBase.Actions;
 using ArpgBase.Audio;
 using ArpgBase.Combat;
 using ArpgBase.Contracts;
@@ -14,7 +16,7 @@ using Godot;
 
 namespace ArpgBase.Core;
 
-public partial class Game : Node2D
+public partial class Game : Node2D, ILiveAccount
 {
     private const double RespawnDelaySeconds = 1.6d;
 
@@ -40,6 +42,8 @@ public partial class Game : Node2D
 
     private GameCatalog _catalog = null!;
     private AccountWallet _wallet = null!;
+    private AccountStash _stash = null!;
+    private IActionRunner _actions = null!;
     private ContractTracker _contracts = null!;
     private Merchant _merchant = null!;
     private bool _hasLeftTown = true;
@@ -62,9 +66,10 @@ public partial class Game : Node2D
         _combatDirector.Initialize(_catalog, _random, soundBoard);
         InitializePlayer();
         var lootGenerator = new LootGenerator(_catalog, _random);
-        _wallet = new AccountWallet(GameSession.AccountDirectory);
+        _wallet = new AccountWallet(GameSession.Saves);
         _autosave.Saving += _wallet.SavePendingChanges;
-        _lootSpawner.Initialize(_catalog, lootGenerator, _wallet, _random, _player);
+        InitializeActions(lootGenerator);
+        _lootSpawner.Initialize(_catalog, _actions, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
         _mapMechanics = new MapMechanicDirector(
             _catalog, _horde, _hazards, _lootSpawner, _random, mechanicId => _player.Character.Paragon.FindBoost(mechanicId));
@@ -74,16 +79,15 @@ public partial class Game : Node2D
         AddChild(_companion);
         _player.Character.ItemDropped += DropNearPlayer;
         _player.Character.DropRequested += DropFromInventory;
-        _merchant = new Merchant(
-            _catalog, lootGenerator, _wallet, _player.Character, _autosave.SavePendingChanges, _random);
-        _contracts = new ContractTracker(_catalog, _player.Character, _wallet);
+        _contracts = new ContractTracker(
+            _catalog, _player.Character, contract => _actions.RunAsync(new CompleteContract(contract.Id)));
         _contracts.RefreshWeek();
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
         _hud.ItemForged += CelebrateForge;
         _hud.DestinationSelected += zone => TravelOnOwn(zone, true);
         _hud.CharacterSwitchRequested += () =>
             GetTree().ChangeSceneToFile(GameSession.CharacterSelectionScenePath);
-        _hud.QuitRequested += () => GetTree().Quit();
+        _hud.QuitRequested += () => GameSession.Quit(GetTree());
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
         _bossChargeTracker = new BossChargeTracker(_player.Character.PotionBelt);
@@ -104,6 +108,38 @@ public partial class Game : Node2D
         InitializeRifts();
         ConnectContracts();
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
+    }
+
+    public override void _ExitTree()
+    {
+        GameSession.Link?.Detach(this);
+    }
+
+    Guid ILiveAccount.CharacterId => Guid.Parse(GameSession.SlotName);
+
+    void ILiveAccount.SaveEverything() => _autosave.SaveEverything();
+
+    void ILiveAccount.Apply(AccountChange change)
+    {
+        change.ApplyTo(_player.Character, _wallet, _stash);
+        _autosave.SavePendingChanges();
+    }
+
+    private void InitializeActions(LootGenerator lootGenerator)
+    {
+        var character = _player.Character;
+        _stash = new AccountStash(GameSession.Saves, _catalog, _autosave.SavePendingChanges);
+        _stash.Reload();
+        _merchant = new Merchant(_catalog, lootGenerator, _wallet, character, _autosave.SavePendingChanges, _random);
+        if (GameSession.Link is { } link)
+        {
+            link.Attach(this);
+            _actions = new OnlineActionRunner(link, Guid.Parse(GameSession.SlotName), character, _merchant);
+            return;
+        }
+
+        _actions = new LocalActionRunner(new ActionExecutor(
+            _catalog, _random, character, _wallet, _stash, _merchant, _autosave.SavePendingChanges));
     }
 
     private void InitializeRifts()
@@ -188,12 +224,12 @@ public partial class Game : Node2D
         _room.Mechanics.Initialize(_room, _navigator, _catalog, _lootSpawner);
         _mapMechanics.StrongboxPlaced += _room.Mechanics.Track;
         _mapMechanics.TreasureGranted += _room.Mechanics.ShareTreasure;
-        _room.Trading.Initialize(_room, _player.Character, _catalog, _autosave.SavePendingChanges);
-        _room.GroundItems.Initialize(_room, _lootSpawner, _player, _catalog, _autosave.SavePendingChanges);
+        _room.Trading.Initialize(_room, _player.Character, _catalog, _actions, _autosave.SavePendingChanges);
+        _room.GroundItems.Initialize(_room, _lootSpawner, _player, _catalog, _actions, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
             new EssenceCrafter(_catalog, lootGenerator),
-            new AccountStash(GameSession.AccountDirectory, _catalog, _autosave.SavePendingChanges),
+            _stash,
             CreateCurrencyStash(),
             _wallet,
             _merchant,
@@ -201,13 +237,14 @@ public partial class Game : Node2D
             _riftPlanner,
             _autosave.SavePendingChanges,
             _contracts,
-            new HunterShop(_catalog, _player.Character, _wallet, lootGenerator));
+            new HunterShop(_catalog, _player.Character, _wallet, lootGenerator),
+            _actions);
     }
 
     private AccountCurrencyStash CreateCurrencyStash()
     {
         var currencyStash = new AccountCurrencyStash(
-            GameSession.AccountDirectory, _catalog, _autosave.TrySavePendingChanges);
+            GameSession.Saves, _catalog, _autosave.TrySavePendingChanges);
         currencyStash.Reload(_player.Character);
         return currencyStash;
     }
@@ -242,6 +279,12 @@ public partial class Game : Node2D
 
     private void DropFromInventory(ItemInstance item)
     {
+        if (_actions.IsBusy)
+        {
+            _player.RaiseMessage("Espere o servidor responder");
+            return;
+        }
+
         if (_room.GroundItems.IsSharing)
         {
             _room.GroundItems.Offer(item);
@@ -290,7 +333,7 @@ public partial class Game : Node2D
         }
 
         _hud.ShowZone(zone, _navigator.CurrentVisit);
-        _lootSpawner.UseZone(zone.Definition);
+        _lootSpawner.UseZone(zone.Definition, _navigator.CurrentVisit);
         _groupTravel.HandleZoneEntered(zone);
         if (!zone.Definition.IsTown)
         {
@@ -310,7 +353,7 @@ public partial class Game : Node2D
         }
 
         _hasLeftTown = false;
-        _merchant.Restock();
+        _actions.RunAsync(new RestockMerchant());
     }
 
     private void ConnectZone(Zone zone)
@@ -539,8 +582,7 @@ public partial class Game : Node2D
         var zone = _navigator.CurrentZone;
         RecordLairForContracts(zone.Definition);
         _hazards.Clear();
-        _lootSpawner.DropBossReward(
-            boss, _rifts.FindUniqueChanceBonus(zone.Definition) + _riftBosses.FindUniqueChanceBonus());
+        _lootSpawner.DropBossReward(boss);
         var progress = _rifts.Complete(boss) ?? _riftBosses.Complete(boss) ?? CompleteLair(zone.Definition);
         _hud.Announce($"{boss.Definition.Name}: vitória!\n{progress}", BossColor);
         _autosave.SavePendingChanges();

@@ -30,6 +30,77 @@ Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_pr
 - **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
 - O repositório precisa continuar público: o launcher baixa sem login.
 
+## Online e offline
+
+O jogo abre na tela de login (`scenes/Login.tscn`).
+
+| | Offline | Online |
+|---|---|---|
+| Entrada | Botão **Jogar offline** | Conta com nome e senha |
+| Personagens, baú e ouro | Arquivos deste computador, os mesmos de antes | Servidor da conta, abre em qualquer computador |
+| Sem internet | Funciona | Não funciona |
+| Sala (P) | Só com quem está offline | Só com quem está online |
+| Sorteio de loot, craft, loja e trocas | No próprio jogo | No servidor |
+
+- O personagem online começa do zero: nada do offline é enviado, porque o arquivo pode ter sido editado.
+- **Lembrar minha conta** guarda neste computador uma sessão que vale 30 dias, nunca a senha.
+- O endereço do servidor fica na tela de login. O padrão está em `data/online.json`.
+- **O servidor decide:** loot, XP, essências, gemas, bancada, mercadora, Caçadora, contratos e trocas. O jogo pede e espera a resposta. Combate e movimento não esperam.
+- Arrumar mochila, baú, equipamento e pontos acontece na hora no jogo e é enviado a cada segundo.
+- Se o servidor cair, aparece um aviso no topo e o jogo tenta de novo a cada 4 segundos. Fechar o jogo nesse momento perde o que ainda não foi enviado, e o jogo pergunta antes.
+- Cada conta joga em um lugar por vez: entrar em outro computador encerra o primeiro.
+
+## Backend (em desenvolvimento)
+
+API do modo online, em C# (ASP.NET Core) com PostgreSQL. As etapas estão nas issues #212 a #216.
+
+| Pasta | Papel |
+|---|---|
+| `rules/ArpgBase.Rules` | Compila as regras do jogo sem abrir o Godot. Os arquivos continuam em `scripts/`: o projeto só aponta para eles, então jogo e servidor usam a mesma regra. Em `Authority` ficam as decisões do servidor, e em `Inspection`, a conferência dos saves |
+| `rules/ArpgBase.Rules.Tests` | Testes das regras fora do Godot |
+| `server/Arpg.Api` | API: contas, sessões e saves |
+| `server/Arpg.Api.Tests` | Testes da API, com um PostgreSQL em contêiner |
+
+**Rodar no PC** (precisa do Docker Desktop aberto), na pasta `server`:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build
+Invoke-RestMethod http://localhost:5080/health
+```
+
+O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da primeira vez que subir, usando só letras, números e hífen: ela fica gravada no banco quando ele é criado. `docker compose down` para tudo e mantém os dados; com `-v`, apaga o banco.
+
+| Rota | O que faz |
+|---|---|
+| `GET /health` | Diz se a API e o banco respondem |
+| `POST /accounts` | Cria a conta e já abre a sessão. Corpo: `name` e `password` |
+| `POST /sessions` | Entra e devolve o `token`, que vale 30 dias |
+| `GET /accounts/me` | Conta da sessão. Cabeçalho: `Authorization: Bearer <token>` |
+| `DELETE /sessions/current` | Sai e invalida o token |
+| `GET /saves` | Personagens, baú, moedas e ouro da conta |
+| `POST /actions` | Envia as arrumações feitas no jogo e, se houver, uma ação (craft, compra, loot, troca). Vale tudo ou nada. Um pedido repetido devolve a mesma resposta sem cobrar de novo |
+
+- **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
+- **Segurança:** a senha é guardada só como hash Argon2id, e o banco guarda só o hash do token. São no máximo 10 tentativas por minuto por endereço (`Credentials:AttemptsPerMinute`).
+- **Nada nasce no jogo:** o servidor só aceita item que ele criou, sem nenhuma alteração e em um lugar só. Ouro, Marcas, essências e gemas também precisam ter saído dele. Nível e XP enviados pelo jogo são ignorados.
+- **Ordem do jogo:** o servidor recusa dificuldade, mapa ou nível de Fenda fora de ordem e pontos acima do nível. O jogo volta ao login, e a conta continua no último save válido.
+- **O que ainda é na confiança:** o servidor sorteia o loot, mas acredita no jogo quando ele diz que matou o monstro. Isso só muda com o servidor de jogo (#216).
+- **Trocas:** os itens de quem confirma primeiro ficam guardados no servidor até o outro confirmar. Se a troca não acontecer, eles voltam, mesmo que o jogo tenha fechado.
+- **Ritmo:** abates, itens ou ouro demais em um minuto só aparecem no registro (`docker compose logs api`). Os limites ficam em `data/save_limits.json`.
+- **Mudou item, bônus ou regra?** Atualize também o servidor, com `docker compose up -d --build`. Se ele ficar com as tabelas antigas, recusa os itens novos.
+- **Backup:** o contêiner `backup` copia o banco ao subir e a cada 6 horas em `server/backups`, um arquivo por dia, por 14 dias. A pasta fica no mesmo computador: guarde uma cópia em outro lugar. Para restaurar, troque a data:
+
+```powershell
+docker compose stop api
+docker compose exec database pg_restore -U arpg -d arpg --clean --if-exists /backups/arpg-2026-12-23.dump
+docker compose start api
+```
+
+- **Acesso de outro PC:** por padrão a API só responde no próprio computador. Para um amigo na mesma VPN, ponha em `API_ADDRESS`, no `.env`, o IP do seu PC nela. A API usa HTTP sem criptografia: não abra a porta dela no roteador.
+- **Regra nova que usa o Godot:** se um arquivo das pastas de regras passar a depender de uma cena, o projeto `ArpgBase.Rules` para de compilar e o GitHub avisa. `GameTables` e `GameLog` têm uma versão para o jogo e outra para o servidor.
+- **Mudou uma tabela do banco?** Crie a migration em `server/Arpg.Api`: `dotnet ef migrations add NomeDaMudanca --output-dir Persistence/Migrations`. A API aplica as migrations ao abrir.
+
 ## Gerar o executável para Windows
 
 Só para gerar na mão; os jogadores recebem pelo launcher.
@@ -432,7 +503,7 @@ Para criar outra classe, acrescente linhas em `classes.json`, `items.json`, `ski
 
 ## Personagens
 
-O jogo abre na tela de personagens. Cada um tem o próprio save. Excluir renomeia o arquivo para `.json.excluido`, então dá para recuperar.
+Depois do login ou de **Jogar offline**, o jogo abre a tela de personagens. Cada um tem o próprio save. No offline, excluir renomeia o arquivo para `.json.excluido`, então dá para recuperar. No online, o personagem some da lista e fica arquivado no banco, com limite de 12 por conta.
 
 ## Magias
 
@@ -518,13 +589,15 @@ O segundo comando gera só os sons e músicas com esses nomes.
 | `scripts/Items` | Geração de loot, poções e coleta |
 | `scripts/Online` | Sala, jogadores juntos na cidade e nos mapas, e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
+| `scripts/Accounts` | Login, pedidos ao servidor e aviso de conexão |
+| `scripts/Actions` | Ações que mudam itens, ouro e XP, e o sorteio de loot. O offline roda aqui, e o online roda as mesmas classes no servidor |
 | `scripts/Interface` | HUD, barra de ações e janelas |
 | `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
 | `tools/audio` | Gerador dos sons e das músicas |
 
 ## Save
 
-No Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
+No modo online os saves ficam no servidor (veja [Backend](#backend-em-desenvolvimento)). No offline, no Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
 
 ## Cenário e animações
 

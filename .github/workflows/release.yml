@@ -3,7 +3,7 @@ name: Publicar versão
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "docs/**"]
+    paths-ignore: ["**.md", "docs/**", "server/**", "rules/**", ".github/workflows/backend.yml"]
   pull_request:
     paths: ["launcher/**", "tools/release/**", "export_presets.cfg", ".github/workflows/release.yml"]
   workflow_dispatch:

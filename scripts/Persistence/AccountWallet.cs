@@ -1,18 +1,16 @@
-using Godot;
+using ArpgBase.Core;
 
 namespace ArpgBase.Persistence;
 
 public sealed class AccountWallet
 {
-    private readonly string _path;
-    private readonly string _backupPath;
+    private readonly ISaveStore _saves;
     private bool _hasPendingChanges;
 
-    public AccountWallet(string accountDirectory)
+    public AccountWallet(ISaveStore saves)
     {
-        _path = Path.Combine(accountDirectory, "wallet.json");
-        _backupPath = Path.Combine(accountDirectory, "wallet.backup.json");
-        var save = SafeJsonFile.Read<WalletSave>(_path, _backupPath);
+        _saves = saves;
+        var save = saves.Read<WalletSave>(AccountDocument.Wallet);
         Gold = Math.Max(0L, save?.Gold ?? 0L);
         HunterMarks = Math.Max(0L, save?.HunterMarks ?? 0L);
     }
@@ -71,6 +69,18 @@ public sealed class AccountWallet
         return false;
     }
 
+    public void ApplyChange(long gold, long hunterMarks)
+    {
+        if (gold == 0L && hunterMarks == 0L)
+        {
+            return;
+        }
+
+        HunterMarks = Math.Max(0L, HunterMarks + hunterMarks);
+        SetGold(Math.Max(0L, Gold + gold));
+        TrySavePendingChanges();
+    }
+
     public void SavePendingChanges()
     {
         TrySavePendingChanges();
@@ -92,16 +102,14 @@ public sealed class AccountWallet
 
         try
         {
-            SafeJsonFile.Write(_path, _backupPath, new WalletSave(Gold, HunterMarks));
+            _saves.Write(AccountDocument.Wallet, new WalletSave(Gold, HunterMarks));
             _hasPendingChanges = false;
             return true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            GD.PushError($"Não foi possível salvar o ouro: {exception.Message}");
+            GameLog.ReportError($"Não foi possível salvar o ouro: {exception.Message}");
             return false;
         }
     }
-
-    private sealed record WalletSave(long Gold, long HunterMarks = 0L);
 }

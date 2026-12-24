@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using ArpgBase.Players;
 using Godot;
 
@@ -6,7 +7,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 20;
+    private const int ProtocolVersion = 22;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -108,7 +109,7 @@ public partial class GameRoom : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveIntroduction(string memberName, int protocolVersion)
+    private void ReceiveIntroduction(string memberName, int protocolVersion, bool isOnline)
     {
         if (protocolVersion != ProtocolVersion)
         {
@@ -117,6 +118,12 @@ public partial class GameRoom : Node
         }
 
         var memberId = Multiplayer.GetRemoteSenderId();
+        if (isOnline != GameSession.IsOnline)
+        {
+            RefuseMode(memberId, isOnline);
+            return;
+        }
+
         _memberNames[memberId] = memberName.Left(MaximumNameLength);
         MemberJoined?.Invoke(memberId);
         Notify($"{_memberNames[memberId]} está na sala.");
@@ -124,8 +131,22 @@ public partial class GameRoom : Node
 
     private void GreetMember(long memberId)
     {
-        RpcId(memberId, MethodName.ReceiveIntroduction, _character.Name, ProtocolVersion);
+        RpcId(memberId, MethodName.ReceiveIntroduction, _character.Name, ProtocolVersion, GameSession.IsOnline);
     }
+
+    private void RefuseMode(int memberId, bool isOnline)
+    {
+        if (Multiplayer.IsServer())
+        {
+            Multiplayer.MultiplayerPeer.DisconnectPeer(memberId);
+            Notify($"Um jogador no modo {DescribeMode(isOnline)} tentou entrar. A sala é {DescribeMode(!isOnline)}.");
+            return;
+        }
+
+        Close($"Esta sala é do modo {DescribeMode(isOnline)}, e você está no {DescribeMode(!isOnline)}.");
+    }
+
+    private static string DescribeMode(bool isOnline) => isOnline ? "online" : "offline";
 
     private void ForgetMember(long memberId)
     {
