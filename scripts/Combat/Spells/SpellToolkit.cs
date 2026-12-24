@@ -22,7 +22,18 @@ public sealed class SpellToolkit(
 
     public static Vector2 ClampAim(SkillCast cast)
     {
-        return cast.Origin + (cast.AimPosition - cast.Origin).LimitLength(AimedCastRange);
+        if (cast.Profile.Skill.IsCenteredOnCaster)
+        {
+            return cast.Caster.GlobalPosition;
+        }
+
+        return cast.Origin + (cast.AimPosition - cast.Origin).LimitLength(FindCastRange(cast));
+    }
+
+    public static float FindCastRange(SkillCast cast)
+    {
+        var targetRange = cast.Profile.Skill.TargetRange;
+        return targetRange > 0f ? targetRange : AimedCastRange;
     }
 
     public static HitPower CreatePower(SkillCast cast)

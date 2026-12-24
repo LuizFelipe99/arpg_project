@@ -157,10 +157,16 @@ public partial class CharacterSelection : Control
         return classButton;
     }
 
+    private string DescribeClass(CharacterClass characterClass)
+    {
+        var style = _catalog.GetCombatStyle(characterClass);
+        return $"{characterClass.Description}\n{style.Name}: {style.Description}";
+    }
+
     private void SelectClass(CharacterClass characterClass)
     {
         _selectedClass = characterClass;
-        _classDescriptionLabel.Text = characterClass.Description;
+        _classDescriptionLabel.Text = DescribeClass(characterClass);
         foreach (var (candidate, classButton) in _classButtons)
         {
             classButton.SetPressedNoSignal(candidate == characterClass);

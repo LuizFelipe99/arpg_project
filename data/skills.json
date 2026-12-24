@@ -287,7 +287,7 @@
   {
     "id": "leap_slam",
     "name": "Salto Esmagador",
-    "description": "Salta até o ponto escolhido e esmaga quem estiver lá.",
+    "description": "Salta para o meio dos inimigos e esmaga quem estiver lá. Cada um atingido enche a Fúria.",
     "element": "Physical",
     "iconPath": "res://assets/skills/leap_slam.png",
     "kind": "Leap",
@@ -306,7 +306,8 @@
       "Area"
     ],
     "visual": "Axe",
-    "resourceCost": 20
+    "resourceCost": 0,
+    "resourceGain": 5
   },
   {
     "id": "whirlwind",
@@ -336,14 +337,14 @@
   {
     "id": "axe_storm",
     "name": "Chuva de Machados",
-    "description": "Machados giram do céu sobre a área escolhida.",
+    "description": "Machados giram do céu em volta de onde você está.",
     "element": "Physical",
     "iconPath": "res://assets/skills/axe_storm.png",
     "kind": "Rain",
     "manaCost": 0,
     "cooldown": 7,
-    "damageMultiplier": 0.9,
-    "damagePerRank": 0.068,
+    "damageMultiplier": 1.05,
+    "damagePerRank": 0.079,
     "radius": 85,
     "count": 7,
     "duration": 1.8,
@@ -355,7 +356,8 @@
       "Duration"
     ],
     "visual": "Axe",
-    "resourceCost": 40
+    "resourceCost": 40,
+    "isCenteredOnCaster": true
   },
   {
     "id": "ground_rupture",
@@ -382,7 +384,7 @@
   {
     "id": "ragnarok",
     "name": "Ragnarök",
-    "description": "O golpe final do Viking. Gasta toda a Fúria e abre o chão em chamas por vários segundos: quanto mais Fúria, mais forte.",
+    "description": "O golpe final do Viking. Gasta toda a Fúria e abre o chão em chamas aos seus pés por vários segundos: quanto mais Fúria, mais forte.",
     "element": "Physical",
     "iconPath": "res://assets/skills/ragnarok.png",
     "kind": "Ground",
@@ -404,7 +406,8 @@
     "visual": "Axe",
     "resourceCost": 50,
     "consumesResource": true,
-    "damagePerResourceSpent": 0.012
+    "damagePerResourceSpent": 0.012,
+    "isCenteredOnCaster": true
   },
   {
     "id": "shield_bash",
@@ -433,7 +436,7 @@
   {
     "id": "shield_throw",
     "name": "Escudo Arremessado",
-    "description": "O escudo atravessa todos os inimigos no caminho.",
+    "description": "O escudo voa curto, atravessa os inimigos e provoca todos: eles largam o que faziam e vêm até você.",
     "element": "Physical",
     "iconPath": "res://assets/skills/shield_throw.png",
     "kind": "PiercingProjectile",
@@ -443,7 +446,7 @@
     "damagePerRank": 0.19,
     "radius": 0,
     "projectileSpeed": 700,
-    "projectileLifetime": 0.75,
+    "projectileLifetime": 0.42,
     "projectileScale": 2.4,
     "pace": "Quick",
     "armorDamageRatio": 1.0,
@@ -453,7 +456,8 @@
       "Projectile",
       "Armor"
     ],
-    "visual": "Shield"
+    "visual": "Shield",
+    "tauntSeconds": 3
   },
   {
     "id": "war_cry",
@@ -481,7 +485,7 @@
   {
     "id": "shield_wall",
     "name": "Muralha de Escudos",
-    "description": "Escudos orbitam você e golpeiam os inimigos.",
+    "description": "Escudos orbitam você, golpeiam os inimigos e prendem a atenção deles em você.",
     "element": "Physical",
     "iconPath": "res://assets/skills/shield_wall.png",
     "kind": "Aura",
@@ -502,7 +506,8 @@
       "Duration",
       "Armor"
     ],
-    "visual": "Shield"
+    "visual": "Shield",
+    "tauntSeconds": 1.5
   },
   {
     "id": "ancestor_judgement",
@@ -515,7 +520,7 @@
     "cooldown": 3,
     "damageMultiplier": 2.8,
     "damagePerRank": 0.2,
-    "radius": 320,
+    "radius": 230,
     "count": 10,
     "pace": "Powerful",
     "armorDamageRatio": 0.8,
@@ -530,7 +535,7 @@
   {
     "id": "ancestral_totem",
     "name": "Totem Ancestral",
-    "description": "Ergue um totem dos ancestrais que golpeia os inimigos por perto.",
+    "description": "Finca aos seus pés um totem dos ancestrais que golpeia os inimigos por perto.",
     "element": "Physical",
     "iconPath": "res://assets/skills/ancestral_totem.png",
     "kind": "Orb",
@@ -550,7 +555,8 @@
       "Area",
       "Duration"
     ],
-    "resourceCost": 35
+    "resourceCost": 35,
+    "isCenteredOnCaster": true
   },
   {
     "id": "flicker_strike",
@@ -686,7 +692,7 @@
     "cooldown": 3,
     "damageMultiplier": 2.6,
     "damagePerRank": 0.19,
-    "radius": 300,
+    "radius": 210,
     "count": 10,
     "pace": "Powerful",
     "tags": [
@@ -720,7 +726,7 @@
   {
     "id": "throwing_knife",
     "name": "Adaga Arremessada",
-    "description": "A adaga atravessa todos os inimigos no caminho.",
+    "description": "Uma adaga curta que atravessa os inimigos logo à frente e mantém o Ritmo.",
     "element": "Physical",
     "iconPath": "res://assets/skills/throwing_knife.png",
     "kind": "PiercingProjectile",
@@ -730,7 +736,7 @@
     "damagePerRank": 0.17,
     "radius": 0,
     "projectileSpeed": 820,
-    "projectileLifetime": 0.65,
+    "projectileLifetime": 0.32,
     "projectileScale": 1.4,
     "pace": "Quick",
     "tags": [
@@ -743,7 +749,7 @@
   {
     "id": "ricochet_blade",
     "name": "Lâmina Ricocheteante",
-    "description": "Lâmina que salta entre os inimigos perto do cursor.",
+    "description": "Lâmina que salta entre os inimigos perto de você.",
     "element": "Physical",
     "iconPath": "res://assets/skills/ricochet_blade.png",
     "kind": "Chain",
@@ -751,7 +757,7 @@
     "cooldown": 1.3,
     "damageMultiplier": 1.7,
     "damagePerRank": 0.125,
-    "radius": 240,
+    "radius": 200,
     "count": 6,
     "pace": "Quick",
     "tags": [
@@ -759,7 +765,8 @@
       "Physical",
       "Chain"
     ],
-    "visual": "Blade"
+    "visual": "Blade",
+    "targetRange": 220
   },
   {
     "id": "duel_stance",
@@ -836,7 +843,7 @@
   {
     "id": "shield_charge",
     "name": "Investida do Escudo",
-    "description": "Avança com o escudo à frente e atordoa os inimigos onde para.",
+    "description": "Avança com o escudo à frente, atordoa os inimigos onde para e os provoca.",
     "element": "Physical",
     "iconPath": "res://assets/skills/shield_charge.png",
     "kind": "Leap",
@@ -856,12 +863,13 @@
       "Area",
       "Armor"
     ],
-    "visual": "Shield"
+    "visual": "Shield",
+    "tauntSeconds": 3
   },
   {
     "id": "retaliation",
     "name": "Retaliação",
-    "description": "Devolve a força dos golpes recebidos numa onda de choque ao redor.",
+    "description": "Devolve num só golpe a força guardada no Castigo, numa onda de choque ao redor.",
     "element": "Physical",
     "iconPath": "res://assets/skills/retaliation.png",
     "kind": "Nova",
@@ -879,7 +887,8 @@
       "Area",
       "Armor"
     ],
-    "visual": "Shield"
+    "visual": "Shield",
+    "targetRange": 240
   },
   {
     "id": "shadow_bolt",
@@ -1025,8 +1034,8 @@
     "kind": "PiercingProjectile",
     "manaCost": 5,
     "cooldown": 0.6,
-    "damageMultiplier": 1.15,
-    "damagePerRank": 0.085,
+    "damageMultiplier": 0.86,
+    "damagePerRank": 0.064,
     "radius": 0,
     "projectileSpeed": 760,
     "projectileLifetime": 0.9,
@@ -1042,17 +1051,17 @@
   {
     "id": "raise_skeletons",
     "name": "Erguer Esqueletos",
-    "description": "Ergue esqueletos que lutam ao seu lado e envenenam o que atacam. Usar de novo troca os mais antigos.",
+    "description": "Ergue quatro esqueletos que caçam os inimigos, envenenam o que atacam e apanham no seu lugar. Usar de novo troca os mais antigos.",
     "element": "Poison",
     "iconPath": "res://assets/skills/raise_skeletons.png",
     "kind": "Summon",
     "manaCost": 24,
-    "cooldown": 15,
-    "damageMultiplier": 0.45,
-    "damagePerRank": 0.035,
+    "cooldown": 10,
+    "damageMultiplier": 0.6,
+    "damagePerRank": 0.046,
     "radius": 46,
-    "count": 3,
-    "duration": 15,
+    "count": 4,
+    "duration": 40,
     "pulseInterval": 1.0,
     "pace": "Powerful",
     "tags": [
@@ -1061,7 +1070,8 @@
       "Minion",
       "Duration"
     ],
-    "visual": "Bone"
+    "visual": "Bone",
+    "minionHealthRatio": 0.6
   },
   {
     "id": "plague_cloud",
@@ -1095,8 +1105,8 @@
     "kind": "Nova",
     "manaCost": 16,
     "cooldown": 4,
-    "damageMultiplier": 1.8,
-    "damagePerRank": 0.13,
+    "damageMultiplier": 1.53,
+    "damagePerRank": 0.111,
     "radius": 200,
     "pace": "Powerful",
     "tags": [
@@ -1115,8 +1125,8 @@
     "kind": "Chain",
     "manaCost": 10,
     "cooldown": 1.3,
-    "damageMultiplier": 1.6,
-    "damagePerRank": 0.12,
+    "damageMultiplier": 1.28,
+    "damagePerRank": 0.096,
     "radius": 260,
     "count": 6,
     "pace": "Quick",
@@ -1136,8 +1146,8 @@
     "kind": "Rain",
     "manaCost": 26,
     "cooldown": 7,
-    "damageMultiplier": 0.85,
-    "damagePerRank": 0.065,
+    "damageMultiplier": 0.72,
+    "damagePerRank": 0.055,
     "radius": 85,
     "count": 7,
     "duration": 1.8,

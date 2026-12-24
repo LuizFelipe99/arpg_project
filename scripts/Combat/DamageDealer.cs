@@ -2,6 +2,7 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Players;
+using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
 using Godot;
 
@@ -14,13 +15,22 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
     private const float ChainRange = 190f;
     private const float CombustionRadius = 95f;
 
-    public void Strike(Enemy enemy, Player source, Vector2 direction, HitPower power)
+    public void Strike(Enemy enemy, Player source, Vector2 direction, HitPower basePower)
     {
-        if (!enemy.IsAlive || source.IsEcho)
+        if (!enemy.IsAlive)
         {
             return;
         }
 
+        enemy.Provoke(source, basePower.TauntSeconds);
+        if (source.IsEcho)
+        {
+            return;
+        }
+
+        var target = MeasureTarget(enemy, source);
+        var power = source.Style.Sharpen(basePower, target);
+        source.Style.RecordStrike(target);
         enemy.TakeDamage(RollHit(enemy, source, direction, power));
         source.Vitals.Resource?.Gain(power.ResourceGain);
         var stats = source.Character.Stats;
@@ -38,6 +48,12 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
 
         Immobilize(enemy, power);
         ApplyEffect(enemy, source, power);
+    }
+
+    public static StrikeTarget MeasureTarget(Enemy enemy, Player source)
+    {
+        return new StrikeTarget(
+            enemy, enemy.GlobalPosition.DistanceTo(source.GlobalPosition), enemy.MaximumHealth);
     }
 
     public IReadOnlyCollection<Enemy> ChainFrom(Enemy firstEnemy, Player source, ChainPath path, HitPower power)

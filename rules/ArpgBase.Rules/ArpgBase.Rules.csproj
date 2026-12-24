@@ -15,6 +15,7 @@
     <Compile Include="$(Scripts)Rifts/*.cs" LinkBase="Rifts" />
     <Compile Include="$(Scripts)Skills/*.cs" LinkBase="Skills" />
     <Compile Include="$(Scripts)Persistence/*.cs" LinkBase="Persistence" />
+    <Compile Include="$(Scripts)Players/Styles/*.cs" LinkBase="Players/Styles" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(Scripts)Audio/AudioRules.cs" LinkBase="Audio" />
