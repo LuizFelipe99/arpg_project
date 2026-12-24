@@ -41,9 +41,33 @@ public partial class PlayerFrame : Control
         _belowFrame.MouseFilter = MouseFilterEnum.Ignore;
         _belowFrame.AddThemeConstantOverride("separation", (int)BelowFrameGap);
         AddChild(_belowFrame);
-        var resourceBar = new ResourceBar();
-        resourceBar.Initialize(player.Vitals, barsArea.Size.X);
-        AttachBelow(resourceBar);
+        AttachGauge(ReadResource, barsArea.Size.X);
+        AttachGauge(ReadStyle, barsArea.Size.X);
+    }
+
+    private void AttachGauge(Func<GaugeReading?> readGauge, float width)
+    {
+        var gaugeBar = new ResourceBar();
+        gaugeBar.Initialize(readGauge, width);
+        AttachBelow(gaugeBar);
+    }
+
+    private GaugeReading? ReadResource()
+    {
+        return _player.Vitals.Resource is { } resource
+            ? new GaugeReading(
+                resource.Definition.Name,
+                resource.Current,
+                resource.Definition.Maximum,
+                new Color(resource.Definition.ColorHex))
+            : null;
+    }
+
+    private GaugeReading? ReadStyle()
+    {
+        var style = _player.Style;
+        return new GaugeReading(
+            style.Definition.Name, style.Charge, style.Definition.MaximumCharge, new Color(style.Definition.ColorHex));
     }
 
     public void AttachBelow(Control control)

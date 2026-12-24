@@ -24,6 +24,8 @@ public partial class Enemy : CharacterBody2D
     private const float ReplicaSmoothing = 14f;
     private const float ReplicaTeleportDistance = 260f;
     private const float MinimumReplicaHealth = 1f;
+    private const float ProvokedReach = 70f;
+    private const float MaximumChaseSpeed = 245f;
 
     private static readonly Color EliteTint = new(1f, 0.78f, 0.35f);
     private static readonly Color FrozenTint = new(0.45f, 0.8f, 1.5f);
@@ -51,6 +53,8 @@ public partial class Enemy : CharacterBody2D
     private Vector2 _mirroredPosition;
     private bool _facesLeft;
     private Player? _allyPeriodicSource;
+    private Player? _provoker;
+    private float _provokedSecondsLeft;
 
     public event Action<Enemy, DamageHit>? Damaged;
     public event Action<Enemy, DamageHit>? Died;
@@ -75,6 +79,8 @@ public partial class Enemy : CharacterBody2D
     private float MoveSpeed => CalculateBaseSpeed() * Difficulty.MonsterSpeedMultiplier;
     public bool IsAwake { get; set; }
     public float FleeSpeed { get; set; }
+    public Player? Provoker => _provokedSecondsLeft > 0f && IsInstanceValid(_provoker) ? _provoker : null;
+    public virtual bool IgnoresDecoys => false;
     public float Health { get; private set; }
     public float MaximumHealth { get; private set; }
     public float HurtRadius { get; private set; }
@@ -170,6 +176,7 @@ public partial class Enemy : CharacterBody2D
 
     public void AdvanceStatus(float elapsedSeconds)
     {
+        _provokedSecondsLeft = Mathf.Max(0f, _provokedSecondsLeft - elapsedSeconds);
         _takePeriodicDamage ??= TakePeriodicDamage;
         Status.Advance(elapsedSeconds, IsReplica ? IgnorePeriodicDamage : _takePeriodicDamage);
     }
@@ -210,6 +217,17 @@ public partial class Enemy : CharacterBody2D
         }
 
         Collapse(finalHit);
+    }
+
+    public void Provoke(Player provoker, float seconds)
+    {
+        if (seconds <= 0f || IsReplica || ResistsControl)
+        {
+            return;
+        }
+
+        _provoker = provoker;
+        _provokedSecondsLeft = seconds;
     }
 
     public void Animate(float elapsedSeconds)
@@ -516,13 +534,26 @@ public partial class Enemy : CharacterBody2D
             return -steering.PursuitDirection * FleeSpeed;
         }
 
-        var isWithinReach = GlobalPosition.DistanceTo(target.GlobalPosition) < GetAttackReach() * 0.8f;
+        var distance = GlobalPosition.DistanceTo(target.GlobalPosition);
+        var preferredReach = Provoker is null ? GetAttackReach() * 0.8f : Math.Min(ProvokedReach, GetAttackReach() * 0.8f);
+        var isWithinReach = distance < preferredReach;
         if (isWithinReach && steering.HasClearPath)
         {
             return Vector2.Zero;
         }
 
-        return steering.PursuitDirection * MoveSpeed;
+        return steering.PursuitDirection * FindPursuitSpeed(distance);
+    }
+
+    private float FindPursuitSpeed(float distance)
+    {
+        if (distance < Definition.ChaseDistance || Definition.ChaseSpeed <= Definition.Speed)
+        {
+            return MoveSpeed;
+        }
+
+        var chaseSpeed = MoveSpeed * Definition.ChaseSpeed / Definition.Speed;
+        return Math.Max(MoveSpeed, Math.Min(MaximumChaseSpeed, chaseSpeed));
     }
 
     private void TryAttack(IEnemyTarget target, bool hasClearPath)

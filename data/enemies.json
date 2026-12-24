@@ -16,7 +16,8 @@
     "resistances": {
       "Poison": 0.2,
       "Fire": -0.15
-    }
+    },
+    "chaseSpeed": 165
   },
   {
     "id": "stalker",
@@ -35,7 +36,8 @@
     "resistances": {
       "Physical": 0.2,
       "Lightning": -0.15
-    }
+    },
+    "chaseSpeed": 225
   },
   {
     "id": "brute",
@@ -54,7 +56,8 @@
     "resistances": {
       "Physical": 0.3,
       "Death": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "ember_devourer",
@@ -146,7 +149,8 @@
     "resistances": {
       "Ice": 0.2,
       "Lightning": -0.25
-    }
+    },
+    "chaseSpeed": 165
   },
   {
     "id": "shell_crab",
@@ -191,7 +195,8 @@
     "resistances": {
       "Physical": 0.35,
       "Lightning": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "bog_spitter",
@@ -199,15 +204,15 @@
     "texturePath": "res://assets/pixel_crawler/undead/bog_spitter.png",
     "bloodColor": "9ac050",
     "health": 26,
-    "damage": 8,
+    "damage": 11,
     "speed": 92,
-    "attackRange": 340,
-    "attackInterval": 1.9,
+    "attackRange": 410,
+    "attackInterval": 1.7,
     "experience": 17,
     "dropChance": 0.11,
     "knockbackFactor": 1,
     "scale": 2.2,
-    "projectileSpeed": 265,
+    "projectileSpeed": 335,
     "projectileColor": "a8e04a",
     "animation": {
       "eliteTexturePath": "res://assets/pixel_crawler/undead/bog_spitter_elite.png",
@@ -304,7 +309,8 @@
     "resistances": {
       "Ice": 0.25,
       "Fire": -0.2
-    }
+    },
+    "chaseSpeed": 240
   },
   {
     "id": "ice_wraith",
@@ -312,15 +318,15 @@
     "texturePath": "res://assets/pixel_crawler/undead/ice_wraith.png",
     "bloodColor": "8fc0ff",
     "health": 30,
-    "damage": 9,
+    "damage": 13,
     "speed": 104,
-    "attackRange": 370,
-    "attackInterval": 1.8,
+    "attackRange": 440,
+    "attackInterval": 1.6,
     "experience": 22,
     "dropChance": 0.11,
     "knockbackFactor": 1,
     "scale": 2,
-    "projectileSpeed": 290,
+    "projectileSpeed": 360,
     "projectileColor": "9ce8ff",
     "slowOnHit": 0.35,
     "animation": {
@@ -419,7 +425,8 @@
       "Ice": 0.25,
       "Physical": 0.2,
       "Fire": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "tide_mother",
@@ -554,7 +561,8 @@
     "resistances": {
       "Fire": 0.25,
       "Ice": -0.2
-    }
+    },
+    "chaseSpeed": 165
   },
   {
     "id": "cinder_hound",
@@ -610,7 +618,8 @@
     "resistances": {
       "Fire": 0.2,
       "Poison": -0.15
-    }
+    },
+    "chaseSpeed": 240
   },
   {
     "id": "ash_wraith",
@@ -618,15 +627,15 @@
     "texturePath": "res://assets/pixel_crawler/undead/ash_wraith.png",
     "bloodColor": "ff8a4a",
     "health": 36,
-    "damage": 11,
+    "damage": 15,
     "speed": 104,
-    "attackRange": 370,
-    "attackInterval": 1.8,
+    "attackRange": 440,
+    "attackInterval": 1.6,
     "experience": 26,
     "dropChance": 0.11,
     "knockbackFactor": 1,
     "scale": 2,
-    "projectileSpeed": 290,
+    "projectileSpeed": 360,
     "projectileColor": "ff8a3a",
     "slowOnHit": 0,
     "animation": {
@@ -726,7 +735,8 @@
       "Fire": 0.3,
       "Physical": 0.25,
       "Ice": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "forge_heart",
@@ -932,7 +942,8 @@
     "resistances": {
       "Physical": 0.2,
       "Poison": -0.15
-    }
+    },
+    "chaseSpeed": 165
   },
   {
     "id": "orc_stalker",
@@ -987,7 +998,8 @@
     "resistances": {
       "Lightning": 0.2,
       "Ice": -0.15
-    }
+    },
+    "chaseSpeed": 225
   },
   {
     "id": "skeleton_grunt",
@@ -1042,7 +1054,8 @@
     "resistances": {
       "Poison": 0.4,
       "Fire": -0.15
-    }
+    },
+    "chaseSpeed": 165
   },
   {
     "id": "skeleton_rogue",
@@ -1097,7 +1110,8 @@
     "resistances": {
       "Physical": 0.2,
       "Lightning": -0.15
-    }
+    },
+    "chaseSpeed": 225
   },
   {
     "id": "skeleton_warrior",
@@ -1152,7 +1166,8 @@
     "resistances": {
       "Physical": 0.3,
       "Fire": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "ember_shaman",
@@ -1160,10 +1175,10 @@
     "texturePath": "res://assets/pixel_crawler/ember_orcs/shaman.png",
     "bloodColor": "a5323a",
     "health": 24,
-    "damage": 6,
-    "speed": 105,
-    "attackRange": 34,
-    "attackInterval": 0.9,
+    "damage": 8,
+    "speed": 92,
+    "attackRange": 400,
+    "attackInterval": 1.8,
     "experience": 6,
     "dropChance": 0.1,
     "knockbackFactor": 1.0,
@@ -1207,7 +1222,9 @@
     "resistances": {
       "Fire": 0.3,
       "Ice": -0.15
-    }
+    },
+    "projectileSpeed": 325,
+    "projectileColor": "ff8a3c"
   },
   {
     "id": "ember_cutthroat",
@@ -1262,7 +1279,8 @@
     "resistances": {
       "Fire": 0.2,
       "Lightning": -0.15
-    }
+    },
+    "chaseSpeed": 225
   },
   {
     "id": "ember_brute",
@@ -1318,7 +1336,8 @@
       "Fire": 0.3,
       "Physical": 0.15,
       "Ice": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "nyxhar",
@@ -1395,7 +1414,8 @@
     "resistances": {
       "Death": 0.25,
       "Lightning": -0.2
-    }
+    },
+    "chaseSpeed": 165
   },
   {
     "id": "night_hound",
@@ -1451,7 +1471,8 @@
     "resistances": {
       "Death": 0.2,
       "Fire": -0.2
-    }
+    },
+    "chaseSpeed": 240
   },
   {
     "id": "hollow_acolyte",
@@ -1459,15 +1480,15 @@
     "texturePath": "res://assets/pixel_crawler/umbral/hollow_acolyte.png",
     "bloodColor": "c08aff",
     "health": 39,
-    "damage": 12,
+    "damage": 17,
     "speed": 106,
-    "attackRange": 370,
-    "attackInterval": 1.8,
+    "attackRange": 440,
+    "attackInterval": 1.6,
     "experience": 29,
     "dropChance": 0.11,
     "knockbackFactor": 1,
     "scale": 2,
-    "projectileSpeed": 300,
+    "projectileSpeed": 370,
     "projectileColor": "f08cff",
     "slowOnHit": 0,
     "animation": {
@@ -1567,7 +1588,8 @@
       "Death": 0.2,
       "Physical": 0.25,
       "Lightning": -0.2
-    }
+    },
+    "chaseSpeed": 135
   },
   {
     "id": "umbrael",

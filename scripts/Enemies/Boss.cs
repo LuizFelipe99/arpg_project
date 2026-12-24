@@ -47,6 +47,8 @@ public partial class Boss : Enemy
     public bool IsShielded { get; set; }
     public bool IsVulnerable { get; set; }
 
+    public override bool IgnoresDecoys => true;
+
     protected override bool ResistsControl => true;
     protected override bool ShowsHealthBar => false;
     protected override float HealthGrowthPerLevel => 0.22f;

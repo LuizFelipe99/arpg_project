@@ -8,6 +8,7 @@ using ArpgBase.Rifts;
 using ArpgBase.Online;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
+using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
 using ArpgBase.World;
 
@@ -98,6 +99,8 @@ public sealed class GameCatalog
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
+    public IReadOnlyList<CombatStyleDefinition> CombatStyles { get; } =
+        LoadTable<CombatStyleDefinition>("combat_styles");
     public IReadOnlyList<ClassFamily> ClassFamilies { get; } = LoadTable<ClassFamily>("class_families");
     public IReadOnlyList<TreeUnlockRule> TreeUnlockRules { get; } = LoadTable<TreeUnlockRule>("tree_unlocks");
     public IReadOnlyList<SkillTagBalance> SkillTagBalances { get; } = LoadTable<SkillTagBalance>("skill_tag_balance");
@@ -122,6 +125,9 @@ public sealed class GameCatalog
     public PotionDefinition GetPotion(PotionType type) => Potions.Single(potion => potion.Type == type);
 
     public ElementDefinition GetElement(Element element) => Elements.Single(entry => entry.Element == element);
+
+    public CombatStyleDefinition GetCombatStyle(CharacterClass characterClass) =>
+        CombatStyles.Single(style => style.ClassId == characterClass.Id);
 
     public SkillDefinition GetSkill(string skillId) => _skillsById[skillId];
 
