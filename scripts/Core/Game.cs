@@ -443,6 +443,8 @@ public partial class Game : Node2D, ILiveAccount
         town.MerchantStand.PlayerLeft += _hud.CloseCounters;
         town.HunterStand!.Interacted += _hud.OpenHunter;
         town.HunterStand.PlayerLeft += _hud.CloseCounters;
+        town.MarketStand!.Interacted += _hud.OpenMarket;
+        town.MarketStand.PlayerLeft += _hud.CloseCounters;
         _rifts.PlaceEntrance(town);
         if (_navigator.SuspendedDefinition is not { } suspendedDefinition)
         {

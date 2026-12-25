@@ -27,7 +27,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
     public string InventoryHint => "Clique: anunciar no mercado";
     public bool RefusesLockedItems => true;
 
-    public void Initialize(MarketServices? services, ItemTooltip tooltip, PanelTabs counterTabs)
+    public void Initialize(MarketServices? services, ItemTooltip tooltip)
     {
         CustomMinimumSize = new Vector2(540f, 0f);
         var header = new PanelHeader();
@@ -35,7 +35,6 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 8);
         content.AddChild(header);
-        content.AddChild(counterTabs);
         AddChild(content);
         content.AddChild(_pageTabs);
         content.AddChild(_buyPage);

@@ -17,7 +17,6 @@ public partial class Hud : CanvasLayer
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
     private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
-    private static readonly string[] TradeTabTitles = ["Mercadora", "Mercado dos jogadores"];
 
     [Export] private PlayerFrame _playerFrame = null!;
     [Export] private Label _zoneLabel = null!;
@@ -182,6 +181,11 @@ public partial class Hud : CanvasLayer
         OpenCounter(_merchantPanel);
     }
 
+    public void OpenMarket()
+    {
+        OpenCounter(_marketPanel);
+    }
+
     public void OpenHunter()
     {
         OpenCounter(_hunterPanel);
@@ -317,18 +321,9 @@ public partial class Hud : CanvasLayer
         var marketServices = services.Market is { } market
             ? new MarketServices(character, catalog, services.Wallet, services.Actions, market)
             : null;
-        _merchantPanel.AttachTabs(CreateTradeTabs(0));
         _marketPanel = CreateStyledPanel<MarketPanel>();
-        _marketPanel.Initialize(marketServices, _itemTooltip, CreateTradeTabs(1));
+        _marketPanel.Initialize(marketServices, _itemTooltip);
         MoveChild(_marketPanel, _merchantPanel.GetIndex() + 1);
-    }
-
-    private PanelTabs CreateTradeTabs(int activeIndex)
-    {
-        var tabs = new PanelTabs();
-        tabs.Initialize(TradeTabTitles, activeIndex);
-        tabs.TabSelected += tabIndex => OpenCounter(tabIndex == 0 ? _merchantPanel : _marketPanel);
-        return tabs;
     }
 
     private void CreateRiftWindows(Character character, GameCatalog catalog, HudServices services)

@@ -41,7 +41,7 @@ O jogo abre na tela de login (`scenes/Login.tscn`).
 | Sem internet | Funciona | Não funciona |
 | Sala (P) | Só com quem está offline | Só com quem está online |
 | Sorteio de loot, craft, loja e trocas | No próprio jogo | No servidor |
-| Mercado dos jogadores | Não tem | Na Mercadora de qualquer cidade |
+| Mercado dos jogadores | Não tem | Na banca do mercado de qualquer cidade |
 
 - O personagem online começa do zero: nada do offline é enviado, porque o arquivo pode ter sido editado.
 - **Lembrar minha conta** guarda neste computador uma sessão que vale 30 dias, nunca a senha.
@@ -458,12 +458,14 @@ A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos 
 
 ### Mercado dos jogadores
 
-Só no online. Na Mercadora, a aba **Mercado dos jogadores** tem duas partes:
+Só no online, e separado da Mercadora: vender para ela continua igual. A **banca do mercado**, de toldo azul e creme, fica em todas as cidades, à esquerda da praça (`MarketCell` em `TownLayoutGenerator`, cena `scenes/MarketStand.tscn`), e aparece em azul no minimapa. A janela tem duas partes:
 
 - **Comprar:** busca por nome, tipo, classe ou atributo, com filtro de tipo e raridade e ordem por novidade, preço ou nível. A compra pede um segundo clique em Confirmar, tira o ouro e põe o item na mochila.
 - **Vender:** com a janela aberta, clique em um item da mochila (sem cadeado), escolha o preço e anuncie. Dá para retirar o item enquanto ninguém comprou. Quando ele é vendido, o ouro espera em **Receber**, mesmo que você esteja fora do jogo.
 
 O anúncio dura 7 dias. Depois disso ele some da busca, mas o item continua guardado até o dono retirar. Não há taxa. Por enquanto só equipamentos entram: essências, gemas e outras moedas não. `data/market.json` guarda o prazo, o limite de anúncios por conta, o preço máximo e o tamanho da página.
+
+A arte da banca é a barraca da mercadora do Pixel Crawler alterada (a licença permite alterar): toldo listrado, moedas e elmo no balcão, faixa com uma moeda e roupa roxa. Ela é gerada por `python tools/art/generate_market_stand.py`.
 
 ### Bolsinho
 
