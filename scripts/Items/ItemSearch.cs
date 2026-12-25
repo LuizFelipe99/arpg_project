@@ -6,10 +6,10 @@ public sealed class ItemSearch(GameCatalog catalog)
 {
     public bool Matches(ItemInstance item, string query)
     {
-        return SearchText.Matches(DescribeSearchableText(item), query);
+        return SearchText.Matches(Describe(item), query);
     }
 
-    private string DescribeSearchableText(ItemInstance item)
+    public string Describe(ItemInstance item)
     {
         var definition = catalog.GetItem(item.DefinitionId);
         var className = catalog.Classes.FirstOrDefault(characterClass => characterClass.Id == definition.ClassId)?.Name;

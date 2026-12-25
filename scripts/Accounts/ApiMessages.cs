@@ -29,3 +29,13 @@ public sealed record ActionRequest(
 
 public sealed record ActionReply(
     long Revision, JsonElement? Outcome, JsonElement? Change, CharacterDocument? CreatedCharacter);
+
+public sealed record OfferDocument(
+    Guid Id, JsonElement Item, long Price, string SellerName, DateTimeOffset ExpiresAt, bool IsOwn);
+
+public sealed record MarketPageDocument(IReadOnlyList<OfferDocument> Offers, bool HasNextPage);
+
+public sealed record OwnListingDocument(
+    Guid Id, JsonElement Item, long Price, DateTimeOffset ExpiresAt, bool IsSold);
+
+public sealed record OwnMarketDocument(IReadOnlyList<OwnListingDocument> Listings);

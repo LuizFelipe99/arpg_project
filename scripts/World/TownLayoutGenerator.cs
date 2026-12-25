@@ -15,6 +15,8 @@ public static class TownLayoutGenerator
     private static readonly Vector2I PoolSize = new(4, 2);
     private static readonly Vector2I YardOffset = new(0, 15);
     private static readonly Rect2I YardArea = new(-10, -4, 21, 9);
+    private static readonly Vector2I MarketOffset = new(-8, 3);
+    private static readonly Rect2I MarketArea = new(-2, -2, 5, 4);
 
     private static readonly Vector2I[] PoolOffsets =
     [
@@ -59,6 +61,7 @@ public static class TownLayoutGenerator
         layout.StashCell = center + new Vector2I(4, -4);
         layout.MerchantCell = center + new Vector2I(-4, -4);
         layout.HunterCell = center + new Vector2I(5, 4);
+        layout.MarketCell = center + MarketOffset;
         layout.WaypointCell = center + Vector2I.Right * 4;
         layout.RiftCell = center + new Vector2I(0, -7);
         layout.TrainingCell = center + new Vector2I(-5, 5);
@@ -76,7 +79,8 @@ public static class TownLayoutGenerator
             var isStreet = Math.Abs(offset.Y) <= StreetRadius;
             var isYardStreet = Math.Abs(offset.X) <= StreetRadius && offset.Y > 0 && offset.Y < YardOffset.Y;
             var isYard = YardArea.HasPoint(offset - YardOffset);
-            if (isPlaza || isStreet || isYardStreet || isYard)
+            var isMarket = MarketArea.HasPoint(offset - MarketOffset);
+            if (isPlaza || isStreet || isYardStreet || isYard || isMarket)
             {
                 layout.PavedCells.Add(cell);
             }

@@ -85,6 +85,8 @@ public partial class OnlineLink : Node
         }
     }
 
+    public OnlineMarket OpenMarket(GameCatalog catalog) => new(_api, catalog);
+
     public Task<ActionOutcome> RunAsync(Guid? characterId, GameAction action)
     {
         var completion = new TaskCompletionSource<ActionOutcome>();

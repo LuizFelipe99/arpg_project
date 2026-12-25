@@ -22,6 +22,7 @@ public partial class Zone : Node2D
     [Export] private PackedScene _stashScene = null!;
     [Export] private PackedScene _merchantScene = null!;
     [Export] private PackedScene _hunterScene = null!;
+    [Export] private PackedScene _marketScene = null!;
     [Export] private PackedScene _waypointScene = null!;
     [Export] private PackedScene _portalScene = null!;
     [Export] private PackedScene _townPortalScene = null!;
@@ -46,6 +47,7 @@ public partial class Zone : Node2D
     public Interactable? Stash { get; private set; }
     public Interactable? MerchantStand { get; private set; }
     public Interactable? HunterStand { get; private set; }
+    public Interactable? MarketStand { get; private set; }
     public IReadOnlyList<MapMechanicSite> Mechanics => _mechanics;
     public IReadOnlyList<Portal> RiftPortals => _riftPortals;
 
@@ -310,6 +312,11 @@ public partial class Zone : Node2D
         if (Layout.HunterCell is { } hunterCell)
         {
             HunterStand = PlaceScene<Interactable>(_hunterScene, _standingProps, ZoneLayout.ToPosition(hunterCell));
+        }
+
+        if (Layout.MarketCell is { } marketCell)
+        {
+            MarketStand = PlaceScene<Interactable>(_marketScene, _standingProps, ZoneLayout.ToPosition(marketCell));
         }
 
         if (Layout.WorkbenchCell is { } workbenchCell)

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Stash.tscn" id="30"]
 [ext_resource type="PackedScene" path="res://scenes/Merchant.tscn" id="31"]
 [ext_resource type="PackedScene" path="res://scenes/Hunter.tscn" id="32"]
+[ext_resource type="PackedScene" path="res://scenes/MarketStand.tscn" id="33"]
 [ext_resource type="Script" path="res://scripts/World/Zone.cs" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/Torch.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/House.tscn" id="3"]
@@ -28,3 +29,4 @@ _workbenchScene = ExtResource("20")
 _stashScene = ExtResource("30")
 _merchantScene = ExtResource("31")
 _hunterScene = ExtResource("32")
+_marketScene = ExtResource("33")

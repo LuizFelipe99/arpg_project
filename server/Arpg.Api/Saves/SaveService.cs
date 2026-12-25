@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Arpg.Api.Market;
 using Arpg.Api.Persistence;
 using ArpgBase.Actions;
 using ArpgBase.Authority;
@@ -12,6 +13,7 @@ public sealed class SaveService(
     SaveGate gate,
     AccountAuthority authority,
     DatabaseItemExchange exchange,
+    DatabaseMarketBoard market,
     TimeProvider clock,
     ILogger<SaveService> logger)
 {
@@ -61,7 +63,7 @@ public sealed class SaveService(
 
         var result = action is null
             ? null
-            : await authority.RunAsync(state, request.CharacterId, action, exchange, clock.GetUtcNow());
+            : await authority.RunAsync(state, request.CharacterId, action, exchange, market, clock.GetUtcNow());
         if (result?.PaceWarning is { } paceWarning)
         {
             logger.LogWarning("Ritmo suspeito na conta {AccountId}: {Pace}", accountId, paceWarning);

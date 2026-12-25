@@ -1,0 +1,6 @@
+{
+  "listingDays": 7,
+  "maximumListings": 20,
+  "maximumPrice": 999999999,
+  "pageSize": 7
+}

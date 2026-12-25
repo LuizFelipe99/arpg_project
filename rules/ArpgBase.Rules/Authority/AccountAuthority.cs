@@ -15,9 +15,15 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
 
     private readonly LootClerk _lootClerk = new(catalog, limits);
     private readonly TradeClerk _tradeClerk = new();
+    private readonly MarketClerk _marketClerk = new(catalog);
 
     public async Task<ActionResult> RunAsync(
-        AccountState state, Guid? characterId, GameAction action, IItemExchange exchange, DateTimeOffset now)
+        AccountState state,
+        Guid? characterId,
+        GameAction action,
+        IItemExchange exchange,
+        IMarketBoard market,
+        DateTimeOffset now)
     {
         if (action is CreateCharacter creation)
         {
@@ -33,6 +39,7 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
         {
             DropItem or PickUpItem or OfferTrade or CheckTrade or CancelTrade =>
                 await ExchangeAsync(state, knownId, action, exchange),
+            MarketAction marketAction => await _marketClerk.RunAsync(state, knownId, marketAction, market, now),
             CompleteContract completion => RewardContract(state, knownId, save, completion, now),
             CollectLoot loot => Collect(state, knownId, save, loot, now),
             _ => Execute(state, knownId, save, action)
