@@ -60,6 +60,7 @@ public sealed class GameCatalog
     }
 
     public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
+    public IReadOnlyList<WeatherDefinition> Weathers { get; } = LoadTable<WeatherDefinition>("weathers");
     public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
     public CompanionDefinition Companion { get; } = Load<CompanionDefinition>("companion");
     public StashRules Stash { get; } = Load<StashRules>("stash");
