@@ -25,8 +25,8 @@ public partial class StoryCaption : Label
     {
         AnchorLeft = AnchorRight = 0.5f;
         AnchorTop = AnchorBottom = 1f;
-        OffsetLeft = -360f;
-        OffsetRight = 360f;
+        OffsetLeft = -430f;
+        OffsetRight = 430f;
         OffsetTop = -262f;
         OffsetBottom = -192f;
         HorizontalAlignment = HorizontalAlignment.Center;

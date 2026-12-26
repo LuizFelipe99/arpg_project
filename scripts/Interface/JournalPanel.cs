@@ -92,6 +92,8 @@ public partial class JournalPanel : PanelContainer
         var quests = _character.Quests;
         var isOpen = quests.IsOpen(_chapter);
         _tabs.Select(quests.Chapters.TakeWhile(chapter => chapter != _chapter).Count());
+        GetTree().Connect(
+            SceneTree.SignalName.ProcessFrame, Callable.From(ShrinkToContent), (uint)ConnectFlags.OneShot);
         _titleLabel.Text = isOpen ? _chapter.Title : "Página em branco";
         _storyLabel.Text = isOpen ? _chapter.Story : DescribeLock();
         foreach (var child in _questList.GetChildren())
@@ -108,6 +110,11 @@ public partial class JournalPanel : PanelContainer
         {
             _questList.AddChild(CreateQuestEntry(quest));
         }
+    }
+
+    private void ShrinkToContent()
+    {
+        ResetSize();
     }
 
     private string DescribeLock()
