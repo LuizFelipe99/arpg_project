@@ -46,13 +46,13 @@ public partial class Hud : CanvasLayer
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
     private GemPanel _gemPanel = null!;
-    private AuraPanel _auraPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private ContractTrackerView _contractTrackerView = null!;
     private CurrencyApplier _currencyApplier = null!;
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
     private RiftLeavePrompt _riftLeavePrompt = null!;
+    private AuraPanel _auraPanel = null!;
     private Player _player = null!;
     private Tween? _announcementTween;
     private Tween? _damageFlashTween;
@@ -453,9 +453,8 @@ public partial class Hud : CanvasLayer
     {
         Control[] leftWindows =
         [
-            _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel,
-            _auraPanel
+            _characterWindow, _auraPanel, _augmentPanel, _worldMapPanel, _stashPanel,
+            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows)

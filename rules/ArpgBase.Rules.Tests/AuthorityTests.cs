@@ -180,6 +180,17 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task AnAuraIsOnlyWornAfterItIsUnlocked()
+    {
+        var newcomer = Hero(await CreateAccountAsync()) with { AuraId = "nightmare_wisps" };
+        var veteran = newcomer with { ClearedDifficultyIds = ["normal", "nightmare"] };
+
+        Assert.Equal("none", new Character(newcomer, Catalog).ToSave().AuraId);
+        Assert.Equal("nightmare_wisps", new Character(veteran, Catalog).ToSave().AuraId);
+        Assert.Equal("none", new Character(newcomer with { AuraId = null }, Catalog).Auras.Worn.Id);
+    }
+
+    [Fact]
     public async Task ProgressFollowsTheOrderOfTheGame()
     {
         var state = await CreateAccountAsync();
@@ -204,17 +215,6 @@ public sealed class AuthorityTests
         var paid = await RunAsync(state, new CompleteContract(contract.Id));
         Assert.Equal(contract.Marks, paid.Change!.HunterMarks);
         Assert.False((await RunAsync(paid.State, new CompleteContract(contract.Id))).Outcome.IsCompleted);
-    }
-
-    [Fact]
-    public async Task AnAuraIsOnlyWornAfterItIsUnlocked()
-    {
-        var newcomer = Hero(await CreateAccountAsync()) with { AuraId = "nightmare_wisps" };
-        var veteran = newcomer with { ClearedDifficultyIds = ["normal", "nightmare"] };
-
-        Assert.Equal("none", new Character(newcomer, Catalog).ToSave().AuraId);
-        Assert.Equal("nightmare_wisps", new Character(veteran, Catalog).ToSave().AuraId);
-        Assert.Equal("none", new Character(newcomer with { AuraId = null }, Catalog).Auras.Worn.Id);
     }
 
     [Fact]
