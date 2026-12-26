@@ -23,6 +23,7 @@ public partial class CosmeticPanel : PanelContainer
     private readonly List<CompanionSprite> _companions = [];
 
     private Character _character = null!;
+    private bool _isShrinking;
 
     public void Initialize(Character character, GameCatalog catalog)
     {
@@ -147,12 +148,24 @@ public partial class CosmeticPanel : PanelContainer
             refreshCard();
         }
 
+        ShrinkOnNextFrame();
+    }
+
+    private void ShrinkOnNextFrame()
+    {
+        if (_isShrinking)
+        {
+            return;
+        }
+
+        _isShrinking = true;
         GetTree().Connect(
             SceneTree.SignalName.ProcessFrame, Callable.From(ShrinkToContent), (uint)ConnectFlags.OneShot);
     }
 
     private void ShrinkToContent()
     {
+        _isShrinking = false;
         ResetSize();
     }
 
