@@ -10,7 +10,7 @@ namespace ArpgBase.Interface;
 public partial class BestiaryPanel : PanelContainer
 {
     private const float ContentWidth = 560f;
-    private const float ListHeight = 500f;
+    private const float ListHeight = 480f;
     private const float ScrollBarGap = 16f;
     private const int NameFontSize = 16;
     private const int TextFontSize = 14;
@@ -31,6 +31,7 @@ public partial class BestiaryPanel : PanelContainer
     private GameCatalog _catalog = null!;
     private List<string> _pages = [];
     private int _pageIndex;
+    private bool _isShrinking;
 
     public void Initialize(Character character, GameCatalog catalog)
     {
@@ -76,7 +77,7 @@ public partial class BestiaryPanel : PanelContainer
 
     private void RefreshWhenVisible()
     {
-        if (!Visible)
+        if (!IsInsideTree() || !IsVisibleInTree())
         {
             return;
         }
@@ -92,6 +93,26 @@ public partial class BestiaryPanel : PanelContainer
         {
             _list.AddChild(CreateRow(entry));
         }
+
+        ShrinkOnNextFrame();
+    }
+
+    private void ShrinkOnNextFrame()
+    {
+        if (_isShrinking)
+        {
+            return;
+        }
+
+        _isShrinking = true;
+        GetTree().Connect(
+            SceneTree.SignalName.ProcessFrame, Callable.From(ShrinkToContent), (uint)ConnectFlags.OneShot);
+    }
+
+    private void ShrinkToContent()
+    {
+        _isShrinking = false;
+        ResetSize();
     }
 
     private HBoxContainer CreateRow(BestiaryEntry entry)
