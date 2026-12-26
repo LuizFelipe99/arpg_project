@@ -58,6 +58,7 @@
     <Compile Include="$(Scripts)World/MapMechanicDefinition.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/SceneryDefinition.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/TownPortalRules.cs" LinkBase="World" />
+    <Compile Include="$(Scripts)World/WeatherDefinition.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/ZoneDefinition.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/ZoneVisit.cs" LinkBase="World" />
   </ItemGroup>
