@@ -183,6 +183,8 @@ Cada chefe dos atos tem 3 itens **Únicos** (cor verde-água: Elementalista, Vik
 
 Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada vitória também dá fragmentos daquele chefe (1 no Normal, 2 no Pesadelo e 3 no Inferno), guardados no personagem; com 8, a mercadora troca por um único daquele chefe da sua especialização ou, se ela não tiver nenhum, da sua família. O mapa do mundo lista os únicos de cada chefe dos atos, e a aba Chefes da Fenda lista os de cada chefe da Fenda com o efeito, com "???" nos que você ainda não encontrou. A descrição do item diz de qual chefe ele é exclusivo.
 
+Cada único tem uma frase de história no fim da descrição, no campo `lore` de `data/uniques.json`.
+
 Únicos dos chefes da Fenda:
 
 | Chefe | Mago | Guerreiro | Arqueiro |

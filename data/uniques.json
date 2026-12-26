@@ -13,6 +13,7 @@
       "bossEnemyId": "ember_devourer",
       "classId": "arcanist",
       "baseItemId": "ember_staff",
+      "lore": "A brasa na ponta ainda procura o que comer.",
       "effect": {
         "skillId": "fireball",
         "transformation": "ScorchedGround",
@@ -39,6 +40,7 @@
       "bossEnemyId": "ember_devourer",
       "classId": "viking",
       "baseItemId": "great_axe",
+      "lore": "O cabo está morno. Sempre esteve, mesmo na neve.",
       "effect": {
         "skillId": "cleave",
         "transformation": "BurstingTargets",
@@ -61,6 +63,7 @@
       "bossEnemyId": "tide_mother",
       "classId": "arcanist",
       "baseItemId": "ice_staff",
+      "lore": "Ela o usava para apontar o caminho de casa aos barcos.",
       "effect": {
         "skillId": "ice_lance",
         "transformation": "Returning",
@@ -83,6 +86,7 @@
       "bossEnemyId": "tide_mother",
       "classId": "viking",
       "baseItemId": "oak_shield",
+      "lore": "Dentro dele a maré sobe e desce, mesmo longe do mar.",
       "effect": {
         "skillId": "shield_throw",
         "transformation": "Ricochet",
@@ -109,6 +113,7 @@
       "bossEnemyId": "winter_queen",
       "classId": "arcanist",
       "baseItemId": "ice_wand",
+      "lore": "Com ela, a rainha congelou o próprio coração primeiro.",
       "effect": {
         "skillId": "frost_nova",
         "transformation": "Echo",
@@ -135,6 +140,7 @@
       "bossEnemyId": "winter_queen",
       "classId": "viking",
       "baseItemId": "iron_helmet",
+      "lore": "A guarda do norte ainda se ajoelha quando o vê.",
       "effect": {
         "skillId": "ground_rupture",
         "transformation": "RadialShards",
@@ -161,6 +167,7 @@
       "bossEnemyId": "forge_heart",
       "classId": "arcanist",
       "baseItemId": "moon_amulet",
+      "lore": "Bate devagar. Não tente acertar o seu passo com o dele.",
       "effect": {
         "skillId": "meteor_rain",
         "transformation": "Colossal",
@@ -183,6 +190,7 @@
       "bossEnemyId": "forge_heart",
       "classId": "viking",
       "baseItemId": "war_hammer",
+      "lore": "As marcas no metal são de dentro para fora.",
       "effect": {
         "skillId": "ancestor_judgement",
         "transformation": "ChainingTargets",
@@ -209,6 +217,7 @@
       "bossEnemyId": "ember_devourer",
       "classId": "duelist",
       "baseItemId": "duelist_saber",
+      "lore": "Quem a forjou esqueceu de apagar o fogo.",
       "effect": {
         "skillId": "flicker_strike",
         "transformation": "RadialShards",
@@ -235,6 +244,7 @@
       "bossEnemyId": "tide_mother",
       "classId": "duelist",
       "baseItemId": "duelist_rapier",
+      "lore": "Encoste o ouvido na lâmina: alguém canta lá embaixo.",
       "effect": {
         "skillId": "throwing_knife",
         "transformation": "Ricochet",
@@ -261,6 +271,7 @@
       "bossEnemyId": "winter_queen",
       "classId": "duelist",
       "baseItemId": "iron_helmet",
+      "lore": "Feito para uma rainha que saía sem ser reconhecida.",
       "effect": {
         "skillId": "steel_whirl",
         "transformation": "Echo",
@@ -287,6 +298,7 @@
       "bossEnemyId": "forge_heart",
       "classId": "duelist",
       "baseItemId": "duelist_saber",
+      "lore": "Esfriada na mesma água que apagou a oficina do Bastião.",
       "effect": {
         "skillId": "thousand_cuts",
         "transformation": "ChainingTargets",
@@ -313,6 +325,7 @@
       "bossEnemyId": "gorrak",
       "classId": "reaper",
       "baseItemId": "death_staff",
+      "lore": "A pedra lembra de cada queda.",
       "effect": {
         "skillId": "soul_rain",
         "transformation": "Colossal",
@@ -335,6 +348,7 @@
       "bossEnemyId": "gorrak",
       "classId": "guardian",
       "baseItemId": "great_helm",
+      "lore": "Pesa mais quando alguém tem medo por perto.",
       "effect": {
         "skillId": "shield_charge",
         "transformation": "RadialShards",
@@ -361,6 +375,7 @@
       "bossEnemyId": "gorrak",
       "classId": "volley",
       "baseItemId": "long_bow",
+      "lore": "Cada corda partida abriu um vale em algum lugar.",
       "effect": {
         "skillId": "spike_trap",
         "transformation": "Stunning",
@@ -383,6 +398,7 @@
       "bossEnemyId": "vexara",
       "classId": "reaper",
       "baseItemId": "death_wand",
+      "lore": "O fio que ela tece não aparece, só o que ele puxa.",
       "effect": {
         "skillId": "void_orb",
         "transformation": "Pulling",
@@ -405,6 +421,7 @@
       "bossEnemyId": "vexara",
       "classId": "duelist",
       "baseItemId": "duelist_rapier",
+      "lore": "A segunda estocada é de alguém que você quase foi.",
       "effect": {
         "skillId": "lunge",
         "transformation": "Echo",
@@ -431,6 +448,7 @@
       "bossEnemyId": "vexara",
       "classId": "marksman",
       "baseItemId": "hunting_bow",
+      "lore": "A flecha volta porque nunca teve certeza de ter ido.",
       "effect": {
         "skillId": "piercing_arrow",
         "transformation": "Returning",
@@ -453,6 +471,7 @@
       "bossEnemyId": "morvhal",
       "classId": "necromancer",
       "baseItemId": "poison_staff",
+      "lore": "Floresce em qualquer chão, até no seu.",
       "effect": {
         "skillId": "plague_cloud",
         "transformation": "Seeking",
@@ -475,6 +494,7 @@
       "bossEnemyId": "morvhal",
       "classId": "viking",
       "baseItemId": "iron_axe",
+      "lore": "Nenhuma ferida dele fechou. Algumas deram flores.",
       "effect": {
         "skillId": "whirlwind",
         "transformation": "HuntingSparks",
@@ -501,6 +521,7 @@
       "bossEnemyId": "morvhal",
       "classId": "venom",
       "baseItemId": "venom_bow",
+      "lore": "O veneno escolhe o próximo sozinho.",
       "effect": {
         "skillId": "jumping_venom",
         "transformation": "Fork",
@@ -523,6 +544,7 @@
       "bossEnemyId": "kaelthar",
       "classId": "necromancer",
       "baseItemId": "amber_amulet",
+      "lore": "Falta uma engrenagem. Ele a procura desde amanhã.",
       "effect": {
         "skillId": "raise_skeletons",
         "transformation": "Swift",
@@ -545,6 +567,7 @@
       "bossEnemyId": "kaelthar",
       "classId": "viking",
       "baseItemId": "north_sword",
+      "lore": "O primeiro golpe avisa. O segundo já aconteceu.",
       "effect": {
         "skillId": "leap_slam",
         "transformation": "Echo",
@@ -571,6 +594,7 @@
       "bossEnemyId": "kaelthar",
       "classId": "marksman",
       "baseItemId": "long_bow",
+      "lore": "Três flechas, um só instante. O relógio não discutiu.",
       "effect": {
         "skillId": "final_shot",
         "transformation": "Echo",
@@ -597,6 +621,7 @@
       "bossEnemyId": "nyxhar",
       "classId": "arcanist",
       "baseItemId": "moon_amulet",
+      "lore": "Ainda há marcas de martelo na parte de dentro.",
       "effect": {
         "skillId": "frost_nova",
         "transformation": "Echo",
@@ -623,6 +648,7 @@
       "bossEnemyId": "nyxhar",
       "classId": "guardian",
       "baseItemId": "great_helm",
+      "lore": "Quatro chaves para trancar uma porta que ninguém fechou.",
       "effect": {
         "skillId": "shield_charge",
         "transformation": "RadialShards",
@@ -649,6 +675,7 @@
       "bossEnemyId": "nyxhar",
       "classId": "venom",
       "baseItemId": "venom_bow",
+      "lore": "Tudo o que a Fenda partiu passa pela mesma corda.",
       "effect": {
         "skillId": "jumping_venom",
         "transformation": "Fork",
@@ -671,6 +698,7 @@
       "bossEnemyId": "umbrael",
       "classId": "reaper",
       "baseItemId": "death_staff",
+      "lore": "Onde ele toca o chão, a noite demora mais a passar.",
       "effect": {
         "skillId": "harvest",
         "transformation": "BurstingTargets",
@@ -693,6 +721,7 @@
       "bossEnemyId": "umbrael",
       "classId": "guardian",
       "baseItemId": "tower_shield",
+      "lore": "Não reflete nada. Nem quem o segura.",
       "effect": {
         "skillId": "retaliation",
         "transformation": "RadialShards",
@@ -719,6 +748,7 @@
       "bossEnemyId": "umbrael",
       "classId": "volley",
       "baseItemId": "hunting_bow",
+      "lore": "Feito para acertar estrelas. Acertou a maioria.",
       "effect": {
         "skillId": "arrow_rain",
         "transformation": "BouncingImpact",

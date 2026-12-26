@@ -10,6 +10,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private const string GainColorHex = "7fe08a";
     private const string LossColorHex = "ff7a6b";
     private const string AnchorColorHex = "7fa8e0";
+    private const string LoreColorHex = "c9ad7f";
 
     private readonly ItemStatMeasurer _measurer = new(catalog);
 
@@ -65,7 +66,8 @@ public sealed class ItemDescriber(GameCatalog catalog)
 
         var bossName = catalog.GetEnemy(unique.BossEnemyId).Name;
         return $"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
-            + $"\n[color=#{MutedColorHex}]Exclusivo de {bossName}[/color]";
+            + $"\n[color=#{MutedColorHex}]Exclusivo de {bossName}[/color]"
+            + $"\n\n[color=#{LoreColorHex}]“{unique.Lore}”[/color]";
     }
 
     private string DescribeSockets(ItemInstance item)
