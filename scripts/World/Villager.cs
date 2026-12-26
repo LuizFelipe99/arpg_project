@@ -15,6 +15,7 @@ public partial class Villager : Interactable
     private const uint PlayerLayer = 2;
 
     private static readonly Vector2 SpeechSize = new(260f, 70f);
+    private static readonly Color BodyTint = new(0.78f, 0.76f, 0.78f);
     private static readonly Color ShadowColor = new(0f, 0f, 0f, 0.35f);
     private static readonly Color MarkColor = new(1f, 0.82f, 0.32f);
     private static readonly Color MarkEdgeColor = new(0.16f, 0.1f, 0.08f);
@@ -41,6 +42,7 @@ public partial class Villager : Interactable
         {
             Texture = art,
             Scale = Vector2.One * ArtScale,
+            Modulate = BodyTint,
             Position = new Vector2(BodyCenterOffset, -art.GetHeight() * ArtScale / 2f),
             TextureFilter = TextureFilterEnum.Nearest
         });

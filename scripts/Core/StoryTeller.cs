@@ -25,7 +25,7 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
 
         if (_describedZoneIds.Add(zone.Id) && rules.ZoneLines.TryGetValue(zone.Id, out var zoneLine))
         {
-            narrate(zoneLine, StoryTone.Narration);
+            narrate(zoneLine, StoryTone.Place);
         }
     }
 
