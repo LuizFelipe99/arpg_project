@@ -6,13 +6,13 @@ namespace ArpgBase.Interface;
 
 public partial class AuraPanel : PanelContainer
 {
-    private const int ColumnCount = 4;
+    private const int ColumnCount = 6;
     private const int DetailFontSize = 12;
     private const float LockedOpacity = 0.35f;
 
-    private static readonly Vector2 CardSize = new(170f, 176f);
-    private static readonly Vector2 StageSize = new(154f, 100f);
-    private static readonly Vector2 FeetPosition = new(77f, 82f);
+    private static readonly Vector2 CardSize = new(152f, 220f);
+    private static readonly Vector2 StageSize = new(136f, 118f);
+    private static readonly Vector2 FeetPosition = new(68f, 100f);
     private static readonly Color WornColor = new(0.93f, 0.72f, 0.28f);
     private static readonly Color HintColor = new(0.75f, 0.73f, 0.8f);
 
@@ -82,6 +82,14 @@ public partial class AuraPanel : PanelContainer
         {
             Refresh(card);
         }
+
+        GetTree().Connect(
+            SceneTree.SignalName.ProcessFrame, Callable.From(ShrinkToContent), (uint)ConnectFlags.OneShot);
+    }
+
+    private void ShrinkToContent()
+    {
+        ResetSize();
     }
 
     private void Refresh(AuraCard card)

@@ -5,7 +5,8 @@ namespace ArpgBase.Players;
 public partial class AuraSprite : Node2D
 {
     private const float FloorSquash = 0.45f;
-    private const float BodyHeight = 46f;
+    private const float BodyHeight = 66f;
+    private const float CrownHeight = 88f;
     private const float AuraRadius = 26f;
     private const int MoteCount = 9;
     private const int RippleCount = 3;
@@ -112,7 +113,7 @@ public partial class AuraSprite : Node2D
         DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, FloorSquash));
         for (var ring = 0; ring < 4; ring++)
         {
-            DrawCircle(Vector2.Zero, AuraRadius + 8f - ring * 7f, new Color(_mainColor, 0.09f));
+            DrawCircle(Vector2.Zero, AuraRadius + 8f - ring * 7f, new Color(_mainColor, 0.12f));
         }
 
         DrawSetTransform(Vector2.Zero);
@@ -132,8 +133,8 @@ public partial class AuraSprite : Node2D
             var height = (isRising ? progress : 1f - progress) * (BodyHeight + 14f);
             var sway = Mathf.Sin(_elapsedSeconds * 1.1f + index) * 3f;
             var position = PlaceAround(angle, AuraRadius - 4f) + new Vector2(sway, -height);
-            var color = new Color(index % 3 == 0 ? _lightColor : _mainColor, Mathf.Sin(progress * Mathf.Pi) * 0.75f);
-            var size = 1.5f + index % 3 * 0.6f;
+            var color = new Color(index % 3 == 0 ? _lightColor : _mainColor, Mathf.Sin(progress * Mathf.Pi) * 0.9f);
+            var size = 2f + index % 3 * 0.7f;
             if (isRising)
             {
                 DrawDiamond(position, size, size * 1.8f, color);
@@ -172,7 +173,7 @@ public partial class AuraSprite : Node2D
             }
 
             var bob = Mathf.Sin(_elapsedSeconds * 1.2f + index * 0.9f) * 1.5f;
-            var position = PlaceAround(angle, 17f) + new Vector2(0f, -BodyHeight - 17f + bob);
+            var position = PlaceAround(angle, 17f) + new Vector2(0f, -CrownHeight + bob);
             DrawDiamond(position, 2.6f, 6f, new Color(_mainColor, 0.85f));
             DrawDiamond(position, 1.1f, 3f, new Color(_lightColor, 0.9f));
         }
