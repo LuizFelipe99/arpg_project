@@ -56,4 +56,11 @@ public sealed class RulesOutsideGodotTests
     }
 
     private static string Serialize(CharacterSave save) => JsonSerializer.Serialize(save, SafeJsonFile.SerializerOptions);
+
+    [Fact]
+    public void EveryZoneHasExactlyOneWeather()
+    {
+        Assert.All(Catalog.Zones, zone => Assert.Single(Catalog.Weathers, weather => weather.ZoneIds.Contains(zone.Id)));
+        Assert.All(Catalog.Weathers, weather => Assert.NotEmpty(weather.Colors));
+    }
 }

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "leaves",
+    "count": 16,
+    "width": 7,
+    "height": 4,
+    "driftX": 12,
+    "driftY": 16,
+    "sway": 16,
+    "opacity": 0.75,
+    "glimmer": 0,
+    "colors": [
+      "8a9a4a",
+      "b98a3e",
+      "a5623a"
+    ],
+    "zoneIds": [
+      "act1_town",
+      "act1_map1"
+    ]
+  },
+  {
+    "id": "dust",
+    "count": 24,
+    "width": 3,
+    "height": 3,
+    "driftX": 4,
+    "driftY": -4,
+    "sway": 8,
+    "opacity": 0.35,
+    "glimmer": 0.3,
+    "colors": [
+      "d8c8a8",
+      "b8a88c"
+    ],
+    "zoneIds": [
+      "act1_map2",
+      "act1_map4"
+    ]
+  },
+  {
+    "id": "embers",
+    "count": 24,
+    "width": 3,
+    "height": 3,
+    "driftX": 4,
+    "driftY": -17,
+    "sway": 10,
+    "opacity": 0.7,
+    "glimmer": 0.35,
+    "colors": [
+      "ff9a4a",
+      "ffc46a",
+      "e0603a"
+    ],
+    "zoneIds": [
+      "act1_map3",
+      "act1_boss",
+      "act4_map2",
+      "act4_map3",
+      "act4_boss"
+    ]
+  },
+  {
+    "id": "sea_spray",
+    "count": 22,
+    "width": 3,
+    "height": 3,
+    "driftX": -13,
+    "driftY": 6,
+    "sway": 8,
+    "opacity": 0.4,
+    "glimmer": 0.2,
+    "colors": [
+      "dcebf2",
+      "b8d4e2"
+    ],
+    "zoneIds": [
+      "act2_town",
+      "act2_map1"
+    ]
+  },
+  {
+    "id": "fireflies",
+    "count": 13,
+    "width": 4,
+    "height": 4,
+    "driftX": 3,
+    "driftY": -2,
+    "sway": 26,
+    "opacity": 0.8,
+    "glimmer": 0.7,
+    "colors": [
+      "d6ee7a",
+      "a8e08a"
+    ],
+    "zoneIds": [
+      "act2_map2"
+    ]
+  },
+  {
+    "id": "bubbles",
+    "count": 18,
+    "width": 4,
+    "height": 4,
+    "driftX": 2,
+    "driftY": -11,
+    "sway": 9,
+    "opacity": 0.45,
+    "glimmer": 0.2,
+    "colors": [
+      "a8dcee",
+      "7cbcd8"
+    ],
+    "zoneIds": [
+      "act2_map3",
+      "act2_map4",
+      "act2_boss"
+    ]
+  },
+  {
+    "id": "snow",
+    "count": 46,
+    "width": 4,
+    "height": 4,
+    "driftX": -9,
+    "driftY": 23,
+    "sway": 10,
+    "opacity": 0.75,
+    "glimmer": 0,
+    "colors": [
+      "ffffff",
+      "dce8f6"
+    ],
+    "zoneIds": [
+      "act3_town",
+      "act3_map1",
+      "act3_map2",
+      "act3_boss"
+    ]
+  },
+  {
+    "id": "frost",
+    "count": 20,
+    "width": 3,
+    "height": 3,
+    "driftX": 2,
+    "driftY": -3,
+    "sway": 7,
+    "opacity": 0.6,
+    "glimmer": 0.6,
+    "colors": [
+      "e6f6ff",
+      "a8d8f4"
+    ],
+    "zoneIds": [
+      "act3_map3",
+      "act3_map4"
+    ]
+  },
+  {
+    "id": "ash",
+    "count": 34,
+    "width": 4,
+    "height": 3,
+    "driftX": -7,
+    "driftY": 14,
+    "sway": 12,
+    "opacity": 0.5,
+    "glimmer": 0,
+    "colors": [
+      "b8b0ac",
+      "8a8280",
+      "d0a088"
+    ],
+    "zoneIds": [
+      "act4_town",
+      "act4_map1",
+      "act4_map4"
+    ]
+  },
+  {
+    "id": "gloom",
+    "count": 22,
+    "width": 4,
+    "height": 4,
+    "driftX": 2,
+    "driftY": -8,
+    "sway": 12,
+    "opacity": 0.55,
+    "glimmer": 0.4,
+    "colors": [
+      "b98af0",
+      "8a62c8",
+      "d8b8ff"
+    ],
+    "zoneIds": [
+      "act5_town",
+      "act5_map1",
+      "act5_map2",
+      "act5_map3",
+      "act5_map4",
+      "act5_boss"
+    ]
+  }
+]

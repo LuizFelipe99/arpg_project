@@ -15,7 +15,7 @@ public partial class SettingsPage : VBoxContainer
     {
         var header = new PanelHeader();
         header.Initialize("Configurações", close);
-        AddThemeConstantOverride("separation", 12);
+        AddThemeConstantOverride("separation", 5);
         AddChild(header);
         AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
         AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
@@ -24,6 +24,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle(
             "Barra de vida sobre o personagem", GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
         AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
+        AddChild(CreateToggle("Clima nos mapas (folhas, neve, cinzas)", GameSettings.ShowsWeather, GameSettings.ChangeWeather));
         AddChild(CreateToggle(
             "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
         AddChild(_spellBrightnessLabel);

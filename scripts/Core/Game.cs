@@ -102,6 +102,7 @@ public partial class Game : Node2D, ILiveAccount
             Travel,
             message => _hud.Announce(message, RewardColor));
         _groupTravel.Initialize();
+        ConnectWeather();
         _navigator.ZoneBuilt += ConnectZone;
         _navigator.ZoneEntered += HandleZoneEntered;
         new AudioCues(soundBoard, CreateMusicPlayer()).Connect(_player, _lootSpawner, _navigator);
@@ -322,6 +323,14 @@ public partial class Game : Node2D, ILiveAccount
             changeZone();
             _player.IsTraveling = false;
         });
+    }
+
+    private void ConnectWeather()
+    {
+        var weatherLayer = new WeatherLayer();
+        weatherLayer.Initialize(_catalog.Weathers);
+        AddChild(weatherLayer);
+        _navigator.ZoneEntered += zone => weatherLayer.Enter(zone.Definition);
     }
 
     private void HandleZoneEntered(Zone zone)

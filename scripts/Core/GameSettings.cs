@@ -21,6 +21,7 @@ public static class GameSettings
     public static bool IsFullscreen => Current.IsFullscreen;
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
+    public static bool ShowsWeather => Current.ShowsWeather;
     public static bool ReducesFlashes => Current.ReducesFlashes;
     public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
@@ -78,6 +79,12 @@ public static class GameSettings
     public static void ChangeManaBar(bool showsManaBar)
     {
         _current = Current with { ShowsManaBar = showsManaBar };
+        Save();
+    }
+
+    public static void ChangeWeather(bool showsWeather)
+    {
+        _current = Current with { ShowsWeather = showsWeather };
         Save();
     }
 
@@ -165,6 +172,7 @@ public static class GameSettings
         bool IsFullscreen = false,
         bool ShowsHealthBar = true,
         bool ShowsManaBar = false,
+        bool ShowsWeather = true,
         LootFilterRules? LootFilter = null,
         bool ReducesFlashes = true,
         float CameraZoom = 1f,
