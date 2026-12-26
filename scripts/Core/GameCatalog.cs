@@ -73,6 +73,7 @@ public sealed class GameCatalog
     public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
     public Contracts.ContractRules Contracts { get; } = Load<Contracts.ContractRules>("contracts");
     public Quests.QuestRules Quests { get; } = Load<Quests.QuestRules>("quests");
+    public Quests.VillagerRules Villagers { get; } = Load<Quests.VillagerRules>("villagers");
     public Rifts.TormentRules Torment { get; } = Load<Rifts.TormentRules>("torment");
     public IReadOnlyList<Rifts.RiftBossDefinition> RiftBosses { get; } =
         LoadTable<Rifts.RiftBossDefinition>("rift_bosses").OrderBy(boss => boss.UnlockRiftLevel).ToList();

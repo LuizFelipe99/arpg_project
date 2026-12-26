@@ -41,6 +41,12 @@ public partial class JournalPanel : PanelContainer
         VisibilityChanged += OpenCurrentChapter;
     }
 
+    public void Open(QuestChapter chapter)
+    {
+        Visible = true;
+        ShowChapter(chapter);
+    }
+
     private void BuildContent()
     {
         var content = new VBoxContainer { CustomMinimumSize = new Vector2(ContentWidth, 0f) };

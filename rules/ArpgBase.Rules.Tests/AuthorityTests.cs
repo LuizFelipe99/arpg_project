@@ -258,6 +258,17 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public void EveryVillagerAsksForSomethingInTheirChapter()
+    {
+        foreach (var villager in Catalog.Villagers.Villagers)
+        {
+            var chapter = Catalog.Quests.Chapters.Single(candidate => candidate.Id == villager.ChapterId);
+            Assert.Contains(chapter.Quests, quest => quest.Giver == villager.Name);
+            Assert.All(villager.Parts, part => Assert.Equal(Catalog.Villagers.Body.Count, Catalog.Villagers.Parts[part].Count));
+        }
+    }
+
+    [Fact]
     public async Task ATradeGivesBothSidesOrNothing()
     {
         var first = await PrepareRichAccountAsync();

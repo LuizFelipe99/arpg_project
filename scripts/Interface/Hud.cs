@@ -3,6 +3,7 @@ using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Players;
+using ArpgBase.Quests;
 using ArpgBase.Rifts;
 using ArpgBase.World;
 using Godot;
@@ -224,6 +225,11 @@ public partial class Hud : CanvasLayer
         _announcementTween = CreateTween();
         _announcementTween.TweenInterval(AnnouncementSeconds);
         _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, 0.5);
+    }
+
+    public void OpenJournal(QuestChapter chapter)
+    {
+        _journalPanel.Open(chapter);
     }
 
     public void Narrate(string text, StoryTone tone)

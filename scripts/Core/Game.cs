@@ -462,6 +462,7 @@ public partial class Game : Node2D, ILiveAccount
         town.MerchantStand.PlayerLeft += _hud.CloseCounters;
         town.HunterStand!.Interacted += _hud.OpenHunter;
         town.HunterStand.PlayerLeft += _hud.CloseCounters;
+        PlaceVillagers(town);
         _rifts.PlaceEntrance(town);
         if (_navigator.SuspendedDefinition is not { } suspendedDefinition)
         {
@@ -472,6 +473,19 @@ public partial class Game : Node2D, ILiveAccount
         var returnPortal = town.OpenTownPortal(portalPosition);
         returnPortal.SetPrompt($"[F] Voltar para {suspendedDefinition.Name}");
         returnPortal.Interacted += () => Travel(_navigator.ReturnThroughPortal);
+    }
+
+    private void PlaceVillagers(Zone town)
+    {
+        var quests = _player.Character.Quests;
+        var chapter = quests.Chapters.FirstOrDefault(candidate => candidate.Act == town.Definition.Act);
+        foreach (var definition in _catalog.Villagers.Villagers.Where(villager => villager.ChapterId == chapter?.Id))
+        {
+            var villager = new Villager();
+            villager.Initialize(_catalog.Villagers, definition, quests);
+            villager.Interacted += () => _hud.OpenJournal(chapter!);
+            town.PlaceVillager(villager, town.Layout.WaypointCell!.Value + new Vector2I(definition.Column, definition.Row));
+        }
     }
 
     private void PlaceMapMechanics(Zone zone)
