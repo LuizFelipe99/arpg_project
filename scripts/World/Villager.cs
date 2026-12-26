@@ -35,7 +35,7 @@ public partial class Villager : Interactable
         CollisionMask = PlayerLayer;
         Monitorable = false;
         AddChild(new CollisionShape2D { Shape = new CircleShape2D { Radius = TalkRadius } });
-        AddBasin();
+        AddBody();
         var art = VillagerArt.Paint(rules, definition);
         AddChild(new Sprite2D
         {
@@ -83,15 +83,15 @@ public partial class Villager : Interactable
         DrawRect(new Rect2(top + new Vector2(-2f, 14f), new Vector2(4f, 4f)), MarkColor);
     }
 
-    private void AddBasin()
+    private void AddBody()
     {
-        var basin = new StaticBody2D();
-        basin.AddChild(new CollisionShape2D
+        var body = new StaticBody2D();
+        body.AddChild(new CollisionShape2D
         {
             Position = Vector2.Up * (BodyRadius / 2f),
             Shape = new CircleShape2D { Radius = BodyRadius }
         });
-        AddChild(basin);
+        AddChild(body);
     }
 
     private void AddLabels()
