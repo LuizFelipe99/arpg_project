@@ -207,6 +207,94 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task AQuestIsPaidOnceAndOnlyWhenComplete()
+    {
+        var state = await CreateAccountAsync();
+        var quest = Catalog.Quests.Chapters[0].Quests[0];
+        var claim = new ClaimQuest(quest.Id);
+        Assert.False((await RunAsync(state, claim)).Outcome.IsCompleted);
+
+        var hunter = Hero(state) with { QuestProgress = new() { [quest.Id] = quest.Amount } };
+        state = Review(state, hunter, null).State!;
+        var gold = state.Wallet?.Gold ?? 0L;
+        state = await RunAndMirrorAsync(state, claim);
+
+        Assert.Equal(gold + quest.Reward.Gold, state.Wallet!.Gold);
+        Assert.Contains(quest.Id, Hero(state).ClaimedQuestIds);
+        Assert.False((await RunAsync(state, claim)).Outcome.IsCompleted);
+        var forged = Review(state, Hero(state) with { ClaimedQuestIds = [] }, null).State!;
+        Assert.False((await RunAsync(forged, claim)).Outcome.IsCompleted);
+    }
+
+    [Fact]
+    public async Task AQuestOfALockedActIsNotPaid()
+    {
+        var state = await CreateAccountAsync();
+        var quest = Catalog.Quests.Chapters[1].Quests[0];
+        var hero = Hero(state) with { QuestProgress = new() { [quest.Id] = quest.Amount } };
+        state = Review(state, hero, null).State!;
+
+        Assert.False((await RunAsync(state, new ClaimQuest(quest.Id))).Outcome.IsCompleted);
+    }
+
+    [Fact]
+    public void EveryQuestPointsToSomethingThatExists()
+    {
+        var quests = Catalog.Quests.Chapters.SelectMany(chapter => chapter.Quests).ToList();
+        Assert.Equal(quests.Count, quests.Select(quest => quest.Id).Distinct().Count());
+        foreach (var quest in quests)
+        {
+            Assert.True(quest.Amount > 0);
+            if (quest.Kind is Quests.QuestKind.KillInZone or Quests.QuestKind.ReachZone)
+            {
+                Assert.NotNull(Catalog.GetZone(quest.TargetId!));
+            }
+
+            if (quest.Reward.EssenceId is { } essenceId)
+            {
+                Assert.NotNull(Catalog.GetEssence(essenceId));
+            }
+        }
+    }
+
+    [Fact]
+    public void EveryVillagerAsksForSomethingInTheirChapter()
+    {
+        foreach (var villager in Catalog.Villagers.Villagers)
+        {
+            var chapter = Catalog.Quests.Chapters.Single(candidate => candidate.Id == villager.ChapterId);
+            Assert.Contains(chapter.Quests, quest => quest.Giver == villager.Name);
+            Assert.All(villager.Parts, part => Assert.Equal(Catalog.Villagers.Body.Count, Catalog.Villagers.Parts[part].Count));
+        }
+    }
+
+    [Fact]
+    public async Task AFoundMemoryStaysInTheSave()
+    {
+        var hero = new Character(Hero(await CreateAccountAsync()), Catalog);
+        var memory = Catalog.Memories[0];
+        hero.Memories.Find(memory);
+
+        var reopened = new Character(hero.ToSave(), Catalog);
+
+        Assert.True(reopened.Memories.IsFound(memory));
+        Assert.Single(reopened.ToSave().FoundMemoryIds);
+        Assert.All(Catalog.Memories, known => Assert.Contains(Catalog.Zones, zone => zone.Id == known.ZoneId));
+    }
+
+    [Fact]
+    public void EveryVillagerPixelHasAColor()
+    {
+        var rules = Catalog.Villagers;
+        foreach (var villager in rules.Villagers)
+        {
+            var codes = villager.Parts.SelectMany(part => rules.Parts[part]).Concat(rules.Body)
+                .SelectMany(row => row).Where(code => code != '.').Select(code => code.ToString());
+            Assert.All(codes, code => Assert.True(villager.Colors.ContainsKey(code) || rules.Colors.ContainsKey(code)));
+        }
+    }
+
+    [Fact]
     public async Task ATradeGivesBothSidesOrNothing()
     {
         var first = await PrepareRichAccountAsync();

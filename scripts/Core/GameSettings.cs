@@ -24,6 +24,7 @@ public static class GameSettings
     public static bool ReducesFlashes => Current.ReducesFlashes;
     public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
+    public static bool ShowsStory => Current.ShowsStory;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
@@ -96,6 +97,12 @@ public static class GameSettings
     public static void ChangeFrameRateDisplay(bool showsFrameRate)
     {
         _current = Current with { ShowsFrameRate = showsFrameRate };
+        Save();
+    }
+
+    public static void ChangeStoryDisplay(bool showsStory)
+    {
+        _current = Current with { ShowsStory = showsStory };
         Save();
     }
 
@@ -175,5 +182,6 @@ public static class GameSettings
         float MusicVolume = 0.6f,
         float EffectsVolume = 0.8f,
         bool ShowsFrameRate = false,
-        float SpellBrightness = 1f);
+        float SpellBrightness = 1f,
+        bool ShowsStory = true);
 }

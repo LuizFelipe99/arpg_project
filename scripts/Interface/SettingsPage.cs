@@ -15,7 +15,7 @@ public partial class SettingsPage : VBoxContainer
     {
         var header = new PanelHeader();
         header.Initialize("Configurações", close);
-        AddThemeConstantOverride("separation", 12);
+        AddThemeConstantOverride("separation", 5);
         AddChild(header);
         AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
         AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
@@ -30,6 +30,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateSpellBrightnessSlider());
         AddChild(CreateToggle(
             "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
+        AddChild(CreateToggle("Mostrar as falas da história", GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
         AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());

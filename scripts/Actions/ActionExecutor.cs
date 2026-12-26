@@ -54,6 +54,7 @@ public sealed class ActionExecutor
             UseCurrency use => Use(use),
             ForgeItems forge => Forge(forge),
             UpgradeGem upgrade => Upgrade(upgrade),
+            ClaimQuest claim => RewardQuest(claim),
             RestockMerchant => Restock(),
             EndMerchantVisit => EndVisit(),
             SellItems sale => Sell(sale),
@@ -115,6 +116,35 @@ public sealed class ActionExecutor
             return ActionOutcome.Fail($"Precisa de {GemUpgradeRequiredCount} {gem.Name}. O ouro voltou.");
         }
 
+        _saveCharacter();
+        return ActionOutcome.Complete();
+    }
+
+    private ActionOutcome RewardQuest(ClaimQuest claim)
+    {
+        if (_catalog.Quests.FindQuest(claim.QuestId) is not { } quest || !_character.Quests.CanClaim(quest))
+        {
+            return ActionOutcome.Fail("Esta recompensa não está disponível.");
+        }
+
+        var reward = quest.Reward;
+        if (reward.EssenceId is { } essenceId && _character.CountCurrencyRoom(essenceId) < reward.EssenceAmount)
+        {
+            return ActionOutcome.Fail("Libere um espaço na mochila para a essência.");
+        }
+
+        if (!_wallet.TryExchange(reward.Gold))
+        {
+            return ActionOutcome.Fail("Não foi possível guardar o ouro. Tente de novo.");
+        }
+
+        if (reward.EssenceId is { } rewardedEssenceId)
+        {
+            _character.Essences.TryAdd(rewardedEssenceId, reward.EssenceAmount);
+        }
+
+        _character.Quests.MarkClaimed([quest.Id]);
+        _character.GainExperience(reward.Experience);
         _saveCharacter();
         return ActionOutcome.Complete();
     }

@@ -3,6 +3,7 @@ using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Players;
+using ArpgBase.Quests;
 using ArpgBase.Rifts;
 using ArpgBase.World;
 using Godot;
@@ -14,6 +15,7 @@ public partial class Hud : CanvasLayer
     private const double AnnouncementSeconds = 1.8;
     private const double TransitionSeconds = 0.25;
     private const float DamageFlashOpacity = 0.28f;
+    private const float QuestTrackerGap = 10f;
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
     private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
@@ -48,6 +50,9 @@ public partial class Hud : CanvasLayer
     private GemPanel _gemPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private ContractTrackerView _contractTrackerView = null!;
+    private JournalPanel _journalPanel = null!;
+    private QuestTrackerView _questTrackerView = null!;
+    private StoryCaption _storyCaption = null!;
     private CurrencyApplier _currencyApplier = null!;
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
@@ -103,12 +108,14 @@ public partial class Hud : CanvasLayer
         _bossBar.Initialize(horde);
         CreateRiftWindows(player.Character, catalog, services);
         CreateContractWindows(catalog, services);
+        CreateStoryWindows(player.Character, catalog, services);
         _windowsByAction = new Dictionary<string, Control>
         {
             ["toggle_inventory"] = _inventoryPanel,
             ["toggle_character"] = _characterWindow,
             ["toggle_skills"] = _characterWindow,
             ["toggle_room"] = _roomPanel,
+            ["toggle_journal"] = _journalPanel,
             ["toggle_map"] = _worldMapPanel,
             ["toggle_area_map"] = _areaMap
         };
@@ -218,6 +225,16 @@ public partial class Hud : CanvasLayer
         _announcementTween = CreateTween();
         _announcementTween.TweenInterval(AnnouncementSeconds);
         _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, 0.5);
+    }
+
+    public void OpenJournal(QuestChapter chapter)
+    {
+        _journalPanel.Open(chapter);
+    }
+
+    public void Narrate(string text, StoryTone tone)
+    {
+        _storyCaption.Narrate(text, tone);
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
@@ -349,6 +366,36 @@ public partial class Hud : CanvasLayer
         _contractTrackerView.Visible = !_riftTracker.Visible;
     }
 
+    private void CreateStoryWindows(Character character, GameCatalog catalog, HudServices services)
+    {
+        _storyCaption = new StoryCaption();
+        AddChild(_storyCaption);
+        MoveChild(_storyCaption, _announcementLabel.GetIndex() + 1);
+        _journalPanel = CreateStyledPanel<JournalPanel>();
+        _journalPanel.Initialize(character, catalog, services.Actions);
+        _questTrackerView = new QuestTrackerView
+        {
+            AnchorLeft = 1f,
+            AnchorRight = 1f,
+            OffsetLeft = _contractTrackerView.OffsetLeft,
+            OffsetRight = _contractTrackerView.OffsetRight
+        };
+        _questTrackerView.Initialize(character, catalog);
+        AddChild(_questTrackerView);
+        MoveChild(_questTrackerView, _contractTrackerView.GetIndex() + 1);
+        _contractTrackerView.Resized += PlaceQuestTracker;
+        _contractTrackerView.VisibilityChanged += () => _questTrackerView.Visible = _contractTrackerView.Visible;
+        _questTrackerView.Visible = _contractTrackerView.Visible;
+        PlaceQuestTracker();
+    }
+
+    private void PlaceQuestTracker()
+    {
+        var top = _contractTrackerView.Position.Y + _contractTrackerView.Size.Y + QuestTrackerGap;
+        _questTrackerView.OffsetTop = top;
+        _questTrackerView.OffsetBottom = top;
+    }
+
     private static string? FindRiftBlockReason(GameRoom room)
     {
         return room.IsGuest
@@ -446,7 +493,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
+            _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel, _journalPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows)
