@@ -64,6 +64,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private int _flickerId;
     private float _aimAngle;
     private int _attackCount;
+    private AuraSprite[] _auraLayers = [];
 
     public event Action<ShotRequest>? ShotRequested;
     public event Action<SkillCast>? SkillCast;
@@ -105,11 +106,21 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         BodySprite = body;
         _appearance = new PlayerAppearance(body, weapon, character.Look);
         AddOverheadBars();
-        character.Changed += () => _appearance.Wear(character.Look);
+        _auraLayers = AuraSprite.Attach(this, character.Look.Aura);
+        character.Changed += () => Wear(character.Look);
         character.PotionBelt.EffectsChanged += QueueRedraw;
         foreach (var skill in catalog.Skills)
         {
             _skillCooldowns[skill.Id] = new Cooldown();
+        }
+    }
+
+    private void Wear(PlayerLook look)
+    {
+        _appearance.Wear(look);
+        foreach (var auraLayer in _auraLayers)
+        {
+            auraLayer.Wear(look.Aura);
         }
     }
 

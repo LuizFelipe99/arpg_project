@@ -53,6 +53,7 @@ public partial class Hud : CanvasLayer
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
     private RiftLeavePrompt _riftLeavePrompt = null!;
+    private CosmeticPanel _cosmeticPanel = null!;
     private Player _player = null!;
     private Tween? _announcementTween;
     private Tween? _damageFlashTween;
@@ -271,7 +272,7 @@ public partial class Hud : CanvasLayer
         return _windowsByAction.Values
             .Concat([
                 _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel,
-                _riftPanel, _riftLeavePrompt, _hunterPanel
+                _riftPanel, _riftLeavePrompt, _hunterPanel, _cosmeticPanel
             ])
             .Where(window => window.Visible)
             .ToList();
@@ -406,6 +407,13 @@ public partial class Hud : CanvasLayer
     {
         _characterWindow.Initialize(character, catalog, _skillTooltip, () => _isInTown);
         _characterWindow.CharacterSwitchRequested += () => CharacterSwitchRequested?.Invoke();
+        _cosmeticPanel = CreateStyledPanel<CosmeticPanel>();
+        _cosmeticPanel.Initialize(character, catalog);
+        _characterWindow.CosmeticsRequested += () =>
+        {
+            _characterWindow.Visible = false;
+            _cosmeticPanel.Visible = true;
+        };
         _augmentPanel.Initialize(character, catalog, _skillTooltip);
         _characterWindow.AugmentsRequested += skill =>
         {
@@ -453,7 +461,7 @@ public partial class Hud : CanvasLayer
             _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
-        foreach (var window in leftWindows)
+        foreach (var window in leftWindows.Append(_cosmeticPanel))
         {
             _leftWindows.Add(window);
             windowLayout.Add(window, ChooseAlignment(window));
@@ -469,7 +477,7 @@ public partial class Hud : CanvasLayer
 
     private WindowAlignment ChooseAlignment(Control window)
     {
-        Control[] centeredWindows = [_characterWindow, _augmentPanel, _worldMapPanel];
+        Control[] centeredWindows = [_characterWindow, _augmentPanel, _worldMapPanel, _cosmeticPanel];
         return centeredWindows.Contains(window) ? WindowAlignment.Center : WindowAlignment.Left;
     }
 
