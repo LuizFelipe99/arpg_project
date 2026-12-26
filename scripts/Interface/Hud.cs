@@ -270,7 +270,7 @@ public partial class Hud : CanvasLayer
         return _windowsByAction.Values
             .Concat([
                 _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _augmentPanel,
-                _riftPanel, _riftLeavePrompt, _hunterPanel
+                _riftPanel, _riftLeavePrompt, _hunterPanel, _cosmeticPanel
             ])
             .Where(window => window.Visible)
             .ToList();
