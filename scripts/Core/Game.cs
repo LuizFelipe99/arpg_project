@@ -583,6 +583,11 @@ public partial class Game : Node2D, ILiveAccount
             _contracts.RecordElite();
         }
 
+        if (!TestGrounds.Contains(_navigator.CurrentZone.Definition))
+        {
+            _player.Character.Bestiary.RecordKill(enemy.Definition.Id);
+        }
+
         if (enemy is not Boss boss)
         {
             return;

@@ -1,3 +1,4 @@
+using ArpgBase.Bestiary;
 using ArpgBase.Actions;
 using ArpgBase.Combat;
 using ArpgBase.Contracts;
@@ -67,6 +68,7 @@ public sealed class Character
         TormentKeys.Changed += NotifyChange;
         _foundUniqueIds = [.. (save.FoundUniqueIds ?? []).Where(uniqueId => catalog.FindItem(uniqueId)?.IsUnique == true)];
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
+        Bestiary = new BestiaryLog(catalog.Bestiary, save.EnemyKills);
         PotionBelt = new PotionBelt(
             catalog.EffectPotions,
             new PotionBeltSave(save.EffectPotionSlots, save.OwnedEffectPotionIds, save.EffectPotionCharges),
@@ -106,6 +108,7 @@ public sealed class Character
     public bool IsAtMaximumLevel => Level >= MaximumLevel;
     public float ExperienceRatio => IsAtMaximumLevel ? Paragon.ExperienceRatio : Experience / ExperienceToNextLevel;
     public StashTransferLedger StashTransfers { get; }
+    public BestiaryLog Bestiary { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public int EarnedAttributePoints => AttributeAllocation.PointsPerLevel * Level;
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
@@ -161,6 +164,7 @@ public sealed class Character
             BossFragments = new Dictionary<string, int>(BossFragments.Counts),
             FoundUniqueIds = [.. _foundUniqueIds],
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
+            EnemyKills = new Dictionary<string, int>(Bestiary.Kills),
             LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
             Builds = ListBuildsWithActiveSnapshot(),
             ActiveBuildIndex = ActiveBuildIndex,

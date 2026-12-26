@@ -63,6 +63,7 @@ public sealed class GameCatalog
     public IReadOnlyList<WeatherDefinition> Weathers { get; } = LoadTable<WeatherDefinition>("weathers");
     public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
     public CompanionDefinition Companion { get; } = Load<CompanionDefinition>("companion");
+    public Bestiary.BestiaryRules Bestiary { get; } = Load<Bestiary.BestiaryRules>("bestiary");
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
