@@ -541,9 +541,11 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 
 As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do Patrulheiro do Ocaso eram em cores chapadas e ganharam sombreado suave com `tools/art/shade_skins.py`: cada parte do corpo (cabelo, capuz, capa, roupa) recebe volume com luz do alto à esquerda, puxada para o amarelo, e sombra puxada para o roxo, mais leve na pele para o rosto não manchar. As folhas originais ficam em `tools/art/skin_references`. O Arquimago e os Vikings já eram sombreados e não mudaram.
 
-### Auras
+### Cosméticos
 
-Auras são enfeites em volta do herói e não mudam dano, defesa nem drop. Escolhe-se na janela de personagem (C), no botão **Aura**: a janela mostra o herói com cada uma e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId`); saves antigos abrem sem aura, com as que já mereceram liberadas.
+Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre duas abas, **Auras** e **Bolsinho**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId` e `CompanionOutfitId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os dois tipos.
+
+**Roupas do Bolsinho** (`data/companion_outfits.json`): Couro (a de sempre), Do Bosque, Marujo, Agasalhado, Fagulha e Noturno (chefes dos atos 1 a 5), Diabrete (vencer o Inferno) e Real (Paragon 25). Cada uma troca as cores e tem um acessório próprio, desenhado por código em `CompanionSprite`. Os amigos não veem o seu Bolsinho, como antes.
 
 | Aura | Como liberar |
 |---|---|
@@ -553,7 +555,7 @@ Auras são enfeites em volta do herói e não mudam dano, defesa nem drop. Escol
 | Última Luz | Paragon 10 |
 | Quatro Selos | Os quatro Selos do Tormento |
 
-São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra na frente do herói. Os movimentos são lentos, sem piscar, sem somar luz e sem clarear a tela, por conforto visual. Lista, cores e requisitos ficam em `data/auras.json`, e as regras em `AuraWardrobe`. No co-op, os amigos veem a sua aura, então `ProtocolVersion` subiu para 23.
+São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra na frente do herói. Os movimentos são lentos, sem piscar, sem somar luz e sem clarear a tela, por conforto visual. Lista, cores e requisitos ficam em `data/auras.json`. No co-op, os amigos veem a sua aura, então `ProtocolVersion` subiu para 23.
 
 ## Chefes
 

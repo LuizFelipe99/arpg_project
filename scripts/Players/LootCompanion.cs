@@ -26,6 +26,8 @@ public partial class LootCompanion : Node2D
         _lootSpawner = lootSpawner;
         _sprite = new CompanionSprite();
         AddChild(_sprite);
+        _sprite.Wear(player.Character.CompanionOutfits.Worn);
+        player.Character.CompanionOutfits.Changed += () => _sprite.Wear(player.Character.CompanionOutfits.Worn);
         ReturnToPlayer();
     }
 

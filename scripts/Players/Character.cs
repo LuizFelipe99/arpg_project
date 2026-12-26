@@ -76,8 +76,11 @@ public sealed class Character
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
-        Auras = new AuraWardrobe(catalog, World, Paragon, save.AuraId);
+        Auras = new Wardrobe<AuraDefinition>(catalog.Auras, catalog, World, Paragon, save.AuraId);
         Auras.Changed += NotifyChange;
+        CompanionOutfits = new Wardrobe<CompanionOutfit>(
+            catalog.CompanionOutfits, catalog, World, Paragon, save.CompanionOutfitId);
+        CompanionOutfits.Changed += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -97,7 +100,8 @@ public sealed class Character
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
-    public AuraWardrobe Auras { get; }
+    public Wardrobe<AuraDefinition> Auras { get; }
+    public Wardrobe<CompanionOutfit> CompanionOutfits { get; }
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
@@ -148,6 +152,7 @@ public sealed class Character
             SkillSlots = [.. Skills.Loadout.SkillIds],
             SkinId = Skin.Id,
             AuraId = Auras.Worn.Id,
+            CompanionOutfitId = CompanionOutfits.Worn.Id,
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,

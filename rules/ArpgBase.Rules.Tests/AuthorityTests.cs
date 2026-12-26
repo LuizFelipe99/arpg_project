@@ -188,6 +188,8 @@ public sealed class AuthorityTests
         Assert.Equal("none", new Character(newcomer, Catalog).ToSave().AuraId);
         Assert.Equal("nightmare_wisps", new Character(veteran, Catalog).ToSave().AuraId);
         Assert.Equal("none", new Character(newcomer with { AuraId = null }, Catalog).Auras.Worn.Id);
+        Assert.Equal("leather", new Character(newcomer with { CompanionOutfitId = "sailor" }, Catalog).ToSave().CompanionOutfitId);
+        Assert.Equal("sailor", new Character(veteran with { CompanionOutfitId = "sailor" }, Catalog).ToSave().CompanionOutfitId);
     }
 
     [Fact]

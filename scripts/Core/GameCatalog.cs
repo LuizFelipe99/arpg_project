@@ -96,6 +96,7 @@ public sealed class GameCatalog
     public IReadOnlyList<AugmentDefinition> Augments { get; } = LoadTable<AugmentDefinition>("augments");
     public IReadOnlyList<AugmentTier> AugmentTiers { get; } = LoadTable<AugmentTier>("augment_tiers");
     public IReadOnlyList<AuraDefinition> Auras { get; } = LoadTable<AuraDefinition>("auras");
+    public IReadOnlyList<CompanionOutfit> CompanionOutfits { get; } = LoadTable<CompanionOutfit>("companion_outfits");
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
