@@ -48,6 +48,7 @@ public sealed record CharacterSave
     public int ParagonLevel { get; init; }
     public float ParagonExperience { get; init; }
     public Dictionary<string, int> ParagonRanks { get; init; } = [];
+    public Dictionary<string, int> EnemyKills { get; init; } = [];
 
     public Dictionary<PotionType, int> Potions { get; init; } = new()
     {
