@@ -72,7 +72,8 @@ public sealed class SaveGate(GameCatalog catalog, SaveLimits limits)
             Level = accepted.Level,
             Experience = accepted.Experience,
             ParagonLevel = accepted.ParagonLevel,
-            ParagonExperience = accepted.ParagonExperience
+            ParagonExperience = accepted.ParagonExperience,
+            ClaimedQuestIds = accepted.ClaimedQuestIds
         };
     }
 

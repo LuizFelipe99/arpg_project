@@ -15,6 +15,7 @@ public sealed record AccountChange
     public Dictionary<string, int> TormentKeys { get; init; } = [];
     public Dictionary<PotionType, int> Potions { get; init; } = [];
     public List<string> EffectPotionIds { get; init; } = [];
+    public List<string> ClaimedQuestIds { get; init; } = [];
     public int Level { get; init; }
     public float Experience { get; init; }
     public int ParagonLevel { get; init; }
@@ -40,6 +41,7 @@ public sealed record AccountChange
             TormentKeys = CompareCounts(before.TormentKeys, after.TormentKeys),
             Potions = CompareCounts(before.Potions, after.Potions),
             EffectPotionIds = after.OwnedEffectPotionIds.Except(before.OwnedEffectPotionIds).ToList(),
+            ClaimedQuestIds = after.ClaimedQuestIds.Except(before.ClaimedQuestIds).ToList(),
             Level = after.Level,
             Experience = after.Experience,
             ParagonLevel = after.ParagonLevel,
