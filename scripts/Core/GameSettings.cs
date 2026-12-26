@@ -21,9 +21,11 @@ public static class GameSettings
     public static bool IsFullscreen => Current.IsFullscreen;
     public static bool ShowsHealthBar => Current.ShowsHealthBar;
     public static bool ShowsManaBar => Current.ShowsManaBar;
+    public static bool ShowsWeather => Current.ShowsWeather;
     public static bool ReducesFlashes => Current.ReducesFlashes;
     public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
+    public static bool ShowsStory => Current.ShowsStory;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
@@ -81,6 +83,12 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeWeather(bool showsWeather)
+    {
+        _current = Current with { ShowsWeather = showsWeather };
+        Save();
+    }
+
     public static void ChangeFlashReduction(bool reducesFlashes)
     {
         _current = Current with { ReducesFlashes = reducesFlashes };
@@ -96,6 +104,12 @@ public static class GameSettings
     public static void ChangeFrameRateDisplay(bool showsFrameRate)
     {
         _current = Current with { ShowsFrameRate = showsFrameRate };
+        Save();
+    }
+
+    public static void ChangeStoryDisplay(bool showsStory)
+    {
+        _current = Current with { ShowsStory = showsStory };
         Save();
     }
 
@@ -165,6 +179,7 @@ public static class GameSettings
         bool IsFullscreen = false,
         bool ShowsHealthBar = true,
         bool ShowsManaBar = false,
+        bool ShowsWeather = true,
         LootFilterRules? LootFilter = null,
         bool ReducesFlashes = true,
         float CameraZoom = 1f,
@@ -175,5 +190,6 @@ public static class GameSettings
         float MusicVolume = 0.6f,
         float EffectsVolume = 0.8f,
         bool ShowsFrameRate = false,
-        float SpellBrightness = 1f);
+        float SpellBrightness = 1f,
+        bool ShowsStory = true);
 }

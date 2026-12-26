@@ -6,6 +6,16 @@ Protótipo de ARPG 2D em Godot 4.7.2 (.NET) com C#.
 
 A lore do jogo (mundo, atos, chefes, classes e raridades) fica em `docs/LORE.md`.
 
+A história aparece no jogo de três jeitos, todos com textos em `data/quests.json`:
+
+- **Diário (J):** um capítulo por ato e um epílogo. O capítulo seguinte abre quando o chefe do ato anterior cai (o epílogo, ao vencer o Normal). Cada capítulo tem quatro missões pedidas por moradores da cidade, em qualquer ordem: caçar monstros de um mapa, chegar a um mapa, derrotar elites do ato e vencer o chefe. O epílogo pede o Pesadelo, o Inferno e as Fendas 10 e 25.
+- **Falas:** quatro frases abrem a história de um herói novo, cada mapa tem uma frase na primeira visita da sessão, e os dez chefes falam ao acordar e ao cair. As frases ficam paradas na parte de baixo da tela e só aparecem e somem devagar (`StoryCaption`). A opção **Mostrar as falas da história**, em Configurações, desliga as falas; o aviso de missão cumprida continua.
+- **Moradores:** os dez que pedem missões ficam dos dois lados da rua, dois em cada cidade (`Villager`). Ao chegar perto, falam uma frase, que muda quando todas as missões deles foram recebidas; **F** ou clique abre o Diário no capítulo. Um **!** sobre a cabeça mostra que há recompensa a receber. São desenhados em pixels por `VillagerArt`, a partir das partes (corpo, cabelo, capuz, ferramenta) e cores de `data/villagers.json`: arte original do projeto.
+- **Pedras da memória:** cada um dos 20 mapas de caça tem uma pedra com um trecho do passado (`MemoryStone`), num canto longe da entrada. **F** ou clique lê uma vez, e o texto fica no Diário, no capítulo do ato, com a contagem do que falta. Juntas, contam quem partiu a forja. Não dão prêmio. Textos em `data/memories.json`; o save guarda `FoundMemoryIds`. Fendas não têm pedras, e no co-op cada um acha a sua.
+- **Rastreador:** a primeira missão que falta no capítulo atual aparece no canto direito, embaixo dos contratos da semana.
+
+A recompensa (XP, ouro e, em parte das missões, essências) é recebida no botão **Receber** do Diário, uma vez por personagem. Ela nasce na ação `ClaimQuest`; no online, o servidor confere e guarda quais já foram pagas (`ClaimedQuestIds`). A contagem de monstros vem do cliente, como nos contratos. Saves antigos abrem com as contagens de monstros zeradas, mas mapas alcançados, chefes, dificuldades e Fendas já vencidos contam na hora. Abates valem em qualquer dificuldade, e não contam nas Fendas nem no Campo de Testes.
+
 ## Requisitos
 
 - Godot 4.7.2, versão **.NET**
@@ -133,8 +143,10 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | C | Personagem: atributos, status e magias |
 | K | Personagem (a mesma janela do C) |
 | M | Mapa do mundo |
+| B | Bestiário: monstros já derrotados, história e fraquezas |
 | Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
+| J | Diário: a história e as missões de cada ato |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
 | Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
 | Esc | Fecha as janelas abertas ou abre o menu (configurações, filtro de loot, trocar personagem e sair) |
@@ -183,6 +195,8 @@ Cada chefe dos atos tem 3 itens **Únicos** (cor verde-água: Elementalista, Vik
 
 Chance de 22% por chefe derrotado, com o aviso "Item único!" sobre o item. Cada vitória também dá fragmentos daquele chefe (1 no Normal, 2 no Pesadelo e 3 no Inferno), guardados no personagem; com 8, a mercadora troca por um único daquele chefe da sua especialização ou, se ela não tiver nenhum, da sua família. O mapa do mundo lista os únicos de cada chefe dos atos, e a aba Chefes da Fenda lista os de cada chefe da Fenda com o efeito, com "???" nos que você ainda não encontrou. A descrição do item diz de qual chefe ele é exclusivo.
 
+Cada único tem uma frase de história no fim da descrição, no campo `lore` de `data/uniques.json`.
+
 Únicos dos chefes da Fenda:
 
 | Chefe | Mago | Guerreiro | Arqueiro |
@@ -215,6 +229,8 @@ Cada mapa de caça tem uma **especialidade**: um ou dois tipos de equipamento qu
 
 Os mapas de caça são abertos: clareiras largas, de bordas irregulares, ligadas por trilhas largas e curvas, com algumas moitas ou rochas no meio. A entrada e a saída ficam nas duas clareiras mais distantes entre si pelo caminho a pé, e o waypoint fica perto da entrada. Os grupos de monstros ficam longe da entrada. A geração fica em `OpenFieldLayoutGenerator`. Para um mapa com cara de masmorra, com salas e corredores estreitos, basta colocar `"layout": "Dungeon"` no mapa em `data/zones.json`; ele passa a usar o `HuntLayoutGenerator` antigo. Cidades e covis de chefe não mudam.
 
+**Clima.** Cada mapa tem um clima leve, desenhado por código em `WeatherLayer`: folhas na vila e no bosque, poeira nas catacumbas e minas, brasas nas áreas de fogo, maresia no porto e na praia, vaga-lumes no pântano, bolhas nas áreas submersas, neve e cristais no ato 3, cinzas no ato 4 e centelhas roxas no ato 5. São pontos pequenos e lentos, presos ao mundo e não à tela, sem somar luz, para não incomodar quem sente enjoo. Fendas não têm clima. Dá para desligar em Configurações, em **Clima nos mapas**. Quantidade, cores, velocidade e mapas ficam em `data/weathers.json`.
+
 ### Mecânicas de mapa
 
 Derrotar o chefe de um ato libera uma mecânica nova, com um aviso que diz o que ela é e onde está. Antes disso ela não aparece. Depois, ela aparece em todas as visitas a um mapa fixo do ato seguinte, uma vez por visita, num grupo de monstros sorteado na metade do mapa mais longe da entrada e do waypoint, para que sair e entrar não valha mais do que jogar o mapa. O mapa-múndi marca o mapa com um losango da cor da mecânica, e o texto do mapa diz o nome dela. O minimapa e o mapa da área (Tab) mostram a mecânica com um losango da cor dela desde a entrada no mapa, mesmo na parte ainda não explorada, e o losango some quando ela termina. O portal do guardião da Fenda também aparece neles, na cor da Fenda. Nenhuma bloqueia o caminho.
@@ -240,6 +256,10 @@ O nome fica sempre visível sobre ele, na cor da raridade (por exemplo "Strongbo
 A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
 
 No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, e o Strongbox também: todos o veem no mapa e no minimapa, com a mesma raridade e a mesma onda, e qualquer um pode abri-lo. O tesouro final do Strongbox, do Mini-chefe e do Monstro do tesouro cai para todos que estiverem no mapa, e cada um rola o próprio, com os bônus de Paragon de quem abriu a sala. Se quem abriu a sala for para a cidade pelo portal, as ondas esperam ele voltar, e um Strongbox fechado só abre com ele no mapa. O Altar e os losangos do Mini-chefe e do Monstro do tesouro ainda aparecem só para quem abriu a sala. O código fica em `MapMechanicChannel`, e `ProtocolVersion` subiu para 19.
+
+### Bestiário
+
+A tecla **B** abre o Bestiário, com uma página por ato e uma das Fendas: 32 monstros e chefes, cada um com retrato, um trecho de história e a contagem de abates do personagem. Um monstro nunca derrotado aparece como silhueta e "???". Com 25 abates (3 nos chefes) aparecem as resistências e fraquezas, e com 100 (10 nos chefes) ele fica **Dominado**, com o nome dourado. Não dá nenhum bônus de força. Abates no Campo de Testes não contam, e os do Tormento e das Fendas contam. Saves antigos começam com tudo zerado (`EnemyKills`). Textos e metas ficam em `data/bestiary.json`.
 
 ### Campo de Testes
 
@@ -484,7 +504,7 @@ Cada magia pode ter um `visual` em `skills.json` (`Axe`, `Arrow`, `Blade`, `Shie
 | Peçonha | Embalo | andar; parado esvazia | até +60% de força do veneno e +15% de movimento |
 | Atirador de Elite | Mira | ficar parado; andar desfaz | até +30% nos tiros rápidos; um tiro poderoso gasta tudo e causa até +90% |
 
-Os números ficam em `data/combat_styles.json` e as regras em `scripts/Players/Styles`, uma classe por estilo, sem depender do Godot (testadas em `CombatStyleTests`). O bônus entra no multiplicador do golpe (`HitPower`) ou da magia (`SkillProfile`) e passa pela `DamageFormula`. O DPS mostrado não conta o estilo, porque ele depende do que acontece na luta. A chance de bloqueio com o Ritmo vai até 60%.
+Os números ficam em `data/combat_styles.json` e as regras em `scripts/Players/Styles`, uma classe por estilo, sem depender do Godot (testadas em `CombatStyleTests`). O bônus entra no multiplicador do golpe (`HitPower`) ou da magia (`SkillProfile`) e passa pela `DamageFormula`. O DPS mostrado não conta o estilo, porque ele depende do que acontece na luta. A chance de bloqueio com o Ritmo vai até 60%. A provocação e os esqueletos mudam quem os monstros atacam na sala, então `ProtocolVersion` subiu para 25.
 
 **Magias de perto.** `isCenteredOnCaster` em `skills.json` faz a magia cair onde o herói está, e não no cursor (Chuva de Machados, Totem Ancestral e Ragnarök). `targetRange` limita a que distância uma magia mirada chega. As armas arremessadas do Guardião e do Duelista voam pouco, e o Salto Esmagador do Viking não gasta Fúria: gera.
 
@@ -564,6 +584,24 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 `data/skins.json` lista as aparências e as cores de elemento de cada uma, que valem para magias, ataque e ícones. As duas aparências do Duelista têm arte própria, desenhada para o jogo no mesmo estilo do Viking: espadachim de cabelo preso, casaco escuro longo, camisa clara, ombreira de metal e capa. Lâmina Errante tem cabelo loiro e capa verde; Sombra Gélida, cabelo prateado, casaco azul-escuro e capa azul. Ficam em `assets/skins/duelist_blade` e `assets/skins/duelist_shadow`. As cores físicas delas são escuras e sem branco (violeta e azul acinzentado), também para evitar clarões fortes. A troca fica na janela de personagem (C). Uma aparência com `skillFolder` usa os ícones de magia dessa pasta no lugar dos normais, nas magias do elemento com cor própria; o Arquimago tem só os de fogo, e uma magia sem ícone na pasta usa o normal.
 
 As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do Patrulheiro do Ocaso eram em cores chapadas e ganharam sombreado suave com `tools/art/shade_skins.py`: cada parte do corpo (cabelo, capuz, capa, roupa) recebe volume com luz do alto à esquerda, puxada para o amarelo, e sombra puxada para o roxo, mais leve na pele para o rosto não manchar. As folhas originais ficam em `tools/art/skin_references`. O Arquimago e os Vikings já eram sombreados e não mudaram.
+
+### Cosméticos
+
+Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre três abas, **Auras**, **Bolsinho** e **Títulos**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId`, `CompanionOutfitId` e `TitleId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os três tipos.
+
+**Roupas do Bolsinho** (`data/companion_outfits.json`): Couro (a de sempre), Do Bosque, Marujo, Agasalhado, Fagulha e Noturno (chefes dos atos 1 a 5), Diabrete (vencer o Inferno) e Real (Paragon 25). Cada uma troca as cores e tem um acessório próprio, desenhado por código em `CompanionSprite`. Os amigos não veem o seu Bolsinho, como antes.
+
+**Títulos** (`data/titles.json`): o escolhido aparece no quadro do herói, no lugar do nome da classe, e no nome que os amigos veem no co-op. São onze: Apaga-Brasas, Fôlego de Maré, Quebra-Inverno, Martelo da Forja e Quem Viu a Noite (atos 1 a 5), Insone (Pesadelo), Íntimo do Inferno (Inferno), Costura-Fendas (Fenda 10), Sem Relógio (Fenda 20), Lenda Viva (Paragon 50) e Quatro Vezes Atormentado (quatro Selos).
+
+| Aura | Como liberar |
+|---|---|
+| Brasa Viva, Sopro das Marés, Véu do Inverno, Pulso da Forja, Coroa do Eclipse | Vencer o chefe dos atos 1 a 5 |
+| Fogos do Pesadelo, Selo do Inferno | Vencer o Pesadelo e o Inferno |
+| Fragmentos da Fenda, Horas Partidas | Vencer a Fenda 10 e a 20 |
+| Última Luz | Paragon 10 |
+| Quatro Selos | Os quatro Selos do Tormento |
+
+São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra na frente do herói. Os movimentos são lentos, sem piscar, sem somar luz e sem clarear a tela, por conforto visual. Lista, cores e requisitos ficam em `data/auras.json`. No co-op, os amigos veem a sua aura, então `ProtocolVersion` subiu para 24.
 
 ## Chefes
 

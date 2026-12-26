@@ -1,0 +1,88 @@
+[
+  {
+    "id": "none",
+    "name": "Sem título",
+    "color": "ffffff",
+    "unlock": "Always",
+    "amount": 0
+  },
+  {
+    "id": "ember_quencher",
+    "name": "Apaga-Brasas",
+    "color": "ff9a4a",
+    "unlock": "CompletedAct",
+    "amount": 1
+  },
+  {
+    "id": "tide_breath",
+    "name": "Fôlego de Maré",
+    "color": "6fc8e8",
+    "unlock": "CompletedAct",
+    "amount": 2
+  },
+  {
+    "id": "winter_breaker",
+    "name": "Quebra-Inverno",
+    "color": "bfe4ff",
+    "unlock": "CompletedAct",
+    "amount": 3
+  },
+  {
+    "id": "forge_hammer",
+    "name": "Martelo da Forja",
+    "color": "ffb35c",
+    "unlock": "CompletedAct",
+    "amount": 4
+  },
+  {
+    "id": "night_witness",
+    "name": "Quem Viu a Noite",
+    "color": "c39bff",
+    "unlock": "CompletedAct",
+    "amount": 5
+  },
+  {
+    "id": "sleepless",
+    "name": "Insone",
+    "color": "8fe0b0",
+    "unlock": "ClearedDifficulty",
+    "amount": 0,
+    "targetId": "nightmare"
+  },
+  {
+    "id": "hell_familiar",
+    "name": "Íntimo do Inferno",
+    "color": "ff7a70",
+    "unlock": "ClearedDifficulty",
+    "amount": 0,
+    "targetId": "hell"
+  },
+  {
+    "id": "rift_mender",
+    "name": "Costura-Fendas",
+    "color": "9aa8ff",
+    "unlock": "RiftLevel",
+    "amount": 10
+  },
+  {
+    "id": "clockless",
+    "name": "Sem Relógio",
+    "color": "e8c870",
+    "unlock": "RiftLevel",
+    "amount": 20
+  },
+  {
+    "id": "living_legend",
+    "name": "Lenda Viva",
+    "color": "ffe39a",
+    "unlock": "ParagonLevel",
+    "amount": 50
+  },
+  {
+    "id": "four_times_tormented",
+    "name": "Quatro Vezes Atormentado",
+    "color": "e29aff",
+    "unlock": "TormentSeals",
+    "amount": 0
+  }
+]
