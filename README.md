@@ -541,6 +541,24 @@ Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e
 
 As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do Patrulheiro do Ocaso eram em cores chapadas e ganharam sombreado suave com `tools/art/shade_skins.py`: cada parte do corpo (cabelo, capuz, capa, roupa) recebe volume com luz do alto à esquerda, puxada para o amarelo, e sombra puxada para o roxo, mais leve na pele para o rosto não manchar. As folhas originais ficam em `tools/art/skin_references`. O Arquimago e os Vikings já eram sombreados e não mudaram.
 
+### Cosméticos
+
+Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre três abas, **Auras**, **Bolsinho** e **Títulos**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId`, `CompanionOutfitId` e `TitleId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os três tipos.
+
+**Roupas do Bolsinho** (`data/companion_outfits.json`): Couro (a de sempre), Do Bosque, Marujo, Agasalhado, Fagulha e Noturno (chefes dos atos 1 a 5), Diabrete (vencer o Inferno) e Real (Paragon 25). Cada uma troca as cores e tem um acessório próprio, desenhado por código em `CompanionSprite`. Os amigos não veem o seu Bolsinho, como antes.
+
+**Títulos** (`data/titles.json`): o escolhido aparece no quadro do herói, no lugar do nome da classe, e no nome que os amigos veem no co-op. São onze: Apaga-Brasas, Fôlego de Maré, Quebra-Inverno, Martelo da Forja e Quem Viu a Noite (atos 1 a 5), Insone (Pesadelo), Íntimo do Inferno (Inferno), Costura-Fendas (Fenda 10), Sem Relógio (Fenda 20), Lenda Viva (Paragon 50) e Quatro Vezes Atormentado (quatro Selos).
+
+| Aura | Como liberar |
+|---|---|
+| Brasa Viva, Sopro das Marés, Véu do Inverno, Pulso da Forja, Coroa do Eclipse | Vencer o chefe dos atos 1 a 5 |
+| Fogos do Pesadelo, Selo do Inferno | Vencer o Pesadelo e o Inferno |
+| Fragmentos da Fenda, Horas Partidas | Vencer a Fenda 10 e a 20 |
+| Última Luz | Paragon 10 |
+| Quatro Selos | Os quatro Selos do Tormento |
+
+São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra na frente do herói. Os movimentos são lentos, sem piscar, sem somar luz e sem clarear a tela, por conforto visual. Lista, cores e requisitos ficam em `data/auras.json`. No co-op, os amigos veem a sua aura, então `ProtocolVersion` subiu para 24 (o 23 é do estilo de combate das especializações).
+
 ## Chefes
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.

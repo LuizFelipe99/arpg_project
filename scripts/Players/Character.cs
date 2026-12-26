@@ -76,6 +76,13 @@ public sealed class Character
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
+        Auras = new Wardrobe<AuraDefinition>(catalog.Auras, catalog, World, Paragon, save.AuraId);
+        Auras.Changed += NotifyChange;
+        CompanionOutfits = new Wardrobe<CompanionOutfit>(
+            catalog.CompanionOutfits, catalog, World, Paragon, save.CompanionOutfitId);
+        CompanionOutfits.Changed += NotifyChange;
+        Titles = new Wardrobe<TitleDefinition>(catalog.Titles, catalog, World, Paragon, save.TitleId);
+        Titles.Changed += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -95,6 +102,9 @@ public sealed class Character
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
+    public Wardrobe<AuraDefinition> Auras { get; }
+    public Wardrobe<CompanionOutfit> CompanionOutfits { get; }
+    public Wardrobe<TitleDefinition> Titles { get; }
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
@@ -125,7 +135,7 @@ public sealed class Character
         ? _catalog.GetItem(weapon.DefinitionId)
         : null;
 
-    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon);
+    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, Auras.Worn, Titles.Worn);
 
     public CharacterSave ToSave()
     {
@@ -144,6 +154,9 @@ public sealed class Character
             AugmentRanks = new Dictionary<string, int>(Skills.Augments.Ranks),
             SkillSlots = [.. Skills.Loadout.SkillIds],
             SkinId = Skin.Id,
+            AuraId = Auras.Worn.Id,
+            CompanionOutfitId = CompanionOutfits.Worn.Id,
+            TitleId = Titles.Worn.Id,
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,

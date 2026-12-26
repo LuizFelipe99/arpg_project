@@ -1,0 +1,100 @@
+[
+  {
+    "id": "none",
+    "name": "Nenhuma",
+    "style": "None",
+    "colorHexes": [],
+    "unlock": "Always",
+    "amount": 0
+  },
+  {
+    "id": "living_ember",
+    "name": "Brasa Viva",
+    "style": "RisingMotes",
+    "colorHexes": ["ff9a4d", "ffd08a"],
+    "unlock": "CompletedAct",
+    "amount": 1
+  },
+  {
+    "id": "tide_breath",
+    "name": "Sopro das Marés",
+    "style": "Ripples",
+    "colorHexes": ["4fb3c8", "a5e3e6"],
+    "unlock": "CompletedAct",
+    "amount": 2
+  },
+  {
+    "id": "winter_veil",
+    "name": "Véu do Inverno",
+    "style": "FallingMotes",
+    "colorHexes": ["bfe4ff", "ffffff"],
+    "unlock": "CompletedAct",
+    "amount": 3
+  },
+  {
+    "id": "forge_pulse",
+    "name": "Pulso da Forja",
+    "style": "Ripples",
+    "colorHexes": ["e2572b", "ffb347"],
+    "unlock": "CompletedAct",
+    "amount": 4
+  },
+  {
+    "id": "eclipse_crown",
+    "name": "Coroa do Eclipse",
+    "style": "Crown",
+    "colorHexes": ["8d5cd6", "d9b8ff"],
+    "unlock": "CompletedAct",
+    "amount": 5
+  },
+  {
+    "id": "nightmare_wisps",
+    "name": "Fogos do Pesadelo",
+    "style": "Wisps",
+    "colorHexes": ["5fcf9a", "c8ffd9"],
+    "unlock": "ClearedDifficulty",
+    "amount": 0,
+    "targetId": "nightmare"
+  },
+  {
+    "id": "hell_sigil",
+    "name": "Selo do Inferno",
+    "style": "Sigil",
+    "colorHexes": ["c23b3b", "f0a08a"],
+    "unlock": "ClearedDifficulty",
+    "amount": 0,
+    "targetId": "hell"
+  },
+  {
+    "id": "rift_fragments",
+    "name": "Fragmentos da Fenda",
+    "style": "Shards",
+    "colorHexes": ["6f7dff", "c4ccff"],
+    "unlock": "RiftLevel",
+    "amount": 10
+  },
+  {
+    "id": "clockwork_hours",
+    "name": "Horas Partidas",
+    "style": "Clock",
+    "colorHexes": ["c9a24a", "f3dfa0"],
+    "unlock": "RiftLevel",
+    "amount": 20
+  },
+  {
+    "id": "last_light",
+    "name": "Última Luz",
+    "style": "Wisps",
+    "colorHexes": ["ffe9a8", "fff8e0"],
+    "unlock": "ParagonLevel",
+    "amount": 10
+  },
+  {
+    "id": "four_seals",
+    "name": "Quatro Selos",
+    "style": "Sigil",
+    "colorHexes": ["e86fb0", "ffd1ec"],
+    "unlock": "TormentSeals",
+    "amount": 4
+  }
+]

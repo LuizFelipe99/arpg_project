@@ -37,20 +37,25 @@
     <Compile Include="$(Scripts)Items/TreasureDrop.cs" LinkBase="Items" />
     <Compile Include="$(Scripts)Online/GroupDefinition.cs" LinkBase="Online" />
     <Compile Include="$(Scripts)Players/AttributeAllocation.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/AuraDefinition.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/Character.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CharacterClass.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CharacterStats.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/ClassFamily.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CompanionDefinition.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/CompanionOutfit.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CurrencyPouch.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/ExperienceRules.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/ExperienceScaling.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/ICosmetic.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PlayerLook.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBelt.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBeltSave.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/SkinDefinition.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/StashTransferLedger.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/StatLimits.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/TitleDefinition.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/Wardrobe.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/WorldProgress.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)World/DifficultyDefinition.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/LiquidFeature.cs" LinkBase="World" />

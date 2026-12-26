@@ -180,6 +180,21 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task AnAuraIsOnlyWornAfterItIsUnlocked()
+    {
+        var newcomer = Hero(await CreateAccountAsync()) with { AuraId = "nightmare_wisps" };
+        var veteran = newcomer with { ClearedDifficultyIds = ["normal", "nightmare"] };
+
+        Assert.Equal("none", new Character(newcomer, Catalog).ToSave().AuraId);
+        Assert.Equal("nightmare_wisps", new Character(veteran, Catalog).ToSave().AuraId);
+        Assert.Equal("none", new Character(newcomer with { AuraId = null }, Catalog).Auras.Worn.Id);
+        Assert.Equal("leather", new Character(newcomer with { CompanionOutfitId = "sailor" }, Catalog).ToSave().CompanionOutfitId);
+        Assert.Equal("none", new Character(newcomer with { TitleId = "sleepless" }, Catalog).ToSave().TitleId);
+        Assert.Equal("sleepless", new Character(veteran with { TitleId = "sleepless" }, Catalog).ToSave().TitleId);
+        Assert.Equal("sailor", new Character(veteran with { CompanionOutfitId = "sailor" }, Catalog).ToSave().CompanionOutfitId);
+    }
+
+    [Fact]
     public async Task ProgressFollowsTheOrderOfTheGame()
     {
         var state = await CreateAccountAsync();

@@ -95,6 +95,9 @@ public sealed class GameCatalog
     public IReadOnlyList<SkillTreeDefinition> SkillTrees { get; } = LoadTable<SkillTreeDefinition>("skill_trees");
     public IReadOnlyList<AugmentDefinition> Augments { get; } = LoadTable<AugmentDefinition>("augments");
     public IReadOnlyList<AugmentTier> AugmentTiers { get; } = LoadTable<AugmentTier>("augment_tiers");
+    public IReadOnlyList<AuraDefinition> Auras { get; } = LoadTable<AuraDefinition>("auras");
+    public IReadOnlyList<CompanionOutfit> CompanionOutfits { get; } = LoadTable<CompanionOutfit>("companion_outfits");
+    public IReadOnlyList<TitleDefinition> Titles { get; } = LoadTable<TitleDefinition>("titles");
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
@@ -135,6 +138,16 @@ public sealed class GameCatalog
         {
             GameLog.ReportError($"Tags de magia em skills.json: {problem}");
         }
+    }
+
+    public AuraDefinition GetAuraOrDefault(string? auraId)
+    {
+        return Auras.FirstOrDefault(aura => aura.Id == auraId) ?? Auras[0];
+    }
+
+    public TitleDefinition GetTitleOrDefault(string? titleId)
+    {
+        return Titles.FirstOrDefault(title => title.Id == titleId) ?? Titles[0];
     }
 
     public SkinDefinition GetSkinOrDefault(string? skinId, CharacterClass characterClass)

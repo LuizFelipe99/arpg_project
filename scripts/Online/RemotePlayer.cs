@@ -10,6 +10,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
 
     private PlayerAppearance _appearance = null!;
     private string _memberName = string.Empty;
+    private AuraSprite[] _auraLayers = [];
     private int _shownAttackCount;
     private float _healthRatio = 1f;
 
@@ -21,6 +22,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
     {
         _memberName = memberName;
         _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look);
+        _auraLayers = AuraSprite.Attach(this, look.Aura);
         Visible = false;
         Wear(look);
         AddHealthBar();
@@ -29,7 +31,12 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
     public void Wear(PlayerLook look)
     {
         _appearance.Wear(look);
-        GetNode<Label>("NameLabel").Text = $"{_memberName}\nNv. {look.Level} • {look.Class.Name}";
+        foreach (var auraLayer in _auraLayers)
+        {
+            auraLayer.Wear(look.Aura);
+        }
+
+        GetNode<Label>("NameLabel").Text = DescribeMember(look);
     }
 
     public void TakeDamage(float amount, float slow = 0f)
@@ -94,5 +101,11 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
 
         _shownAttackCount = attackCount;
         _appearance.Recoil();
+    }
+
+    private string DescribeMember(PlayerLook look)
+    {
+        var level = $"Nv. {look.Level} • {look.Class.Name}";
+        return look.Title.IsEmpty ? $"{_memberName}\n{level}" : $"{_memberName}\n{look.Title.Name}\n{level}";
     }
 }
