@@ -47,6 +47,7 @@ public partial class Hud : CanvasLayer
     private bool _isInTown = true;
     private GemPanel _gemPanel = null!;
     private HunterPanel _hunterPanel = null!;
+    private BestiaryPanel _bestiaryPanel = null!;
     private ContractTrackerView _contractTrackerView = null!;
     private CurrencyApplier _currencyApplier = null!;
     private RiftPanel _riftPanel = null!;
@@ -105,6 +106,7 @@ public partial class Hud : CanvasLayer
         CreateContractWindows(catalog, services);
         _windowsByAction = new Dictionary<string, Control>
         {
+            ["toggle_bestiary"] = _bestiaryPanel,
             ["toggle_inventory"] = _inventoryPanel,
             ["toggle_character"] = _characterWindow,
             ["toggle_skills"] = _characterWindow,
@@ -347,6 +349,8 @@ public partial class Hud : CanvasLayer
         MoveChild(_contractTrackerView, _zoneLabel.GetIndex() + 1);
         _riftTracker.VisibilityChanged += () => _contractTrackerView.Visible = !_riftTracker.Visible;
         _contractTrackerView.Visible = !_riftTracker.Visible;
+        _bestiaryPanel = CreateStyledPanel<BestiaryPanel>();
+        _bestiaryPanel.Initialize(_player.Character, catalog);
     }
 
     private static string? FindRiftBlockReason(GameRoom room)
@@ -455,6 +459,8 @@ public partial class Hud : CanvasLayer
             windowLayout.Add(window, ChooseAlignment(window));
         }
 
+        _leftWindows.Add(_bestiaryPanel);
+        windowLayout.Add(_bestiaryPanel, WindowAlignment.Left);
         foreach (var wideWindow in new Control[] { _worldMapPanel, _augmentPanel })
         {
             KeepApartFromInventory(wideWindow);

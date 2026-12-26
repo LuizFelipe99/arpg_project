@@ -133,6 +133,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | C | Personagem: atributos, status e magias |
 | K | Personagem (a mesma janela do C) |
 | M | Mapa do mundo |
+| B | Bestiário: monstros já derrotados, história e fraquezas |
 | Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
@@ -240,6 +241,10 @@ O nome fica sempre visível sobre ele, na cor da raridade (por exemplo "Strongbo
 A liberação é por personagem e fica em `UnlockedMapMechanicIds` no save. Ao abrir um save antigo, os atos já terminados liberam as suas mecânicas. Mecânica, ato, mapa, dificuldade mínima, cor, ondas e recompensa ficam em `data/map_mechanics.json`. `MapMechanicDirector.Place` coloca qualquer mecânica em qualquer mapa de caça. O altar e os anéis do mini-chefe e do monstro do tesouro são desenhados por código e são provisórios.
 
 No co-op, só quem abriu a sala gera a mecânica, com a liberação dele. Os monstros das ondas aparecem para todos e cada um rola os próprios drops, e o Strongbox também: todos o veem no mapa e no minimapa, com a mesma raridade e a mesma onda, e qualquer um pode abri-lo. O tesouro final do Strongbox, do Mini-chefe e do Monstro do tesouro cai para todos que estiverem no mapa, e cada um rola o próprio, com os bônus de Paragon de quem abriu a sala. Se quem abriu a sala for para a cidade pelo portal, as ondas esperam ele voltar, e um Strongbox fechado só abre com ele no mapa. O Altar e os losangos do Mini-chefe e do Monstro do tesouro ainda aparecem só para quem abriu a sala. O código fica em `MapMechanicChannel`, e `ProtocolVersion` subiu para 19.
+
+### Bestiário
+
+A tecla **B** abre o Bestiário, com uma página por ato e uma das Fendas: 32 monstros e chefes, cada um com retrato, um trecho de história e a contagem de abates do personagem. Um monstro nunca derrotado aparece como silhueta e "???". Com 25 abates (3 nos chefes) aparecem as resistências e fraquezas, e com 100 (10 nos chefes) ele fica **Dominado**, com o nome dourado. Não dá nenhum bônus de força. Abates no Campo de Testes não contam, e os do Tormento e das Fendas contam. Saves antigos começam com tudo zerado (`EnemyKills`). Textos e metas ficam em `data/bestiary.json`.
 
 ### Campo de Testes
 

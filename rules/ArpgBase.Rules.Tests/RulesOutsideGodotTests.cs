@@ -36,6 +36,23 @@ public sealed class RulesOutsideGodotTests
     }
 
     [Fact]
+    public void TheBestiaryCountsKillsAndKeepsThemInTheSave()
+    {
+        var catalog = new GameCatalog();
+        var entry = catalog.Bestiary.Entries[0];
+        var character = new Character(new CharacterSave { EnemyKills = null! }, catalog);
+        character.Bestiary.RecordKill(entry.EnemyId);
+        character.Bestiary.RecordKill("training_dummy");
+
+        var reopened = new Character(character.ToSave(), catalog);
+
+        Assert.All(catalog.Bestiary.Entries, known => Assert.NotNull(catalog.GetEnemy(known.EnemyId)));
+        Assert.Equal(1, reopened.Bestiary.CountKills(entry));
+        Assert.Single(reopened.ToSave().EnemyKills);
+        Assert.False(reopened.Bestiary.KnowsResistances(entry));
+    }
+
+    [Fact]
     public void ChaosEssenceKeepsBaseItemAndRerollsBonuses()
     {
         var lootGenerator = new LootGenerator(Catalog, new Random(3));

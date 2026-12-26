@@ -1,0 +1,204 @@
+{
+  "commonKills": {
+    "resistances": 25,
+    "mastery": 100
+  },
+  "bossKills": {
+    "resistances": 3,
+    "mastery": 10
+  },
+  "entries": [
+    {
+      "enemyId": "orc_raider",
+      "page": "Ato 1",
+      "lore": "Desceu do morro atrás de lenha e achou uma brasa. Nunca mais quis lenha.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "orc_stalker",
+      "page": "Ato 1",
+      "lore": "Anda na ponta dos pés para não acordar o fogo que leva no bolso.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "skeleton_grunt",
+      "page": "Ato 1",
+      "lore": "Levantou com o calor. Ainda não entendeu que já morreu.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "skeleton_rogue",
+      "page": "Ato 1",
+      "lore": "Foi enterrado com as adagas porque ninguém conseguiu tirá-las da mão dele.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "skeleton_warrior",
+      "page": "Ato 1",
+      "lore": "Guardava as catacumbas em vida. Só mudou de lado da porta.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ember_shaman",
+      "page": "Ato 1",
+      "lore": "Jura que a brasa fala com ele. Ela só repete a mesma palavra: mais.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ember_cutthroat",
+      "page": "Ato 1",
+      "lore": "A pele queimou faz tempo. Ele acha que é tatuagem.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ember_brute",
+      "page": "Ato 1",
+      "lore": "Comeu carvão por fome, depois por gosto.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ember_devourer",
+      "page": "Ato 1",
+      "lore": "Era um bicho pequeno que dormia perto de fogueiras. Engoliu a primeira brasa que caiu do céu, e ela engoliu o resto dele.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "drowned",
+      "page": "Ato 2",
+      "lore": "Repete ordens de um navio que já não existe. Se responder, ele obedece.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "shell_crab",
+      "page": "Ato 2",
+      "lore": "A casca cresceu em volta de um capacete. O dono do capacete continua lá.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "bog_spitter",
+      "page": "Ato 2",
+      "lore": "O lodo ferve dentro dele. Cuspir é um alívio.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "tide_mother",
+      "page": "Ato 2",
+      "lore": "Rainha de um povo que vivia no fundo. Viu o fogo subir por baixo do mar e decidiu esconder todo mundo dentro da água.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "frost_wolf",
+      "page": "Ato 3",
+      "lore": "A matilha uiva para a Cidadela toda noite. Antes, alguém respondia.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ice_wraith",
+      "page": "Ato 3",
+      "lore": "O último sopro de quem congelou no caminho. Ainda procura uma boca.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ice_golem",
+      "page": "Ato 3",
+      "lore": "Era um muro. A rainha pediu que ele andasse, e muros são obedientes.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "winter_queen",
+      "page": "Ato 3",
+      "lore": "Trancou a brasa no próprio peito e congelou tudo em volta para ninguém chegar perto. Funcionou bem demais.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "ember_crawler",
+      "page": "Ato 4",
+      "lore": "Foi ferreiro. Ainda bate um osso no outro no ritmo da bigorna.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "cinder_hound",
+      "page": "Ato 4",
+      "lore": "Guardava a oficina. O dono virou cinza, e ele rolou nela.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "ash_wraith",
+      "page": "Ato 4",
+      "lore": "O que sobra quando uma pessoa queima e o susto não.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "magma_golem",
+      "page": "Ato 4",
+      "lore": "A forja tentou refazer os seus ferreiros. Lembrava da altura, mas não do rosto.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "forge_heart",
+      "page": "Ato 4",
+      "lore": "O coração do mundo, ou a metade que ainda bate. Não tem ódio nenhum. Bater é só o que ele sabe fazer.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "shade_stalker",
+      "page": "Ato 5",
+      "lore": "Uma sombra que perdeu o corpo e serve em qualquer um.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "night_hound",
+      "page": "Ato 5",
+      "lore": "Fareja luz. Uma vela acesa basta para ele atravessar a noite.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "hollow_acolyte",
+      "page": "Ato 5",
+      "lore": "Apagou a própria lamparina de propósito. Conta que doeu só no começo.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "umbral_colossus",
+      "page": "Ato 5",
+      "lore": "Mil noites empilhadas. Quando cai, todas acabam ao mesmo tempo.",
+      "isBoss": false
+    },
+    {
+      "enemyId": "umbrael",
+      "page": "Ato 5",
+      "lore": "Nasceu onde a luz da forja nunca mais chegou. Cresceu um pouco a cada chama que alguém apagou, e quem apagou foi você.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "gorrak",
+      "page": "Fendas",
+      "lore": "Uma montanha que se levantou para ver o que havia dentro da rachadura.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "vexara",
+      "page": "Fendas",
+      "lore": "Tece o vazio para fechar a Fenda. Cada ponto abre outra.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "morvhal",
+      "page": "Fendas",
+      "lore": "Anuncia uma peste que ainda não chegou. Traz amostras.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "kaelthar",
+      "page": "Fendas",
+      "lore": "Tentou voltar ao minuto antes da Ruptura. Conseguiu, e continua nele.",
+      "isBoss": true
+    },
+    {
+      "enemyId": "nyxhar",
+      "page": "Fendas",
+      "lore": "O que cresceu na ferida enquanto ninguém olhava. As marcas de martelo param à porta dele.",
+      "isBoss": true
+    }
+  ]
+}
