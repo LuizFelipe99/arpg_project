@@ -12,6 +12,7 @@
     <Compile Include="$(Scripts)Contracts/*.cs" LinkBase="Contracts" />
     <Compile Include="$(Scripts)Items/*.cs" Exclude="$(Scripts)Items/*Drop.cs;$(Scripts)Items/LootSpawner.cs;$(Scripts)Items/Pickup.cs" LinkBase="Items" />
     <Compile Include="$(Scripts)Paragon/*.cs" LinkBase="Paragon" />
+    <Compile Include="$(Scripts)Quests/*.cs" LinkBase="Quests" />
     <Compile Include="$(Scripts)Rifts/*.cs" LinkBase="Rifts" />
     <Compile Include="$(Scripts)Skills/*.cs" LinkBase="Skills" />
     <Compile Include="$(Scripts)Persistence/*.cs" LinkBase="Persistence" />

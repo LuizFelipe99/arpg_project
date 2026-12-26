@@ -7,6 +7,7 @@ namespace ArpgBase.Actions;
 [JsonDerivedType(typeof(UseCurrency), "useCurrency")]
 [JsonDerivedType(typeof(ForgeItems), "forgeItems")]
 [JsonDerivedType(typeof(UpgradeGem), "upgradeGem")]
+[JsonDerivedType(typeof(ClaimQuest), "claimQuest")]
 [JsonDerivedType(typeof(RestockMerchant), "restockMerchant")]
 [JsonDerivedType(typeof(EndMerchantVisit), "endMerchantVisit")]
 [JsonDerivedType(typeof(SellItems), "sellItems")]
@@ -32,6 +33,8 @@ public sealed record UseCurrency(Guid ItemId, string CurrencyId, StatType? Chose
 public sealed record ForgeItems(IReadOnlyList<Guid> ItemIds) : GameAction;
 
 public sealed record UpgradeGem(string GemId) : GameAction;
+
+public sealed record ClaimQuest(string QuestId) : GameAction;
 
 public sealed record RestockMerchant : GameAction;
 

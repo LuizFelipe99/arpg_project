@@ -6,6 +6,14 @@ Protótipo de ARPG 2D em Godot 4.7.2 (.NET) com C#.
 
 A lore do jogo (mundo, atos, chefes, classes e raridades) fica em `docs/LORE.md`.
 
+A história aparece no jogo de três jeitos, todos com textos em `data/quests.json`:
+
+- **Diário (J):** um capítulo por ato e um epílogo. O capítulo seguinte abre quando o chefe do ato anterior cai (o epílogo, ao vencer o Normal). Cada capítulo tem quatro missões pedidas por moradores da cidade, em qualquer ordem: caçar monstros de um mapa, chegar a um mapa, derrotar elites do ato e vencer o chefe. O epílogo pede o Pesadelo, o Inferno e as Fendas 10 e 25.
+- **Falas:** quatro frases abrem a história de um herói novo, cada mapa tem uma frase na primeira visita da sessão, e os dez chefes falam ao acordar e ao cair. As frases ficam paradas na parte de baixo da tela e só aparecem e somem devagar (`StoryCaption`). A opção **Mostrar as falas da história**, em Configurações, desliga as falas; o aviso de missão cumprida continua.
+- **Rastreador:** a primeira missão que falta no capítulo atual aparece no canto direito, embaixo dos contratos da semana.
+
+A recompensa (XP, ouro e, em parte das missões, essências) é recebida no botão **Receber** do Diário, uma vez por personagem. Ela nasce na ação `ClaimQuest`; no online, o servidor confere e guarda quais já foram pagas (`ClaimedQuestIds`). A contagem de monstros vem do cliente, como nos contratos. Saves antigos abrem com as contagens de monstros zeradas, mas mapas alcançados, chefes, dificuldades e Fendas já vencidos contam na hora. Abates valem em qualquer dificuldade, e não contam nas Fendas nem no Campo de Testes.
+
 ## Requisitos
 
 - Godot 4.7.2, versão **.NET**
@@ -135,6 +143,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | M | Mapa do mundo |
 | Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
+| J | Diário: a história e as missões de cada ato |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
 | Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
 | Esc | Fecha as janelas abertas ou abre o menu (configurações, filtro de loot, trocar personagem e sair) |

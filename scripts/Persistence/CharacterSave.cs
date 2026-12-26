@@ -22,6 +22,8 @@ public sealed record CharacterSave
     public int HighestRiftLevel { get; init; }
     public List<string> DefeatedRiftBossIds { get; init; } = [];
     public Contracts.ContractSave? Contracts { get; init; }
+    public Dictionary<string, int> QuestProgress { get; init; } = [];
+    public List<string> ClaimedQuestIds { get; init; } = [];
     public List<string> TormentVictoryIds { get; init; } = [];
     public Dictionary<string, int> TormentKeys { get; init; } = [];
     public Dictionary<string, int> SkillRanks { get; init; } = [];

@@ -10,6 +10,7 @@ using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.Quests;
 using ArpgBase.Rifts;
 using ArpgBase.World;
 using Godot;
@@ -55,6 +56,7 @@ public partial class Game : Node2D, ILiveAccount
     private RiftPlanner _riftPlanner = null!;
     private RiftDirector _rifts = null!;
     private RiftBossDirector _riftBosses = null!;
+    private StoryTeller _story = null!;
 
     public override void _Ready()
     {
@@ -83,6 +85,8 @@ public partial class Game : Node2D, ILiveAccount
             _catalog, _player.Character, contract => _actions.RunAsync(new CompleteContract(contract.Id)));
         _contracts.RefreshWeek();
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
+        _story = new StoryTeller(_catalog.Quests, _player.Character, _hud.Narrate);
+        _player.Character.Quests.QuestCompleted += AnnounceQuest;
         _hud.ItemForged += CelebrateForge;
         _hud.DestinationSelected += zone => TravelOnOwn(zone, true);
         _hud.CharacterSwitchRequested += () =>
@@ -187,6 +191,21 @@ public partial class Game : Node2D, ILiveAccount
     {
         _hud.Announce($"Contrato cumprido!\n{contract.Description}\n+{contract.Marks} Marcas do Caçador", RewardColor);
         _autosave.SavePendingChanges();
+    }
+
+    private void AnnounceQuest(QuestDefinition quest)
+    {
+        _hud.Narrate($"Missão cumprida: {quest.Title}. A recompensa está no Diário [J].", StoryTone.Quest);
+    }
+
+    private void RecordQuestKill(ZoneDefinition zone, bool isElite)
+    {
+        if (RiftZones.IsRift(zone) || RiftZones.IsBossArena(zone) || TestGrounds.Contains(zone))
+        {
+            return;
+        }
+
+        _player.Character.Quests.RecordKill(zone, isElite);
     }
 
     private void RecordMechanic(MapMechanicSite site)
@@ -333,6 +352,7 @@ public partial class Game : Node2D, ILiveAccount
         }
 
         _hud.ShowZone(zone, _navigator.CurrentVisit);
+        _story.DescribeZone(zone.Definition);
         _lootSpawner.UseZone(zone.Definition, _navigator.CurrentVisit);
         _groupTravel.HandleZoneEntered(zone);
         if (!zone.Definition.IsTown)
@@ -569,6 +589,7 @@ public partial class Game : Node2D, ILiveAccount
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
     {
         _rifts.HandleEnemyDeath(enemy);
+        RecordQuestKill(_navigator.CurrentZone.Definition, enemy.IsElite);
         if (enemy.IsElite)
         {
             _contracts.RecordElite();
@@ -580,6 +601,7 @@ public partial class Game : Node2D, ILiveAccount
         }
 
         var zone = _navigator.CurrentZone;
+        _story.TellDefeat(boss);
         RecordLairForContracts(zone.Definition);
         _hazards.Clear();
         _lootSpawner.DropBossReward(boss);
@@ -656,6 +678,7 @@ public partial class Game : Node2D, ILiveAccount
     public override void _PhysicsProcess(double delta)
     {
         _bossChargeTracker.Track(_horde.Boss);
+        _story.ListenTo(_horde.Boss);
         _rifts.Tick((float)delta);
     }
 

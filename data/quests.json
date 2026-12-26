@@ -1,0 +1,485 @@
+{
+  "prologue": [
+    "Debaixo de Valdren batia a Forja Primeva, um coração de magma que aquecia o mundo.",
+    "Um dia ela rachou. Cada pedaço da chama caiu num lugar e virou um monstro.",
+    "Alguns poucos acordaram com um resto dessa chama no peito. São os Despertos.",
+    "Você é um deles. Aperte J para abrir o Diário e ver quem precisa de ajuda."
+  ],
+  "chapters": [
+    {
+      "id": "act1",
+      "act": 1,
+      "title": "A Fome da Brasa",
+      "story": "A Forja Primeva rachou, e uma brasa faminta caiu perto da Vila do Carvalho. Os orcs saíram do mato para guardá-la, e os mortos das catacumbas levantaram com o calor errado. Você acordou com um pouco da chama dentro do peito. A vila não tem mais ninguém para mandar.",
+      "quests": [
+        {
+          "id": "act1_orcs",
+          "giver": "Tobias, o lenhador",
+          "title": "Lenha manchada",
+          "description": "Os orcs do Bosque Sombrio levam toda brasa que acham, até a dos fogões. Derrote quem estiver no caminho.",
+          "completion": "Hoje teve sopa quente na vila inteira. Faz tempo que isso não acontecia.",
+          "kind": "KillInZone",
+          "targetId": "act1_map1",
+          "amount": 60,
+          "reward": {
+            "experience": 420,
+            "gold": 80
+          }
+        },
+        {
+          "id": "act1_embers",
+          "giver": "Irmã Alda, a coveira",
+          "title": "Os que não dormem",
+          "description": "Atravesse as Catacumbas Esquecidas e ache de onde vem o calor que acorda os mortos.",
+          "completion": "Então vem da Fenda. Enterrei muita gente ali perto. Agora entendo por que a terra estava morna.",
+          "kind": "ReachZone",
+          "targetId": "act1_map3",
+          "amount": 1,
+          "reward": {
+            "experience": 700,
+            "gold": 120
+          }
+        },
+        {
+          "id": "act1_elites",
+          "giver": "Tobias, o lenhador",
+          "title": "Brasas grandes demais",
+          "description": "Alguns monstros engoliram brasas maiores que eles. Derrote os elites do Ato 1.",
+          "completion": "Cada um desses que cai é uma casa que não pega fogo.",
+          "kind": "KillElites",
+          "amount": 8,
+          "reward": {
+            "experience": 800,
+            "gold": 150,
+            "essenceId": "chaos",
+            "essenceAmount": 2
+          }
+        },
+        {
+          "id": "act1_boss",
+          "giver": "Irmã Alda, a coveira",
+          "title": "O Devorador",
+          "description": "Ignaroth come qualquer fogo e cresce com ele. Encontre o covil depois das Minas da Pedra Rubra e acabe com a fome dele.",
+          "completion": "Ele disse que a fome vinha de baixo? Então isto não acabou. O porto precisa saber.",
+          "kind": "CompleteAct",
+          "amount": 1,
+          "reward": {
+            "experience": 1300,
+            "gold": 300,
+            "essenceId": "chaos",
+            "essenceAmount": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2",
+      "act": 2,
+      "title": "O Porto que Afunda",
+      "story": "O Porto Cinzento vivia do mar morno. Agora a água é cinza em cima e fervente no fundo, e os marinheiros voltam das ondas sem lembrar o próprio nome. Dizem que a Mãe das Marés chama os vivos para o Templo Afogado, e que ela acredita que os está salvando.",
+      "quests": [
+        {
+          "id": "act2_drowned",
+          "giver": "Capitã Nerissa",
+          "title": "Nomes na areia",
+          "description": "Minha tripulação ainda anda pela Praia dos Naufrágios. Dê descanso a eles.",
+          "completion": "Escrevi o nome de cada um no cais. O mar pode levar a tinta, mas não vai levar os nomes.",
+          "kind": "KillInZone",
+          "targetId": "act2_map1",
+          "amount": 70,
+          "reward": {
+            "experience": 3000,
+            "gold": 260
+          }
+        },
+        {
+          "id": "act2_temple",
+          "giver": "Baltasar, o faroleiro",
+          "title": "A estrada debaixo d'água",
+          "description": "O Pântano Submerso engoliu a estrada da costa. Atravesse e chegue ao Templo Afogado.",
+          "completion": "Do farol eu via luzes no templo. Agora sei que eram olhos.",
+          "kind": "ReachZone",
+          "targetId": "act2_map3",
+          "amount": 1,
+          "reward": {
+            "experience": 3600,
+            "gold": 320
+          }
+        },
+        {
+          "id": "act2_elites",
+          "giver": "Capitã Nerissa",
+          "title": "Capitães do fundo",
+          "description": "Os mais fortes dos afogados ainda dão ordens. Derrote os elites do Ato 2.",
+          "completion": "Sem capitão, eles param. Até os mortos esperam alguém dizer para onde ir.",
+          "kind": "KillElites",
+          "amount": 12,
+          "reward": {
+            "experience": 4000,
+            "gold": 380,
+            "essenceId": "perfection",
+            "essenceAmount": 2
+          }
+        },
+        {
+          "id": "act2_boss",
+          "giver": "Baltasar, o faroleiro",
+          "title": "A Mãe das Marés",
+          "description": "Morvanna espera no Abismo das Marés, abaixo da Gruta. Ela não odeia ninguém, e é por isso que não vai parar.",
+          "completion": "A maré baixou pela primeira vez desde a Ruptura. Ela protegia a gente do fogo de baixo. Quem protege agora?",
+          "kind": "CompleteAct",
+          "amount": 1,
+          "reward": {
+            "experience": 6500,
+            "gold": 700,
+            "essenceId": "chaos",
+            "essenceAmount": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "act3",
+      "act": 3,
+      "title": "O Inverno que Guardava",
+      "story": "O frio do norte sempre guardou o mundo do excesso de calor. Quando a brasa caiu no trono, a rainha Eiravel fez a única coisa que sabia fazer: congelou tudo, até a si mesma. No Refúgio da Geada, o povo do Viking ainda espera voltar para casa.",
+      "quests": [
+        {
+          "id": "act3_wolves",
+          "giver": "Sigrun, a caçadora",
+          "title": "A matilha branca",
+          "description": "Os lobos da Tundra Uivante não caçam mais por fome. Abra caminho para as famílias que ainda estão lá fora.",
+          "completion": "Chegaram onze pessoas ontem à noite. Onze. Eu tinha parado de contar.",
+          "kind": "KillInZone",
+          "targetId": "act3_map1",
+          "amount": 80,
+          "reward": {
+            "experience": 8000,
+            "gold": 520
+          }
+        },
+        {
+          "id": "act3_citadel",
+          "giver": "Velho Hallvard",
+          "title": "A guarda que ficou",
+          "description": "Fui guarda da Cidadela de Gelo. Atravesse o lago, chegue até lá e me diga se alguém ainda está de pé.",
+          "completion": "Todos no posto, congelados. Ninguém fugiu. Era isso que eu precisava ouvir.",
+          "kind": "ReachZone",
+          "targetId": "act3_map3",
+          "amount": 1,
+          "reward": {
+            "experience": 9000,
+            "gold": 600
+          }
+        },
+        {
+          "id": "act3_elites",
+          "giver": "Sigrun, a caçadora",
+          "title": "Gelo que pensa",
+          "description": "Alguns monstros do gelo aprenderam a esperar. Derrote os elites do Ato 3.",
+          "completion": "Menos olhos no escuro. Hoje a fogueira pode ficar mais alta.",
+          "kind": "KillElites",
+          "amount": 15,
+          "reward": {
+            "experience": 10000,
+            "gold": 680,
+            "essenceId": "opening",
+            "essenceAmount": 1
+          }
+        },
+        {
+          "id": "act3_boss",
+          "giver": "Velho Hallvard",
+          "title": "A rainha que ainda luta",
+          "description": "Eiravel é a única que ainda resiste à chama dentro dela. Chegue ao Trono do Inverno e termine o que ela não consegue terminar.",
+          "completion": "Ela agradeceu? Era assim que ela era. O gelo já está pingando do telhado.",
+          "kind": "CompleteAct",
+          "amount": 1,
+          "reward": {
+            "experience": 15000,
+            "gold": 1200,
+            "essenceId": "perfection",
+            "essenceAmount": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "act4",
+      "act": 4,
+      "title": "A Última Batida",
+      "story": "O Bastião das Brasas foi erguido sobre a forja por ferreiros que tentaram consertá-la. A oficina deles afundou no próprio fogo. No fundo ainda bate o que sobrou do coração do mundo. Vulkhar não tem raiva nem plano: ele só bate, e cada batida queima mais um pedaço do sul.",
+      "quests": [
+        {
+          "id": "act4_ash",
+          "giver": "Mestra Ilka, a ferreira",
+          "title": "Cinza nos campos",
+          "description": "Os Campos de Cinza davam trigo. Hoje dão brasas com pernas. Limpe o caminho até o rio.",
+          "completion": "Achei um broto verde no meio da cinza. Um só. Pus uma cerca em volta.",
+          "kind": "KillInZone",
+          "targetId": "act4_map1",
+          "amount": 90,
+          "reward": {
+            "experience": 18000,
+            "gold": 900
+          }
+        },
+        {
+          "id": "act4_forge",
+          "giver": "Mestra Ilka, a ferreira",
+          "title": "A oficina do meu avô",
+          "description": "Meu avô foi um dos que tentaram consertar a forja. Chegue à Forja Submersa em Magma.",
+          "completion": "As marcas de martelo são de dentro para fora? Então a forja não foi atacada. Alguém a abriu.",
+          "kind": "ReachZone",
+          "targetId": "act4_map3",
+          "amount": 1,
+          "reward": {
+            "experience": 20000,
+            "gold": 1000
+          }
+        },
+        {
+          "id": "act4_elites",
+          "giver": "Doran, o vigia",
+          "title": "Pedras que andam",
+          "description": "Do alto da muralha dá para ver os maiores andando em círculos. Derrote os elites do Ato 4.",
+          "completion": "A muralha parou de tremer. Hoje durmo sentado, mas durmo.",
+          "kind": "KillElites",
+          "amount": 18,
+          "reward": {
+            "experience": 21000,
+            "gold": 1100,
+            "essenceId": "seal",
+            "essenceAmount": 1
+          }
+        },
+        {
+          "id": "act4_boss",
+          "giver": "Doran, o vigia",
+          "title": "Parar o coração",
+          "description": "Vulkhar bate no Coração da Forja, depois da Caldeira de Obsidiana. Faça silêncio lá embaixo.",
+          "completion": "O silêncio veio, mas olhe para o leste. A noite de ontem não terminou.",
+          "kind": "CompleteAct",
+          "amount": 1,
+          "reward": {
+            "experience": 32000,
+            "gold": 2000,
+            "essenceId": "chaos",
+            "essenceAmount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "act5",
+      "act": 5,
+      "title": "Onde a Luz Acabou",
+      "story": "Há um lugar que a Ruptura apagou de vez. No Santuário da Última Luz, os moradores se revezam para que as lamparinas nunca morram. Do lado de fora, as sombras aprenderam a andar sozinhas. Cada pedaço da chama que você apagou deixou Umbrael maior, e ele sabe o seu nome.",
+      "quests": [
+        {
+          "id": "act5_shades",
+          "giver": "Lia, a acendedora",
+          "title": "Óleo para mais uma noite",
+          "description": "As sombras do Bosque sem Aurora cercaram a estrada do óleo. Sem óleo não há lamparina, e sem lamparina não há vila.",
+          "completion": "Dá para doze noites. Faz anos que não consigo pensar em doze noites.",
+          "kind": "KillInZone",
+          "targetId": "act5_map1",
+          "amount": 100,
+          "reward": {
+            "experience": 26000,
+            "gold": 1300
+          }
+        },
+        {
+          "id": "act5_abyss",
+          "giver": "Irmão Oto",
+          "title": "O primeiro dia escuro",
+          "description": "Eu rezava com os Acólitos do Vazio antes de fugir. Passe pela Necrópole do Eclipse e chegue ao Abismo Violeta.",
+          "completion": "Então você viu. A voz que nos chamava vinha de lá, e falava como um ferreiro.",
+          "kind": "ReachZone",
+          "targetId": "act5_map3",
+          "amount": 1,
+          "reward": {
+            "experience": 28000,
+            "gold": 1400
+          }
+        },
+        {
+          "id": "act5_elites",
+          "giver": "Lia, a acendedora",
+          "title": "Ladrões de luz",
+          "description": "Os maiores engolem as lamparinas inteiras. Derrote os elites do Ato 5.",
+          "completion": "Achei minhas lamparinas no chão, ainda mornas. Obrigada.",
+          "kind": "KillElites",
+          "amount": 20,
+          "reward": {
+            "experience": 30000,
+            "gold": 1500,
+            "essenceId": "ascension",
+            "essenceAmount": 1
+          }
+        },
+        {
+          "id": "act5_boss",
+          "giver": "Irmão Oto",
+          "title": "O Eclipse Eterno",
+          "description": "Umbrael espera no trono, depois da Catedral sem Sol. Leve sua chama até onde não há nenhuma.",
+          "completion": "Vi uma cor no horizonte. Não sei o nome dela, esqueci faz tempo. Mas era uma cor.",
+          "kind": "CompleteAct",
+          "amount": 1,
+          "reward": {
+            "experience": 45000,
+            "gold": 3000,
+            "essenceId": "perfection",
+            "essenceAmount": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "epilogue",
+      "act": 0,
+      "title": "O Mundo que se Repete",
+      "story": "Umbrael caiu, mas a rachadura continua aberta. As mesmas vilas acordam no mesmo dia, um pouco mais quentes e um pouco mais erradas. Você é o único que lembra. Em algum lugar no fundo das Fendas está quem abriu a forja por dentro.",
+      "requiredDifficultyId": "normal",
+      "quests": [
+        {
+          "id": "epilogue_nightmare",
+          "giver": "A voz na pedra de caminho",
+          "title": "Segunda volta",
+          "description": "Vença os cinco atos no Pesadelo. Os pedaços da chama voltam mais fortes, porque agora sabem que podem morrer.",
+          "completion": "Você lembra de mim? Eu também estava aqui da primeira vez.",
+          "kind": "ClearDifficulty",
+          "targetId": "nightmare",
+          "amount": 1,
+          "reward": {
+            "experience": 80000,
+            "gold": 6000,
+            "essenceId": "ascension",
+            "essenceAmount": 2
+          }
+        },
+        {
+          "id": "epilogue_hell",
+          "giver": "A voz na pedra de caminho",
+          "title": "Terceira volta",
+          "description": "Vença os cinco atos no Inferno, onde a chama já não finge ser brasa, maré ou inverno.",
+          "completion": "As Fendas estão abertas. Eu não consigo ir mais fundo. Você consegue.",
+          "kind": "ClearDifficulty",
+          "targetId": "hell",
+          "amount": 1,
+          "reward": {
+            "experience": 140000,
+            "gold": 12000,
+            "essenceId": "ascension",
+            "essenceAmount": 3
+          }
+        },
+        {
+          "id": "epilogue_rift10",
+          "giver": "A voz na pedra de caminho",
+          "title": "Mais perto do centro",
+          "description": "Vença uma Fenda de nível 10. Cada nível fica mais perto do centro da rachadura.",
+          "completion": "As marcas de martelo continuam aqui embaixo. É a mesma mão.",
+          "kind": "ReachRiftLevel",
+          "amount": 10,
+          "reward": {
+            "experience": 160000,
+            "gold": 15000,
+            "essenceId": "mutation",
+            "essenceAmount": 2
+          }
+        },
+        {
+          "id": "epilogue_rift25",
+          "giver": "A voz na pedra de caminho",
+          "title": "Quem abriu a forja",
+          "description": "Vença uma Fenda de nível 25, onde o Tormento começa.",
+          "completion": "O primeiro ferreiro ouviu o coração do mundo bater e quis ver como era por dentro. Ele ainda está olhando.",
+          "kind": "ReachRiftLevel",
+          "amount": 25,
+          "reward": {
+            "experience": 250000,
+            "gold": 30000,
+            "essenceId": "ascension",
+            "essenceAmount": 5
+          }
+        }
+      ]
+    }
+  ],
+  "zoneLines": {
+    "act1_town": "O fogo das lareiras ainda não apagou por completo aqui.",
+    "act1_map1": "Os orcs roubam toda brasa que encontram. Até os vaga-lumes sumiram.",
+    "act1_map2": "Alguém acendeu as velas. Ninguém vivo desce aqui há anos.",
+    "act1_map3": "Aqui os orcs se queimaram tanto que viraram parte da fenda.",
+    "act1_map4": "Os mineiros largaram as picaretas no meio do golpe.",
+    "act1_boss": "O ar está seco. Alguma coisa bebeu todo o calor.",
+    "act2_town": "O sino do porto toca sozinho quando a maré sobe.",
+    "act2_map1": "Os navios voltaram para casa. As tripulações também.",
+    "act2_map2": "Debaixo da lama ainda dá para sentir as pedras da estrada.",
+    "act2_map3": "O porto rezava aqui. Agora alguma coisa responde.",
+    "act2_map4": "A maré respira dentro da pedra.",
+    "act2_boss": "O fundo do mar canta uma canção de ninar.",
+    "act3_town": "Aqui ninguém pergunta quem falta à mesa.",
+    "act3_map1": "O vento uiva. Nem sempre é o vento.",
+    "act3_map2": "Há rostos debaixo do gelo, todos virados para o norte.",
+    "act3_map3": "A guarda do norte nunca deixou o posto.",
+    "act3_map4": "Os cristais guardam o último som que ouviram.",
+    "act3_boss": "O frio aqui não é cruel. É medo.",
+    "act4_town": "Cada pancada na bigorna esconde a outra, que vem de baixo.",
+    "act4_map1": "Havia trigo até onde a vista alcançava.",
+    "act4_map2": "O leito é o do velho rio. Só a água mudou.",
+    "act4_map3": "As ferramentas dos ferreiros ainda estão no lugar.",
+    "act4_map4": "A pedra virou vidro, e o vidro guarda o calor.",
+    "act4_boss": "Tum. Tum. Tum.",
+    "act5_town": "Fale baixo. As lamparinas se assustam fácil.",
+    "act5_map1": "As árvores esperam um amanhecer que não vem.",
+    "act5_map2": "Aqui estão os que morreram no primeiro dia escuro.",
+    "act5_map3": "A escuridão ficou tão densa que escorre.",
+    "act5_map4": "Eles rezam para que a chama nunca volte.",
+    "act5_boss": "Sua sombra parou de seguir você."
+  },
+  "bossLines": {
+    "ember_devourer": {
+      "awakening": "Fogo… você tem fogo dentro de você. Dê para mim.",
+      "defeat": "A fome… não era minha. Vinha… de baixo."
+    },
+    "tide_mother": {
+      "awakening": "Venha para o fundo, criança. Lá em cima tudo vai queimar.",
+      "defeat": "Eu só queria… que eles não vissem o fogo."
+    },
+    "winter_queen": {
+      "awakening": "Vá embora. Não consigo segurar por muito tempo.",
+      "defeat": "Obrigada. O calor que vem agora… não é o de antes."
+    },
+    "forge_heart": {
+      "awakening": "Tum. Tum. TUM.",
+      "defeat": "Tum… tum…"
+    },
+    "umbrael": {
+      "awakening": "Você apagou todos eles por mim. Só falta a sua.",
+      "defeat": "A luz… dói. Vocês vão sentir… a falta do escuro."
+    },
+    "gorrak": {
+      "awakening": "A pedra lembra de cada passo que você deu.",
+      "defeat": "O chão… enfim… quieto."
+    },
+    "vexara": {
+      "awakening": "Qual de nós você veio matar?",
+      "defeat": "Era… a outra…"
+    },
+    "morvhal": {
+      "awakening": "Respire fundo. Já faz parte de você.",
+      "defeat": "Tudo que cai… floresce."
+    },
+    "kaelthar": {
+      "awakening": "Atrasado. De novo. Sempre atrasado.",
+      "defeat": "Que horas… são…"
+    },
+    "nyxhar": {
+      "awakening": "Eu sou o que ele deixou aberto.",
+      "defeat": "Desça mais. Ele ainda está… martelando."
+    }
+  }
+}

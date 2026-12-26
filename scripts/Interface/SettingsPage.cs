@@ -30,6 +30,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateSpellBrightnessSlider());
         AddChild(CreateToggle(
             "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
+        AddChild(CreateToggle("Mostrar as falas da história", GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
         AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());

@@ -1,0 +1,209 @@
+using ArpgBase.Actions;
+using ArpgBase.Core;
+using ArpgBase.Players;
+using ArpgBase.Quests;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class JournalPanel : PanelContainer
+{
+    private const float ContentWidth = 540f;
+    private const float QuestListHeight = 390f;
+    private const int TextFontSize = 14;
+    private const int DetailFontSize = 12;
+
+    private static readonly Color ChapterColor = new(0.93f, 0.72f, 0.28f);
+    private static readonly Color StoryColor = new(0.82f, 0.79f, 0.74f);
+    private static readonly Color GiverColor = new(0.7f, 0.68f, 0.78f);
+    private static readonly Color DoneColor = new(0.55f, 0.85f, 0.5f);
+    private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
+
+    private readonly PanelTabs _tabs = new();
+    private readonly Label _titleLabel = CreateText(18, ChapterColor);
+    private readonly Label _storyLabel = CreateText(TextFontSize, StoryColor);
+    private readonly VBoxContainer _questList = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+    private readonly Label _statusLabel = CreateText(TextFontSize, Colors.White);
+
+    private Character _character = null!;
+    private GameCatalog _catalog = null!;
+    private IActionRunner _actions = null!;
+    private QuestChapter _chapter = null!;
+
+    public void Initialize(Character character, GameCatalog catalog, IActionRunner actions)
+    {
+        _character = character;
+        _catalog = catalog;
+        _actions = actions;
+        _chapter = character.Quests.CurrentChapter;
+        BuildContent();
+        character.Quests.Changed += RefreshWhenVisible;
+        VisibilityChanged += OpenCurrentChapter;
+    }
+
+    private void BuildContent()
+    {
+        var content = new VBoxContainer { CustomMinimumSize = new Vector2(ContentWidth, 0f) };
+        content.AddThemeConstantOverride("separation", 8);
+        var header = new PanelHeader();
+        header.Initialize("Diário", Hide);
+        content.AddChild(header);
+        var chapters = _character.Quests.Chapters;
+        _tabs.Initialize(chapters.Select(chapter => chapter.Name).ToList(), 0);
+        _tabs.TabSelected += chapterIndex => ShowChapter(chapters[chapterIndex]);
+        content.AddChild(_tabs);
+        content.AddChild(_titleLabel);
+        content.AddChild(_storyLabel);
+        content.AddChild(new HSeparator());
+        var scroll = new ScrollContainer
+        {
+            CustomMinimumSize = new Vector2(ContentWidth, QuestListHeight),
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+        _questList.AddThemeConstantOverride("separation", 10);
+        scroll.AddChild(_questList);
+        content.AddChild(scroll);
+        content.AddChild(_statusLabel);
+        AddChild(content);
+    }
+
+    private void OpenCurrentChapter()
+    {
+        if (Visible)
+        {
+            ShowChapter(_character.Quests.CurrentChapter);
+        }
+    }
+
+    private void ShowChapter(QuestChapter chapter)
+    {
+        _chapter = chapter;
+        _statusLabel.Text = string.Empty;
+        RefreshWhenVisible();
+    }
+
+    private void RefreshWhenVisible()
+    {
+        if (!Visible)
+        {
+            return;
+        }
+
+        var quests = _character.Quests;
+        var isOpen = quests.IsOpen(_chapter);
+        _tabs.Select(quests.Chapters.TakeWhile(chapter => chapter != _chapter).Count());
+        _titleLabel.Text = isOpen ? _chapter.Title : "Página em branco";
+        _storyLabel.Text = isOpen ? _chapter.Story : DescribeLock();
+        foreach (var child in _questList.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        if (!isOpen)
+        {
+            return;
+        }
+
+        foreach (var quest in _chapter.Quests)
+        {
+            _questList.AddChild(CreateQuestEntry(quest));
+        }
+    }
+
+    private string DescribeLock()
+    {
+        return _chapter.RequiredDifficultyId is { } difficultyId
+            ? $"Vença a dificuldade {_catalog.GetDifficultyOrDefault(difficultyId).Name} para continuar a história."
+            : $"Derrote o chefe do Ato {_chapter.Act - 1} para continuar a história.";
+    }
+
+    private VBoxContainer CreateQuestEntry(QuestDefinition quest)
+    {
+        var quests = _character.Quests;
+        var isClaimed = quests.IsClaimed(quest);
+        var entry = new VBoxContainer();
+        entry.AddThemeConstantOverride("separation", 2);
+        var titleRow = new HBoxContainer();
+        var title = CreateText(16, isClaimed ? DoneColor : Colors.White);
+        title.Text = isClaimed ? $"✓ {quest.Title}" : quest.Title;
+        titleRow.AddChild(title);
+        if (!isClaimed)
+        {
+            titleRow.AddChild(CreateClaimButton(quest));
+        }
+
+        entry.AddChild(titleRow);
+        entry.AddChild(CreateLine(quest.Giver, DetailFontSize, GiverColor));
+        entry.AddChild(CreateLine(
+            isClaimed ? $"“{quest.Completion}”" : quest.Description, TextFontSize, isClaimed ? StoryColor : Colors.White));
+        if (!isClaimed)
+        {
+            entry.AddChild(CreateLine(
+                $"{QuestTexts.DescribeGoal(quest, _catalog)}: {quests.GetProgress(quest):N0}/{quest.Amount:N0}",
+                DetailFontSize,
+                quests.IsComplete(quest) ? DoneColor : StoryColor));
+            entry.AddChild(CreateLine(
+                $"Recompensa: {QuestTexts.DescribeReward(quest.Reward, _catalog)}", DetailFontSize, ChapterColor));
+        }
+
+        return entry;
+    }
+
+    private Button CreateClaimButton(QuestDefinition quest)
+    {
+        var button = new Button
+        {
+            Text = "Receber",
+            FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(110f, 30f),
+            Disabled = !_character.Quests.CanClaim(quest)
+        };
+        button.Pressed += () => Claim(quest);
+        return button;
+    }
+
+    private async void Claim(QuestDefinition quest)
+    {
+        if (_actions.IsBusy)
+        {
+            ShowStatus("Espere o servidor responder", WarningColor);
+            return;
+        }
+
+        var outcome = await _actions.RunAsync(new ClaimQuest(quest.Id));
+        if (!IsInsideTree())
+        {
+            return;
+        }
+
+        ShowStatus(
+            outcome.IsCompleted ? $"Recebido: {QuestTexts.DescribeReward(quest.Reward, _catalog)}" : outcome.FailureReason,
+            outcome.IsCompleted ? DoneColor : WarningColor);
+        RefreshWhenVisible();
+    }
+
+    private void ShowStatus(string text, Color color)
+    {
+        _statusLabel.Text = text;
+        _statusLabel.Modulate = color;
+    }
+
+    private static Label CreateLine(string text, int fontSize, Color color)
+    {
+        var label = CreateText(fontSize, color);
+        label.Text = text;
+        return label;
+    }
+
+    private static Label CreateText(int fontSize, Color color)
+    {
+        var label = new Label
+        {
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            Modulate = color
+        };
+        label.AddThemeFontSizeOverride("font_size", fontSize);
+        return label;
+    }
+}
