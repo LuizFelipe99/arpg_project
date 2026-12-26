@@ -21,7 +21,7 @@ public partial class Villager : Interactable
     private static readonly Color MarkEdgeColor = new(0.16f, 0.1f, 0.08f);
     private static readonly Color SpeechColor = new(1f, 0.95f, 0.84f);
 
-    private readonly Label _speechLabel = CreateLabel(15);
+    private readonly Label _speechLabel = WorldLabel.Create(SpeechSize);
 
     private VillagerDefinition _definition = null!;
     private QuestLog _quests = null!;
@@ -98,7 +98,7 @@ public partial class Villager : Interactable
 
     private void AddLabels()
     {
-        var promptLabel = CreateLabel(15);
+        var promptLabel = WorldLabel.Create(SpeechSize);
         promptLabel.Name = "PromptLabel";
         promptLabel.Text = $"[F] {_definition.Name}";
         promptLabel.Position = new Vector2(-SpeechSize.X / 2f, 12f);
@@ -108,23 +108,5 @@ public partial class Villager : Interactable
         _speechLabel.Modulate = SpeechColor;
         _speechLabel.Visible = false;
         AddChild(_speechLabel);
-    }
-
-    private static Label CreateLabel(int fontSize)
-    {
-        var label = new Label
-        {
-            Size = SpeechSize,
-            CustomMinimumSize = new Vector2(SpeechSize.X, 0f),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-            ZIndex = 5,
-            Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded }
-        };
-        label.AddThemeFontSizeOverride("font_size", fontSize);
-        label.AddThemeColorOverride("font_outline_color", Colors.Black);
-        label.AddThemeConstantOverride("outline_size", 6);
-        return label;
     }
 }

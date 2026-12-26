@@ -53,6 +53,8 @@ public sealed class Character
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
         Quests = new QuestLog(catalog, World, save.QuestProgress, save.ClaimedQuestIds);
+        Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
+        Memories.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(
             catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
@@ -102,6 +104,7 @@ public sealed class Character
     public CurrencyPouch BossFragments { get; }
     public ContractProgress Contracts { get; }
     public QuestLog Quests { get; }
+    public MemoryLog Memories { get; }
     public CurrencyPouch TormentKeys { get; }
     public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
@@ -154,6 +157,7 @@ public sealed class Character
             Contracts = Contracts.ToSave(),
             QuestProgress = new Dictionary<string, int>(Quests.Progress),
             ClaimedQuestIds = [.. Quests.ClaimedIds],
+            FoundMemoryIds = [.. Memories.FoundIds],
             TormentVictoryIds = [.. World.TormentVictoryIds],
             TormentKeys = new Dictionary<string, int>(TormentKeys.Counts),
             Potions = new Dictionary<PotionType, int>(_potions),

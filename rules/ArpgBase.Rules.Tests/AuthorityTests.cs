@@ -269,6 +269,20 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task AFoundMemoryStaysInTheSave()
+    {
+        var hero = new Character(Hero(await CreateAccountAsync()), Catalog);
+        var memory = Catalog.Memories[0];
+        hero.Memories.Find(memory);
+
+        var reopened = new Character(hero.ToSave(), Catalog);
+
+        Assert.True(reopened.Memories.IsFound(memory));
+        Assert.Single(reopened.ToSave().FoundMemoryIds);
+        Assert.All(Catalog.Memories, known => Assert.Contains(Catalog.Zones, zone => zone.Id == known.ZoneId));
+    }
+
+    [Fact]
     public void EveryVillagerPixelHasAColor()
     {
         var rules = Catalog.Villagers;

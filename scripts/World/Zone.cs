@@ -103,10 +103,10 @@ public partial class Zone : Node2D
         _mechanics.Add(site);
     }
 
-    public void PlaceVillager(Villager villager, Vector2I cell)
+    public void PlaceStoryLandmark(Interactable landmark, Vector2I cell)
     {
-        villager.Position = ZoneLayout.ToPosition(cell);
-        _standingProps.AddChild(villager);
+        landmark.Position = ZoneLayout.ToPosition(cell);
+        _standingProps.AddChild(landmark);
     }
 
     public Portal OpenRiftPortal(Vector2 position, Color color)

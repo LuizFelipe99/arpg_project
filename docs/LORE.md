@@ -109,6 +109,10 @@ Derrotar Umbrael não fecha a rachadura. A escuridão recua, mas a Forja Primeva
 
 Depois do Inferno sobram só as **Fendas** (issue #37): rachaduras menores, que abrem para pedaços de lugares que já existiram, misturados e instáveis. Cada nível de Fenda está mais perto do centro da rachadura. Ninguém chegou ao fundo, e talvez não exista um.
 
+## O décimo quarto ferreiro
+
+Proposta para o mistério de "quem bateu primeiro", contada aos poucos pelas 20 pedras da memória. A oficina tinha treze ferreiros e treze martelos. No dia da Ruptura faltava um martelo, mas ninguém faltava: havia um décimo quarto, esquecido, que entrou na forja quando ela ainda era pequena, para consertá-la por dentro. O golpe que a partiu veio de lá. Ele ainda não terminou.
+
 ## O que o jogador encontra pelo caminho
 
 - **Raridades**: quanto mais a chama ficou num item, mais forte ele é. Um **Lendário** passou anos perto dela. Um **Profano** foi tocado pela rachadura em si: é o mais forte e o mais errado, e por isso tem esse nome.

@@ -395,6 +395,7 @@ public partial class Game : Node2D, ILiveAccount
             case ZoneKind.Hunt:
                 OpenExit(zone);
                 PlaceMapMechanics(zone);
+                PlaceMemoryStone(zone);
                 return;
         }
     }
@@ -484,7 +485,34 @@ public partial class Game : Node2D, ILiveAccount
             var villager = new Villager();
             villager.Initialize(_catalog.Villagers, definition, quests);
             villager.Interacted += () => _hud.OpenJournal(chapter!);
-            town.PlaceVillager(villager, town.Layout.WaypointCell!.Value + new Vector2I(definition.Column, definition.Row));
+            town.PlaceStoryLandmark(villager, town.Layout.WaypointCell!.Value + new Vector2I(definition.Column, definition.Row));
+        }
+    }
+
+    private void PlaceMemoryStone(Zone zone)
+    {
+        var memories = _player.Character.Memories;
+        if (memories.Memories.FirstOrDefault(memory => memory.ZoneId == zone.Definition.Id) is not { } memory
+            || MemoryStoneSpots.Find(zone) is not { } cell)
+        {
+            return;
+        }
+
+        var stone = new MemoryStone();
+        stone.Initialize(memory, memories.IsFound(memory));
+        if (!stone.IsRead)
+        {
+            stone.Interacted += ReadStone;
+        }
+
+        zone.PlaceStoryLandmark(stone, cell);
+
+        void ReadStone()
+        {
+            stone.Interacted -= ReadStone;
+            stone.MarkRead();
+            memories.Find(memory);
+            _story.TellMemory(memory, memories);
         }
     }
 

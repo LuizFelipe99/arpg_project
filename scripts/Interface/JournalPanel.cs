@@ -39,6 +39,7 @@ public partial class JournalPanel : PanelContainer
         _chapter = character.Quests.CurrentChapter;
         BuildContent();
         character.Quests.Changed += RefreshWhenVisible;
+        character.Memories.Changed += RefreshWhenVisible;
         VisibilityChanged += OpenCurrentChapter;
     }
 
@@ -115,6 +116,31 @@ public partial class JournalPanel : PanelContainer
         foreach (var quest in _chapter.Quests)
         {
             _questList.AddChild(CreateQuestEntry(quest));
+        }
+
+        AddMemories();
+    }
+
+    private void AddMemories()
+    {
+        var log = _character.Memories;
+        var memories = log.Memories
+            .Select(memory => (Memory: memory, Zone: _catalog.Zones.First(zone => zone.Id == memory.ZoneId)))
+            .Where(entry => entry.Zone.Act == _chapter.Act && _chapter.RequiredDifficultyId is null)
+            .ToList();
+        if (memories.Count == 0)
+        {
+            return;
+        }
+
+        var foundCount = memories.Count(entry => log.IsFound(entry.Memory));
+        _questList.AddChild(new HSeparator());
+        _questList.AddChild(CreateLine($"Pedras da memória: {foundCount}/{memories.Count}", 16, ChapterColor));
+        foreach (var (memory, zone) in memories)
+        {
+            _questList.AddChild(log.IsFound(memory)
+                ? CreateLine($"{memory.Title} ({zone.Name})\n“{memory.Text}”", TextFontSize, StoryColor)
+                : CreateLine($"??? ({zone.Name})", TextFontSize, GiverColor));
         }
     }
 

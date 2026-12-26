@@ -45,6 +45,13 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
         Speak(boss, lines => lines.Defeat);
     }
 
+    public void TellMemory(MemoryDefinition memory, MemoryLog memories)
+    {
+        narrate(memory.Text, StoryTone.Narration);
+        narrate(
+            $"Memória guardada no Diário [J]: {memories.FoundIds.Count}/{memories.Memories.Count}", StoryTone.Quest);
+    }
+
     private bool IsNewHero()
     {
         return _describedZoneIds.Count == 0
