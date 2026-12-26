@@ -81,6 +81,8 @@ public sealed class Character
         CompanionOutfits = new Wardrobe<CompanionOutfit>(
             catalog.CompanionOutfits, catalog, World, Paragon, save.CompanionOutfitId);
         CompanionOutfits.Changed += NotifyChange;
+        Titles = new Wardrobe<TitleDefinition>(catalog.Titles, catalog, World, Paragon, save.TitleId);
+        Titles.Changed += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -102,6 +104,7 @@ public sealed class Character
     public SkinDefinition Skin { get; private set; }
     public Wardrobe<AuraDefinition> Auras { get; }
     public Wardrobe<CompanionOutfit> CompanionOutfits { get; }
+    public Wardrobe<TitleDefinition> Titles { get; }
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
@@ -132,7 +135,7 @@ public sealed class Character
         ? _catalog.GetItem(weapon.DefinitionId)
         : null;
 
-    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, Auras.Worn);
+    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, Auras.Worn, Titles.Worn);
 
     public CharacterSave ToSave()
     {
@@ -153,6 +156,7 @@ public sealed class Character
             SkinId = Skin.Id,
             AuraId = Auras.Worn.Id,
             CompanionOutfitId = CompanionOutfits.Worn.Id,
+            TitleId = Titles.Worn.Id,
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,

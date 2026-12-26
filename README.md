@@ -543,9 +543,11 @@ As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do P
 
 ### Cosméticos
 
-Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre duas abas, **Auras** e **Bolsinho**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId` e `CompanionOutfitId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os dois tipos.
+Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre três abas, **Auras**, **Bolsinho** e **Títulos**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId`, `CompanionOutfitId` e `TitleId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os três tipos.
 
 **Roupas do Bolsinho** (`data/companion_outfits.json`): Couro (a de sempre), Do Bosque, Marujo, Agasalhado, Fagulha e Noturno (chefes dos atos 1 a 5), Diabrete (vencer o Inferno) e Real (Paragon 25). Cada uma troca as cores e tem um acessório próprio, desenhado por código em `CompanionSprite`. Os amigos não veem o seu Bolsinho, como antes.
+
+**Títulos** (`data/titles.json`): o escolhido aparece no quadro do herói, no lugar do nome da classe, e no nome que os amigos veem no co-op. São onze: Apaga-Brasas, Fôlego de Maré, Quebra-Inverno, Martelo da Forja e Quem Viu a Noite (atos 1 a 5), Insone (Pesadelo), Íntimo do Inferno (Inferno), Costura-Fendas (Fenda 10), Sem Relógio (Fenda 20), Lenda Viva (Paragon 50) e Quatro Vezes Atormentado (quatro Selos).
 
 | Aura | Como liberar |
 |---|---|

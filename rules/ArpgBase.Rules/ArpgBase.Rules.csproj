@@ -54,6 +54,7 @@
     <Compile Include="$(Scripts)Players/SkinDefinition.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/StashTransferLedger.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/StatLimits.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/TitleDefinition.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/Wardrobe.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/WorldProgress.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)World/DifficultyDefinition.cs" LinkBase="World" />

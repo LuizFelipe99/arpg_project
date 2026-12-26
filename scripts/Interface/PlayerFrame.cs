@@ -23,6 +23,7 @@ public partial class PlayerFrame : Control
     private Label _levelLabel = null!;
     private Label _paragonLabel = null!;
     private SkinDefinition? _shownSkin;
+    private TitleDefinition? _shownTitle;
 
     public void Initialize(Player player, PlayerFrameLayout layout)
     {
@@ -61,7 +62,7 @@ public partial class PlayerFrame : Control
         var character = _player.Character;
         var stats = character.Stats;
         ShowPortrait(character.Skin);
-        _nameLabel.Text = character.Class.Name;
+        ShowName(character);
         _healthLabel.Text = DescribeResource(_player.Vitals.Health, stats.MaximumHealth);
         _manaLabel.Text = DescribeResource(_player.Vitals.Mana, stats.MaximumMana);
         _levelLabel.Text = character.Level.ToString();
@@ -73,6 +74,19 @@ public partial class PlayerFrame : Control
             _player.Vitals.Mana / stats.MaximumMana,
             character.ExperienceRatio,
             showsParagon);
+    }
+
+    private void ShowName(Character character)
+    {
+        var title = character.Titles.Worn;
+        if (title == _shownTitle)
+        {
+            return;
+        }
+
+        _shownTitle = title;
+        _nameLabel.Text = title.IsEmpty ? character.Class.Name : title.Name;
+        _nameLabel.AddThemeColorOverride("font_color", title.IsEmpty ? NameColor : Color.FromHtml(title.Color));
     }
 
     private void ShowPortrait(SkinDefinition skin)

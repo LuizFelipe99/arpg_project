@@ -36,7 +36,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
             auraLayer.Wear(look.Aura);
         }
 
-        GetNode<Label>("NameLabel").Text = $"{_memberName}\nNv. {look.Level} • {look.Class.Name}";
+        GetNode<Label>("NameLabel").Text = DescribeMember(look);
     }
 
     public void TakeDamage(float amount, float slow = 0f)
@@ -101,5 +101,11 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
 
         _shownAttackCount = attackCount;
         _appearance.Recoil();
+    }
+
+    private string DescribeMember(PlayerLook look)
+    {
+        var level = $"Nv. {look.Level} • {look.Class.Name}";
+        return look.Title.IsEmpty ? $"{_memberName}\n{level}" : $"{_memberName}\n{look.Title.Name}\n{level}";
     }
 }

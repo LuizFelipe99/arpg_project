@@ -8,6 +8,7 @@ public partial class CosmeticPanel : PanelContainer
 {
     private const int ColumnCount = 6;
     private const int DetailFontSize = 12;
+    private const int TitleFontSize = 11;
     private const float LockedOpacity = 0.35f;
     private const float CompanionScale = 1.7f;
 
@@ -33,12 +34,13 @@ public partial class CosmeticPanel : PanelContainer
         var header = new PanelHeader();
         header.Initialize("Cosméticos", Hide);
         content.AddChild(header);
-        _tabs.Initialize(["Auras", catalog.Companion.Name], 0);
+        _tabs.Initialize(["Auras", catalog.Companion.Name, "Títulos"], 0);
         _tabs.TabSelected += ShowPage;
         content.AddChild(_tabs);
         content.AddChild(CreateText("Só enfeite: nada aqui muda dano, defesa ou drop.", HintColor));
         content.AddChild(CreatePage(character.Auras, AddHeroModel));
         content.AddChild(CreatePage(character.CompanionOutfits, AddCompanionModel));
+        content.AddChild(CreatePage(character.Titles, AddTitledHero));
         AddChild(content);
         ShowPage(0);
         character.Changed += RefreshWhenVisible;
@@ -109,12 +111,33 @@ public partial class CosmeticPanel : PanelContainer
 
     private void AddHeroModel(Control stage, AuraDefinition aura)
     {
+        AuraSprite.Attach(AddHero(stage), aura);
+    }
+
+    private void AddTitledHero(Control stage, TitleDefinition title)
+    {
+        AddHero(stage);
+        if (title.IsEmpty)
+        {
+            return;
+        }
+
+        var label = CreateText(title.Name, Color.FromHtml(title.Color));
+        label.AddThemeFontSizeOverride("font_size", TitleFontSize);
+        label.AddThemeConstantOverride("outline_size", 4);
+        label.AddThemeColorOverride("font_outline_color", Colors.Black);
+        label.SetAnchorsAndOffsetsPreset(LayoutPreset.TopWide);
+        stage.AddChild(label);
+    }
+
+    private Node2D AddHero(Control stage)
+    {
         var model = new Node2D { Position = FeetPosition };
         var hero = new Sprite2D();
         stage.AddChild(model);
         model.AddChild(hero);
-        AuraSprite.Attach(model, aura);
         _cardRefreshes.Add(() => ShowHero(hero, _character.Skin));
+        return model;
     }
 
     private void AddCompanionModel(Control stage, CompanionOutfit outfit)
