@@ -26,6 +26,7 @@ public partial class JournalPanel : PanelContainer
     private readonly Label _statusLabel = CreateText(TextFontSize, Colors.White);
 
     private Character _character = null!;
+    private bool _isShrinking;
     private GameCatalog _catalog = null!;
     private IActionRunner _actions = null!;
     private QuestChapter _chapter = null!;
@@ -98,8 +99,7 @@ public partial class JournalPanel : PanelContainer
         var quests = _character.Quests;
         var isOpen = quests.IsOpen(_chapter);
         _tabs.Select(quests.Chapters.TakeWhile(chapter => chapter != _chapter).Count());
-        GetTree().Connect(
-            SceneTree.SignalName.ProcessFrame, Callable.From(ShrinkToContent), (uint)ConnectFlags.OneShot);
+        ShrinkOnNextFrame();
         _titleLabel.Text = isOpen ? _chapter.Title : "Página em branco";
         _storyLabel.Text = isOpen ? _chapter.Story : DescribeLock();
         foreach (var child in _questList.GetChildren())
@@ -118,8 +118,21 @@ public partial class JournalPanel : PanelContainer
         }
     }
 
+    private void ShrinkOnNextFrame()
+    {
+        if (_isShrinking)
+        {
+            return;
+        }
+
+        _isShrinking = true;
+        GetTree().Connect(
+            SceneTree.SignalName.ProcessFrame, Callable.From(ShrinkToContent), (uint)ConnectFlags.OneShot);
+    }
+
     private void ShrinkToContent()
     {
+        _isShrinking = false;
         ResetSize();
     }
 
