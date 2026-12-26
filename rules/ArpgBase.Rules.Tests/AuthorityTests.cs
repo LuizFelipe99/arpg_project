@@ -269,6 +269,18 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public void EveryVillagerPixelHasAColor()
+    {
+        var rules = Catalog.Villagers;
+        foreach (var villager in rules.Villagers)
+        {
+            var codes = villager.Parts.SelectMany(part => rules.Parts[part]).Concat(rules.Body)
+                .SelectMany(row => row).Where(code => code != '.').Select(code => code.ToString());
+            Assert.All(codes, code => Assert.True(villager.Colors.ContainsKey(code) || rules.Colors.ContainsKey(code)));
+        }
+    }
+
+    [Fact]
     public async Task ATradeGivesBothSidesOrNothing()
     {
         var first = await PrepareRichAccountAsync();
