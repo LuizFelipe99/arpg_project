@@ -453,11 +453,11 @@ public partial class Hud : CanvasLayer
     {
         Control[] leftWindows =
         [
-            _characterWindow, _auraPanel, _augmentPanel, _worldMapPanel, _stashPanel,
+            _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
             _merchantPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
-        foreach (var window in leftWindows)
+        foreach (var window in leftWindows.Append(_auraPanel))
         {
             _leftWindows.Add(window);
             windowLayout.Add(window, ChooseAlignment(window));
