@@ -83,7 +83,7 @@ public partial class TownPresence : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveSummary(int level, string classId, string skinId, string weaponId, string placeKey)
+    private void ReceiveSummary(int level, string classId, string skinId, string weaponId, string auraId, string placeKey)
     {
         var memberId = Multiplayer.GetRemoteSenderId();
         if (!_room.MemberNames.ContainsKey(memberId))
@@ -96,7 +96,8 @@ public partial class TownPresence : Node
             characterClass,
             Math.Clamp(level, 1, Character.MaximumLevel),
             _catalog.GetSkinOrDefault(skinId, characterClass),
-            _catalog.FindWeapon(weaponId, characterClass));
+            _catalog.FindWeapon(weaponId, characterClass),
+            _catalog.GetAuraOrDefault(auraId));
         _memberSummaries[memberId] = new CharacterSummary(look, placeKey);
         RefreshRemotePlayer(memberId);
         MemberPlacesChanged?.Invoke();
@@ -152,6 +153,7 @@ public partial class TownPresence : Node
             look.Class.Id,
             look.Skin.Id,
             look.Weapon?.Id ?? string.Empty,
+            look.Aura.Id,
             _ownSummary.PlaceKey);
     }
 

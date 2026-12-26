@@ -76,6 +76,8 @@ public sealed class Character
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
+        Auras = new AuraWardrobe(catalog, World, Paragon, save.AuraId);
+        Auras.Changed += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -95,6 +97,7 @@ public sealed class Character
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
+    public AuraWardrobe Auras { get; }
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
@@ -125,7 +128,7 @@ public sealed class Character
         ? _catalog.GetItem(weapon.DefinitionId)
         : null;
 
-    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon);
+    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, Auras.Worn);
 
     public CharacterSave ToSave()
     {
@@ -144,6 +147,7 @@ public sealed class Character
             AugmentRanks = new Dictionary<string, int>(Skills.Augments.Ranks),
             SkillSlots = [.. Skills.Loadout.SkillIds],
             SkinId = Skin.Id,
+            AuraId = Auras.Worn.Id,
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,

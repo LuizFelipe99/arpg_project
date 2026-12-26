@@ -37,6 +37,8 @@
     <Compile Include="$(Scripts)Items/TreasureDrop.cs" LinkBase="Items" />
     <Compile Include="$(Scripts)Online/GroupDefinition.cs" LinkBase="Online" />
     <Compile Include="$(Scripts)Players/AttributeAllocation.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/AuraDefinition.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/AuraWardrobe.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/Character.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CharacterClass.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/CharacterStats.cs" LinkBase="Players" />

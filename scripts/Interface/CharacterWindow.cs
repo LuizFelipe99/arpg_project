@@ -22,6 +22,7 @@ public partial class CharacterWindow : PanelContainer
     private readonly CharacterStatSheet _statSheet = new();
     private readonly SkillTreeBoard _skillTreeBoard = new();
     private readonly Button _skinButton = new() { ClipText = true };
+    private readonly Button _auraButton = new() { ClipText = true };
     private readonly BuildBar _buildBar = new();
     private readonly PanelTabs _pageTabs = new();
     private readonly ParagonPage _paragonPage = new() { Visible = false, SizeFlagsVertical = SizeFlags.ExpandFill };
@@ -31,6 +32,7 @@ public partial class CharacterWindow : PanelContainer
     private Character _character = null!;
 
     public event Action? CharacterSwitchRequested;
+    public event Action? AurasRequested;
     public event Action<SkillDefinition>? AugmentsRequested;
 
     public void Initialize(Character character, GameCatalog catalog, SkillTooltip tooltip, Func<bool> isInTown)
@@ -124,6 +126,10 @@ public partial class CharacterWindow : PanelContainer
         _skinButton.FocusMode = FocusModeEnum.None;
         _skinButton.Pressed += _character.WearNextSkin;
         footer.AddChild(_skinButton);
+        _auraButton.CustomMinimumSize = new Vector2(190f, ButtonHeight);
+        _auraButton.FocusMode = FocusModeEnum.None;
+        _auraButton.Pressed += () => AurasRequested?.Invoke();
+        footer.AddChild(_auraButton);
         footer.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
         footer.AddChild(CreateButton("Redistribuir atributos", _character.ResetAttributes));
         footer.AddChild(CreateButton("Redistribuir magias", _character.Skills.Reset));
@@ -162,6 +168,7 @@ public partial class CharacterWindow : PanelContainer
             + DescribeParagonLevel();
         _experienceLabel.Text = DescribeExperience() + DescribeRiftRecord();
         _skinButton.Text = $"Aparência: {_character.Skin.Name}";
+        _auraButton.Text = $"Aura: {_character.Auras.Worn.Name}";
         _attributeList.Refresh();
         _statSheet.Refresh();
         _skillTreeBoard.Refresh();

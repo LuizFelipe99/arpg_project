@@ -30,6 +30,7 @@ public sealed record CharacterSave
     public string? ClassId { get; init; }
     public Dictionary<CharacterAttribute, int> AttributePoints { get; init; } = [];
     public string? SkinId { get; init; }
+    public string? AuraId { get; init; }
     public List<ItemInstance> Inventory { get; init; } = [];
     public Dictionary<EquipmentSlot, ItemInstance> Equipment { get; init; } = [];
     public Dictionary<EquipmentSlot, ItemInstance> ReserveWeaponSet { get; init; } = [];
