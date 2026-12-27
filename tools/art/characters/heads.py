@@ -15,6 +15,7 @@ class HeadPainter:
         self.face = turn.face
         self.x, self.y = center
         self.sway = sway
+        self.flesh = skin.flesh or SKIN
 
     def draw(self):
         {"viking": self._viking, "wizard": self._wizard, "duelist": self._duelist, "ranger": self._ranger}[self.skin.outfit]()
@@ -35,11 +36,11 @@ class HeadPainter:
             brow_line = [(x - inner * width * 1.25, y - size * 1.75), (x + inner * width * 1.1, y - size * 1.75 + brow_tilt)]
             self.brush.line(brow_line, brow, 4)
 
-    def _nose(self, y, radius, size, color=SKIN):
+    def _nose(self, y, radius, size, color=None):
         if self.face.facing() < -0.1:
             return
         x = self.face.at(self.x, radius + size * 0.55)
-        self.brush.shape(ellipse((x, y), size * 0.9, size), color, outline=2.4)
+        self.brush.shape(ellipse((x, y), size * 0.9, size), color or self.flesh, outline=2.4)
 
     def _mouth(self, y, radius):
         ends = self.face.span(self.x, radius, 13)
@@ -237,7 +238,7 @@ class HeadPainter:
     def _soft_nose(self, y, radius):
         if self.face.facing() > 0.3:
             x = self.face.at(self.x, radius)
-            self.brush.line([(x, y - 5), (x + 2, y), (x - 1.5, y + 1)], darker(SKIN, 0.3), 2.2)
+            self.brush.line([(x, y - 5), (x + 2, y), (x - 1.5, y + 1)], darker(self.flesh, 0.3), 2.2)
 
     @staticmethod
     def _hair_shine(details, hair, x, y):

@@ -2,7 +2,8 @@ import math
 
 from brush import Brush, darker, ellipse, lighter, rgb, rotate, smooth
 from gait import ANKLE_HEIGHT, GROUND, solve_knee
-from heads import HeadPainter
+from ornaments import draw_emblem, draw_mantle, draw_pattern
+from themed_heads import ThemedHeadPainter
 
 FRAME_SIZE = 256
 CENTER = 128
@@ -56,7 +57,12 @@ class BodyPainter:
     def _head(self, brush, step):
         x = CENTER + 3 * self.turn.side + (step.sway * 1.6 * abs(self.turn.front) if step.is_walking else 0)
         y = self.skin.head_height + step.bob * HEAD_FOLLOW
-        HeadPainter(brush, self.skin, self.turn, (x, y), step.sway * (1.6 if step.is_walking else 1)).draw()
+        self._mantle(brush, step)
+        ThemedHeadPainter(brush, self.skin, self.turn, (x, y), step.sway * (1.6 if step.is_walking else 1)).draw()
+
+    def _mantle(self, brush, step):
+        width = self._narrow(self.build.shoulder_width)
+        draw_mantle(brush, self.skin.mantle, self.skin, self.turn, CENTER, width, self.build.shoulder + step.bob)
 
     def _legs(self, brush, step):
         legs = [(step.far, 1), (step.near, -1)]
@@ -149,7 +155,8 @@ class BodyPainter:
         chest = turn.face.at(CENTER, wide)
         lap = turn.face.at(CENTER, flare) + push
         is_open = turn.face.facing() > 0.15
-        if skin.outfit == "wizard" and is_open:
+        draw_pattern(details, skin.pattern, skin.coat, CENTER, flare + 20, top, hem)
+        if skin.outfit == "wizard" and is_open and skin.head != "druid":
             half = 13 * max(0.45, turn.face.facing())
             panel = [(chest - half, top), (chest + half, top), (lap + half * 1.5, hem + 8), (lap - half * 1.5, hem + 8)]
             details.patch(panel, skin.accent)
@@ -167,9 +174,13 @@ class BodyPainter:
             fold = CENTER + flare * ratio
             shift = front if ratio > 0 else -back
             details.line([(fold * 0.9 + CENTER * 0.1, waist + 8), (fold + shift * 0.7, hem + 4)], darker(skin.coat, 0.4), 4, 0.6)
-        if skin.outfit in ("wizard", "viking"):
+        if skin.outfit in ("wizard", "viking", "plate") or skin.head:
             edge = [(left, hem - 5), (CENTER - 20, hem - 0.5), (CENTER + 20, hem - 0.5), (right, hem - 5)]
             details.line(smooth(edge, 6, False), skin.trim, 7)
+        if skin.emblem and is_open:
+            height = waist + 22 if skin.outfit == "wizard" else (top + waist) / 2 + 4
+            place = lap if skin.outfit == "wizard" else chest
+            draw_emblem(details, skin.emblem, skin.accent if skin.outfit == "plate" else rgb("ffe9a3"), (place, height), max(0.5, turn.face.facing()), False)
 
     def _belt(self, brush, waist, width):
         leather = rgb("4a2c1a") if self.skin.outfit != "duelist" else darker(self.skin.boots, 0.2)
@@ -184,7 +195,7 @@ class BodyPainter:
         buckle = self.turn.face.at(CENTER, width)
         half = 7 * max(0.55, self.turn.face.facing())
         plate = [(buckle - half, waist - 6), (buckle + half, waist - 6), (buckle + half, waist + 9), (buckle - half, waist + 9)]
-        brush.shape(plate, self.skin.accent if self.skin.outfit in ("viking", "duelist") else rgb("e3b04a"), outline=3.4)
+        brush.shape(plate, self.skin.accent if self.skin.outfit in ("viking", "duelist", "plate") else rgb("e3b04a"), outline=3.4)
 
     def _pouch(self, brush, waist, width):
         if self.turn.facing(-55) < 0.1:
@@ -218,7 +229,7 @@ class BodyPainter:
                 x_low = back - 14 - flow + (CENTER - back) * end
                 fold = [(x_top, top + 14), ((x_top + x_low) / 2 - 3, (top + length) / 2), (x_low, length + 4 - rise)]
                 details.line(smooth(fold, 6, False), darker(color, 0.45), 4.5, 0.7)
-            if self.skin.outfit in ("viking", "wizard"):
+            if self.skin.outfit in ("viking", "wizard") or self.skin.head and self.skin.head != "raven":
                 edge = [(back - 24 - flow, length - rise - 4), (back - 2 - flow * 0.8, length - rise * 0.6 + ripple), (CENTER, length - 9)]
                 details.line(smooth(edge, 6, False), self.skin.trim, 6)
 
@@ -239,6 +250,7 @@ class BodyPainter:
             (CENTER - flare + sway, length - 4 - rise), (CENTER - flare + 6 + sway * 0.5, (top + length) / 2 + 10),
             (CENTER - wide, top + 10)]
         color = self.skin.cape
+        turn_ratio = -self.turn.front
 
         def folds(details):
             for ratio in (-0.6, -0.15, 0.35, 0.72):
@@ -248,11 +260,17 @@ class BodyPainter:
                 details.line(smooth(fold, 6, False), darker(color, 0.4), 5, 0.7)
             shine = [(CENTER - wide + 7, top + 14), (CENTER - flare + 12 + sway * 0.4, (top + length) / 2), (CENTER - flare + 9 + sway, length - 10)]
             details.line(smooth(shine, 6, False), lighter(color, 0.35), 4, 0.6)
-            if self.skin.outfit in ("viking", "wizard"):
+            if self.skin.cape_emblem and turn_ratio > 0.3:
+                middle = (self.turn.at(CENTER, wide * 0.8, 180) + sway * 0.5, (top + length) / 2 + 4)
+                draw_emblem(details, self.skin.cape_emblem, self._cape_color(), middle, turn_ratio, True)
+            if self.skin.outfit in ("viking", "wizard") or self.skin.head and self.skin.head != "raven":
                 edge = [(CENTER - flare - 4 + sway, length - 8 - rise), (CENTER + sway, length - 1 - rise), (CENTER + flare + 4 + sway, length - 8 - rise)]
                 details.line(smooth(edge, 6, False), self.skin.trim, 6)
 
         brush.shape(smooth(cape, 8), color, folds)
+
+    def _cape_color(self):
+        return rgb("ffe9a3") if self.skin.cape_emblem == "stars" else self.skin.trim
 
     def _fur(self, brush, top):
         width = self._narrow(self.build.shoulder_width) + 3
