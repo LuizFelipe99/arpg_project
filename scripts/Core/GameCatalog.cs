@@ -67,6 +67,7 @@ public sealed class GameCatalog
     public CompanionDefinition Companion { get; } = Load<CompanionDefinition>("companion");
     public Bestiary.BestiaryRules Bestiary { get; } = Load<Bestiary.BestiaryRules>("bestiary");
     public StashRules Stash { get; } = Load<StashRules>("stash");
+    public MarketRules Market { get; } = Load<MarketRules>("market");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
     public SpellBrightnessRules SpellBrightness { get; } = Load<SpellBrightnessRules>("spell_brightness");

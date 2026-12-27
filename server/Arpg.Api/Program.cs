@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Arpg.Api.Accounts;
 using Arpg.Api.Health;
+using Arpg.Api.Market;
 using Arpg.Api.Passwords;
 using Arpg.Api.Persistence;
 using Arpg.Api.Saves;
@@ -9,6 +10,7 @@ using Arpg.Api.Sessions;
 using ArpgBase.Authority;
 using ArpgBase.Core;
 using ArpgBase.Inspection;
+using ArpgBase.Items;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,6 +27,9 @@ builder.Services.AddSingleton(SaveLimits.Load());
 builder.Services.AddSingleton<SaveGate>();
 builder.Services.AddSingleton<AccountAuthority>();
 builder.Services.AddScoped<DatabaseItemExchange>();
+builder.Services.AddSingleton<ItemSearch>();
+builder.Services.AddScoped<DatabaseMarketBoard>();
+builder.Services.AddScoped<MarketService>();
 builder.Services.AddScoped<SaveService>();
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -45,6 +50,7 @@ application.MapHealth();
 application.MapAccounts();
 application.MapSessions();
 application.MapSaves();
+application.MapMarket();
 
 await using (var scope = application.Services.CreateAsyncScope())
 {

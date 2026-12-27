@@ -11,13 +11,17 @@ public static class SearchText
     public static bool Matches(string text, string query)
     {
         var normalizedText = Normalize(text);
-        return Normalize(query)
-            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Select(RemoveGenderEnding)
-            .All(queryWord => normalizedText.Contains(queryWord, StringComparison.Ordinal));
+        return FindWords(query).All(queryWord => normalizedText.Contains(queryWord, StringComparison.Ordinal));
     }
 
-    private static string Normalize(string text)
+    public static IEnumerable<string> FindWords(string query)
+    {
+        return Normalize(query)
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(RemoveGenderEnding);
+    }
+
+    public static string Normalize(string text)
     {
         var lettersWithoutAccents = text
             .Normalize(NormalizationForm.FormD)

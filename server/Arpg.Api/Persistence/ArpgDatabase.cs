@@ -1,4 +1,5 @@
 using Arpg.Api.Accounts;
+using Arpg.Api.Market;
 using Arpg.Api.Saves;
 using Arpg.Api.Sessions;
 using ArpgBase.Authority;
@@ -14,6 +15,7 @@ public sealed class ArpgDatabase(DbContextOptions<ArpgDatabase> options) : DbCon
     public DbSet<SavedCharacter> Characters => Set<SavedCharacter>();
     public DbSet<GroundItem> GroundItems => Set<GroundItem>();
     public DbSet<StoredTrade> Trades => Set<StoredTrade>();
+    public DbSet<StoredListing> MarketListings => Set<StoredListing>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -89,6 +91,29 @@ public sealed class ArpgDatabase(DbContextOptions<ArpgDatabase> options) : DbCon
             trade.Property(entry => entry.CreatedAt).HasColumnName("created_at");
             trade.HasIndex(entry => entry.AccountId);
             trade.HasOne<Account>().WithMany().HasForeignKey(entry => entry.AccountId);
+        });
+        modelBuilder.Entity<StoredListing>(listing =>
+        {
+            listing.ToTable(
+                "market_listings", table => table.HasCheckConstraint("CK_market_listings_price", "price > 0"));
+            listing.Property(entry => entry.Id).HasColumnName("id").ValueGeneratedNever();
+            listing.Property(entry => entry.AccountId).HasColumnName("account_id");
+            listing.Property(entry => entry.ItemId).HasColumnName("item_id");
+            listing.Property(entry => entry.SellerName)
+                .HasColumnName("seller_name")
+                .HasMaxLength(AccountAuthority.MaximumNameLength);
+            listing.Property(entry => entry.Content).HasColumnName("content").HasColumnType("jsonb");
+            listing.Property(entry => entry.Slot).HasColumnName("slot").HasConversion<string>();
+            listing.Property(entry => entry.RarityId).HasColumnName("rarity_id");
+            listing.Property(entry => entry.ItemLevel).HasColumnName("item_level");
+            listing.Property(entry => entry.SearchText).HasColumnName("search_text");
+            listing.Property(entry => entry.Price).HasColumnName("price");
+            listing.Property(entry => entry.CreatedAt).HasColumnName("created_at");
+            listing.Property(entry => entry.ExpiresAt).HasColumnName("expires_at");
+            listing.Property(entry => entry.SoldAt).HasColumnName("sold_at");
+            listing.HasIndex(entry => entry.AccountId);
+            listing.HasIndex(entry => entry.ItemId).IsUnique().HasFilter("sold_at IS NULL");
+            listing.HasOne<Account>().WithMany().HasForeignKey(entry => entry.AccountId);
         });
     }
 }
