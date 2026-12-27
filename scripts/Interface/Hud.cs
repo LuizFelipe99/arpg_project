@@ -12,7 +12,9 @@ namespace ArpgBase.Interface;
 
 public partial class Hud : CanvasLayer
 {
-    private const double AnnouncementSeconds = 1.8;
+    private const double AnnouncementSeconds = 3.2;
+    private const double AnnouncementEntranceSeconds = 0.3;
+    private const double AnnouncementExitSeconds = 0.9;
     private const double TransitionSeconds = 0.25;
     private const float DamageFlashOpacity = 0.28f;
     private const int LastLevelWithControls = 10;
@@ -236,11 +238,12 @@ public partial class Hud : CanvasLayer
     public void Announce(string message, Color color)
     {
         _announcementLabel.Text = message;
-        _announcementLabel.Modulate = color;
+        _announcementLabel.Modulate = new Color(color, 0f);
         _announcementTween?.Kill();
         _announcementTween = CreateTween();
+        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", color.A, AnnouncementEntranceSeconds);
         _announcementTween.TweenInterval(AnnouncementSeconds);
-        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, 0.5);
+        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, AnnouncementExitSeconds);
     }
 
     public void OpenJournal(QuestChapter chapter)
@@ -248,9 +251,9 @@ public partial class Hud : CanvasLayer
         _journalPanel.Open(chapter);
     }
 
-    public void Narrate(string text, StoryTone tone)
+    public void Narrate(StoryLine line)
     {
-        _storyCaption.Narrate(text, tone);
+        _storyCaption.Narrate(line);
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
