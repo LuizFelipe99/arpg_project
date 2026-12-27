@@ -7,7 +7,8 @@ namespace ArpgBase.Interface;
 
 public partial class MarketSellPage : VBoxContainer
 {
-    private const double InitialPrice = 1000d;
+    private const double InitialGoldPrice = 1000d;
+    private const double InitialCurrencyPrice = 1d;
 
     private static readonly Vector2 ButtonSize = new(110f, 34f);
     private static readonly Vector2 ChosenSlotSize = new(64f, 64f);
@@ -18,10 +19,10 @@ public partial class MarketSellPage : VBoxContainer
     {
         MinValue = 1d,
         Step = 1d,
-        Suffix = Localize("ouro"),
         SizeFlagsHorizontal = SizeFlags.ExpandFill
     };
 
+    private readonly CurrencyOption _currencyOption = new() { CustomMinimumSize = new Vector2(190f, 0f) };
     private readonly LatestRequest _listingRequest = new();
     private readonly Label _countLabel = new();
     private readonly VBoxContainer _listingList = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -88,11 +89,14 @@ public partial class MarketSellPage : VBoxContainer
         _chosenSlot.Initialize(ChosenSlotSize);
         _chosenSlot.Hovered += _tooltip.Track;
         _chosenSlot.PrimaryClicked += _ => Choose(null);
-        _priceBox.MaxValue = _services.Catalog.Market.MaximumPrice;
-        _priceBox.Value = InitialPrice;
+        _currencyOption.Initialize(_services.Catalog, false);
+        _currencyOption.TooltipText = Localize("Escolha se quer receber em ouro ou em cristais.");
+        _currencyOption.CurrencyChosen += ResetPrice;
+        ResetPrice();
         var pricing = new HBoxContainer();
         pricing.AddThemeConstantOverride("separation", 8);
         pricing.AddChild(_priceBox);
+        pricing.AddChild(_currencyOption);
         pricing.AddChild(_listButton);
         var hintLabel = new Label
         {
@@ -108,6 +112,18 @@ public partial class MarketSellPage : VBoxContainer
         row.AddChild(_chosenSlot);
         row.AddChild(column);
         return row;
+    }
+
+    private void ResetPrice()
+    {
+        var stackLimit = FindPriceCurrency() is { } currencyId ? _services.Catalog.FindCurrencyStackLimit(currencyId) : null;
+        _priceBox.MaxValue = stackLimit ?? _services.Catalog.Market.MaximumPrice;
+        _priceBox.Value = stackLimit is null ? InitialGoldPrice : InitialCurrencyPrice;
+    }
+
+    private string? FindPriceCurrency()
+    {
+        return _currencyOption.CurrencyId == MarketRules.GoldId ? null : _currencyOption.CurrencyId;
     }
 
     private HBoxContainer CreateSummaryRow()
@@ -145,11 +161,20 @@ public partial class MarketSellPage : VBoxContainer
         _chosenSlot.Display(ChosenItem, _services.Catalog);
         _listButton.Disabled = ChosenItem is null || _isRunning;
         var listedCount = _ownMarket.Listings.Count(listing => !listing.IsSold);
-        var gold = _ownMarket.Listings.Where(listing => listing.IsSold).Sum(listing => listing.Price);
+        var sales = _ownMarket.Listings.Where(listing => listing.IsSold).ToList();
         _countLabel.Text = Localize($"Seus anúncios: {listedCount}/{_services.Catalog.Market.MaximumListings}");
-        _collectButton.Text = gold > 0L ? Localize($"Receber {gold:N0} de ouro") : Localize("Nada para receber");
-        _collectButton.Disabled = gold == 0L || _isRunning;
+        _collectButton.Text = sales.Count > 0 ? Localize($"Receber vendas ({sales.Count})") : Localize("Nada para receber");
+        _collectButton.TooltipText = DescribeSales(sales);
+        _collectButton.Disabled = sales.Count == 0 || _isRunning;
         DisplayListings();
+    }
+
+    private string DescribeSales(IEnumerable<OwnListing> sales)
+    {
+        return string.Join('\n', sales
+            .GroupBy(sale => sale.CurrencyId ?? MarketRules.GoldId)
+            .Select(group => MarketTexts.DescribePrice(
+                group.Sum(sale => sale.Price), group.First().CurrencyId, _services.Catalog)));
     }
 
     private void DisplayListings()
@@ -177,7 +202,8 @@ public partial class MarketSellPage : VBoxContainer
     private void DisplayListing(MarketRow row, OwnListing listing)
     {
         var detail = listing.IsSold ? Localize("vendido") : MarketTexts.DescribeTimeLeft(listing.ExpiresAt);
-        row.Display(listing.Item, detail, listing.Price, _services.Catalog);
+        row.Display(listing.Item, detail, _services.Catalog);
+        row.DisplayPrice(listing.Price, listing.CurrencyId, _services.Catalog);
         row.OfferAction(
             listing.IsSold ? Localize("Vendido") : Localize("Retirar"),
             () => Withdraw(listing),
@@ -188,7 +214,7 @@ public partial class MarketSellPage : VBoxContainer
     {
         if (listing.IsSold)
         {
-            return Localize("Use Receber para pegar o ouro.");
+            return Localize("Use Receber para pegar o pagamento.");
         }
 
         return _isRunning ? Localize("Espere o servidor responder.") : null;
@@ -203,7 +229,10 @@ public partial class MarketSellPage : VBoxContainer
 
         _priceBox.Apply();
         var price = (long)_priceBox.Value;
-        Run(new ListOnMarket(item.Id, price), Localize($"Anunciado por {price:N0} de ouro."));
+        var currencyId = FindPriceCurrency();
+        Run(
+            new ListOnMarket(item.Id, price, currencyId),
+            Localize($"Anunciado por {MarketTexts.DescribePrice(price, currencyId, _services.Catalog)}."));
     }
 
     private void Withdraw(OwnListing listing)
@@ -213,7 +242,7 @@ public partial class MarketSellPage : VBoxContainer
 
     private void CollectSales()
     {
-        Run(new CollectMarketSales(), Localize("O ouro das vendas foi para a sua conta."));
+        Run(new CollectMarketSales(), Localize("Pagamento recebido: ouro na conta e cristais na aba Cristais."));
     }
 
     private async void Run(MarketAction action, string completedStatus)

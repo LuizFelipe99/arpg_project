@@ -109,6 +109,7 @@ public sealed class ArpgDatabase(DbContextOptions<ArpgDatabase> options) : DbCon
             listing.Property(entry => entry.ItemLevel).HasColumnName("item_level");
             listing.Property(entry => entry.SearchText).HasColumnName("search_text");
             listing.Property(entry => entry.Price).HasColumnName("price");
+            listing.Property(entry => entry.CurrencyId).HasColumnName("currency_id");
             listing.Property(entry => entry.CreatedAt).HasColumnName("created_at");
             listing.Property(entry => entry.ExpiresAt).HasColumnName("expires_at");
             listing.Property(entry => entry.SoldAt).HasColumnName("sold_at");

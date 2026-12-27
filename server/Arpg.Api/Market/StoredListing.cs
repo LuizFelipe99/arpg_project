@@ -14,6 +14,7 @@ public sealed class StoredListing
     public required int ItemLevel { get; init; }
     public required string SearchText { get; init; }
     public required long Price { get; init; }
+    public string? CurrencyId { get; init; }
     public required DateTimeOffset CreatedAt { get; init; }
     public required DateTimeOffset ExpiresAt { get; init; }
     public DateTimeOffset? SoldAt { get; set; }

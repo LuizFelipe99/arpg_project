@@ -6,6 +6,8 @@ namespace ArpgBase.Interface;
 
 public partial class MarketRow : HBoxContainer
 {
+    private const string GoldIconPath = "res://assets/sprites/gold.png";
+
     private static readonly Vector2 SlotSize = new(46f, 46f);
     private static readonly Color DetailColor = new(0.7f, 0.68f, 0.78f);
     private static readonly Color PriceColor = new(1f, 0.83f, 0.4f);
@@ -16,8 +18,17 @@ public partial class MarketRow : HBoxContainer
     private readonly Label _priceLabel = new()
     {
         HorizontalAlignment = HorizontalAlignment.Right,
-        CustomMinimumSize = new Vector2(96f, 0f),
-        Modulate = PriceColor
+        CustomMinimumSize = new Vector2(76f, 0f),
+        Modulate = PriceColor,
+        MouseFilter = MouseFilterEnum.Pass
+    };
+
+    private readonly TextureRect _currencyIcon = new()
+    {
+        CustomMinimumSize = new Vector2(26f, 26f),
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+        StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        SizeFlagsVertical = SizeFlags.ShrinkCenter
     };
 
     private readonly Button _actionButton = new()
@@ -49,17 +60,26 @@ public partial class MarketRow : HBoxContainer
         AddChild(_slotButton);
         AddChild(texts);
         AddChild(_priceLabel);
+        AddChild(_currencyIcon);
         AddChild(_actionButton);
     }
 
-    public void Display(ItemInstance item, string detail, long price, GameCatalog catalog)
+    public void Display(ItemInstance item, string detail, GameCatalog catalog)
     {
         _slotButton.Display(item, catalog);
         _nameLabel.Text = catalog.GetItem(item.DefinitionId).Name;
         _nameLabel.Modulate = Color.FromHtml(catalog.GetRarity(item.RarityId).ColorHex);
         _detailLabel.Text = Localize($"Nível {item.ItemLevel}  •  {detail}");
-        _priceLabel.Text = $"{price:N0}";
         Visible = true;
+    }
+
+    public void DisplayPrice(long price, string? currencyId, GameCatalog catalog)
+    {
+        var currency = currencyId is null ? null : CurrencyDisplay.Find(currencyId, catalog);
+        var iconPath = currency?.IconPath ?? GoldIconPath;
+        _priceLabel.Text = $"{price:N0}";
+        _currencyIcon.Texture = GD.Load<Texture2D>(iconPath);
+        _priceLabel.TooltipText = _currencyIcon.TooltipText = MarketTexts.DescribePrice(price, currencyId, catalog);
     }
 
     public void OfferAction(string text, Action act, string? blockReason = null)

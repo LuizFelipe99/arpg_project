@@ -1,0 +1,154 @@
+using ArpgBase.Items;
+using Godot;
+
+namespace ArpgBase.Interface;
+
+public partial class MarketSuggestionField : LineEdit
+{
+    private const int MaximumSuggestionCount = 60;
+    private const int VisibleSuggestionCount = 9;
+    private const int IconSize = 22;
+    private const float RowHeight = 28f;
+    private const float ListPadding = 12f;
+    private const int ListLayer = 60;
+
+    private static readonly Color StatColor = new(0.62f, 0.85f, 1f);
+    private static readonly Color BaseColor = new(0.96f, 0.9f, 0.78f);
+    private static readonly StyleBoxFlat ListStyle = CreateListStyle();
+
+    private readonly ItemList _list = new()
+    {
+        Visible = false,
+        TopLevel = true,
+        ZIndex = ListLayer,
+        FocusMode = FocusModeEnum.None,
+        FixedIconSize = new Vector2I(IconSize, IconSize)
+    };
+
+    private IReadOnlyList<MarketSuggestion> _suggestions = [];
+    private MarketCatalog _marketCatalog = null!;
+
+    public event Action<MarketSuggestion>? SuggestionChosen;
+
+    public void Initialize(MarketCatalog marketCatalog)
+    {
+        _marketCatalog = marketCatalog;
+        PlaceholderText = Localize("Digite um item ou um atributo e escolha na lista");
+        ClearButtonEnabled = true;
+        MaxLength = MarketRules.MaximumSearchLength;
+        SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _list.AddThemeStyleboxOverride("panel", ListStyle);
+        _list.ItemClicked += (index, _, _) => Choose((int)index);
+        AddChild(_list);
+        TextChanged += _ => Suggest();
+        FocusEntered += Suggest;
+        FocusExited += _list.Hide;
+        VisibilityChanged += _list.Hide;
+    }
+
+    public override void _GuiInput(InputEvent inputEvent)
+    {
+        if (!_list.Visible || inputEvent is not InputEventKey { Pressed: true } key)
+        {
+            return;
+        }
+
+        switch (key.Keycode)
+        {
+            case Key.Down:
+                Highlight(1);
+                break;
+            case Key.Up:
+                Highlight(-1);
+                break;
+            case Key.Enter or Key.KpEnter:
+                Choose(_list.GetSelectedItems().FirstOrDefault());
+                break;
+            case Key.Escape:
+                _list.Hide();
+                break;
+            default:
+                return;
+        }
+
+        AcceptEvent();
+    }
+
+    public override void _Input(InputEvent inputEvent)
+    {
+        if (_list.Visible
+            && inputEvent is InputEventMouseButton { Pressed: true } click
+            && !_list.GetGlobalRect().HasPoint(click.Position)
+            && !GetGlobalRect().HasPoint(click.Position))
+        {
+            ReleaseFocus();
+        }
+    }
+
+    private static StyleBoxFlat CreateListStyle()
+    {
+        var style = new StyleBoxFlat
+        {
+            BgColor = new Color(0.07f, 0.06f, 0.11f, 0.98f),
+            BorderColor = new Color(0.93f, 0.72f, 0.28f),
+            ContentMarginLeft = 6f,
+            ContentMarginRight = 6f,
+            ContentMarginTop = 4f,
+            ContentMarginBottom = 4f
+        };
+        style.SetBorderWidthAll(1);
+        return style;
+    }
+
+    private void Suggest()
+    {
+        _suggestions = _marketCatalog.Suggest(Text).Take(MaximumSuggestionCount).ToList();
+        _list.Clear();
+        foreach (var suggestion in _suggestions)
+        {
+            AddSuggestion(suggestion);
+        }
+
+        _list.Visible = _suggestions.Count > 0 && IsVisibleInTree();
+        if (!_list.Visible)
+        {
+            return;
+        }
+
+        _list.Select(0);
+        _list.GlobalPosition = GlobalPosition + Vector2.Down * Size.Y;
+        _list.Size = new Vector2(Size.X, Math.Min(_suggestions.Count, VisibleSuggestionCount) * RowHeight + ListPadding);
+    }
+
+    private void AddSuggestion(MarketSuggestion suggestion)
+    {
+        if (suggestion.Base is { } definition)
+        {
+            var baseIndex = _list.AddItem(suggestion.Label, GD.Load<Texture2D>(definition.IconPath));
+            _list.SetItemCustomFgColor(baseIndex, BaseColor);
+            return;
+        }
+
+        _list.SetItemCustomFgColor(_list.AddItem(Localize($"Atributo: {suggestion.Label}")), StatColor);
+    }
+
+    private void Highlight(int step)
+    {
+        var index = Math.Clamp(_list.GetSelectedItems().FirstOrDefault() + step, 0, _suggestions.Count - 1);
+        _list.Select(index);
+        _list.EnsureCurrentIsVisible();
+    }
+
+    private void Choose(int index)
+    {
+        if (index < 0 || index >= _suggestions.Count)
+        {
+            return;
+        }
+
+        var suggestion = _suggestions[index];
+        Clear();
+        ReleaseFocus();
+        SuggestionChosen?.Invoke(suggestion);
+    }
+}

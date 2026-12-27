@@ -176,6 +176,91 @@ public sealed class MarketTests(ApiFixture fixture) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task ACrystalSaleCrossesTwoAccounts()
+    {
+        const string crystalId = "chaos";
+        var seller = await EnterAsync("Vende");
+        var buyer = await EnterAsync("Compra");
+        await buyer.ReceiveCrystalsAsync(fixture, crystalId, 9);
+        var item = await seller.EarnItemAsync();
+        Assert.True((await seller.RunAsync(new ListOnMarket(item.Id, 4L, crystalId))).IsCompleted);
+        var offer = await FindOfferAsync(buyer, item.Id);
+        Assert.Equal(crystalId, offer.CurrencyId);
+
+        Assert.False((await buyer.RunAsync(new BuyFromMarket(offer.Id, 4L))).IsCompleted);
+        Assert.True((await buyer.RunAsync(new BuyFromMarket(offer.Id, 4L, crystalId))).IsCompleted);
+        Assert.True((await seller.RunAsync(new CollectMarketSales())).IsCompleted);
+
+        await buyer.ReloadAsync();
+        await seller.ReloadAsync();
+        Assert.Equal(item.Id, Assert.Single(buyer.Inventory).Id);
+        Assert.Equal(5, buyer.CountCrystals(crystalId));
+        Assert.Equal(4, seller.CountCrystals(crystalId));
+        Assert.Equal(StartingGold, buyer.Gold);
+        Assert.Equal(StartingGold, seller.Gold);
+        Assert.Empty(await seller.ListOwnAsync());
+    }
+
+    [Fact]
+    public async Task EveryFilterKeepsTheMatchingListing()
+    {
+        var seller = await EnterAsync("Filtros");
+        var visitor = await EnterAsync("Visita");
+        var item = await seller.EarnItemAsync();
+        await seller.RunAsync(new ListOnMarket(item.Id, 777L, "chaos"));
+        var definition = Catalog.GetItem(item.DefinitionId);
+        var roll = item.Stats[0];
+        var minimum = (decimal)roll.Value;
+        var search = new MarketSearch
+        {
+            BaseIds = [item.DefinitionId],
+            Affixes = [new AffixRequirement(roll.Stat, minimum)],
+            CurrencyId = "chaos",
+            ClassId = definition.ClassId,
+            MinimumLevel = item.ItemLevel,
+            MaximumLevel = item.ItemLevel,
+            MinimumPrice = 777L,
+            MaximumPrice = 777L,
+            MinimumSockets = item.SocketCount,
+            Budget = new Dictionary<string, long> { ["chaos"] = 777L }
+        };
+        MarketSearch[] misses =
+        [
+            search with { Affixes = [new AffixRequirement(roll.Stat, minimum + 1m)] },
+            search with { BaseIds = [Catalog.Items.First(other => other.Slot != definition.Slot).Id] },
+            search with { CurrencyId = MarketRules.GoldId },
+            search with { CurrencyId = null },
+            search with { MinimumLevel = item.ItemLevel + 1 },
+            search with { MaximumLevel = item.ItemLevel - 1 },
+            search with { MinimumPrice = 778L },
+            search with { MaximumPrice = 776L },
+            search with { MinimumSockets = item.SocketCount + 1 },
+            search with { Budget = new Dictionary<string, long> { ["chaos"] = 776L, [MarketRules.GoldId] = 999_999L } }
+        ];
+
+        Assert.Equal(item.Id, Assert.Single((await SearchAsync(visitor, search)).Offers).Item.Id);
+        foreach (var miss in misses)
+        {
+            Assert.DoesNotContain((await SearchAsync(visitor, miss)).Offers, offer => offer.Item.Id == item.Id);
+        }
+    }
+
+    [Theory]
+    [InlineData("affix=Inventado:1")]
+    [InlineData("affix=Damage:1)%20||%20exists($)")]
+    [InlineData("budget=gold")]
+    [InlineData("base=a%00b")]
+    public async Task BrokenFiltersAreRefused(string query)
+    {
+        var client = fixture.Application.CreateClient();
+        var api = new AccountApi(client);
+        var session = await api.RegisterAsync(new Credentials($"f_{Guid.NewGuid():N}"[..16], "senha-de-teste"));
+        api.UseToken(session.Content!.Token);
+
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync($"/market?{query}")).StatusCode);
+    }
+
+    [Fact]
     public async Task ParallelTradingNeverCreatesItemsOrGold()
     {
         const int itemsPerPlayer = 3;

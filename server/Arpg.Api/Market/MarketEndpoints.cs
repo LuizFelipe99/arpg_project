@@ -15,12 +15,13 @@ public static class MarketEndpoints
     private static async Task<IResult> SearchAsync(
         [AsParameters] MarketQuery query, ClaimsPrincipal user, MarketService market, CancellationToken cancellationToken)
     {
-        if (!IsSearchable(query.Text) || !IsSearchable(query.RarityId))
+        string?[] texts = [query.Text, query.RarityId, query.ClassId, query.CurrencyId, .. query.Base ?? []];
+        if (!texts.All(IsSearchable) || MarketFilter.Parse(query) is not { } filter)
         {
             return Results.Problem("O servidor não entendeu a busca.", statusCode: StatusCodes.Status400BadRequest);
         }
 
-        return Results.Ok(await market.SearchAsync(user.GetAccountId(), query, cancellationToken));
+        return Results.Ok(await market.SearchAsync(user.GetAccountId(), query, filter, cancellationToken));
     }
 
     private static Task<OwnMarket> ListOwnAsync(

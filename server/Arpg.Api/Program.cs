@@ -28,6 +28,7 @@ builder.Services.AddSingleton<SaveGate>();
 builder.Services.AddSingleton<AccountAuthority>();
 builder.Services.AddScoped<DatabaseItemExchange>();
 builder.Services.AddSingleton<ItemSearch>();
+builder.Services.AddSingleton<MarketCatalog>();
 builder.Services.AddScoped<DatabaseMarketBoard>();
 builder.Services.AddScoped<MarketService>();
 builder.Services.AddScoped<SaveService>();

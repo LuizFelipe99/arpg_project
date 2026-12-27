@@ -28,7 +28,7 @@ public sealed class MarketClerk(GameCatalog catalog)
     private async Task<ActionResult> ListAsync(
         MarketVisit visit, ListOnMarket request, IMarketBoard board, DateTimeOffset now)
     {
-        if (!catalog.Market.Accepts(request.Price))
+        if (!AcceptsPrice(request))
         {
             return Refuse(visit, "O preço não é aceito.");
         }
@@ -50,7 +50,10 @@ public sealed class MarketClerk(GameCatalog catalog)
             visit.Save.Name,
             item,
             request.Price,
-            now.AddDays(catalog.Market.ListingDays)));
+            now.AddDays(catalog.Market.ListingDays))
+        {
+            CurrencyId = request.CurrencyId
+        });
         return Settle(Forget(visit, item.Id), TakeItem(visit.Save, item), 0L, ActionOutcome.Complete());
     }
 
@@ -67,14 +70,9 @@ public sealed class MarketClerk(GameCatalog catalog)
             return Refuse(visit, "Este anúncio é seu. Use Retirar para pegar o item de volta.");
         }
 
-        if (listing.Price != request.ExpectedPrice)
+        if (listing.Price != request.ExpectedPrice || listing.CurrencyId != request.ExpectedCurrencyId)
         {
             return Refuse(visit, "O preço não é mais esse. Atualize a lista.");
-        }
-
-        if (visit.State.Wallet.Gold < listing.Price)
-        {
-            return Refuse(visit, "Você não tem ouro suficiente.");
         }
 
         if (FindReceivingProblem(visit, listing.Item) is { } problem)
@@ -82,8 +80,31 @@ public sealed class MarketClerk(GameCatalog catalog)
             return Refuse(visit, problem);
         }
 
+        if (listing.CurrencyId is { } currencyId)
+        {
+            return await PayWithCurrencyAsync(visit, listing, currencyId, board);
+        }
+
+        if (visit.State.Wallet.Gold < listing.Price)
+        {
+            return Refuse(visit, "Você não tem ouro suficiente.");
+        }
+
         await board.MarkSoldAsync(listing.Id);
         return Settle(visit, GiveItem(visit.Save, listing.Item), -listing.Price, ActionOutcome.Complete(listing.Item));
+    }
+
+    private async Task<ActionResult> PayWithCurrencyAsync(
+        MarketVisit visit, MarketListing listing, string currencyId, IMarketBoard board)
+    {
+        var buyer = new Character(visit.Save, catalog);
+        if (!buyer.FindCurrencyPouch(currencyId).TryRemove(currencyId, (int)listing.Price))
+        {
+            return Refuse(visit, "Você não tem cristais suficientes. Pegue no baú se eles estiverem lá.");
+        }
+
+        await board.MarkSoldAsync(listing.Id);
+        return Settle(visit, GiveItem(buyer.ToSave(), listing.Item), 0L, ActionOutcome.Complete(listing.Item));
     }
 
     private async Task<ActionResult> WithdrawAsync(MarketVisit visit, WithdrawFromMarket request, IMarketBoard board)
@@ -95,7 +116,7 @@ public sealed class MarketClerk(GameCatalog catalog)
 
         if (listing.IsSold)
         {
-            return Refuse(visit, "Este item já foi vendido. Receba o ouro da venda.");
+            return Refuse(visit, "Este item já foi vendido. Receba o pagamento da venda.");
         }
 
         if (FindReceivingProblem(visit, listing.Item) is { } problem)
@@ -107,12 +128,45 @@ public sealed class MarketClerk(GameCatalog catalog)
         return Settle(visit, GiveItem(visit.Save, listing.Item), 0L, ActionOutcome.Complete(listing.Item));
     }
 
-    private static async Task<ActionResult> CollectAsync(MarketVisit visit, IMarketBoard board)
+    private async Task<ActionResult> CollectAsync(MarketVisit visit, IMarketBoard board)
     {
-        var gold = await board.TakeSalesAsync(visit.State.AccountId);
-        return gold > 0L
-            ? Settle(visit, visit.Save, gold, ActionOutcome.Complete())
-            : Refuse(visit, "Não há ouro de vendas para receber.");
+        var sales = await board.LockSalesAsync(visit.State.AccountId);
+        if (sales.Count == 0)
+        {
+            return Refuse(visit, "Não há vendas para receber.");
+        }
+
+        var seller = new Character(visit.Save, catalog);
+        var paidSales = sales.Where(sale => TryReceive(seller, sale)).ToList();
+        if (paidSales.Count == 0)
+        {
+            return Refuse(visit, "Você já carrega o máximo destes cristais. Guarde alguns no baú.");
+        }
+
+        foreach (var sale in paidSales)
+        {
+            await board.RemoveAsync(sale.Id);
+        }
+
+        var gold = paidSales.Where(sale => sale.CurrencyId is null).Sum(sale => sale.Price);
+        return Settle(visit, seller.ToSave(), gold, ActionOutcome.Complete());
+    }
+
+    private bool AcceptsPrice(ListOnMarket request)
+    {
+        if (request.CurrencyId is not { } currencyId)
+        {
+            return catalog.Market.Accepts(request.Price);
+        }
+
+        return catalog.FindCurrencyStackLimit(currencyId) is { } stackLimit
+            && catalog.Market.Accepts(request.Price, stackLimit);
+    }
+
+    private static bool TryReceive(Character seller, MarketListing sale)
+    {
+        return sale.CurrencyId is not { } currencyId
+            || seller.FindCurrencyPouch(currencyId).TryAdd(currencyId, (int)sale.Price);
     }
 
     private string? FindReceivingProblem(MarketVisit visit, ItemInstance item)

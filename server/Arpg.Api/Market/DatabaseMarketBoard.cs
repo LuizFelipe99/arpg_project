@@ -29,6 +29,7 @@ public sealed class DatabaseMarketBoard(
             ItemLevel = listing.Item.ItemLevel,
             SearchText = SearchText.Normalize(itemSearch.Describe(listing.Item)),
             Price = listing.Price,
+            CurrencyId = listing.CurrencyId,
             CreatedAt = clock.GetUtcNow(),
             ExpiresAt = listing.ExpiresAt
         });
@@ -40,18 +41,7 @@ public sealed class DatabaseMarketBoard(
         var listing = await database.MarketListings
             .FromSql($"SELECT * FROM market_listings WHERE id = {listingId} FOR UPDATE")
             .SingleOrDefaultAsync();
-        return listing is null
-            ? null
-            : new MarketListing(
-                listing.Id,
-                listing.AccountId,
-                listing.SellerName,
-                SaveDocuments.Read<ItemInstance>(listing.Content),
-                listing.Price,
-                listing.ExpiresAt)
-            {
-                IsSold = listing.SoldAt is not null
-            };
+        return listing is null ? null : Read(listing);
     }
 
     public async Task MarkSoldAsync(Guid listingId)
@@ -65,12 +55,26 @@ public sealed class DatabaseMarketBoard(
         database.MarketListings.Remove(await database.MarketListings.SingleAsync(entry => entry.Id == listingId));
     }
 
-    public async Task<long> TakeSalesAsync(Guid accountId)
+    public async Task<IReadOnlyList<MarketListing>> LockSalesAsync(Guid accountId)
     {
         var sales = await database.MarketListings
             .FromSql($"SELECT * FROM market_listings WHERE account_id = {accountId} AND sold_at IS NOT NULL ORDER BY id FOR UPDATE")
             .ToListAsync();
-        database.MarketListings.RemoveRange(sales);
-        return sales.Sum(sale => sale.Price);
+        return sales.Select(Read).ToList();
+    }
+
+    private static MarketListing Read(StoredListing listing)
+    {
+        return new MarketListing(
+            listing.Id,
+            listing.AccountId,
+            listing.SellerName,
+            SaveDocuments.Read<ItemInstance>(listing.Content),
+            listing.Price,
+            listing.ExpiresAt)
+        {
+            CurrencyId = listing.CurrencyId,
+            IsSold = listing.SoldAt is not null
+        };
     }
 }
