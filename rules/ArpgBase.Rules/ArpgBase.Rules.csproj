@@ -24,6 +24,7 @@
     <Compile Include="$(Scripts)Online/AllyHit.cs" LinkBase="Online" />
     <Compile Include="$(Scripts)Online/LoadoutSerializer.cs" LinkBase="Online" />
     <Compile Include="$(Scripts)Combat/DamageFormula.cs" LinkBase="Combat" />
+    <Compile Include="$(Scripts)Combat/DamageText.cs" LinkBase="Combat" />
     <Compile Include="$(Scripts)Combat/ElementDefinition.cs" LinkBase="Combat" />
     <Compile Include="$(Scripts)Combat/ElementPalette.cs" LinkBase="Combat" />
     <Compile Include="$(Scripts)Combat/HitPower.cs" LinkBase="Combat" />

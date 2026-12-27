@@ -7,6 +7,7 @@ namespace ArpgBase.Interface;
 public partial class SettingsPage : VBoxContainer
 {
     private static readonly Vector2 ButtonSize = new(320f, 40f);
+    private static readonly Vector2 SliderSize = new(0f, 16f);
 
     private static (string Name, float Factor)[] InterfaceSizes =>
     [
@@ -41,6 +42,10 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateSpellBrightnessSlider());
         AddChild(CreateToggle(
             Localize("Mostrar FPS no canto da tela"), GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
+        AddChild(CreateToggle(
+            Localize("Abreviar o dano na tela (10k, 1M)"),
+            GameSettings.AbbreviatesDamage,
+            GameSettings.ChangeDamageAbbreviation));
         AddChild(CreateToggle(Localize("Mostrar as falas da história"), GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
         AddChild(CreateToggle(Localize("Mostrar as missões na tela e no mapa"), GameSettings.ShowsQuests, GameSettings.ChangeQuestDisplay));
         AddChild(CreateInterfaceSizeRow());
@@ -126,7 +131,7 @@ public partial class SettingsPage : VBoxContainer
             Value = GameSettings.GetVolume(channel),
             Scrollable = false,
             FocusMode = FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(0f, 24f)
+            CustomMinimumSize = SliderSize
         };
         slider.ValueChanged += volume =>
         {
@@ -155,7 +160,7 @@ public partial class SettingsPage : VBoxContainer
             Value = GameSettings.AreaMapOpacity,
             Scrollable = false,
             FocusMode = FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(0f, 24f)
+            CustomMinimumSize = SliderSize
         };
         slider.ValueChanged += opacity =>
         {
@@ -180,7 +185,7 @@ public partial class SettingsPage : VBoxContainer
             Value = GameSettings.SpellBrightness,
             Scrollable = false,
             FocusMode = FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(0f, 24f)
+            CustomMinimumSize = SliderSize
         };
         slider.ValueChanged += brightness =>
         {
