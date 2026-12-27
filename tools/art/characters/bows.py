@@ -8,18 +8,18 @@ PROJECT_DIRECTORY = Path(__file__).resolve().parents[3]
 WEAPON_DIRECTORY = PROJECT_DIRECTORY / "assets" / "skins" / "ranger_weapons"
 SIZE = 128
 SCALE = 8
-STRING_X = 45
+STRING_X = 56
 STEPS = 40
 OUTLINE = (31, 18, 15)
 
 BOWS = {
-    "bow_short": {"half_height": 36, "depth": 21, "curl": 2, "width": 9,
+    "bow_short": {"half_height": 36, "depth": 11, "curl": 2, "width": 9,
                   "wood": (143, 94, 61), "grip": (84, 56, 43), "metal": (158, 163, 173), "gem": None},
-    "bow_hunting": {"half_height": 39, "depth": 23, "curl": 4, "width": 10,
+    "bow_hunting": {"half_height": 39, "depth": 13, "curl": 4, "width": 10,
                     "wood": (184, 107, 51), "grip": (77, 107, 61), "metal": (204, 168, 92), "gem": None},
-    "bow_long": {"half_height": 44, "depth": 23, "curl": 3, "width": 10,
+    "bow_long": {"half_height": 44, "depth": 13, "curl": 3, "width": 10,
                  "wood": (209, 128, 56), "grip": (128, 41, 36), "metal": (240, 194, 92), "gem": (89, 184, 242)},
-    "bow_venom": {"half_height": 41, "depth": 23, "curl": 5, "width": 11,
+    "bow_venom": {"half_height": 41, "depth": 13, "curl": 5, "width": 11,
                   "wood": (77, 140, 56), "grip": (61, 41, 77), "metal": (140, 107, 179), "gem": (158, 250, 77)},
 }
 
@@ -120,7 +120,7 @@ def describe(name, bow):
     return {
         "weapon": name, "holdId": "Bow", "x": STRING_X + bow["depth"], "y": SIZE // 2, "artAngle": 0,
         "supportDistance": 0, "tipDistance": 8,
-        "string": {"x": STRING_X - bow["curl"], "middle": SIZE // 2, "halfHeight": bow["half_height"] - 1, "pull": 22}}
+        "string": {"x": STRING_X - bow["curl"], "middle": SIZE // 2, "halfHeight": bow["half_height"] - 1, "pull": 25}}
 
 
 def main():

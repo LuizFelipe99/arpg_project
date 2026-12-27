@@ -16,6 +16,7 @@ public sealed class HeroArms
     private const float BraceDrop = 26f;
     private const float BraceDepth = 0.6f;
     private const float LowestAwayReach = 0.6f;
+    private const float PullElbowSide = -1f;
 
     private static readonly Color ShieldBackShade = new(0.62f, 0.62f, 0.66f);
 
@@ -107,7 +108,8 @@ public sealed class HeroArms
 
         var frame = PlaceFrame(body, facing.IsFlipped);
         var view = facing.View;
-        var shoulders = _rig.GetShoulders(view, state.IsWalking, state.FrameIndex);
+        var shoulders = _hold.TurnShoulders(
+            _rig.GetShoulders(view, state.IsWalking, state.FrameIndex), aim, state.Engagement);
         var aim = FindAim(frame, state);
         var pose = HeroHandPose.Blend(
             _hold.Rest(shoulders, view, state.Swing),
@@ -233,8 +235,7 @@ public sealed class HeroArms
         var bowFrame = Carrier.Weapon.Transform;
         var nock = _grip?.String is { } bowString ? bowFrame * bowString.FindNock(aim.Draw, view) : bow.Hand;
         var target = FindHangingHand(shoulder, view, -state.Swing, -1f).Lerp(nock, state.Engagement);
-        var pullSide = HeroArmBend.FindPullElbowSide(shoulder, target, bow.Angle, view);
-        var elbowSide = Mathf.Lerp(view.MainElbowSide, pullSide, state.Engagement);
+        var elbowSide = Mathf.Lerp(view.MainElbowSide, PullElbowSide, state.Engagement);
         var bend = HeroArmBend.Reach(shoulder, target, _rig!.ArmSegment, elbowSide);
         var forearmAngle = (bend.Hand - bend.Elbow).Angle();
         _main.Bend(bend, Mathf.LerpAngle(forearmAngle, bow.Angle, state.Engagement));

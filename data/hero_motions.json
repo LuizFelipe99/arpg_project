@@ -78,11 +78,14 @@
       "seconds": 0.36,
       "hasTrail": true,
       "keys": [
-        { "at": 0 },
-        { "at": 0.14, "lean": -7, "forward": -2, "weaponAngle": -62, "ease": "Out" },
-        { "at": 0.42, "lean": 13, "forward": 9, "stretch": 0.96, "weaponAngle": 118, "weaponReach": 7, "ease": "In" },
-        { "at": 0.62, "lean": 9, "forward": 7, "weaponAngle": 128, "weaponReach": 4 },
-        { "at": 1 }
+        { "at": 0, "draw": 1, "hold": 1 },
+        { "at": 0.06, "draw": 1, "hold": 1 },
+        { "at": 0.13, "draw": 1.22, "weaponReach": 3, "ease": "Out" },
+        { "at": 0.24, "draw": 1.1 },
+        { "at": 0.42, "draw": 0 },
+        { "at": 0.46, "draw": 0, "hold": 1 },
+        { "at": 0.9, "draw": 1, "hold": 1 },
+        { "at": 1, "draw": 1, "hold": 1 }
       ]
     },
     {

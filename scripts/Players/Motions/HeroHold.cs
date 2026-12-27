@@ -31,14 +31,27 @@ public sealed record HeroHold(
     private const float UprightDrop = 0.3f;
     private const float UprightSwing = 0.65f;
     private const float UprightSwingLoss = 0.7f;
-    private const float BowStretch = 0.96f;
-    private const float BowDrop = 12f;
+    private const float BowStretch = 0.98f;
+    private const float BowDrop = -11f;
+    private const float BowShoulderShift = 11f;
+    private const float BowBackShift = 0.8f;
     private const float ChestRatio = 0.15f;
     private const float TwoHandedChestRatio = 0.55f;
 
     private float Outward => IsOffHanded ? -1f : 1f;
 
     public Vector2 FindShoulder(HeroShoulders shoulders) => IsOffHanded ? shoulders.Off : shoulders.Main;
+
+    public HeroShoulders TurnShoulders(HeroShoulders shoulders, HeroAim aim, float engagement)
+    {
+        if (!IsOffHanded)
+        {
+            return shoulders;
+        }
+
+        var shift = Vector2.Right * Mathf.Cos(aim.Angle + aim.Offset) * BowShoulderShift * engagement;
+        return new HeroShoulders(shoulders.Main - shift * BowBackShift, shoulders.Off + shift);
+    }
 
     public HeroHandPose Rest(HeroShoulders shoulders, HeroView view, float swing)
     {

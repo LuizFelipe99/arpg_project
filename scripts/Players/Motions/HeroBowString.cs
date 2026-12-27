@@ -4,7 +4,7 @@ namespace ArpgBase.Players.Motions;
 
 public sealed record HeroBowString(float X, float Middle, float HalfHeight, float Pull)
 {
-    private const float DepthLoss = 0.45f;
+    private const float DepthLoss = 0.6f;
 
     public Vector2 RestPoint => new(X, Middle);
 

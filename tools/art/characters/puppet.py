@@ -30,9 +30,11 @@ UPRIGHT_SWING_LOSS = 0.7
 UPRIGHT_HEIGHT = 0.9
 UPRIGHT_DROP = 0.3
 UPRIGHT_REACH = 0.6
-BOW_STRETCH = 0.96
-BOW_DROP = 12
-BOW_PULL_LOSS = 0.45
+BOW_STRETCH = 0.98
+BOW_DROP = -11
+BOW_SHOULDER_SHIFT = 11
+BOW_BACK_SHIFT = 0.8
+BOW_PULL_LOSS = 0.6
 STRING_COLOR = (237, 230, 209)
 STRING_OUTLINE = (31, 18, 15)
 ARROW_WOOD = (107, 74, 43)
@@ -139,10 +141,13 @@ class Puppet:
             pull_hand = self._find_support(hand, angle, main, step, turn, -1)
             pull_elbow, pull_hand = bend_arm(main, pull_hand, -1 if turn.front < -0.9 else 1)
         else:
+            shift = math.cos(math.radians(aim.angle + aim.offset)) * BOW_SHOULDER_SHIFT
+            off = (off[0] + shift, off[1])
+            main = (main[0] - shift * BOW_BACK_SHIFT, main[1])
             hand, angle = self._find_bow_aim(main, off, aim, turn)
             elbow, hand = bend_arm(off, hand, find_elbow_side(off, hand))
             nock = self._weapon_matrix(hand, angle) @ (*self._find_nock(aim, turn), 1)
-            pull_elbow, pull_hand = bend_arm(main, nock[:2], self._find_pull_side(main, nock, angle, turn))
+            pull_elbow, pull_hand = bend_arm(main, nock[:2], -1)
         body_layer = lambda: self._draw(canvas, body, translate(ORIGIN[0] - CENTER, ORIGIN[1] - 250))
         shoulder_layer = lambda: self._draw_limb(canvas, 1, off, elbow)
         pull_layer = lambda: self._draw_arm(canvas, main, pull_elbow, pull_hand, angle, 0, None, turn)
@@ -179,12 +184,6 @@ class Puppet:
     def _find_nock(self, aim, turn):
         string = self.grip["string"]
         return string["x"] - string["pull"] * aim.draw * (1 - BOW_PULL_LOSS * abs(turn.front)), string["middle"]
-
-    @staticmethod
-    def _find_pull_side(shoulder, hand, angle, turn):
-        x, y = hand[0] - shoulder[0], hand[1] - shoulder[1]
-        back = (-math.cos(angle) * 0.6 - turn.front * 0.5, -math.sin(angle) * 0.6 + 0.2)
-        return max(-1, min(1, (x * back[1] - y * back[0]) / max(1, math.hypot(x, y)) * 4))
 
     def _draw_string(self, canvas, hand, angle, pull_hand, hold):
         string = self.grip["string"]
