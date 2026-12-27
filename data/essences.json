@@ -9,8 +9,8 @@
     "iconPath": "res://assets/essences/essence_chaos.png",
     "colorHex": "b866ff",
     "goldCost": 25,
-    "eliteDropChance": 0.12,
-    "bossDropChance": 0.75,
+    "eliteDropChance": 0.008,
+    "bossDropChance": 0.15,
     "stackLimit": 999
   },
   {
@@ -23,9 +23,10 @@
     "iconPath": "res://assets/essences/essence_perfection.png",
     "colorHex": "ffd466",
     "goldCost": 60,
-    "eliteDropChance": 0.04,
-    "bossDropChance": 0.35,
-    "stackLimit": 999
+    "eliteDropChance": 0.0003,
+    "bossDropChance": 0.008,
+    "stackLimit": 999,
+    "riftBossDropChance": 0.04
   },
   {
     "id": "opening",
@@ -37,8 +38,8 @@
     "iconPath": "res://assets/essences/essence_opening.png",
     "colorHex": "5fe8d0",
     "goldCost": 50,
-    "eliteDropChance": 0.04,
-    "bossDropChance": 0.3,
+    "eliteDropChance": 0.002,
+    "bossDropChance": 0.035,
     "stackLimit": 999
   },
   {
@@ -51,8 +52,8 @@
     "iconPath": "res://assets/essences/essence_seal.png",
     "colorHex": "d9cc9e",
     "goldCost": 40,
-    "eliteDropChance": 0.08,
-    "bossDropChance": 0.45,
+    "eliteDropChance": 0.003,
+    "bossDropChance": 0.05,
     "stackLimit": 999
   },
   {
@@ -65,10 +66,10 @@
     "iconPath": "res://assets/essences/essence_anchor.png",
     "colorHex": "7fa8e0",
     "goldCost": 90,
-    "eliteDropChance": 0.025,
-    "bossDropChance": 0.25,
+    "eliteDropChance": 0.001,
+    "bossDropChance": 0.018,
     "stackLimit": 999,
-    "riftBossDropChance": 0.4
+    "riftBossDropChance": 0.12
   },
   {
     "id": "mutation",
@@ -80,10 +81,10 @@
     "iconPath": "res://assets/essences/essence_mutation.png",
     "colorHex": "7fe070",
     "goldCost": 120,
-    "eliteDropChance": 0.02,
-    "bossDropChance": 0.2,
+    "eliteDropChance": 0.0008,
+    "bossDropChance": 0.015,
     "stackLimit": 999,
-    "riftBossDropChance": 0.4
+    "riftBossDropChance": 0.12
   },
   {
     "id": "ascension",
@@ -95,10 +96,10 @@
     "iconPath": "res://assets/essences/essence_ascension.png",
     "colorHex": "ff7a40",
     "goldCost": 400,
-    "eliteDropChance": 0.002,
-    "bossDropChance": 0.03,
+    "eliteDropChance": 0.0002,
+    "bossDropChance": 0.004,
     "stackLimit": 999,
-    "riftBossDropChance": 0.45
+    "riftBossDropChance": 0.1
   },
   {
     "id": "bond",
@@ -110,9 +111,9 @@
     "iconPath": "res://assets/essences/essence_bond.png",
     "colorHex": "4fd1b5",
     "goldCost": 200,
-    "eliteDropChance": 0.008,
-    "bossDropChance": 0.12,
+    "eliteDropChance": 0.0007,
+    "bossDropChance": 0.014,
     "stackLimit": 999,
-    "riftBossDropChance": 0.4
+    "riftBossDropChance": 0.12
   }
 ]
