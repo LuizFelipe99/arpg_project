@@ -41,7 +41,7 @@ public sealed class QuestLog
     public bool IsUntouched => _progress.Count == 0 && _claimedIds.Count == 0;
     public QuestChapter CurrentChapter => Chapters.FirstOrDefault(chapter => IsOpen(chapter) && !IsFinished(chapter))
         ?? Chapters.Last(IsOpen);
-    public int ClaimableCount => ListCompleted().Count(quest => !IsClaimed(quest));
+    public int ClaimableCount => ListClaimable().Count;
 
     public bool IsOpen(QuestChapter chapter)
     {
@@ -72,6 +72,11 @@ public sealed class QuestLog
     }
 
     public QuestChapter FindChapter(QuestDefinition quest) => Chapters.First(chapter => chapter.Quests.Contains(quest));
+
+    public IReadOnlyList<QuestDefinition> ListClaimable()
+    {
+        return ListCompleted().Where(quest => !IsClaimed(quest)).ToList();
+    }
 
     public bool IsClaimed(QuestDefinition quest) => _claimedIds.Contains(quest.Id);
 

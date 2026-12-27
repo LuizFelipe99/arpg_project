@@ -74,14 +74,19 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     public ItemInstance GenerateForSlot(
         int itemLevel, LootQuality quality, float rarityBonus, EquipmentSlot slot, Func<ItemDefinition, bool> isUsable)
     {
+        return GenerateForSlot(itemLevel, RollRarity(itemLevel, quality, rarityBonus), slot, isUsable);
+    }
+
+    public ItemInstance GenerateForSlot(
+        int itemLevel, RarityDefinition rarity, EquipmentSlot slot, Func<ItemDefinition, bool> isUsable)
+    {
         var candidates = catalog.Items.Where(item => item.Slot == slot && !item.IsExclusive && isUsable(item)).ToList();
         if (candidates.Count == 0)
         {
             candidates = catalog.Items.Where(item => item.Slot == slot && !item.IsExclusive).ToList();
         }
 
-        var definition = candidates[random.Next(candidates.Count)];
-        return Create(definition, RollRarity(itemLevel, quality, rarityBonus), itemLevel);
+        return Create(candidates[random.Next(candidates.Count)], rarity, itemLevel);
     }
 
     private static float WeighSlot(EquipmentSlot slot, LootSpecialty? specialty)

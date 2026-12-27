@@ -29,8 +29,12 @@ public static class StatScaling
             return MathF.Round(baseValue * CalculatePercentagePower(range, itemLevel), 3);
         }
 
-        var levelMultiplier = 1f + PowerGrowthPerLevel * (itemLevel - 1);
-        return MathF.Max(1f, MathF.Round(baseValue * levelMultiplier * rarity.PowerMultiplier));
+        return MathF.Max(1f, MathF.Round(baseValue * CalculatePower(rarity, itemLevel)));
+    }
+
+    public static float CalculatePower(RarityDefinition rarity, int itemLevel)
+    {
+        return (1f + PowerGrowthPerLevel * (itemLevel - 1)) * rarity.PowerMultiplier;
     }
 
     private static float CalculatePercentagePower(StatRange range, int itemLevel)

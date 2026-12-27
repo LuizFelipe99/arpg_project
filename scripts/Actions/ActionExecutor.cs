@@ -3,6 +3,7 @@ using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.Quests;
 using ArpgBase.Rifts;
 
 namespace ArpgBase.Actions;
@@ -22,6 +23,7 @@ public sealed class ActionExecutor
     private readonly HunterShop _hunterShop;
     private readonly LootRoller _lootRoller;
     private readonly GemSocketer _socketer;
+    private readonly QuestSupplier _questSupplier;
 
     public ActionExecutor(
         GameCatalog catalog,
@@ -45,6 +47,7 @@ public sealed class ActionExecutor
         _hunterShop = new HunterShop(catalog, character, wallet, lootGenerator);
         _lootRoller = new LootRoller(catalog, lootGenerator, random);
         _socketer = new GemSocketer(catalog);
+        _questSupplier = new QuestSupplier(catalog, character, lootGenerator);
     }
 
     public ActionOutcome Execute(GameAction action)
@@ -128,13 +131,21 @@ public sealed class ActionExecutor
         }
 
         var reward = quest.Reward;
+        var item = reward.Equipment is { } equipment ? _questSupplier.Create(equipment) : null;
+        if (item is not null && !_character.TryCollect(item))
+        {
+            return ActionOutcome.Fail("Libere um espaço na mochila para o equipamento.");
+        }
+
         if (reward.EssenceId is { } essenceId && _character.CountCurrencyRoom(essenceId) < reward.EssenceAmount)
         {
+            TakeBack(item);
             return ActionOutcome.Fail("Libere um espaço na mochila para a essência.");
         }
 
         if (!_wallet.TryExchange(reward.Gold))
         {
+            TakeBack(item);
             return ActionOutcome.Fail("Não foi possível guardar o ouro. Tente de novo.");
         }
 
@@ -146,7 +157,15 @@ public sealed class ActionExecutor
         _character.Quests.MarkClaimed([quest.Id]);
         _character.GainExperience(reward.Experience);
         _saveCharacter();
-        return ActionOutcome.Complete();
+        return ActionOutcome.Complete(item);
+    }
+
+    private void TakeBack(ItemInstance? item)
+    {
+        if (item is not null)
+        {
+            _character.Discard(item);
+        }
     }
 
     private ActionOutcome Restock()

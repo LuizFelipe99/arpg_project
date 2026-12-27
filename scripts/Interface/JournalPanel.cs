@@ -9,9 +9,10 @@ namespace ArpgBase.Interface;
 public partial class JournalPanel : PanelContainer
 {
     private const float ContentWidth = 540f;
-    private const float QuestListHeight = 390f;
+    private const float QuestListHeight = 372f;
     private const int TextFontSize = 14;
     private const int DetailFontSize = 12;
+    private const string OptionalNotice = "As missões são opcionais: nenhum mapa, chefe ou Fenda depende delas.";
 
     private static readonly Color ChapterColor = new(0.93f, 0.72f, 0.28f);
     private static readonly Color StoryColor = new(0.82f, 0.79f, 0.74f);
@@ -24,6 +25,7 @@ public partial class JournalPanel : PanelContainer
     private readonly Label _storyLabel = CreateText(TextFontSize, StoryColor);
     private readonly VBoxContainer _questList = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
     private readonly Label _statusLabel = CreateText(TextFontSize, Colors.White);
+    private readonly Button _claimAllButton = new() { FocusMode = FocusModeEnum.None };
 
     private Character _character = null!;
     private bool _isShrinking;
@@ -60,8 +62,9 @@ public partial class JournalPanel : PanelContainer
         _tabs.Initialize(chapters.Select(chapter => chapter.Name).ToList(), 0);
         _tabs.TabSelected += chapterIndex => ShowChapter(chapters[chapterIndex]);
         content.AddChild(_tabs);
-        content.AddChild(_titleLabel);
+        content.AddChild(CreateTitleRow());
         content.AddChild(_storyLabel);
+        content.AddChild(CreateLine(OptionalNotice, DetailFontSize, GiverColor));
         content.AddChild(new HSeparator());
         var scroll = new ScrollContainer
         {
@@ -73,6 +76,15 @@ public partial class JournalPanel : PanelContainer
         content.AddChild(scroll);
         content.AddChild(_statusLabel);
         AddChild(content);
+    }
+
+    private HBoxContainer CreateTitleRow()
+    {
+        _claimAllButton.Pressed += ClaimAll;
+        var row = new HBoxContainer();
+        row.AddChild(_titleLabel);
+        row.AddChild(_claimAllButton);
+        return row;
     }
 
     private void OpenCurrentChapter()
@@ -101,6 +113,8 @@ public partial class JournalPanel : PanelContainer
         var isOpen = quests.IsOpen(_chapter);
         _tabs.Select(quests.Chapters.TakeWhile(chapter => chapter != _chapter).Count());
         ShrinkOnNextFrame();
+        _claimAllButton.Visible = quests.ClaimableCount > 1;
+        _claimAllButton.Text = $"Receber tudo ({quests.ClaimableCount})";
         _titleLabel.Text = isOpen ? _chapter.Title : "Página em branco";
         _storyLabel.Text = isOpen ? _chapter.Story : DescribeLock();
         foreach (var child in _questList.GetChildren())
@@ -263,16 +277,51 @@ public partial class JournalPanel : PanelContainer
             return;
         }
 
-        var outcome = await _actions.RunAsync(new ClaimQuest(quest.Id));
-        if (!IsInsideTree())
+        await RunClaimAsync(quest);
+    }
+
+    private async void ClaimAll()
+    {
+        if (_actions.IsBusy)
         {
+            ShowStatus("Espere o servidor responder", WarningColor);
             return;
         }
 
+        var claimedCount = 0;
+        foreach (var quest in _character.Quests.ListClaimable())
+        {
+            if (!await RunClaimAsync(quest))
+            {
+                return;
+            }
+
+            claimedCount++;
+        }
+
+        ShowStatus($"{claimedCount} recompensas recebidas. Os equipamentos estão na mochila.", DoneColor);
+    }
+
+    private async Task<bool> RunClaimAsync(QuestDefinition quest)
+    {
+        var outcome = await _actions.RunAsync(new ClaimQuest(quest.Id));
+        if (!IsInsideTree())
+        {
+            return false;
+        }
+
         ShowStatus(
-            outcome.IsCompleted ? $"Recebido: {QuestTexts.DescribeReward(quest.Reward, _catalog)}" : outcome.FailureReason,
+            outcome.IsCompleted ? $"Recebido: {DescribeDelivery(quest, outcome)}" : outcome.FailureReason,
             outcome.IsCompleted ? DoneColor : WarningColor);
         RefreshWhenVisible();
+        return outcome.IsCompleted;
+    }
+
+    private string DescribeDelivery(QuestDefinition quest, ActionOutcome outcome)
+    {
+        return outcome.Item is { } item
+            ? $"{_catalog.GetItem(item.DefinitionId).Name} e {quest.Reward.Gold:N0} de ouro"
+            : QuestTexts.DescribeReward(quest.Reward, _catalog);
     }
 
     private void ShowStatus(string text, Color color)
