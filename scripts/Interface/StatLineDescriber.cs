@@ -1,4 +1,5 @@
 using ArpgBase.Items;
+using Godot;
 
 namespace ArpgBase.Interface;
 
@@ -32,14 +33,18 @@ public static class StatLineDescriber
             : $"{text}{range}{mark}";
     }
 
+    public static Color SelectQualityColor(float quality)
+    {
+        return Color.FromHtml(quality >= 1f ? MaximumColorHex : SelectColorHex(quality));
+    }
+
     private static string SelectColorHex(StatBounds bounds, float value)
     {
-        var quality = bounds.MeasureQuality(value);
-        if (bounds.IsMaximum(value))
-        {
-            return MaximumColorHex;
-        }
+        return bounds.IsMaximum(value) ? MaximumColorHex : SelectColorHex(bounds.MeasureQuality(value));
+    }
 
+    private static string SelectColorHex(float quality)
+    {
         if (quality >= NearMaximumQualityLimit)
         {
             return NearMaximumColorHex;

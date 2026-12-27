@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/Interface/StashPanel.cs" id="40"]
-[ext_resource type="Script" path="res://scripts/Interface/EssencePanel.cs" id="essence_panel"]
 [ext_resource type="Script" path="res://scripts/Interface/MerchantPanel.cs" id="42"]
 [ext_resource type="Script" path="res://scripts/Interface/GameMenu.cs" id="43"]
 [ext_resource type="Script" path="res://scripts/Interface/RoomPanel.cs" id="41"]
@@ -21,12 +20,10 @@
 [ext_resource type="Script" path="res://scripts/Interface/SkillTooltip.cs" id="22"]
 [ext_resource type="Script" path="res://scripts/Interface/MinimapView.cs" id="7"]
 [ext_resource type="Script" path="res://scripts/Interface/BossBar.cs" id="8"]
-[ext_resource type="Script" path="res://scripts/Interface/ForgePanel.cs" id="14"]
 [ext_resource type="Script" path="res://scripts/Interface/ItemTooltip.cs" id="15"]
 [ext_resource type="Texture2D" path="res://assets/ui/window.png" id="16"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="19"]
 [ext_resource type="Texture2D" path="res://assets/ui/equipment_background.png" id="17"]
-[ext_resource type="Texture2D" path="res://assets/ui/forge_arrow.png" id="18"]
 
 [sub_resource type="StyleBoxFlat" id="bar_background"]
 bg_color = Color(0.05, 0.045, 0.07, 0.85)
@@ -53,7 +50,7 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_controlsLabel", "_minimap", "_areaMap", "_bossBar")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_controlsLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
 _playerFrame = NodePath("PlayerFrame")
 _zoneLabel = NodePath("ZoneLabel")
@@ -62,8 +59,6 @@ _damageFlash = NodePath("DamageFlash")
 _transitionCover = NodePath("TransitionCover")
 _actionBar = NodePath("ActionBar")
 _inventoryPanel = NodePath("InventoryPanel")
-_forgePanel = NodePath("ForgePanel")
-_essencePanel = NodePath("EssencePanel")
 _stashPanel = NodePath("StashPanel")
 _merchantPanel = NodePath("MerchantPanel")
 _roomPanel = NodePath("RoomPanel")
@@ -480,88 +475,6 @@ offset_bottom = 330.0
 theme = ExtResource("19")
 theme_override_styles/panel = SubResource("panel")
 script = ExtResource("41")
-
-[node name="ForgePanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_ingredientRow", "_resultHolder", "_fillRow", "_statusLabel", "_forgeButton", "_closeButton")]
-visible = false
-offset_left = 14.0
-offset_top = 130.0
-offset_right = 484.0
-offset_bottom = 480.0
-theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
-script = ExtResource("14")
-_ingredientRow = NodePath("Content/ForgeRow/IngredientRow")
-_resultHolder = NodePath("Content/ForgeRow/ResultHolder")
-_fillRow = NodePath("Content/FillRow")
-_statusLabel = NodePath("Content/StatusLabel")
-_forgeButton = NodePath("Content/ForgeButton")
-_closeButton = NodePath("Content/Header/CloseButton")
-
-[node name="Content" type="VBoxContainer" parent="ForgePanel"]
-theme_override_constants/separation = 12
-
-[node name="Header" type="HBoxContainer" parent="ForgePanel/Content"]
-
-[node name="Balance" type="Control" parent="ForgePanel/Content/Header"]
-custom_minimum_size = Vector2(34, 0)
-mouse_filter = 2
-
-[node name="TitleLabel" type="Label" parent="ForgePanel/Content/Header"]
-size_flags_horizontal = 3
-theme_type_variation = &"WindowTitle"
-text = "Bancada de Forja"
-horizontal_alignment = 1
-
-[node name="CloseButton" type="Button" parent="ForgePanel/Content/Header"]
-custom_minimum_size = Vector2(34, 30)
-focus_mode = 0
-text = "X"
-
-[node name="ForgeRow" type="HBoxContainer" parent="ForgePanel/Content"]
-alignment = 1
-theme_override_constants/separation = 16
-
-[node name="IngredientRow" type="HBoxContainer" parent="ForgePanel/Content/ForgeRow"]
-size_flags_vertical = 4
-theme_override_constants/separation = 8
-
-[node name="Arrow" type="TextureRect" parent="ForgePanel/Content/ForgeRow"]
-size_flags_vertical = 4
-texture = ExtResource("18")
-
-[node name="ResultHolder" type="CenterContainer" parent="ForgePanel/Content/ForgeRow"]
-
-[node name="StatusLabel" type="Label" parent="ForgePanel/Content"]
-custom_minimum_size = Vector2(420, 62)
-theme_override_font_sizes/font_size = 14
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="FillLabel" type="Label" parent="ForgePanel/Content"]
-modulate = Color(1, 1, 1, 0.6)
-theme_override_font_sizes/font_size = 12
-text = "Preencher com os de menor nível:"
-
-[node name="FillRow" type="HBoxContainer" parent="ForgePanel/Content"]
-theme_override_constants/separation = 8
-
-[node name="ForgeButton" type="Button" parent="ForgePanel/Content"]
-custom_minimum_size = Vector2(0, 40)
-focus_mode = 0
-theme_override_font_sizes/font_size = 17
-text = "Forjar"
-
-[node name="EssencePanel" type="PanelContainer" parent="."]
-visible = false
-custom_minimum_size = Vector2(470, 0)
-offset_left = 14.0
-offset_top = 70.0
-offset_right = 484.0
-offset_bottom = 640.0
-theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
-script = ExtResource("essence_panel")
 
 [node name="ItemTooltip" type="HBoxContainer" parent="."]
 visible = false

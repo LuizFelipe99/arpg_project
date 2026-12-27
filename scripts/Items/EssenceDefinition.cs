@@ -15,6 +15,7 @@ public sealed record EssenceDefinition(
     string Id,
     string Name,
     string ShortName,
+    string Summary,
     EssenceEffect Effect,
     string Description,
     string IconPath,
