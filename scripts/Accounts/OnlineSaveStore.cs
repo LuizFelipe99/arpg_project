@@ -76,7 +76,7 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
         _archivedSlotNames.Add(slotName);
     }
 
-    public ActionRequest? TakeRequest(Guid? characterId = null, GameAction? action = null)
+    public ActionRequest? TakeRequest(Guid? characterId = null, GameAction? action = null, bool includesChanges = true)
     {
         if (action is null && !HasUnsentChanges)
         {
@@ -86,7 +86,7 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
         return new ActionRequest(
             Guid.NewGuid(),
             _revision,
-            HasUnsentChanges ? TakeChanges() : null,
+            includesChanges && HasUnsentChanges ? TakeChanges() : null,
             characterId,
             action is null ? null : Serialize(action));
     }

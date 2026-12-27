@@ -183,6 +183,36 @@ public sealed class SaveTests(ApiFixture fixture) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task AnActionRewritesOnlyTheCharacterThatChanged()
+    {
+        var game = await OpenAsync(await RegisterAsync(CreateName()));
+        var hunterId = await CreateCharacterAsync(game, "Caçador");
+        var restingId = await CreateCharacterAsync(game, "Descansando");
+        var restingTime = await FindUpdateTimeAsync(restingId);
+        var hunterTime = await FindUpdateTimeAsync(hunterId);
+
+        await EarnItemAsync(game, hunterId);
+
+        Assert.Equal(restingTime, await FindUpdateTimeAsync(restingId));
+        Assert.True(await FindUpdateTimeAsync(hunterId) > hunterTime);
+        Assert.Equal("Descansando", Find(await OpenAsync(game.Api), restingId).Name);
+    }
+
+    [Fact]
+    public async Task ACompressedRequestIsReadLikeAPlainOne()
+    {
+        var content = CompressedContent.Create(
+            new Credentials(new string('a', 4096), Password),
+            new JsonSerializerOptions(JsonSerializerDefaults.Web),
+            isCompressionAccepted: true);
+
+        var response = await fixture.Application.CreateClient().PostAsync("/accounts", content);
+
+        Assert.Equal([CompressedContent.Encoding], content.Headers.ContentEncoding);
+        Assert.Contains("InvalidName", await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task ATradeCrossesTwoAccounts()
     {
         var first = await OpenAsync(await RegisterAsync(CreateName()));
@@ -284,6 +314,14 @@ public sealed class SaveTests(ApiFixture fixture) : IClassFixture<ApiFixture>
     {
         var game = await OpenAsync(api);
         return game.Saves.ListSlots().Select(slotName => game.Saves.Find(slotName)!.Name);
+    }
+
+    private async Task<DateTimeOffset> FindUpdateTimeAsync(Guid characterId)
+    {
+        return await fixture.QueryAsync(database => database.Characters
+            .Where(character => character.Id == characterId)
+            .Select(character => character.UpdatedAt)
+            .SingleAsync());
     }
 
     private async Task<AccountApi> RegisterAsync(string name)

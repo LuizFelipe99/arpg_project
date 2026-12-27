@@ -19,6 +19,7 @@ public sealed class ArpgDatabase(DbContextOptions<ArpgDatabase> options) : DbCon
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasPostgresExtension("pg_trgm");
         modelBuilder.Entity<Account>(account =>
         {
             account.ToTable("accounts");
@@ -113,6 +114,10 @@ public sealed class ArpgDatabase(DbContextOptions<ArpgDatabase> options) : DbCon
             listing.Property(entry => entry.SoldAt).HasColumnName("sold_at");
             listing.HasIndex(entry => entry.AccountId);
             listing.HasIndex(entry => entry.ItemId).IsUnique().HasFilter("sold_at IS NULL");
+            listing.HasIndex(entry => entry.CreatedAt).HasFilter("sold_at IS NULL");
+            listing.HasIndex(entry => entry.Price).HasFilter("sold_at IS NULL");
+            listing.HasIndex(entry => entry.ItemLevel).HasFilter("sold_at IS NULL");
+            listing.HasIndex(entry => entry.SearchText).HasMethod("gin").HasOperators("gin_trgm_ops");
             listing.HasOne<Account>().WithMany().HasForeignKey(entry => entry.AccountId);
         });
     }

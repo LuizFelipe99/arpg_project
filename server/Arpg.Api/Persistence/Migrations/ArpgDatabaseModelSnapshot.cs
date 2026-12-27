@@ -20,6 +20,7 @@ namespace Arpg.Api.Persistence.Migrations
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pg_trgm");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("Arpg.Api.Accounts.Account", b =>
@@ -121,9 +122,23 @@ namespace Arpg.Api.Persistence.Migrations
 
                     b.HasIndex("AccountId");
 
+                    b.HasIndex("CreatedAt")
+                        .HasFilter("sold_at IS NULL");
+
                     b.HasIndex("ItemId")
                         .IsUnique()
                         .HasFilter("sold_at IS NULL");
+
+                    b.HasIndex("ItemLevel")
+                        .HasFilter("sold_at IS NULL");
+
+                    b.HasIndex("Price")
+                        .HasFilter("sold_at IS NULL");
+
+                    b.HasIndex("SearchText");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchText"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("SearchText"), new[] { "gin_trgm_ops" });
 
                     b.ToTable("market_listings", null, t =>
                         {

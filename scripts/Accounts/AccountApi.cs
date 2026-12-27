@@ -7,10 +7,16 @@ namespace ArpgBase.Accounts;
 
 public sealed class AccountApi(HttpClient client)
 {
+    private const string AcceptedEncodingHeader = "X-Accepted-Encoding";
+
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan ConnectionLifetime = TimeSpan.FromMinutes(10);
     private static readonly ApiFailure Unreachable =
         new(ApiFailureKind.Unreachable, "O servidor não respondeu. Confira o endereço e se ele está ligado.");
+
+    private volatile bool _acceptsCompression;
 
     public static AccountApi? Connect(string serverAddress)
     {
@@ -18,7 +24,18 @@ public sealed class AccountApi(HttpClient client)
         var fullAddress = trimmedAddress.Contains("://") ? trimmedAddress : $"http://{trimmedAddress}";
         var isValid = Uri.TryCreate($"{fullAddress}/", UriKind.Absolute, out var baseAddress)
             && (baseAddress.Scheme == Uri.UriSchemeHttp || baseAddress.Scheme == Uri.UriSchemeHttps);
-        return isValid ? new AccountApi(new HttpClient { BaseAddress = baseAddress, Timeout = RequestTimeout }) : null;
+        return isValid ? new AccountApi(CreateClient(baseAddress!)) : null;
+    }
+
+    private static HttpClient CreateClient(Uri baseAddress)
+    {
+        var handler = new SocketsHttpHandler
+        {
+            AutomaticDecompression = DecompressionMethods.GZip,
+            ConnectTimeout = ConnectTimeout,
+            PooledConnectionLifetime = ConnectionLifetime
+        };
+        return new HttpClient(handler) { BaseAddress = baseAddress, Timeout = RequestTimeout };
     }
 
     public Task<ApiResult<SignedInAccount>> RegisterAsync(Credentials credentials)
@@ -40,14 +57,14 @@ public sealed class AccountApi(HttpClient client)
         return SendAsync<ActionReply>(HttpMethod.Post, "actions", request);
     }
 
-    public Task<ApiResult<MarketPageDocument>> SearchMarketAsync(string query)
+    public Task<ApiResult<MarketPageDocument>> SearchMarketAsync(string query, CancellationToken cancellationToken = default)
     {
-        return SendAsync<MarketPageDocument>(HttpMethod.Get, $"market?{query}");
+        return SendAsync<MarketPageDocument>(HttpMethod.Get, $"market?{query}", null, cancellationToken);
     }
 
-    public Task<ApiResult<OwnMarketDocument>> ListOwnMarketAsync()
+    public Task<ApiResult<OwnMarketDocument>> ListOwnMarketAsync(CancellationToken cancellationToken = default)
     {
-        return SendAsync<OwnMarketDocument>(HttpMethod.Get, "market/own");
+        return SendAsync<OwnMarketDocument>(HttpMethod.Get, "market/own", null, cancellationToken);
     }
 
     public async Task SignOutAsync()
@@ -66,20 +83,32 @@ public sealed class AccountApi(HttpClient client)
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
     }
 
-    private async Task<ApiResult<TContent>> SendAsync<TContent>(HttpMethod method, string path, object? body = null)
+    private Task<ApiResult<TContent>> SendAsync<TContent>(
+        HttpMethod method, string path, object? body = null, CancellationToken cancellationToken = default)
+        where TContent : class
+    {
+        return Task.Run(() => ExchangeAsync<TContent>(method, path, body, cancellationToken), CancellationToken.None);
+    }
+
+    private async Task<ApiResult<TContent>> ExchangeAsync<TContent>(
+        HttpMethod method, string path, object? body, CancellationToken cancellationToken)
         where TContent : class
     {
         try
         {
             using var request = new HttpRequestMessage(method, path);
-            request.Content = body is null ? null : JsonContent.Create(body, body.GetType(), options: SerializerOptions);
-            using var response = await client.SendAsync(request);
+            request.Content = body is null
+                ? null
+                : CompressedContent.Create(body, SerializerOptions, _acceptsCompression);
+            using var response = await client.SendAsync(request, cancellationToken);
+            _acceptsCompression |= response.Headers.TryGetValues(AcceptedEncodingHeader, out var encodings)
+                && encodings.Contains(CompressedContent.Encoding);
             if (!response.IsSuccessStatusCode)
             {
                 return ApiResult<TContent>.Fail(await ReadFailureAsync(response));
             }
 
-            var content = await response.Content.ReadFromJsonAsync<TContent>(SerializerOptions);
+            var content = await response.Content.ReadFromJsonAsync<TContent>(SerializerOptions, cancellationToken);
             return content is null ? ApiResult<TContent>.Fail(Unreachable) : ApiResult<TContent>.Succeed(content);
         }
         catch (Exception exception) when (IsConnectionProblem(exception))
