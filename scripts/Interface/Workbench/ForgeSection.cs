@@ -9,11 +9,11 @@ public partial class ForgeSection : WorkbenchSection
     private const float GroupCardHeight = 50f;
     private const float GroupIconSize = 32f;
     private const string ArrowTexturePath = "res://assets/ui/forge_arrow.png";
-    private const string DifferentRarityText = "Os 3 itens precisam ter a mesma raridade.";
-    private const string DifferentTypeText = "Os 3 itens precisam ser do mesmo tipo: anel com anel, varinha com varinha.";
-    private const string FullText = "A bancada já tem 3 itens. Clique em um para tirar.";
-    private const string NoGroupsText = "Nenhuma combinação pronta. Junte na mochila 3 itens do mesmo tipo e da mesma raridade."
-        + " Itens com cadeado não entram.";
+    private static string DifferentRarityText => Localize("Os 3 itens precisam ter a mesma raridade.");
+    private static string DifferentTypeText => Localize("Os 3 itens precisam ser do mesmo tipo: anel com anel, varinha com varinha.");
+    private static string FullText => Localize("A bancada já tem 3 itens. Clique em um para tirar.");
+    private static string NoGroupsText => Localize("Nenhuma combinação pronta. Junte na mochila 3 itens do mesmo tipo e da mesma raridade."
+        + " Itens com cadeado não entram.");
 
     private static readonly Vector2 IngredientSlotSize = new(62f, 62f);
     private static readonly Vector2 ResultSlotSize = new(80f, 80f);
@@ -32,7 +32,7 @@ public partial class ForgeSection : WorkbenchSection
     private ItemInstance? _result;
     private CraftMessage? _message;
 
-    public override string InventoryHint => "Clique: colocar ou tirar da bancada";
+    public override string InventoryHint => Localize("Clique: colocar ou tirar da bancada");
     public override bool RefusesLockedItems => true;
 
     public void Initialize(WorkbenchServices services)
@@ -40,7 +40,7 @@ public partial class ForgeSection : WorkbenchSection
         Prepare(services);
         _actionBar.Initialize(Forge);
         var groupCard = WorkbenchStyle.CreateCard(WorkbenchStyle.Arrange<VBoxContainer>(
-            8, WorkbenchStyle.CreateTitle("Prontas para forjar"), _noGroupsLabel, WorkbenchStyle.CreateScroll(_groupList)));
+            8, WorkbenchStyle.CreateTitle(Localize("Prontas para forjar")), _noGroupsLabel, WorkbenchStyle.CreateScroll(_groupList)));
         groupCard.SizeFlagsVertical = SizeFlags.ExpandFill;
         AddChild(CreateRecipe());
         AddChild(groupCard);
@@ -93,7 +93,7 @@ public partial class ForgeSection : WorkbenchSection
         RefreshGroups();
         var isReady = _ingredients.Count == ItemForge.IngredientCount;
         _actionBar.DisplayMessage(_message ?? DescribeProgress());
-        _actionBar.DisplayAction("Forjar", isReady, IsWorking);
+        _actionBar.DisplayAction(Localize("Forjar"), isReady, IsWorking);
         _actionBar.DisplayCost(isReady ? 0L : null, Services.Wallet.Gold);
     }
 
@@ -147,7 +147,7 @@ public partial class ForgeSection : WorkbenchSection
     {
         if (Services.ItemForge.FindNextRarity(item.RarityId) is null)
         {
-            return $"Item {Services.Catalog.GetRarity(item.RarityId).Name} não pode ser forjado.";
+            return Localize($"Item {Services.Catalog.GetRarity(item.RarityId).Name} não pode ser forjado.");
         }
 
         if (_ingredients.Count == ItemForge.IngredientCount)
@@ -176,7 +176,7 @@ public partial class ForgeSection : WorkbenchSection
             var rarity = Services.Catalog.GetRarity(forgedItem.RarityId);
             DisplayResultTexts(
                 Services.Catalog.GetItem(forgedItem.DefinitionId).Name,
-                $"{rarity.Name}, nível {forgedItem.ItemLevel}\nPasse o mouse para ver os bônus.",
+                Localize($"{rarity.Name}, nível {forgedItem.ItemLevel}\nPasse o mouse para ver os bônus."),
                 Color.FromHtml(rarity.ColorHex));
             return;
         }
@@ -184,7 +184,7 @@ public partial class ForgeSection : WorkbenchSection
         if (_ingredients.Count == 0)
         {
             _resultButton.DisplayExpectedRarity(null);
-            DisplayResultTexts("3 viram 1 melhor", "Mesmo tipo e mesma raridade. O novo sai na raridade seguinte.", WorkbenchStyle.TextColor);
+            DisplayResultTexts(Localize("3 viram 1 melhor"), Localize("Mesmo tipo e mesma raridade. O novo sai na raridade seguinte."), WorkbenchStyle.TextColor);
             return;
         }
 
@@ -199,7 +199,7 @@ public partial class ForgeSection : WorkbenchSection
         var possibleNames = _ingredients
             .Select(ingredient => Services.Catalog.GetItem(ingredient.DefinitionId).Name)
             .Distinct();
-        return $"Nível {Services.ItemForge.CalculateItemLevel(_ingredients)}, com {nextRarity.AffixCount} bônus\n{string.Join(" ou ", possibleNames)}";
+        return Localize($"Nível {Services.ItemForge.CalculateItemLevel(_ingredients)}, com {nextRarity.AffixCount} bônus\n{string.Join(Localize(" ou "), possibleNames)}");
     }
 
     private void DisplayResultTexts(string title, string details, Color titleColor)
@@ -257,9 +257,9 @@ public partial class ForgeSection : WorkbenchSection
         groupCard.DisplayIcons(definitions.Select(definition => GD.Load<Texture2D>(definition.IconPath)).ToArray());
         groupCard.Display(
             $"{ItemTypeNames.Describe(definitions[0])}  •  {rarity.Name}",
-            $"níveis {string.Join(", ", group.Select(item => item.ItemLevel))}",
+            Localize($"níveis {string.Join(", ", group.Select(item => item.ItemLevel))}"),
             Color.FromHtml(rarity.ColorHex),
-            $"vira {nextRarity.Name}");
+            Localize($"vira {nextRarity.Name}"));
         groupCard.DisplayState(group.SequenceEqual(_ingredients), true);
     }
 
@@ -267,9 +267,9 @@ public partial class ForgeSection : WorkbenchSection
     {
         return _ingredients.Count switch
         {
-            0 => CraftMessage.Hint("Escolha uma combinação pronta ou clique em 3 itens da mochila."),
-            ItemForge.IngredientCount => CraftMessage.Explain("Os 3 itens somem e nasce 1 novo. As gemas deles voltam para você."),
-            _ => CraftMessage.Explain($"{_ingredients.Count} de {ItemForge.IngredientCount} itens na bancada.")
+            0 => CraftMessage.Hint(Localize("Escolha uma combinação pronta ou clique em 3 itens da mochila.")),
+            ItemForge.IngredientCount => CraftMessage.Explain(Localize("Os 3 itens somem e nasce 1 novo. As gemas deles voltam para você.")),
+            _ => CraftMessage.Explain(Localize($"{_ingredients.Count} de {ItemForge.IngredientCount} itens na bancada."))
         };
     }
 
@@ -297,7 +297,7 @@ public partial class ForgeSection : WorkbenchSection
 
     private string DescribeForgedItem(ItemInstance forgedItem, int returnedGemCount)
     {
-        var returnedGems = returnedGemCount > 0 ? $" {returnedGemCount} gema(s) voltaram para você." : string.Empty;
-        return $"{Services.Catalog.GetItem(forgedItem.DefinitionId).Name} está na mochila.{returnedGems}";
+        var returnedGems = returnedGemCount > 0 ? Localize($" {returnedGemCount} gema(s) voltaram para você.") : string.Empty;
+        return Localize($"{Services.Catalog.GetItem(forgedItem.DefinitionId).Name} está na mochila.{returnedGems}");
     }
 }

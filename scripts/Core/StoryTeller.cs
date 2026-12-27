@@ -50,8 +50,8 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<St
         narrate(new StoryLine(StoryTone.Narration, memory.Text));
         narrate(new StoryLine(
             StoryTone.Quest,
-            $"{memories.FoundIds.Count} de {memories.Memories.Count} guardadas no Diário [J]",
-            "Memória encontrada"));
+            Localize($"{memories.FoundIds.Count} de {memories.Memories.Count} guardadas no Diário [J]"),
+            Localize("Memória encontrada")));
     }
 
     private bool IsNewHero()

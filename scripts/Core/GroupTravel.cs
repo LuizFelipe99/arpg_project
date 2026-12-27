@@ -45,7 +45,7 @@ public sealed class GroupTravel(
             return true;
         }
 
-        announce($"Na sala, {Expedition.LeaderName} escolhe o mapa. Aperte P e use Ir até o grupo.");
+        announce(Localize($"Na sala, {Expedition.LeaderName} escolhe o mapa. Aperte P e use Ir até o grupo."));
         return false;
     }
 
@@ -145,22 +145,22 @@ public sealed class GroupTravel(
         }
 
         ReleaseSuspendedGroupMap();
-        announce($"{Expedition.LeaderName} entrou em {DescribeDestination(expedition)}. Aperte P e use Ir até o grupo.");
+        announce(Localize($"{Expedition.LeaderName} entrou em {DescribeDestination(expedition)}. Aperte P e use Ir até o grupo."));
     }
 
     private string DescribeDestination(Expedition expedition)
     {
         if (expedition.Rift is { } rift && RiftZones.IsBossArena(expedition.ZoneId))
         {
-            return $"a luta contra o {RiftTexts.DescribeBossFight(rift)}";
+            return Localize($"a luta contra o {RiftTexts.DescribeBossFight(rift)}");
         }
 
         if (expedition.Rift is { } riftTicket)
         {
-            return $"uma Fenda nível {riftTicket.Level}";
+            return Localize($"uma Fenda nível {riftTicket.Level}");
         }
 
-        return catalog.FindZone(expedition.ZoneId)?.Name ?? "um mapa";
+        return catalog.FindZone(expedition.ZoneId)?.Name ?? Localize("um mapa");
     }
 
     private void Join(Expedition expedition, Vector2 leaderPosition)
@@ -214,7 +214,7 @@ public sealed class GroupTravel(
 
         _expeditionZone = null;
         var town = catalog.GetTownOfAct(navigator.CurrentZone.Definition.Act);
-        announce($"{Expedition.LeaderName} saiu do mapa. Voltando para {town.Name}.");
+        announce(Localize($"{Expedition.LeaderName} saiu do mapa. Voltando para {town.Name}."));
         travel(() => navigator.Enter(town, false));
     }
 

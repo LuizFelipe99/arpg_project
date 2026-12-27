@@ -8,10 +8,10 @@ namespace ArpgBase.Interface;
 
 public partial class WorldMapPanel : PanelContainer
 {
-    private const string TravelHint = "Clique em uma área descoberta para viajar.";
-    private const string ViewOnlyHint = "Chegue perto de um waypoint para viajar pelo mapa.";
-    private const string ZoneTravelHint = "Clique para viajar.";
-    private const string ZoneViewOnlyHint = "Vá a um waypoint para viajar.";
+    private static string TravelHint => Localize("Clique em uma área descoberta para viajar.");
+    private static string ViewOnlyHint => Localize("Chegue perto de um waypoint para viajar pelo mapa.");
+    private static string ZoneTravelHint => Localize("Clique para viajar.");
+    private static string ZoneViewOnlyHint => Localize("Vá a um waypoint para viajar.");
 
     private static readonly Color LockedDifficultyColor = new(0.45f, 0.43f, 0.5f);
 
@@ -55,7 +55,7 @@ public partial class WorldMapPanel : PanelContainer
         {
             var actButton = new Button
             {
-                Text = $"Ato {act.Key}",
+                Text = Localize($"Ato {act.Key}"),
                 FocusMode = FocusModeEnum.None,
                 CustomMinimumSize = new Vector2(90f, 0f)
             };
@@ -119,17 +119,17 @@ public partial class WorldMapPanel : PanelContainer
 
         if (hoveredDifficulty == _progress.Difficulty)
         {
-            return $"Você está na dificuldade {hoveredDifficulty.Name}.";
+            return Localize($"Você está na dificuldade {hoveredDifficulty.Name}.");
         }
 
         if (!_progress.HasUnlocked(hoveredDifficulty))
         {
             var lairGuardian = _catalog.GetEnemy(_catalog.FinalLair.Enemies[0].EnemyId);
-            return $"Derrote {lairGuardian.Name} na dificuldade {_progress.FindPrevious(hoveredDifficulty)!.Name}.";
+            return Localize($"Derrote {lairGuardian.Name} na dificuldade {_progress.FindPrevious(hoveredDifficulty)!.Name}.");
         }
 
-        var summary = $"Inimigos a partir do nível {hoveredDifficulty.LevelBonus + 1}. O progresso é separado.";
-        return IsTravelAllowed ? summary : $"{summary} Vá a um waypoint para trocar.";
+        var summary = Localize($"Inimigos a partir do nível {hoveredDifficulty.LevelBonus + 1}. O progresso é separado.");
+        return IsTravelAllowed ? summary : Localize($"{summary} Vá a um waypoint para trocar.");
     }
 
     private void FocusOnCurrentAct()
@@ -156,9 +156,9 @@ public partial class WorldMapPanel : PanelContainer
     {
         return state switch
         {
-            MapZoneState.Hidden => "Área desconhecida. Ache a saída da área anterior para chegar até aqui.",
-            MapZoneState.Current => $"{zone.Name}: você está aqui.",
-            MapZoneState.BossLair => $"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé."
+            MapZoneState.Hidden => Localize("Área desconhecida. Ache a saída da área anterior para chegar até aqui."),
+            MapZoneState.Current => Localize($"{zone.Name}: você está aqui."),
+            MapZoneState.BossLair => Localize($"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé.")
                 + DescribeBossUniques(zone)
                 + DescribeBossBuilds(zone),
             _ => $"{DescribeAvailableZone(zone)} {(IsTravelAllowed ? ZoneTravelHint : ZoneViewOnlyHint)}"
@@ -169,9 +169,9 @@ public partial class WorldMapPanel : PanelContainer
     {
         var uniqueNames = zone.Enemies
             .SelectMany(enemy => _catalog.FindBossUniques(enemy.EnemyId))
-            .Select(unique => _character.FoundUniqueIds.Contains(unique.Id) ? unique.Name : "??? (ainda não encontrado)")
+            .Select(unique => _character.FoundUniqueIds.Contains(unique.Id) ? unique.Name : Localize("??? (ainda não encontrado)"))
             .ToList();
-        return uniqueNames.Count == 0 ? string.Empty : $" Únicos: {string.Join(", ", uniqueNames)}.";
+        return uniqueNames.Count == 0 ? string.Empty : Localize($" Únicos: {string.Join(", ", uniqueNames)}.");
     }
 
     private string DescribeBossBuilds(ZoneDefinition zone)
@@ -180,18 +180,18 @@ public partial class WorldMapPanel : PanelContainer
             .SelectMany(enemy => _catalog.FindBossBuilds(enemy.EnemyId))
             .Select(build => build.Name)
             .ToList();
-        return buildNames.Count == 0 ? string.Empty : $" Itens de build: {string.Join(", ", buildNames)}.";
+        return buildNames.Count == 0 ? string.Empty : Localize($" Itens de build: {string.Join(", ", buildNames)}.");
     }
 
     private string DescribeAvailableZone(ZoneDefinition zone)
     {
         if (zone.IsTown)
         {
-            return $"{zone.Name}: cidade do Ato {zone.Act}.";
+            return Localize($"{zone.Name}: cidade do Ato {zone.Act}.");
         }
 
         var enemyNames = zone.Enemies.Select(enemy => _catalog.GetEnemy(enemy.EnemyId).Name);
-        return $"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)})."
+        return Localize($"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)}).")
             + DescribeSpecialty(zone)
             + DescribeMechanics(zone)
             + DescribeBossUniques(zone)
@@ -203,7 +203,7 @@ public partial class WorldMapPanel : PanelContainer
         var mechanicNames = _progress.FindActiveMechanics(zone, _progress.Difficulty)
             .Select(mechanic => mechanic.Name)
             .ToList();
-        return mechanicNames.Count == 0 ? string.Empty : $" Mecânica: {string.Join(", ", mechanicNames)}.";
+        return mechanicNames.Count == 0 ? string.Empty : Localize($" Mecânica: {string.Join(", ", mechanicNames)}.");
     }
 
     private static string DescribeSpecialty(ZoneDefinition zone)
@@ -214,6 +214,6 @@ public partial class WorldMapPanel : PanelContainer
         }
 
         var slotNames = specialty.Slots.Select(SlotNames.DescribePlural);
-        return $" Cai mais: {string.Join(" e ", slotNames)}.";
+        return Localize($" Cai mais: {string.Join(Localize(" e "), slotNames)}.");
     }
 }

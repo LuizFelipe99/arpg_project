@@ -123,17 +123,17 @@ public partial class QuestTrackerView : PanelContainer
             : [];
         var pendingQuests = others.Where(quest => !_quests.IsComplete(quest)).ToList();
         _othersLabel.Visible = _isDetailed && pendingQuests.Count > 0;
-        _othersLabel.Text = "Outras ativas:\n"
+        _othersLabel.Text = Localize("Outras ativas:\n")
             + string.Join('\n', pendingQuests.Take(MaximumOtherQuests).Select(DescribeOther));
         _summaryLabel.Visible = !_isDetailed && pendingQuests.Count > 0;
         _summaryLabel.Text = pendingQuests.Count == 1
-            ? "+1 missão ativa  •  detalhes [Tab]"
-            : $"+{pendingQuests.Count} missões ativas  •  detalhes [Tab]";
+            ? Localize("+1 missão ativa  •  detalhes [Tab]")
+            : Localize($"+{pendingQuests.Count} missões ativas  •  detalhes [Tab]");
         var claimableCount = others.Count(_quests.CanClaim);
         _rewardLabel.Visible = claimableCount > 0;
         _rewardLabel.Text = claimableCount == 1
-            ? "✓ 1 recompensa para receber [J]"
-            : $"✓ {claimableCount} recompensas para receber [J]";
+            ? Localize("✓ 1 recompensa para receber [J]")
+            : Localize($"✓ {claimableCount} recompensas para receber [J]");
     }
 
     private string DescribeOther(QuestDefinition quest)

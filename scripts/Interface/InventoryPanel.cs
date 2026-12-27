@@ -10,24 +10,24 @@ namespace ArpgBase.Interface;
 
 public partial class InventoryPanel : PanelContainer
 {
-    private const string EquipHint = "Clique ou botão direito: equipar ou usar";
-    private const string ReceiverEquipHint = "Botão direito: equipar ou usar";
-    private const string ShortcutsHint =
-        "Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas";
-    private const string LockedHint = "Item travado. Shift + botão direito destrava.";
-    private const string OtherClassHint = "Item de outra classe. Guarde no baú ou troque com um amigo.";
-    private const string FullInventoryHint = "Libere espaço no inventário para trocar este item.";
+    private static string EquipHint => Localize("Clique ou botão direito: equipar ou usar");
+    private static string ReceiverEquipHint => Localize("Botão direito: equipar ou usar");
+    private static string ShortcutsHint =>
+        Localize("Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas");
+    private static string LockedHint => Localize("Item travado. Shift + botão direito destrava.");
+    private static string OtherClassHint => Localize("Item de outra classe. Guarde no baú ou troque com um amigo.");
+    private static string FullInventoryHint => Localize("Libere espaço no inventário para trocar este item.");
     private const float AlmostFullRatio = 0.9f;
-    private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
-    private const string CurrencyIdleHint = "Botão direito: pegar e usar na hora num item da mochila.";
-    private const string MissingCurrencyHint = "Você não tem nenhuma deste tipo.";
+    private static string NoRoomToUnequipHint => Localize("Libere espaço no inventário para remover este item.");
+    private static string CurrencyIdleHint => Localize("Botão direito: pegar e usar na hora num item da mochila.");
+    private static string MissingCurrencyHint => Localize("Você não tem nenhuma deste tipo.");
     private const int ItemTabIndex = 0;
     private const int CurrencyTabIndex = 1;
     private const int BagTabFontSize = 13;
     private const float CurrencyCellSize = 44f;
     private const float GemCellSize = 34f;
     private const int CurrencyCellSpacing = 3;
-    private const string EquippedItemRefusal = "Tire o item para usar nele: só funciona em itens da mochila.";
+    private static string EquippedItemRefusal => Localize("Tire o item para usar nele: só funciona em itens da mochila.");
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
@@ -340,7 +340,7 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
-        ShowHint($"Escolha o bônus para {currency.Name}.", HintColor);
+        ShowHint(Localize($"Escolha o bônus para {currency.Name}."), HintColor);
         _affixChoiceMenu.Offer(
             sourceButton,
             choosableAffixes,
@@ -374,8 +374,8 @@ public partial class InventoryPanel : PanelContainer
 
     private string DescribeCurrencyUse(CurrencyDisplay currency, ItemInstance modifiedItem, long goldCost)
     {
-        var costText = goldCost > 0L ? $" (-{goldCost:N0} ouro)" : string.Empty;
-        return $"{currency.Name} em {_catalog.GetItem(modifiedItem.DefinitionId).Name}: pronto{costText}.";
+        var costText = goldCost > 0L ? Localize($" (-{goldCost:N0} ouro)") : string.Empty;
+        return Localize($"{currency.Name} em {_catalog.GetItem(modifiedItem.DefinitionId).Name}: pronto{costText}.");
     }
 
     private void ShowHeldCurrencyVerdict(ItemSlotButton hoveredButton)
@@ -398,9 +398,9 @@ public partial class InventoryPanel : PanelContainer
         }
 
         var goldCost = _currencyApplier.CalculateCost(item, currency.Id);
-        var costText = goldCost > 0L ? $" Custa {goldCost:N0} ouro." : string.Empty;
+        var costText = goldCost > 0L ? Localize($" Custa {goldCost:N0} ouro.") : string.Empty;
         ShowHint(
-            $"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.{costText}\nNão dá para desfazer.",
+            Localize($"Clique para usar {currency.Name} em {_catalog.GetItem(item.DefinitionId).Name}.{costText}\nNão dá para desfazer."),
             HintColor);
     }
 
@@ -411,7 +411,7 @@ public partial class InventoryPanel : PanelContainer
 
     private static string DescribeHeldCurrency(CurrencyDisplay currency)
     {
-        return $"Na mão: {currency.Name}. Clique num item da mochila para usar.\nShift + clique: usar e continuar na mão   •   Botão direito ou Esc: soltar.";
+        return Localize($"Na mão: {currency.Name}. Clique num item da mochila para usar.\nShift + clique: usar e continuar na mão   •   Botão direito ou Esc: soltar.");
     }
 
     private void Activate(ItemSlotButton sourceButton, ItemInstance item)
@@ -581,7 +581,7 @@ public partial class InventoryPanel : PanelContainer
 
         RefreshCurrencies();
         RefreshTabTitles();
-        _goldLabel.Text = $"Ouro {_wallet.Gold:N0}";
+        _goldLabel.Text = Localize($"Ouro {_wallet.Gold:N0}");
         _potionSlotBar.Display();
         var hint = _heldCurrency.Currency is { } heldCurrency
             ? DescribeHeldCurrency(heldCurrency)
@@ -624,9 +624,9 @@ public partial class InventoryPanel : PanelContainer
     {
         var itemCount = _character.Inventory.Count;
         var isAlmostFull = itemCount >= Character.InventoryCapacity * AlmostFullRatio;
-        _bagTabs.Rename(ItemTabIndex, $"Mochila {itemCount}/{Character.InventoryCapacity}");
+        _bagTabs.Rename(ItemTabIndex, Localize($"Mochila {itemCount}/{Character.InventoryCapacity}"));
         _bagTabs.Paint(ItemTabIndex, isAlmostFull ? WarningColor : Colors.White);
-        _bagTabs.Rename(CurrencyTabIndex, $"Cristais {_character.CarriedCurrencyCount:N0}");
+        _bagTabs.Rename(CurrencyTabIndex, Localize($"Cristais {_character.CarriedCurrencyCount:N0}"));
     }
 
     private void RefreshEquipment()
@@ -652,13 +652,13 @@ public partial class InventoryPanel : PanelContainer
         [
             new StatReading("DPS", attackEstimate.DamagePerSecond, $"{attackEstimate.DamagePerSecond:N0}"),
             new StatReading(SpeedTexts.DescribeShortRate(stats.SpeedStat), stats.AttacksPerSecond, $"{stats.AttacksPerSecond:0.0}"),
-            new StatReading("Crítico", stats.CriticalChance, $"{stats.CriticalChance * 100f:0.#}%")
+            new StatReading(Localize("Crítico"), stats.CriticalChance, $"{stats.CriticalChance * 100f:0.#}%")
         ]);
         _defenseReadout.Display(
         [
-            new StatReading("Vida", stats.MaximumHealth, $"{stats.MaximumHealth:0}"),
-            new StatReading("Armadura", stats.Armor, $"{stats.Armor:0}"),
-            new StatReading("Bloqueio", stats.BlockChance, $"{stats.BlockChance * 100f:0.#}%")
+            new StatReading(Localize("Vida"), stats.MaximumHealth, $"{stats.MaximumHealth:0}"),
+            new StatReading(Localize("Armadura"), stats.Armor, $"{stats.Armor:0}"),
+            new StatReading(Localize("Bloqueio"), stats.BlockChance, $"{stats.BlockChance * 100f:0.#}%")
         ]);
     }
 

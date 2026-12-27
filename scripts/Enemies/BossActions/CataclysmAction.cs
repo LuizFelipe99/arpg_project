@@ -34,6 +34,6 @@ public sealed class CataclysmAction : IBossAction
         var traits = boss.Traits;
         boss.Hazards.Add(new CataclysmHazard(
             safePositions, traits.SafeZoneRadius, WarningSeconds, traits.SweepDamage));
-        boss.Announce("CATACLISMO! Corra para um círculo azul!");
+        boss.Announce(Localize("CATACLISMO! Corra para um círculo azul!"));
     }
 }

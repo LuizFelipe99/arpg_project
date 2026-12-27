@@ -53,12 +53,12 @@ public sealed class Wardrobe<TCosmetic>
     {
         return cosmetic.Unlock switch
         {
-            CosmeticUnlock.CompletedAct => $"Vença o chefe do Ato {cosmetic.Amount}",
+            CosmeticUnlock.CompletedAct => Localize($"Vença o chefe do Ato {cosmetic.Amount}"),
             CosmeticUnlock.ClearedDifficulty =>
-                $"Vença a dificuldade {_catalog.GetDifficultyOrDefault(cosmetic.TargetId).Name}",
-            CosmeticUnlock.RiftLevel => $"Vença a Fenda {cosmetic.Amount}",
-            CosmeticUnlock.ParagonLevel => $"Chegue ao Paragon {cosmetic.Amount}",
-            CosmeticUnlock.TormentSeals => "Junte os quatro Selos do Tormento",
+                Localize($"Vença a dificuldade {_catalog.GetDifficultyOrDefault(cosmetic.TargetId).Name}"),
+            CosmeticUnlock.RiftLevel => Localize($"Vença a Fenda {cosmetic.Amount}"),
+            CosmeticUnlock.ParagonLevel => Localize($"Chegue ao Paragon {cosmetic.Amount}"),
+            CosmeticUnlock.TormentSeals => Localize("Junte os quatro Selos do Tormento"),
             _ => string.Empty
         };
     }

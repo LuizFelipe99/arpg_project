@@ -93,8 +93,8 @@ public sealed class RiftPlanner(GameCatalog catalog)
     {
         return ticket.Mode switch
         {
-            RiftFightMode.Torment => "Tormento",
-            RiftFightMode.Final => "Coração da Fenda",
+            RiftFightMode.Torment => Localize("Tormento"),
+            RiftFightMode.Final => Localize("Coração da Fenda"),
             _ => difficulty.Name
         };
     }
@@ -150,7 +150,7 @@ public sealed class RiftPlanner(GameCatalog catalog)
         return baseDifficulty with
         {
             Id = RiftZones.DifficultyId,
-            Name = $"Fenda {level}",
+            Name = Localize($"Fenda {level}"),
             ColorHex = Rules.ColorHex,
             HealthMultiplier = baseDifficulty.HealthMultiplier
                 * MathF.Pow(Rules.HealthGrowthPerLevel, level - 1)

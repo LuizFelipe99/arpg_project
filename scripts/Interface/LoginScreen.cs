@@ -1,4 +1,3 @@
-using System.Globalization;
 using ArpgBase.Accounts;
 using ArpgBase.Core;
 using Godot;
@@ -27,7 +26,6 @@ public partial class LoginScreen : Control
 
     public override void _Ready()
     {
-        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
         GameSettings.Apply();
         _nameField.Text = OnlineSettings.AccountName;
         _serverField.Text = OnlineSettings.ServerAddress;
@@ -42,6 +40,7 @@ public partial class LoginScreen : Control
         ShowError(GameSession.LoginNotice ?? string.Empty);
         ShowContinueButton();
         AddChild(CreateVersionLabel());
+        AddChild(LanguagePicker.CreateForScreen(GetTree(), GameSession.LoginScenePath));
         FocusFirstEmptyField();
     }
 
@@ -55,7 +54,7 @@ public partial class LoginScreen : Control
     private void ShowContinueButton()
     {
         _continueButton.Visible = OnlineSettings.Token is not null;
-        _continueButton.Text = $"Continuar como {OnlineSettings.AccountName}";
+        _continueButton.Text = Localize($"Continuar como {OnlineSettings.AccountName}");
     }
 
     private void FocusFirstEmptyField()
@@ -72,12 +71,12 @@ public partial class LoginScreen : Control
 
     private void SignIn()
     {
-        EnterWithCredentials((api, credentials) => api.SignInAsync(credentials), "Entrando...");
+        EnterWithCredentials((api, credentials) => api.SignInAsync(credentials), Localize("Entrando..."));
     }
 
     private void Register()
     {
-        EnterWithCredentials((api, credentials) => api.RegisterAsync(credentials), "Criando a conta...");
+        EnterWithCredentials((api, credentials) => api.RegisterAsync(credentials), Localize("Criando a conta..."));
     }
 
     private async void EnterWithCredentials(
@@ -111,14 +110,14 @@ public partial class LoginScreen : Control
             return;
         }
 
-        ShowProgress("Entrando...");
+        ShowProgress(Localize("Entrando..."));
         api.UseToken(token);
         await OpenAccountAsync(api, OnlineSettings.AccountName);
     }
 
     private async Task OpenAccountAsync(AccountApi api, string accountName)
     {
-        ShowProgress("Carregando os personagens...");
+        ShowProgress(Localize("Carregando os personagens..."));
         var result = await api.LoadSavesAsync();
         if (result.Content is not { } snapshot)
         {
@@ -133,14 +132,14 @@ public partial class LoginScreen : Control
     {
         if (credentials.Name.Length == 0)
         {
-            ShowError("Digite o nome da conta.");
+            ShowError(Localize("Digite o nome da conta."));
             _nameField.GrabFocus();
             return false;
         }
 
         if (credentials.Password.Length == 0)
         {
-            ShowError("Digite a senha.");
+            ShowError(Localize("Digite a senha."));
             _passwordField.GrabFocus();
             return false;
         }
@@ -153,7 +152,7 @@ public partial class LoginScreen : Control
         var api = AccountApi.Connect(_serverField.Text);
         if (api is null)
         {
-            ShowError("O endereço do servidor não é válido.");
+            ShowError(Localize("O endereço do servidor não é válido."));
         }
 
         return api;

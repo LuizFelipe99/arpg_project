@@ -300,7 +300,7 @@ public sealed class GameCatalog
             throw new InvalidOperationException($"Tabela vazia ou ausente: {tableName}");
         }
 
-        return JsonSerializer.Deserialize<TContent>(tableContent, SerializerOptions)
+        return JsonSerializer.Deserialize<TContent>(TableLocalizer.Translate(tableContent), SerializerOptions)
             ?? throw new InvalidOperationException($"Tabela inválida: {tableName}");
     }
 }

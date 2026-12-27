@@ -1,63 +1,59 @@
-using System.Globalization;
-
 namespace ArpgBase.Items;
 
 public static class StatFormatter
 {
-    private static readonly CultureInfo DisplayCulture = CultureInfo.GetCultureInfo("pt-BR");
-
     private static readonly Dictionary<StatType, (string Label, bool IsPercentage)> Formats = new()
     {
-        [StatType.Damage] = ("Dano", false),
-        [StatType.AttackSpeed] = ("Velocidade de ataque", true),
-        [StatType.CriticalChance] = ("Chance crítica", true),
-        [StatType.MaximumHealth] = ("Vida máxima", false),
-        [StatType.MoveSpeed] = ("Velocidade de movimento", true),
-        [StatType.LifeOnKill] = ("Vida por abate", false),
-        [StatType.ProjectileCount] = ("Projéteis", false),
-        [StatType.MaximumMana] = ("Mana máxima", false),
-        [StatType.ManaRegeneration] = ("Mana por segundo", false),
-        [StatType.Armor] = ("Armadura", false),
-        [StatType.BlockChance] = ("Chance de bloqueio", true),
-        [StatType.FireDamage] = ("Dano de Fogo", true),
-        [StatType.IceDamage] = ("Dano de Gelo", true),
-        [StatType.LightningDamage] = ("Dano de Raio", true),
-        [StatType.DeathDamage] = ("Dano de Morte", true),
-        [StatType.PoisonDamage] = ("Dano de Veneno", true),
-        [StatType.Strength] = ("Força", false),
-        [StatType.Dexterity] = ("Destreza", false),
-        [StatType.Intelligence] = ("Inteligência", false),
-        [StatType.Energy] = ("Energia", false),
-        [StatType.Vitality] = ("Vitalidade", false),
-        [StatType.SkillDamage] = ("Dano de habilidade", true),
-        [StatType.CriticalDamage] = ("Dano crítico", true),
-        [StatType.HealthRegeneration] = ("Vida por segundo", false),
-        [StatType.PhysicalDamage] = ("Dano Físico", true),
-        [StatType.CastSpeed] = ("Velocidade de conjuração", true),
-        [StatType.ClassSpeed] = ("Velocidade da classe", true),
-        [StatType.LifeOnHit] = ("Vida por acerto", false),
-        [StatType.HealthPotionHealing] = ("Cura das poções de vida", true),
-        [StatType.ManaPotionHealing] = ("Mana das poções de mana", true),
-        [StatType.HealthPotionCapacity] = ("Poções de vida carregadas", false),
-        [StatType.ManaPotionCapacity] = ("Poções de mana carregadas", false),
-        [StatType.CooldownReduction] = ("Redução de recarga", true),
-        [StatType.AllSkillLevels] = ("nível em todas as magias", false),
-        [StatType.FireSkillLevels] = ("nível nas magias de Fogo", false),
-        [StatType.IceSkillLevels] = ("nível nas magias de Gelo", false),
-        [StatType.LightningSkillLevels] = ("nível nas magias de Raio", false),
-        [StatType.DeathSkillLevels] = ("nível nas magias de Morte", false),
-        [StatType.PoisonSkillLevels] = ("nível nas magias de Veneno", false),
-        [StatType.PhysicalSkillLevels] = ("nível nas magias Físicas", false),
-        [StatType.ResistancePenetration] = ("Ignora resistência", true),
-        [StatType.DamageBoost] = ("Dano total", true)
+        [StatType.Damage] = (Localizable("Dano"), false),
+        [StatType.AttackSpeed] = (Localizable("Velocidade de ataque"), true),
+        [StatType.CriticalChance] = (Localizable("Chance crítica"), true),
+        [StatType.MaximumHealth] = (Localizable("Vida máxima"), false),
+        [StatType.MoveSpeed] = (Localizable("Velocidade de movimento"), true),
+        [StatType.LifeOnKill] = (Localizable("Vida por abate"), false),
+        [StatType.ProjectileCount] = (Localizable("Projéteis"), false),
+        [StatType.MaximumMana] = (Localizable("Mana máxima"), false),
+        [StatType.ManaRegeneration] = (Localizable("Mana por segundo"), false),
+        [StatType.Armor] = (Localizable("Armadura"), false),
+        [StatType.BlockChance] = (Localizable("Chance de bloqueio"), true),
+        [StatType.FireDamage] = (Localizable("Dano de Fogo"), true),
+        [StatType.IceDamage] = (Localizable("Dano de Gelo"), true),
+        [StatType.LightningDamage] = (Localizable("Dano de Raio"), true),
+        [StatType.DeathDamage] = (Localizable("Dano de Morte"), true),
+        [StatType.PoisonDamage] = (Localizable("Dano de Veneno"), true),
+        [StatType.Strength] = (Localizable("Força"), false),
+        [StatType.Dexterity] = (Localizable("Destreza"), false),
+        [StatType.Intelligence] = (Localizable("Inteligência"), false),
+        [StatType.Energy] = (Localizable("Energia"), false),
+        [StatType.Vitality] = (Localizable("Vitalidade"), false),
+        [StatType.SkillDamage] = (Localizable("Dano de habilidade"), true),
+        [StatType.CriticalDamage] = (Localizable("Dano crítico"), true),
+        [StatType.HealthRegeneration] = (Localizable("Vida por segundo"), false),
+        [StatType.PhysicalDamage] = (Localizable("Dano Físico"), true),
+        [StatType.CastSpeed] = (Localizable("Velocidade de conjuração"), true),
+        [StatType.ClassSpeed] = (Localizable("Velocidade da classe"), true),
+        [StatType.LifeOnHit] = (Localizable("Vida por acerto"), false),
+        [StatType.HealthPotionHealing] = (Localizable("Cura das poções de vida"), true),
+        [StatType.ManaPotionHealing] = (Localizable("Mana das poções de mana"), true),
+        [StatType.HealthPotionCapacity] = (Localizable("Poções de vida carregadas"), false),
+        [StatType.ManaPotionCapacity] = (Localizable("Poções de mana carregadas"), false),
+        [StatType.CooldownReduction] = (Localizable("Redução de recarga"), true),
+        [StatType.AllSkillLevels] = (Localizable("nível em todas as magias"), false),
+        [StatType.FireSkillLevels] = (Localizable("nível nas magias de Fogo"), false),
+        [StatType.IceSkillLevels] = (Localizable("nível nas magias de Gelo"), false),
+        [StatType.LightningSkillLevels] = (Localizable("nível nas magias de Raio"), false),
+        [StatType.DeathSkillLevels] = (Localizable("nível nas magias de Morte"), false),
+        [StatType.PoisonSkillLevels] = (Localizable("nível nas magias de Veneno"), false),
+        [StatType.PhysicalSkillLevels] = (Localizable("nível nas magias Físicas"), false),
+        [StatType.ResistancePenetration] = (Localizable("Ignora resistência"), true),
+        [StatType.DamageBoost] = (Localizable("Dano total"), true)
     };
 
     public static string Describe(StatRoll roll)
     {
-        return $"{DescribeBonus(roll.Stat, roll.Value)} {Formats[roll.Stat].Label}";
+        return $"{DescribeBonus(roll.Stat, roll.Value)} {GetLabel(roll.Stat)}";
     }
 
-    public static string GetLabel(StatType stat) => Formats[stat].Label;
+    public static string GetLabel(StatType stat) => Localize(Formats[stat].Label);
 
     public static string DescribeBonus(StatType stat, float value)
     {

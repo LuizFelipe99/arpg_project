@@ -15,24 +15,24 @@ public partial class LootFilterPage : VBoxContainer
     private readonly List<(StatType Stat, CheckBox Toggle)> _statToggles = [];
     private readonly Label _qualityLabel = new();
     private readonly HSlider _qualitySlider = new();
-    private readonly LineEdit _statSearchField = new() { PlaceholderText = "Buscar atributo (ex.: crítico, vida)" };
+    private readonly LineEdit _statSearchField = new() { PlaceholderText = Localize("Buscar atributo (ex.: crítico, vida)") };
 
     public void Initialize(GameCatalog catalog, Action close)
     {
         var header = new PanelHeader();
-        header.Initialize("Filtro de loot", close);
+        header.Initialize(Localize("Filtro de loot"), close);
         AddThemeConstantOverride("separation", 10);
         AddChild(header);
-        AddChild(CreateHint("Raridades que aparecem no chão"));
+        AddChild(CreateHint(Localize("Raridades que aparecem no chão")));
         AddChild(CreateRarityGrid(catalog));
-        AddChild(CreateHint("E que tenham um destes atributos (opcional)"));
+        AddChild(CreateHint(Localize("E que tenham um destes atributos (opcional)")));
         AddChild(_qualityLabel);
         AddChild(CreateQualitySlider());
         AddChild(CreateStatSearchField());
         AddChild(CreateStatList(catalog));
-        AddChild(CreateHint("Segure Alt para ver os itens escondidos.\nProfanos sempre aparecem."));
-        AddChild(CreateButton("Voltar ao padrão", ResetToDefault));
-        AddChild(CreateButton("Voltar", close));
+        AddChild(CreateHint(Localize("Segure Alt para ver os itens escondidos.\nProfanos sempre aparecem.")));
+        AddChild(CreateButton(Localize("Voltar ao padrão"), ResetToDefault));
+        AddChild(CreateButton(Localize("Voltar"), close));
         ShowRules(GameSettings.LootFilter);
     }
 
@@ -157,6 +157,6 @@ public partial class LootFilterPage : VBoxContainer
 
     private void ShowQuality()
     {
-        _qualityLabel.Text = $"Qualidade mínima do atributo  {GameSettings.LootFilter.MinimumStatQualityPercent}%";
+        _qualityLabel.Text = Localize($"Qualidade mínima do atributo  {GameSettings.LootFilter.MinimumStatQualityPercent}%");
     }
 }

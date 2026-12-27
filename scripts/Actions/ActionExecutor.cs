@@ -70,7 +70,7 @@ public sealed class ActionExecutor
             BuyStashTab => BuyTab(),
             CompleteContract completion => RewardContract(completion),
             CollectLoot loot => Collect(loot),
-            _ => ActionOutcome.Fail("Ação desconhecida.")
+            _ => ActionOutcome.Fail(Localize("Ação desconhecida."))
         };
     }
 
@@ -78,7 +78,7 @@ public sealed class ActionExecutor
     {
         if (FindCarried(use.ItemId) is not { } item)
         {
-            return ActionOutcome.Fail("O item não está mais na mochila.");
+            return ActionOutcome.Fail(Localize("O item não está mais na mochila."));
         }
 
         var result = _currencyApplier.Use(item, use.CurrencyId, use.ChosenStat);
@@ -92,7 +92,7 @@ public sealed class ActionExecutor
         var ingredients = forge.ItemIds.Select(FindCarried).OfType<ItemInstance>().ToList();
         if (_forge.Forge(ingredients) is not { } forgedItem || !_character.TryExchange(ingredients, [forgedItem]))
         {
-            return ActionOutcome.Fail("Não foi possível forjar. Nada mudou.");
+            return ActionOutcome.Fail(Localize("Não foi possível forjar. Nada mudou."));
         }
 
         var returnedGemCount = _character.ReturnGems(ingredients);
@@ -104,19 +104,19 @@ public sealed class ActionExecutor
     {
         if (_catalog.FindGem(upgrade.GemId) is not { } gem || _socketer.FindUpgrade(gem) is not { } upgradedGem)
         {
-            return ActionOutcome.Fail("Esta gema já está na qualidade máxima.");
+            return ActionOutcome.Fail(Localize("Esta gema já está na qualidade máxima."));
         }
 
         var goldCost = _catalog.GemRules.UpgradeGoldCost;
         if (!_wallet.TryExchange(-goldCost))
         {
-            return ActionOutcome.Fail($"Falta ouro: custa {goldCost:N0}.");
+            return ActionOutcome.Fail(Localize($"Falta ouro: custa {goldCost:N0}."));
         }
 
         if (!_character.TryUpgradeGem(gem.Id, upgradedGem.Id, GemUpgradeRequiredCount))
         {
             _wallet.TryExchange(goldCost);
-            return ActionOutcome.Fail($"Precisa de {GemUpgradeRequiredCount} {gem.Name}. O ouro voltou.");
+            return ActionOutcome.Fail(Localize($"Precisa de {GemUpgradeRequiredCount} {gem.Name}. O ouro voltou."));
         }
 
         _saveCharacter();
@@ -127,26 +127,26 @@ public sealed class ActionExecutor
     {
         if (_catalog.Quests.FindQuest(claim.QuestId) is not { } quest || !_character.Quests.CanClaim(quest))
         {
-            return ActionOutcome.Fail("Esta recompensa não está disponível.");
+            return ActionOutcome.Fail(Localize("Esta recompensa não está disponível."));
         }
 
         var reward = quest.Reward;
         var item = reward.Equipment is { } equipment ? _questSupplier.Create(equipment) : null;
         if (item is not null && !_character.TryCollect(item))
         {
-            return ActionOutcome.Fail("Libere um espaço na mochila para o equipamento.");
+            return ActionOutcome.Fail(Localize("Libere um espaço na mochila para o equipamento."));
         }
 
         if (reward.EssenceId is { } essenceId && _character.CountCurrencyRoom(essenceId) < reward.EssenceAmount)
         {
             TakeBack(item);
-            return ActionOutcome.Fail("Você já carrega o máximo desta essência.");
+            return ActionOutcome.Fail(Localize("Você já carrega o máximo desta essência."));
         }
 
         if (!_wallet.TryExchange(reward.Gold))
         {
             TakeBack(item);
-            return ActionOutcome.Fail("Não foi possível guardar o ouro. Tente de novo.");
+            return ActionOutcome.Fail(Localize("Não foi possível guardar o ouro. Tente de novo."));
         }
 
         if (reward.EssenceId is { } rewardedEssenceId)
@@ -209,7 +209,7 @@ public sealed class ActionExecutor
         var offer = _catalog.Contracts.Offers.FirstOrDefault(candidate => candidate.Id == purchase.OfferId);
         if (offer is null || (offer.Kind == HunterOfferKind.TormentKey && _catalog.FindRiftBoss(purchase.BossId) is null))
         {
-            return ActionOutcome.Fail("A Caçadora não tem mais essa oferta.");
+            return ActionOutcome.Fail(Localize("A Caçadora não tem mais essa oferta."));
         }
 
         if (_hunterShop.FindRejection(offer) is { } rejection)
@@ -224,7 +224,7 @@ public sealed class ActionExecutor
 
     private ActionOutcome BuyTab()
     {
-        return _stash.TryBuyTab(_wallet) ? ActionOutcome.Complete() : ActionOutcome.Fail("Não foi possível comprar a aba.");
+        return _stash.TryBuyTab(_wallet) ? ActionOutcome.Complete() : ActionOutcome.Fail(Localize("Não foi possível comprar a aba."));
     }
 
     private ActionOutcome RewardContract(CompleteContract completion)
@@ -234,7 +234,7 @@ public sealed class ActionExecutor
             .FirstOrDefault(candidate => candidate.Id == completion.ContractId);
         if (contract is null)
         {
-            return ActionOutcome.Fail("Este contrato não é desta semana.");
+            return ActionOutcome.Fail(Localize("Este contrato não é desta semana."));
         }
 
         _wallet.EarnHunterMarks(contract.Marks);

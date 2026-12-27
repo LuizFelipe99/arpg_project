@@ -18,7 +18,7 @@ public partial class ExpeditionChannel : Node
     public Expedition? Current { get; private set; }
     public int? JoinedId { get; private set; }
     public int? ActiveId => _room.IsGuest ? JoinedId : Current?.Id;
-    public string LeaderName => _room.MemberNames.GetValueOrDefault(LeaderId, "O grupo");
+    public string LeaderName => _room.MemberNames.GetValueOrDefault(LeaderId, Localize("O grupo"));
     public bool CanJoin => _room.IsGuest && Current is not null && JoinedId != Current.Id;
 
     private int SenderId => Multiplayer.GetRemoteSenderId();
@@ -161,7 +161,7 @@ public partial class ExpeditionChannel : Node
             return;
         }
 
-        _room.Notify("O grupo não está em um mapa agora.");
+        _room.Notify(Localize("O grupo não está em um mapa agora."));
     }
 
     private void SendCurrent(int memberId)

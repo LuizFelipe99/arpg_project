@@ -22,9 +22,9 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
     private readonly VBoxContainer _lobby = CreateColumn();
     private readonly VBoxContainer _tradeArea = CreateColumn();
     private readonly HFlowContainer _memberRow = new();
-    private readonly LineEdit _addressField = new() { PlaceholderText = "Endereço do amigo (ex.: 26.10.20.30)" };
+    private readonly LineEdit _addressField = new() { PlaceholderText = Localize("Endereço do amigo (ex.: 26.10.20.30)") };
     private readonly Label _addressLabel = CreateText(string.Empty);
-    private readonly Label _statusLabel = CreateText("Abra uma sala ou entre na de um amigo para trocar itens.");
+    private readonly Label _statusLabel = CreateText(Localize("Abra uma sala ou entre na de um amigo para trocar itens."));
     private readonly Label _ownLabel = CreateText(string.Empty);
     private readonly Label _partnerLabel = CreateText(string.Empty);
 
@@ -36,7 +36,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
     public event Action? ReservationsChanged;
 
     public bool IsReceiving => Visible && _room.Trading.Session is not null;
-    public string InventoryHint => "Clique: oferecer ou retirar da troca";
+    public string InventoryHint => Localize("Clique: oferecer ou retirar da troca");
 
     public void Initialize(GameRoom room, GameCatalog catalog, ItemTooltip tooltip)
     {
@@ -91,7 +91,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
     private static string DescribeAddresses()
     {
         var addresses = IP.GetLocalAddresses().Where(IsReachableAddress);
-        return $"Seus endereços: {string.Join("  •  ", addresses)}";
+        return Localize($"Seus endereços: {string.Join("  •  ", addresses)}");
     }
 
     private static bool IsReachableAddress(string address)
@@ -104,13 +104,13 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
     private void BuildContent(ItemTooltip tooltip)
     {
         var header = new PanelHeader();
-        header.Initialize("Sala de amigos", () => Visible = false);
-        _confirmButton = CreateButton("Confirmar troca", _room.Trading.Confirm);
+        header.Initialize(Localize("Sala de amigos"), () => Visible = false);
+        _confirmButton = CreateButton(Localize("Confirmar troca"), _room.Trading.Confirm);
         _groupButton = CreateButton(string.Empty, _room.Expedition.RequestJoin);
 
-        _entrance.AddChild(CreateButton("Abrir minha sala", _room.Host));
+        _entrance.AddChild(CreateButton(Localize("Abrir minha sala"), _room.Host));
         _entrance.AddChild(_addressField);
-        _entrance.AddChild(CreateButton("Entrar na sala do amigo", Join));
+        _entrance.AddChild(CreateButton(Localize("Entrar na sala do amigo"), Join));
 
         var offers = new HBoxContainer();
         offers.AddThemeConstantOverride("separation", 18);
@@ -119,13 +119,13 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         _ownButtons.ForEach(slotButton => slotButton.PrimaryClicked += _room.Trading.ToggleOffer);
         _tradeArea.AddChild(offers);
         _tradeArea.AddChild(_confirmButton);
-        _tradeArea.AddChild(CreateButton("Cancelar troca", _room.Trading.Stop));
+        _tradeArea.AddChild(CreateButton(Localize("Cancelar troca"), _room.Trading.Stop));
 
         _lobby.AddChild(_addressLabel);
         _lobby.AddChild(_groupButton);
         _lobby.AddChild(_memberRow);
         _lobby.AddChild(_tradeArea);
-        _lobby.AddChild(CreateButton("Sair da sala", _room.Leave));
+        _lobby.AddChild(CreateButton(Localize("Sair da sala"), _room.Leave));
 
         _statusLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
         _addressLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
@@ -191,19 +191,19 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
 
         if (expedition.Rift is { } bossTicket && RiftZones.IsBossArena(expedition.ZoneId))
         {
-            _groupButton.Text = $"Ir até o grupo: {RiftTexts.DescribeBossFight(bossTicket)}";
+            _groupButton.Text = Localize($"Ir até o grupo: {RiftTexts.DescribeBossFight(bossTicket)}");
             return;
         }
 
         if (expedition.Rift is { } rift)
         {
-            _groupButton.Text = $"Ir até o grupo: Fenda nível {rift.Level}";
+            _groupButton.Text = Localize($"Ir até o grupo: Fenda nível {rift.Level}");
             return;
         }
 
-        var zoneName = _catalog.FindZone(expedition.ZoneId)?.Name ?? "mapa";
+        var zoneName = _catalog.FindZone(expedition.ZoneId)?.Name ?? Localize("mapa");
         var difficultyName = _catalog.GetDifficultyOrDefault(expedition.DifficultyId).Name;
-        _groupButton.Text = $"Ir até o grupo: {zoneName} ({difficultyName})";
+        _groupButton.Text = Localize($"Ir até o grupo: {zoneName} ({difficultyName})");
     }
 
     private void RefreshMembers()
@@ -216,7 +216,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
 
         foreach (var (memberId, memberName) in _room.MemberNames)
         {
-            var memberButton = CreateButton($"Trocar com {memberName}", () => _room.Trading.Start(memberId));
+            var memberButton = CreateButton(Localize($"Trocar com {memberName}"), () => _room.Trading.Start(memberId));
             memberButton.Disabled = _room.Trading.Session?.PartnerId == memberId;
             _memberRow.AddChild(memberButton);
         }
@@ -232,8 +232,8 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
 
         DisplayOffer(_ownButtons, session.OwnOffer);
         DisplayOffer(_partnerButtons, session.PartnerOffer);
-        DisplayConfirmation(_ownLabel, "Você dá", session.IsOwnConfirmed);
-        DisplayConfirmation(_partnerLabel, "Você recebe", session.IsPartnerConfirmed);
+        DisplayConfirmation(_ownLabel, Localize("Você dá"), session.IsOwnConfirmed);
+        DisplayConfirmation(_partnerLabel, Localize("Você recebe"), session.IsPartnerConfirmed);
         _confirmButton.Disabled = !session.CanConfirm;
     }
 
@@ -247,7 +247,7 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
 
     private static void DisplayConfirmation(Label label, string title, bool isConfirmed)
     {
-        label.Text = isConfirmed ? $"{title} (confirmado)" : title;
+        label.Text = isConfirmed ? Localize($"{title} (confirmado)") : title;
         label.Modulate = isConfirmed ? ConfirmedColor : Colors.White;
     }
 }

@@ -5,7 +5,7 @@ namespace ArpgBase.Interface.Workbench;
 public partial class CraftActionBar : PanelContainer
 {
     private const float BarHeight = 76f;
-    private const string WorkingText = "Trabalhando...";
+    private static string WorkingText => Localize("Trabalhando...");
     private static readonly Vector2 ButtonSize = new(176f, 36f);
 
     private readonly Label _messageLabel = WorkbenchStyle.CreateWrappedLabel(13, WorkbenchStyle.TextColor);
@@ -46,7 +46,7 @@ public partial class CraftActionBar : PanelContainer
             return;
         }
 
-        _costLabel.Text = cost == 0L ? "Não gasta ouro" : $"Custa {cost:N0} de ouro";
+        _costLabel.Text = cost == 0L ? Localize("Não gasta ouro") : Localize($"Custa {cost:N0} de ouro");
         _costLabel.AddThemeColorOverride("font_color", cost <= availableGold ? WorkbenchStyle.GoldColor : WorkbenchStyle.LossColor);
     }
 }

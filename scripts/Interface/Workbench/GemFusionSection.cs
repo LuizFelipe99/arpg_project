@@ -9,9 +9,9 @@ public partial class GemFusionSection : WorkbenchSection
     private const int RequiredCount = ActionExecutor.GemUpgradeRequiredCount;
     private const float RecipeWidth = 168f;
     private const float RecipeIconSize = 64f;
-    private const string ChooseGemText = "Escolha uma gema na tabela.";
-    private const string OnlyGemsText = "Aqui entram só gemas. Para colocar uma no item, use Encaixes.";
-    private const string IntroductionText = "3 gemas iguais viram 1 da qualidade seguinte.\n\nA Perfeita não cai de monstros: só sai daqui.";
+    private static string ChooseGemText => Localize("Escolha uma gema na tabela.");
+    private static string OnlyGemsText => Localize("Aqui entram só gemas. Para colocar uma no item, use Encaixes.");
+    private static string IntroductionText => Localize("3 gemas iguais viram 1 da qualidade seguinte.\n\nA Perfeita não cai de monstros: só sai daqui.");
 
     private static readonly Vector2 GemSize = new(50f, 38f);
 
@@ -35,10 +35,10 @@ public partial class GemFusionSection : WorkbenchSection
     {
         _sourceGroup = WorkbenchStyle.Arrange<VBoxContainer>(2, _sourceIcon, _sourceLabel, _ownedLabel);
         _resultGroup = WorkbenchStyle.Arrange<VBoxContainer>(
-            2, CreateCenteredLabel(13, WorkbenchStyle.GoldColor, "viram"), _resultIcon, _resultLabel, _powerLabel);
+            2, CreateCenteredLabel(13, WorkbenchStyle.GoldColor, Localize("viram")), _resultIcon, _resultLabel, _powerLabel);
     }
 
-    public override string InventoryHint => "Clique em uma gema para melhorar";
+    public override string InventoryHint => Localize("Clique em uma gema para melhorar");
 
     public void Initialize(WorkbenchServices services)
     {
@@ -89,8 +89,8 @@ public partial class GemFusionSection : WorkbenchSection
 
         RefreshRecipe();
         var blocker = FindBlocker();
-        _actionBar.DisplayMessage(_resultMessage ?? blocker ?? CraftMessage.Explain($"Gasta {RequiredCount} {_gem!.Name}."));
-        _actionBar.DisplayAction("Melhorar", blocker is null, IsWorking);
+        _actionBar.DisplayMessage(_resultMessage ?? blocker ?? CraftMessage.Explain(Localize($"Gasta {RequiredCount} {_gem!.Name}.")));
+        _actionBar.DisplayAction(Localize("Melhorar"), blocker is null, IsWorking);
         _actionBar.DisplayCost(_gem is null ? null : Services.Catalog.GemRules.UpgradeGoldCost, Services.Wallet.Gold);
     }
 
@@ -164,7 +164,7 @@ public partial class GemFusionSection : WorkbenchSection
 
         _sourceIcon.Texture = GD.Load<Texture2D>(gem.IconPath);
         _sourceLabel.Text = upgradedGem is null ? gem.Name : $"{RequiredCount}× {gem.Name}";
-        _ownedLabel.Text = $"você tem {Services.Character.Gems.Count(gem.Id)}";
+        _ownedLabel.Text = Localize($"você tem {Services.Character.Gems.Count(gem.Id)}");
         if (upgradedGem is null)
         {
             return;
@@ -172,7 +172,7 @@ public partial class GemFusionSection : WorkbenchSection
 
         _resultIcon.Texture = GD.Load<Texture2D>(upgradedGem.IconPath);
         _resultLabel.Text = $"1× {upgradedGem.Name}";
-        _powerLabel.Text = $"força de {gem.Quality.Power * 100f:0}% para {upgradedGem.Quality.Power * 100f:0}%";
+        _powerLabel.Text = Localize($"força de {gem.Quality.Power * 100f:0}% para {upgradedGem.Quality.Power * 100f:0}%");
     }
 
     private CraftMessage? FindBlocker()
@@ -184,17 +184,17 @@ public partial class GemFusionSection : WorkbenchSection
 
         if (_socketer.FindUpgrade(gem) is null)
         {
-            return CraftMessage.Hint("Esta já é a qualidade máxima.");
+            return CraftMessage.Hint(Localize("Esta já é a qualidade máxima."));
         }
 
         var ownedCount = Services.Character.Gems.Count(gem.Id);
         if (ownedCount < RequiredCount)
         {
-            return CraftMessage.Failure($"Precisa de {RequiredCount} {gem.Name}. Você tem {ownedCount}.");
+            return CraftMessage.Failure(Localize($"Precisa de {RequiredCount} {gem.Name}. Você tem {ownedCount}."));
         }
 
         var goldCost = Services.Catalog.GemRules.UpgradeGoldCost;
-        return Services.Wallet.Gold < goldCost ? CraftMessage.Failure($"Falta ouro: custa {goldCost:N0}.") : null;
+        return Services.Wallet.Gold < goldCost ? CraftMessage.Failure(Localize($"Falta ouro: custa {goldCost:N0}.")) : null;
     }
 
     private async void Fuse()
@@ -211,7 +211,7 @@ public partial class GemFusionSection : WorkbenchSection
         }
 
         _resultMessage = outcome.IsCompleted
-            ? CraftMessage.Success($"Você ganhou 1 {upgradedGem.Name}.")
+            ? CraftMessage.Success(Localize($"Você ganhou 1 {upgradedGem.Name}."))
             : CraftMessage.Failure(outcome.FailureReason);
         RequestRefresh();
     }

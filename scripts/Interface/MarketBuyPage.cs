@@ -11,17 +11,17 @@ public partial class MarketBuyPage : VBoxContainer
     private const float RowHeight = 50f;
 
     private static readonly EquipmentSlot[] Slots = Enum.GetValues<EquipmentSlot>();
-    private static readonly (MarketOrder Order, string Name)[] Orders =
+    private static (MarketOrder Order, string Name)[] Orders =>
     [
-        (MarketOrder.Newest, "Mais novos"),
-        (MarketOrder.Cheapest, "Menor preço"),
-        (MarketOrder.MostExpensive, "Maior preço"),
-        (MarketOrder.HighestLevel, "Maior nível")
+        (MarketOrder.Newest, Localize("Mais novos")),
+        (MarketOrder.Cheapest, Localize("Menor preço")),
+        (MarketOrder.MostExpensive, Localize("Maior preço")),
+        (MarketOrder.HighestLevel, Localize("Maior nível"))
     ];
 
     private readonly LineEdit _searchEdit = new()
     {
-        PlaceholderText = "Buscar: nome, tipo, classe ou atributo",
+        PlaceholderText = Localize("Buscar: nome, tipo, classe ou atributo"),
         ClearButtonEnabled = true,
         MaxLength = MarketRules.MaximumSearchLength
     };
@@ -71,8 +71,8 @@ public partial class MarketBuyPage : VBoxContainer
     {
         var rarities = _services.Catalog.Rarities.Select(rarity => rarity.Name);
         _slotOption = MarketControls.CreateOption(
-            Slots.Select(SlotNames.DescribeSingular).Prepend("Todos os tipos"), SearchFromStart);
-        _rarityOption = MarketControls.CreateOption(rarities.Prepend("Todas as raridades"), SearchFromStart);
+            Slots.Select(SlotNames.DescribeSingular).Prepend(Localize("Todos os tipos")), SearchFromStart);
+        _rarityOption = MarketControls.CreateOption(rarities.Prepend(Localize("Todas as raridades")), SearchFromStart);
         _orderOption = MarketControls.CreateOption(Orders.Select(order => order.Name), SearchFromStart);
         return MarketControls.CreateRow(_slotOption, _rarityOption, _orderOption);
     }
@@ -95,9 +95,9 @@ public partial class MarketBuyPage : VBoxContainer
 
     private HBoxContainer CreatePageRow()
     {
-        _previousButton = MarketControls.CreateButton("Anterior", () => Open(_pageIndex - 1));
-        _nextButton = MarketControls.CreateButton("Próxima", () => Open(_pageIndex + 1));
-        var refreshButton = MarketControls.CreateButton("Atualizar", () => Open(_pageIndex));
+        _previousButton = MarketControls.CreateButton(Localize("Anterior"), () => Open(_pageIndex - 1));
+        _nextButton = MarketControls.CreateButton(Localize("Próxima"), () => Open(_pageIndex + 1));
+        var refreshButton = MarketControls.CreateButton(Localize("Atualizar"), () => Open(_pageIndex));
         return MarketControls.CreateRow(_previousButton, _pageLabel, refreshButton, _nextButton);
     }
 
@@ -135,7 +135,7 @@ public partial class MarketBuyPage : VBoxContainer
     {
         _previousButton.Disabled = true;
         _nextButton.Disabled = true;
-        _pageLabel.Text = "Buscando...";
+        _pageLabel.Text = Localize("Buscando...");
     }
 
     private MarketSearch DescribeSearch()
@@ -171,15 +171,15 @@ public partial class MarketBuyPage : VBoxContainer
 
         _previousButton.Disabled = _pageIndex == 0;
         _nextButton.Disabled = !_page.HasNextPage;
-        _pageLabel.Text = _page.Offers.Count == 0 ? "Nenhum anúncio encontrado" : $"Página {_pageIndex + 1}";
+        _pageLabel.Text = _page.Offers.Count == 0 ? Localize("Nenhum anúncio encontrado") : Localize($"Página {_pageIndex + 1}");
     }
 
     private void DisplayOffer(MarketRow row, MarketOffer offer)
     {
-        var detail = $"de {offer.SellerName}  •  {MarketTexts.DescribeTimeLeft(offer.ExpiresAt)}";
+        var detail = Localize($"de {offer.SellerName}  •  {MarketTexts.DescribeTimeLeft(offer.ExpiresAt)}");
         row.Display(offer.Item, detail, offer.Price, _services.Catalog);
         row.OfferAction(
-            _confirmingId == offer.Id ? "Confirmar" : "Comprar",
+            _confirmingId == offer.Id ? Localize("Confirmar") : Localize("Comprar"),
             () => Buy(offer),
             FindBlockReason(offer));
     }
@@ -188,22 +188,22 @@ public partial class MarketBuyPage : VBoxContainer
     {
         if (offer.IsOwn)
         {
-            return "Este anúncio é seu.";
+            return Localize("Este anúncio é seu.");
         }
 
         if (_isBuying)
         {
-            return "Espere a compra terminar.";
+            return Localize("Espere a compra terminar.");
         }
 
-        return offer.Price > _services.Wallet.Gold ? "Você não tem ouro suficiente." : null;
+        return offer.Price > _services.Wallet.Gold ? Localize("Você não tem ouro suficiente.") : null;
     }
 
     private void Buy(MarketOffer offer)
     {
         if (_services.Actions.IsBusy)
         {
-            StatusChanged?.Invoke("Espere o servidor responder.", true);
+            StatusChanged?.Invoke(Localize("Espere o servidor responder."), true);
             return;
         }
 
@@ -211,7 +211,7 @@ public partial class MarketBuyPage : VBoxContainer
         if (_confirmingId != offer.Id)
         {
             _confirmingId = offer.Id;
-            StatusChanged?.Invoke($"Comprar {itemName} por {offer.Price:N0} de ouro? Clique em Confirmar.", false);
+            StatusChanged?.Invoke(Localize($"Comprar {itemName} por {offer.Price:N0} de ouro? Clique em Confirmar."), false);
             Refresh();
             return;
         }
@@ -231,7 +231,7 @@ public partial class MarketBuyPage : VBoxContainer
 
         _isBuying = false;
         StatusChanged?.Invoke(
-            outcome.IsCompleted ? $"{itemName} foi para a sua mochila." : outcome.FailureReason, !outcome.IsCompleted);
+            outcome.IsCompleted ? Localize($"{itemName} foi para a sua mochila.") : outcome.FailureReason, !outcome.IsCompleted);
         Open(_pageIndex);
     }
 }

@@ -52,17 +52,17 @@ public partial class HunterPanel : PanelContainer
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 8);
         var header = new PanelHeader();
-        header.Initialize("Caçadora", Hide);
+        header.Initialize(Localize("Caçadora"), Hide);
         content.AddChild(header);
         _marksLabel.Modulate = MarksColor;
         _marksLabel.AddThemeFontSizeOverride("font_size", 18);
         content.AddChild(_marksLabel);
-        content.AddChild(CreateSectionTitle("Contratos da semana"));
+        content.AddChild(CreateSectionTitle(Localize("Contratos da semana")));
         _resetLabel.Modulate = HintColor;
         content.AddChild(_resetLabel);
         _contractList.AddThemeConstantOverride("separation", 4);
         content.AddChild(_contractList);
-        content.AddChild(CreateSectionTitle("Trocar Marcas do Caçador"));
+        content.AddChild(CreateSectionTitle(Localize("Trocar Marcas do Caçador")));
         _offerList.AddThemeConstantOverride("separation", 4);
         content.AddChild(_offerList);
         _statusLabel.Modulate = HintColor;
@@ -100,7 +100,7 @@ public partial class HunterPanel : PanelContainer
 
             var buyButton = new Button
             {
-                Text = $"{offer.Price} Marcas",
+                Text = Localize($"{offer.Price} Marcas"),
                 FocusMode = FocusModeEnum.None,
                 CustomMinimumSize = new Vector2(110f, 30f)
             };
@@ -146,12 +146,12 @@ public partial class HunterPanel : PanelContainer
 
         if (outcome.Item is not { } item)
         {
-            ShowStatus($"Troca feita: {_shop.DescribeOffer(offer)}", DoneColor);
+            ShowStatus(Localize($"Troca feita: {_shop.DescribeOffer(offer)}"), DoneColor);
             return;
         }
 
         var itemName = _catalog.GetItem(item.DefinitionId).Name;
-        ShowStatus($"Troca feita: {itemName} ({_catalog.GetRarity(item.RarityId).Name}) foi para a mochila", DoneColor);
+        ShowStatus(Localize($"Troca feita: {itemName} ({_catalog.GetRarity(item.RarityId).Name}) foi para a mochila"), DoneColor);
     }
 
     private void RefreshWhenVisible()
@@ -161,9 +161,9 @@ public partial class HunterPanel : PanelContainer
             return;
         }
 
-        _marksLabel.Text = $"Marcas do Caçador: {_wallet.HunterMarks:N0}";
+        _marksLabel.Text = Localize($"Marcas do Caçador: {_wallet.HunterMarks:N0}");
         var timeLeft = ContractWeek.FindTimeUntilNextWeek(DateTime.UtcNow);
-        _resetLabel.Text = $"Novos contratos em {timeLeft.Days}d {timeLeft.Hours}h. O progresso é de cada personagem.";
+        _resetLabel.Text = Localize($"Novos contratos em {timeLeft.Days}d {timeLeft.Hours}h. O progresso é de cada personagem.");
         RefreshContracts();
         foreach (var (offer, button) in _offerButtons)
         {
@@ -187,8 +187,8 @@ public partial class HunterPanel : PanelContainer
             var line = CreateText(HorizontalAlignment.Left);
             line.Modulate = isComplete ? DoneColor : Colors.White;
             line.Text = isComplete
-                ? $"✓ {contract.Description}  (+{contract.Marks} Marcas recebidas)"
-                : $"• {contract.Description}  {progress.GetProgress(contract)}/{contract.RequiredProgress}  (+{contract.Marks} Marcas)";
+                ? Localize($"✓ {contract.Description}  (+{contract.Marks} Marcas recebidas)")
+                : Localize($"• {contract.Description}  {progress.GetProgress(contract)}/{contract.RequiredProgress}  (+{contract.Marks} Marcas)");
             _contractList.AddChild(line);
         }
     }

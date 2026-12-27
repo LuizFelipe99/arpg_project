@@ -107,7 +107,9 @@ public sealed class OnlineSaveStore : ISaveStore, ICharacterRepository
     public ActionOutcome ReadOutcome(ActionReply reply)
     {
         var outcome = reply.Outcome is { } content ? Deserialize<ActionOutcome>(content) : null;
-        return outcome ?? ActionOutcome.Fail("O servidor não explicou o resultado.");
+        return outcome is null
+            ? ActionOutcome.Fail(Localize("O servidor não explicou o resultado."))
+            : outcome with { FailureReason = LocalizeMessage(outcome.FailureReason) };
     }
 
     public AccountChange? ReadChange(ActionReply reply)

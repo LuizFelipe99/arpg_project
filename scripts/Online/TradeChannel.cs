@@ -44,7 +44,7 @@ public partial class TradeChannel : Node
         Stop();
         Session = new TradeSession(partnerId);
         RpcId(partnerId, MethodName.ReceiveRequest);
-        _room.Notify($"Esperando {_room.MemberNames[partnerId]} aceitar a troca.");
+        _room.Notify(Localize($"Esperando {_room.MemberNames[partnerId]} aceitar a troca."));
     }
 
     public void Stop()
@@ -56,7 +56,7 @@ public partial class TradeChannel : Node
 
         Session = null;
         RpcId(session.PartnerId, MethodName.ReceiveEnd);
-        _room.Notify("Você encerrou a troca.");
+        _room.Notify(Localize("Você encerrou a troca."));
     }
 
     public void ToggleOffer(ItemInstance item)
@@ -78,13 +78,13 @@ public partial class TradeChannel : Node
 
         if (!_character.CanExchange(session.OwnOffer, session.PartnerOffer.Count))
         {
-            _room.Notify("Sua mochila não tem espaço para esta troca.");
+            _room.Notify(Localize("Sua mochila não tem espaço para esta troca."));
             return;
         }
 
         session.Confirm();
         RpcId(session.PartnerId, MethodName.ReceiveConfirmation, session.DescribeOwnAgreement());
-        _room.Notify("Confirmado. Esperando o outro jogador.");
+        _room.Notify(Localize("Confirmado. Esperando o outro jogador."));
         SettleWhenAgreed(session);
     }
 
@@ -98,7 +98,7 @@ public partial class TradeChannel : Node
 
         if (FindSenderSession() is not { } session)
         {
-            _room.Notify($"{memberName} quer trocar itens. Abra a sala (P) e clique no nome dele.");
+            _room.Notify(Localize($"{memberName} quer trocar itens. Abra a sala (P) e clique no nome dele."));
             return;
         }
 
@@ -126,7 +126,7 @@ public partial class TradeChannel : Node
         }
 
         Abandon();
-        _room.Notify("O outro jogador encerrou a troca.");
+        _room.Notify(Localize("O outro jogador encerrou a troca."));
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
@@ -138,7 +138,7 @@ public partial class TradeChannel : Node
         }
 
         session.ReplacePartnerOffer(_offerSerializer.Deserialize(serializedOffer));
-        _room.Notify("Confira os itens antes de confirmar.");
+        _room.Notify(Localize("Confira os itens antes de confirmar."));
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
@@ -150,7 +150,7 @@ public partial class TradeChannel : Node
         }
 
         session.ConfirmPartner(agreement);
-        _room.Notify("O outro jogador confirmou.");
+        _room.Notify(Localize("O outro jogador confirmou."));
         SettleWhenAgreed(session);
     }
 
@@ -250,7 +250,7 @@ public partial class TradeChannel : Node
             RpcId(session.PartnerId, MethodName.ReceiveOffer, _offerSerializer.Serialize(session.OwnOffer));
         }
 
-        _room.Notify("Clique nos itens da mochila para oferecer ou retirar.");
+        _room.Notify(Localize("Clique nos itens da mochila para oferecer ou retirar."));
     }
 
     private void SettleWhenAgreed(TradeSession session)
@@ -294,7 +294,7 @@ public partial class TradeChannel : Node
     private void Finish(TradeSession session, bool isSettled)
     {
         session.Clear();
-        _room.Notify(isSettled ? "Troca concluída!" : "A troca não foi feita. Confira os itens e o espaço na mochila.");
+        _room.Notify(isSettled ? Localize("Troca concluída!") : Localize("A troca não foi feita. Confira os itens e o espaço na mochila."));
     }
 
     private void WithdrawMissingItems()

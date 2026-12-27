@@ -34,7 +34,7 @@ public sealed class BlizzardAction : IBossAction
 
     private static void Start(Boss boss)
     {
-        boss.Announce("Nevasca! Acompanhe o abrigo azul!");
+        boss.Announce(Localize("Nevasca! Acompanhe o abrigo azul!"));
         var route = boss.Layout.CrystalCells
             .OrderBy(_ => boss.Random.Next())
             .Select(ZoneLayout.ToPosition)

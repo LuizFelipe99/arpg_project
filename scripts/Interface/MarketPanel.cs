@@ -7,9 +7,9 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
 {
     private const int BuyTabIndex = 0;
     private const int SellTabIndex = 1;
-    private const string OfflineText =
-        "O mercado funciona no modo online.\nEntre com uma conta na tela de login para comprar e vender com outros jogadores.";
-    private const string DefaultStatus = "Clique em um item da mochila para anunciar.";
+    private static string OfflineText =>
+        Localize("O mercado funciona no modo online.\nEntre com uma conta na tela de login para comprar e vender com outros jogadores.");
+    private static string DefaultStatus => Localize("Clique em um item da mochila para anunciar.");
 
     private static readonly Color StatusColor = new(0.7f, 0.68f, 0.78f);
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
@@ -24,14 +24,14 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
     public event Action? ReservationsChanged;
 
     public bool IsReceiving => Visible && _isOnline;
-    public string InventoryHint => "Clique: anunciar no mercado";
+    public string InventoryHint => Localize("Clique: anunciar no mercado");
     public bool RefusesLockedItems => true;
 
     public void Initialize(MarketServices? services, ItemTooltip tooltip)
     {
         CustomMinimumSize = new Vector2(620f, 0f);
         var header = new PanelHeader();
-        header.Initialize("Mercado dos jogadores", Hide);
+        header.Initialize(Localize("Mercado dos jogadores"), Hide);
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 8);
         content.AddChild(header);
@@ -47,7 +47,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
         }
 
         _isOnline = true;
-        _pageTabs.Initialize(["Comprar", "Vender"], BuyTabIndex);
+        _pageTabs.Initialize([Localize("Comprar"), Localize("Vender")], BuyTabIndex);
         _pageTabs.TabSelected += ShowPage;
         _buyPage.Initialize(services, tooltip);
         _buyPage.StatusChanged += ShowStatus;

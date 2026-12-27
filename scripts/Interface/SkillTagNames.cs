@@ -6,29 +6,29 @@ public static class SkillTagNames
 {
     private static readonly Dictionary<SkillTag, string> NamesByTag = new()
     {
-        [SkillTag.Attack] = "Ataque",
-        [SkillTag.Spell] = "Feitiço",
-        [SkillTag.Physical] = "Físico",
-        [SkillTag.Fire] = "Fogo",
-        [SkillTag.Ice] = "Gelo",
-        [SkillTag.Lightning] = "Raio",
-        [SkillTag.Poison] = "Veneno",
-        [SkillTag.Death] = "Morte",
-        [SkillTag.Arcane] = "Arcano",
-        [SkillTag.Projectile] = "Projétil",
-        [SkillTag.Arrow] = "Flecha",
-        [SkillTag.Area] = "Área",
-        [SkillTag.Melee] = "Corpo a corpo",
-        [SkillTag.Chain] = "Salto",
-        [SkillTag.Duration] = "Duração",
-        [SkillTag.Movement] = "Movimento",
-        [SkillTag.Buff] = "Bônus",
-        [SkillTag.Minion] = "Lacaio",
-        [SkillTag.Armor] = "Armadura"
+        [SkillTag.Attack] = Localizable("Ataque"),
+        [SkillTag.Spell] = Localizable("Feitiço"),
+        [SkillTag.Physical] = Localizable("Físico"),
+        [SkillTag.Fire] = Localizable("Fogo"),
+        [SkillTag.Ice] = Localizable("Gelo"),
+        [SkillTag.Lightning] = Localizable("Raio"),
+        [SkillTag.Poison] = Localizable("Veneno"),
+        [SkillTag.Death] = Localizable("Morte"),
+        [SkillTag.Arcane] = Localizable("Arcano"),
+        [SkillTag.Projectile] = Localizable("Projétil"),
+        [SkillTag.Arrow] = Localizable("Flecha"),
+        [SkillTag.Area] = Localizable("Área"),
+        [SkillTag.Melee] = Localizable("Corpo a corpo"),
+        [SkillTag.Chain] = Localizable("Salto"),
+        [SkillTag.Duration] = Localizable("Duração"),
+        [SkillTag.Movement] = Localizable("Movimento"),
+        [SkillTag.Buff] = Localizable("Bônus"),
+        [SkillTag.Minion] = Localizable("Lacaio"),
+        [SkillTag.Armor] = Localizable("Armadura")
     };
 
     public static string Describe(SkillDefinition skill)
     {
-        return string.Join(" · ", (skill.Tags ?? []).Select(tag => NamesByTag[tag]));
+        return string.Join(" · ", (skill.Tags ?? []).Select(tag => Localize(NamesByTag[tag])));
     }
 }

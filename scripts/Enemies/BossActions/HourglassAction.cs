@@ -16,7 +16,7 @@ public sealed class HourglassAction(int stepCount, float warningSeconds, float a
             _hasStarted = true;
             boss.Hazards.Add(new HourglassHazard(
                 boss.Layout.Bounds.GetCenter(), stepCount, warningSeconds, activeSeconds, boss.Traits.SandDamage));
-            boss.Announce("Ampulheta! A areia troca de lado: fique nos quadrantes limpos.");
+            boss.Announce(Localize("Ampulheta! A areia troca de lado: fique nos quadrantes limpos."));
         }
 
         _elapsedSeconds += elapsedSeconds;

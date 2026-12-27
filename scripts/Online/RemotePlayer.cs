@@ -114,7 +114,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
 
     private string DescribeMember(PlayerLook look)
     {
-        var level = $"Nv. {look.Level} • {look.Class.Name}";
+        var level = Localize($"Nv. {look.Level} • {look.Class.Name}");
         return look.Title.IsEmpty ? $"{_memberName}\n{level}" : $"{_memberName}\n{look.Title.Name}\n{level}";
     }
 }

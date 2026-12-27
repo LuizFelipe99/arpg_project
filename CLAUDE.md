@@ -55,7 +55,7 @@ Ajustes pequenos pedidos na conversa não precisam de issue.
 ## Código
 
 - Sem comentários no código.
-- Nomes descritivos em inglês. Textos do jogo em português.
+- Nomes descritivos em inglês. Textos do jogo em português, sempre com `Localize(...)`, e com a tradução em `data/translations_en.json`. Veja "Idiomas" no `README.md` e confira com `python tools/localization/check_translations.py`.
 - Early return, métodos curtos e uma responsabilidade por classe.
 - Indentação de 4 espaços em C# e 2 em JSON.
 - Números de balanceamento, itens, magias, inimigos e zonas ficam nas tabelas de `data/` sempre que possível.

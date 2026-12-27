@@ -44,7 +44,7 @@ public sealed class EclipseAction(int waveCount) : IBossAction
         _waitSeconds = _remainingWaves == 0 ? warningSeconds + RecoverySeconds : warningSeconds;
         var traits = boss.Traits;
         boss.Hazards.Add(new EclipseHazard(_lights, traits.SafeZoneRadius, warningSeconds, traits.SweepDamage));
-        boss.Announce(isFirstWave ? "ECLIPSE! Corra para a luz!" : "As luzes mudaram de lugar!");
+        boss.Announce(isFirstWave ? Localize("ECLIPSE! Corra para a luz!") : Localize("As luzes mudaram de lugar!"));
     }
 
     private static List<Vector2> PickFirstLights(Boss boss)

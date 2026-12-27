@@ -12,10 +12,10 @@ public partial class ItemCraftSection : WorkbenchSection
     private const float ToolColumnWidth = 262f;
     private const float EssenceCardHeight = 54f;
     private const float EssenceIconSize = 34f;
-    private const string IrreversibleText = "Não dá para desfazer.";
-    private const string ChooseItemText = "Clique em um item da mochila para começar.";
-    private const string ChooseAffixText = "Clique no bônus do item em que quer usar.";
-    private const string SocketGemText = "Coloca a gema no encaixe vazio. A mercadora tira depois, por ouro.";
+    private static string IrreversibleText => Localize("Não dá para desfazer.");
+    private static string ChooseItemText => Localize("Clique em um item da mochila para começar.");
+    private static string ChooseAffixText => Localize("Clique no bônus do item em que quer usar.");
+    private static string SocketGemText => Localize("Coloca a gema no encaixe vazio. A mercadora tira depois, por ouro.");
 
     private readonly Dictionary<EssenceDefinition, WorkbenchCard> _essenceCards = [];
     private readonly ItemSummary _itemSummary = new();
@@ -224,10 +224,10 @@ public partial class ItemCraftSection : WorkbenchSection
     {
         if (_gem is not null)
         {
-            return "Engastar";
+            return Localize("Engastar");
         }
 
-        return _essence is { } essence ? $"Usar {essence.ShortName}" : "Usar";
+        return _essence is { } essence ? Localize($"Usar {essence.ShortName}") : Localize("Usar");
     }
 
     private async void Apply()
@@ -237,7 +237,7 @@ public partial class ItemCraftSection : WorkbenchSection
             return;
         }
 
-        var successText = _essence is { } essence ? $"{essence.Name} usada. Veja o resultado no quadro." : $"{_gem!.Name} no encaixe.";
+        var successText = _essence is { } essence ? Localize($"{essence.Name} usada. Veja o resultado no quadro.") : Localize($"{_gem!.Name} no encaixe.");
         var outcome = await RunAsync(new UseCurrency(originalItem.Id, currencyId, _chosenStat));
         if (!IsInstanceValid(this))
         {

@@ -10,63 +10,63 @@ public partial class CharacterStatSheet : VBoxContainer
     private const string NoBonus = "—";
     private const int FontSize = 14;
 
-    private static readonly string[] TabTitles = ["Base", "Ofensivo", "Defensivo"];
+    private static string[] TabTitles => [Localize("Base"), Localize("Ofensivo"), Localize("Defensivo")];
     private static readonly Color HeadingColor = new(0.93f, 0.72f, 0.28f);
     private static readonly Color BonusColor = new(0.5f, 0.85f, 0.55f);
     private static readonly Color MutedColor = new(0.55f, 0.53f, 0.61f);
 
-    private static readonly StatSection[] BaseSections =
+    private static StatSection[] BaseSections =>
     [
-        new("Resumo",
+        new(Localize("Resumo"),
         [
-            new("Vida máxima", stats => $"{stats.MaximumHealth:0}", StatType.MaximumHealth),
-            new("Mana máxima", stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
-            new("Dano", stats => $"{stats.Damage:0}", StatType.Damage),
-            new("Velocidade", stats => $"{stats.AttacksPerSecond:0.00}", StatType.ClassSpeed),
-            new("Armadura", stats => $"{stats.Armor:0}", StatType.Armor),
-            new("Movimento", stats => $"{stats.MoveSpeed:0}", StatType.MoveSpeed)
+            new(Localize("Vida máxima"), stats => $"{stats.MaximumHealth:0}", StatType.MaximumHealth),
+            new(Localize("Mana máxima"), stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
+            new(Localize("Dano"), stats => $"{stats.Damage:0}", StatType.Damage),
+            new(Localize("Velocidade"), stats => $"{stats.AttacksPerSecond:0.00}", StatType.ClassSpeed),
+            new(Localize("Armadura"), stats => $"{stats.Armor:0}", StatType.Armor),
+            new(Localize("Movimento"), stats => $"{stats.MoveSpeed:0}", StatType.MoveSpeed)
         ])
     ];
 
-    private static readonly StatSection[] OffensiveSections =
+    private static StatSection[] OffensiveSections =>
     [
-        new("Ataque",
+        new(Localize("Ataque"),
         [
-            new("Dano", stats => $"{stats.Damage:0}", StatType.Damage),
-            new("Velocidade", stats => $"{stats.AttacksPerSecond:0.00}", StatType.ClassSpeed),
-            new("Chance crítica", stats => $"{stats.CriticalChance * 100f:0.#}%", StatType.CriticalChance),
-            new("Dano crítico", stats => $"{stats.CriticalDamageMultiplier * 100f:0}%", StatType.CriticalDamage),
-            new("Dano de habilidade", stats => $"+{stats.SkillDamageBonus * 100f:0.#}%", StatType.SkillDamage),
-            new("Redução de recarga", DescribeCooldownReduction, StatType.CooldownReduction),
-            new("Projéteis", stats => $"{stats.ProjectileCount}", StatType.ProjectileCount)
+            new(Localize("Dano"), stats => $"{stats.Damage:0}", StatType.Damage),
+            new(Localize("Velocidade"), stats => $"{stats.AttacksPerSecond:0.00}", StatType.ClassSpeed),
+            new(Localize("Chance crítica"), stats => $"{stats.CriticalChance * 100f:0.#}%", StatType.CriticalChance),
+            new(Localize("Dano crítico"), stats => $"{stats.CriticalDamageMultiplier * 100f:0}%", StatType.CriticalDamage),
+            new(Localize("Dano de habilidade"), stats => $"+{stats.SkillDamageBonus * 100f:0.#}%", StatType.SkillDamage),
+            new(Localize("Redução de recarga"), DescribeCooldownReduction, StatType.CooldownReduction),
+            new(Localize("Projéteis"), stats => $"{stats.ProjectileCount}", StatType.ProjectileCount)
         ]),
-        new("Bônus elemental",
+        new(Localize("Bônus elemental"),
         [
-            CreateElementRow("Físico", Element.Physical),
-            CreateElementRow("Fogo", Element.Fire),
-            CreateElementRow("Gelo", Element.Ice),
-            CreateElementRow("Raio", Element.Lightning),
-            CreateElementRow("Morte", Element.Death),
-            CreateElementRow("Veneno", Element.Poison)
+            CreateElementRow(Localize("Físico"), Element.Physical),
+            CreateElementRow(Localize("Fogo"), Element.Fire),
+            CreateElementRow(Localize("Gelo"), Element.Ice),
+            CreateElementRow(Localize("Raio"), Element.Lightning),
+            CreateElementRow(Localize("Morte"), Element.Death),
+            CreateElementRow(Localize("Veneno"), Element.Poison)
         ])
     ];
 
-    private static readonly StatSection[] DefensiveSections =
+    private static StatSection[] DefensiveSections =>
     [
-        new("Sobrevivência",
+        new(Localize("Sobrevivência"),
         [
-            new("Vida máxima", stats => $"{stats.MaximumHealth:0}", StatType.MaximumHealth),
-            new("Vida por segundo", stats => $"{stats.HealthRegeneration:0.0}", StatType.HealthRegeneration),
-            new("Vida por abate", stats => $"{stats.LifeOnKill:0.#}", StatType.LifeOnKill),
-            new("Vida por acerto", stats => $"{stats.LifeOnHit:0.#}", StatType.LifeOnHit),
-            new("Armadura", stats => $"{stats.Armor:0} (-{stats.ArmorDamageReduction * 100f:0}%)", StatType.Armor),
-            new("Redução de dano", stats => $"{stats.DamageReduction * 100f:0}%", null),
-            new("Chance de bloqueio", stats => $"{stats.BlockChance * 100f:0.#}%", StatType.BlockChance)
+            new(Localize("Vida máxima"), stats => $"{stats.MaximumHealth:0}", StatType.MaximumHealth),
+            new(Localize("Vida por segundo"), stats => $"{stats.HealthRegeneration:0.0}", StatType.HealthRegeneration),
+            new(Localize("Vida por abate"), stats => $"{stats.LifeOnKill:0.#}", StatType.LifeOnKill),
+            new(Localize("Vida por acerto"), stats => $"{stats.LifeOnHit:0.#}", StatType.LifeOnHit),
+            new(Localize("Armadura"), stats => $"{stats.Armor:0} (-{stats.ArmorDamageReduction * 100f:0}%)", StatType.Armor),
+            new(Localize("Redução de dano"), stats => $"{stats.DamageReduction * 100f:0}%", null),
+            new(Localize("Chance de bloqueio"), stats => $"{stats.BlockChance * 100f:0.#}%", StatType.BlockChance)
         ]),
-        new("Mana",
+        new(Localize("Mana"),
         [
-            new("Mana máxima", stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
-            new("Mana por segundo", stats => $"{stats.ManaRegeneration:0.0}", StatType.ManaRegeneration)
+            new(Localize("Mana máxima"), stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
+            new(Localize("Mana por segundo"), stats => $"{stats.ManaRegeneration:0.0}", StatType.ManaRegeneration)
         ])
     ];
 
@@ -109,7 +109,7 @@ public partial class CharacterStatSheet : VBoxContainer
     private static string DescribeCooldownReduction(CharacterStats stats)
     {
         var reduction = $"{stats.CooldownReduction * 100f:0.#}%";
-        return stats.IsCooldownReductionCapped ? $"{reduction} (limite)" : reduction;
+        return stats.IsCooldownReductionCapped ? Localize($"{reduction} (limite)") : reduction;
     }
 
     private static StatRow CreateElementRow(string label, Element element)
@@ -134,7 +134,7 @@ public partial class CharacterStatSheet : VBoxContainer
         var grid = new GridContainer { Columns = 3, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         grid.AddThemeConstantOverride("h_separation", 24);
         grid.AddThemeConstantOverride("v_separation", 1);
-        AddRow(grid, new RowTexts("", "Total", "Bônus"), MutedColor);
+        AddRow(grid, new RowTexts("", Localize("Total"), Localize("Bônus")), MutedColor);
         foreach (var section in sections)
         {
             AddRow(grid, new RowTexts(section.Title, "", ""), HeadingColor);

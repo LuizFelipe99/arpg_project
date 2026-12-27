@@ -26,14 +26,14 @@ public sealed class SkillTreeAccess(
 
         var nextRule = rules.Skip(CountAllowedExtraTrees()).FirstOrDefault();
         return nextRule is null
-            ? "Bloqueada: você já escolheu suas árvores extras"
-            : $"Bloqueada: {nextRule.Requirement}";
+            ? Localize("Bloqueada: você já escolheu suas árvores extras")
+            : Localize($"Bloqueada: {nextRule.Requirement}");
     }
 
     public string? DescribeChoice(SkillTreeDefinition tree)
     {
         return !IsOwn(tree) && !IsStarted(tree) && CanEnter(tree)
-            ? "Liberada: investir aqui escolhe esta árvore"
+            ? Localize("Liberada: investir aqui escolhe esta árvore")
             : null;
     }
 

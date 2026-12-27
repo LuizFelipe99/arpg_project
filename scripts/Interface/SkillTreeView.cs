@@ -105,7 +105,7 @@ public partial class SkillTreeView : Control
     {
         if (_character.Level < node.RequiredLevel)
         {
-            return $"Nv {node.RequiredLevel}";
+            return Localize($"Nv {node.RequiredLevel}");
         }
 
         return _character.Skills.IsLearned(node.Id) && _character.Skills.Loadout.FindSlot(node.Id) is { } slotIndex
@@ -136,7 +136,7 @@ public partial class SkillTreeView : Control
         var augmentButton = new Button
         {
             Text = "+",
-            TooltipText = "Aprimorar esta magia",
+            TooltipText = Localize("Aprimorar esta magia"),
             FocusMode = FocusModeEnum.None,
             Position = GetPosition(node) + new Vector2(NodeSize + 3f, 0f),
             Size = Vector2.One * AugmentButtonSize

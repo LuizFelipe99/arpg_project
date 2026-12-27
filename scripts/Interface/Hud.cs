@@ -428,7 +428,7 @@ public partial class Hud : CanvasLayer
     private static string? FindRiftBlockReason(GameRoom room)
     {
         return room.IsGuest
-            ? $"Na sala, {room.Expedition.LeaderName} abre a Fenda. Aperte P e use Ir até o grupo."
+            ? Localize($"Na sala, {room.Expedition.LeaderName} abre a Fenda. Aperte P e use Ir até o grupo.")
             : null;
     }
 
@@ -561,46 +561,46 @@ public partial class Hud : CanvasLayer
         var hints = new List<string>();
         if (character.AvailableAttributePoints > 0)
         {
-            hints.Add($"{character.AvailableAttributePoints} atributo [C]");
+            hints.Add(Localize($"{character.AvailableAttributePoints} atributo [C]"));
         }
 
         if (character.Skills.CanInvestSkillPoint())
         {
-            hints.Add($"{character.Skills.AvailableSkillPoints} magia [K]");
+            hints.Add(Localize($"{character.Skills.AvailableSkillPoints} magia [K]"));
         }
 
         if (character.Skills.CanInvestAugmentPoint())
         {
-            hints.Add($"{character.Skills.AvailableAugmentPoints} aprimoramento [K]");
+            hints.Add(Localize($"{character.Skills.AvailableAugmentPoints} aprimoramento [K]"));
         }
 
         if (character.IsAtMaximumLevel && character.Paragon.HasInvestableNode())
         {
-            hints.Add($"{character.Paragon.AvailablePoints} paragon [C]");
+            hints.Add(Localize($"{character.Paragon.AvailablePoints} paragon [C]"));
         }
 
-        return hints.Count == 0 ? string.Empty : $"Pontos livres:  {string.Join("  •  ", hints)}";
+        return hints.Count == 0 ? string.Empty : Localize($"Pontos livres:  {string.Join("  •  ", hints)}");
     }
 
     private static string DescribeZone(ZoneDefinition zone, DifficultyDefinition difficulty)
     {
         if (RiftZones.IsBossArena(zone))
         {
-            return $"{zone.Name}\n{difficulty.Name}  •  Chefe da Fenda nível {difficulty.GetLevel(zone)}";
+            return Localize($"{zone.Name}\n{difficulty.Name}  •  Chefe da Fenda nível {difficulty.GetLevel(zone)}");
         }
 
         if (RiftZones.IsRift(zone))
         {
             return RiftZones.IsArena(zone)
-                ? $"{zone.Name}\n{difficulty.Name}  •  Guardião nível {difficulty.GetLevel(zone)}"
-                : $"{zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}";
+                ? Localize($"{zone.Name}\n{difficulty.Name}  •  Guardião nível {difficulty.GetLevel(zone)}")
+                : Localize($"{zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}");
         }
 
         return zone.Kind switch
         {
-            ZoneKind.Town => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Área segura",
-            ZoneKind.Boss => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Chefe nível {difficulty.GetLevel(zone)}",
-            _ => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}"
+            ZoneKind.Town => Localize($"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Área segura"),
+            ZoneKind.Boss => Localize($"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Chefe nível {difficulty.GetLevel(zone)}"),
+            _ => Localize($"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}")
         };
     }
 

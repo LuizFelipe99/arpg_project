@@ -36,7 +36,7 @@ public partial class FrameRateCounter : Label
         _secondsUntilRefresh = RefreshIntervalSeconds;
         var framesPerSecond = Engine.GetFramesPerSecond();
         var frameMilliseconds = framesPerSecond > 0d ? 1000d / framesPerSecond : 0d;
-        Text = $"{framesPerSecond:0} FPS  •  {frameMilliseconds:0.0} ms";
+        Text = Localize($"{framesPerSecond:0} FPS  •  {frameMilliseconds:0.0} ms");
         Modulate = ChooseColor(framesPerSecond);
     }
 

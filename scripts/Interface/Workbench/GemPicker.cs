@@ -7,7 +7,7 @@ public partial class GemPicker : VBoxContainer
 {
     private const int ColumnCount = 5;
     private const int GemSeparation = 5;
-    private const string EmptyText = "Você ainda não tem gemas. Elas caem de monstros, mais de elites e chefes.";
+    private static string EmptyText => Localize("Você ainda não tem gemas. Elas caem de monstros, mais de elites e chefes.");
 
     private static readonly Vector2 GemSize = new(44f, 44f);
 
@@ -29,7 +29,7 @@ public partial class GemPicker : VBoxContainer
 
         SizeFlagsVertical = SizeFlags.ExpandFill;
         AddThemeConstantOverride("separation", 6);
-        AddChild(WorkbenchStyle.CreateTitle("Engastar uma gema"));
+        AddChild(WorkbenchStyle.CreateTitle(Localize("Engastar uma gema")));
         AddChild(_emptyLabel);
         AddChild(WorkbenchStyle.CreateScroll(grid));
     }

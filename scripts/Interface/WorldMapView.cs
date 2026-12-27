@@ -22,7 +22,7 @@ public partial class WorldMapView : Control
     private const float RouteCurvature = 0.14f;
     private const int RouteSampleCount = 40;
     private const int LabelFontSize = 15;
-    private const string ObjectiveText = "Missão";
+    private static string ObjectiveText => Localize("Missão");
 
     private static readonly Rect2 ClickableArea = new(-58f, -24f, 116f, 70f);
     private static readonly Color OutlineColor = new(0.08f, 0.06f, 0.1f);
@@ -283,7 +283,7 @@ public partial class WorldMapView : Control
     {
         if (state == MapZoneState.Hidden)
         {
-            DrawCenteredText("Desconhecido", position, LabelFontSize - 2, HiddenLabelColor);
+            DrawCenteredText(Localize("Desconhecido"), position, LabelFontSize - 2, HiddenLabelColor);
             return;
         }
 

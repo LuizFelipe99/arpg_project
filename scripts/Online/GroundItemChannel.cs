@@ -262,7 +262,7 @@ public partial class GroundItemChannel : Node
     {
         if (Character.IsInventoryFull)
         {
-            _player.RaiseMessage("Mochila cheia");
+            _player.RaiseMessage(Localize("Mochila cheia"));
             return;
         }
 

@@ -8,38 +8,41 @@ public partial class SettingsPage : VBoxContainer
 {
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
-    private static readonly (string Name, float Factor)[] InterfaceSizes =
+    private static (string Name, float Factor)[] InterfaceSizes =>
     [
-        ("Compacta", InterfaceScale.Compact),
-        ("Média", InterfaceScale.Medium),
-        ("Grande", InterfaceScale.Large)
+        (Localize("Compacta"), InterfaceScale.Compact),
+        (Localize("Média"), InterfaceScale.Medium),
+        (Localize("Grande"), InterfaceScale.Large)
     ];
 
     private readonly Label _areaMapOpacityLabel = new();
     private readonly Label _spellBrightnessLabel = new();
 
+    public event Action? LanguageApplicationRequested;
+
     public void Initialize(Action close)
     {
         var header = new PanelHeader();
-        header.Initialize("Configurações", close);
+        header.Initialize(Localize("Configurações"), close);
         AddThemeConstantOverride("separation", 1);
         AddChild(header);
-        AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
-        AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
-        AddChild(CreateVolumeRow(AudioChannel.Effects, "Efeitos"));
-        AddChild(CreateToggle("Tela cheia", GameSettings.IsFullscreen, GameSettings.ChangeWindowMode));
+        AddChild(CreateLanguageRow());
+        AddChild(CreateVolumeRow(AudioChannel.Master, Localize("Volume geral")));
+        AddChild(CreateVolumeRow(AudioChannel.Music, Localize("Música")));
+        AddChild(CreateVolumeRow(AudioChannel.Effects, Localize("Efeitos")));
+        AddChild(CreateToggle(Localize("Tela cheia"), GameSettings.IsFullscreen, GameSettings.ChangeWindowMode));
         AddChild(CreateToggle(
-            "Barra de vida sobre o personagem", GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
-        AddChild(CreateToggle("Barra de mana abaixo da vida", GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
-        AddChild(CreateToggle("Clima nos mapas (folhas, neve, cinzas)", GameSettings.ShowsWeather, GameSettings.ChangeWeather));
+            Localize("Barra de vida sobre o personagem"), GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
+        AddChild(CreateToggle(Localize("Barra de mana abaixo da vida"), GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
+        AddChild(CreateToggle(Localize("Clima nos mapas (folhas, neve, cinzas)"), GameSettings.ShowsWeather, GameSettings.ChangeWeather));
         AddChild(CreateToggle(
-            "Sem clarões nem efeitos de área (recomendado)", GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
+            Localize("Sem clarões nem efeitos de área (recomendado)"), GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));
         AddChild(_spellBrightnessLabel);
         AddChild(CreateSpellBrightnessSlider());
         AddChild(CreateToggle(
-            "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
-        AddChild(CreateToggle("Mostrar as falas da história", GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
-        AddChild(CreateToggle("Mostrar as missões na tela e no mapa", GameSettings.ShowsQuests, GameSettings.ChangeQuestDisplay));
+            Localize("Mostrar FPS no canto da tela"), GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
+        AddChild(CreateToggle(Localize("Mostrar as falas da história"), GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
+        AddChild(CreateToggle(Localize("Mostrar as missões na tela e no mapa"), GameSettings.ShowsQuests, GameSettings.ChangeQuestDisplay));
         AddChild(CreateInterfaceSizeRow());
         AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
@@ -56,6 +59,23 @@ public partial class SettingsPage : VBoxContainer
         return toggle;
     }
 
+    private LanguagePicker CreateLanguageRow()
+    {
+        var applyButton = new Button { Visible = false, FocusMode = FocusModeEnum.None };
+        applyButton.Pressed += () => LanguageApplicationRequested?.Invoke();
+        var languagePicker = new LanguagePicker();
+        languagePicker.LanguageChosen += () => ShowLanguageChange(applyButton);
+        languagePicker.AddChild(applyButton);
+        return languagePicker;
+    }
+
+    private static void ShowLanguageChange(Button applyButton)
+    {
+        var applyText = Localizable("Aplicar (volta aos personagens)");
+        applyButton.Text = GameSettings.Language == GameLanguage.English ? ToEnglish(applyText) : applyText;
+        applyButton.Visible = GameSettings.Language != CurrentLanguage;
+    }
+
     private static HBoxContainer CreateInterfaceSizeRow()
     {
         var picker = new OptionButton { FocusMode = FocusModeEnum.None };
@@ -66,7 +86,7 @@ public partial class SettingsPage : VBoxContainer
 
         picker.Select(Array.FindIndex(InterfaceSizes, size => Mathf.IsEqualApprox(size.Factor, GameSettings.InterfaceSize)));
         picker.ItemSelected += index => GameSettings.ChangeInterfaceSize(InterfaceSizes[index].Factor);
-        return CreatePickerRow("Tamanho da interface", picker);
+        return CreatePickerRow(Localize("Tamanho da interface"), picker);
     }
 
     private static HBoxContainer CreatePickerRow(string title, OptionButton picker)
@@ -81,16 +101,16 @@ public partial class SettingsPage : VBoxContainer
     private static HBoxContainer CreateLeftClickRow()
     {
         var picker = new OptionButton { FocusMode = FocusModeEnum.None };
-        picker.AddItem("Ataque básico", (int)LeftClickAction.Attack);
-        picker.AddItem("Andar (Shift + esquerdo ataca)", (int)LeftClickAction.Move);
+        picker.AddItem(Localize("Ataque básico"), (int)LeftClickAction.Attack);
+        picker.AddItem(Localize("Andar (Shift + esquerdo ataca)"), (int)LeftClickAction.Move);
         picker.Select(picker.GetItemIndex((int)GameSettings.LeftClickAction));
         picker.ItemSelected += index => GameSettings.ChangeLeftClickAction((LeftClickAction)picker.GetItemId((int)index));
-        return CreatePickerRow("Botão esquerdo", picker);
+        return CreatePickerRow(Localize("Botão esquerdo"), picker);
     }
 
     private static Button CreateBackButton(Action close)
     {
-        var button = new Button { Text = "Voltar", FocusMode = FocusModeEnum.None, CustomMinimumSize = ButtonSize };
+        var button = new Button { Text = Localize("Voltar"), FocusMode = FocusModeEnum.None, CustomMinimumSize = ButtonSize };
         button.Pressed += close;
         return button;
     }
@@ -148,7 +168,7 @@ public partial class SettingsPage : VBoxContainer
 
     private void ShowAreaMapOpacity()
     {
-        _areaMapOpacityLabel.Text = $"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%";
+        _areaMapOpacityLabel.Text = Localize($"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%");
     }
 
     private HSlider CreateSpellBrightnessSlider()
@@ -173,6 +193,6 @@ public partial class SettingsPage : VBoxContainer
 
     private void ShowSpellBrightness()
     {
-        _spellBrightnessLabel.Text = $"Brilho das magias  {GameSettings.SpellBrightness * 100f:0}%";
+        _spellBrightnessLabel.Text = Localize($"Brilho das magias  {GameSettings.SpellBrightness * 100f:0}%");
     }
 }
