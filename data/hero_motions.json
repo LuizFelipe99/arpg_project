@@ -123,6 +123,7 @@
     },
     {
       "id": "shield_bash",
+      "usesShield": true,
       "seconds": 0.42,
       "keys": [
         { "at": 0 },
@@ -334,6 +335,7 @@
     },
     {
       "id": "brace",
+      "usesShield": true,
       "seconds": 0.6,
       "keys": [
         { "at": 0 },

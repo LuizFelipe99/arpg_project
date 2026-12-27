@@ -11,7 +11,8 @@ public sealed record HeroMotion(
     float TurnsPerSecond = 0f,
     bool HasTrail = false,
     bool HasSigil = false,
-    bool HasGlow = false)
+    bool HasGlow = false,
+    bool UsesShield = false)
 {
     public bool IsWhirl => TurnsPerSecond > 0f;
 

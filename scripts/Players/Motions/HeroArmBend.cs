@@ -1,0 +1,18 @@
+using Godot;
+
+namespace ArpgBase.Players.Motions;
+
+public readonly record struct HeroArmBend(Vector2 Shoulder, Vector2 Elbow, Vector2 Hand)
+{
+    private const float FullStretch = 0.995f;
+    private const float ShortestReach = 0.001f;
+
+    public static HeroArmBend Reach(Vector2 shoulder, Vector2 target, float segment, float elbowSide)
+    {
+        var reach = (target - shoulder).LimitLength(segment * 2f * FullStretch);
+        var distance = Mathf.Max(reach.Length(), ShortestReach);
+        var height = Mathf.Sqrt(Mathf.Max(0f, segment * segment - distance * distance / 4f));
+        var outward = new Vector2(-reach.Y, reach.X) / distance * elbowSide;
+        return new HeroArmBend(shoulder, shoulder + reach / 2f + outward * height, shoulder + reach);
+    }
+}

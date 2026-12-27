@@ -20,7 +20,6 @@ public sealed class PlayerAppearance
     private const float IdleSway = 2.5f;
     private const float IdleSwaySpeed = 2.2f;
     private const float WalkingSpeedSquared = 400f;
-    private const float VerticalDominance = 1.15f;
     private const float RunLeanPerSpeed = 0.018f;
     private const float MaximumRunLean = 13f;
     private const float RunLeanSpeed = 90f;
@@ -28,9 +27,13 @@ public sealed class PlayerAppearance
     private const float TurnTolerance = 1f;
     private const float NarrowestTurnScale = 0.55f;
     private const float MinimumMotionSeconds = 0.16f;
-    private const int IdleRow = 0;
-    private const int WalkRow = 1;
-    private const int BackRowOffset = 2;
+    private const float WalkReferenceSpeed = 250f;
+    private const float SlowestWalkPace = 0.7f;
+    private const float FastestWalkPace = 1.4f;
+    private const float BackwardLimit = -0.2f;
+    private const float CombatStanceSeconds = 0.35f;
+    private const float EngageSpeed = 18f;
+    private const float RelaxSpeed = 5f;
 
     private static readonly Color PaleSteel = new(0.86f, 0.89f, 0.94f);
 
@@ -46,6 +49,8 @@ public sealed class PlayerAppearance
     private readonly GameCatalog _catalog;
     private readonly HeroMotionRules _motionRules;
     private readonly HeroMotionPlayback _playback = new();
+    private readonly HeroFacing _facing = new();
+    private readonly HeroArms _arms;
 
     private SkinDefinition _skin = null!;
     private CharacterClass _class = null!;
@@ -54,8 +59,14 @@ public sealed class PlayerAppearance
     private float _animationSeconds;
     private float _aimAngle;
     private float _runLean;
+    private float _combatSeconds;
+    private float _engagement;
+    private float _shieldPush;
+    private float _swing;
     private bool _isWalking;
     private bool _isShowingSpin;
+    private int _frameIndex;
+    private bool _isShieldSkill;
     private int _attackIndex;
 
     public PlayerAppearance(Sprite2D body, Sprite2D weapon, PlayerLook look, GameCatalog catalog)
@@ -65,6 +76,7 @@ public sealed class PlayerAppearance
         _catalog = catalog;
         _motionRules = catalog.HeroMotions;
         AddEffect(_sigil);
+        _arms = new HeroArms(body.GetParent(), catalog.HeroGrips);
         AddEffect(_trail);
         Wear(look);
     }
@@ -82,6 +94,7 @@ public sealed class PlayerAppearance
         }
 
         ShowWeapon(look.Weapon);
+        _arms.Equip(look.Weapon, look.Shield);
     }
 
     public void Lift(float heightRatio)
@@ -89,6 +102,7 @@ public sealed class PlayerAppearance
         var lift = Vector2.Up * LeapHeight * heightRatio * _playback.LeapHeight;
         _body.Position += lift;
         _weapon.Position += lift;
+        _arms.Lift(lift);
         _trail.Position = lift;
     }
 
@@ -96,6 +110,7 @@ public sealed class PlayerAppearance
     {
         var motion = _motionRules.GetForAttack(_class, _attackIndex++);
         _playback.PlayAttack(motion, FitSeconds(motion, maximumSeconds));
+        _isShieldSkill = false;
     }
 
     public void PlaySkill(SkillProfile profile, float aimAngle)
@@ -106,6 +121,7 @@ public sealed class PlayerAppearance
         }
 
         ShowElement(profile.Skill.Element);
+        _isShieldSkill = motion.UsesShield;
         if (motion.IsWhirl)
         {
             _playback.PlaySkill(motion, profile.Duration, aimAngle);
@@ -124,6 +140,7 @@ public sealed class PlayerAppearance
         }
 
         ShowElement(skill.Element);
+        _isShieldSkill = motion.UsesShield;
         _playback.PlaySkill(motion, seconds, aimAngle);
     }
 
@@ -143,6 +160,8 @@ public sealed class PlayerAppearance
         _playback.Advance(elapsedSeconds, _aimAngle);
         var pose = _playback.Pose;
         var side = aimDirection.X < 0f ? -1f : 1f;
+        AdvanceStance(elapsedSeconds);
+        TurnTowards(velocity, aimDirection, FindSpinAngle(pose, side));
         AdvanceWalk(velocity, elapsedSeconds);
         var stance = new Stance(
             aimDirection * pose.Forward + Vector2.Up * pose.Lift,
@@ -150,10 +169,60 @@ public sealed class PlayerAppearance
             Mathf.DegToRad(pose.Roll * side),
             pose.Stretch);
         PlaceBody(stance);
-        ShowBodyFrame(velocity, aimDirection, pose, side);
+        ShowBodyFrame(pose, side);
         _body.Modulate = new Color(tint * _skin.Brightness, tint.A);
         _sigil.Advance(_playback.SigilStrength, elapsedSeconds);
-        PlaceWeapon(stance, FindWeaponAngle(pose, side) + stance.Roll, pose);
+        var weaponAngle = FindWeaponAngle(pose, side) + stance.Roll;
+        if (_arms.IsWorn)
+        {
+            PlaceArms(weaponAngle, pose);
+            return;
+        }
+
+        PlaceWeapon(stance, weaponAngle, pose);
+    }
+
+    private void AdvanceStance(float elapsedSeconds)
+    {
+        _combatSeconds = _playback.IsActing ? CombatStanceSeconds : Mathf.Max(0f, _combatSeconds - elapsedSeconds);
+        var isEngaged = _combatSeconds > 0f;
+        _engagement = Mathf.MoveToward(
+            _engagement, isEngaged ? 1f : 0f, (isEngaged ? EngageSpeed : RelaxSpeed) * elapsedSeconds);
+        var isPushing = _isShieldSkill && _playback.IsActing;
+        _shieldPush = Mathf.MoveToward(
+            _shieldPush, isPushing ? 1f : 0f, (isPushing ? EngageSpeed : RelaxSpeed) * elapsedSeconds);
+    }
+
+    private void TurnTowards(Vector2 velocity, Vector2 aimDirection, float? spinAngle)
+    {
+        if (spinAngle is { } angle)
+        {
+            _facing.Face(Vector2.FromAngle(angle));
+            return;
+        }
+
+        var isTravelling = _combatSeconds <= 0f && velocity.LengthSquared() > WalkingSpeedSquared;
+        _facing.Face(isTravelling ? velocity : aimDirection);
+    }
+
+    private void PlaceArms(float weaponAngle, HeroPose pose)
+    {
+        var state = new HeroArmsState(
+            _isWalking && !_isShowingSpin,
+            _frameIndex,
+            weaponAngle,
+            pose.WeaponReach,
+            _swing,
+            _engagement,
+            _shieldPush);
+        _arms.Advance(_body, _facing, state);
+        var tip = _arms.WorldHand + Vector2.FromAngle(_arms.WorldAngle) * _arms.WeaponLength;
+        _trail.Glow(tip, _playback.GlowStrength);
+        _trail.Record(
+            _arms.WorldHand,
+            _arms.WorldAngle,
+            _arms.WeaponLength,
+            _class.IsMelee && _playback.HasTrail && _arms.WeaponLength > 0f);
     }
 
     private void AddEffect(CanvasItem effect)
@@ -178,10 +247,22 @@ public sealed class PlayerAppearance
     private void AdvanceWalk(Vector2 velocity, float elapsedSeconds)
     {
         var isWalking = velocity.LengthSquared() > WalkingSpeedSquared;
-        _animationSeconds = isWalking == _isWalking ? _animationSeconds + elapsedSeconds : 0f;
+        var step = isWalking ? elapsedSeconds * FindWalkPace(velocity) : elapsedSeconds;
+        _animationSeconds = isWalking == _isWalking ? _animationSeconds + step : 0f;
         _isWalking = isWalking;
         var targetLean = Mathf.Clamp(velocity.X * RunLeanPerSpeed, -MaximumRunLean, MaximumRunLean);
         _runLean = Mathf.MoveToward(_runLean, targetLean, RunLeanSpeed * elapsedSeconds);
+    }
+
+    private float FindWalkPace(Vector2 velocity)
+    {
+        if (!_arms.IsWorn)
+        {
+            return 1f;
+        }
+
+        var pace = Mathf.Clamp(velocity.Length() / WalkReferenceSpeed, SlowestWalkPace, FastestWalkPace);
+        return velocity.Normalized().Dot(_facing.Direction) < BackwardLimit ? -pace : pace;
     }
 
     private void PlaceBody(Stance stance)
@@ -226,16 +307,18 @@ public sealed class PlayerAppearance
             : Mathf.Sin(_animationSeconds * IdleSwaySpeed) * IdleSway;
     }
 
-    private void ShowBodyFrame(Vector2 velocity, Vector2 aimDirection, HeroPose pose, float side)
+    private void ShowBodyFrame(HeroPose pose, float side)
     {
         if (FindSpinAngle(pose, side) is { } spinAngle)
         {
             ShowSpin(spinAngle);
+            _frameIndex = 0;
+            _swing = 0f;
             return;
         }
 
-        ShowSheet(_bodyTexture, Math.Max(_skin.IdleFrameCount, _skin.WalkFrameCount), _skin.SheetRowCount, false);
-        _body.FlipH = side < 0f;
+        ShowSheet(_bodyTexture, _skin.SheetColumnCount, _skin.SheetRowCount, false);
+        _body.FlipH = _skin.IsAnimated ? _facing.IsFlipped : side < 0f;
         if (!_skin.IsAnimated)
         {
             return;
@@ -243,10 +326,10 @@ public sealed class PlayerAppearance
 
         var frameCount = _isWalking ? _skin.WalkFrameCount : _skin.IdleFrameCount;
         var framesPerSecond = _isWalking ? _skin.WalkFramesPerSecond : _skin.IdleFramesPerSecond;
-        var frameIndex = (int)(_animationSeconds * framesPerSecond) % frameCount;
-        var isFacingAway = IsFacingAway(_isWalking ? velocity : aimDirection);
-        var row = (_isWalking ? WalkRow : IdleRow) + (isFacingAway ? BackRowOffset : 0);
-        _body.FrameCoords = new Vector2I(frameIndex, row);
+        var framePosition = Mathf.PosMod(_animationSeconds * framesPerSecond, frameCount);
+        _frameIndex = (int)framePosition % frameCount;
+        _swing = _isWalking ? Mathf.Cos(framePosition / frameCount * Mathf.Tau) : 0f;
+        _body.FrameCoords = new Vector2I(_frameIndex, _facing.View.Index + (_isWalking ? HeroView.Count : 0));
     }
 
     private float? FindSpinAngle(HeroPose pose, float side)
@@ -292,22 +375,13 @@ public sealed class PlayerAppearance
         _body.Vframes = rowCount;
     }
 
-    private bool IsFacingAway(Vector2 direction)
-    {
-        if (!_skin.HasBackView || direction.Y >= 0f)
-        {
-            return false;
-        }
-
-        return Mathf.Abs(direction.Y) >= Mathf.Abs(direction.X) * VerticalDominance;
-    }
-
     private void WearSkin(SkinDefinition skin)
     {
         _skin = skin;
         _bodyTexture = GD.Load<Texture2D>(skin.BodyTexturePath);
         _spinTexture = skin.SpinTexturePath is { } spinPath ? GD.Load<Texture2D>(spinPath) : null;
-        ShowSheet(_bodyTexture, Math.Max(skin.IdleFrameCount, skin.WalkFrameCount), skin.SheetRowCount, false);
+        _arms.Wear(skin, _catalog.FindHeroRig(skin.Id));
+        ShowSheet(_bodyTexture, skin.SheetColumnCount, skin.SheetRowCount, false);
         _body.Scale = Vector2.One * skin.BodyScale;
         _body.Position = Vector2.Up * skin.BodyHeight;
         _weapon.Modulate = new Color(Colors.White * skin.Brightness, 1f);
@@ -319,8 +393,8 @@ public sealed class PlayerAppearance
 
     private void ShowWeapon(ItemDefinition? weapon)
     {
-        _weapon.Visible = weapon is not null;
-        if (weapon is null)
+        _weapon.Visible = weapon is not null && !_arms.IsWorn;
+        if (weapon is null || _arms.IsWorn)
         {
             return;
         }

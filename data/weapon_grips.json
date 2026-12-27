@@ -1,0 +1,30 @@
+{
+  "holds": [
+    { "id": "Empty", "handForward": 2, "handDown": 44, "angle": 80, "isTwoHanded": false },
+    { "id": "Blade", "handForward": 26, "handDown": 28, "angle": -52, "isTwoHanded": false },
+    { "id": "Heavy", "handForward": 12, "handDown": 33, "angle": -16, "isTwoHanded": true },
+    { "id": "Staff", "handForward": 29, "handDown": 22, "angle": -82, "isTwoHanded": false },
+    { "id": "Wand", "handForward": 29, "handDown": 22, "angle": -38, "isTwoHanded": false },
+    { "id": "Bow", "handForward": 30, "handDown": 28, "angle": 42, "isTwoHanded": false }
+  ],
+  "grips": [
+    { "weapon": "axe_iron", "holdId": "Blade", "x": 76, "y": 114, "artAngle": -45, "supportDistance": 0, "tipDistance": 78 },
+    { "weapon": "sword_north", "holdId": "Blade", "x": 77, "y": 114, "artAngle": -45, "supportDistance": 0, "tipDistance": 108 },
+    { "weapon": "greataxe", "holdId": "Heavy", "x": 82, "y": 109, "artAngle": -45, "supportDistance": -30, "tipDistance": 112 },
+    { "weapon": "warhammer", "holdId": "Heavy", "x": 82, "y": 109, "artAngle": -45, "supportDistance": -30, "tipDistance": 104 },
+    { "weapon": "staff_fire", "holdId": "Staff", "x": 85, "y": 106, "artAngle": -45, "supportDistance": 0, "tipDistance": 80 },
+    { "weapon": "staff_ice", "holdId": "Staff", "x": 85, "y": 106, "artAngle": -45, "supportDistance": 0, "tipDistance": 80 },
+    { "weapon": "staff_lightning", "holdId": "Staff", "x": 85, "y": 106, "artAngle": -45, "supportDistance": 0, "tipDistance": 80 },
+    { "weapon": "staff_death", "holdId": "Staff", "x": 85, "y": 106, "artAngle": -45, "supportDistance": 0, "tipDistance": 80 },
+    { "weapon": "staff_poison", "holdId": "Staff", "x": 85, "y": 106, "artAngle": -45, "supportDistance": 0, "tipDistance": 80 },
+    { "weapon": "wand_fire", "holdId": "Wand", "x": 79, "y": 111, "artAngle": -45, "supportDistance": 0, "tipDistance": 52 },
+    { "weapon": "wand_ice", "holdId": "Wand", "x": 79, "y": 111, "artAngle": -45, "supportDistance": 0, "tipDistance": 52 },
+    { "weapon": "wand_lightning", "holdId": "Wand", "x": 79, "y": 111, "artAngle": -45, "supportDistance": 0, "tipDistance": 52 },
+    { "weapon": "wand_death", "holdId": "Wand", "x": 79, "y": 111, "artAngle": -45, "supportDistance": 0, "tipDistance": 52 },
+    { "weapon": "wand_poison", "holdId": "Wand", "x": 79, "y": 111, "artAngle": -45, "supportDistance": 0, "tipDistance": 52 },
+    { "weapon": "bow_short", "holdId": "Bow", "x": 79, "y": 64, "artAngle": 0, "supportDistance": -38, "tipDistance": 8 },
+    { "weapon": "bow_hunting", "holdId": "Bow", "x": 83, "y": 64, "artAngle": 0, "supportDistance": -46, "tipDistance": 8 },
+    { "weapon": "bow_long", "holdId": "Bow", "x": 81, "y": 64, "artAngle": 0, "supportDistance": -42, "tipDistance": 8 },
+    { "weapon": "bow_venom", "holdId": "Bow", "x": 83, "y": 64, "artAngle": 0, "supportDistance": -46, "tipDistance": 8 }
+  ]
+}

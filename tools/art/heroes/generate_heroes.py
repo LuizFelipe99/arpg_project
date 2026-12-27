@@ -10,7 +10,7 @@ import warriors
 from anatomy import FRAME_COUNT, Pose
 from brush import FRAME_SIZE, Brush
 
-SKIN_DIRECTORY = Path(__file__).resolve().parents[3] / "assets" / "skins"
+SKIN_DIRECTORY = Path(__file__).resolve().parents[3] / "build" / "heroes"
 HEROES = {
     "mage_astronomer": (mages.draw_astronomer_front, mages.draw_astronomer_back),
     "mage_druid": (mages.draw_druid_front, mages.draw_druid_back),

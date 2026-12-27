@@ -23,6 +23,7 @@ public sealed class HeroMotionPlayback
     public float LeapHeight => _motion is { IsLeap: true } leap ? leap.LeapHeight : 1f;
     public float SigilStrength => _motion is { HasSigil: true } ? CastStrength : 0f;
     public float GlowStrength => _motion is { HasGlow: true } ? CastStrength : 0f;
+    public bool IsActing => _motion is not null || WhirlAngle is not null;
     public bool HasTrail => WhirlAngle is not null || _motion is { HasTrail: true };
 
     private float CastStrength => _isSkill ? Mathf.Sin(Mathf.Clamp(Progress, 0f, 1f) * Mathf.Pi) : 0f;

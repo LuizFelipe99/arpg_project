@@ -145,7 +145,11 @@ public sealed class Character
         ? _catalog.GetItem(weapon.DefinitionId)
         : null;
 
-    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, Auras.Worn, Titles.Worn);
+    public ItemDefinition? EquippedShield => _equipment.TryGetValue(EquipmentSlot.Shield, out var shield)
+        ? _catalog.GetItem(shield.DefinitionId)
+        : null;
+
+    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, EquippedShield, Auras.Worn, Titles.Worn);
 
     public CharacterSave ToSave()
     {

@@ -7,5 +7,6 @@ public sealed record PlayerLook(
     int Level,
     SkinDefinition Skin,
     ItemDefinition? Weapon,
+    ItemDefinition? Shield,
     AuraDefinition Aura,
     TitleDefinition Title);
