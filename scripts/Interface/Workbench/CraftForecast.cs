@@ -74,6 +74,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
             EssenceEffect.MutateAffix => CreateOutcomes(item, Localize("Um destes entra no lugar"), crafter.ListMutationAffixes(item)),
             EssenceEffect.SealSocket => CreateOutcomes(item, Localize("Um destes entra no item"), crafter.ListSealAffixes(item)),
             EssenceEffect.AscendRarity => FindAscensionOutcomes(item),
+            EssenceEffect.BindSet => CreateSetOutcomes(item),
             _ => null
         };
     }
@@ -103,6 +104,12 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
     private IEnumerable<StatRangePreview> ListRerollPossibilities(ItemInstance item)
     {
         return crafter.ListPossibleAffixes(item).Where(preview => preview.Stat != item.AnchoredStat);
+    }
+
+    private CraftOutcomes CreateSetOutcomes(ItemInstance item)
+    {
+        var setNames = crafter.ListSetVersions(item).Select(definition => definition.Name).ToList();
+        return new CraftOutcomes(Localize("O item vira um destes"), setNames);
     }
 
     private string FindRerollTitle(ItemInstance item)

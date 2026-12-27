@@ -235,6 +235,8 @@ A lista completa de atributos, bônus, builds e degraus está em `docs/ITENS.md`
 
 **Armas de um elemento** não sorteiam mais dano de outro elemento.
 
+**Conjuntos.** As peças da mesma build formam um conjunto, com bônus em 2, 4 e 6 peças: o primeiro dá um atributo, o segundo fortalece uma magia e o terceiro muda como ela funciona (o Redemoinho do Viking puxa os inimigos e explode no fim). A descrição do item mostra quantas peças estão equipadas e acende os bônus ativos. As regras ficam em `EquippedSets`, e os efeitos nas magias usam o mesmo caminho dos Únicos (`FindEquipmentEffects` em `Character`). A tabela dos 11 conjuntos está em `docs/ITENS.md`.
+
 **Progressão dos itens.** Bônus em porcentagem de poder começam em 40% da faixa no nível 1 e chegam à faixa cheia no nível 60 (`fullPowerLevel` de cada bônus). Projéteis, recarga, níveis de magia e ignorar resistência têm nível mínimo (`minimumItemLevel` em `data/affixes.json`). Lendário e Profano ganham peso com o nível (`minimumItemLevel` e `fullWeightLevel` em `data/rarities.json`). Itens de saves antigos mantêm os valores que já tinham.
 
 **Degraus do Normal.** `progressionSteps` em `data/difficulties.json` dá mais vida e dano aos monstros comuns nos níveis 10, 20 e 30, para cada ato pedir equipamento novo. Não vale para chefes nem para Pesadelo e Inferno.
@@ -419,7 +421,7 @@ A bancada é uma janela só, com quatro seções na lateral (`scripts/Interface/
 | Seção | O que faz |
 |---|---|
 | **Forjar** | Junta 3 itens em 1. Lista as combinações prontas na mochila; clicar em uma já coloca os 3 itens. Itens com cadeado não entram |
-| **Aprimorar** | Caos, Perfeição, Âncora, Mutação e Ascensão |
+| **Aprimorar** | Caos, Perfeição, Âncora, Mutação, Ascensão e Vínculo |
 | **Encaixes** | Abertura, Selo e engaste de gemas |
 | **Gemas** | Tabela com todas as gemas por tipo e qualidade, para juntar 3 em 1 |
 
@@ -434,6 +436,7 @@ O item escolhido continua na bancada ao trocar entre Aprimorar e Encaixes. Cada 
 | da Âncora | Trava um bônus escolhido. O próximo Caos sorteia os outros e mantém esse, com o mesmo valor |
 | da Mutação | Troca um bônus escolhido por outro sorteado. Os demais não mudam |
 | da Ascensão | Sobe a raridade em um degrau (Mágico → Raro → Lendário), mantém os bônus e sorteia os que faltam |
+| do Vínculo | Transforma um item Raro ou melhor em peça de um conjunto da classe do personagem, sorteado entre os que usam aquela peça. Os bônus não mudam. Em uma peça de conjunto, troca o conjunto |
 
 O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Na Âncora e na Mutação, clique no bônus do item em que quer usar.
 

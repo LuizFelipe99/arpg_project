@@ -6,19 +6,39 @@ Referência para criar e equilibrar itens. Os números valem o que está em `dat
 
 | Build | Especialização | Bônus de foco | Peças | Chefes que soltam |
 |---|---|---|---|---|
-| **Fogo** (da Pira) | Elementalista | Dano de Fogo, nível nas magias de Fogo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Mana máxima | Cajado de Brasa, Varinha de Brasa, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Ignaroth, Kael'thar |
-| **Gelo** (da Geada) | Elementalista | Dano de Gelo, nível nas magias de Gelo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Redução de recarga, Mana máxima | Cajado de Gelo, Varinha de Gelo, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Eiravel, Kael'thar |
-| **Raio** (da Tormenta) | Elementalista | Dano de Raio, nível nas magias de Raio, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Dano crítico, Mana máxima | Cajado de Trovão, Varinha de Trovão, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Morvanna, Vexara |
-| **Ceifador** (da Ceifa) | Ceifador | Dano de Morte, nível nas magias de Morte, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Dano crítico, Vida por abate, Mana máxima | Cajado de Ossos, Varinha de Ossos, Diadema de Seda, Túnica Rúnica, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Umbrael, Gorrak |
-| **Necromante** (da Cripta) | Necromante | Dano de Veneno, nível nas magias de Veneno, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Mana máxima | Cajado de Peçonha, Varinha de Peçonha, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Morvhal |
-| **Viking** (do Saqueador) | Viking | Dano Físico, nível nas magias Físicas, Velocidade de ataque, Dano crítico, Força, Vida por abate, Dano de habilidade, Vitalidade | Machado de Guerra, Martelo Rúnico, Machado de Ferro, Elmo de Ferro, Couraça Remendada, Anel de Rubi, Anel de Osso, Amuleto de Âmbar | Ignaroth, Vulkhar, Morvhal |
-| **Guardião** (da Muralha) | Guardião | Armadura, Chance de bloqueio, Vida máxima, Vitalidade, Força, Vida por segundo, Dano Físico, nível nas magias Físicas | Espada do Norte, Machado de Ferro, Escudo Longo, Escudo de Carvalho, Elmo Fechado, Armadura de Placas, Anel de Rubi, Amuleto do Lobo | Morvanna, Umbrael, Gorrak |
-| **Duelista** (do Duelo) | Duelista | Chance crítica, Dano crítico, Velocidade de ataque, Destreza, Dano Físico, nível nas magias Físicas, Vitalidade | Rapieira, Sabre, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
-| **Saraivada** (da Saraivada) | Saraivada | Projéteis, Velocidade de ataque, Dano Físico, nível nas magias Físicas, Mana por segundo, Mana máxima, Destreza | Arco Curto, Arco de Caça, Elmo de Ferro, Couraça Remendada, Anel de Safira, Amuleto Lunar | Ignaroth, Umbrael, Gorrak |
-| **Peçonha** (da Víbora) | Peçonha | Dano de Veneno, nível nas magias de Veneno, Velocidade de ataque, Dano de habilidade, Destreza, Mana por segundo, Mana máxima | Arco Peçonhento, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Morvanna, Morvhal |
-| **Atirador de Elite** (do Atirador) | Atirador de Elite | Chance crítica, Dano crítico, Dano, Ignora resistência, Dano Físico, nível nas magias Físicas, Destreza, Mana máxima | Arco Longo, Arco de Caça, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
+| **Fogo** (da Pira) | Elementalista | Dano de Fogo, nível nas magias de Fogo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Mana máxima, Redução de recarga, Vitalidade | Cajado de Brasa, Varinha de Brasa, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar, Túnica Rúnica, Calça de Linho, Botas do Viajante, Cinto de Couro | Ignaroth, Kael'thar |
+| **Gelo** (da Geada) | Elementalista | Dano de Gelo, nível nas magias de Gelo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Redução de recarga, Mana máxima, Vitalidade | Cajado de Gelo, Varinha de Gelo, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar, Túnica Rúnica, Calça de Linho, Botas do Viajante, Cinto de Couro | Eiravel, Kael'thar |
+| **Raio** (da Tormenta) | Elementalista | Dano de Raio, nível nas magias de Raio, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Dano crítico, Mana máxima, Redução de recarga, Vitalidade | Cajado de Trovão, Varinha de Trovão, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar, Túnica Rúnica, Calça de Linho, Botas do Viajante, Cinto de Couro | Morvanna, Vexara |
+| **Ceifador** (da Ceifa) | Ceifador | Dano de Morte, nível nas magias de Morte, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Dano crítico, Vida por abate, Mana máxima, Redução de recarga, Vitalidade | Cajado de Ossos, Varinha de Ossos, Diadema de Seda, Túnica Rúnica, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar, Calça de Linho, Botas do Viajante, Cinto de Couro | Vulkhar, Umbrael, Gorrak |
+| **Necromante** (da Cripta) | Necromante | Dano de Veneno, nível nas magias de Veneno, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Mana máxima, Redução de recarga, Vitalidade | Cajado de Peçonha, Varinha de Peçonha, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar, Túnica Rúnica, Calça de Linho, Botas do Viajante, Cinto de Couro | Vulkhar, Morvhal |
+| **Viking** (do Saqueador) | Viking | Dano Físico, nível nas magias Físicas, Velocidade de ataque, Dano crítico, Força, Vida por abate, Dano de habilidade, Vitalidade, Velocidade de movimento | Machado de Guerra, Martelo Rúnico, Machado de Ferro, Elmo de Ferro, Couraça Remendada, Anel de Rubi, Anel de Osso, Amuleto de Âmbar, Calça de Couro, Botas Cravejadas, Cinto de Couro | Ignaroth, Vulkhar, Morvhal |
+| **Guardião** (da Muralha) | Guardião | Armadura, Chance de bloqueio, Vida máxima, Vitalidade, Força, Vida por segundo, Dano Físico, nível nas magias Físicas | Espada do Norte, Machado de Ferro, Escudo Longo, Escudo de Carvalho, Elmo Fechado, Armadura de Placas, Anel de Rubi, Amuleto do Lobo, Perneiras Reforçadas, Botas de Ferro, Cinturão de Ferro | Morvanna, Umbrael, Gorrak |
+| **Duelista** (do Duelo) | Duelista | Chance crítica, Dano crítico, Velocidade de ataque, Destreza, Dano Físico, nível nas magias Físicas, Vitalidade | Rapieira, Sabre, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar, Couraça Remendada, Calça de Couro, Botas Cravejadas, Cinto de Couro | Eiravel, Vexara, Kael'thar |
+| **Saraivada** (da Saraivada) | Saraivada | Projéteis, Velocidade de ataque, Dano Físico, nível nas magias Físicas, Mana por segundo, Mana máxima, Destreza | Arco Curto, Arco de Caça, Elmo de Ferro, Couraça Remendada, Anel de Safira, Amuleto Lunar, Calça de Couro, Botas Cravejadas, Cinto de Couro | Ignaroth, Umbrael, Gorrak |
+| **Peçonha** (da Víbora) | Peçonha | Dano de Veneno, nível nas magias de Veneno, Velocidade de ataque, Dano de habilidade, Destreza, Mana por segundo, Mana máxima | Arco Peçonhento, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar, Couraça Remendada, Calça de Couro, Botas Cravejadas, Cinto de Couro | Morvanna, Morvhal |
+| **Atirador de Elite** (do Atirador) | Atirador de Elite | Chance crítica, Dano crítico, Dano, Ignora resistência, Dano Físico, nível nas magias Físicas, Destreza, Mana máxima, Velocidade de movimento | Arco Longo, Arco de Caça, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar, Couraça Remendada, Calça de Couro, Botas Cravejadas, Cinto de Couro | Eiravel, Vexara, Kael'thar |
 
 Nyxhar, o chefe final das Fendas, solta itens de todas as builds.
+
+## Conjuntos
+
+Os itens de build são também as peças dos **conjuntos**: usar peças da mesma build ao mesmo tempo dá bônus com 2, 4 e 6. Cada conjunto cobre todas as peças do corpo (o escudo só no da Muralha), então com 6 sobram pelo menos 2 espaços para itens únicos. Os bônus somam com os aprimoramentos e os únicos da mesma magia. Ficam em `tiers` de `data/builds.json`.
+
+Peças de conjunto caem no mundo e nos chefes, como antes, ou nascem da **Essência do Vínculo**, que transforma um item Raro ou melhor.
+
+| Conjunto | 2 peças | 4 peças | 6 peças |
+|---|---|---|---|
+| **da Pira** (Fogo) | +8% Dano de Fogo | Bola de Fogo causa 15% mais dano e tem 20% mais área. | Bola de Fogo se parte em 4 brasas, e cada uma explode de novo com 25% do dano. |
+| **da Geada** (Gelo) | +8% Dano de Gelo | Nova Glacial causa 15% mais dano e tem 20% mais área. | Nova Glacial lança 10 estacas de gelo para todos os lados, com 35% do dano. |
+| **da Tormenta** (Raio) | +8% Dano de Raio | Tempestade em Cadeia causa 15% mais dano e alcança mais 2 alvos. | Cada inimigo atingido pela Tempestade em Cadeia estoura e fere quem estiver perto com 20% do dano. |
+| **da Ceifa** (Ceifador) | +8% Dano de Morte | Colheita causa 15% mais dano e tem 20% mais alcance. | Cada inimigo atingido pela Colheita estoura e fere quem estiver perto com 25% do dano. |
+| **da Cripta** (Necromante) | +8% Dano de Veneno | Erguer Esqueletos invoca mais 1 esqueleto. | Quando somem, os esqueletos explodem com 150% do dano. |
+| **do Saqueador** (Viking) | +8% Dano Físico | Redemoinho de Machados causa 15% mais dano e tem 25% mais área. | Redemoinho de Machados puxa os inimigos para o centro e termina em uma explosão que vale 3 acertos. |
+| **da Muralha** (Guardião) | +4% Chance de bloqueio | Retaliação causa 15% mais dano e tem 25% mais área. | Retaliação repete o golpe com 40% do dano e atordoa por 0,6 segundo. |
+| **do Duelo** (Duelista) | +10% Dano crítico | Dança das Lâminas causa 15% mais dano e tem 20% mais área. | A cada giro, Dança das Lâminas lança 2 lâminas nos inimigos próximos, com 30% do dano. |
+| **da Saraivada** (Saraivada) | +8% Dano Físico | Tiro Múltiplo dispara mais 1 flecha e causa 10% mais dano. | As flechas do Tiro Múltiplo saltam para mais 2 inimigos, com 50% do dano. |
+| **da Víbora** (Peçonha) | +8% Dano de Veneno | Nuvem Tóxica causa 15% mais dano e tem 25% mais área. | Nuvem Tóxica persegue os inimigos e termina em uma explosão que vale 3 acertos. |
+| **do Atirador** (Atirador de Elite) | +3% Chance crítica | Flecha Perfurante causa 12% mais dano e recarrega 10% mais rápido. | Cada inimigo atravessado pela Flecha Perfurante estoura e fere quem estiver perto com 30% do dano. |
 
 ## Peças e afinidades
 
@@ -189,7 +209,7 @@ O nível dos monstros para em 100. No Inferno, o ato 5 inteiro é nível 100, e 
 
 ## Criar uma build nova
 
-1. Acrescente a build em `builds` de `data/builds.json`: `id`, `name`, `suffix` (vai depois do nome da peça), `classId`, `element`, `description`, `focusStats` e `baseItemIds`.
+1. Acrescente a build em `builds` de `data/builds.json`: `id`, `name`, `suffix` (vai depois do nome da peça), `classId`, `element`, `description`, `focusStats`, `baseItemIds` e `tiers` (os bônus de 2, 4 e 6 peças).
 2. Dê a cada peça pelo menos 2 bônus de foco que saiam no espaço dela.
 3. Coloque o `id` em `buildIds` de pelo menos um chefe.
 4. Não mude o `id` de uma build que já foi lançada: ele faz parte do id do item nos saves.

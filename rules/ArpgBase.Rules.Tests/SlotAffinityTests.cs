@@ -52,7 +52,7 @@ public sealed class SlotAffinityTests
     public void ChaosKeepsTheAnchoredStatAndASignatureStat()
     {
         var lootGenerator = new LootGenerator(Catalog, new Random(9));
-        var crafter = new EssenceCrafter(Catalog, lootGenerator);
+        var crafter = new EssenceCrafter(Catalog, lootGenerator, Catalog.Classes[0]);
         var affinity = Catalog.SlotAffinities.Get(EquipmentSlot.Boots);
         var boots = lootGenerator.Create(Catalog.GetItem("studded_boots"), Catalog.GetRarity("legendary"), ItemLevel);
 

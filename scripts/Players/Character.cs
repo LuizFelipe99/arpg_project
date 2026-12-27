@@ -57,7 +57,7 @@ public sealed class Character
         Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
         Memories.Changed += NotifyChange;
         Skills = new CharacterSkills(
-            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
+            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindEquipmentEffects, World.HasReachedOnAnyDifficulty);
         Skills.Changed += NotifyPowerChange;
         Essences = new CurrencyPouch(save.Essences, essenceId => catalog.FindEssence(essenceId)?.StackLimit);
         Essences.Changed += NotifyChange;
@@ -140,6 +140,8 @@ public sealed class Character
     public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
 
     public Element AttackElement => EquippedWeapon?.Element ?? Class.DefaultElement;
+
+    public EquippedSets EquippedSets => new(ListEquippedDefinitions());
 
     public ItemDefinition? EquippedWeapon => _equipment.TryGetValue(EquipmentSlot.Weapon, out var weapon)
         ? _catalog.GetItem(weapon.DefinitionId)
@@ -308,12 +310,18 @@ public sealed class Character
         return true;
     }
 
-    public IEnumerable<UniqueEffect> FindUniqueEffects(SkillDefinition skill)
+    public IEnumerable<UniqueEffect> FindEquipmentEffects(SkillDefinition skill)
     {
-        return _equipment.Values
-            .Select(item => _catalog.GetItem(item.DefinitionId).Unique?.Effect)
+        return ListEquippedDefinitions()
+            .Select(definition => definition.Unique?.Effect)
             .OfType<UniqueEffect>()
+            .Concat(EquippedSets.ListSkillEffects())
             .Where(effect => effect.SkillId == skill.Id);
+    }
+
+    private IEnumerable<ItemDefinition> ListEquippedDefinitions()
+    {
+        return _equipment.Values.Select(item => _catalog.GetItem(item.DefinitionId));
     }
 
     private void RememberUnique(ItemInstance item)
@@ -804,7 +812,7 @@ public sealed class Character
         return new CharacterStats(
             Class,
             Level,
-            _equipment.Values,
+            _equipment.Values.SelectMany(item => item.AllStats).Concat(EquippedSets.ListStats()),
             Skills.Book,
             Attributes,
             _catalog.Attributes,

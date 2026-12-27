@@ -91,6 +91,11 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return Create(candidates[random.Next(candidates.Count)], rarity, itemLevel);
     }
 
+    public ItemDefinition PickDefinition(IReadOnlyList<ItemDefinition> definitions)
+    {
+        return definitions[random.Next(definitions.Count)];
+    }
+
     private static float WeighSlot(EquipmentSlot slot, LootSpecialty? specialty)
     {
         return specialty is not null && specialty.Slots.Contains(slot) ? specialty.WeightMultiplier : 1f;

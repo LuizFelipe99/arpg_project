@@ -13,7 +13,7 @@ public sealed class CharacterSkills
     private readonly float _skillDamageScale;
     private readonly Func<SkillHaste> _readSkillHaste;
     private readonly Func<Element, int> _readSkillLevelBonus;
-    private readonly Func<SkillDefinition, IEnumerable<UniqueEffect>> _findUniqueEffects;
+    private readonly Func<SkillDefinition, IEnumerable<UniqueEffect>> _findEquipmentEffects;
     private readonly Dictionary<(SkillDefinition Skill, int AdditionalRanks), SkillProfile> _profiles = [];
 
     public CharacterSkills(
@@ -23,7 +23,7 @@ public sealed class CharacterSkills
         Func<int> readLevel,
         Func<SkillHaste> readSkillHaste,
         Func<Element, int> readSkillLevelBonus,
-        Func<SkillDefinition, IEnumerable<UniqueEffect>> findUniqueEffects,
+        Func<SkillDefinition, IEnumerable<UniqueEffect>> findEquipmentEffects,
         Func<string, bool> hasReachedZone)
     {
         _catalog = catalog;
@@ -31,7 +31,7 @@ public sealed class CharacterSkills
         _skillDamageScale = characterClass.SkillDamageScale;
         _readSkillHaste = readSkillHaste;
         _readSkillLevelBonus = readSkillLevelBonus;
-        _findUniqueEffects = findUniqueEffects;
+        _findEquipmentEffects = findEquipmentEffects;
         Trees = catalog.FindTrees(characterClass);
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
         Access = new SkillTreeAccess(Trees, characterClass.Id, catalog.TreeUnlockRules, Book, readLevel, hasReachedZone);
@@ -112,12 +112,12 @@ public sealed class CharacterSkills
     {
         var investedRank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
         var rank = investedRank + GetBonusRank(skill);
-        var uniqueEffects = _findUniqueEffects(skill).ToList();
-        var transformations = UniqueTransformations.Merge(Augments.FindActiveTransformations(skill), uniqueEffects);
+        var equipmentEffects = _findEquipmentEffects(skill).ToList();
+        var transformations = UniqueTransformations.Merge(Augments.FindActiveTransformations(skill), equipmentEffects);
         var modifiers = Augments.SumModifiers(skill);
-        foreach (var uniqueModifier in uniqueEffects.SelectMany(UniqueTransformations.FindGeneralModifiers))
+        foreach (var equipmentModifier in equipmentEffects.SelectMany(UniqueTransformations.FindGeneralModifiers))
         {
-            modifiers[uniqueModifier.Modifier] = modifiers.GetValueOrDefault(uniqueModifier.Modifier) + uniqueModifier.Value;
+            modifiers[equipmentModifier.Modifier] = modifiers.GetValueOrDefault(equipmentModifier.Modifier) + equipmentModifier.Value;
         }
 
         var profile = SkillProfile.Create(skill, rank, modifiers, transformations, _readSkillHaste());
