@@ -9,4 +9,6 @@ public readonly record struct HeroArmsState(
     float Rise,
     float Swing,
     float Engagement,
-    float ShieldPush);
+    float ShieldPush,
+    float Draw,
+    float Hold);

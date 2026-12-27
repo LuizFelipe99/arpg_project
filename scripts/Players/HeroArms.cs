@@ -22,8 +22,10 @@ public sealed class HeroArms
     private readonly Node _hero;
     private readonly HeroGripRules _rules;
     private readonly HeroArm _farShoulder = new(1) { Visible = false, ShowBehindParent = true };
+    private readonly HeroArm _nearShoulder = new(0) { Visible = false };
     private readonly HeroArm _off = new(1) { Visible = false };
     private readonly HeroArm _main = new(0) { Visible = false };
+    private readonly BowString _bowString = new() { Visible = false };
     private readonly HeroArm[] _parts;
 
     private SkinDefinition _skin = null!;
@@ -36,13 +38,17 @@ public sealed class HeroArms
         _hero = hero;
         _rules = rules;
         _hold = rules.GetHold(null);
-        _parts = [_farShoulder, _off, _main];
+        _parts = [_farShoulder, _off, _main, _nearShoulder];
         _farShoulder.ShowOnlyShoulder();
+        _nearShoulder.ShowOnlyShoulder();
+        _off.Weapon.AddChild(_bowString);
         foreach (var part in _parts)
         {
             hero.AddChild(part);
         }
     }
+
+    private HeroArm Carrier => _hold.IsOffHanded ? _off : _main;
 
     public bool IsWorn => _rig is not null;
 
@@ -59,6 +65,7 @@ public sealed class HeroArms
         _main.Visible = IsWorn;
         _off.Visible = IsWorn;
         _farShoulder.Visible = false;
+        _nearShoulder.Visible = false;
         if (skin.ArmsTexturePath is not { } armsPath)
         {
             return;
@@ -76,11 +83,13 @@ public sealed class HeroArms
         _grip = weapon is null ? null : _rules.FindGrip(weapon.IconPath);
         _hold = _rules.GetHold(_grip);
         PutInFront(_hold.IsTwoHanded ? _off : _main);
-        _main.Weapon.Visible = _grip is not null;
+        _main.Weapon.Visible = _grip is not null && !_hold.IsOffHanded;
+        _off.Weapon.Visible = _grip is not null && _hold.IsOffHanded;
+        _bowString.Wear(_grip);
         _off.Shield.Visible = shield is not null;
         if (_grip is not null)
         {
-            _main.Weapon.Texture = GD.Load<Texture2D>($"{_skin.WeaponFolder}/{weapon!.IconPath.GetFile()}");
+            Carrier.Weapon.Texture = GD.Load<Texture2D>($"{_skin.WeaponFolder}/{weapon!.IconPath.GetFile()}");
         }
 
         if (shield is not null)
@@ -104,11 +113,21 @@ public sealed class HeroArms
             _hold.Rest(shoulders, view, state.Swing),
             _hold.Aim(shoulders, view, aim, _rig.ArmLength),
             state.Engagement);
-        var mainBend = BendTowards(shoulders.Main, pose.Hand, view.MainElbowSide, state.Engagement);
-        pose = pose with { Hand = mainBend.Hand };
-        _main.Bend(mainBend, pose.Angle);
+        var restElbowSide = _hold.IsOffHanded ? 1f : view.MainElbowSide;
+        var carrierBend = BendTowards(_hold.FindShoulder(shoulders), pose.Hand, restElbowSide, state.Engagement);
+        pose = pose with { Hand = carrierBend.Hand };
+        Carrier.Bend(carrierBend, pose.Angle);
         PlaceWeapon(pose);
-        PlaceOffArm(shoulders.Off, view, pose, state, aim);
+        if (_hold.IsOffHanded)
+        {
+            _farShoulder.Bend(carrierBend, 0f);
+            PlacePullArm(shoulders.Main, view, pose, state, aim);
+        }
+        else
+        {
+            PlaceOffArm(shoulders.Off, view, pose, state, aim);
+        }
+
         PlaceLayers(view, state);
         foreach (var part in _parts)
         {
@@ -148,8 +167,26 @@ public sealed class HeroArms
         }
     }
 
+    private void PlaceBowLayers(HeroView view, HeroArmsState state)
+    {
+        var isPullingAway = view.IsAway && state.Engagement >= 0.5f;
+        var isShoulderBehind = !view.IsAway && view.Index > 0;
+        _off.ShowBehindParent = view.IsAway;
+        _off.HideShoulder(isShoulderBehind);
+        _farShoulder.Visible = isShoulderBehind;
+        _main.ShowBehindParent = view.HasMainArmBehind || isPullingAway;
+        _main.HideShoulder(isPullingAway);
+        _nearShoulder.Visible = isPullingAway;
+    }
+
     private void PlaceLayers(HeroView view, HeroArmsState state)
     {
+        if (_hold.IsOffHanded)
+        {
+            PlaceBowLayers(view, state);
+            return;
+        }
+
         var isMainBehind = IsMainArmBehind(view, state);
         var isOffBehind = _hold.IsTwoHanded
             ? isMainBehind
@@ -159,6 +196,8 @@ public sealed class HeroArms
         _off.ShowBehindParent = isOffBehind;
         _off.HideShoulder(isShoulderBehind);
         _farShoulder.Visible = isShoulderBehind;
+        _main.HideShoulder(false);
+        _nearShoulder.Visible = false;
     }
 
     private bool IsOffHandBusy(HeroArmsState state)
@@ -172,7 +211,7 @@ public sealed class HeroArms
         var aimAngle = inverse.BasisXform(Vector2.FromAngle(state.AimAngle)).Angle();
         var weaponAngle = inverse.BasisXform(Vector2.FromAngle(state.WeaponAngle)).Angle();
         return new HeroAim(
-            aimAngle, Mathf.AngleDifference(aimAngle, weaponAngle), state.Reach / _skin.BodyScale, state.Rise);
+            aimAngle, Mathf.AngleDifference(aimAngle, weaponAngle), state.Reach / _skin.BodyScale, state.Rise, state.Draw);
     }
 
     private HeroArmBend BendTowards(Vector2 shoulder, Vector2 target, float restElbowSide, float engagement)
@@ -185,8 +224,31 @@ public sealed class HeroArms
     {
         if (_grip is not null)
         {
-            _main.Weapon.Transform = _grip.PlaceArt(pose, _skin.WeaponScale / _skin.BodyScale);
+            Carrier.Weapon.Transform = _grip.PlaceArt(pose, _skin.WeaponScale / _skin.BodyScale);
         }
+    }
+
+    private void PlacePullArm(Vector2 shoulder, HeroView view, HeroHandPose bow, HeroArmsState state, HeroAim aim)
+    {
+        var bowFrame = Carrier.Weapon.Transform;
+        var nock = _grip?.String is { } bowString ? bowFrame * bowString.FindNock(aim.Draw, view) : bow.Hand;
+        var target = FindHangingHand(shoulder, view, -state.Swing, -1f).Lerp(nock, state.Engagement);
+        var pullSide = HeroArmBend.FindPullElbowSide(shoulder, target, bow.Angle, view);
+        var elbowSide = Mathf.Lerp(view.MainElbowSide, pullSide, state.Engagement);
+        var bend = HeroArmBend.Reach(shoulder, target, _rig!.ArmSegment, elbowSide);
+        var forearmAngle = (bend.Hand - bend.Elbow).Angle();
+        _main.Bend(bend, Mathf.LerpAngle(forearmAngle, bow.Angle, state.Engagement));
+        _nearShoulder.Bend(bend, 0f);
+        _bowString.Pull(bowFrame.AffineInverse() * bend.Hand, state.Hold * state.Engagement);
+        ShowShield(view);
+    }
+
+    private Vector2 FindHangingHand(Vector2 shoulder, HeroView view, float swing, float outward)
+    {
+        var sway = swing * FreeHandSway;
+        return shoulder + new Vector2(
+            view.Side * (sway - 2f) + view.Front * outward * 5f,
+            _rig!.ArmLength * FreeHandDrop + view.Front * sway * 0.3f);
     }
 
     private void PlaceOffArm(Vector2 shoulder, HeroView view, HeroHandPose main, HeroArmsState state, HeroAim aim)
@@ -221,11 +283,7 @@ public sealed class HeroArms
     {
         if (!_off.Shield.Visible)
         {
-            var sway = state.Swing * FreeHandSway;
-            var hanging = shoulder + new Vector2(
-                view.Side * (sway - 2f) + view.Front * 5f,
-                _rig!.ArmLength * FreeHandDrop + view.Front * sway * 0.3f);
-            return hanging.Lerp(FindBracedHand(shoulder, aim), state.Engagement);
+            return FindHangingHand(shoulder, view, state.Swing, 1f).Lerp(FindBracedHand(shoulder, aim), state.Engagement);
         }
 
         var guard = shoulder + new Vector2(view.Side * (20f + state.Swing * 3f) + view.Front * 2f, 28f + view.Front * 4f);
@@ -248,7 +306,7 @@ public sealed class HeroArms
 
         var size = ShieldHeight / _off.Shield.Texture.GetHeight();
         _off.Shield.Scale = new Vector2(size * (1f - ShieldNarrowing * view.Side * view.Side), size);
-        _off.Shield.ShowBehindParent = view.IsAway;
+        _off.Shield.ShowBehindParent = view.IsAway || _hold.IsOffHanded;
         _off.Shield.SelfModulate = view.IsAway ? ShieldBackShade : Colors.White;
     }
 

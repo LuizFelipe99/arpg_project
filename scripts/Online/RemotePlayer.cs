@@ -9,6 +9,7 @@ namespace ArpgBase.Online;
 public partial class RemotePlayer : Node2D, IEnemyTarget
 {
     private const float AttackMotionSeconds = 0.28f;
+    private const float SlowestAttackSeconds = 0.7f;
 
     private readonly MotionPlayback _playback = new();
 
@@ -16,6 +17,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
     private string _memberName = string.Empty;
     private AuraSprite[] _auraLayers = [];
     private int _shownAttackCount;
+    private float _secondsSinceAttack;
     private float _healthRatio = 1f;
 
     public event Action<float, float>? Struck;
@@ -76,6 +78,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         }
 
         _playback.Advance(delta);
+        _secondsSinceAttack += (float)delta;
         var motion = _playback.Motion;
         GlobalPosition = motion.Position;
         ShowAttack(motion.AttackCount);
@@ -109,7 +112,8 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         }
 
         _shownAttackCount = attackCount;
-        _appearance.PlayAttack(AttackMotionSeconds);
+        _appearance.PlayAttack(Mathf.Clamp(_secondsSinceAttack, AttackMotionSeconds, SlowestAttackSeconds));
+        _secondsSinceAttack = 0f;
     }
 
     private string DescribeMember(PlayerLook look)

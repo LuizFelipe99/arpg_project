@@ -347,22 +347,28 @@
     },
     {
       "id": "bow_shot",
-      "seconds": 0.34,
+      "seconds": 0.62,
       "keys": [
-        { "at": 0, "lean": -3, "weaponReach": 4 },
-        { "at": 0.12, "lean": -8, "forward": -4, "weaponReach": 9, "ease": "Out" },
-        { "at": 0.42, "lean": -3, "forward": -2, "weaponReach": -3 },
-        { "at": 1 }
+        { "at": 0, "lean": -4, "draw": 1, "hold": 1 },
+        { "at": 0.1, "lean": -4, "draw": 1, "hold": 1 },
+        { "at": 0.17, "lean": 2, "forward": 2, "draw": 1.2, "weaponReach": 6, "ease": "Out" },
+        { "at": 0.3, "lean": 0, "draw": 1 },
+        { "at": 0.46, "draw": 0 },
+        { "at": 0.52, "draw": 0, "hold": 1 },
+        { "at": 0.86, "lean": -4, "draw": 1, "hold": 1 },
+        { "at": 1, "draw": 1, "hold": 1 }
       ]
     },
     {
       "id": "bow_power",
       "hasGlow": true,
-      "seconds": 0.52,
+      "seconds": 0.62,
       "keys": [
-        { "at": 0, "lean": 5, "stretch": 0.96, "weaponReach": 6 },
-        { "at": 0.14, "lean": -14, "forward": -9, "stretch": 1.03, "weaponReach": 12, "ease": "Out" },
-        { "at": 0.45, "lean": -9, "forward": -7, "weaponReach": -4 },
+        { "at": 0, "lean": -6, "stretch": 0.96, "draw": 1.1, "hold": 1 },
+        { "at": 0.12, "lean": -8, "stretch": 0.96, "draw": 1.15, "hold": 1 },
+        { "at": 0.2, "lean": -14, "forward": -9, "stretch": 1.03, "weaponReach": 10, "draw": 1.3, "ease": "Out" },
+        { "at": 0.45, "lean": -9, "forward": -7, "draw": 1.1 },
+        { "at": 0.75, "lean": -3, "forward": -2, "draw": 0 },
         { "at": 1 }
       ]
     },
@@ -372,9 +378,11 @@
       "seconds": 0.6,
       "keys": [
         { "at": 0 },
-        { "at": 0.16, "lean": -13, "stretch": 0.93, "weaponReach": 5, "weaponRaise": 0.75, "ease": "Out" },
-        { "at": 0.34, "lean": -9, "lift": 3, "stretch": 1.08, "weaponReach": -2, "weaponRaise": 0.75, "ease": "Out" },
-        { "at": 0.62, "lean": -7, "stretch": 1.02, "weaponReach": 2, "weaponRaise": 0.7 },
+        { "at": 0.08, "hold": 1, "weaponRaise": 0.3 },
+        { "at": 0.3, "lean": -13, "stretch": 0.93, "weaponRaise": 0.75, "draw": 1.1, "hold": 1, "ease": "Out" },
+        { "at": 0.38, "lean": -13, "stretch": 0.93, "weaponRaise": 0.75, "draw": 1.1, "hold": 1 },
+        { "at": 0.46, "lean": -9, "lift": 3, "stretch": 1.08, "weaponReach": 8, "weaponRaise": 0.75, "draw": 1.25, "ease": "Out" },
+        { "at": 0.68, "lean": -7, "stretch": 1.02, "weaponReach": 2, "weaponRaise": 0.7, "draw": 0.8 },
         { "at": 1 }
       ]
     },
@@ -542,22 +550,23 @@
       "seconds": 0.72,
       "hasGlow": true,
       "keys": [
-        { "at": 0 },
-        { "at": 0.18, "lean": -7, "forward": -3, "stretch": 0.95, "weaponReach": 9, "ease": "Out" },
-        { "at": 0.46, "lean": -11, "forward": -5, "stretch": 0.93, "weaponReach": 12 },
-        { "at": 0.54, "lean": -19, "forward": -13, "stretch": 1.04, "weaponReach": -6, "ease": "Out" },
-        { "at": 0.72, "lean": -13, "forward": -10, "stretch": 1.01, "weaponReach": -1 },
+        { "at": 0, "hold": 1 },
+        { "at": 0.2, "lean": -7, "forward": -3, "stretch": 0.95, "draw": 0.7, "hold": 1, "ease": "Out" },
+        { "at": 0.48, "lean": -11, "forward": -5, "stretch": 0.93, "draw": 1.2, "hold": 1 },
+        { "at": 0.55, "lean": -19, "forward": -13, "stretch": 1.04, "weaponReach": 10, "draw": 1.35, "ease": "Out" },
+        { "at": 0.72, "lean": -13, "forward": -10, "stretch": 1.01, "draw": 1 },
         { "at": 1 }
       ]
     },
     {
       "id": "bow_fan",
-      "seconds": 0.42,
+      "seconds": 0.5,
       "hasGlow": true,
       "keys": [
-        { "at": 0, "lean": -3, "weaponReach": 4 },
-        { "at": 0.16, "lean": -9, "forward": -4, "weaponAngle": -24, "weaponReach": 9, "ease": "Out" },
-        { "at": 0.5, "lean": -2, "forward": -2, "weaponAngle": 24, "weaponReach": 5 },
+        { "at": 0, "lean": -4, "weaponAngle": -10, "draw": 1, "hold": 1 },
+        { "at": 0.1, "lean": -6, "weaponAngle": -14, "draw": 1, "hold": 1 },
+        { "at": 0.18, "lean": -8, "forward": -3, "weaponAngle": -8, "weaponReach": 8, "draw": 1.2, "ease": "Out" },
+        { "at": 0.5, "lean": -2, "forward": -2, "weaponAngle": 14, "weaponReach": 4, "draw": 0.9 },
         { "at": 1 }
       ]
     },
@@ -566,12 +575,17 @@
       "seconds": 0.7,
       "hasGlow": true,
       "keys": [
-        { "at": 0, "lean": -3, "weaponReach": 4 },
-        { "at": 0.1, "lean": -9, "forward": -5, "weaponAngle": -7, "weaponReach": 9, "ease": "Out" },
-        { "at": 0.26, "lean": -3, "forward": -2, "weaponAngle": 0, "weaponReach": -2 },
-        { "at": 0.36, "lean": -10, "forward": -6, "weaponAngle": 0, "weaponReach": 9, "ease": "Out" },
-        { "at": 0.52, "lean": -4, "forward": -3, "weaponAngle": 4, "weaponReach": -2 },
-        { "at": 0.62, "lean": -12, "forward": -8, "weaponAngle": 7, "weaponReach": 10, "ease": "Out" },
+        { "at": 0, "lean": -4, "draw": 1, "hold": 1 },
+        { "at": 0.08, "lean": -4, "weaponAngle": -7, "draw": 1, "hold": 1 },
+        { "at": 0.13, "lean": -9, "forward": -5, "weaponAngle": -7, "weaponReach": 8, "draw": 1.15, "ease": "Out" },
+        { "at": 0.21, "lean": -5, "forward": -3, "weaponAngle": -3, "draw": 0.2 },
+        { "at": 0.23, "lean": -5, "forward": -3, "draw": 0.2, "hold": 1 },
+        { "at": 0.35, "lean": -4, "forward": -2, "draw": 1, "hold": 1 },
+        { "at": 0.4, "lean": -10, "forward": -6, "weaponReach": 8, "draw": 1.15, "ease": "Out" },
+        { "at": 0.48, "lean": -6, "forward": -4, "weaponAngle": 3, "draw": 0.2 },
+        { "at": 0.5, "lean": -6, "forward": -4, "weaponAngle": 3, "draw": 0.2, "hold": 1 },
+        { "at": 0.62, "lean": -4, "forward": -3, "weaponAngle": 6, "draw": 1, "hold": 1 },
+        { "at": 0.67, "lean": -12, "forward": -8, "weaponAngle": 7, "weaponReach": 10, "draw": 1.2, "ease": "Out" },
         { "at": 1 }
       ]
     },
@@ -581,12 +595,17 @@
       "hasGlow": true,
       "keys": [
         { "at": 0 },
-        { "at": 0.14, "lean": -12, "stretch": 0.92, "weaponReach": -4, "weaponRaise": 0.78, "ease": "Out" },
-        { "at": 0.24, "lean": -8, "lift": 3, "stretch": 1.07, "weaponReach": 7, "weaponRaise": 0.8, "ease": "Out" },
-        { "at": 0.38, "lean": -12, "stretch": 0.94, "weaponReach": -4, "weaponRaise": 0.86 },
-        { "at": 0.48, "lean": -8, "lift": 4, "stretch": 1.08, "weaponReach": 8, "weaponRaise": 0.88, "ease": "Out" },
-        { "at": 0.62, "lean": -13, "stretch": 0.93, "weaponReach": -4, "weaponRaise": 0.92 },
-        { "at": 0.73, "lean": -9, "lift": 6, "stretch": 1.11, "weaponReach": 10, "weaponRaise": 0.95, "ease": "Out" },
+        { "at": 0.04, "hold": 1, "weaponRaise": 0.4 },
+        { "at": 0.15, "lean": -12, "stretch": 0.92, "weaponRaise": 0.78, "draw": 1.1, "hold": 1, "ease": "Out" },
+        { "at": 0.2, "lean": -8, "lift": 3, "stretch": 1.07, "weaponReach": 7, "weaponRaise": 0.8, "draw": 1.25, "ease": "Out" },
+        { "at": 0.28, "lean": -10, "weaponRaise": 0.82, "draw": 0.2 },
+        { "at": 0.3, "lean": -10, "weaponRaise": 0.83, "draw": 0.2, "hold": 1 },
+        { "at": 0.41, "lean": -12, "stretch": 0.94, "weaponRaise": 0.86, "draw": 1.1, "hold": 1 },
+        { "at": 0.46, "lean": -8, "lift": 4, "stretch": 1.08, "weaponReach": 8, "weaponRaise": 0.88, "draw": 1.25, "ease": "Out" },
+        { "at": 0.54, "lean": -10, "weaponRaise": 0.9, "draw": 0.2 },
+        { "at": 0.56, "lean": -10, "weaponRaise": 0.9, "draw": 0.2, "hold": 1 },
+        { "at": 0.68, "lean": -13, "stretch": 0.93, "weaponRaise": 0.92, "draw": 1.1, "hold": 1 },
+        { "at": 0.73, "lean": -9, "lift": 6, "stretch": 1.11, "weaponReach": 10, "weaponRaise": 0.95, "draw": 1.25, "ease": "Out" },
         { "at": 1 }
       ]
     }

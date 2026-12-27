@@ -216,7 +216,9 @@ public sealed class PlayerAppearance
             pose.WeaponRaise,
             _swing,
             _engagement,
-            _shieldPush);
+            _shieldPush,
+            pose.Draw,
+            pose.Hold);
         _arms.Advance(_body, _facing, state);
         var tip = _arms.WorldHand + Vector2.FromAngle(_arms.WorldAngle) * _arms.WeaponLength;
         _trail.Glow(tip, _playback.GlowStrength);

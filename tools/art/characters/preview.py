@@ -38,7 +38,7 @@ def sample_motion(motion, progress):
     following = next((key for key in motion["keys"] if key["at"] > progress), previous)
     span = following["at"] - previous["at"]
     ratio = soften((progress - previous["at"]) / span, following.get("ease")) if span else 0
-    return [blend(previous.get(name, 0), following.get(name, 0), ratio) for name in ("weaponAngle", "weaponReach", "weaponRaise")]
+    return [blend(previous.get(name, 0), following.get(name, 0), ratio) for name in ("weaponAngle", "weaponReach", "weaponRaise", "draw", "hold")]
 
 
 def save_attack_sheet(skin, weapon, shield, path):
@@ -51,8 +51,8 @@ def save_attack_sheet(skin, weapon, shield, path):
         painter = BodyPainter(skin, Turn(yaw))
         body = painter.draw(step)
         for column, progress in enumerate(ATTACK_TIMES):
-            angle, reach, rise = sample_motion(motion, progress)
-            frame = puppet.compose(body, painter.shoulders(step), step, painter.turn, Aim(90 - yaw, rest + angle, reach, rise))
+            angle, *pose = sample_motion(motion, progress)
+            frame = puppet.compose(body, painter.shoulders(step), step, painter.turn, Aim(90 - yaw, rest + angle, *pose))
             small = frame.resize((cell, cell), Image.Resampling.LANCZOS)
             sheet.paste(small, (column * cell, row * cell), small)
     sheet.save(path)

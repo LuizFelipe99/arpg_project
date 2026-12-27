@@ -5,7 +5,6 @@ import cairocffi as cairo
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
 ICON_DIRECTORY = PROJECT_DIRECTORY / "assets" / "items"
-WEAPON_DIRECTORY = PROJECT_DIRECTORY / "assets" / "skins" / "ranger_weapons"
 
 CANVAS_SIZE = 128
 OUTLINE = (0.12, 0.07, 0.06)
@@ -164,8 +163,7 @@ def render(bow):
 def main():
     for name, bow in BOWS.items():
         surface = render(bow)
-        for directory in (ICON_DIRECTORY, WEAPON_DIRECTORY):
-            surface.write_to_png(str(directory / f"{name}.png"))
+        surface.write_to_png(str(ICON_DIRECTORY / f"{name}.png"))
 
 
 if __name__ == "__main__":

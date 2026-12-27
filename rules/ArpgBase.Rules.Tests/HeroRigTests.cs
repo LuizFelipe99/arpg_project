@@ -94,6 +94,53 @@ public sealed class HeroRigTests
         Assert.True(pose.Hand.Y < -30f);
     }
 
+    [Theory]
+    [InlineData("Staff")]
+    [InlineData("Wand")]
+    public void CastersNeverPointTheWeaponAtTheGround(string holdId)
+    {
+        var hold = Catalog.HeroGrips.Holds.Single(entry => entry.Id == holdId);
+        var shoulders = new HeroShoulders(new Vector2(-20f, 0f), new Vector2(20f, 0f));
+        for (var viewIndex = 0; viewIndex < HeroView.Count; viewIndex++)
+        {
+            var aimAngle = Mathf.Pi / 2f - viewIndex * Mathf.Pi / 4f;
+            foreach (var swing in new[] { -34f, 0f, 26f })
+            {
+                var aim = new HeroAim(aimAngle, Mathf.DegToRad(swing), 0f, 0f);
+                var pose = hold.Aim(shoulders, new HeroView(viewIndex), aim, 48f);
+                Assert.True(Mathf.Sin(pose.Angle) < -0.3f, $"vista {viewIndex} giro {swing}");
+            }
+        }
+    }
+
+    [Fact]
+    public void EveryBowHasAStringThatCanBePulled()
+    {
+        var bows = Catalog.HeroGrips.Grips.Where(grip => Catalog.HeroGrips.GetHold(grip).IsOffHanded).ToList();
+
+        Assert.NotEmpty(bows);
+        Assert.All(bows, bow =>
+        {
+            Assert.NotNull(bow.String);
+            Assert.True(bow.String.X < bow.X);
+            Assert.True(bow.String.FindNock(1f, new HeroView(2)).X < bow.String.RestPoint.X);
+        });
+    }
+
+    [Fact]
+    public void EveryBowMotionPullsAndReleasesTheString()
+    {
+        var bowMotions = Catalog.HeroMotions.Motions.Where(motion => motion.Id.StartsWith("bow_")).ToList();
+
+        Assert.NotEmpty(bowMotions);
+        Assert.All(bowMotions, motion =>
+        {
+            var pulled = motion.Keys.ToList().FindIndex(key => key is { Draw: >= 1f, Hold: 1f });
+            Assert.True(pulled >= 0, motion.Id);
+            Assert.Contains(motion.Keys.Skip(pulled), key => key.Hold == 0f);
+        });
+    }
+
     [Fact]
     public void OnlyTheFrontDiagonalHidesTheFarShoulder()
     {
@@ -158,7 +205,7 @@ public sealed class HeroRigTests
                 var swing = Mathf.Cos(Mathf.Tau * frameIndex / frameCount);
                 var shoulders = rig.GetShoulders(view, true, frameIndex);
                 var pose = hold.Rest(shoulders, view, swing);
-                var isReachable = shoulders.Main.DistanceTo(pose.Hand) <= rig.ArmLength + 1f;
+                var isReachable = hold.FindShoulder(shoulders).DistanceTo(pose.Hand) <= rig.ArmLength + 1f;
                 Assert.True(isReachable, $"{rig.SkinId} {hold.Id} vista {viewIndex} quadro {frameIndex}");
             }
         }
