@@ -119,7 +119,10 @@
         "CastSpeed",
         "Intelligence",
         "ManaRegeneration",
-        "CriticalChance"
+        "CriticalChance",
+        "MaximumMana",
+        "CooldownReduction",
+        "Vitality"
       ],
       "baseItemIds": [
         "ember_staff",
@@ -128,7 +131,66 @@
         "sapphire_ring",
         "bone_ring",
         "moon_amulet",
-        "amber_amulet"
+        "amber_amulet",
+        "runic_robe",
+        "linen_trousers",
+        "traveler_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "FireDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "fireball",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.2
+                }
+              ]
+            }
+          ],
+          "description": "Bola de Fogo causa 15% mais dano e tem 20% mais área."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "fireball",
+              "transformation": "Cluster",
+              "modifiers": [
+                {
+                  "modifier": "TransformationCount",
+                  "value": 4
+                },
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.25
+                }
+              ]
+            }
+          ],
+          "description": "Bola de Fogo se parte em 4 brasas, e cada uma explode de novo com 25% do dano."
+        }
       ]
     },
     {
@@ -145,7 +207,9 @@
         "CastSpeed",
         "Intelligence",
         "ManaRegeneration",
-        "CooldownReduction"
+        "CooldownReduction",
+        "MaximumMana",
+        "Vitality"
       ],
       "baseItemIds": [
         "ice_staff",
@@ -154,7 +218,66 @@
         "sapphire_ring",
         "bone_ring",
         "moon_amulet",
-        "amber_amulet"
+        "amber_amulet",
+        "runic_robe",
+        "linen_trousers",
+        "traveler_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "IceDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "frost_nova",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.2
+                }
+              ]
+            }
+          ],
+          "description": "Nova Glacial causa 15% mais dano e tem 20% mais área."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "frost_nova",
+              "transformation": "RadialShards",
+              "modifiers": [
+                {
+                  "modifier": "TransformationCount",
+                  "value": 10
+                },
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.35
+                }
+              ]
+            }
+          ],
+          "description": "Nova Glacial lança 10 estacas de gelo para todos os lados, com 35% do dano."
+        }
       ]
     },
     {
@@ -172,7 +295,10 @@
         "Intelligence",
         "ManaRegeneration",
         "CriticalChance",
-        "CriticalDamage"
+        "CriticalDamage",
+        "MaximumMana",
+        "CooldownReduction",
+        "Vitality"
       ],
       "baseItemIds": [
         "lightning_staff",
@@ -181,7 +307,62 @@
         "sapphire_ring",
         "bone_ring",
         "moon_amulet",
-        "amber_amulet"
+        "amber_amulet",
+        "runic_robe",
+        "linen_trousers",
+        "traveler_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "LightningDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "chain_lightning",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Count",
+                  "value": 2
+                }
+              ]
+            }
+          ],
+          "description": "Tempestade em Cadeia causa 15% mais dano e alcança mais 2 alvos."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "chain_lightning",
+              "transformation": "BurstingTargets",
+              "modifiers": [
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.2
+                }
+              ]
+            }
+          ],
+          "description": "Cada inimigo atingido pela Tempestade em Cadeia estoura e fere quem estiver perto com 20% do dano."
+        }
       ]
     },
     {
@@ -199,7 +380,10 @@
         "Intelligence",
         "ManaRegeneration",
         "CriticalDamage",
-        "LifeOnKill"
+        "LifeOnKill",
+        "MaximumMana",
+        "CooldownReduction",
+        "Vitality"
       ],
       "baseItemIds": [
         "death_staff",
@@ -209,7 +393,61 @@
         "sapphire_ring",
         "bone_ring",
         "moon_amulet",
-        "amber_amulet"
+        "amber_amulet",
+        "linen_trousers",
+        "traveler_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "DeathDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "harvest",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.2
+                }
+              ]
+            }
+          ],
+          "description": "Colheita causa 15% mais dano e tem 20% mais alcance."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "harvest",
+              "transformation": "BurstingTargets",
+              "modifiers": [
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.25
+                }
+              ]
+            }
+          ],
+          "description": "Cada inimigo atingido pela Colheita estoura e fere quem estiver perto com 25% do dano."
+        }
       ]
     },
     {
@@ -226,7 +464,9 @@
         "CastSpeed",
         "Intelligence",
         "ManaRegeneration",
-        "MaximumMana"
+        "MaximumMana",
+        "CooldownReduction",
+        "Vitality"
       ],
       "baseItemIds": [
         "poison_staff",
@@ -235,7 +475,58 @@
         "sapphire_ring",
         "bone_ring",
         "moon_amulet",
-        "amber_amulet"
+        "amber_amulet",
+        "runic_robe",
+        "linen_trousers",
+        "traveler_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "PoisonDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "raise_skeletons",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Count",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "description": "Erguer Esqueletos invoca mais 1 esqueleto."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "raise_skeletons",
+              "transformation": "Exploding",
+              "modifiers": [
+                {
+                  "modifier": "TransformationPower",
+                  "value": 1.5
+                }
+              ]
+            }
+          ],
+          "description": "Quando somem, os esqueletos explodem com 150% do dano."
+        }
       ]
     },
     {
@@ -252,7 +543,9 @@
         "CriticalDamage",
         "Strength",
         "LifeOnKill",
-        "SkillDamage"
+        "SkillDamage",
+        "Vitality",
+        "MoveSpeed"
       ],
       "baseItemIds": [
         "great_axe",
@@ -262,7 +555,71 @@
         "leather_armor",
         "ruby_ring",
         "bone_ring",
-        "amber_amulet"
+        "amber_amulet",
+        "hide_pants",
+        "studded_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "PhysicalDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "whirlwind",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.25
+                }
+              ]
+            }
+          ],
+          "description": "Redemoinho de Machados causa 15% mais dano e tem 25% mais área."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "whirlwind",
+              "transformation": "Pulling",
+              "modifiers": [
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.6
+                }
+              ]
+            },
+            {
+              "skillId": "whirlwind",
+              "transformation": "FinalEruption",
+              "modifiers": [
+                {
+                  "modifier": "FinalBlast",
+                  "value": 3
+                }
+              ]
+            }
+          ],
+          "description": "Redemoinho de Machados puxa os inimigos para o centro e termina em uma explosão que vale 3 acertos."
+        }
       ]
     },
     {
@@ -290,7 +647,75 @@
         "great_helm",
         "plate_armor",
         "ruby_ring",
-        "wolf_amulet"
+        "wolf_amulet",
+        "chain_leggings",
+        "iron_greaves",
+        "iron_girdle"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "BlockChance",
+              "value": 0.04
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "retaliation",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.25
+                }
+              ]
+            }
+          ],
+          "description": "Retaliação causa 15% mais dano e tem 25% mais área."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "retaliation",
+              "transformation": "Echo",
+              "modifiers": [
+                {
+                  "modifier": "TransformationCount",
+                  "value": 1
+                },
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.4
+                }
+              ]
+            },
+            {
+              "skillId": "retaliation",
+              "transformation": "Stunning",
+              "modifiers": [
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.6
+                }
+              ]
+            }
+          ],
+          "description": "Retaliação repete o golpe com 40% do dano e atordoa por 0,6 segundo."
+        }
       ]
     },
     {
@@ -306,14 +731,74 @@
         "AttackSpeed",
         "Dexterity",
         "PhysicalDamage",
-        "PhysicalSkillLevels"
+        "PhysicalSkillLevels",
+        "Vitality"
       ],
       "baseItemIds": [
         "duelist_rapier",
         "duelist_saber",
         "iron_helmet",
         "bone_ring",
-        "amber_amulet"
+        "amber_amulet",
+        "leather_armor",
+        "hide_pants",
+        "studded_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "CriticalDamage",
+              "value": 0.1
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "blade_dance",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.2
+                }
+              ]
+            }
+          ],
+          "description": "Dança das Lâminas causa 15% mais dano e tem 20% mais área."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "blade_dance",
+              "transformation": "HuntingSparks",
+              "modifiers": [
+                {
+                  "modifier": "TransformationCount",
+                  "value": 2
+                },
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.3
+                }
+              ]
+            }
+          ],
+          "description": "A cada giro, Dança das Lâminas lança 2 lâminas nos inimigos próximos, com 30% do dano."
+        }
       ]
     },
     {
@@ -338,7 +823,65 @@
         "iron_helmet",
         "leather_armor",
         "sapphire_ring",
-        "moon_amulet"
+        "moon_amulet",
+        "hide_pants",
+        "studded_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "PhysicalDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "multishot",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.1
+                },
+                {
+                  "modifier": "Count",
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "description": "Tiro Múltiplo dispara mais 1 flecha e causa 10% mais dano."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "multishot",
+              "transformation": "Ricochet",
+              "modifiers": [
+                {
+                  "modifier": "TransformationCount",
+                  "value": 2
+                },
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.5
+                }
+              ]
+            }
+          ],
+          "description": "As flechas do Tiro Múltiplo saltam para mais 2 inimigos, com 50% do dano."
+        }
       ]
     },
     {
@@ -354,13 +897,74 @@
         "AttackSpeed",
         "SkillDamage",
         "Dexterity",
-        "ManaRegeneration"
+        "ManaRegeneration",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "venom_bow",
         "iron_helmet",
         "bone_ring",
-        "amber_amulet"
+        "amber_amulet",
+        "leather_armor",
+        "hide_pants",
+        "studded_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "PoisonDamage",
+              "value": 0.08
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "toxic_cloud",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.15
+                },
+                {
+                  "modifier": "Radius",
+                  "value": 0.25
+                }
+              ]
+            }
+          ],
+          "description": "Nuvem Tóxica causa 15% mais dano e tem 25% mais área."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "toxic_cloud",
+              "transformation": "Seeking",
+              "modifiers": []
+            },
+            {
+              "skillId": "toxic_cloud",
+              "transformation": "FinalEruption",
+              "modifiers": [
+                {
+                  "modifier": "FinalBlast",
+                  "value": 3
+                }
+              ]
+            }
+          ],
+          "description": "Nuvem Tóxica persegue os inimigos e termina em uma explosão que vale 3 acertos."
+        }
       ]
     },
     {
@@ -377,14 +981,71 @@
         "ResistancePenetration",
         "PhysicalDamage",
         "PhysicalSkillLevels",
-        "Dexterity"
+        "Dexterity",
+        "MaximumMana",
+        "MoveSpeed"
       ],
       "baseItemIds": [
         "long_bow",
         "hunting_bow",
         "iron_helmet",
         "bone_ring",
-        "amber_amulet"
+        "amber_amulet",
+        "leather_armor",
+        "hide_pants",
+        "studded_boots",
+        "leather_belt"
+      ],
+      "tiers": [
+        {
+          "pieces": 2,
+          "stats": [
+            {
+              "stat": "CriticalChance",
+              "value": 0.03
+            }
+          ],
+          "skillEffects": [],
+          "description": ""
+        },
+        {
+          "pieces": 4,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "piercing_arrow",
+              "transformation": null,
+              "modifiers": [
+                {
+                  "modifier": "Damage",
+                  "value": 0.12
+                },
+                {
+                  "modifier": "Cooldown",
+                  "value": -0.1
+                }
+              ]
+            }
+          ],
+          "description": "Flecha Perfurante causa 12% mais dano e recarrega 10% mais rápido."
+        },
+        {
+          "pieces": 6,
+          "stats": [],
+          "skillEffects": [
+            {
+              "skillId": "piercing_arrow",
+              "transformation": "BurstingTargets",
+              "modifiers": [
+                {
+                  "modifier": "TransformationPower",
+                  "value": 0.3
+                }
+              ]
+            }
+          ],
+          "description": "Cada inimigo atravessado pela Flecha Perfurante estoura e fere quem estiver perto com 30% do dano."
+        }
       ]
     }
   ]

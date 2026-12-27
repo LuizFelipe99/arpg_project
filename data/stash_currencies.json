@@ -49,6 +49,13 @@
     "column": 6
   },
   {
+    "kind": "Essence",
+    "currencyId": "bond",
+    "groupId": "essences",
+    "row": 0,
+    "column": 7
+  },
+  {
     "kind": "Gem",
     "currencyId": "gem_ruby_1",
     "groupId": "gems",

@@ -10,7 +10,7 @@
       "Weapon",
       "Ring"
     ],
-    "weight": 30,
+    "weight": 26,
     "classId": null
   },
   {
@@ -68,12 +68,13 @@
     },
     "slots": [
       "Armor",
-      "Ring",
       "Helmet",
       "Pants",
       "Shield",
-      "Amulet",
-      "Belt"
+      "Belt",
+      "Boots",
+      "Ring",
+      "Amulet"
     ],
     "weight": 30,
     "classId": null
@@ -81,15 +82,27 @@
   {
     "range": {
       "stat": "MoveSpeed",
-      "minimum": 0.03,
-      "maximum": 0.08,
+      "minimum": 0.05,
+      "maximum": 0.1,
       "scalesWithLevel": false
     },
     "slots": [
-      "Armor",
-      "Ring"
+      "Boots"
     ],
-    "weight": 12,
+    "weight": 25,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "MoveSpeed",
+      "minimum": 0.02,
+      "maximum": 0.05,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Pants"
+    ],
+    "weight": 10,
     "classId": null
   },
   {
@@ -116,8 +129,7 @@
       "fullPowerLevel": 60
     },
     "slots": [
-      "Armor",
-      "Boots"
+      "Amulet"
     ],
     "weight": 10,
     "classId": null
@@ -131,8 +143,7 @@
       "fullPowerLevel": 60
     },
     "slots": [
-      "Armor",
-      "Boots"
+      "Amulet"
     ],
     "weight": 10,
     "classId": null
@@ -145,8 +156,6 @@
       "scalesWithLevel": true
     },
     "slots": [
-      "Armor",
-      "Helmet",
       "Amulet"
     ],
     "weight": 12,
@@ -174,12 +183,12 @@
       "scalesWithLevel": true
     },
     "slots": [
-      "Weapon",
       "Helmet",
       "Armor",
       "Pants",
-      "Ring",
-      "Belt"
+      "Shield",
+      "Belt",
+      "Ring"
     ],
     "weight": 18,
     "classId": null
@@ -192,11 +201,11 @@
       "scalesWithLevel": false
     },
     "slots": [
-      "Weapon",
-      "Ring",
       "Helmet",
       "Amulet",
-      "Belt"
+      "Ring",
+      "Belt",
+      "Boots"
     ],
     "weight": 15,
     "classId": null
@@ -243,11 +252,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 9,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "FireDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
     "classId": "arcanist"
   },
   {
@@ -260,11 +281,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 9,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "IceDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
     "classId": "arcanist"
   },
   {
@@ -277,11 +310,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 9,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "LightningDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
     "classId": "arcanist"
   },
   {
@@ -294,11 +339,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 9,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "DeathDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
     "classId": "arcanist"
   },
   {
@@ -311,11 +368,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 9,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "PoisonDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
     "classId": "arcanist"
   },
   {
@@ -326,9 +395,10 @@
       "scalesWithLevel": true
     },
     "slots": [
-      "Shield",
       "Armor",
       "Pants",
+      "Shield",
+      "Belt",
       "Ring"
     ],
     "weight": 12,
@@ -342,10 +412,11 @@
       "scalesWithLevel": true
     },
     "slots": [
-      "Boots",
+      "Armor",
       "Pants",
-      "Ring",
-      "Weapon"
+      "Boots",
+      "Belt",
+      "Ring"
     ],
     "weight": 12,
     "classId": null
@@ -360,6 +431,8 @@
     "slots": [
       "Weapon",
       "Helmet",
+      "Armor",
+      "Pants",
       "Amulet",
       "Ring"
     ],
@@ -376,9 +449,9 @@
     "slots": [
       "Helmet",
       "Amulet",
-      "Weapon",
-      "Boots",
-      "Belt"
+      "Shield",
+      "Belt",
+      "Boots"
     ],
     "weight": 12,
     "classId": null
@@ -442,10 +515,11 @@
     },
     "slots": [
       "Armor",
-      "Ring",
+      "Pants",
       "Shield",
-      "Amulet",
-      "Belt"
+      "Belt",
+      "Boots",
+      "Amulet"
     ],
     "weight": 14,
     "classId": null
@@ -460,11 +534,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 18,
+    "classId": "viking"
+  },
+  {
+    "range": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 6,
     "classId": "viking"
   },
   {
@@ -530,8 +616,7 @@
     "slots": [
       "Helmet",
       "Amulet",
-      "Ring",
-      "Weapon"
+      "Boots"
     ],
     "weight": 10,
     "classId": null,
@@ -665,11 +750,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 18,
+    "classId": "duelist"
+  },
+  {
+    "range": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 6,
     "classId": "duelist"
   },
   {
@@ -762,11 +859,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 14,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 5,
     "classId": "volley"
   },
   {
@@ -779,11 +888,23 @@
     },
     "slots": [
       "Weapon",
-      "Amulet",
-      "Helmet",
-      "Shield"
+      "Amulet"
     ],
     "weight": 9,
+    "classId": "volley"
+  },
+  {
+    "range": {
+      "stat": "PoisonDamage",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
     "classId": "volley"
   },
   {
@@ -796,8 +917,7 @@
     "slots": [
       "Weapon",
       "Helmet",
-      "Amulet",
-      "Ring"
+      "Amulet"
     ],
     "weight": 12,
     "classId": "volley"
@@ -835,5 +955,31 @@
     "classId": "volley",
     "minimumRarityId": "rare",
     "minimumItemLevel": 15
+  },
+  {
+    "range": {
+      "stat": "Strength",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 8,
+    "classId": "viking"
+  },
+  {
+    "range": {
+      "stat": "Dexterity",
+      "minimum": 2,
+      "maximum": 4,
+      "scalesWithLevel": true
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 8,
+    "classId": "duelist"
   }
 ]

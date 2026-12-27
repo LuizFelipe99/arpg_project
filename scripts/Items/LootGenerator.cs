@@ -8,6 +8,8 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     private const float EliteRarityWeightMultiplier = 4f;
     private const int MinimumBossAffixCount = 3;
 
+    private static readonly HashSet<StatType> NoStats = [];
+
     public ItemInstance Generate(int itemLevel, LootQuality quality, float rarityBonus)
     {
         return Generate(itemLevel, quality, rarityBonus, null);
@@ -89,6 +91,11 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return Create(candidates[random.Next(candidates.Count)], rarity, itemLevel);
     }
 
+    public ItemDefinition PickDefinition(IReadOnlyList<ItemDefinition> definitions)
+    {
+        return definitions[random.Next(definitions.Count)];
+    }
+
     private static float WeighSlot(EquipmentSlot slot, LootSpecialty? specialty)
     {
         return specialty is not null && specialty.Slots.Contains(slot) ? specialty.WeightMultiplier : 1f;
@@ -97,7 +104,7 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     public ItemInstance Create(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
         var statRolls = new List<StatRoll> { RollStat(definition.BaseStat, rarity, itemLevel) };
-        statRolls.AddRange(RollAffixes(definition, rarity, itemLevel));
+        statRolls.AddRange(RollAffixes(definition, rarity, itemLevel, rarity.AffixCount, NoStats, catalog.SlotAffinities.Guarantees(rarity)));
         var socketCount = random.Next(rarity.MaximumSockets + 1);
         return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls, socketCount);
     }
@@ -111,11 +118,6 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return catalog.GetGem(GemDefinition.CreateId(type.Id, qualityIndex));
     }
 
-    public IEnumerable<StatRoll> RollAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
-    {
-        return RollAffixes(definition, rarity, itemLevel, rarity.AffixCount);
-    }
-
     public StatRoll RollAffix(IReadOnlyList<AffixDefinition> candidates, RarityDefinition rarity, int itemLevel)
     {
         var selectedAffix = random.PickWeighted(candidates, affix => affix.Weight);
@@ -126,38 +128,36 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         ItemDefinition definition,
         RarityDefinition rarity,
         int itemLevel,
-        int affixCount)
-    {
-        return RollAffixes(definition, rarity, itemLevel, affixCount, new HashSet<StatType>());
-    }
-
-    public IEnumerable<StatRoll> RollAffixes(
-        ItemDefinition definition,
-        RarityDefinition rarity,
-        int itemLevel,
         int affixCount,
-        IReadOnlySet<StatType> excludedStats)
+        IReadOnlySet<StatType> excludedStats,
+        bool guaranteesSignature = false)
     {
         var availableAffixes = ListAvailableAffixes(definition, rarity, itemLevel)
             .Where(affix => !excludedStats.Contains(affix.Range.Stat))
             .ToList();
 
+        var affinity = catalog.SlotAffinities.Get(definition.Slot);
+        var needsSignature = guaranteesSignature && !excludedStats.Any(affinity.Includes);
         var focusedAffixCount = definition.Build is null ? 0 : catalog.BuildRules.CountFocusedAffixes(affixCount);
         for (var affixIndex = 0; affixIndex < affixCount && availableAffixes.Count > 0; affixIndex++)
         {
-            var candidates = affixIndex < focusedAffixCount
-                ? PreferFocusedAffixes(availableAffixes, definition.Build!)
-                : availableAffixes;
+            var isLastChance = needsSignature && affixIndex == affixCount - 1;
+            var candidates = isLastChance
+                ? PreferAffixes(availableAffixes, affinity.SignatureStats)
+                : affixIndex < focusedAffixCount
+                    ? PreferAffixes(availableAffixes, definition.Build!.FocusStats)
+                    : availableAffixes;
             var selectedAffix = random.PickWeighted(candidates, affix => affix.Weight);
             availableAffixes.RemoveAll(affix => affix.Range.Stat == selectedAffix.Range.Stat);
+            needsSignature &= !affinity.Includes(selectedAffix.Range.Stat);
             yield return RollStat(selectedAffix.Range, rarity, itemLevel);
         }
     }
 
-    private static List<AffixDefinition> PreferFocusedAffixes(List<AffixDefinition> affixes, BuildDefinition build)
+    private static List<AffixDefinition> PreferAffixes(List<AffixDefinition> affixes, IReadOnlyList<StatType> preferredStats)
     {
-        var focusedAffixes = affixes.Where(affix => build.FocusStats.Contains(affix.Range.Stat)).ToList();
-        return focusedAffixes.Count > 0 ? focusedAffixes : affixes;
+        var preferredAffixes = affixes.Where(affix => preferredStats.Contains(affix.Range.Stat)).ToList();
+        return preferredAffixes.Count > 0 ? preferredAffixes : affixes;
     }
 
     public List<AffixDefinition> ListAvailableAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)

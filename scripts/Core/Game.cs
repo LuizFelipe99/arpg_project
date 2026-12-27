@@ -250,7 +250,7 @@ public partial class Game : Node2D, ILiveAccount
         _room.GroundItems.Initialize(_room, _lootSpawner, _player, _catalog, _actions, _autosave.SavePendingChanges);
         return new HudServices(
             new ItemForge(_catalog, lootGenerator, _random),
-            new EssenceCrafter(_catalog, lootGenerator),
+            new EssenceCrafter(_catalog, lootGenerator, _player.Character.Class),
             _stash,
             CreateCurrencyStash(),
             _wallet,

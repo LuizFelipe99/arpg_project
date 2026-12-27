@@ -4,13 +4,14 @@ using ArpgBase.Players;
 
 namespace ArpgBase.Interface;
 
-public sealed class ItemDescriber(GameCatalog catalog)
+public sealed class ItemDescriber(GameCatalog catalog, Character character)
 {
     private const string MutedColorHex = "9c95a8";
     private const string GainColorHex = "7fe08a";
     private const string LossColorHex = "ff7a6b";
     private const string AnchorColorHex = "7fa8e0";
     private const string LoreColorHex = "c9ad7f";
+    private const string SetColorHex = "4fd1b5";
 
     private readonly ItemStatMeasurer _measurer = new(catalog);
 
@@ -24,10 +25,12 @@ public sealed class ItemDescriber(GameCatalog catalog)
             + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n")
             + DescribeRarity(rarity)
             + DescribeFocus(definition)
+            + DescribeAffinity(definition, showsRanges)
             + DescribeBuild(definition)
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
             + DescribeUniqueEffect(definition)
+            + DescribeSet(definition)
             + DescribeSockets(item)
             + DescribeAnchor(item);
     }
@@ -55,6 +58,26 @@ public sealed class ItemDescriber(GameCatalog catalog)
             .OrderByDescending(roll => roll.Value > 0f)
             .Select(DescribeChange);
         return Localize($"\n\n[color=#{MutedColorHex}]Ao equipar:[/color]\n{string.Join("\n", differenceLines)}");
+    }
+
+    private string DescribeSet(ItemDefinition definition)
+    {
+        if (definition.Build is not { } build)
+        {
+            return string.Empty;
+        }
+
+        var equippedCount = character.EquippedSets.CountPieces(build);
+        var tierLines = build.Tiers.Select(tier => DescribeTier(tier, equippedCount));
+        return Localize($"\n\n[color=#{SetColorHex}]Conjunto {build.Suffix}[/color] [color=#{MutedColorHex}]({equippedCount} equipadas)[/color]\n")
+            + string.Join("\n", tierLines);
+    }
+
+    private static string DescribeTier(SetTier tier, int equippedCount)
+    {
+        var colorHex = equippedCount >= tier.Pieces ? GainColorHex : MutedColorHex;
+        var effects = tier.Stats.Select(StatFormatter.Describe).Append(tier.Description).Where(text => text.Length > 0);
+        return Localize($"[color=#{colorHex}]{tier.Pieces} peças: {string.Join(". ", effects)}[/color]");
     }
 
     private string DescribeUniqueEffect(ItemDefinition definition)
@@ -110,6 +133,14 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private static string DescribeFocus(ItemDefinition definition)
     {
         return definition.Focus is null ? string.Empty : $"[color=#{MutedColorHex}]{definition.Focus}[/color]\n";
+    }
+
+    private string DescribeAffinity(ItemDefinition definition, bool showsDetails)
+    {
+        var affinity = catalog.SlotAffinities.Get(definition.Slot);
+        return showsDetails
+            ? Localize($"[color=#{MutedColorHex}]Afinidade {affinity.Name}: {affinity.Description}[/color]\n")
+            : Localize($"[color=#{MutedColorHex}]Afinidade {affinity.Name}[/color]\n");
     }
 
     private string DescribeBuild(ItemDefinition definition)

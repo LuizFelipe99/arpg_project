@@ -8,7 +8,8 @@ public enum EssenceEffect
     SealSocket,
     AnchorAffix,
     MutateAffix,
-    AscendRarity
+    AscendRarity,
+    BindSet
 }
 
 public sealed record EssenceDefinition(

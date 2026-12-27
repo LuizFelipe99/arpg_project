@@ -58,7 +58,7 @@ public sealed class RulesOutsideGodotTests
         var lootGenerator = new LootGenerator(Catalog, new Random(3));
         var item = lootGenerator.Create(Catalog.Items[0], Catalog.GetRarity("rare"), 20);
 
-        var modifiedItem = new EssenceCrafter(Catalog, lootGenerator).Apply(item, Catalog.GetEssence("chaos"));
+        var modifiedItem = new EssenceCrafter(Catalog, lootGenerator, Catalog.Classes[0]).Apply(item, Catalog.GetEssence("chaos"));
 
         Assert.NotNull(modifiedItem);
         Assert.Equal(item.DefinitionId, modifiedItem.DefinitionId);

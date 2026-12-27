@@ -8,7 +8,7 @@ public sealed record UniqueEffect(
     string SkillId,
     SkillTransformation? Transformation,
     IReadOnlyList<UniqueModifier> Modifiers,
-    string Description);
+    string Description = "");
 
 public sealed record UniqueDefinition(
     string Id,

@@ -99,5 +99,20 @@
     "bossDropChance": 0.03,
     "stackLimit": 999,
     "riftBossDropChance": 0.45
+  },
+  {
+    "id": "bond",
+    "name": "Essência do Vínculo",
+    "shortName": "Vínculo",
+    "summary": "vira peça de conjunto",
+    "effect": "BindSet",
+    "description": "Transforma um item Raro ou melhor em uma peça de conjunto da sua classe. Os bônus não mudam. Usada em uma peça de conjunto, troca o conjunto.",
+    "iconPath": "res://assets/essences/essence_bond.png",
+    "colorHex": "4fd1b5",
+    "goldCost": 200,
+    "eliteDropChance": 0.008,
+    "bossDropChance": 0.12,
+    "stackLimit": 999,
+    "riftBossDropChance": 0.4
   }
 ]
