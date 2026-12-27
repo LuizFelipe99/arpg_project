@@ -5,7 +5,7 @@ using ArpgBase.World;
 
 namespace ArpgBase.Core;
 
-public sealed class StoryTeller(QuestRules rules, Character character, Action<string, StoryTone> narrate)
+public sealed class StoryTeller(QuestRules rules, Character character, Action<StoryLine> narrate)
 {
     private readonly HashSet<string> _describedZoneIds = [];
     private Boss? _greetedBoss;
@@ -16,7 +16,7 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
         {
             foreach (var line in rules.Prologue)
             {
-                narrate(line, StoryTone.Narration);
+                narrate(new StoryLine(StoryTone.Narration, line));
             }
 
             _describedZoneIds.Add(zone.Id);
@@ -25,7 +25,7 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
 
         if (_describedZoneIds.Add(zone.Id) && rules.ZoneLines.TryGetValue(zone.Id, out var zoneLine))
         {
-            narrate(zoneLine, StoryTone.Place);
+            narrate(new StoryLine(StoryTone.Place, zoneLine));
         }
     }
 
@@ -47,9 +47,11 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
 
     public void TellMemory(MemoryDefinition memory, MemoryLog memories)
     {
-        narrate(memory.Text, StoryTone.Narration);
-        narrate(
-            Localize($"Memória guardada no Diário [J]: {memories.FoundIds.Count}/{memories.Memories.Count}"), StoryTone.Quest);
+        narrate(new StoryLine(StoryTone.Narration, memory.Text));
+        narrate(new StoryLine(
+            StoryTone.Quest,
+            Localize($"{memories.FoundIds.Count} de {memories.Memories.Count} guardadas no Diário [J]"),
+            Localize("Memória encontrada")));
     }
 
     private bool IsNewHero()
@@ -62,7 +64,7 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
     {
         if (rules.BossLines.TryGetValue(boss.Definition.Id, out var lines))
         {
-            narrate($"{boss.Definition.Name.Split(',')[0]}: “{choose(lines)}”", StoryTone.Speech);
+            narrate(new StoryLine(StoryTone.Speech, $"“{choose(lines)}”", boss.Definition.Name.Split(',')[0]));
         }
     }
 }

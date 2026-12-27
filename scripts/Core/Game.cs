@@ -195,7 +195,8 @@ public partial class Game : Node2D, ILiveAccount
 
     private void AnnounceQuest(QuestDefinition quest)
     {
-        _hud.Narrate(Localize($"Missão cumprida: {quest.Title}. A recompensa está no Diário [J]."), StoryTone.Quest);
+        _hud.Narrate(new StoryLine(
+            StoryTone.Quest, Localize($"{quest.Title}\nA recompensa está no Diário [J]"), Localize("Missão cumprida")));
     }
 
     private void RecordQuestKill(ZoneDefinition zone, bool isElite)

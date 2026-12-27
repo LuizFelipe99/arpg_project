@@ -1414,7 +1414,6 @@
   "Libere um espaço na mochila.": "Free up a slot in the backpack.",
   "As chaves só servem a partir da Fenda nível {0}.": "Keys are only useful from Rift level {0} on.",
   "Contrato cumprido!\n{0}\n+{1} Marcas do Caçador": "Contract fulfilled!\n{0}\n+{1} Hunter's Marks",
-  "Missão cumprida: {0}. A recompensa está no Diário [J].": "Quest complete: {0}. The reward is in the Journal [J].",
   "Espere o servidor responder": "Wait for the server to answer",
   "{0}: {1} mecânicas de mapa (Tab mostra onde)": "{0}: {1} map mechanics (Tab shows where)",
   "O Campo de Testes só abre fora da sala": "The Training Grounds only open outside the room",
@@ -1472,7 +1471,6 @@
   "Guardião da Fenda nível {0}\n{1}": "Level {0} Rift guardian\n{1}",
   "Fenda nível {0}\nEncha a barra com abates": "Level {0} Rift\nFill the bar with kills",
   "Fenda nível {0}\nRegras: {1}": "Level {0} Rift\nRules: {1}",
-  "Memória guardada no Diário [J]: {0}/{1}": "Memory saved in the Journal [J]: {0}/{1}",
   "Campo de Testes": "Training Grounds",
   "Nevasca! Acompanhe o abrigo azul!": "Blizzard! Follow the blue shelter!",
   "CATACLISMO! Corra para um círculo azul!": "CATACLYSM! Run to a blue circle!",
@@ -2314,5 +2312,9 @@
   " e ": " and ",
   "Por ponto:": "Per point:",
   "em 1 alvo": "on 1 target",
-  "Selado: já trocou um encaixe por um bônus": "Sealed: already traded a socket for a bonus"
+  "Selado: já trocou um encaixe por um bônus": "Sealed: already traded a socket for a bonus",
+  "{0}\nA recompensa está no Diário [J]": "{0}\nThe reward is in the Journal [J]",
+  "Missão cumprida": "Quest complete",
+  "{0} de {1} guardadas no Diário [J]": "{0} of {1} saved in the Journal [J]",
+  "Memória encontrada": "Memory found"
 }
