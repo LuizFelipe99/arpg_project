@@ -16,6 +16,7 @@ public sealed record UniqueDefinition(
     string BossEnemyId,
     string ClassId,
     string BaseItemId,
+    string Lore,
     UniqueEffect Effect);
 
 public sealed record UniqueRules(

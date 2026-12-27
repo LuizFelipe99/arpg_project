@@ -22,6 +22,9 @@ public sealed record CharacterSave
     public int HighestRiftLevel { get; init; }
     public List<string> DefeatedRiftBossIds { get; init; } = [];
     public Contracts.ContractSave? Contracts { get; init; }
+    public Dictionary<string, int> QuestProgress { get; init; } = [];
+    public List<string> ClaimedQuestIds { get; init; } = [];
+    public List<string> FoundMemoryIds { get; init; } = [];
     public List<string> TormentVictoryIds { get; init; } = [];
     public Dictionary<string, int> TormentKeys { get; init; } = [];
     public Dictionary<string, int> SkillRanks { get; init; } = [];
@@ -30,6 +33,9 @@ public sealed record CharacterSave
     public string? ClassId { get; init; }
     public Dictionary<CharacterAttribute, int> AttributePoints { get; init; } = [];
     public string? SkinId { get; init; }
+    public string? AuraId { get; init; }
+    public string? CompanionOutfitId { get; init; }
+    public string? TitleId { get; init; }
     public List<ItemInstance> Inventory { get; init; } = [];
     public Dictionary<EquipmentSlot, ItemInstance> Equipment { get; init; } = [];
     public Dictionary<EquipmentSlot, ItemInstance> ReserveWeaponSet { get; init; } = [];
@@ -48,6 +54,7 @@ public sealed record CharacterSave
     public int ParagonLevel { get; init; }
     public float ParagonExperience { get; init; }
     public Dictionary<string, int> ParagonRanks { get; init; } = [];
+    public Dictionary<string, int> EnemyKills { get; init; } = [];
 
     public Dictionary<PotionType, int> Potions { get; init; } = new()
     {

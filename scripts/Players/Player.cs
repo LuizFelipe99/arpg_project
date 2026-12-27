@@ -2,6 +2,7 @@ using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
+using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
 using Godot;
 
@@ -22,6 +23,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float AttackMotionSeconds = 0.25f;
     private const float ParalysisImmunitySeconds = 3f;
     private const float ParalysisRingRadius = 24f;
+    private const float MaximumBlockChance = 0.6f;
+    private const float PercentScale = 100f;
 
     private static readonly Vector2 HandPosition = new(0f, -16f);
     public static readonly Color DashTint = new(0.6f, 0.85f, 1f, 0.7f);
@@ -65,6 +68,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private int _flickerId;
     private float _aimAngle;
     private int _attackCount;
+    private AuraSprite[] _auraLayers = [];
 
     public event Action<ShotRequest>? ShotRequested;
     public event Action<SkillCast>? SkillCast;
@@ -76,6 +80,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     public Character Character { get; private set; } = null!;
     public PlayerVitals Vitals { get; private set; } = null!;
+    public CombatStyle Style { get; private set; } = null!;
     public PlayerCamera Camera { get; private set; } = null!;
     public Sprite2D BodySprite { get; private set; } = null!;
     public Cooldown DashCooldown { get; } = new();
@@ -102,6 +107,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     {
         Character = character;
         Vitals = new PlayerVitals(character);
+        Style = CombatStyle.Create(catalog.GetCombatStyle(character.Class));
         Camera = GetNode<PlayerCamera>("Camera");
         _catalog = catalog;
         _commandSource = commandSource;
@@ -111,11 +117,21 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _appearance = new PlayerAppearance(body, weapon, character.Look, catalog);
         SkillCast += cast => ShowSkill(cast.Profile, cast.Direction);
         AddOverheadBars();
-        character.Changed += () => _appearance.Wear(character.Look);
+        _auraLayers = AuraSprite.Attach(this, character.Look.Aura);
+        character.Changed += () => Wear(character.Look);
         character.PotionBelt.EffectsChanged += QueueRedraw;
         foreach (var skill in catalog.Skills)
         {
             _skillCooldowns[skill.Id] = new Cooldown();
+        }
+    }
+
+    private void Wear(PlayerLook look)
+    {
+        _appearance.Wear(look);
+        foreach (var auraLayer in _auraLayers)
+        {
+            auraLayer.Wear(look.Aura);
         }
     }
 
@@ -138,6 +154,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         Character = character;
         Vitals = new PlayerVitals(character);
+        Style = CombatStyle.Create(_catalog.GetCombatStyle(character.Class));
     }
 
     public void Shadow(Vector2 position)
@@ -168,6 +185,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         AdvanceTimers(elapsedSeconds);
         Character.PotionBelt.Advance(elapsedSeconds);
         Vitals.Regenerate(elapsedSeconds);
+        Style.Advance(new StyleMoment(elapsedSeconds, IsOnTheMove(command)));
         if (IsParalyzed && _leapDuration.IsReady)
         {
             StayParalyzed(command, aimDirection, elapsedSeconds);
@@ -198,7 +216,12 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         MessageRaised?.Invoke("Rebobinado!");
     }
 
-        public bool StrikeAndParalyze(float damage, float paralysisSeconds)
+    private bool IsOnTheMove(PlayerCommand command)
+    {
+        return command.MoveDirection != Vector2.Zero || !_dashDuration.IsReady || !_leapDuration.IsReady;
+    }
+
+    public bool StrikeAndParalyze(float damage, float paralysisSeconds)
     {
         if (!IsAlive || IsTraveling || !_damageImmunity.IsReady)
         {
@@ -293,14 +316,17 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         }
 
         _damageImmunity.Start(DamageImmunityDuration);
-        if (GD.Randf() < Character.Stats.BlockChance)
+        Style.RecordWound(amount / Character.Stats.MaximumHealth * PercentScale);
+        if (GD.Randf() < Math.Min(MaximumBlockChance, Character.Stats.BlockChance + Style.BlockChanceBonus))
         {
+            Style.RecordBlock();
             MessageRaised?.Invoke("Bloqueado!");
             return;
         }
 
         var wardMultiplier = _wardDuration.IsReady ? 1f : 1f - _wardFraction;
-        Vitals.LoseHealth(amount * (1f - Character.Stats.DamageReduction) * wardMultiplier);
+        Vitals.LoseHealth(
+            amount * (1f - Character.Stats.DamageReduction) * wardMultiplier * Style.DamageTakenMultiplier);
         if (slow > 0f)
         {
             _slow = slow;
@@ -436,6 +462,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         }
 
         Vitals.RestoreAll();
+        Style.Reset();
         Visible = true;
     }
 
@@ -523,7 +550,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         }
 
         var slowMultiplier = _slowDuration.IsReady ? 1f : 1f - _slow;
-        var targetVelocity = command.MoveDirection * Character.Stats.MoveSpeed * slowMultiplier + _pullVelocity;
+        var targetVelocity = command.MoveDirection * Character.Stats.MoveSpeed * Style.MoveSpeedMultiplier * slowMultiplier
+            + _pullVelocity;
         _pullVelocity = Vector2.Zero;
         Velocity = _dashDuration.IsReady
             ? Velocity.Lerp(targetVelocity, Mathf.Min(1f, Acceleration * elapsedSeconds))
@@ -638,7 +666,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
-        _attackCooldown.Start(1f / Character.Stats.AttacksPerSecond);
+        _attackCooldown.Start(1f / (Character.Stats.AttacksPerSecond * Style.AttackSpeedMultiplier));
         ShowAttack();
         ShotRequested?.Invoke(new ShotRequest(this, ToGlobal(HandPosition), aimDirection));
     }
@@ -669,10 +697,12 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
-        skillCooldown.Start(profile.Cooldown);
+        skillCooldown.Start(profile.Skill.IsQuick ? profile.Cooldown / Style.AttackSpeedMultiplier : profile.Cooldown);
         ShowAttack();
         Vitals.Resource?.Gain(profile.Skill.ResourceOnCast);
-        SkillCast?.Invoke(new SkillCast(this, EmpowerWithResource(profile), ToGlobal(HandPosition), aimDirection, aimPosition));
+        var empoweredProfile = Style.Empower(EmpowerWithResource(profile));
+        SkillCast?.Invoke(
+            new SkillCast(this, empoweredProfile, ToGlobal(HandPosition), aimDirection, aimPosition));
     }
 
     private void ToggleSustainedSkill(int slotIndex, SkillProfile profile)

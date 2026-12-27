@@ -109,6 +109,10 @@ Derrotar Umbrael não fecha a rachadura. A escuridão recua, mas a Forja Primeva
 
 Depois do Inferno sobram só as **Fendas** (issue #37): rachaduras menores, que abrem para pedaços de lugares que já existiram, misturados e instáveis. Cada nível de Fenda está mais perto do centro da rachadura. Ninguém chegou ao fundo, e talvez não exista um.
 
+## O décimo quarto ferreiro
+
+Proposta para o mistério de "quem bateu primeiro", contada aos poucos pelas 20 pedras da memória. A oficina tinha treze ferreiros e treze martelos. No dia da Ruptura faltava um martelo, mas ninguém faltava: havia um décimo quarto, esquecido, que entrou na forja quando ela ainda era pequena, para consertá-la por dentro. O golpe que a partiu veio de lá. Ele ainda não terminou.
+
 ## O que o jogador encontra pelo caminho
 
 - **Raridades**: quanto mais a chama ficou num item, mais forte ele é. Um **Lendário** passou anos perto dela. Um **Profano** foi tocado pela rachadura em si: é o mais forte e o mais errado, e por isso tem esse nome.
@@ -133,12 +137,22 @@ Depois do Inferno sobram só as **Fendas** (issue #37): rachaduras menores, que 
 - **Eiravel** pode voltar como aliada numa versão futura, se for salva em vez de derrotada.
 - **Os Acólitos do Vazio** já foram gente. Quem os convenceu a rezar contra a chama pode ser quem rachou a forja.
 
-## Onde a lore pode entrar no jogo
+## Onde a lore entra no jogo
+
+Já no jogo, com textos em `data/quests.json`: a abertura do herói novo, a frase de cada mapa, as falas dos chefes ao acordar e ao cair, e as missões do Diário (J), pedidas por estes moradores:
+
+| Cidade | Moradores |
+|---|---|
+| Vila do Carvalho | Tobias, o lenhador, e Irmã Alda, a coveira |
+| Porto Cinzento | Capitã Nerissa e Baltasar, o faroleiro |
+| Refúgio da Geada | Sigrun, a caçadora, e o velho Hallvard, que foi guarda da Cidadela |
+| Bastião das Brasas | Mestra Ilka, a ferreira, neta de um dos que tentaram consertar a forja, e Doran, o vigia |
+| Santuário da Última Luz | Lia, a acendedora, e Irmão Oto, que fugiu dos Acólitos do Vazio |
+
+**A pista que as missões contam:** as marcas de martelo na forja são de dentro para fora, então ela não foi atacada, alguém a abriu. A voz que chama os Acólitos fala como um ferreiro. No epílogo, uma voz na pedra de caminho conta que o primeiro ferreiro quis ver o coração do mundo por dentro, e que ele ainda está no fundo das Fendas. Nyxhar diz ser "o que ele deixou aberto". O ferreiro ainda não aparece no jogo.
 
 Ideias, sem nada feito ainda:
 
-- Uma frase ao entrar em cada mapa, embaixo do nome
-- Uma fala curta de cada chefe ao acordar e ao morrer, como a de Ignaroth sobre a fome vir de baixo
 - Uma linha de história na descrição dos Únicos
-- Uma tela de abertura curta ao criar o primeiro personagem
 - Falas da Mercadora e do Bolsinho na cidade
+- O primeiro ferreiro, como chefe ou como personagem

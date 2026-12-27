@@ -9,6 +9,7 @@ using ArpgBase.Online;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
 using ArpgBase.Players.Motions;
+using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
 using ArpgBase.World;
 
@@ -61,8 +62,10 @@ public sealed class GameCatalog
     }
 
     public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
+    public IReadOnlyList<WeatherDefinition> Weathers { get; } = LoadTable<WeatherDefinition>("weathers");
     public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
     public CompanionDefinition Companion { get; } = Load<CompanionDefinition>("companion");
+    public Bestiary.BestiaryRules Bestiary { get; } = Load<Bestiary.BestiaryRules>("bestiary");
     public StashRules Stash { get; } = Load<StashRules>("stash");
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
@@ -73,6 +76,9 @@ public sealed class GameCatalog
     public BuildRules BuildRules { get; } = Load<BuildRules>("builds");
     public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
     public Contracts.ContractRules Contracts { get; } = Load<Contracts.ContractRules>("contracts");
+    public Quests.QuestRules Quests { get; } = Load<Quests.QuestRules>("quests");
+    public Quests.VillagerRules Villagers { get; } = Load<Quests.VillagerRules>("villagers");
+    public IReadOnlyList<Quests.MemoryDefinition> Memories { get; } = LoadTable<Quests.MemoryDefinition>("memories");
     public Rifts.TormentRules Torment { get; } = Load<Rifts.TormentRules>("torment");
     public IReadOnlyList<Rifts.RiftBossDefinition> RiftBosses { get; } =
         LoadTable<Rifts.RiftBossDefinition>("rift_bosses").OrderBy(boss => boss.UnlockRiftLevel).ToList();
@@ -97,9 +103,14 @@ public sealed class GameCatalog
     public IReadOnlyList<SkillTreeDefinition> SkillTrees { get; } = LoadTable<SkillTreeDefinition>("skill_trees");
     public IReadOnlyList<AugmentDefinition> Augments { get; } = LoadTable<AugmentDefinition>("augments");
     public IReadOnlyList<AugmentTier> AugmentTiers { get; } = LoadTable<AugmentTier>("augment_tiers");
+    public IReadOnlyList<AuraDefinition> Auras { get; } = LoadTable<AuraDefinition>("auras");
+    public IReadOnlyList<CompanionOutfit> CompanionOutfits { get; } = LoadTable<CompanionOutfit>("companion_outfits");
+    public IReadOnlyList<TitleDefinition> Titles { get; } = LoadTable<TitleDefinition>("titles");
     public IReadOnlyList<SkinDefinition> Skins { get; } = LoadTable<SkinDefinition>("skins");
     public IReadOnlyList<AttributeDefinition> Attributes { get; } = LoadTable<AttributeDefinition>("attributes");
     public IReadOnlyList<CharacterClass> Classes { get; } = LoadTable<CharacterClass>("classes");
+    public IReadOnlyList<CombatStyleDefinition> CombatStyles { get; } =
+        LoadTable<CombatStyleDefinition>("combat_styles");
     public IReadOnlyList<ClassFamily> ClassFamilies { get; } = LoadTable<ClassFamily>("class_families");
     public IReadOnlyList<TreeUnlockRule> TreeUnlockRules { get; } = LoadTable<TreeUnlockRule>("tree_unlocks");
     public IReadOnlyList<SkillTagBalance> SkillTagBalances { get; } = LoadTable<SkillTagBalance>("skill_tag_balance");
@@ -125,6 +136,9 @@ public sealed class GameCatalog
 
     public ElementDefinition GetElement(Element element) => Elements.Single(entry => entry.Element == element);
 
+    public CombatStyleDefinition GetCombatStyle(CharacterClass characterClass) =>
+        CombatStyles.Single(style => style.ClassId == characterClass.Id);
+
     public SkillDefinition GetSkill(string skillId) => _skillsById[skillId];
 
     public SkillDefinition? FindSkill(string nodeId) => _skillsById.GetValueOrDefault(nodeId);
@@ -137,6 +151,16 @@ public sealed class GameCatalog
         {
             GameLog.ReportError($"Tags de magia em skills.json: {problem}");
         }
+    }
+
+    public AuraDefinition GetAuraOrDefault(string? auraId)
+    {
+        return Auras.FirstOrDefault(aura => aura.Id == auraId) ?? Auras[0];
+    }
+
+    public TitleDefinition GetTitleOrDefault(string? titleId)
+    {
+        return Titles.FirstOrDefault(title => title.Id == titleId) ?? Titles[0];
     }
 
     public SkinDefinition GetSkinOrDefault(string? skinId, CharacterClass characterClass)

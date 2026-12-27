@@ -1,0 +1,110 @@
+[
+  {
+    "classId": "arcanist",
+    "kind": "Alternation",
+    "name": "Convergência",
+    "description": "Alternar fogo, gelo e raio acumula até 3 cargas: +12% de dano cada. Repetir o mesmo elemento zera.",
+    "colorHex": "7f8cff",
+    "maximumCharge": 3,
+    "holdSeconds": 4,
+    "lossPerSecond": 3,
+    "damagePerCharge": 0.12
+  },
+  {
+    "classId": "reaper",
+    "kind": "SoulHarvest",
+    "name": "Almas",
+    "description": "Colhe de perto: até 230 de distância, +30% de dano e cura a cada acerto; além disso, -20%. Cada abate de perto guarda uma alma, que dá dano e resistência.",
+    "colorHex": "9b6bd6",
+    "maximumCharge": 10,
+    "holdSeconds": 5,
+    "lossPerSecond": 1,
+    "damagePerCharge": 0.02,
+    "damageReductionPerCharge": 0.02,
+    "range": 230,
+    "nearDamageBonus": 0.3,
+    "farDamagePenalty": 0.2,
+    "nearHealingFraction": 0.005
+  },
+  {
+    "classId": "necromancer",
+    "kind": "Command",
+    "name": "Legião",
+    "description": "Os esqueletos lutam e apanham no seu lugar. Cada um de pé reduz em 5% o dano que você recebe.",
+    "colorHex": "8fcf6a",
+    "maximumCharge": 6,
+    "damageReductionPerCharge": 0.05
+  },
+  {
+    "classId": "viking",
+    "kind": "Surrounded",
+    "name": "Cercado",
+    "description": "Lute no meio deles: cada inimigo colado em você dá +4% de dano e -4% de dano recebido, até 8 inimigos.",
+    "colorHex": "c9973b",
+    "maximumCharge": 8,
+    "damagePerCharge": 0.04,
+    "damageReductionPerCharge": 0.04,
+    "range": 190
+  },
+  {
+    "classId": "guardian",
+    "kind": "Retribution",
+    "name": "Castigo",
+    "description": "Os golpes que você recebe ou bloqueia enchem o Castigo. A Retaliação devolve tudo: até +150% de dano. Suas magias de escudo provocam os inimigos.",
+    "colorHex": "6f9bd1",
+    "maximumCharge": 100,
+    "holdSeconds": 8,
+    "lossPerSecond": 5,
+    "gainPerWoundPercent": 1.5,
+    "gainPerBlock": 6,
+    "releaseDamagePerCharge": 0.015,
+    "releaseSkillId": "retaliation"
+  },
+  {
+    "classId": "duelist",
+    "kind": "Duel",
+    "name": "Ritmo",
+    "description": "Acertar o mesmo rival sem parar aumenta o Ritmo: +6% de dano nele e +1,5% de chance de aparar por ponto, até 10. Depois de aparar, seu próximo golpe é crítico.",
+    "colorHex": "d86a9b",
+    "maximumCharge": 10,
+    "holdSeconds": 2,
+    "lossPerSecond": 20,
+    "damagePerCharge": 0.06,
+    "blockChancePerCharge": 0.015
+  },
+  {
+    "classId": "volley",
+    "kind": "Barrage",
+    "name": "Cadência",
+    "description": "Cada inimigo acertado acelera seus disparos, até +45% de velocidade. Parar de acertar derruba a Cadência.",
+    "colorHex": "d9b45a",
+    "maximumCharge": 30,
+    "holdSeconds": 1.5,
+    "lossPerSecond": 15,
+    "attackSpeedPerCharge": 0.015
+  },
+  {
+    "classId": "venom",
+    "kind": "Momentum",
+    "name": "Embalo",
+    "description": "Andar enche o Embalo, que deixa você mais rápido e seu veneno até 60% mais forte. Ficar parado esvazia.",
+    "colorHex": "6fbf5a",
+    "maximumCharge": 100,
+    "gainPerSecond": 80,
+    "lossPerSecond": 60,
+    "moveSpeedPerCharge": 0.0015,
+    "effectPowerPerCharge": 0.006
+  },
+  {
+    "classId": "marksman",
+    "kind": "Aim",
+    "name": "Mira",
+    "description": "Ficar parado enche a Mira: até +30% nos tiros rápidos. Um tiro poderoso gasta toda a Mira e causa até +90%. Andar desfaz.",
+    "colorHex": "d2624a",
+    "maximumCharge": 100,
+    "gainPerSecond": 65,
+    "lossPerSecond": 250,
+    "damagePerCharge": 0.003,
+    "releaseDamagePerCharge": 0.009
+  }
+]

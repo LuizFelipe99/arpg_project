@@ -1,3 +1,4 @@
+using ArpgBase.Bestiary;
 using ArpgBase.Actions;
 using ArpgBase.Combat;
 using ArpgBase.Contracts;
@@ -5,6 +6,7 @@ using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Paragon;
 using ArpgBase.Persistence;
+using ArpgBase.Quests;
 using ArpgBase.Rifts;
 using ArpgBase.Skills;
 
@@ -51,6 +53,9 @@ public sealed class Character
         ActiveBuildIndex = Math.Clamp(save.ActiveBuildIndex, 0, BuildCount - 1);
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
+        Quests = new QuestLog(catalog, World, save.QuestProgress, save.ClaimedQuestIds);
+        Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
+        Memories.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(
             catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
@@ -67,6 +72,7 @@ public sealed class Character
         TormentKeys.Changed += NotifyChange;
         _foundUniqueIds = [.. (save.FoundUniqueIds ?? []).Where(uniqueId => catalog.FindItem(uniqueId)?.IsUnique == true)];
         StashTransfers = new StashTransferLedger(save.AppliedStashTransferIds);
+        Bestiary = new BestiaryLog(catalog.Bestiary, save.EnemyKills);
         PotionBelt = new PotionBelt(
             catalog.EffectPotions,
             new PotionBeltSave(save.EffectPotionSlots, save.OwnedEffectPotionIds, save.EffectPotionCharges),
@@ -76,6 +82,13 @@ public sealed class Character
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
+        Auras = new Wardrobe<AuraDefinition>(catalog.Auras, catalog, World, Paragon, save.AuraId);
+        Auras.Changed += NotifyChange;
+        CompanionOutfits = new Wardrobe<CompanionOutfit>(
+            catalog.CompanionOutfits, catalog, World, Paragon, save.CompanionOutfitId);
+        CompanionOutfits.Changed += NotifyChange;
+        Titles = new Wardrobe<TitleDefinition>(catalog.Titles, catalog, World, Paragon, save.TitleId);
+        Titles.Changed += NotifyChange;
         Stats = CalculateStats();
     }
 
@@ -95,10 +108,15 @@ public sealed class Character
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
     public SkinDefinition Skin { get; private set; }
+    public Wardrobe<AuraDefinition> Auras { get; }
+    public Wardrobe<CompanionOutfit> CompanionOutfits { get; }
+    public Wardrobe<TitleDefinition> Titles { get; }
     public CurrencyPouch Essences { get; }
     public CurrencyPouch Gems { get; }
     public CurrencyPouch BossFragments { get; }
     public ContractProgress Contracts { get; }
+    public QuestLog Quests { get; }
+    public MemoryLog Memories { get; }
     public CurrencyPouch TormentKeys { get; }
     public IReadOnlySet<string> FoundUniqueIds => _foundUniqueIds;
     public PotionBelt PotionBelt { get; }
@@ -106,6 +124,7 @@ public sealed class Character
     public bool IsAtMaximumLevel => Level >= MaximumLevel;
     public float ExperienceRatio => IsAtMaximumLevel ? Paragon.ExperienceRatio : Experience / ExperienceToNextLevel;
     public StashTransferLedger StashTransfers { get; }
+    public BestiaryLog Bestiary { get; }
     public int AvailableAttributePoints => Attributes.CountAvailablePoints(Level);
     public int EarnedAttributePoints => AttributeAllocation.PointsPerLevel * Level;
     public IReadOnlyList<ItemInstance> Inventory => _inventory;
@@ -125,7 +144,7 @@ public sealed class Character
         ? _catalog.GetItem(weapon.DefinitionId)
         : null;
 
-    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon);
+    public PlayerLook Look => new(Class, Level, Skin, EquippedWeapon, Auras.Worn, Titles.Worn);
 
     public CharacterSave ToSave()
     {
@@ -144,11 +163,17 @@ public sealed class Character
             AugmentRanks = new Dictionary<string, int>(Skills.Augments.Ranks),
             SkillSlots = [.. Skills.Loadout.SkillIds],
             SkinId = Skin.Id,
+            AuraId = Auras.Worn.Id,
+            CompanionOutfitId = CompanionOutfits.Worn.Id,
+            TitleId = Titles.Worn.Id,
             UnlockedZoneIds = [.. World.UnlockedZoneKeys],
             UnlockedMapMechanicIds = [.. World.UnlockedMechanicIds],
             HighestRiftLevel = World.HighestRiftLevel,
             DefeatedRiftBossIds = [.. World.DefeatedRiftBossIds],
             Contracts = Contracts.ToSave(),
+            QuestProgress = new Dictionary<string, int>(Quests.Progress),
+            ClaimedQuestIds = [.. Quests.ClaimedIds],
+            FoundMemoryIds = [.. Memories.FoundIds],
             TormentVictoryIds = [.. World.TormentVictoryIds],
             TormentKeys = new Dictionary<string, int>(TormentKeys.Counts),
             Potions = new Dictionary<PotionType, int>(_potions),
@@ -161,6 +186,7 @@ public sealed class Character
             BossFragments = new Dictionary<string, int>(BossFragments.Counts),
             FoundUniqueIds = [.. _foundUniqueIds],
             AppliedStashTransferIds = [.. StashTransfers.AppliedTransferIds],
+            EnemyKills = new Dictionary<string, int>(Bestiary.Kills),
             LockedItemIds = [.. _lockedItemIds.Where(IsCarried)],
             Builds = ListBuildsWithActiveSnapshot(),
             ActiveBuildIndex = ActiveBuildIndex,
@@ -535,6 +561,7 @@ public sealed class Character
         Gems.ApplyChange(change.Gems);
         BossFragments.ApplyChange(change.BossFragments);
         TormentKeys.ApplyChange(change.TormentKeys);
+        Quests.MarkClaimed(change.ClaimedQuestIds);
         foreach (var (potionType, amount) in change.Potions)
         {
             _potions[potionType] = Math.Max(0, CountPotions(potionType) + amount);

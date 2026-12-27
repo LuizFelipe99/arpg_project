@@ -100,6 +100,11 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             description.Append($"\n[color=#{HighlightColor}]+{skill.ArmorDamageRatio:P0} da armadura somada ao dano[/color]");
         }
 
+        if (skill.TauntSeconds > 0f)
+        {
+            description.Append($"\n[color=#{HighlightColor}]Provoca por {skill.TauntSeconds:0.#} s[/color]");
+        }
+
         foreach (var path in character.Skills.Augments.FindActivePaths(skill))
         {
             description.Append($"\n[color=#{NextRankColor}]{path.Name}: {path.Description}[/color]");

@@ -155,7 +155,8 @@ public sealed record SkillProfile(
             HealingFraction = HealingFraction,
             ExecutionThreshold = ExecutionThreshold,
             ArmorDamageRatio = Skill.ArmorDamageRatio,
-            ResourceGain = Skill.ResourceGain
+            ResourceGain = Skill.ResourceGain,
+            TauntSeconds = Skill.TauntSeconds
         };
     }
 }

@@ -103,6 +103,12 @@ public partial class Zone : Node2D
         _mechanics.Add(site);
     }
 
+    public void PlaceStoryLandmark(Interactable landmark, Vector2I cell)
+    {
+        landmark.Position = ZoneLayout.ToPosition(cell);
+        _standingProps.AddChild(landmark);
+    }
+
     public Portal OpenRiftPortal(Vector2 position, Color color)
     {
         var riftPortal = PlaceScene<Portal>(_portalScene, _standingProps, position);
