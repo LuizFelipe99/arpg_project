@@ -56,7 +56,7 @@ public sealed class HeroMotionTests
         var lastPose = motion.Keys[^1].Pose;
         Assert.Equal(0f, lastPose.Turn % FullTurn);
         Assert.Equal(0f, lastPose.Roll % FullTurn);
-        Assert.Equal(HeroPose.Rest, lastPose with { Turn = 0f, Roll = 0f });
+        Assert.Equal(HeroPose.Rest, lastPose with { Turn = 0f, Roll = 0f, Draw = 0f, Hold = 0f });
     }
 
     [Fact]

@@ -8,7 +8,11 @@ from themed_heads import ThemedHeadPainter
 FRAME_SIZE = 256
 CENTER = 128
 HEAD_FOLLOW = 0.8
-SIDE_THICKNESS = 0.68
+SIDE_THICKNESS = 0.6
+CHEST_BULGE = 5
+BACK_BULGE = 4
+BACK_ARCH = 4
+HIP_BULGE = 4
 HIP_SPREAD = 11
 DEPTH = 0.2
 
@@ -129,13 +133,16 @@ class BodyPainter:
         hem = build.hem + step.bob * 0.6
         front, back = self._find_hem_push(knees, step)
         wide, narrow, flare = (self._narrow(width) for width in (build.shoulder_width, build.waist_width, build.hem_width))
+        profile = self.turn.side ** 4
         outline = [
             (CENTER - wide * 0.55, top - 4), (CENTER + wide * 0.55, top - 4), (CENTER + wide, top + 8),
-            (CENTER + narrow, waist), (CENTER + flare + front, hem - 2), (CENTER + flare * 0.4 + front * 0.6, hem + 3),
-            (CENTER - flare * 0.4 - back * 0.6, hem + 3), (CENTER - flare - back, hem - 2), (CENTER - narrow, waist),
-            (CENTER - wide, top + 8)]
+            (CENTER + (wide + narrow) / 2 + CHEST_BULGE * profile, (top + waist) / 2),
+            (CENTER + narrow + profile, waist), (CENTER + flare + front, hem - 2), (CENTER + flare * 0.4 + front * 0.6, hem + 3),
+            (CENTER - flare * 0.4 - back * 0.6, hem + 3), (CENTER - flare - back - HIP_BULGE * profile, hem - 2),
+            (CENTER - narrow + BACK_ARCH * profile, waist), (CENTER - wide - BACK_BULGE * profile, top + 14),
+            (CENTER - wide, top + 6)]
         brush.shape(smooth(outline, 8), self.skin.coat, lambda details: self._dress(details, top, waist, hem, front, back))
-        self._belt(brush, waist, narrow)
+        self._belt(brush, waist, narrow - 2 * profile)
 
     def _find_hem_push(self, knees, step):
         if not step.is_walking:
@@ -152,22 +159,26 @@ class BodyPainter:
         wide, flare = self._narrow(self.build.shoulder_width), self._narrow(self.build.hem_width)
         left, right = CENTER - flare - back - 6, CENTER + flare + front + 6
         push = front * turn.side
-        chest = turn.face.at(CENTER, wide)
-        lap = turn.face.at(CENTER, flare) + push
-        is_open = turn.face.facing() > 0.15
+        chest = turn.at(CENTER, wide)
+        lap = turn.at(CENTER, flare) + push
+        is_open = turn.facing() > 0.15
+        is_profile = turn.side > 0.9
         draw_pattern(details, skin.pattern, skin.coat, CENTER, flare + 20, top, hem)
-        if skin.outfit == "wizard" and is_open and skin.head != "druid":
-            half = 13 * max(0.45, turn.face.facing())
+        if skin.outfit == "wizard" and (is_open or is_profile) and skin.head != "druid":
+            half = 13 * max(0.45, turn.facing())
             panel = [(chest - half, top), (chest + half, top), (lap + half * 1.5, hem + 8), (lap - half * 1.5, hem + 8)]
             details.patch(panel, skin.accent)
             details.line([panel[0], panel[3]], skin.trim, 4.5)
             details.line([panel[1], panel[2]], skin.trim, 4.5)
         if skin.outfit == "duelist" and is_open:
-            half = 12 * max(0.5, turn.face.facing())
+            half = 12 * max(0.5, turn.facing())
             details.patch([(chest - half, top - 8), (chest + half, top - 8), (chest, top + 26)], skin.trim)
         if skin.outfit in ("duelist", "ranger") and is_open:
             details.line([(chest, waist), (lap, hem + 6)], darker(skin.coat, 0.75), 4)
-        if skin.outfit == "ranger":
+        if skin.outfit == "ranger" and is_profile:
+            strap = [(CENTER - wide - 8, top + 34), (CENTER - 2, top - 6), (CENTER + wide + 8, top + 30)]
+            details.line(strap, darker(skin.coat, 0.55), 9)
+        elif skin.outfit == "ranger":
             direction = 1 if turn.is_away else -1
             details.line([(CENTER - wide * direction, top + 2), (CENTER + wide * direction * 0.8, waist)], darker(skin.coat, 0.55), 9)
         for ratio in (-0.6, 0.55):
@@ -180,7 +191,7 @@ class BodyPainter:
         if skin.emblem and is_open:
             height = waist + 22 if skin.outfit == "wizard" else (top + waist) / 2 + 4
             place = lap if skin.outfit == "wizard" else chest
-            draw_emblem(details, skin.emblem, skin.accent if skin.outfit == "plate" else rgb("ffe9a3"), (place, height), max(0.5, turn.face.facing()), False)
+            draw_emblem(details, skin.emblem, skin.accent if skin.outfit == "plate" else rgb("ffe9a3"), (place, height), max(0.5, turn.facing()), False)
 
     def _belt(self, brush, waist, width):
         leather = rgb("4a2c1a") if self.skin.outfit != "duelist" else darker(self.skin.boots, 0.2)
@@ -190,17 +201,17 @@ class BodyPainter:
         brush.shape(belt, leather, outline=3.6)
         if self.skin.outfit in ("ranger", "wizard"):
             self._pouch(brush, waist, width)
-        if self.turn.face.facing() < 0.15:
+        if self.turn.facing() < -0.05:
             return
-        buckle = self.turn.face.at(CENTER, width)
-        half = 7 * max(0.55, self.turn.face.facing())
+        buckle = self.turn.at(CENTER, width)
+        half = 7 * max(0.45, self.turn.facing())
         plate = [(buckle - half, waist - 6), (buckle + half, waist - 6), (buckle + half, waist + 9), (buckle - half, waist + 9)]
         brush.shape(plate, self.skin.accent if self.skin.outfit in ("viking", "duelist", "plate") else rgb("e3b04a"), outline=3.4)
 
     def _pouch(self, brush, waist, width):
-        if self.turn.facing(-55) < 0.1:
+        if self.turn.facing(-70) < 0.1:
             return
-        x = self.turn.at(CENTER, width, -55)
+        x = self.turn.at(CENTER, width, -70)
         pouch = [(x - 8, waist + 2), (x + 8, waist + 2), (x + 9, waist + 17), (x, waist + 21), (x - 9, waist + 17)]
         brush.shape(smooth(pouch, 5), rgb("85562f"), outline=3.4)
 

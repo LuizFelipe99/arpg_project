@@ -14,11 +14,12 @@ O herói é montado em camadas: o **corpo** (folha de quadros sem braços), os *
 3. **O escudo fica no antebraço de trás** e só aparece se o personagem tiver um equipado. Nunca desenhe escudo no corpo.
 4. **O que está longe fica atrás.** Nas diagonais, o ombro, a orelha e o chifre do lado de lá passam por trás do corpo ou da cabeça; os do lado de cá, pela frente. O lado de perto é o ângulo -90 (`facing(-90) > 0`). Enfeite da testa some atrás do elmo quando o herói está de costas, e só a ponta aparece.
 5. **No golpe, o punho gira mais que o braço.** A mão faz um arco curto na frente do corpo, o cotovelo aponta para baixo e a arma completa o giro. Em arma pesada as duas mãos ficam no cabo. De costas, a arma passa por trás do corpo quando o golpe vai para o fundo.
-6. **A passada precisa parecer passo:** um pé apoiado no chão indo para trás enquanto o outro sobe e avança, joelho dobrando, corpo mais alto quando as pernas se cruzam, braço oposto à perna.
-7. **O rosto continua visível.** Em repouso, arma e escudo não cobrem os olhos em nenhuma vista.
-8. **Conforto visual:** sem giros rápidos fora das magias, sem clarões, sem tremor. O balanço da cabeça fica em poucos pontos.
-9. **Só arte original** ou com licença adequada, creditada no README. Outros jogos servem de inspiração, nunca de cópia.
-10. Código sem comentários e com nomes em inglês. Textos do jogo em português.
+6. **Cada arma tem o seu gesto.** Cajado e varinha ficam sempre erguidos e se inclinam para o alvo, nunca apontam para o chão. No arco, a mão mais distante segura e a mais próxima puxa a corda até o rosto, com a flecha encaixada, e solta. O cotovelo que puxa vai para trás na altura do ombro e o corpo fica parado: nada de balançar o tronco no tiro. A corda em repouso fica perto do arco, senão não sobra espaço para puxar. A corda nunca vai desenhada na textura.
+7. **A passada precisa parecer passo:** um pé apoiado no chão indo para trás enquanto o outro sobe e avança, joelho dobrando, corpo mais alto quando as pernas se cruzam, braço oposto à perna.
+8. **O rosto continua visível.** Em repouso, arma e escudo não cobrem os olhos em nenhuma vista.
+9. **Conforto visual:** sem giros rápidos fora das magias, sem clarões, sem tremor. O balanço da cabeça fica em poucos pontos.
+10. **Só arte original** ou com licença adequada, creditada no README. Outros jogos servem de inspiração, nunca de cópia.
+11. Código sem comentários e com nomes em inglês. Textos do jogo em português.
 
 ## As vistas
 
@@ -85,6 +86,8 @@ Os geradores precisam de Python 3 com Pillow. Textura nova precisa do `.import` 
 - [ ] Nenhuma orelha, chifre ou enfeite nasce no meio da testa ou da nuca.
 - [ ] Machado e marreta parados apontam para cima nas cinco vistas.
 - [ ] Na folha do golpe, a arma não atravessa a cabeça nas vistas de costas e o braço não gira como uma vareta.
+- [ ] No tiro, dá para ver a corda esticar, a flecha encaixada e a mão soltar. Ao conjurar, o cajado não toca o chão nem tapa o rosto.
+- [ ] De lado, o tronco também está de perfil (peito para a frente, costas curvas, fivela e abertura da roupa só na borda). Virar só a cabeça não vale.
 - [ ] De costas, a arma e o escudo passam por trás do corpo.
 - [ ] O último quadro da passada emenda no primeiro.
 - [ ] O pé apoiado não sobe nem flutua.

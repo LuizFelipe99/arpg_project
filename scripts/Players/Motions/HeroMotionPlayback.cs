@@ -122,6 +122,7 @@ public sealed class HeroMotionPlayback
             return;
         }
 
+        StartBlend();
         _motion = null;
     }
 

@@ -11,7 +11,9 @@ public readonly record struct HeroPose(
     float Roll,
     float WeaponAngle,
     float WeaponReach,
-    float WeaponRaise)
+    float WeaponRaise,
+    float Draw = 0f,
+    float Hold = 0f)
 {
     private const float FullTurn = 360f;
     private const float HalfTurn = 180f;
@@ -34,7 +36,9 @@ public readonly record struct HeroPose(
             Mathf.Lerp(from.Roll, to.Roll, ratio),
             Mathf.Lerp(from.WeaponAngle, to.WeaponAngle, ratio),
             Mathf.Lerp(from.WeaponReach, to.WeaponReach, ratio),
-            Mathf.Lerp(from.WeaponRaise, to.WeaponRaise, ratio));
+            Mathf.Lerp(from.WeaponRaise, to.WeaponRaise, ratio),
+            Mathf.Lerp(from.Draw, to.Draw, ratio),
+            Mathf.Lerp(from.Hold, to.Hold, ratio));
     }
 
     private static float WrapDegrees(float degrees)

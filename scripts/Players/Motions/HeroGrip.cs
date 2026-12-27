@@ -9,7 +9,8 @@ public sealed record HeroGrip(
     float Y,
     float ArtAngle,
     float SupportDistance,
-    float TipDistance)
+    float TipDistance,
+    HeroBowString? String = null)
 {
     public Vector2 Point => new(X, Y);
 

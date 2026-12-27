@@ -19,7 +19,9 @@ public sealed record HeroMotionKey(
     float WeaponAngle = 0f,
     float WeaponReach = 0f,
     float WeaponRaise = 0f,
+    float Draw = 0f,
+    float Hold = 0f,
     MotionEase Ease = MotionEase.InOut)
 {
-    public HeroPose Pose => new(Lean, Forward, Lift, Stretch, Turn, Roll, WeaponAngle, WeaponReach, WeaponRaise);
+    public HeroPose Pose => new(Lean, Forward, Lift, Stretch, Turn, Roll, WeaponAngle, WeaponReach, WeaponRaise, Draw, Hold);
 }
