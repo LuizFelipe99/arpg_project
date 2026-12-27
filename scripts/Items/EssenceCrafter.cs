@@ -269,7 +269,12 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         var anchoredRolls = item.Stats.Skip(BaseStatIndex + 1).Where(roll => roll.Stat == item.AnchoredStat).ToList();
         var excludedStats = anchoredRolls.Select(roll => roll.Stat).ToHashSet();
         var rolledAffixes = lootGenerator.RollAffixes(
-            definition, rarity, item.ItemLevel, affixCount - anchoredRolls.Count, excludedStats);
+            definition,
+            rarity,
+            item.ItemLevel,
+            affixCount - anchoredRolls.Count,
+            excludedStats,
+            catalog.SlotAffinities.Guarantees(rarity));
         List<StatRoll> rerolledStats = [item.Stats[BaseStatIndex], .. anchoredRolls, .. rolledAffixes];
         return item with { Stats = rerolledStats, AnchoredStat = null };
     }

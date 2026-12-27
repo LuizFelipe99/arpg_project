@@ -1,0 +1,104 @@
+{
+  "minimumAffixCount": 3,
+  "slots": [
+    {
+      "slot": "Weapon",
+      "name": "Ofensiva",
+      "description": "dano, crítico e velocidade; nunca armadura ou mana",
+      "signatureStats": [
+        "Damage",
+        "PhysicalDamage",
+        "FireDamage",
+        "IceDamage",
+        "LightningDamage",
+        "DeathDamage",
+        "PoisonDamage"
+      ]
+    },
+    {
+      "slot": "Shield",
+      "name": "Defesa",
+      "description": "bloqueio, armadura e vida; nunca dano",
+      "signatureStats": [
+        "BlockChance",
+        "Armor"
+      ]
+    },
+    {
+      "slot": "Helmet",
+      "name": "Mente",
+      "description": "habilidades, recarga e mana",
+      "signatureStats": [
+        "SkillDamage",
+        "CooldownReduction",
+        "ManaRegeneration"
+      ]
+    },
+    {
+      "slot": "Armor",
+      "name": "Resistência",
+      "description": "vida, armadura e regeneração; nunca dano ou velocidade",
+      "signatureStats": [
+        "MaximumHealth",
+        "Armor",
+        "HealthRegeneration"
+      ]
+    },
+    {
+      "slot": "Pants",
+      "name": "Vigor",
+      "description": "atributos do personagem e defesa",
+      "signatureStats": [
+        "Vitality",
+        "Strength",
+        "Dexterity",
+        "Intelligence"
+      ]
+    },
+    {
+      "slot": "Boots",
+      "name": "Mobilidade",
+      "description": "movimento e recarga; nunca dano",
+      "signatureStats": [
+        "MoveSpeed",
+        "CooldownReduction"
+      ]
+    },
+    {
+      "slot": "Amulet",
+      "name": "Poder",
+      "description": "dano de elemento e nível das magias",
+      "signatureStats": [
+        "SkillDamage",
+        "PhysicalDamage",
+        "FireDamage",
+        "IceDamage",
+        "LightningDamage",
+        "DeathDamage",
+        "PoisonDamage"
+      ]
+    },
+    {
+      "slot": "Ring",
+      "name": "Precisão",
+      "description": "crítico e velocidade",
+      "signatureStats": [
+        "CriticalChance",
+        "CriticalDamage",
+        "AttackSpeed",
+        "CastSpeed"
+      ]
+    },
+    {
+      "slot": "Belt",
+      "name": "Provisões",
+      "description": "poções, vida e mana",
+      "signatureStats": [
+        "HealthPotionHealing",
+        "ManaPotionHealing",
+        "HealthPotionCapacity",
+        "ManaPotionCapacity"
+      ]
+    }
+  ]
+}

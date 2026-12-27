@@ -1,24 +1,91 @@
 # Itens, atributos e builds
 
-Referência para criar e equilibrar itens. Os números valem o que está em `data/affixes.json`, `data/items.json`, `data/builds.json`, `data/rarities.json` e `data/difficulties.json`; ao mudar as tabelas, atualize este arquivo.
+Referência para criar e equilibrar itens. Os números valem o que está em `data/affixes.json`, `data/slot_affinities.json`, `data/items.json`, `data/builds.json`, `data/rarities.json` e `data/difficulties.json`; ao mudar as tabelas, atualize este arquivo.
 
 ## Builds e itens de build
 
 | Build | Especialização | Bônus de foco | Peças | Chefes que soltam |
 |---|---|---|---|---|
-| **Fogo** (da Pira) | Elementalista | Dano de Fogo, nível nas magias de Fogo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica | Cajado de Brasa, Varinha de Brasa, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Ignaroth, Kael'thar |
-| **Gelo** (da Geada) | Elementalista | Dano de Gelo, nível nas magias de Gelo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Redução de recarga | Cajado de Gelo, Varinha de Gelo, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Eiravel, Kael'thar |
-| **Raio** (da Tormenta) | Elementalista | Dano de Raio, nível nas magias de Raio, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Dano crítico | Cajado de Trovão, Varinha de Trovão, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Morvanna, Vexara |
-| **Ceifador** (da Ceifa) | Ceifador | Dano de Morte, nível nas magias de Morte, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Dano crítico, Vida por abate | Cajado de Ossos, Varinha de Ossos, Diadema de Seda, Túnica Rúnica, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Umbrael, Gorrak |
+| **Fogo** (da Pira) | Elementalista | Dano de Fogo, nível nas magias de Fogo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Mana máxima | Cajado de Brasa, Varinha de Brasa, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Ignaroth, Kael'thar |
+| **Gelo** (da Geada) | Elementalista | Dano de Gelo, nível nas magias de Gelo, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Redução de recarga, Mana máxima | Cajado de Gelo, Varinha de Gelo, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Eiravel, Kael'thar |
+| **Raio** (da Tormenta) | Elementalista | Dano de Raio, nível nas magias de Raio, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Chance crítica, Dano crítico, Mana máxima | Cajado de Trovão, Varinha de Trovão, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Morvanna, Vexara |
+| **Ceifador** (da Ceifa) | Ceifador | Dano de Morte, nível nas magias de Morte, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Dano crítico, Vida por abate, Mana máxima | Cajado de Ossos, Varinha de Ossos, Diadema de Seda, Túnica Rúnica, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Umbrael, Gorrak |
 | **Necromante** (da Cripta) | Necromante | Dano de Veneno, nível nas magias de Veneno, Dano de habilidade, Velocidade de conjuração, Inteligência, Mana por segundo, Mana máxima | Cajado de Peçonha, Varinha de Peçonha, Diadema de Seda, Anel de Safira, Anel de Osso, Amuleto Lunar, Amuleto de Âmbar | Vulkhar, Morvhal |
-| **Viking** (do Saqueador) | Viking | Dano Físico, nível nas magias Físicas, Velocidade de ataque, Dano crítico, Força, Vida por abate, Dano de habilidade | Machado de Guerra, Martelo Rúnico, Machado de Ferro, Elmo de Ferro, Couraça Remendada, Anel de Rubi, Anel de Osso, Amuleto de Âmbar | Ignaroth, Vulkhar, Morvhal |
+| **Viking** (do Saqueador) | Viking | Dano Físico, nível nas magias Físicas, Velocidade de ataque, Dano crítico, Força, Vida por abate, Dano de habilidade, Vitalidade | Machado de Guerra, Martelo Rúnico, Machado de Ferro, Elmo de Ferro, Couraça Remendada, Anel de Rubi, Anel de Osso, Amuleto de Âmbar | Ignaroth, Vulkhar, Morvhal |
 | **Guardião** (da Muralha) | Guardião | Armadura, Chance de bloqueio, Vida máxima, Vitalidade, Força, Vida por segundo, Dano Físico, nível nas magias Físicas | Espada do Norte, Machado de Ferro, Escudo Longo, Escudo de Carvalho, Elmo Fechado, Armadura de Placas, Anel de Rubi, Amuleto do Lobo | Morvanna, Umbrael, Gorrak |
-| **Duelista** (do Duelo) | Duelista | Chance crítica, Dano crítico, Velocidade de ataque, Destreza, Dano Físico, nível nas magias Físicas | Rapieira, Sabre, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
+| **Duelista** (do Duelo) | Duelista | Chance crítica, Dano crítico, Velocidade de ataque, Destreza, Dano Físico, nível nas magias Físicas, Vitalidade | Rapieira, Sabre, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
 | **Saraivada** (da Saraivada) | Saraivada | Projéteis, Velocidade de ataque, Dano Físico, nível nas magias Físicas, Mana por segundo, Mana máxima, Destreza | Arco Curto, Arco de Caça, Elmo de Ferro, Couraça Remendada, Anel de Safira, Amuleto Lunar | Ignaroth, Umbrael, Gorrak |
-| **Peçonha** (da Víbora) | Peçonha | Dano de Veneno, nível nas magias de Veneno, Velocidade de ataque, Dano de habilidade, Destreza, Mana por segundo | Arco Peçonhento, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Morvanna, Morvhal |
-| **Atirador de Elite** (do Atirador) | Atirador de Elite | Chance crítica, Dano crítico, Dano, Ignora resistência, Dano Físico, nível nas magias Físicas, Destreza | Arco Longo, Arco de Caça, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
+| **Peçonha** (da Víbora) | Peçonha | Dano de Veneno, nível nas magias de Veneno, Velocidade de ataque, Dano de habilidade, Destreza, Mana por segundo, Mana máxima | Arco Peçonhento, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Morvanna, Morvhal |
+| **Atirador de Elite** (do Atirador) | Atirador de Elite | Chance crítica, Dano crítico, Dano, Ignora resistência, Dano Físico, nível nas magias Físicas, Destreza, Mana máxima | Arco Longo, Arco de Caça, Elmo de Ferro, Anel de Osso, Amuleto de Âmbar | Eiravel, Vexara, Kael'thar |
 
 Nyxhar, o chefe final das Fendas, solta itens de todas as builds.
+
+## Peças e afinidades
+
+Cada peça tem uma **afinidade**: o papel dela no personagem. Um bônus só sai nas peças em que faz sentido, e todo item Raro ou melhor traz pelo menos um dos bônus marcados com ★, no drop, na forja e no Caos. Fica em `data/slot_affinities.json` (`signatureStats`), e `slots` de `data/affixes.json` diz onde cada bônus sai. Itens de antes dessa regra mantêm os bônus que já tinham, até levarem um Caos ou uma Mutação.
+
+| Peça | Afinidade | ★ Pelo menos um destes | Também pode sair |
+|---|---|---|---|
+| **Arma** | Ofensiva | Dano, Dano Físico, Dano de Fogo, Dano de Gelo, Dano de Raio, Dano de Morte, Dano de Veneno | Velocidade de ataque, Velocidade de conjuração, Chance crítica, Vida por abate, Projéteis, Inteligência, Dano de habilidade, Dano crítico, nível em todas as magias, nível nas magias de Fogo, nível nas magias de Gelo, nível nas magias de Raio, nível nas magias Físicas, Ignora resistência, nível nas magias de Morte, nível nas magias de Veneno, Destreza, Força |
+| **Escudo** | Defesa | Chance de bloqueio, Armadura | Vida máxima, Mana máxima, Força, Energia, Vitalidade, Vida por segundo |
+| **Elmo** | Mente | Dano de habilidade, Redução de recarga, Mana por segundo | Vida máxima, Mana máxima, Armadura, Inteligência, Energia, Vitalidade, nível em todas as magias, nível nas magias de Fogo, nível nas magias de Gelo, nível nas magias de Raio, nível nas magias Físicas, nível nas magias de Morte, nível nas magias de Veneno, Destreza |
+| **Armadura** | Resistência | Vida máxima, Armadura, Vida por segundo | Vida por abate, Mana máxima, Força, Destreza, Inteligência, Vitalidade |
+| **Calça** | Vigor | Vitalidade, Força, Destreza, Inteligência | Vida máxima, Velocidade de movimento, Mana máxima, Armadura, Vida por segundo |
+| **Botas** | Mobilidade | Velocidade de movimento, Redução de recarga | Vida máxima, Mana por segundo, Armadura, Destreza, Energia, Vitalidade, Vida por segundo |
+| **Amuleto** | Poder | Dano de habilidade, Dano Físico, Dano de Fogo, Dano de Gelo, Dano de Raio, Dano de Morte, Dano de Veneno | Chance crítica, Vida máxima, Velocidade de ataque, Velocidade de conjuração, Dano, Mana por segundo, Inteligência, Energia, Dano crítico, Vida por segundo, Redução de recarga, nível em todas as magias, nível nas magias de Fogo, nível nas magias de Gelo, nível nas magias de Raio, nível nas magias Físicas, Ignora resistência, nível nas magias de Morte, nível nas magias de Veneno, Destreza |
+| **Anel** | Precisão | Chance crítica, Dano crítico, Velocidade de ataque, Velocidade de conjuração | Dano, Vida máxima, Vida por abate, Mana máxima, Mana por segundo, Dano de Fogo, Dano de Gelo, Dano de Raio, Dano de Morte, Dano de Veneno, Força, Destreza, Inteligência, Dano Físico |
+| **Cinto** | Provisões | Cura das poções de vida, Mana das poções de mana, Poções de vida carregadas, Poções de mana carregadas | Vida máxima, Mana máxima, Mana por segundo, Armadura, Força, Destreza, Energia, Vitalidade, Vida por segundo |
+
+## Itens base
+
+O bônus base é fixo da peça e vem além dos sorteados.
+
+| Peça | Item | Bônus base (nível 1) | Classe |
+|---|---|---|---|
+| Arma | Cajado de Brasa (2 mãos) | Dano 6–10 | Mago |
+| Arma | Varinha de Brasa | Dano 3–6 | Mago |
+| Arma | Cajado de Gelo (2 mãos) | Dano 6–10 | Mago |
+| Arma | Varinha de Gelo | Dano 3–6 | Mago |
+| Arma | Cajado de Trovão (2 mãos) | Dano 6–10 | Mago |
+| Arma | Varinha de Trovão | Dano 3–6 | Mago |
+| Arma | Cajado de Ossos (2 mãos) | Dano 6–10 | Mago |
+| Arma | Varinha de Ossos | Dano 3–6 | Mago |
+| Arma | Cajado de Peçonha (2 mãos) | Dano 6–10 | Mago |
+| Arma | Varinha de Peçonha | Dano 3–6 | Mago |
+| Arma | Machado de Ferro | Dano 3–7 | Viking e Guardião |
+| Arma | Espada do Norte | Dano 4–6 | Viking e Guardião |
+| Arma | Machado de Guerra (2 mãos) | Dano 6–11 | Viking e Guardião |
+| Arma | Martelo Rúnico (2 mãos) | Dano 7–10 | Viking e Guardião |
+| Arma | Rapieira | Dano 3–6 | Duelista |
+| Arma | Sabre (2 mãos) | Dano 6–10 | Duelista |
+| Arma | Arco Curto (2 mãos) | Dano 3–6 | Arqueiro |
+| Arma | Arco de Caça (2 mãos) | Dano 4–7 | Arqueiro |
+| Arma | Arco Longo (2 mãos) | Dano 5–9 | Arqueiro |
+| Arma | Arco Peçonhento (2 mãos) | Dano 3–6 | Arqueiro |
+| Escudo | Broquel Rúnico | Mana máxima 8–14 | todas |
+| Escudo | Escudo de Carvalho | Chance de bloqueio 3,2–6% → 8–15% | todas |
+| Escudo | Escudo Longo | Armadura 7–12 | todas |
+| Elmo | Diadema de Seda | Mana máxima 8–15 | todas |
+| Elmo | Elmo de Ferro | Armadura 5–9 | todas |
+| Elmo | Elmo Fechado | Vida máxima 12–22 | todas |
+| Armadura | Túnica Rúnica | Mana máxima 12–22 | todas |
+| Armadura | Couraça Remendada | Vida máxima 14–26 | todas |
+| Armadura | Armadura de Placas | Armadura 8–14 | todas |
+| Calça | Calça de Linho | Velocidade de movimento 2–5% | todas |
+| Calça | Calça de Couro | Armadura 5–9 | todas |
+| Calça | Perneiras Reforçadas | Vida máxima 12–22 | todas |
+| Botas | Botas do Viajante | Velocidade de movimento 3–7% | todas |
+| Botas | Botas Cravejadas | Armadura 4–7 | todas |
+| Botas | Botas de Ferro | Vida máxima 10–18 | todas |
+| Amuleto | Amuleto Lunar | Mana máxima 10–20 | todas |
+| Amuleto | Amuleto de Âmbar | Dano crítico 4–8% → 10–20% | todas |
+| Amuleto | Amuleto do Lobo | Vida por segundo 1–2 | todas |
+| Anel | Anel de Osso | Chance crítica 0,8–2% → 2–5% | todas |
+| Anel | Anel de Safira | Mana máxima 6–12 | todas |
+| Anel | Anel de Rubi | Vida máxima 8–15 | todas |
+| Cinto | Faixa de Tecido | Mana máxima 8–14 | todas |
+| Cinto | Cinto de Couro | Vida máxima 9–17 | todas |
+| Cinto | Cinturão de Ferro | Armadura 4–7 | todas |
 
 ## Atributos do personagem
 
@@ -42,36 +109,43 @@ O atributo principal também aumenta o dano total da especialização.
 | Velocidade de ataque | 2,4–5,6% → 6–14% | arma, anel | 1 | — | Viking e Guardião, Duelista, Arqueiro |
 | Velocidade de conjuração | 2,4–5,6% → 6–14% | arma, anel | 1 | — | Mago |
 | Chance crítica | 1,2–2,8% → 3–7% | arma, anel, amuleto | 1 | — | — |
-| Vida máxima | 8–18 | armadura, anel, elmo, calça, escudo, amuleto, cinto | 1 | — | — |
-| Velocidade de movimento | 3–8% | armadura, anel | 1 | — | — |
+| Vida máxima | 8–18 | armadura, elmo, calça, escudo, cinto, botas, anel, amuleto | 1 | — | — |
+| Velocidade de movimento | 5–10% | botas | 1 | — | — |
+| Velocidade de movimento | 2–5% | calça | 1 | — | — |
 | Vida por abate | 1–2 | arma, armadura, anel | 1 | — | — |
-| Velocidade de ataque | 1,2–2,8% → 3–7% | armadura, botas | 1 | — | — |
-| Velocidade de conjuração | 1,2–2,8% → 3–7% | armadura, botas | 1 | — | — |
-| Dano | 1–2 | armadura, elmo, amuleto | 1 | — | — |
+| Velocidade de ataque | 1,2–2,8% → 3–7% | amuleto | 1 | — | — |
+| Velocidade de conjuração | 1,2–2,8% → 3–7% | amuleto | 1 | — | — |
+| Dano | 1–2 | amuleto | 1 | — | — |
 | Projéteis | 1 | arma | 20 | — | Mago, Arqueiro |
-| Mana máxima | 5–10 | arma, elmo, armadura, calça, anel, cinto | 1 | — | — |
-| Mana por segundo | 0,4–1 | arma, anel, elmo, amuleto, cinto | 1 | — | — |
+| Mana máxima | 5–10 | elmo, armadura, calça, escudo, cinto, anel | 1 | — | — |
+| Mana por segundo | 0,4–1 | elmo, amuleto, anel, cinto, botas | 1 | — | — |
 | Armadura | 3–6 | escudo, elmo, armadura, calça, botas, cinto | 1 | — | — |
 | Chance de bloqueio | 0,8–1,6% → 2–4% | escudo | 1 | — | — |
-| Dano de Fogo | 2–4,8% → 5–12% | arma, amuleto, elmo, escudo | 1 | — | Mago |
-| Dano de Gelo | 2–4,8% → 5–12% | arma, amuleto, elmo, escudo | 1 | — | Mago |
-| Dano de Raio | 2–4,8% → 5–12% | arma, amuleto, elmo, escudo | 1 | — | Mago |
-| Dano de Morte | 2–4,8% → 5–12% | arma, amuleto, elmo, escudo | 1 | — | Mago |
-| Dano de Veneno | 2–4,8% → 5–12% | arma, amuleto, elmo, escudo | 1 | — | Mago, Arqueiro |
-| Força | 2–4 | escudo, armadura, calça, anel | 1 | — | — |
-| Destreza | 2–4 | botas, calça, anel, arma | 1 | — | — |
-| Inteligência | 2–4 | arma, elmo, amuleto, anel | 1 | — | Mago |
-| Energia | 2–4 | elmo, amuleto, arma, botas, cinto | 1 | — | — |
+| Dano de Fogo | 2–4,8% → 5–12% | arma, amuleto | 1 | — | Mago |
+| Dano de Fogo | 1,2–2,8% → 3–7% | anel | 1 | — | Mago |
+| Dano de Gelo | 2–4,8% → 5–12% | arma, amuleto | 1 | — | Mago |
+| Dano de Gelo | 1,2–2,8% → 3–7% | anel | 1 | — | Mago |
+| Dano de Raio | 2–4,8% → 5–12% | arma, amuleto | 1 | — | Mago |
+| Dano de Raio | 1,2–2,8% → 3–7% | anel | 1 | — | Mago |
+| Dano de Morte | 2–4,8% → 5–12% | arma, amuleto | 1 | — | Mago |
+| Dano de Morte | 1,2–2,8% → 3–7% | anel | 1 | — | Mago |
+| Dano de Veneno | 2–4,8% → 5–12% | arma, amuleto | 1 | — | Mago, Arqueiro |
+| Dano de Veneno | 1,2–2,8% → 3–7% | anel | 1 | — | Mago, Arqueiro |
+| Força | 2–4 | armadura, calça, escudo, cinto, anel | 1 | — | — |
+| Destreza | 2–4 | armadura, calça, botas, cinto, anel | 1 | — | — |
+| Inteligência | 2–4 | arma, elmo, armadura, calça, amuleto, anel | 1 | — | Mago |
+| Energia | 2–4 | elmo, amuleto, escudo, cinto, botas | 1 | — | — |
 | Vitalidade | 2–4 | armadura, calça, escudo, botas, elmo, cinto | 1 | — | — |
 | Dano de habilidade | 2–4,8% → 5–12% | arma, amuleto, elmo | 1 | — | — |
 | Dano crítico | 3,2–8% → 8–20% | arma, anel, amuleto | 1 | — | — |
-| Vida por segundo | 0,6–1,4 | armadura, anel, escudo, amuleto, cinto | 1 | — | — |
-| Dano Físico | 2–4,8% → 5–12% | arma, amuleto, elmo, escudo | 1 | — | Viking e Guardião, Duelista, Arqueiro |
+| Vida por segundo | 0,6–1,4 | armadura, calça, escudo, cinto, botas, amuleto | 1 | — | — |
+| Dano Físico | 2–4,8% → 5–12% | arma, amuleto | 1 | — | Viking e Guardião, Duelista, Arqueiro |
+| Dano Físico | 1,2–2,8% → 3–7% | anel | 1 | — | Viking e Guardião, Duelista, Arqueiro |
 | Cura das poções de vida | 10–25% | cinto | 1 | — | — |
 | Mana das poções de mana | 10–25% | cinto | 1 | — | — |
 | Poções de vida carregadas | 2 | cinto | 1 | — | — |
 | Poções de mana carregadas | 2 | cinto | 1 | — | — |
-| Redução de recarga | 1,2–3,2% → 3–8% | elmo, amuleto, anel, arma | 10 | Raro | — |
+| Redução de recarga | 1,2–3,2% → 3–8% | elmo, amuleto, botas | 10 | Raro | — |
 | nível em todas as magias | 1 | amuleto, elmo, arma | 30 | Lendário | — |
 | nível nas magias de Fogo | 1–2 | arma, amuleto, elmo | 15 | Raro | Mago |
 | nível nas magias de Gelo | 1–2 | arma, amuleto, elmo | 15 | Raro | Mago |
@@ -80,7 +154,9 @@ O atributo principal também aumenta o dano total da especialização.
 | Ignora resistência | 2–4,8% → 5–12% | arma, amuleto | 20 | Raro | — |
 | nível nas magias de Morte | 1–2 | arma, amuleto, elmo | 15 | Raro | Mago |
 | nível nas magias de Veneno | 1–2 | arma, amuleto, elmo | 15 | Raro | Mago, Arqueiro |
-| Destreza | 2–4 | arma, elmo, amuleto, anel | 1 | — | Arqueiro |
+| Destreza | 2–4 | arma, elmo, amuleto | 1 | — | Arqueiro |
+| Força | 2–4 | arma | 1 | — | Viking e Guardião |
+| Destreza | 2–4 | arma | 1 | — | Duelista |
 
 ## Progressão no Normal
 

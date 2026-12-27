@@ -70,9 +70,9 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
         return essence.Effect switch
         {
-            EssenceEffect.RerollAffixes => CreateOutcomes(Localize("Bônus que podem entrar"), ListRerollPossibilities(item)),
-            EssenceEffect.MutateAffix => CreateOutcomes(Localize("Um destes entra no lugar"), crafter.ListMutationAffixes(item)),
-            EssenceEffect.SealSocket => CreateOutcomes(Localize("Um destes entra no item"), crafter.ListSealAffixes(item)),
+            EssenceEffect.RerollAffixes => CreateOutcomes(item, FindRerollTitle(item), ListRerollPossibilities(item)),
+            EssenceEffect.MutateAffix => CreateOutcomes(item, Localize("Um destes entra no lugar"), crafter.ListMutationAffixes(item)),
+            EssenceEffect.SealSocket => CreateOutcomes(item, Localize("Um destes entra no item"), crafter.ListSealAffixes(item)),
             EssenceEffect.AscendRarity => FindAscensionOutcomes(item),
             _ => null
         };
@@ -97,7 +97,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         }
 
         var addedCount = crafter.CountAscensionAffixes(item, ascendedRarity);
-        return addedCount == 0 ? null : CreateOutcomes(Localize($"Entram mais {addedCount} destes"), crafter.ListNewAffixes(item, ascendedRarity));
+        return addedCount == 0 ? null : CreateOutcomes(item, Localize($"Entram mais {addedCount} destes"), crafter.ListNewAffixes(item, ascendedRarity));
     }
 
     private IEnumerable<StatRangePreview> ListRerollPossibilities(ItemInstance item)
@@ -105,9 +105,21 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         return crafter.ListPossibleAffixes(item).Where(preview => preview.Stat != item.AnchoredStat);
     }
 
-    private static CraftOutcomes CreateOutcomes(string title, IEnumerable<StatRangePreview> possibilities)
+    private string FindRerollTitle(ItemInstance item)
     {
-        return new CraftOutcomes(title, possibilities.Select(DescribePossibility).ToList());
+        return catalog.SlotAffinities.Guarantees(catalog.GetRarity(item.RarityId))
+            ? Localize("Bônus que podem entrar (ao menos um com ★)")
+            : Localize("Bônus que podem entrar");
+    }
+
+    private CraftOutcomes CreateOutcomes(ItemInstance item, string title, IEnumerable<StatRangePreview> possibilities)
+    {
+        var affinity = catalog.SlotAffinities.Get(catalog.GetItem(item.DefinitionId).Slot);
+        var lines = possibilities
+            .OrderByDescending(preview => affinity.Includes(preview.Stat))
+            .Select(preview => affinity.Includes(preview.Stat) ? $"★ {DescribePossibility(preview)}" : DescribePossibility(preview))
+            .ToList();
+        return new CraftOutcomes(title, lines);
     }
 
     private static string DescribePossibility(StatRangePreview preview)

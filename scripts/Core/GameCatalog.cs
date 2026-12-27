@@ -74,6 +74,7 @@ public sealed class GameCatalog
     public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
+    public SlotAffinityRules SlotAffinities { get; } = Load<SlotAffinityRules>("slot_affinities");
     public BuildRules BuildRules { get; } = Load<BuildRules>("builds");
     public RiftRules Rifts { get; } = Load<RiftRules>("rifts");
     public Contracts.ContractRules Contracts { get; } = Load<Contracts.ContractRules>("contracts");

@@ -119,7 +119,8 @@
         "CastSpeed",
         "Intelligence",
         "ManaRegeneration",
-        "CriticalChance"
+        "CriticalChance",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "ember_staff",
@@ -145,7 +146,8 @@
         "CastSpeed",
         "Intelligence",
         "ManaRegeneration",
-        "CooldownReduction"
+        "CooldownReduction",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "ice_staff",
@@ -172,7 +174,8 @@
         "Intelligence",
         "ManaRegeneration",
         "CriticalChance",
-        "CriticalDamage"
+        "CriticalDamage",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "lightning_staff",
@@ -199,7 +202,8 @@
         "Intelligence",
         "ManaRegeneration",
         "CriticalDamage",
-        "LifeOnKill"
+        "LifeOnKill",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "death_staff",
@@ -252,7 +256,8 @@
         "CriticalDamage",
         "Strength",
         "LifeOnKill",
-        "SkillDamage"
+        "SkillDamage",
+        "Vitality"
       ],
       "baseItemIds": [
         "great_axe",
@@ -306,7 +311,8 @@
         "AttackSpeed",
         "Dexterity",
         "PhysicalDamage",
-        "PhysicalSkillLevels"
+        "PhysicalSkillLevels",
+        "Vitality"
       ],
       "baseItemIds": [
         "duelist_rapier",
@@ -354,7 +360,8 @@
         "AttackSpeed",
         "SkillDamage",
         "Dexterity",
-        "ManaRegeneration"
+        "ManaRegeneration",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "venom_bow",
@@ -377,7 +384,8 @@
         "ResistancePenetration",
         "PhysicalDamage",
         "PhysicalSkillLevels",
-        "Dexterity"
+        "Dexterity",
+        "MaximumMana"
       ],
       "baseItemIds": [
         "long_bow",

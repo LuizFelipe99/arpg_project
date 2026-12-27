@@ -226,6 +226,8 @@ Eles somam de 15% (Gorrak) a 20% (Kael'thar) de dano à magia. No DPS estimado, 
 
 A lista completa de atributos, bônus, builds e degraus está em `docs/ITENS.md`.
 
+**Afinidade das peças.** Cada peça tem um papel, e só recebe bônus que combinam com ele: velocidade de movimento sai em botas e calça, dano não sai em botas, armadura nem calça, e arma não recebe mana. Item Raro ou melhor sempre traz pelo menos um bônus da afinidade da peça (`signatureStats` em `data/slot_affinities.json`), no drop, na forja e na Essência do Caos, para nenhum Caos ser perdido por completo. A descrição do item mostra a afinidade, e a bancada marca esses bônus com ★. `LootGenerator` aplica a garantia só no último sorteio, quando nenhum saiu antes. Itens antigos mantêm os bônus que já tinham.
+
 **Itens de build** são versões das peças de `items.json` voltadas a uma das 11 builds (por exemplo, Cajado de Gelo **da Geada**). Metade dos bônus, arredondada para cima (`focusedAffixRatio`), sai dos `focusStats` da build; os outros são sorteados, sem bônus de outro elemento nem a velocidade que a classe não usa. As faixas são as mesmas dos itens normais: a vantagem é a combinação. Eles ficam em `data/builds.json` e são montados em `GameCatalog`, como os Únicos. Forja, essências, gemas, baú e troca funcionam neles; a mercadora e o Baú do Caçador não os oferecem.
 
 - **Mundo:** do nível 11 em diante, um item Raro ou melhor tem 20% de chance de virar a versão de build, quando a peça sorteada tem uma.
