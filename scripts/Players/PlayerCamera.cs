@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface;
 using Godot;
 
 namespace ArpgBase.Players;
@@ -36,10 +37,16 @@ public partial class PlayerCamera : Camera2D
     public override void _Ready()
     {
         _targetZoom = ClampZoom(GameSettings.CameraZoom);
-        Zoom = Vector2.One * _targetZoom;
+        ShowTargetZoom();
+        InterfaceScale.Changed += ShowTargetZoom;
         _hero = GetParent<Node2D>();
         _light = GetNode<Node2D>("../Light");
         _lightRestPosition = _light.Position;
+    }
+
+    public override void _ExitTree()
+    {
+        InterfaceScale.Changed -= ShowTargetZoom;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -180,11 +187,19 @@ public partial class PlayerCamera : Camera2D
         _targetZoom = nextZoom;
         _zoomGlide?.Kill();
         _zoomGlide = CreateTween();
-        _zoomGlide.TweenProperty(this, "zoom", Vector2.One * _targetZoom, ZoomSeconds)
+        _zoomGlide.TweenProperty(this, "zoom", FindWorldZoom(), ZoomSeconds)
             .SetTrans(Tween.TransitionType.Sine)
             .SetEase(Tween.EaseType.Out);
         _zoomGlide.Finished += () => GameSettings.ChangeCameraZoom(_targetZoom);
     }
+
+    private void ShowTargetZoom()
+    {
+        _zoomGlide?.Kill();
+        Zoom = FindWorldZoom();
+    }
+
+    private Vector2 FindWorldZoom() => Vector2.One * (_targetZoom / InterfaceScale.Factor);
 
     private static float ClampZoom(float zoom)
     {

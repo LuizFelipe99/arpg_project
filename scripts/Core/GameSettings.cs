@@ -1,4 +1,5 @@
 using ArpgBase.Audio;
+using ArpgBase.Interface;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using Godot;
@@ -28,6 +29,7 @@ public static class GameSettings
     public static bool ShowsStory => Current.ShowsStory;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
+    public static float InterfaceSize => Current.InterfaceSize;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
     public static float MinimapZoom => Current.MinimapZoom;
     public static float AreaMapZoom => Current.AreaMapZoom;
@@ -39,6 +41,7 @@ public static class GameSettings
     public static void Apply()
     {
         ApplyVolume();
+        InterfaceScale.Attach(((SceneTree)Engine.GetMainLoop()).Root);
         Callable.From(ApplyWindowMode).CallDeferred();
     }
 
@@ -119,6 +122,13 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeInterfaceSize(float interfaceSize)
+    {
+        _current = Current with { InterfaceSize = interfaceSize };
+        InterfaceScale.Apply();
+        Save();
+    }
+
     public static void ChangeLeftClickAction(LeftClickAction leftClickAction)
     {
         _current = Current with { LeftClickAction = leftClickAction };
@@ -191,5 +201,6 @@ public static class GameSettings
         float EffectsVolume = 0.8f,
         bool ShowsFrameRate = false,
         float SpellBrightness = 1f,
-        bool ShowsStory = true);
+        bool ShowsStory = true,
+        float InterfaceSize = InterfaceScale.Compact);
 }

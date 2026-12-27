@@ -30,14 +30,14 @@ public partial class StoryCaption : Label
         AnchorTop = AnchorBottom = 1f;
         OffsetLeft = -430f;
         OffsetRight = 430f;
-        OffsetTop = -262f;
-        OffsetBottom = -192f;
+        OffsetTop = -222f;
+        OffsetBottom = -152f;
         HorizontalAlignment = HorizontalAlignment.Center;
         VerticalAlignment = VerticalAlignment.Bottom;
         AutowrapMode = TextServer.AutowrapMode.WordSmart;
         MouseFilter = MouseFilterEnum.Ignore;
         Modulate = Colors.Transparent;
-        AddThemeFontSizeOverride("font_size", 18);
+        AddThemeFontSizeOverride("font_size", 16);
         AddThemeColorOverride("font_outline_color", Colors.Black);
         AddThemeConstantOverride("outline_size", 7);
     }

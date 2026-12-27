@@ -53,7 +53,7 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_minimap", "_areaMap", "_bossBar")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_forgePanel", "_essencePanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_controlsLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
 _playerFrame = NodePath("PlayerFrame")
 _zoneLabel = NodePath("ZoneLabel")
@@ -74,6 +74,7 @@ _worldMapPanel = NodePath("WorldMapPanel")
 _augmentPanel = NodePath("AugmentPanel")
 _skillTooltip = NodePath("SkillTooltip")
 _pointsHintLabel = NodePath("PointsHintLabel")
+_controlsLabel = NodePath("ControlsLabel")
 _minimap = NodePath("Minimap")
 _areaMap = NodePath("AreaMap")
 _bossBar = NodePath("BossBar")
@@ -95,12 +96,13 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -420.0
-offset_top = 176.0
-offset_right = -20.0
-offset_bottom = 226.0
+offset_top = 146.0
+offset_right = -14.0
+offset_bottom = 184.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 horizontal_alignment = 2
 
 [node name="AnnouncementLabel" type="Label" parent="."]
@@ -113,20 +115,21 @@ offset_right = 450.0
 offset_bottom = 60.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
 [node name="ControlsLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.65)
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = -72.0
-offset_right = 330.0
-offset_bottom = -14.0
+offset_left = 14.0
+offset_top = -62.0
+offset_right = 290.0
+offset_bottom = -10.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 text = "I inventário  •  C personagem
 K magias  •  J diário  •  M mundo
 Tab área  •  P sala  •  Esc menu"
@@ -135,10 +138,10 @@ Tab área  •  P sala  •  Esc menu"
 clip_contents = true
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -224.0
-offset_top = 14.0
+offset_left = -194.0
+offset_top = 12.0
 offset_right = -14.0
-offset_bottom = 170.0
+offset_bottom = 142.0
 mouse_filter = 2
 script = ExtResource("7")
 
@@ -163,10 +166,10 @@ _isAreaMap = true
 visible = false
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -270.0
-offset_top = 14.0
-offset_right = 270.0
-offset_bottom = 64.0
+offset_left = -230.0
+offset_top = 10.0
+offset_right = 230.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("8")
 _nameLabel = NodePath("NameLabel")
@@ -178,7 +181,7 @@ theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
 [node name="HealthBar" type="ProgressBar" parent="BossBar"]
-custom_minimum_size = Vector2(540, 20)
+custom_minimum_size = Vector2(460, 16)
 mouse_filter = 2
 theme_override_styles/background = SubResource("bar_background")
 theme_override_styles/fill = SubResource("health_fill")
@@ -194,13 +197,13 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -300.0
-offset_top = -114.0
+offset_top = -96.0
 offset_right = 300.0
-offset_bottom = -90.0
+offset_bottom = -76.0
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 15
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3
@@ -210,12 +213,12 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -304.0
-offset_top = -78.0
-offset_right = 304.0
-offset_bottom = -12.0
+offset_left = -292.0
+offset_top = -70.0
+offset_right = 292.0
+offset_bottom = -9.0
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 script = ExtResource("3")
 
 [node name="CharacterWindow" type="PanelContainer" parent="."]
