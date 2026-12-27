@@ -175,6 +175,7 @@ public partial class HunterPanel : PanelContainer
     {
         foreach (var child in _contractList.GetChildren())
         {
+            _contractList.RemoveChild(child);
             child.QueueFree();
         }
 

@@ -11,6 +11,7 @@ namespace ArpgBase.Interface;
 public partial class RoomPanel : PanelContainer, IItemReceiver
 {
     private const int OfferColumnCount = 4;
+    private const float TextWidth = 430f;
 
     private static readonly Vector2 SlotSize = new(48f, 48f);
     private static readonly Color ConfirmedColor = new(0.5f, 0.9f, 0.55f);
@@ -126,6 +127,8 @@ public partial class RoomPanel : PanelContainer, IItemReceiver
         _lobby.AddChild(_tradeArea);
         _lobby.AddChild(CreateButton("Sair da sala", _room.Leave));
 
+        _statusLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
+        _addressLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
         var content = CreateColumn();
         content.AddChild(header);
         content.AddChild(_statusLabel);

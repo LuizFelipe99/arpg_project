@@ -11,7 +11,7 @@ public partial class SkillTreeView : Control
     private const float AugmentButtonSize = 20f;
     private const int PointsPerShiftClick = 5;
 
-    private static readonly Vector2 Spacing = new(82f, 76f);
+    private static readonly Vector2 Spacing = new(82f, 72f);
     private static readonly Vector2 Margin = new(8f, 4f);
     private static readonly Color InactiveLinkColor = new(0.25f, 0.22f, 0.3f);
 

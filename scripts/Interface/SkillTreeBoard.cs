@@ -11,18 +11,16 @@ public partial class SkillTreeBoard : VBoxContainer
 
     private const string UsageText = "Clique investe 1, Shift + clique investe 5. 1 a 4 sobre a magia define o atalho.";
 
-    private const float StyleTextWidth = 600f;
+    private const float StyleTextWidth = 700f;
     private const float StyleTextLightening = 0.35f;
 
     private static readonly Color DescriptionColor = new(0.68f, 0.65f, 0.75f);
-    private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
     private static readonly Color LockColor = new(0.85f, 0.55f, 0.45f);
     private static readonly Color ChoiceColor = new(0.55f, 0.85f, 0.6f);
 
     private readonly List<SkillTreeView> _treeViews = [];
     private readonly Dictionary<SkillTreeDefinition, Label> _titleLabelsByTree = [];
     private readonly Dictionary<SkillTreeDefinition, Label> _accessLabelsByTree = [];
-    private readonly Label _pointsLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
     private readonly HBoxContainer _treeRow = new() { SizeFlagsVertical = SizeFlags.ExpandFill };
 
     private Character _character = null!;
@@ -33,10 +31,7 @@ public partial class SkillTreeBoard : VBoxContainer
     {
         _character = character;
         AddThemeConstantOverride("separation", 4);
-        _pointsLabel.AddThemeColorOverride("font_color", PointsColor);
-        _pointsLabel.AddThemeFontSizeOverride("font_size", 14);
         _treeRow.AddThemeConstantOverride("separation", 10);
-        AddChild(_pointsLabel);
         AddChild(CreateStyleLabel(catalog));
         AddChild(_treeRow);
         var describer = new SkillDescriber(catalog, character);
@@ -78,10 +73,6 @@ public partial class SkillTreeBoard : VBoxContainer
 
     public void Refresh()
     {
-        var skills = _character.Skills;
-        _pointsLabel.Text = $"Pontos de magia: {skills.AvailableSkillPoints} de {skills.EarnedSkillPoints}"
-            + $"   •   Aprimoramento: {skills.AvailableAugmentPoints} de {skills.EarnedAugmentPoints}"
-            + DescribePointLimit();
         foreach (var (tree, titleLabel) in _titleLabelsByTree)
         {
             titleLabel.AddThemeColorOverride("font_color", _character.GetPalette(tree.Element).Main);
@@ -96,13 +87,6 @@ public partial class SkillTreeBoard : VBoxContainer
         {
             treeView.Refresh();
         }
-    }
-
-    private string DescribePointLimit()
-    {
-        return _character.IsAtMaximumLevel
-            ? $"   •   Total máximo: depois do nível {Character.MaximumLevel}, só Paragon"
-            : string.Empty;
     }
 
     private void RefreshAccess(SkillTreeDefinition tree, Label accessLabel)

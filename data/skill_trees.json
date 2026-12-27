@@ -450,7 +450,7 @@
     "id": "guardian",
     "classId": "guardian",
     "name": "Guardião",
-    "description": "Escudo, bloqueio e armadura que vira dano",
+    "description": "Escudo, bloqueio e golpes devolvidos",
     "nodes": [
       {
         "id": "shield_bash",
