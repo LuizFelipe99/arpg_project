@@ -22,8 +22,9 @@ public sealed class SaveService(
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
         var save = await LockAsync(accountId, cancellationToken);
         var characters = await FindCharactersAsync(accountId, cancellationToken);
-        var state = await authority.OpenAsync(CreateState(save, characters), exchange);
-        StoreState(save, characters, state);
+        var storedState = CreateState(save, characters);
+        var state = await authority.OpenAsync(storedState, exchange);
+        StoreChanges(save, characters, storedState, state);
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         return new AccountSnapshot(
@@ -54,7 +55,8 @@ public sealed class SaveService(
         }
 
         var characters = await FindCharactersAsync(accountId, cancellationToken);
-        var review = gate.Review(CreateState(save, characters), changes);
+        var storedState = CreateState(save, characters);
+        var review = gate.Review(storedState, changes);
         if (review.State is not { } state)
         {
             logger.LogWarning("Save recusado na conta {AccountId}: {Problem}", accountId, review.Problem);
@@ -70,7 +72,7 @@ public sealed class SaveService(
         }
 
         save.Revision++;
-        StoreState(save, characters, result?.State ?? state);
+        StoreChanges(save, characters, storedState, result?.State ?? state);
         var reply = CreateReply(save.Revision, result);
         save.LastRequestId = request.RequestId;
         save.LastReply = SaveDocuments.Write(reply);
@@ -144,7 +146,30 @@ public sealed class SaveService(
         };
     }
 
-    private void StoreState(AccountSave save, List<SavedCharacter> characters, AccountState state)
+    private void StoreChanges(
+        AccountSave save, List<SavedCharacter> characters, AccountState storedState, AccountState state)
+    {
+        StoreCharacters(save.AccountId, characters, storedState, state);
+        if (!ReferenceEquals(state.Stash, storedState.Stash))
+        {
+            save.Stash = state.Stash is null ? null : SaveDocuments.Write(state.Stash);
+        }
+
+        if (!ReferenceEquals(state.Currencies, storedState.Currencies))
+        {
+            save.Currencies = state.Currencies is null ? null : SaveDocuments.Write(state.Currencies);
+        }
+
+        if (save.Wallet is null || state.Wallet != storedState.Wallet)
+        {
+            save.Wallet = SaveDocuments.Write(state.Wallet);
+        }
+
+        save.Ledger = SaveDocuments.Write(state.Ledger);
+    }
+
+    private void StoreCharacters(
+        Guid accountId, List<SavedCharacter> characters, AccountState storedState, AccountState state)
     {
         var now = clock.GetUtcNow();
         foreach (var character in characters)
@@ -152,6 +177,11 @@ public sealed class SaveService(
             if (!state.Characters.TryGetValue(character.Id, out var content))
             {
                 character.ArchivedAt = now;
+                continue;
+            }
+
+            if (ReferenceEquals(content, storedState.Characters[character.Id]))
+            {
                 continue;
             }
 
@@ -165,7 +195,7 @@ public sealed class SaveService(
         {
             database.Characters.Add(new SavedCharacter
             {
-                AccountId = save.AccountId,
+                AccountId = accountId,
                 Id = characterId,
                 Name = content.Name,
                 ClassId = content.ClassId,
@@ -175,11 +205,6 @@ public sealed class SaveService(
                 UpdatedAt = now
             });
         }
-
-        save.Stash = state.Stash is null ? null : SaveDocuments.Write(state.Stash);
-        save.Currencies = state.Currencies is null ? null : SaveDocuments.Write(state.Currencies);
-        save.Wallet = SaveDocuments.Write(state.Wallet);
-        save.Ledger = SaveDocuments.Write(state.Ledger);
     }
 
     private Task<List<SavedCharacter>> FindCharactersAsync(Guid accountId, CancellationToken cancellationToken)

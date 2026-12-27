@@ -8,6 +8,7 @@ namespace ArpgBase.Interface;
 public partial class MarketBuyPage : VBoxContainer
 {
     private const double SearchDelaySeconds = 0.4d;
+    private const float RowHeight = 50f;
 
     private static readonly EquipmentSlot[] Slots = Enum.GetValues<EquipmentSlot>();
     private static readonly (MarketOrder Order, string Name)[] Orders =
@@ -26,9 +27,7 @@ public partial class MarketBuyPage : VBoxContainer
     };
 
     private readonly Godot.Timer _searchTimer = new() { OneShot = true, WaitTime = SearchDelaySeconds };
-    private readonly OptionButton _slotOption = CreateOption();
-    private readonly OptionButton _rarityOption = CreateOption();
-    private readonly OptionButton _orderOption = CreateOption();
+    private readonly LatestRequest _searchRequest = new();
     private readonly List<MarketRow> _rows = [];
     private readonly Label _pageLabel = new()
     {
@@ -36,12 +35,15 @@ public partial class MarketBuyPage : VBoxContainer
         SizeFlagsHorizontal = SizeFlags.ExpandFill
     };
 
+    private OptionButton _slotOption = null!;
+    private OptionButton _rarityOption = null!;
+    private OptionButton _orderOption = null!;
     private Button _previousButton = null!;
     private Button _nextButton = null!;
     private MarketServices _services = null!;
     private MarketPage _page = new([], false);
     private int _pageIndex;
-    private int _requestNumber;
+    private bool _isBuying;
     private Guid? _confirmingId;
 
     public event Action<string, bool>? StatusChanged;
@@ -65,60 +67,20 @@ public partial class MarketBuyPage : VBoxContainer
         Open(0);
     }
 
-    private static OptionButton CreateOption()
-    {
-        var option = new OptionButton
-        {
-            FocusMode = FocusModeEnum.None,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            ClipText = true
-        };
-        option.AddThemeFontSizeOverride("font_size", 13);
-        return option;
-    }
-
-    private static Button CreateButton(string text, Action press)
-    {
-        var button = new Button { Text = text, FocusMode = FocusModeEnum.None };
-        button.AddThemeFontSizeOverride("font_size", 13);
-        button.Pressed += press;
-        return button;
-    }
-
     private HBoxContainer CreateFilterRow()
     {
-        _slotOption.AddItem("Todos os tipos");
-        foreach (var slot in Slots)
-        {
-            _slotOption.AddItem(SlotNames.DescribeSingular(slot));
-        }
-
-        _rarityOption.AddItem("Todas as raridades");
-        foreach (var rarity in _services.Catalog.Rarities)
-        {
-            _rarityOption.AddItem(rarity.Name);
-        }
-
-        foreach (var (_, name) in Orders)
-        {
-            _orderOption.AddItem(name);
-        }
-
-        var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 6);
-        foreach (var option in new[] { _slotOption, _rarityOption, _orderOption })
-        {
-            option.ItemSelected += _ => SearchFromStart();
-            row.AddChild(option);
-        }
-
-        return row;
+        var rarities = _services.Catalog.Rarities.Select(rarity => rarity.Name);
+        _slotOption = MarketControls.CreateOption(
+            Slots.Select(SlotNames.DescribeSingular).Prepend("Todos os tipos"), SearchFromStart);
+        _rarityOption = MarketControls.CreateOption(rarities.Prepend("Todas as raridades"), SearchFromStart);
+        _orderOption = MarketControls.CreateOption(Orders.Select(order => order.Name), SearchFromStart);
+        return MarketControls.CreateRow(_slotOption, _rarityOption, _orderOption);
     }
 
     private VBoxContainer CreateRows(ItemTooltip tooltip)
     {
         var pageSize = _services.Catalog.Market.PageSize;
-        var list = new VBoxContainer { CustomMinimumSize = new Vector2(0f, pageSize * 50f) };
+        var list = new VBoxContainer { CustomMinimumSize = new Vector2(0f, pageSize * RowHeight) };
         list.AddThemeConstantOverride("separation", 4);
         for (var rowIndex = 0; rowIndex < pageSize; rowIndex++)
         {
@@ -133,36 +95,47 @@ public partial class MarketBuyPage : VBoxContainer
 
     private HBoxContainer CreatePageRow()
     {
-        _previousButton = CreateButton("Anterior", () => Open(_pageIndex - 1));
-        _nextButton = CreateButton("Próxima", () => Open(_pageIndex + 1));
-        var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 6);
-        row.AddChild(_previousButton);
-        row.AddChild(_pageLabel);
-        row.AddChild(CreateButton("Atualizar", () => Open(_pageIndex)));
-        row.AddChild(_nextButton);
-        return row;
+        _previousButton = MarketControls.CreateButton("Anterior", () => Open(_pageIndex - 1));
+        _nextButton = MarketControls.CreateButton("Próxima", () => Open(_pageIndex + 1));
+        var refreshButton = MarketControls.CreateButton("Atualizar", () => Open(_pageIndex));
+        return MarketControls.CreateRow(_previousButton, _pageLabel, refreshButton, _nextButton);
     }
 
     private async void Open(int pageIndex)
     {
-        var requestNumber = ++_requestNumber;
         _pageIndex = Math.Max(0, pageIndex);
         _confirmingId = null;
-        var result = await _services.Market.SearchAsync(DescribeSearch());
-        if (requestNumber != _requestNumber || !IsInstanceValid(this))
+        ShowSearching();
+        var search = DescribeSearch();
+        var result = await _searchRequest.RunAsync(
+            cancellationToken => _services.Market.SearchAsync(search, cancellationToken));
+        if (result is null || !IsInstanceValid(this))
         {
             return;
         }
 
         if (result.Content is not { } page)
         {
+            Refresh();
             StatusChanged?.Invoke(result.Failure!.Message, true);
+            return;
+        }
+
+        if (page.Offers.Count == 0 && _pageIndex > 0)
+        {
+            Open(_pageIndex - 1);
             return;
         }
 
         _page = page;
         Refresh();
+    }
+
+    private void ShowSearching()
+    {
+        _previousButton.Disabled = true;
+        _nextButton.Disabled = true;
+        _pageLabel.Text = "Buscando...";
     }
 
     private MarketSearch DescribeSearch()
@@ -218,13 +191,19 @@ public partial class MarketBuyPage : VBoxContainer
             return "Este anúncio é seu.";
         }
 
+        if (_isBuying)
+        {
+            return "Espere a compra terminar.";
+        }
+
         return offer.Price > _services.Wallet.Gold ? "Você não tem ouro suficiente." : null;
     }
 
-    private async void Buy(MarketOffer offer)
+    private void Buy(MarketOffer offer)
     {
         if (_services.Actions.IsBusy)
         {
+            StatusChanged?.Invoke("Espere o servidor responder.", true);
             return;
         }
 
@@ -237,12 +216,20 @@ public partial class MarketBuyPage : VBoxContainer
             return;
         }
 
+        CompletePurchase(offer, itemName);
+    }
+
+    private async void CompletePurchase(MarketOffer offer, string itemName)
+    {
+        _isBuying = true;
+        Refresh();
         var outcome = await _services.Actions.RunAsync(new BuyFromMarket(offer.Id, offer.Price));
         if (!IsInstanceValid(this))
         {
             return;
         }
 
+        _isBuying = false;
         StatusChanged?.Invoke(
             outcome.IsCompleted ? $"{itemName} foi para a sua mochila." : outcome.FailureReason, !outcome.IsCompleted);
         Open(_pageIndex);

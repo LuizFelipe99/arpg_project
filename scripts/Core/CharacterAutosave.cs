@@ -8,6 +8,7 @@ namespace ArpgBase.Core;
 public partial class CharacterAutosave : Node
 {
     private const double SaveIntervalSeconds = 5d;
+    private const double SoonSeconds = 1d;
 
     private readonly string _slotName = GameSession.SlotName;
     private readonly ICharacterRepository _repository = GameSession.Saves.Characters;
@@ -41,6 +42,11 @@ public partial class CharacterAutosave : Node
     public override void _ExitTree()
     {
         SaveEverything();
+    }
+
+    public void SaveSoon()
+    {
+        _secondsSinceLastSave = Math.Max(_secondsSinceLastSave, SaveIntervalSeconds - SoonSeconds);
     }
 
     public void SavePendingChanges()

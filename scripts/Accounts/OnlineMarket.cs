@@ -23,9 +23,10 @@ public sealed record OwnMarket(IReadOnlyList<OwnListing> Listings);
 
 public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
 {
-    public async Task<ApiResult<MarketPage>> SearchAsync(MarketSearch search)
+    public async Task<ApiResult<MarketPage>> SearchAsync(
+        MarketSearch search, CancellationToken cancellationToken = default)
     {
-        var result = await api.SearchMarketAsync(DescribeQuery(search));
+        var result = await api.SearchMarketAsync(DescribeQuery(search), cancellationToken);
         if (result.Content is not { } page)
         {
             return ApiResult<MarketPage>.Fail(result.Failure!);
@@ -44,9 +45,9 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
         return ApiResult<MarketPage>.Succeed(new MarketPage(offers, page.HasNextPage));
     }
 
-    public async Task<ApiResult<OwnMarket>> ListOwnAsync()
+    public async Task<ApiResult<OwnMarket>> ListOwnAsync(CancellationToken cancellationToken = default)
     {
-        var result = await api.ListOwnMarketAsync();
+        var result = await api.ListOwnMarketAsync(cancellationToken);
         if (result.Content is not { } market)
         {
             return ApiResult<OwnMarket>.Fail(result.Failure!);

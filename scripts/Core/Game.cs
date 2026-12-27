@@ -72,7 +72,7 @@ public partial class Game : Node2D, ILiveAccount
         _autosave.Saving += _wallet.SavePendingChanges;
         InitializeActions(lootGenerator);
         _lootSpawner.Initialize(_catalog, _actions, _wallet, _random, _player);
-        _lootSpawner.ItemCollected += _autosave.SavePendingChanges;
+        _lootSpawner.ItemCollected += _autosave.SaveSoon;
         _mapMechanics = new MapMechanicDirector(
             _catalog, _horde, _hazards, _lootSpawner, _random, mechanicId => _player.Character.Paragon.FindBoost(mechanicId));
         _testGrounds = new TestGrounds(_catalog);

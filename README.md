@@ -104,6 +104,10 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 - **O que ainda é na confiança:** o servidor sorteia o loot, mas acredita no jogo quando ele diz que matou o monstro. Isso só muda com o servidor de jogo (#216).
 - **Trocas:** os itens de quem confirma primeiro ficam guardados no servidor até o outro confirmar. Se a troca não acontecer, eles voltam, mesmo que o jogo tenha fechado.
 - **Mercado:** o item anunciado sai da mochila e fica só no servidor, em `market_listings`. Anunciar, comprar, retirar e receber são ações de `/actions`, cada uma em uma transação que trava o anúncio: se dois compram juntos, ou o dono retira na hora da compra, só o primeiro consegue. O banco também recusa dois anúncios abertos do mesmo item. O vendedor aparece pelo nome do personagem, nunca pelo da conta.
+- **Busca do mercado:** o banco tem índices só dos anúncios ainda à venda (por data, preço e nível) e um de texto (`pg_trgm`), então a busca não percorre os já vendidos.
+- **Só o que mudou:** a cada pedido o servidor grava apenas os personagens, o baú e as moedas que a ação alterou, e reaproveita as conexões do banco.
+- **Envios compactados:** respostas e pedidos com mais de 1 KB vão em gzip (`TransferCompression` e `CompressedContent`). O jogo só compacta depois que o servidor avisa que aceita, no cabeçalho `X-Accepted-Encoding`, então um servidor antigo continua funcionando.
+- **Loot em grupo:** os abates são enviados juntos, no máximo a cada 0,25 s, e o save só vai junto quando já está na hora dele (1 s). Item recolhido do chão é salvo em até 1 s. O jogo nunca espera a rede para desenhar o próximo quadro.
 - **Ritmo:** abates, itens ou ouro demais em um minuto só aparecem no registro (`docker compose logs api`). Os limites ficam em `data/save_limits.json`.
 - **Mudou item, bônus ou regra?** Atualize também o servidor, com `docker compose up -d --build`. Se ele ficar com as tabelas antigas, recusa os itens novos.
 - **Backup:** o contêiner `backup` copia o banco ao subir e a cada 6 horas em `server/backups`, um arquivo por dia, por 14 dias. A pasta fica no mesmo computador: guarde uma cópia em outro lugar. Para restaurar, troque a data:
@@ -486,7 +490,7 @@ A mercadora de cada cidade compra qualquer item da mochila e vende equipamentos 
 
 Só no online, e separado da Mercadora: vender para ela continua igual. A **banca do mercado**, de toldo azul e creme, fica em todas as cidades, à esquerda da praça (`MarketCell` em `TownLayoutGenerator`, cena `scenes/MarketStand.tscn`), e aparece em azul no minimapa. A janela tem duas partes:
 
-- **Comprar:** busca por nome, tipo, classe ou atributo, com filtro de tipo e raridade e ordem por novidade, preço ou nível. A compra pede um segundo clique em Confirmar, tira o ouro e põe o item na mochila.
+- **Comprar:** busca por nome, tipo, classe ou atributo, com filtro de tipo e raridade e ordem por novidade, preço ou nível. A compra pede um segundo clique em Confirmar, tira o ouro e põe o item na mochila. Enquanto a lista carrega aparece "Buscando...", e uma busca nova cancela a anterior.
 - **Vender:** com a janela aberta, clique em um item da mochila (sem cadeado), escolha o preço e anuncie. Dá para retirar o item enquanto ninguém comprou. Quando ele é vendido, o ouro espera em **Receber**, mesmo que você esteja fora do jogo.
 
 O anúncio dura 7 dias. Depois disso ele some da busca, mas o item continua guardado até o dono retirar. Não há taxa. Por enquanto só equipamentos entram: essências, gemas e outras moedas não. `data/market.json` guarda o prazo, o limite de anúncios por conta, o preço máximo e o tamanho da página.

@@ -7,6 +7,7 @@ namespace ArpgBase.Accounts;
 public partial class OnlineLink : Node
 {
     private const double SaveIntervalSeconds = 1d;
+    private const double LootIntervalSeconds = 0.25d;
     private const double RetryIntervalSeconds = 4d;
     private const double PatienceSeconds = 0.7d;
     private const int LootSourcesPerRequest = 100;
@@ -23,6 +24,7 @@ public partial class OnlineLink : Node
     private ILiveAccount? _liveAccount;
     private GameCatalog? _catalog;
     private double _saveCountdown;
+    private double _lootCountdown;
     private double _retryCountdown;
     private double _waitingSeconds;
     private Task? _sending;
@@ -62,6 +64,7 @@ public partial class OnlineLink : Node
     public override void _Process(double delta)
     {
         _saveCountdown -= delta;
+        _lootCountdown -= delta;
         _retryCountdown -= delta;
         ReportSlowReply(delta);
         if (_isClosed || _retryCountdown > 0d || _sending is { IsCompleted: false })
@@ -177,27 +180,35 @@ public partial class OnlineLink : Node
         if (_playerRequests.TryDequeue(out var playerRequest))
         {
             _liveAccount?.SaveEverything();
+            _saveCountdown = SaveIntervalSeconds;
             return CreateRequest(playerRequest);
         }
 
         _pendingLoot.RemoveAll(loot => loot.Owner != _liveAccount);
-        if (_pendingLoot.Count > 0)
-        {
-            return CreateRequest(TakeLoot());
-        }
-
-        if (_saveCountdown > 0d || !Saves.HasUnsentChanges)
+        var isSaveDue = _saveCountdown <= 0d && Saves.HasUnsentChanges;
+        var isLootDue = _lootCountdown <= 0d && _pendingLoot.Count > 0;
+        if (!isSaveDue && !isLootDue)
         {
             return null;
         }
 
-        _saveCountdown = SaveIntervalSeconds;
-        return CreateRequest(new PendingRequest(_liveAccount, null, null, _ => { }));
+        if (isSaveDue)
+        {
+            _saveCountdown = SaveIntervalSeconds;
+        }
+
+        if (!isLootDue)
+        {
+            return CreateRequest(new PendingRequest(_liveAccount, null, null, _ => { }));
+        }
+
+        _lootCountdown = LootIntervalSeconds;
+        return CreateRequest(TakeLoot(), isSaveDue);
     }
 
-    private PendingRequest CreateRequest(PendingRequest pending)
+    private PendingRequest CreateRequest(PendingRequest pending, bool includesChanges = true)
     {
-        return pending with { Request = Saves.TakeRequest(pending.CharacterId, pending.Action) };
+        return pending with { Request = Saves.TakeRequest(pending.CharacterId, pending.Action, includesChanges) };
     }
 
     private PendingRequest TakeLoot()

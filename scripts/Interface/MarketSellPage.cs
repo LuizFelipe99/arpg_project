@@ -9,6 +9,7 @@ public partial class MarketSellPage : VBoxContainer
 {
     private const double InitialPrice = 1000d;
 
+    private static readonly Vector2 ButtonSize = new(110f, 34f);
     private static readonly Vector2 ChosenSlotSize = new(64f, 64f);
     private static readonly Vector2 ListingAreaSize = new(0f, 300f);
 
@@ -21,8 +22,7 @@ public partial class MarketSellPage : VBoxContainer
         SizeFlagsHorizontal = SizeFlags.ExpandFill
     };
 
-    private readonly Button _listButton = CreateButton("Anunciar");
-    private readonly Button _collectButton = CreateButton(string.Empty);
+    private readonly LatestRequest _listingRequest = new();
     private readonly Label _countLabel = new();
     private readonly VBoxContainer _listingList = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
     private readonly List<MarketRow> _rows = [];
@@ -30,7 +30,9 @@ public partial class MarketSellPage : VBoxContainer
     private MarketServices _services = null!;
     private ItemTooltip _tooltip = null!;
     private OwnMarket _ownMarket = new([]);
-    private int _requestNumber;
+    private Button _listButton = null!;
+    private Button _collectButton = null!;
+    private bool _isRunning;
 
     public event Action? ChosenItemChanged;
     public event Action<string, bool>? StatusChanged;
@@ -41,12 +43,12 @@ public partial class MarketSellPage : VBoxContainer
     {
         _services = services;
         _tooltip = tooltip;
+        _listButton = MarketControls.CreateButton("Anunciar", ListItem, ButtonSize);
+        _collectButton = MarketControls.CreateButton(string.Empty, CollectSales, ButtonSize);
         AddThemeConstantOverride("separation", 8);
         AddChild(CreateOfferRow());
         AddChild(CreateSummaryRow());
         AddChild(CreateListingArea());
-        _listButton.Pressed += ListItem;
-        _collectButton.Pressed += CollectSales;
         services.Character.Changed += ForgetMissingItem;
         Refresh();
     }
@@ -65,9 +67,8 @@ public partial class MarketSellPage : VBoxContainer
 
     public async void Reload()
     {
-        var requestNumber = ++_requestNumber;
-        var result = await _services.Market.ListOwnAsync();
-        if (requestNumber != _requestNumber || !IsInstanceValid(this))
+        var result = await _listingRequest.RunAsync(_services.Market.ListOwnAsync);
+        if (result is null || !IsInstanceValid(this))
         {
             return;
         }
@@ -80,18 +81,6 @@ public partial class MarketSellPage : VBoxContainer
 
         _ownMarket = ownMarket;
         Refresh();
-    }
-
-    private static Button CreateButton(string text)
-    {
-        var button = new Button
-        {
-            Text = text,
-            FocusMode = FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(110f, 34f)
-        };
-        button.AddThemeFontSizeOverride("font_size", 13);
-        return button;
     }
 
     private HBoxContainer CreateOfferRow()
@@ -154,12 +143,12 @@ public partial class MarketSellPage : VBoxContainer
     private void Refresh()
     {
         _chosenSlot.Display(ChosenItem, _services.Catalog);
-        _listButton.Disabled = ChosenItem is null;
+        _listButton.Disabled = ChosenItem is null || _isRunning;
         var listedCount = _ownMarket.Listings.Count(listing => !listing.IsSold);
         var gold = _ownMarket.Listings.Where(listing => listing.IsSold).Sum(listing => listing.Price);
         _countLabel.Text = $"Seus anúncios: {listedCount}/{_services.Catalog.Market.MaximumListings}";
         _collectButton.Text = gold > 0L ? $"Receber {gold:N0} de ouro" : "Nada para receber";
-        _collectButton.Disabled = gold == 0L;
+        _collectButton.Disabled = gold == 0L || _isRunning;
         DisplayListings();
     }
 
@@ -192,7 +181,17 @@ public partial class MarketSellPage : VBoxContainer
         row.OfferAction(
             listing.IsSold ? "Vendido" : "Retirar",
             () => Withdraw(listing),
-            listing.IsSold ? "Use Receber para pegar o ouro." : null);
+            FindBlockReason(listing));
+    }
+
+    private string? FindBlockReason(OwnListing listing)
+    {
+        if (listing.IsSold)
+        {
+            return "Use Receber para pegar o ouro.";
+        }
+
+        return _isRunning ? "Espere o servidor responder." : null;
     }
 
     private void ListItem()
@@ -221,15 +220,20 @@ public partial class MarketSellPage : VBoxContainer
     {
         if (_services.Actions.IsBusy)
         {
+            StatusChanged?.Invoke("Espere o servidor responder.", true);
             return;
         }
 
+        _isRunning = true;
+        Refresh();
         var outcome = await _services.Actions.RunAsync(action);
         if (!IsInstanceValid(this))
         {
             return;
         }
 
+        _isRunning = false;
+        Refresh();
         StatusChanged?.Invoke(outcome.IsCompleted ? completedStatus : outcome.FailureReason, !outcome.IsCompleted);
         Reload();
     }

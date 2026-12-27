@@ -17,7 +17,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Database")
     ?? throw new InvalidOperationException("Defina ConnectionStrings__Database com o endereço do banco.");
 
-builder.Services.AddDbContext<ArpgDatabase>(options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContextPool<ArpgDatabase>(options => options.UseNpgsql(connectionString));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<PasswordHasher>();
 builder.Services.AddScoped<SessionService>();
@@ -34,6 +34,7 @@ builder.Services.AddScoped<SaveService>();
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddTransferCompression();
 builder.Services.AddCredentialRateLimit(builder.Configuration);
 builder.Services
     .AddAuthentication(SessionAuthenticationHandler.SchemeName)
@@ -43,6 +44,7 @@ builder.Services.AddAuthorization();
 var application = builder.Build();
 application.UseExceptionHandler();
 application.UseStatusCodePages();
+application.UseTransferCompression();
 application.UseRateLimiter();
 application.UseAuthentication();
 application.UseAuthorization();
