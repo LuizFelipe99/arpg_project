@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -79,7 +80,7 @@ def main():
     wanted = sys.argv[1:]
     skins = [skin for skin in SKINS if not wanted or skin.id in wanted]
     save_rigs()
-    with Pool(min(4, len(skins))) as pool:
+    with Pool(min(8, os.cpu_count() or 1)) as pool:
         for skin_id in pool.imap(save_skin, skins):
             print(skin_id, flush=True)
 

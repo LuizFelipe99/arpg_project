@@ -4,7 +4,7 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class BlessingIconBar : HBoxContainer
+public partial class ActiveEffectIconBar : HBoxContainer
 {
     private const int IconSpacing = 6;
     private const string TitleColorHex = "f2e6c8";
@@ -12,7 +12,7 @@ public partial class BlessingIconBar : HBoxContainer
     private const string BoonTitle = "Bônus";
     private const string BaneTitle = "Risco";
 
-    private readonly List<BlessingIcon> _icons = [];
+    private readonly List<ActiveEffectIcon> _icons = [];
     private PotionBelt _belt = null!;
     private SkillTooltip _tooltip = null!;
 
@@ -26,10 +26,10 @@ public partial class BlessingIconBar : HBoxContainer
 
     public override void _Process(double delta)
     {
-        var blessings = _belt.ActiveBlessings.ToList();
-        if (!_icons.Select(icon => icon.Effect).SequenceEqual(blessings))
+        var effects = _belt.ActiveEffects.ToList();
+        if (!_icons.Select(icon => icon.Effect).SequenceEqual(effects))
         {
-            Rebuild(blessings);
+            Rebuild(effects);
         }
 
         Visible = _icons.Count > 0;
@@ -39,38 +39,39 @@ public partial class BlessingIconBar : HBoxContainer
         }
     }
 
-    private void Rebuild(IReadOnlyList<EffectPotionDefinition> blessings)
+    private void Rebuild(IReadOnlyList<EffectPotionDefinition> effects)
     {
         foreach (var icon in _icons)
         {
             _tooltip.Release(icon);
+            RemoveChild(icon);
             icon.QueueFree();
         }
 
         _icons.Clear();
-        foreach (var blessing in blessings)
+        foreach (var effect in effects)
         {
-            _icons.Add(CreateIcon(blessing));
+            _icons.Add(CreateIcon(effect));
         }
     }
 
-    private BlessingIcon CreateIcon(EffectPotionDefinition blessing)
+    private ActiveEffectIcon CreateIcon(EffectPotionDefinition effect)
     {
-        var icon = new BlessingIcon();
-        icon.Initialize(blessing);
-        icon.MouseEntered += () => _tooltip.Track(icon, () => Describe(blessing));
+        var icon = new ActiveEffectIcon();
+        icon.Initialize(effect);
+        icon.MouseEntered += () => _tooltip.Track(icon, () => Describe(effect));
         icon.MouseExited += () => _tooltip.Release(icon);
         AddChild(icon);
         return icon;
     }
 
-    private string Describe(EffectPotionDefinition blessing)
+    private string Describe(EffectPotionDefinition effect)
     {
-        var sourceEffects = _belt.ActiveBlessings.Where(effect => effect.Name == blessing.Name).ToList();
-        var lines = new List<string> { $"[color=#{TitleColorHex}]{blessing.Name}[/color]" };
-        lines.AddRange(DescribeGroup(BoonTitle, sourceEffects.Where(effect => effect.Bonus >= 0f)));
-        lines.AddRange(DescribeGroup(BaneTitle, sourceEffects.Where(effect => effect.Bonus < 0f)));
-        lines.Add($"[color=#{MutedColorHex}]Termina em {FormatTime(_belt.GetRemainingSeconds(blessing))}[/color]");
+        var sourceEffects = _belt.ActiveEffects.Where(activeEffect => activeEffect.Name == effect.Name).ToList();
+        var lines = new List<string> { $"[color=#{TitleColorHex}]{effect.Name}[/color]" };
+        lines.AddRange(DescribeGroup(BoonTitle, sourceEffects.Where(sourceEffect => sourceEffect.Bonus >= 0f)));
+        lines.AddRange(DescribeGroup(BaneTitle, sourceEffects.Where(sourceEffect => sourceEffect.Bonus < 0f)));
+        lines.Add($"[color=#{MutedColorHex}]Termina em {FormatTime(_belt.GetRemainingSeconds(effect))}[/color]");
         return string.Join("\n", lines);
     }
 

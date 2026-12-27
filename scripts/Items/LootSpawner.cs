@@ -303,7 +303,7 @@ public partial class LootSpawner : Node2D
     {
         if (!player.Character.TryCollectCurrency(gem.Id))
         {
-            player.RaiseMessage($"Sem espaço para {gem.Name}");
+            player.RaiseMessage($"Limite de {gem.Name} atingido");
             return;
         }
 
@@ -385,7 +385,7 @@ public partial class LootSpawner : Node2D
     {
         if (!player.Character.TryCollectCurrency(essence.Id))
         {
-            player.RaiseMessage($"Sem espaço para {essence.Name}");
+            player.RaiseMessage($"Limite de {essence.Name} atingido");
             return;
         }
 

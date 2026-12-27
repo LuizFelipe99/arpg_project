@@ -140,7 +140,7 @@ public sealed class ActionExecutor
         if (reward.EssenceId is { } essenceId && _character.CountCurrencyRoom(essenceId) < reward.EssenceAmount)
         {
             TakeBack(item);
-            return ActionOutcome.Fail("Libere um espaço na mochila para a essência.");
+            return ActionOutcome.Fail("Você já carrega o máximo desta essência.");
         }
 
         if (!_wallet.TryExchange(reward.Gold))

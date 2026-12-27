@@ -36,7 +36,8 @@ As três direções da esquerda são o espelho das linhas 1, 2 e 3. `body.png` t
 | --- | --- |
 | `skins.py` | Cores, roupa e proporções de cada aparência |
 | `turn.py` | Onde fica um ponto do corpo em cada ângulo (`at`, `span`, `facing`) |
-| `heads.py` | Cabeça, cabelo, barba, elmo, chapéu e capuz |
+| `heads.py`, `themed_heads.py` | Cabeça, cabelo, barba, elmo, chapéu e capuz |
+| `ornaments.py` | Mantos, emblemas e texturas de roupa |
 | `body.py` | Tronco, pernas, botas, capa, aljava e a posição dos ombros |
 | `gait.py` | Respiração e passada |
 | `arms.py` | Peças do braço: dois braços, antebraço e punho |

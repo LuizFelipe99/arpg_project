@@ -91,7 +91,7 @@ def _draw_crystals(brush, skin, turn, center, width, top):
         reach = turn.at(0, 1, angle)
         if abs(reach) < 0.2:
             continue
-        for length, rise in ((34, 6), (24, 26)):
+        for length, rise in ((52, 10), (38, 30)):
             root = center + reach * width * 0.75
             shard = [(root, top - 3), (root + reach * length * 0.55, top - rise - 5), (root + reach * length, top - rise - 6), (root + reach * length * 0.6, top + 5 - rise * 0.4), (root, top + 11)]
             brush.shape(shard, skin.trim, outline=3.6)

@@ -39,8 +39,7 @@ public sealed class PotionBelt
     public IReadOnlyList<string?> SlotIds => _slotIds;
     public IReadOnlyCollection<string> OwnedEffectIds => _ownedIds;
     public IReadOnlyDictionary<string, int> Charges => _charges;
-    public IEnumerable<EffectPotionDefinition> ActivePotions => _remainingSeconds.Keys;
-    public IEnumerable<EffectPotionDefinition> ActiveBlessings => _remainingSeconds.Keys.Where(effect => _rules.Find(effect.Id) is null);
+    public IEnumerable<EffectPotionDefinition> ActiveEffects => _remainingSeconds.Keys;
 
     public IReadOnlyDictionary<StatType, float> ActiveBonuses => _remainingSeconds.Keys
         .GroupBy(potion => potion.Stat)

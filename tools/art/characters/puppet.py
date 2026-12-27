@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from arms import CELL, FOREARM_LENGTH, PIVOT, UPPER_LENGTH
+from arms import CELL, FOREARM_LENGTH, PIVOT, UPPER_LENGTH, draw_arm_sheet
 from body import CENTER, FRAME_SIZE
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[3]
@@ -46,9 +46,8 @@ def bend_arm(shoulder, hand, bend):
 
 class Puppet:
     def __init__(self, skin, weapon=None, shield=None):
-        folder = PROJECT_DIRECTORY / "assets" / "skins"
         self.definition = next(entry for entry in load_table("skins") if entry["id"] == skin.id)
-        self.arms = Image.open(folder / skin.id / "arms.png").convert("RGBA")
+        self.arms = draw_arm_sheet(skin)
         table = load_table("weapon_grips")
         self.grip = next((entry for entry in table["grips"] if entry["weapon"] == weapon), None)
         hold_id = self.grip["holdId"] if self.grip else "Empty"

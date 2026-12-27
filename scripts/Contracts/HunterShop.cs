@@ -31,7 +31,7 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
         return offer.Kind switch
         {
             HunterOfferKind.Essence when character.CountCurrencyRoom(offer.EssenceId!) < offer.Amount =>
-                "Não cabe na mochila.",
+                "Você já carrega o máximo desta essência.",
             HunterOfferKind.Crate when character.IsInventoryFull => "Libere um espaço na mochila.",
             HunterOfferKind.TormentKey when !character.World.HasReachedTorment =>
                 $"As chaves só servem a partir da Fenda nível {catalog.Torment.MinimumRiftLevel}.",

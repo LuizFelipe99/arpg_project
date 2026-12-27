@@ -171,15 +171,17 @@ public sealed class GameCatalog
 
     public SkinDefinition GetSkinOrDefault(string? skinId, CharacterClass characterClass)
     {
-        var classSkins = FindSkins(characterClass);
-        return classSkins.Find(skin => skin.Id == skinId)
-            ?? classSkins.Single(skin => skin.Id == characterClass.TitleSkinId);
+        var skins = FindSkins(characterClass);
+        return skins.Find(skin => skin.Id == skinId) ?? skins[0];
     }
 
     public List<SkinDefinition> FindSkins(CharacterClass characterClass)
     {
-        var ownSkins = Skins.Where(skin => skin.ClassId == characterClass.Id).ToList();
-        return ownSkins.Count > 0 ? ownSkins : Skins.Where(skin => IsSameFamily(skin.ClassId, characterClass)).ToList();
+        return Skins
+            .Where(skin => IsSameFamily(skin.ClassId, characterClass))
+            .OrderByDescending(skin => skin.Id == characterClass.TitleSkinId)
+            .ThenByDescending(skin => skin.ClassId == characterClass.Id)
+            .ToList();
     }
 
     public ClassFamily GetFamily(CharacterClass characterClass)

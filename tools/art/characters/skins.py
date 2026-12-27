@@ -80,7 +80,7 @@ SKINS = [
          rgb("a82430"), rgb("a82430"), rgb("4a4456"), rgb("efe4c8"), rgb("38333f"), rgb("6b3a22"), head_height=78,
          head="ronin", flesh=rgb("e9b98d"), pads="lacquer", pattern="lacquer"),
     Skin("warrior_dragon", "plate", PLATED, rgb("4a4150"), rgb("5a4d58"), rgb("6d1f24"), rgb("2a2530"), rgb("3b3440"),
-         rgb("3b3440"), rgb("3b3440"), rgb("5a4d58"), rgb("ff8a2b"), rgb("3b3440"), head_height=78,
+         rgb("3b3440"), rgb("3b3440"), rgb("5a4d58"), rgb("ff8a2b"), rgb("3b3440"), head_height=83,
          head="dragon", pads="ember", pattern="scales", emblem="gem"),
     Skin("archer_elf", "ranger", SCOUT, rgb("2f8a72"), rgb("e8b13f"), rgb("1f5a58"), rgb("e8d9b8"), rgb("7a4c2c"),
          rgb("e8d9b8"), rgb("f2c8a0"), rgb("f2c8a0"), rgb("7a4c2c"), rgb("d8643a"), rgb("2fa27c"), head_height=70,

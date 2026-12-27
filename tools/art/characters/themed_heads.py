@@ -43,11 +43,8 @@ class ThemedHeadPainter(HeadPainter):
         self._eyes(self.y + 5, 34, 7.4, eyes, brow, brow_tilt)
         return True
 
-    def _band(self, y, color, width, half_angle=90, radius=42, middle=0, drop=5):
-        ends = self.turn.span(self.x, radius, half_angle, middle)
-        if ends is None:
-            return
-        left, right = ends
+    def _band(self, y, color, width, radius=42, drop=5):
+        left, right = self.x - radius, self.x + radius
         curve = smooth([(left, y), ((left + right) / 2, y + drop), (right, y)], 6, False)
         self.brush.line(curve, darker(color, 0.75), width + 4)
         self.brush.line(curve, color, width)
@@ -130,7 +127,7 @@ class ThemedHeadPainter(HeadPainter):
     def _turban_jewel(self):
         x, y = self.face.at(self.x, 42), self.y - 30
         lean = -self.turn.side * 12
-        feather = [(x - 5, y - 5), (x - 7 + lean * 0.5, y - 24), (x + 2 + lean, y - 40), (x + 7 + lean * 0.5, y - 24), (x + 5, y - 5)]
+        feather = [(x - 5, y - 5), (x - 7 + lean * 0.5, y - 20), (x + 2 + lean, y - 33), (x + 7 + lean * 0.5, y - 20), (x + 5, y - 5)]
         self.brush.shape(smooth(feather, 5), self.skin.accent, outline=3)
         self.brush.shape(ellipse((x, y), 8 * max(0.6, self.face.facing()), 9), GOLD, outline=3)
         self.brush.shape(ellipse((x, y), 4.4 * max(0.6, self.face.facing()), 5.4), rgb("e2483d"), outline=0)
@@ -148,12 +145,12 @@ class ThemedHeadPainter(HeadPainter):
     def _raven(self):
         turn, x, y = self.turn, self.x, self.y
         plumage, sheen = self.skin.hair, self.skin.accent
-        for offset, height in ((-13, 62), (13, 60), (0, 72)):
+        for offset, height in ((-13, 56), (13, 54), (0, 63)):
             root = x + offset - turn.side * 8
             tip = root + offset * 0.4 - turn.side * 14
             self.brush.shape([(root - 7, y - 38), (tip, y - height), (root + 7, y - 38)], sheen, outline=3.4)
         self._skull(plumage, lambda details: self._shine(details, sheen))
-        self._band(y - 4, rgb("7a5a3a"), 7, 118, 41, 180)
+        self._band(y - 4, rgb("7a5a3a"), 7, 41)
         if turn.facing() < -0.3:
             return
         for angle in (-30, 30):
@@ -196,14 +193,14 @@ class ThemedHeadPainter(HeadPainter):
                 self.brush.shape(ellipse((self.turn.at(self.x, 32, angle), self.y - 30 - 9 * max(0, depth)), 11, 11), hair, outline=2.6, contrast=0.6)
 
     def _orbit(self):
-        width = 62 * max(0.34, abs(self.turn.front))
+        width = 58 * max(0.34, abs(self.turn.front))
         x, y = self.x - self.turn.side * 10, self.y - 8
-        ring = ellipse((x, y), width, 62)
+        ring = ellipse((x, y), width, 58)
         self.brush.line([*ring, ring[0]], INK, 9)
         self.brush.line([*ring, ring[0]], GOLD, 5)
         for degrees, size, color in ((-150, 8, "7fd2ff"), (-38, 6, "f7dc7a"), (22, 9, "c79bff"), (168, 5, "f7dc7a")):
             angle = math.radians(degrees)
-            self.brush.shape(ellipse((x + math.cos(angle) * width, y + math.sin(angle) * 62), size, size), rgb(color), outline=3)
+            self.brush.shape(ellipse((x + math.cos(angle) * width, y + math.sin(angle) * 58), size, size), rgb(color), outline=3)
 
     def _druid(self):
         turn, x, y = self.turn, self.x, self.y
@@ -224,7 +221,7 @@ class ThemedHeadPainter(HeadPainter):
     def _antler(self, angle):
         reach = self.turn.at(0, 1, angle)
         spread = reach * 30 - (1 - abs(reach)) * self.turn.side * 16
-        x, y = self.x + 24 * reach, self.y - 38
+        x, y = self.x + 24 * reach, self.y - 34
         color = rgb("b98c5a")
         self.brush.tube([(x + spread * 0.5, y - 12), (x + spread * 0.42 + 2, y - 31)], [4.5, 2.5], color, outline=3.4)
         self.brush.tube(smooth([(x, y), (x + spread * 0.55, y - 13), (x + spread, y - 34)], 5, False), [7 - step * 0.45 for step in range(11)], color, outline=3.6)
@@ -235,14 +232,14 @@ class ThemedHeadPainter(HeadPainter):
         cloth, glow = self.skin.coat, self.skin.trim
         point = -turn.side * 22 + 6 * turn.front
         hood = [
-            (x + point, y - 76), (x + 17 + point * 0.4, y - 52), (x + 41, y - 20), (x + 46, y + 18), (x + 31, y + 46), (x, y + 53),
+            (x + point, y - 69), (x + 17 + point * 0.4, y - 52), (x + 41, y - 20), (x + 46, y + 18), (x + 31, y + 46), (x, y + 53),
             (x - 31, y + 46), (x - 46, y + 18), (x - 41 + point * 0.2, y - 20), (x - 17 + point * 0.6, y - 52)]
 
         def folds(details):
             self._shine(details, cloth)
             if turn.is_away:
                 seam = turn.at(x, 34, 180)
-                details.line(smooth([(x + point, y - 76), (seam, y - 10), (seam, y + 54)], 6, False), darker(cloth, 0.5), 4, 0.8)
+                details.line(smooth([(x + point, y - 69), (seam, y - 10), (seam, y + 54)], 6, False), darker(cloth, 0.5), 4, 0.8)
 
         self.brush.shape(smooth(hood, 7), cloth, folds)
         opening = self._face_patch(y - 34, y + 42, 45, 56, 14)
@@ -303,12 +300,12 @@ class ThemedHeadPainter(HeadPainter):
         turn, x, y = self.turn, self.x, self.y
         color = self.skin.cape
         if turn.is_away and turn.is_straight:
-            plume = [(x - 11, y - 50), (x, y - 70), (x + 11, y - 50), (x + 10 + self.sway * 2, y + 6), (x + self.sway * 3, y + 24), (x - 10 + self.sway * 2, y + 6)]
+            plume = [(x - 11, y - 50), (x, y - 66), (x + 11, y - 50), (x + 10 + self.sway * 2, y + 6), (x + self.sway * 3, y + 24), (x - 10 + self.sway * 2, y + 6)]
         else:
             back = turn.at(0, 1, 180) if turn.side > 0.3 else -0.6
             tip = x + back * 58 + self.sway * 2
             plume = [
-                (x + 5, y - 46), (x + back * 4, y - 68), (x + back * 34, y - 74), (tip, y - 52), (tip - back * 2, y - 20),
+                (x + 5, y - 46), (x + back * 4, y - 63), (x + back * 34, y - 68), (tip, y - 52), (tip - back * 2, y - 20),
                 (x + back * 44, y - 40), (x + back * 24, y - 48)]
         self.brush.shape(smooth(plume, 6), color, lambda details: self._shine(details, color, 0.3))
 
@@ -339,7 +336,7 @@ class ThemedHeadPainter(HeadPainter):
             self._shine(details, iron)
 
         self.brush.shape(smooth(dome, 7), iron, ribs)
-        self._band(y - 13, lacquer, 8, 100, 45)
+        self._band(y - 13, lacquer, 8, 45)
         self._crest()
 
     def _neck_guard(self, iron, lacquer):
@@ -391,7 +388,7 @@ class ThemedHeadPainter(HeadPainter):
                 self.brush.shape([(spine - 9, height + 9), (spine - turn.side * 9, height - 11), (spine + 9, height + 9), (spine, height + 15)], edge, outline=3.2)
         if not turn.is_away:
             tip = x - turn.side * 16
-            self.brush.shape([(x - 9, y - 44), (tip, y - 74), (x + 9, y - 44)], edge, outline=3.4)
+            self.brush.shape([(x - 9, y - 44), (tip, y - 68), (x + 9, y - 44)], edge, outline=3.4)
 
     def _snout(self, color):
         y = self.y
