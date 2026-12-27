@@ -616,7 +616,7 @@ Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janel
 | Última Luz | Paragon 10 |
 | Quatro Selos | Os quatro Selos do Tormento |
 
-São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra na frente do herói. Os movimentos são lentos, sem piscar, sem somar luz e sem clarear a tela, por conforto visual. Lista, cores e requisitos ficam em `data/auras.json`. No co-op, os amigos veem a sua aura, então `ProtocolVersion` subiu para 24.
+São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra na frente do herói. Todas têm a mesma base, para dar para ver de longe que o herói usa uma aura: uma névoa suave na cor dela atrás do corpo, brilho e anel no chão e contorno escuro nos desenhos, que mantém a aura legível em piso claro ou escuro. Os movimentos são lentos, sem piscar, sem somar luz e sem clarear a tela, por conforto visual. Lista, cores e requisitos ficam em `data/auras.json`. No co-op, os amigos veem a sua aura, então `ProtocolVersion` subiu para 24.
 
 ## Chefes
 
