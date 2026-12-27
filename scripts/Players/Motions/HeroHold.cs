@@ -42,7 +42,8 @@ public sealed record HeroHold(string Id, float HandForward, float HandDown, floa
         var distance = Mathf.Clamp(armLength * FindStretch(aim) + aim.Reach * ReachRatio, ShortestReach, armLength);
         var depth = 1f - DepthLoss * Mathf.Abs(view.Front) * (1f - aim.Rise);
         var hand = anchor + Vector2.FromAngle(armAngle) * distance * new Vector2(1f, depth);
-        return new HeroHandPose(hand, aim.Angle + aim.Offset);
+        var outward = IsTwoHanded ? 0f : view.Front * OutwardShift;
+        return new HeroHandPose(hand + Vector2.Left * outward, aim.Angle + aim.Offset);
     }
 
     private float FindStretch(HeroAim aim)

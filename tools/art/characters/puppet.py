@@ -19,6 +19,7 @@ BENT_STRETCH = 0.6
 FULL_STRETCH = 0.84
 TWO_HANDED_STRETCH = 0.55
 DEPTH_LOSS = 0.3
+OUTWARD_SHIFT = 7
 CHEST_SHARE = 0.15
 TWO_HANDED_CHEST_SHARE = 0.55
 ARM_LENGTH = UPPER_LENGTH + FOREARM_LENGTH
@@ -117,7 +118,7 @@ class Puppet:
         across = max(0, turn.front) * turn.side * 2
         forward = self.hold["handForward"] * (1 - 0.9 * across) - step.swing * SWAY
         hand = (
-            shoulder[0] + turn.side * forward - turn.front * 7,
+            shoulder[0] + turn.side * forward - turn.front * OUTWARD_SHIFT,
             shoulder[1] + turn.front * 0.45 * forward + self.hold["handDown"] - abs(step.swing) * 3)
         rise = math.radians(self.hold["angle"] + step.swing * 5)
         flat = math.cos(rise)
@@ -134,7 +135,8 @@ class Puppet:
         stretch = TWO_HANDED_STRETCH if is_two_handed else blend(BENT_STRETCH, FULL_STRETCH, facing)
         distance = min(ARM_LENGTH, max(8, ARM_LENGTH * stretch + aim.reach * 0.35 / self.definition["bodyScale"]))
         depth = 1 - DEPTH_LOSS * abs(turn.front) * (1 - aim.rise)
-        return (anchor[0] + math.cos(arm_angle) * distance, anchor[1] + math.sin(arm_angle) * distance * depth), math.radians(aim.angle) + offset
+        outward = 0 if is_two_handed else turn.front * OUTWARD_SHIFT
+        return (anchor[0] + math.cos(arm_angle) * distance - outward, anchor[1] + math.sin(arm_angle) * distance * depth), math.radians(aim.angle) + offset
 
     def _find_braced(self, hand, angle, shoulder, aim, step, turn):
         if self.grip and self.grip["supportDistance"]:
