@@ -24,6 +24,7 @@ public partial class CosmeticPanel : PanelContainer
     private readonly List<CompanionSprite> _companions = [];
 
     private Character _character = null!;
+    private GridContainer _companionPage = null!;
     private bool _isShrinking;
 
     public void Initialize(Character character, GameCatalog catalog)
@@ -34,12 +35,14 @@ public partial class CosmeticPanel : PanelContainer
         var header = new PanelHeader();
         header.Initialize("Cosméticos", Hide);
         content.AddChild(header);
-        _tabs.Initialize(["Auras", catalog.Companion.Name, "Títulos"], 0);
+        _tabs.Initialize(["Aparências", "Auras", catalog.Companion.Name, "Títulos"], 0);
         _tabs.TabSelected += ShowPage;
         content.AddChild(_tabs);
         content.AddChild(CreateText("Só enfeite: nada aqui muda dano, defesa ou drop.", HintColor));
+        content.AddChild(CreatePage(character.Skins, AddSkinModel));
         content.AddChild(CreatePage(character.Auras, AddHeroModel));
-        content.AddChild(CreatePage(character.CompanionOutfits, AddCompanionModel));
+        _companionPage = CreatePage(character.CompanionOutfits, AddCompanionModel);
+        content.AddChild(_companionPage);
         content.AddChild(CreatePage(character.Titles, AddTitledHero));
         AddChild(content);
         ShowPage(0);
@@ -49,7 +52,7 @@ public partial class CosmeticPanel : PanelContainer
 
     public override void _Process(double delta)
     {
-        if (!_pages[1].IsVisibleInTree())
+        if (!_companionPage.IsVisibleInTree())
         {
             return;
         }
@@ -107,6 +110,15 @@ public partial class CosmeticPanel : PanelContainer
             stateLabel.Text = isWorn ? "Em uso" : isUnlocked ? "Clique para usar" : wardrobe.DescribeUnlock(cosmetic);
         });
         return button;
+    }
+
+    private static void AddSkinModel(Control stage, SkinDefinition skin)
+    {
+        var hero = new Sprite2D();
+        var model = new Node2D { Position = FeetPosition };
+        model.AddChild(hero);
+        stage.AddChild(model);
+        ShowHero(hero, skin);
     }
 
     private void AddHeroModel(Control stage, AuraDefinition aura)
