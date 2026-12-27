@@ -7,20 +7,33 @@ public partial class AuraSprite : Node2D
     private const float FloorSquash = 0.45f;
     private const float BodyHeight = 66f;
     private const float CrownHeight = 88f;
-    private const float AuraRadius = 26f;
-    private const int MoteCount = 9;
+    private const float AuraRadius = 30f;
+    private const float FloorRingRadius = 36f;
+    private const float OutlineWidth = 1.3f;
+    private const float OutlineDarkening = 0.7f;
+    private const float OutlineOpacity = 0.7f;
+    private const float HaloOpacity = 0.48f;
+    private const float FloorGlowOpacity = 0.75f;
+    private const int GlowTextureSize = 128;
+    private const int MoteCount = 14;
+    private const float MotePhaseStep = 5f / MoteCount;
     private const int RippleCount = 3;
     private const int CrownPointCount = 7;
-    private const int WispCount = 3;
-    private const int ShardCount = 4;
+    private const int WispCount = 4;
+    private const int ShardCount = 5;
     private const int HourCount = 12;
     private const int CurveSegments = 48;
+
+    private static readonly Rect2 HaloArea = new(-62f, -108f, 124f, 140f);
+    private static readonly Rect2 FloorGlowArea = new(-58f, -58f, 116f, 116f);
+    private static readonly GradientTexture2D SoftGlow = CreateSoftGlow();
 
     private readonly bool _isInFront;
 
     private AuraDefinition? _aura;
     private Color _mainColor;
     private Color _lightColor;
+    private Color _outlineColor;
     private float _elapsedSeconds;
 
     private AuraSprite(bool isInFront)
@@ -56,6 +69,7 @@ public partial class AuraSprite : Node2D
         {
             _mainColor = Color.FromHtml(aura.ColorHexes[0]);
             _lightColor = Color.FromHtml(aura.ColorHexes[^1]);
+            _outlineColor = _mainColor.Darkened(OutlineDarkening);
         }
 
         QueueRedraw();
@@ -69,38 +83,67 @@ public partial class AuraSprite : Node2D
 
     public override void _Draw()
     {
+        DrawHalo();
         switch (_aura?.Style)
         {
             case AuraStyle.RisingMotes:
-                DrawFloorGlow();
+                DrawFloorBase();
                 DrawMotes(isRising: true);
                 break;
             case AuraStyle.FallingMotes:
-                DrawFloorGlow();
+                DrawFloorBase();
                 DrawMotes(isRising: false);
                 break;
             case AuraStyle.Ripples:
                 DrawRipples();
                 break;
             case AuraStyle.Crown:
-                DrawFloorGlow();
+                DrawFloorBase();
                 DrawCrown();
                 break;
             case AuraStyle.Wisps:
-                DrawFloorGlow();
+                DrawFloorBase();
                 DrawWisps();
                 break;
             case AuraStyle.Sigil:
                 DrawSigil();
                 break;
             case AuraStyle.Shards:
-                DrawFloorGlow();
+                DrawFloorBase();
                 DrawShards();
                 break;
             case AuraStyle.Clock:
                 DrawClock();
                 break;
         }
+    }
+
+    private static GradientTexture2D CreateSoftGlow()
+    {
+        return new GradientTexture2D
+        {
+            Gradient = new Gradient
+            {
+                Offsets = [0f, 0.45f, 1f],
+                Colors = [Colors.White, new Color(Colors.White, 0.6f), new Color(Colors.White, 0f)]
+            },
+            Width = GlowTextureSize,
+            Height = GlowTextureSize,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(1f, 0.5f)
+        };
+    }
+
+    private void DrawHalo()
+    {
+        if (_isInFront || _aura is null || _aura.Style == AuraStyle.None)
+        {
+            return;
+        }
+
+        var breath = 1f + Mathf.Sin(_elapsedSeconds * 0.9f) * 0.1f;
+        DrawTextureRect(SoftGlow, HaloArea, false, new Color(_mainColor, HaloOpacity * breath));
     }
 
     private void DrawFloorGlow()
@@ -111,19 +154,26 @@ public partial class AuraSprite : Node2D
         }
 
         DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, FloorSquash));
-        for (var ring = 0; ring < 4; ring++)
+        DrawTextureRect(SoftGlow, FloorGlowArea, false, new Color(_mainColor, FloorGlowOpacity));
+        DrawSetTransform(Vector2.Zero);
+    }
+
+    private void DrawFloorBase()
+    {
+        if (_isInFront)
         {
-            DrawCircle(Vector2.Zero, AuraRadius + 8f - ring * 7f, new Color(_mainColor, 0.12f));
+            return;
         }
 
-        DrawSetTransform(Vector2.Zero);
+        DrawFloorGlow();
+        DrawFloorRing(FloorRingRadius, new Color(_lightColor, 0.75f), 1.8f);
     }
 
     private void DrawMotes(bool isRising)
     {
         for (var index = 0; index < MoteCount; index++)
         {
-            var progress = Mathf.PosMod(_elapsedSeconds * (isRising ? 0.28f : 0.2f) + index * 0.382f, 1f);
+            var progress = Mathf.PosMod(_elapsedSeconds * (isRising ? 0.28f : 0.2f) + index * MotePhaseStep, 1f);
             var angle = index * 2.4f + _elapsedSeconds * 0.35f;
             if (!BelongsToLayer(angle))
             {
@@ -133,15 +183,15 @@ public partial class AuraSprite : Node2D
             var height = (isRising ? progress : 1f - progress) * (BodyHeight + 14f);
             var sway = Mathf.Sin(_elapsedSeconds * 1.1f + index) * 3f;
             var position = PlaceAround(angle, AuraRadius - 4f) + new Vector2(sway, -height);
-            var color = new Color(index % 3 == 0 ? _lightColor : _mainColor, Mathf.Sin(progress * Mathf.Pi) * 0.9f);
-            var size = 2f + index % 3 * 0.7f;
+            var color = new Color(index % 3 == 0 ? _lightColor : _mainColor, Mathf.Sin(progress * Mathf.Pi) );
+            var size = 3f + index % 3 * 0.9f;
             if (isRising)
             {
                 DrawDiamond(position, size, size * 1.8f, color);
             }
             else
             {
-                DrawFlake(position, size + 1.2f, color);
+                DrawFlake(position, size + 2f, color);
             }
         }
     }
@@ -157,8 +207,8 @@ public partial class AuraSprite : Node2D
         for (var index = 0; index < RippleCount; index++)
         {
             var progress = Mathf.PosMod(_elapsedSeconds * 0.22f + (float)index / RippleCount, 1f);
-            var color = new Color(_mainColor.Lerp(_lightColor, progress), (1f - progress) * Mathf.Min(1f, progress * 5f) * 0.6f);
-            DrawFloorRing(12f + progress * 28f, color, 2f);
+            var color = new Color(_mainColor.Lerp(_lightColor, progress), (1f - progress) * Mathf.Min(1f, progress * 5f));
+            DrawFloorRing(14f + progress * 36f, color, 3f);
         }
     }
 
@@ -173,9 +223,9 @@ public partial class AuraSprite : Node2D
             }
 
             var bob = Mathf.Sin(_elapsedSeconds * 1.2f + index * 0.9f) * 1.5f;
-            var position = PlaceAround(angle, 17f) + new Vector2(0f, -CrownHeight + bob);
-            DrawDiamond(position, 2.6f, 6f, new Color(_mainColor, 0.85f));
-            DrawDiamond(position, 1.1f, 3f, new Color(_lightColor, 0.9f));
+            var position = PlaceAround(angle, 20f) + new Vector2(0f, -CrownHeight + bob);
+            DrawDiamond(position, 4f, 8.5f, _mainColor);
+            DrawColoredPolygon(CreateDiamond(position, 1.8f, 4.5f), _lightColor);
         }
     }
 
@@ -194,10 +244,11 @@ public partial class AuraSprite : Node2D
                 var height = 22f + Mathf.Sin(_elapsedSeconds * 0.8f + index * 2f - tail * 0.13f) * 12f;
                 var position = PlaceAround(angle, AuraRadius + 3f) + new Vector2(0f, -height);
                 var strength = 1f - tail / 6f;
-                DrawCircle(position, 4.5f * strength + 0.8f, new Color(_mainColor, 0.3f * strength));
+                DrawCircle(position, 6.5f * strength + 1f, new Color(_mainColor, 0.5f * strength));
                 if (tail == 0)
                 {
-                    DrawCircle(position, 2.2f, new Color(_lightColor, 0.9f));
+                    DrawCircle(position, 3.4f + OutlineWidth, new Color(_outlineColor, OutlineOpacity));
+                    DrawCircle(position, 3.4f, _lightColor);
                 }
             }
         }
@@ -211,12 +262,12 @@ public partial class AuraSprite : Node2D
         }
 
         DrawFloorGlow();
-        var alpha = 0.5f + Mathf.Sin(_elapsedSeconds * 0.9f) * 0.1f;
-        DrawFloorRing(34f, new Color(_mainColor, alpha), 1.8f);
-        DrawFloorRing(29f, new Color(_mainColor, alpha * 0.7f), 1f);
+        var alpha = 0.85f + Mathf.Sin(_elapsedSeconds * 0.9f) * 0.1f;
+        DrawFloorRing(44f, new Color(_lightColor, alpha), 2.4f);
+        DrawFloorRing(37f, new Color(_mainColor, alpha), 1.4f);
         var turn = _elapsedSeconds * 0.15f;
-        DrawFloorSquare(turn, 29f, new Color(_lightColor, alpha * 0.7f));
-        DrawFloorSquare(turn + Mathf.Pi / 4f, 29f, new Color(_mainColor, alpha));
+        DrawFloorSquare(turn, 37f, new Color(_lightColor, alpha));
+        DrawFloorSquare(turn + Mathf.Pi / 4f, 37f, new Color(_mainColor, alpha));
     }
 
     private void DrawShards()
@@ -230,11 +281,11 @@ public partial class AuraSprite : Node2D
             }
 
             var height = 24f + index % 2 * 10f + Mathf.Sin(_elapsedSeconds + index) * 3f;
-            var position = PlaceAround(angle, AuraRadius + 5f) + new Vector2(0f, -height);
-            DrawDiamond(position, 3.6f, 8f, new Color(_mainColor, 0.8f));
+            var position = PlaceAround(angle, AuraRadius + 7f) + new Vector2(0f, -height);
+            DrawDiamond(position, 5f, 11f, _mainColor);
             DrawColoredPolygon(
-                [position + new Vector2(0f, -8f), position + new Vector2(-3.6f, 0f), position + new Vector2(0f, 8f)],
-                new Color(_lightColor, 0.75f));
+                [position + new Vector2(0f, -11f), position + new Vector2(-5f, 0f), position + new Vector2(0f, 11f)],
+                _lightColor);
         }
     }
 
@@ -246,17 +297,16 @@ public partial class AuraSprite : Node2D
         }
 
         DrawFloorGlow();
-        DrawFloorRing(35f, new Color(_mainColor, 0.55f), 1.8f);
+        DrawFloorRing(45f, new Color(_mainColor, 0.95f), 2.6f);
         for (var hour = 0; hour < HourCount; hour++)
         {
             var angle = Mathf.Tau * hour / HourCount;
             var length = hour % 3 == 0 ? 8f : 4f;
-            DrawLine(
-                PlaceAround(angle, 33f), PlaceAround(angle, 33f - length), new Color(_lightColor, 0.7f), 1.6f, true);
+            DrawOutlinedLine(PlaceAround(angle, 42f), PlaceAround(angle, 42f - length), _lightColor, 2.2f);
         }
 
-        DrawLine(Vector2.Zero, PlaceAround(_elapsedSeconds * 0.4f, 27f), new Color(_lightColor, 0.75f), 1.6f, true);
-        DrawLine(Vector2.Zero, PlaceAround(_elapsedSeconds * 0.05f, 18f), new Color(_mainColor, 0.85f), 2.4f, true);
+        DrawOutlinedLine(Vector2.Zero, PlaceAround(_elapsedSeconds * 0.4f, 34f), _lightColor, 2f);
+        DrawOutlinedLine(Vector2.Zero, PlaceAround(_elapsedSeconds * 0.05f, 24f), _mainColor, 3f);
     }
 
     private bool BelongsToLayer(float angle) => Mathf.Sin(angle) >= 0f == _isInFront;
@@ -274,25 +324,32 @@ public partial class AuraSprite : Node2D
             points[index] = PlaceAround(Mathf.Tau * index / CurveSegments, radius);
         }
 
-        DrawPolyline(points, color, width, true);
+        DrawOutlinedPath(points, color, width);
     }
 
     private void DrawFloorSquare(float turn, float radius, Color color)
     {
         var points = Enumerable.Range(0, 5).Select(corner => PlaceAround(turn + Mathf.Pi / 2f * corner, radius)).ToArray();
-        DrawPolyline(points, color, 1.4f, true);
+        DrawOutlinedPath(points, color, 1.8f);
+    }
+
+    private void DrawOutlinedPath(Vector2[] points, Color color, float width)
+    {
+        DrawPolyline(points, OutlineFor(color), width + OutlineWidth * 2f, true);
+        DrawPolyline(points, color, width, true);
+    }
+
+    private void DrawOutlinedLine(Vector2 start, Vector2 end, Color color, float width)
+    {
+        DrawLine(start, end, OutlineFor(color), width + OutlineWidth * 2f, true);
+        DrawLine(start, end, color, width, true);
     }
 
     private void DrawDiamond(Vector2 center, float halfWidth, float halfHeight, Color color)
     {
         DrawColoredPolygon(
-            [
-                center + new Vector2(0f, -halfHeight),
-                center + new Vector2(halfWidth, 0f),
-                center + new Vector2(0f, halfHeight),
-                center + new Vector2(-halfWidth, 0f)
-            ],
-            color);
+            CreateDiamond(center, halfWidth + OutlineWidth, halfHeight + OutlineWidth * 1.6f), OutlineFor(color));
+        DrawColoredPolygon(CreateDiamond(center, halfWidth, halfHeight), color);
     }
 
     private void DrawFlake(Vector2 center, float radius, Color color)
@@ -300,7 +357,20 @@ public partial class AuraSprite : Node2D
         for (var arm = 0; arm < 3; arm++)
         {
             var reach = Vector2.FromAngle(Mathf.Pi / 3f * arm + Mathf.Pi / 6f) * radius;
-            DrawLine(center - reach, center + reach, color, 1f, true);
+            DrawOutlinedLine(center - reach, center + reach, color, 1.4f);
         }
+    }
+
+    private Color OutlineFor(Color color) => new(_outlineColor, color.A * OutlineOpacity);
+
+    private static Vector2[] CreateDiamond(Vector2 center, float halfWidth, float halfHeight)
+    {
+        return
+        [
+            center + new Vector2(0f, -halfHeight),
+            center + new Vector2(halfWidth, 0f),
+            center + new Vector2(0f, halfHeight),
+            center + new Vector2(-halfWidth, 0f)
+        ];
     }
 }
