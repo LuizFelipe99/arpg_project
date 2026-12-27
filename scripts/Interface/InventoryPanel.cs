@@ -20,13 +20,19 @@ public partial class InventoryPanel : PanelContainer
     private const float AlmostFullRatio = 0.9f;
     private const string NoRoomToUnequipHint = "Libere espaço no inventário para remover este item.";
     private const string CurrencyIdleHint = "Botão direito: pegar e usar na hora num item da mochila.";
+    private const string MissingCurrencyHint = "Você não tem nenhuma deste tipo.";
+    private const int ItemTabIndex = 0;
+    private const int CurrencyTabIndex = 1;
+    private const int BagTabFontSize = 13;
+    private const float CurrencyCellSize = 44f;
+    private const float GemCellSize = 34f;
+    private const int CurrencyCellSpacing = 3;
     private const string EquippedItemRefusal = "Tire o item para usar nele: só funciona em itens da mochila.";
 
     private static readonly Vector2 InventorySlotSize = new(48f, 48f);
     private static readonly Color HintColor = new(1f, 1f, 1f, 0.6f);
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
     private static readonly Color SuccessColor = new(0.5f, 0.88f, 0.54f);
-    private static readonly Color CapacityColor = new(0.94f, 0.81f, 0.53f);
 
     private static readonly Vector2[] WeaponSetTabPositions = [new(24f, 36f), new(312f, 36f)];
 
@@ -45,13 +51,14 @@ public partial class InventoryPanel : PanelContainer
 
     private readonly Dictionary<EquipmentSlot, ItemSlotButton> _equipmentButtons = [];
     private readonly List<ItemSlotButton> _inventoryButtons = [];
-    private readonly List<CurrencySlotButton> _currencyButtons = [];
+    private readonly PanelTabs _bagTabs = new();
+    private readonly CurrencyBoard _currencyBoard = new();
+    private readonly ScrollContainer _currencyScroll = CreateCurrencyScroll();
     private readonly List<WeaponSetTabs> _weaponSetTabs = [];
     private readonly PotionSlotBar _potionSlotBar = new();
 
     [Export] private Control _equipmentArea = null!;
     [Export] private GridContainer _inventoryGrid = null!;
-    [Export] private Label _capacityLabel = null!;
     [Export] private Label _goldLabel = null!;
     [Export] private Label _attackLabel = null!;
     [Export] private Label _defenseLabel = null!;
@@ -59,6 +66,8 @@ public partial class InventoryPanel : PanelContainer
     [Export] private Button _sortButton = null!;
     [Export] private Button _closeButton = null!;
 
+    private int _openTabIndex = ItemTabIndex;
+    private string _idleHint = string.Empty;
     private Character _character = null!;
     private GameCatalog _catalog = null!;
     private AccountWallet _wallet = null!;
@@ -102,7 +111,7 @@ public partial class InventoryPanel : PanelContainer
         _itemReceivers = itemReceivers;
         CreateSilhouette();
         CreateEquipmentButtons(tooltip);
-        CreateCurrencyButtons();
+        CreateCurrencyPage();
         CreateInventoryButtons(tooltip);
         CreateTransitionEffects();
         CreateWeaponSetTabs();
@@ -162,18 +171,42 @@ public partial class InventoryPanel : PanelContainer
         _equipmentArea.MoveChild(silhouette, 0);
     }
 
-    private void CreateCurrencyButtons()
+    private static ScrollContainer CreateCurrencyScroll()
     {
-        var currencies = _catalog.Essences.Select(CurrencyDisplay.FromEssence)
-            .Concat(_catalog.Gems.Select(CurrencyDisplay.FromGem));
-        foreach (var currency in currencies)
+        return new ScrollContainer
         {
-            var currencyButton = new CurrencySlotButton { Visible = false };
-            currencyButton.Initialize(currency, InventorySlotSize);
-            currencyButton.PrimaryClicked += SendCurrency;
-            currencyButton.SecondaryClicked += _ => HandleCurrencySecondaryClick(currencyButton);
-            _currencyButtons.Add(currencyButton);
-            _inventoryGrid.AddChild(currencyButton);
+            SizeFlagsVertical = SizeFlags.ExpandFill,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+    }
+
+    private void CreateCurrencyPage()
+    {
+        _currencyBoard.Initialize(_catalog, CurrencyCellSize, GemCellSize, CurrencyCellSpacing);
+        _currencyBoard.SizeFlagsHorizontal = SizeFlags.Expand | SizeFlags.ShrinkCenter;
+        _currencyBoard.PrimaryClicked += SendCurrency;
+        _currencyBoard.SecondaryClicked += HandleCurrencySecondaryClick;
+        _currencyScroll.AddChild(_currencyBoard);
+        var itemScroll = _inventoryGrid.GetParent();
+        itemScroll.AddSibling(_currencyScroll);
+        _bagTabs.Initialize([string.Empty, string.Empty], ItemTabIndex, BagTabFontSize);
+        _bagTabs.TabSelected += OpenTab;
+        var bagRow = _sortButton.GetParent();
+        bagRow.AddChild(_bagTabs);
+        bagRow.MoveChild(_bagTabs, 0);
+        OpenTab(ItemTabIndex);
+    }
+
+    private void OpenTab(int tabIndex)
+    {
+        _openTabIndex = tabIndex;
+        _bagTabs.Select(tabIndex);
+        _inventoryGrid.GetParent<Control>().Visible = tabIndex == ItemTabIndex;
+        _currencyScroll.Visible = tabIndex == CurrencyTabIndex;
+        _sortButton.Disabled = tabIndex != ItemTabIndex;
+        if (!_heldCurrency.IsHolding)
+        {
+            ShowIdleHint(DescribeOpenTab());
         }
     }
 
@@ -238,7 +271,14 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
+        if (CountCarried(currencyButton.Currency.Id) == 0)
+        {
+            ShowHint(MissingCurrencyHint, WarningColor);
+            return;
+        }
+
         _heldCurrency.Hold(currencyButton);
+        OpenTab(ItemTabIndex);
     }
 
     private void HandleInventoryClick(
@@ -323,7 +363,7 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
-        if (!isKeepingCurrency || _character.FindCurrencyPouch(currency.Id).Count(currency.Id) == 0)
+        if (!isKeepingCurrency || CountCarried(currency.Id) == 0)
         {
             _heldCurrency.Release();
         }
@@ -449,6 +489,7 @@ public partial class InventoryPanel : PanelContainer
 
     private void Unequip(EquipmentSlot slot, ItemInstance item)
     {
+        OpenTab(ItemTabIndex);
         var slotButton = _equipmentButtons[slot];
         var unequippedItem = new ItemDeparture(item, slotButton.GetGlobalIconRect());
         _character.Unequip(slot);
@@ -498,6 +539,7 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
+        _idleHint = string.Empty;
         _affixChoiceMenu.Hide();
         _heldCurrency.Release();
         _flightLayer.LandAll();
@@ -538,13 +580,13 @@ public partial class InventoryPanel : PanelContainer
         }
 
         RefreshCurrencies();
-        RefreshCapacity();
-        _goldLabel.Text = $"Ouro  {_wallet.Gold:N0}";
+        RefreshTabTitles();
+        _goldLabel.Text = $"Ouro {_wallet.Gold:N0}";
         _potionSlotBar.Display();
         var hint = _heldCurrency.Currency is { } heldCurrency
             ? DescribeHeldCurrency(heldCurrency)
-            : DescribeShortcuts(receiver);
-        ShowHint(hint, HintColor);
+            : DescribeOpenTab();
+        ShowIdleHint(hint);
         RefreshStats();
         _weaponSetTabs.ForEach(weaponSetTabs => weaponSetTabs.Refresh());
     }
@@ -570,31 +612,21 @@ public partial class InventoryPanel : PanelContainer
 
     private void RefreshCurrencies()
     {
-        var currencyHint = ActiveCurrencyReceiver?.CurrencyHint ?? CurrencyIdleHint;
-        foreach (var currencyButton in _currencyButtons)
-        {
-            var count = _character.FindCurrencyPouch(currencyButton.Currency.Id).Count(currencyButton.Currency.Id);
-            currencyButton.Visible = count > 0;
-            currencyButton.Display(count, currencyHint);
-        }
-
-        var shownItemSlots = Math.Max(
-            _character.Inventory.Count,
-            Character.InventoryCapacity - _character.CarriedCurrencyStackCount);
-        for (var buttonIndex = 0; buttonIndex < _inventoryButtons.Count; buttonIndex++)
-        {
-            _inventoryButtons[buttonIndex].Visible = buttonIndex < shownItemSlots;
-        }
+        _currencyBoard.Display(CountCarried, ActiveCurrencyReceiver?.CurrencyHint ?? CurrencyIdleHint);
     }
 
-    private void RefreshCapacity()
+    private int CountCarried(string currencyId)
     {
-        var usedSlots = _character.UsedInventorySlots;
-        var isAlmostFull = usedSlots >= Character.InventoryCapacity * AlmostFullRatio;
-        _capacityLabel.Text = isAlmostFull
-            ? $"Mochila  {usedSlots}/{Character.InventoryCapacity}  (quase cheia)"
-            : $"Mochila  {usedSlots}/{Character.InventoryCapacity}";
-        _capacityLabel.AddThemeColorOverride("font_color", isAlmostFull ? WarningColor : CapacityColor);
+        return _character.FindCurrencyPouch(currencyId).Count(currencyId);
+    }
+
+    private void RefreshTabTitles()
+    {
+        var itemCount = _character.Inventory.Count;
+        var isAlmostFull = itemCount >= Character.InventoryCapacity * AlmostFullRatio;
+        _bagTabs.Rename(ItemTabIndex, $"Mochila {itemCount}/{Character.InventoryCapacity}");
+        _bagTabs.Paint(ItemTabIndex, isAlmostFull ? WarningColor : Colors.White);
+        _bagTabs.Rename(CurrencyTabIndex, $"Cristais {_character.CarriedCurrencyCount:N0}");
     }
 
     private void RefreshEquipment()
@@ -630,10 +662,28 @@ public partial class InventoryPanel : PanelContainer
         ]);
     }
 
+    private string DescribeOpenTab()
+    {
+        return _openTabIndex == CurrencyTabIndex
+            ? ActiveCurrencyReceiver?.CurrencyHint ?? CurrencyIdleHint
+            : DescribeShortcuts(ActiveReceiver);
+    }
+
     private static string DescribeShortcuts(IItemReceiver? receiver)
     {
         var actionHint = receiver is null ? EquipHint : $"{receiver.InventoryHint}   •   {ReceiverEquipHint}";
         return $"{actionHint}\n{ShortcutsHint}";
+    }
+
+    private void ShowIdleHint(string hint)
+    {
+        if (hint == _idleHint)
+        {
+            return;
+        }
+
+        _idleHint = hint;
+        ShowHint(hint, HintColor);
     }
 
     private void ShowHint(string hint, Color color)

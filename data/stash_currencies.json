@@ -28,6 +28,27 @@
     "column": 3
   },
   {
+    "kind": "Essence",
+    "currencyId": "anchor",
+    "groupId": "essences",
+    "row": 0,
+    "column": 4
+  },
+  {
+    "kind": "Essence",
+    "currencyId": "mutation",
+    "groupId": "essences",
+    "row": 0,
+    "column": 5
+  },
+  {
+    "kind": "Essence",
+    "currencyId": "ascension",
+    "groupId": "essences",
+    "row": 0,
+    "column": 6
+  },
+  {
     "kind": "Gem",
     "currencyId": "gem_ruby_1",
     "groupId": "gems",

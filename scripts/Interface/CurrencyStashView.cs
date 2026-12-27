@@ -9,20 +9,16 @@ namespace ArpgBase.Interface;
 public partial class CurrencyStashView : VBoxContainer
 {
     private const int SlotSpacing = 4;
-    private const int WideGroupColumns = 8;
+    private const float CellSize = 56f;
+    private const float GemCellSize = 50f;
     private const string FailureStatus = "Não foi possível salvar o baú. Nada mudou.";
     private const string FullStatus = "Você já carrega o máximo desta moeda.";
     private const string WithdrawHint = "Clique: tirar 1   •   Shift + clique: tirar tudo\nBotão direito: escolher a quantidade";
     private const string UsageText = "Clique: tirar 1   •   Shift + clique: tirar tudo   •   Botão direito: quantidade\n"
-        + "Para guardar, clique nas essências ou nas gemas da mochila.\n"
+        + "Para guardar, clique nas essências ou nas gemas da aba Cristais do inventário.\n"
         + "Só você vê. Vale para todos os seus personagens.";
 
-    private static readonly Color GroupTitleColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly Color EmptyCellColor = new(0.1f, 0.09f, 0.13f, 0.7f);
-    private static readonly Vector2 NormalCellSize = new(56f, 56f);
-    private static readonly Vector2 CompactCellSize = new(50f, 50f);
-
-    private readonly List<CurrencySlotButton> _slotButtons = [];
+    private readonly CurrencyBoard _board = new();
     private readonly Label _statusLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
     private readonly CurrencyAmountPrompt _amountPrompt = new();
 
@@ -34,11 +30,10 @@ public partial class CurrencyStashView : VBoxContainer
         _character = character;
         _currencyStash = currencyStash;
         AddThemeConstantOverride("separation", 6);
-        foreach (var group in catalog.StashCurrencyGroups)
-        {
-            AddGroup(group, catalog);
-        }
-
+        _board.Initialize(catalog, CellSize, GemCellSize, SlotSpacing);
+        _board.PrimaryClicked += WithdrawFromClick;
+        _board.SecondaryClicked += OpenAmountPrompt;
+        AddChild(_board);
         var usageLabel = new Label { Text = UsageText, Modulate = new Color(1f, 1f, 1f, 0.6f) };
         usageLabel.AddThemeFontSizeOverride("font_size", 11);
         _statusLabel.AddThemeFontSizeOverride("font_size", 13);
@@ -64,10 +59,7 @@ public partial class CurrencyStashView : VBoxContainer
 
     public void Refresh()
     {
-        foreach (var slotButton in _slotButtons)
-        {
-            slotButton.Display(_currencyStash.Count(slotButton.Currency.Id), WithdrawHint);
-        }
+        _board.Display(_currencyStash.Count, WithdrawHint);
     }
 
     public void ClearStatus()
@@ -76,75 +68,9 @@ public partial class CurrencyStashView : VBoxContainer
         _amountPrompt.Close();
     }
 
-    private void AddGroup(StashCurrencyGroup group, GameCatalog catalog)
+    private void OpenAmountPrompt(CurrencySlotButton slotButton)
     {
-        var currenciesByCell = catalog.StashCurrencySlots
-            .Where(slot => slot.GroupId == group.Id)
-            .Select(slot => (Slot: slot, Currency: FindCurrency(slot, catalog)))
-            .Where(entry => entry.Currency is not null)
-            .ToDictionary(entry => (entry.Slot.Row, entry.Slot.Column), entry => entry.Currency!);
-        if (currenciesByCell.Count == 0)
-        {
-            return;
-        }
-
-        var titleLabel = new Label { Text = group.Name, Modulate = GroupTitleColor };
-        titleLabel.AddThemeFontSizeOverride("font_size", 13);
-        AddChild(titleLabel);
-        AddChild(CreateGroupGrid(group, currenciesByCell));
-    }
-
-    private GridContainer CreateGroupGrid(
-        StashCurrencyGroup group,
-        Dictionary<(int Row, int Column), CurrencyDisplay> currenciesByCell)
-    {
-        var cellSize = group.Columns > WideGroupColumns ? CompactCellSize : NormalCellSize;
-        var grid = new GridContainer { Columns = group.Columns };
-        grid.AddThemeConstantOverride("h_separation", SlotSpacing);
-        grid.AddThemeConstantOverride("v_separation", SlotSpacing);
-        for (var row = 0; row < group.Rows; row++)
-        {
-            for (var column = 0; column < group.Columns; column++)
-            {
-                grid.AddChild(currenciesByCell.TryGetValue((row, column), out var currency)
-                    ? CreateSlotButton(currency, cellSize)
-                    : CreateEmptyCell(cellSize));
-            }
-        }
-
-        return grid;
-    }
-
-    private static ColorRect CreateEmptyCell(Vector2 cellSize)
-    {
-        return new ColorRect
-        {
-            Color = EmptyCellColor,
-            CustomMinimumSize = cellSize,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-    }
-
-    private static CurrencyDisplay? FindCurrency(StashCurrencySlot slot, GameCatalog catalog)
-    {
-        return slot.Kind switch
-        {
-            CurrencyKind.Essence when catalog.FindEssence(slot.CurrencyId) is { } essence =>
-                CurrencyDisplay.FromEssence(essence),
-            CurrencyKind.Gem when catalog.FindGem(slot.CurrencyId) is { } gem => CurrencyDisplay.FromGem(gem),
-            _ => null
-        };
-    }
-
-    private CurrencySlotButton CreateSlotButton(CurrencyDisplay currency, Vector2 cellSize)
-    {
-        var slotButton = new CurrencySlotButton();
-        slotButton.Initialize(currency, cellSize);
-        slotButton.PrimaryClicked += WithdrawFromClick;
-        slotButton.SecondaryClicked += requestedCurrency =>
-            _amountPrompt.Open(requestedCurrency, _currencyStash.Count(requestedCurrency.Id));
-        _slotButtons.Add(slotButton);
-        return slotButton;
+        _amountPrompt.Open(slotButton.Currency, _currencyStash.Count(slotButton.Currency.Id));
     }
 
     private void WithdrawFromClick(CurrencyDisplay currency, bool isMovingAll)
