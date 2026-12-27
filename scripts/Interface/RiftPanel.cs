@@ -10,7 +10,7 @@ public partial class RiftPanel : PanelContainer
 {
     private const int FontSize = 14;
     private const float TextWidth = 380f;
-    private const float MechanicsScrollHeight = 150f;
+    private const float MechanicsScrollHeight = 120f;
 
     private static readonly Vector2 StepButtonSize = new(40f, 34f);
     private static readonly Vector2 SingleFightButtonSize = new(320f, 40f);

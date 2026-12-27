@@ -25,6 +25,7 @@ public sealed class WindowLayout
         _alignments[window] = alignment;
         window.VisibilityChanged += () => RequestPlacement(window);
         window.Resized += () => RequestPlacement(window);
+        window.MinimumSizeChanged += () => RequestPlacement(window);
     }
 
     private void RequestPlacementOfAll()
@@ -47,13 +48,14 @@ public sealed class WindowLayout
 
     private void Place(Control window)
     {
+        var screenArea = _viewport.GetVisibleRect().Grow(-ScreenMargin);
+        ShrinkToContent(window, screenArea.Size);
         var windowSize = window.Size;
         if (!window.IsVisibleInTree() || windowSize.X <= 0f || windowSize.Y <= 0f)
         {
             return;
         }
 
-        var screenArea = _viewport.GetVisibleRect().Grow(-ScreenMargin);
         var freeArea = FindFreeArea(screenArea);
         var preferredX = AlignHorizontally(freeArea, windowSize.X, _alignments[window]);
         var preferredY = screenArea.Position.Y + (screenArea.Size.Y - windowSize.Y) * 0.5f;
@@ -61,6 +63,16 @@ public sealed class WindowLayout
         window.Position = new Vector2(
             ClampInside(preferredX, screenArea.Position.X, screenArea.End.X, windowSize.X),
             ClampInside(preferredY, screenArea.Position.Y, screenArea.End.Y, windowSize.Y));
+    }
+
+    private static void ShrinkToContent(Control window, Vector2 availableSize)
+    {
+        if (window.Size.X <= availableSize.X && window.Size.Y <= availableSize.Y)
+        {
+            return;
+        }
+
+        window.ResetSize();
     }
 
     private static float ClampInside(float preferred, float start, float end, float length)

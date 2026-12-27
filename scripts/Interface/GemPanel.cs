@@ -11,6 +11,8 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 {
     private const int UpgradeRequiredCount = ActionExecutor.GemUpgradeRequiredCount;
     private const int GemColumnCount = 8;
+    private const float TextWidth = 430f;
+    private const float SocketTextWidth = 320f;
     private const string MutedColorHex = "9c95a8";
     private const string NoGemsText = "Você ainda não tem gemas. Elas caem de monstros, mais de elites e chefes.";
 
@@ -90,6 +92,7 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         _socketLabel.BbcodeEnabled = true;
         _socketLabel.FitContent = true;
         _socketLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _socketLabel.CustomMinimumSize = new Vector2(SocketTextWidth, 0f);
         _socketLabel.AddThemeFontSizeOverride("normal_font_size", 13);
         var selectionRow = new HBoxContainer();
         selectionRow.AddThemeConstantOverride("separation", 14);
@@ -98,12 +101,14 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
         _gemGrid.AddThemeConstantOverride("h_separation", 4);
         _gemGrid.AddThemeConstantOverride("v_separation", 4);
         _emptyGemsLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _emptyGemsLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
         _emptyGemsLabel.Modulate = new Color(1f, 1f, 1f, 0.6f);
         _previewLabel.BbcodeEnabled = true;
         _previewLabel.FitContent = true;
-        _previewLabel.CustomMinimumSize = new Vector2(430f, 60f);
+        _previewLabel.CustomMinimumSize = new Vector2(TextWidth, 60f);
         _previewLabel.AddThemeFontSizeOverride("normal_font_size", 13);
         _statusLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _statusLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
         _statusLabel.AddThemeFontSizeOverride("font_size", 13);
         _socketButton.CustomMinimumSize = new Vector2(0f, 38f);
         _socketButton.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -228,6 +233,7 @@ public partial class GemPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
     {
         foreach (var child in _gemGrid.GetChildren())
         {
+            _gemGrid.RemoveChild(child);
             child.QueueFree();
         }
 

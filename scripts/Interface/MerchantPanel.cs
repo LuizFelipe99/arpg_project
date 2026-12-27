@@ -9,6 +9,8 @@ namespace ArpgBase.Interface;
 public partial class MerchantPanel : PanelContainer, IItemReceiver
 {
     private const int SoldColumnCount = 8;
+    private const int EffectPotionColumnCount = 2;
+    private const float TextWidth = 430f;
     private const string DefaultStatus = "Clique em um item para comprar. Clique na mochila para vender.";
 
     private static readonly Vector2 StockSlotSize = new(64f, 64f);
@@ -92,12 +94,14 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         content.AddChild(CreateStockRow());
         content.AddChild(CreatePotionRow());
         content.AddChild(CreateText("Poções de efeito (compra permanente, recarregam com abates)"));
-        content.AddChild(CreateEffectPotionRow());
+        content.AddChild(CreateEffectPotionGrid());
         content.AddChild(_bulkSaleButton);
         content.AddChild(CreateGemRemovalToggle());
         content.AddChild(CreateFragmentRow());
         content.AddChild(CreateText("Vendidos nesta visita (clique para desfazer)"));
         content.AddChild(CreateSoldArea());
+        _statusLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _statusLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
         content.AddChild(_statusLabel);
         AddChild(content);
         _bulkSaleButton.Pressed += SellInBulk;
@@ -265,10 +269,11 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         return row;
     }
 
-    private HBoxContainer CreateEffectPotionRow()
+    private GridContainer CreateEffectPotionGrid()
     {
-        var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 8);
+        var grid = new GridContainer { Columns = EffectPotionColumnCount };
+        grid.AddThemeConstantOverride("h_separation", 8);
+        grid.AddThemeConstantOverride("v_separation", 6);
         foreach (var potion in _catalog.EffectPotions.Potions)
         {
             var potionButton = new Button
@@ -282,10 +287,10 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
             potionButton.AddThemeFontSizeOverride("font_size", 13);
             potionButton.Pressed += () => BuyEffectPotion(potion);
             _effectPotionButtons[potion] = potionButton;
-            row.AddChild(potionButton);
+            grid.AddChild(potionButton);
         }
 
-        return row;
+        return grid;
     }
 
     private void BuyEffectPotion(EffectPotionDefinition potion)

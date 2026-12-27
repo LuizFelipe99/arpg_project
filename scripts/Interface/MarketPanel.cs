@@ -29,7 +29,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
 
     public void Initialize(MarketServices? services, ItemTooltip tooltip)
     {
-        CustomMinimumSize = new Vector2(540f, 0f);
+        CustomMinimumSize = new Vector2(620f, 0f);
         var header = new PanelHeader();
         header.Initialize("Mercado dos jogadores", Hide);
         var content = new VBoxContainer();
@@ -71,7 +71,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            CustomMinimumSize = new Vector2(500f, 0f)
+            CustomMinimumSize = new Vector2(580f, 0f)
         };
         label.AddThemeFontSizeOverride("font_size", 13);
         return label;

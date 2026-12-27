@@ -20,6 +20,12 @@ public partial class BuildBar : HBoxContainer
 
     private readonly MenuButton _copyButton = new() { Text = "Copiar para", FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = new();
+    private readonly Label _pointsLabel = new()
+    {
+        HorizontalAlignment = HorizontalAlignment.Right,
+        SizeFlagsHorizontal = SizeFlags.ExpandFill,
+        MouseFilter = MouseFilterEnum.Pass
+    };
 
     private Character _character = null!;
     private Func<bool> _isInTown = () => true;
@@ -43,6 +49,9 @@ public partial class BuildBar : HBoxContainer
         AddChild(_nameEdit);
         AddChild(_copyButton);
         AddChild(_statusLabel);
+        _pointsLabel.AddThemeColorOverride("font_color", ActiveColor);
+        _pointsLabel.AddThemeFontSizeOverride("font_size", 14);
+        AddChild(_pointsLabel);
     }
 
     public void Refresh()
@@ -62,6 +71,17 @@ public partial class BuildBar : HBoxContainer
         }
 
         RefreshCopyMenu(buildNames);
+        RefreshPoints();
+    }
+
+    private void RefreshPoints()
+    {
+        var skills = _character.Skills;
+        _pointsLabel.Text = $"Magia: {skills.AvailableSkillPoints} de {skills.EarnedSkillPoints}"
+            + $"   •   Aprimoramento: {skills.AvailableAugmentPoints} de {skills.EarnedAugmentPoints}";
+        _pointsLabel.TooltipText = _character.IsAtMaximumLevel
+            ? $"Total máximo: depois do nível {Character.MaximumLevel}, só Paragon."
+            : string.Empty;
     }
 
     private Button CreateBuildButton(int buildIndex)

@@ -9,6 +9,7 @@ public partial class CharacterWindow : PanelContainer
 {
     private const float AttributeColumnWidth = 300f;
     private const float ButtonHeight = 32f;
+    private const float SkinButtonWidth = 250f;
     private const int PageSpacing = 18;
     private const int ScrollBarGap = 14;
 
@@ -48,7 +49,7 @@ public partial class CharacterWindow : PanelContainer
         _pageTabs.TabSelected += ShowPage;
         _characterPage = CreateBody();
         var content = new VBoxContainer();
-        content.AddThemeConstantOverride("separation", 10);
+        content.AddThemeConstantOverride("separation", 8);
         content.AddChild(CreateHeader());
         content.AddChild(_pageTabs);
         content.AddChild(_characterPage);
@@ -122,7 +123,7 @@ public partial class CharacterWindow : PanelContainer
     {
         var footer = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         footer.AddThemeConstantOverride("separation", 10);
-        _skinButton.CustomMinimumSize = new Vector2(190f, ButtonHeight);
+        _skinButton.CustomMinimumSize = new Vector2(SkinButtonWidth, ButtonHeight);
         _skinButton.FocusMode = FocusModeEnum.None;
         _skinButton.Pressed += _character.WearNextSkin;
         footer.AddChild(_skinButton);
