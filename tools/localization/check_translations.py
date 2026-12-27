@@ -28,6 +28,15 @@ def find_code_texts():
     return texts
 
 
+def find_server_texts():
+    texts = {}
+    for path in sorted((PROJECT_DIRECTORY / "server" / "Arpg.Api").glob("*/*Error.cs")):
+        for chain in CSharpTextScanner(path.read_text(encoding="utf-8")).find_chains():
+            if " " in chain.template:
+                texts.setdefault(chain.template, str(path.relative_to(PROJECT_DIRECTORY)))
+    return texts
+
+
 def find_constant_texts():
     texts = {}
     for path in sorted((PROJECT_DIRECTORY / "scripts").rglob("*.cs")):
@@ -102,7 +111,7 @@ def main():
     parser = argparse.ArgumentParser(description="Mostra os textos do jogo que ainda não têm tradução para o inglês.")
     parser.add_argument("--missing", type=Path, help="grava os textos sem tradução neste arquivo JSON")
     arguments = parser.parse_args()
-    missing, broken = check(find_table_texts() | find_code_texts(), CODE_TRANSLATIONS_PATH)
+    missing, broken = check(find_table_texts() | find_server_texts() | find_code_texts(), CODE_TRANSLATIONS_PATH)
     missing_in_scenes, broken_in_scenes = check(find_scene_texts(), SCENE_TRANSLATIONS_PATH)
     constant_texts = find_constant_texts()
     report("Só com constantes: deixe a constante fora do Localize", constant_texts)
