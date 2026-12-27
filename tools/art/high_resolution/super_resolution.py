@@ -92,7 +92,7 @@ class Illustrator:
     def __init__(self):
         self.network = load_network()
 
-    def redraw(self, pixels, keeps_texture, padding_mode="constant", gutter=0):
+    def redraw(self, pixels, keeps_texture, padding_mode="constant"):
         padding = self.PADDING
         padded = np.pad(pixels, ((padding, padding), (padding, padding), (0, 0)), padding_mode)
         alpha = padded[..., 3]
@@ -104,7 +104,7 @@ class Illustrator:
         redrawn = cv2.resize(self.enlarge(source[..., :3]), size, interpolation=cv2.INTER_AREA)
         redrawn = self.restore_colors(redrawn, colors, alpha)
         redrawn_alpha = self.redraw_alpha(source[..., 3], size)
-        margin = padding * SCALE - gutter
+        margin = padding * SCALE
         return np.dstack([redrawn, redrawn_alpha])[margin:-margin, margin:-margin]
 
     def redraw_alpha(self, alpha, size):

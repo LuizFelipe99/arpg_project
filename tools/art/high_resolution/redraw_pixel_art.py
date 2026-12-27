@@ -13,16 +13,11 @@ ASSETS_DIRECTORY = PROJECT_DIRECTORY / "assets"
 ENEMIES_PATH = PROJECT_DIRECTORY / "data" / "enemies.json"
 RESOURCE_PREFIX = "res://assets/"
 
-GROUND_BLOCK_SIZE = 2
-GROUND_CELL_SIZE = 24
-GROUND_GUTTER = 16
 EFFECT_FRAME_SIZE = 32
-TOWN_STAND_WIDTH = 84
 MAP_CHUNK_SIZE = 130
 MAP_CHUNK_OVERLAP = 32
 CLEAN_FOLDERS = ("sprites", "effects")
-DETAILED_SPRITES = (
-    "cave", "fountain", "gate_", "house", "lava_pool", "training_dummy", "waypoint_", "workbench")
+DETAILED_SPRITES = ("house", "workbench")
 ENLARGED_BLOCK_SIZES = {"ui": 2}
 CREATURE_FOLDERS = ("beasts", "orcs", "ember_orcs", "skeletons", "undead")
 
@@ -68,18 +63,6 @@ def map_cells(pixels, column_count, row_count, redraw):
     return np.vstack(rows)
 
 
-def redraw_ground(illustrator, pixels, padding_mode):
-    native = pixels[::GROUND_BLOCK_SIZE, ::GROUND_BLOCK_SIZE]
-    column_count = native.shape[1] // GROUND_CELL_SIZE
-    row_count = native.shape[0] // GROUND_CELL_SIZE
-    return map_cells(
-        native,
-        column_count,
-        row_count,
-        lambda cell: illustrator.redraw(
-            np.ascontiguousarray(cell), True, padding_mode, GROUND_GUTTER))
-
-
 def redraw_enlarged_sprite(illustrator, pixels, block_size):
     solid_rows, solid_columns = pixels[..., 3].any(1), pixels[..., 3].any(0)
     top, left = int(np.argmax(solid_rows)), int(np.argmax(solid_columns))
@@ -118,20 +101,14 @@ def redraw_asset(illustrator, relative_path, pixels, grids):
     folder = relative_path.split("/")[0]
     if relative_path == "maps/world.png":
         return redraw_map(illustrator, pixels)
-    if relative_path.endswith("_liquid.png") or "/fringe_" in relative_path:
-        return redraw_ground(illustrator, pixels, "edge")
     if folder in ENLARGED_BLOCK_SIZES:
         return redraw_enlarged_sprite(illustrator, pixels, ENLARGED_BLOCK_SIZES[folder])
-    if folder == "tiles":
-        return redraw_ground(illustrator, pixels, "wrap")
     is_creature = relative_path in grids or relative_path.split("/")[1] in CREATURE_FOLDERS
     is_detailed = relative_path.split("/")[-1].startswith(DETAILED_SPRITES)
     keeps_texture = is_detailed or (folder not in CLEAN_FOLDERS and not is_creature)
     column_count, row_count = grids.get(relative_path, (1, 1))
     if folder == "effects":
         column_count = pixels.shape[1] // EFFECT_FRAME_SIZE
-    if relative_path.startswith("pixel_crawler/town/") and pixels.shape[1] == TOWN_STAND_WIDTH * 4:
-        column_count = 4
     return map_cells(
         pixels, column_count, row_count, lambda cell: redraw_cell(illustrator, np.ascontiguousarray(cell), keeps_texture))
 

@@ -13,6 +13,4 @@ public sealed record VillagerDefinition(
 
 public sealed record VillagerRules(
     IReadOnlyDictionary<string, string> Colors,
-    IReadOnlyList<string> Body,
-    IReadOnlyDictionary<string, IReadOnlyList<string>> Parts,
     IReadOnlyList<VillagerDefinition> Villagers);

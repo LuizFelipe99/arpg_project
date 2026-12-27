@@ -6,17 +6,12 @@ from pathlib import Path
 
 from PIL import Image
 
-import generate_tiles
 from pixel_canvas import dither
-from recolor_fringe import recolor as recolor_fringe
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
 ASSETS_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals"
 PACK_DIRECTORY = ASSETS_DIRECTORY / "pixel_crawler"
 UMBRAL_DIRECTORY = PACK_DIRECTORY / "umbral"
-SPRITES_DIRECTORY = ASSETS_DIRECTORY / "sprites"
-TILES_DIRECTORY = ASSETS_DIRECTORY / "tiles"
-TILE_REFERENCES_DIRECTORY = Path(__file__).resolve().parent / "tile_references"
 WORLD_MAP_REFERENCE = Path(__file__).resolve().parent / "map_references" / "world_four_acts.png"
 WORLD_MAP_PATH = ASSETS_DIRECTORY / "maps" / "world.png"
 
@@ -28,49 +23,6 @@ GLOW = ((60, 18, 110), (104, 38, 176), (150, 70, 232), (190, 118, 255), (222, 17
 BLOOM = ((70, 14, 78), (122, 26, 124), (178, 48, 168), (226, 92, 206), (250, 156, 232), (255, 222, 250))
 VIOLET_ROOF = ((30, 14, 52), (52, 26, 88), (80, 42, 128), (110, 62, 166), (144, 92, 200), (186, 140, 230))
 INDIGO = ((14, 14, 40), (26, 28, 70), (42, 48, 106), (64, 76, 146), (98, 114, 186), (150, 166, 222))
-
-TILE_COLORS = {
-    "umbral_sanctuary": ((74, 62, 100), (40, 31, 58), (50, 39, 72), (98, 84, 128)),
-    "dawnless_grove": ((56, 48, 82), (31, 23, 48), (40, 30, 60), (84, 70, 114)),
-    "eclipse_necropolis": ((70, 64, 92), (34, 29, 50), (44, 38, 64), (92, 84, 118)),
-    "violet_abyss": ((50, 38, 76), (24, 16, 40), (32, 22, 52), (80, 62, 112)),
-    "sunless_cathedral": ((66, 52, 92), (32, 23, 50), (44, 32, 68), (94, 76, 126)),
-}
-
-FRINGES = {
-    "umbral_sanctuary": "fringe_cinder_village",
-    "dawnless_grove": "fringe_ash_fields",
-    "eclipse_necropolis": "fringe_crypt",
-    "violet_abyss": "fringe_void_sanctum",
-    "sunless_cathedral": "fringe_magma_forge",
-}
-
-PROPS = {
-    "tree_withered": ("cinder/tree_charred", NIGHT, 0.9),
-    "tree_pale": ("cinder/tree_ashen", DUSK, 0.4),
-    "pine_shade": ("cinder/pine_charred", NIGHT, 1.1),
-    "bush_shade": ("cinder/bush_dry", NIGHT, 0.8),
-    "bush_small_shade": ("cinder/bush_small_dry", NIGHT, 0.8),
-    "rock_dusk": ("crypt/rock", DUSK, 0),
-    "rock_tall_dusk": ("crypt/rock_tall", DUSK, 0),
-    "crystal": ("frost/crystal", GLOW, 0),
-    "crystal_tall": ("frost/crystal_tall", GLOW, 0),
-    "shard": ("frost/shard", GLOW, 0),
-    "tomb": ("crypt/tomb", DUSK, 0.4),
-    "weapon_rack": ("crypt/weapon_rack", DUSK, 0.4),
-    "sword_stand": ("crypt/sword_stand", DUSK, 0.4),
-    "stone_slab": ("crypt/stone_slab", DUSK, 0.4),
-    "rubble": ("crypt/rubble", DUSK, 0),
-    "pebbles": ("crypt/pebbles", DUSK, 0),
-    "dead_fern": ("cinder/dead_fern", DUSK, -0.4),
-    "mushroom": ("details/mushroom", BLOOM, 0),
-    "skull": ("crypt/skull", ASHEN, 0),
-}
-
-HOUSES = {
-    "house_violet_roof": ("cinder/house_ember_roof", VIOLET_ROOF),
-    "house_night_roof": ("cinder/house_soot_roof", NIGHT),
-}
 
 MONSTERS = {
     "shade_stalker": ("skeletons/rogue", {"red": HIDE, "blue": INDIGO, "tan": DUSK, "light": GLOW, "dark": HIDE}),
@@ -137,54 +89,6 @@ def save(image, path):
     print(path.relative_to(PROJECT_DIRECTORY))
 
 
-def build_tiles():
-    for name, (floor, wall_top, wall_front, paved) in TILE_COLORS.items():
-        reference = Image.new("RGBA", (48 * generate_tiles.TILE_COUNT, 48), (*floor, 255))
-        for tile_index, color in ((4, wall_top), (5, wall_front), (6, paved)):
-            reference.paste((*color, 255), (48 * tile_index, 0, 48 * (tile_index + 1), 48))
-        save(reference, TILE_REFERENCES_DIRECTORY / f"{name}.png")
-        generate_tiles.main(name)
-        recolor_fringe(FRINGES[name], name, f"fringe_{name}")
-
-
-def build_liquid():
-    rock = ((16, 11, 28), (34, 25, 54), (56, 43, 82), (80, 64, 110))
-    liquid = ((26, 10, 58), (54, 20, 108), (92, 38, 164), (138, 70, 218), (188, 124, 250), (230, 196, 255))
-
-    def convert(pixel, x, y):
-        _, lightness, saturation = to_hls(pixel)
-        if saturation < 0.45:
-            return pick(rock, (lightness - 0.12) / 0.09)
-        return pick(liquid, (lightness - 0.18) / 0.1)
-
-    save(map_pixels(Image.open(TILES_DIRECTORY / "lava_liquid.png"), convert), TILES_DIRECTORY / "umbral_liquid.png")
-
-
-def build_props():
-    for name, (source, palette, darkening) in PROPS.items():
-        save(recolor_by_lightness(Image.open(PACK_DIRECTORY / f"{source}.png"), palette, darkening), UMBRAL_DIRECTORY / f"{name}.png")
-
-
-def build_houses():
-    for name, (source, roof) in HOUSES.items():
-        image = Image.open(PACK_DIRECTORY / f"{source}.png").convert("RGBA")
-        roof_bottom = round(image.height * 0.76)
-
-        def convert(pixel, x, y, roof=roof, roof_bottom=roof_bottom):
-            hue, lightness, saturation = to_hls(pixel)
-            if pixel[3] < 200 or lightness < 0.06:
-                return pixel
-            if 0.4 < hue < 0.6 and saturation > 0.12:
-                return pick(GLOW, 2.6 + lightness * 3)
-            if y < roof_bottom and (saturation < 0.32 and lightness < 0.42 or hue < 0.03 or hue > 0.95):
-                return pick(roof, lightness * 9)
-            if lightness > 0.6:
-                return pick(ASHEN, 1.2 + lightness * 3)
-            return pick(DUSK, lightness * 6.4)
-
-        save(map_pixels(image, convert), UMBRAL_DIRECTORY / f"{name}.png")
-
-
 def classify(pixel):
     hue, lightness, saturation = to_hls(pixel)
     if saturation > 0.38 and (hue < 0.045 or hue > 0.94):
@@ -212,15 +116,6 @@ def build_monsters():
             return pick(palettes.get(group, palettes["tan"]), MONSTER_BASE_LEVEL + (lightness - 0.12) * 8.2)
 
         save(map_pixels(Image.open(PACK_DIRECTORY / f"{source}.png"), convert), UMBRAL_DIRECTORY / f"{name}.png")
-
-
-def build_gate():
-    def convert(pixel, x, y):
-        lightness = to_hls(pixel)[1]
-        is_portal = 14 <= x <= 33 and y >= 12
-        return pick(GLOW if is_portal else NIGHT, lightness * (5.6 if is_portal else 6))
-
-    save(map_pixels(Image.open(SPRITES_DIRECTORY / "gate_citadel.png"), convert), SPRITES_DIRECTORY / "gate_eclipse.png")
 
 
 def smooth_noise(generator, width, height, cell):
@@ -427,12 +322,7 @@ def build_world_map():
 
 
 BUILDERS = {
-    "tiles": build_tiles,
-    "liquid": build_liquid,
-    "props": build_props,
-    "houses": build_houses,
     "monsters": build_monsters,
-    "gate": build_gate,
     "map": build_world_map,
 }
 

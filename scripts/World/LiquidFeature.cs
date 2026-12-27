@@ -1,7 +1,7 @@
 namespace ArpgBase.World;
 
 public sealed record LiquidFeature(
-    string TexturePath,
+    IReadOnlyList<string> Colors,
     string GlowColor,
     int LakeCount,
     int RiverCount,

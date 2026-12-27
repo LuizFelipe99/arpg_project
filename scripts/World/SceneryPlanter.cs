@@ -20,7 +20,7 @@ public sealed class SceneryPlanter(ZoneLayout layout, SceneryDefinition scenery,
 
     public IEnumerable<PlantedProp> PlantStandingProps(Rect2I area)
     {
-        foreach (var cell in ZoneLayout.EnumerateCells(area).Where(IsWild))
+        foreach (var cell in ZoneLayout.EnumerateCells(area).Where(layout.IsWild))
         {
             if (SelectStandingProps(cell) is { Count: > 0 } options)
             {
@@ -35,11 +35,6 @@ public sealed class SceneryPlanter(ZoneLayout layout, SceneryDefinition scenery,
             .Where(cell => layout.IsWalkable(cell) && !layout.PavedCells.Contains(cell))
             .Where(_ => random.NextSingle() < scenery.DetailChance)
             .Select(cell => Plant(cell, scenery.Details));
-    }
-
-    public bool IsWild(Vector2I cell)
-    {
-        return !layout.IsWalkable(cell) && !layout.HiddenBlockedCells.Contains(cell) && !layout.IsLiquid(cell);
     }
 
     private IReadOnlyList<SceneryProp> SelectStandingProps(Vector2I cell)
