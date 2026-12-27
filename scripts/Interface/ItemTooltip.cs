@@ -28,7 +28,7 @@ public partial class ItemTooltip : HBoxContainer
     {
         _character = character;
         _catalog = catalog;
-        _describer = new ItemDescriber(catalog);
+        _describer = new ItemDescriber(catalog, character);
         for (var cardIndex = 0; cardIndex < MaximumCardCount; cardIndex++)
         {
             var card = new TooltipCard();

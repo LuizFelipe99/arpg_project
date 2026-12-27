@@ -16,7 +16,7 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[node name="Login" type="Control" node_paths=PackedStringArray("_nameField", "_passwordField", "_serverField", "_rememberBox", "_continueButton", "_signInButton", "_registerButton", "_offlineButton", "_quitButton", "_statusLabel")]
+[node name="Login" type="Control" node_paths=PackedStringArray("_nameField", "_passwordField", "_serverField", "_rememberBox", "_continueButton", "_signInButton", "_registerButton", "_offlineButton", "_quitButton", "_statusLabel", "_passwordHint")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -32,6 +32,7 @@ _registerButton = NodePath("Center/Panel/Content/SessionButtons/RegisterButton")
 _offlineButton = NodePath("Center/Panel/Content/OfflineButton")
 _quitButton = NodePath("Center/Panel/Content/QuitButton")
 _statusLabel = NodePath("Center/Panel/Content/StatusLabel")
+_passwordHint = NodePath("Center/Panel/Content/PasswordHint")
 
 [node name="Background" type="TextureRect" parent="."]
 modulate = Color(0.34, 0.31, 0.4, 1)
@@ -76,6 +77,9 @@ custom_minimum_size = Vector2(0, 42)
 placeholder_text = "Senha"
 max_length = 128
 secret = true
+
+[node name="PasswordHint" type="Label" parent="Center/Panel/Content"]
+theme_override_font_sizes/font_size = 14
 
 [node name="RememberBox" type="CheckBox" parent="Center/Panel/Content"]
 text = "Lembrar minha conta neste computador"

@@ -175,7 +175,7 @@ public sealed class PlayerAppearance
         var weaponAngle = FindWeaponAngle(pose, side) + stance.Roll;
         if (_arms.IsWorn)
         {
-            PlaceArms(weaponAngle, pose);
+            PlaceArms(FindArmsAim(pose, side) + stance.Roll, weaponAngle, pose);
             return;
         }
 
@@ -205,13 +205,15 @@ public sealed class PlayerAppearance
         _facing.Face(isTravelling ? velocity : aimDirection);
     }
 
-    private void PlaceArms(float weaponAngle, HeroPose pose)
+    private void PlaceArms(float aimAngle, float weaponAngle, HeroPose pose)
     {
         var state = new HeroArmsState(
             _isWalking && !_isShowingSpin,
             _frameIndex,
+            aimAngle,
             weaponAngle,
             pose.WeaponReach,
+            pose.WeaponRaise,
             _swing,
             _engagement,
             _shieldPush);
@@ -286,6 +288,11 @@ public sealed class PlayerAppearance
             angle,
             WeaponDistance + pose.WeaponReach + WeaponTipDistance,
             _weapon.Visible && _class.IsMelee && _playback.HasTrail);
+    }
+
+    private float FindArmsAim(HeroPose pose, float side)
+    {
+        return _playback.WhirlAngle ?? _aimAngle + Mathf.DegToRad(pose.Turn * side);
     }
 
     private float FindWeaponAngle(HeroPose pose, float side)

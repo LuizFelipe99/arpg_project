@@ -18,7 +18,7 @@ public partial class WorkbenchPanel : PanelContainer, IItemReceiver, ICurrencyRe
         Localize("Aqui você muda os bônus de um item.\n\nEscolha o item e depois a essência. Este quadro mostra o que sai, o que fica e o que pode entrar, antes de você confirmar."),
         [
             EssenceEffect.RerollAffixes, EssenceEffect.RerollValues, EssenceEffect.AnchorAffix,
-            EssenceEffect.MutateAffix, EssenceEffect.AscendRarity
+            EssenceEffect.MutateAffix, EssenceEffect.AscendRarity, EssenceEffect.BindSet
         ],
         false);
 

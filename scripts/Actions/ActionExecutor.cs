@@ -42,7 +42,7 @@ public sealed class ActionExecutor
         _merchant = merchant;
         _saveCharacter = saveCharacter;
         _currencyApplier = new CurrencyApplier(
-            character, catalog, new EssenceCrafter(catalog, lootGenerator), wallet, saveCharacter);
+            character, catalog, new EssenceCrafter(catalog, lootGenerator, character.Class), wallet, saveCharacter);
         _forge = new ItemForge(catalog, lootGenerator, random);
         _hunterShop = new HunterShop(catalog, character, wallet, lootGenerator);
         _lootRoller = new LootRoller(catalog, lootGenerator, random);

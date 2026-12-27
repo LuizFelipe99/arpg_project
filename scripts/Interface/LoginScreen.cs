@@ -9,6 +9,8 @@ public partial class LoginScreen : Control
     private const int VersionLabelMargin = 12;
 
     private static readonly Color ErrorColor = new(1f, 0.6f, 0.45f);
+    private static readonly Color AcceptedColor = new(0.55f, 0.9f, 0.58f);
+    private static readonly Color HintColor = new(0.72f, 0.7f, 0.78f);
     private static readonly Color ProgressColor = new(0.85f, 0.85f, 0.95f);
 
     [Export] private LineEdit _nameField = null!;
@@ -21,6 +23,7 @@ public partial class LoginScreen : Control
     [Export] private Button _offlineButton = null!;
     [Export] private Button _quitButton = null!;
     [Export] private Label _statusLabel = null!;
+    [Export] private Label _passwordHint = null!;
 
     private bool _isBusy;
 
@@ -31,6 +34,7 @@ public partial class LoginScreen : Control
         _serverField.Text = OnlineSettings.ServerAddress;
         _rememberBox.ButtonPressed = OnlineSettings.Token is not null;
         _nameField.TextSubmitted += _ => _passwordField.GrabFocus();
+        _passwordField.TextChanged += ShowPasswordHint;
         _passwordField.TextSubmitted += _ => SignIn();
         _continueButton.Pressed += ContinueSession;
         _signInButton.Pressed += SignIn;
@@ -38,6 +42,7 @@ public partial class LoginScreen : Control
         _offlineButton.Pressed += () => GameSession.PlayOffline(GetTree());
         _quitButton.Pressed += () => GetTree().Quit();
         ShowError(GameSession.LoginNotice ?? string.Empty);
+        ShowPasswordHint(_passwordField.Text);
         ShowContinueButton();
         AddChild(CreateVersionLabel());
         AddChild(LanguagePicker.CreateForScreen(GetTree(), GameSession.LoginScenePath));
@@ -76,6 +81,11 @@ public partial class LoginScreen : Control
 
     private void Register()
     {
+        if (_isBusy || !MeetsRegistrationRules())
+        {
+            return;
+        }
+
         EnterWithCredentials((api, credentials) => api.RegisterAsync(credentials), Localize("Criando a conta..."));
     }
 
@@ -97,6 +107,7 @@ public partial class LoginScreen : Control
         }
 
         _passwordField.Clear();
+        ShowPasswordHint(string.Empty);
         api.UseToken(session.Token);
         OnlineSettings.Remember(
             _serverField.Text.Trim(), session.Account.Name, _rememberBox.ButtonPressed ? session.Token : null);
@@ -147,6 +158,37 @@ public partial class LoginScreen : Control
         return true;
     }
 
+    private bool MeetsRegistrationRules()
+    {
+        if (CredentialRules.FindNameProblem(_nameField.Text.Trim()) is { } nameProblem)
+        {
+            ShowError(nameProblem);
+            _nameField.GrabFocus();
+            return false;
+        }
+
+        if (CredentialRules.FindPasswordProblem(_passwordField.Text) is { } passwordProblem)
+        {
+            ShowError(passwordProblem);
+            _passwordField.GrabFocus();
+            return false;
+        }
+
+        return true;
+    }
+
+    private void ShowPasswordHint(string password)
+    {
+        const int minimumLength = CredentialRules.MinimumPasswordLength;
+        var (hint, color) = password.Length switch
+        {
+            0 => (Localize($"Para criar conta, a senha precisa de {minimumLength} caracteres ou mais."), HintColor),
+            < minimumLength => (Localize($"Senha com {password.Length} de {minimumLength} caracteres"), ErrorColor),
+            _ => (Localize("A senha já tem o tamanho certo"), AcceptedColor)
+        };
+        ShowText(_passwordHint, hint, color);
+    }
+
     private AccountApi? FindApi()
     {
         var api = AccountApi.Connect(_serverField.Text);
@@ -173,14 +215,15 @@ public partial class LoginScreen : Control
     private void ShowProgress(string text)
     {
         ChangeBusy(true);
-        _statusLabel.Text = text;
-        _statusLabel.AddThemeColorOverride("font_color", ProgressColor);
+        ShowText(_statusLabel, text, ProgressColor);
     }
 
-    private void ShowError(string text)
+    private void ShowError(string text) => ShowText(_statusLabel, text, ErrorColor);
+
+    private static void ShowText(Label label, string text, Color color)
     {
-        _statusLabel.Text = text;
-        _statusLabel.AddThemeColorOverride("font_color", ErrorColor);
+        label.Text = text;
+        label.AddThemeColorOverride("font_color", color);
     }
 
     private void ChangeBusy(bool isBusy)

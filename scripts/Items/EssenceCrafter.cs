@@ -1,8 +1,9 @@
 using ArpgBase.Core;
+using ArpgBase.Players;
 
 namespace ArpgBase.Items;
 
-public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenerator)
+public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenerator, CharacterClass characterClass)
 {
     private const int BaseStatIndex = 0;
 
@@ -25,6 +26,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
             EssenceEffect.AnchorAffix => FindAnchorRejection(item),
             EssenceEffect.MutateAffix => FindMutationRejection(item),
             EssenceEffect.AscendRarity => FindAscensionRejection(item),
+            EssenceEffect.BindSet => FindBondRejection(item),
             _ => Localize("Essência desconhecida.")
         };
     }
@@ -110,6 +112,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
             EssenceEffect.AnchorAffix => item with { AnchoredStat = chosenStat },
             EssenceEffect.MutateAffix => MutateAffix(item, chosenStat!.Value),
             EssenceEffect.AscendRarity => AscendRarity(item),
+            EssenceEffect.BindSet => BindSet(item),
             _ => null
         };
     }
@@ -183,6 +186,38 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
             .First();
         var mutatedStats = item.Stats.Select(roll => roll.Stat == chosenStat ? replacement : roll).ToList();
         return item with { Stats = mutatedStats };
+    }
+
+    public IReadOnlyList<ItemDefinition> ListSetVersions(ItemInstance item)
+    {
+        var definition = catalog.GetItem(item.DefinitionId);
+        return catalog.BuildItems
+            .Where(candidate => candidate.BaseItemId == definition.OriginalItemId && candidate.Id != definition.Id)
+            .Where(candidate => catalog.IsSameFamily(candidate.ClassId, characterClass))
+            .ToList();
+    }
+
+    private string? FindBondRejection(ItemInstance item)
+    {
+        var rarity = catalog.GetRarity(item.RarityId);
+        if (rarity.IsUnique)
+        {
+            return Localize("Itens únicos não entram em conjuntos.");
+        }
+
+        if (rarity.AffixCount < catalog.BuildRules.MinimumAffixCount)
+        {
+            return Localize("Só itens Raros ou melhores viram peça de conjunto.");
+        }
+
+        return ListSetVersions(item).Count == 0
+            ? Localize("Nenhum outro conjunto da sua classe usa esta peça.")
+            : null;
+    }
+
+    private ItemInstance BindSet(ItemInstance item)
+    {
+        return item with { DefinitionId = lootGenerator.PickDefinition(ListSetVersions(item)).Id };
     }
 
     private ItemInstance AscendRarity(ItemInstance item)
@@ -269,7 +304,12 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         var anchoredRolls = item.Stats.Skip(BaseStatIndex + 1).Where(roll => roll.Stat == item.AnchoredStat).ToList();
         var excludedStats = anchoredRolls.Select(roll => roll.Stat).ToHashSet();
         var rolledAffixes = lootGenerator.RollAffixes(
-            definition, rarity, item.ItemLevel, affixCount - anchoredRolls.Count, excludedStats);
+            definition,
+            rarity,
+            item.ItemLevel,
+            affixCount - anchoredRolls.Count,
+            excludedStats,
+            catalog.SlotAffinities.Guarantees(rarity));
         List<StatRoll> rerolledStats = [item.Stats[BaseStatIndex], .. anchoredRolls, .. rolledAffixes];
         return item with { Stats = rerolledStats, AnchoredStat = null };
     }

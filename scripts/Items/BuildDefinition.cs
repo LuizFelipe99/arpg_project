@@ -10,7 +10,8 @@ public sealed record BuildDefinition(
     Element Element,
     string Description,
     IReadOnlyList<StatType> FocusStats,
-    IReadOnlyList<string> BaseItemIds)
+    IReadOnlyList<string> BaseItemIds,
+    IReadOnlyList<SetTier> Tiers)
 {
     public ItemDefinition CreateItem(ItemDefinition baseItem, string affixClassId)
     {
@@ -20,7 +21,8 @@ public sealed record BuildDefinition(
             Name = $"{baseItem.Name} {Suffix}",
             ClassId = ClassId,
             AffixClassId = affixClassId,
-            Build = this
+            Build = this,
+            BaseItemId = baseItem.Id
         };
     }
 

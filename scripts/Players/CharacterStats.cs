@@ -22,7 +22,7 @@ public sealed class CharacterStats
     public CharacterStats(
         CharacterClass characterClass,
         int level,
-        IEnumerable<ItemInstance> equippedItems,
+        IEnumerable<StatRoll> equipmentStats,
         SkillBook skillBook,
         AttributeAllocation allocation,
         IReadOnlyList<AttributeDefinition> attributes,
@@ -31,8 +31,7 @@ public sealed class CharacterStats
     {
         _skillBook = skillBook;
         _temporaryBonuses = temporaryBonuses;
-        _itemBonuses = equippedItems
-            .SelectMany(item => item.AllStats)
+        _itemBonuses = equipmentStats
             .GroupBy(roll => roll.Stat)
             .ToDictionary(group => group.Key, group => group.Sum(roll => roll.Value));
         _attributeValues = attributes.ToDictionary(

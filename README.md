@@ -57,6 +57,7 @@ O jogo abre na tela de login (`scenes/Login.tscn`).
 | Mercado dos jogadores | Não tem | Na banca do mercado de qualquer cidade |
 
 - O personagem online começa do zero: nada do offline é enviado, porque o arquivo pode ter sido editado.
+- **Criar conta** pede nome de 3 a 20 letras sem acento, números ou `_`, e senha de 8 caracteres ou mais. O aviso embaixo da senha conta os caracteres enquanto a pessoa digita, e o jogo confere os dois antes de chamar o servidor (`CredentialRules`).
 - **Lembrar minha conta** guarda neste computador uma sessão que vale 30 dias, nunca a senha.
 - O endereço do servidor fica na tela de login. O padrão está em `data/online.json`.
 - **O servidor decide:** loot, XP, essências, gemas, bancada, mercadora, Caçadora, contratos e trocas. O jogo pede e espera a resposta. Combate e movimento não esperam.
@@ -227,12 +228,16 @@ Eles somam de 15% (Gorrak) a 20% (Kael'thar) de dano à magia. No DPS estimado, 
 
 A lista completa de atributos, bônus, builds e degraus está em `docs/ITENS.md`.
 
+**Afinidade das peças.** Cada peça tem um papel, e só recebe bônus que combinam com ele: velocidade de movimento sai em botas e calça, dano não sai em botas, armadura nem calça, e arma não recebe mana. Item Raro ou melhor sempre traz pelo menos um bônus da afinidade da peça (`signatureStats` em `data/slot_affinities.json`), no drop, na forja e na Essência do Caos, para nenhum Caos ser perdido por completo. A descrição do item mostra a afinidade (com Alt, também o que ela significa), e a bancada marca esses bônus com ★. `LootGenerator` aplica a garantia só no último sorteio, quando nenhum saiu antes. Itens antigos mantêm os bônus que já tinham.
+
 **Itens de build** são versões das peças de `items.json` voltadas a uma das 11 builds (por exemplo, Cajado de Gelo **da Geada**). Metade dos bônus, arredondada para cima (`focusedAffixRatio`), sai dos `focusStats` da build; os outros são sorteados, sem bônus de outro elemento nem a velocidade que a classe não usa. As faixas são as mesmas dos itens normais: a vantagem é a combinação. Eles ficam em `data/builds.json` e são montados em `GameCatalog`, como os Únicos. Forja, essências, gemas, baú e troca funcionam neles; a mercadora e o Baú do Caçador não os oferecem.
 
 - **Mundo:** do nível 11 em diante, um item Raro ou melhor tem 20% de chance de virar a versão de build, quando a peça sorteada tem uma.
 - **Chefes:** cada chefe solta, além do drop normal, um item das builds dele: 35% nos atos, 60% nas Fendas e 100% em Nyxhar. O mapa do mundo e a aba Chefes da Fenda mostram as builds de cada um.
 
 **Armas de um elemento** não sorteiam mais dano de outro elemento.
+
+**Conjuntos.** As peças da mesma build formam um conjunto, com bônus em 2, 4 e 6 peças: o primeiro dá um atributo, o segundo fortalece uma magia e o terceiro muda como ela funciona (o Redemoinho do Viking puxa os inimigos e explode no fim). A descrição do item mostra quantas peças estão equipadas e acende os bônus ativos. As regras ficam em `EquippedSets`, e os efeitos nas magias usam o mesmo caminho dos Únicos (`FindEquipmentEffects` em `Character`). A tabela dos 11 conjuntos está em `docs/ITENS.md`.
 
 **Progressão dos itens.** Bônus em porcentagem de poder começam em 40% da faixa no nível 1 e chegam à faixa cheia no nível 60 (`fullPowerLevel` de cada bônus). Projéteis, recarga, níveis de magia e ignorar resistência têm nível mínimo (`minimumItemLevel` em `data/affixes.json`). Lendário e Profano ganham peso com o nível (`minimumItemLevel` e `fullWeightLevel` em `data/rarities.json`). Itens de saves antigos mantêm os valores que já tinham.
 
@@ -418,7 +423,7 @@ A bancada é uma janela só, com quatro seções na lateral (`scripts/Interface/
 | Seção | O que faz |
 |---|---|
 | **Forjar** | Junta 3 itens em 1. Lista as combinações prontas na mochila; clicar em uma já coloca os 3 itens. Itens com cadeado não entram |
-| **Aprimorar** | Caos, Perfeição, Âncora, Mutação e Ascensão |
+| **Aprimorar** | Caos, Perfeição, Âncora, Mutação, Ascensão e Vínculo |
 | **Encaixes** | Abertura, Selo e engaste de gemas |
 | **Gemas** | Tabela com todas as gemas por tipo e qualidade, para juntar 3 em 1 |
 
@@ -433,6 +438,7 @@ O item escolhido continua na bancada ao trocar entre Aprimorar e Encaixes. Cada 
 | da Âncora | Trava um bônus escolhido. O próximo Caos sorteia os outros e mantém esse, com o mesmo valor |
 | da Mutação | Troca um bônus escolhido por outro sorteado. Os demais não mudam |
 | da Ascensão | Sobe a raridade em um degrau (Mágico → Raro → Lendário), mantém os bônus e sorteia os que faltam |
+| do Vínculo | Transforma um item Raro ou melhor em peça de um conjunto da classe do personagem, sorteado entre os que usam aquela peça. Os bônus não mudam. Em uma peça de conjunto, troca o conjunto |
 
 O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Na Âncora e na Mutação, clique no bônus do item em que quer usar.
 
@@ -663,13 +669,13 @@ Os arcos (`tools/art/generate_bows.py`) e os Strongbox (`tools/art/generate_stro
 
 Todas as aparências animadas são desenhadas por `tools/art/characters`, com o mesmo traço e em cinco vistas. As folhas de antes ficam em `tools/art/directional_references` e `tools/art/skin_references`, só como referência.
 
-**Braços, arma e escudo.** O corpo é desenhado sem braços. O jogo monta os braços por cima, dobra o cotovelo e prende a arma no punho, então ela acompanha a mão parado, andando e atacando. Marretas, machados grandes e o arco usam as duas mãos (o arco, só no ataque). O escudo equipado aparece no outro braço e vai para a frente nas magias de escudo. Os amigos veem o seu escudo no co-op.
+**Braços, arma e escudo.** O corpo é desenhado sem braços. O jogo monta os braços por cima, dobra o cotovelo e prende a arma no punho, então ela acompanha a mão parado, andando e atacando. Marretas, machados grandes e o arco usam as duas mãos (o arco, só no ataque). O escudo equipado aparece no outro braço e vai para a frente nas magias de escudo. No golpe, a mão faz um arco curto na frente do corpo e o punho gira a arma; de costas, a arma passa por trás do herói. Nas diagonais de frente, o ombro mais distante fica atrás do peito. Os amigos veem o seu escudo no co-op.
 
 - `data/weapon_grips.json`: `holds` é a pose de cada tipo de arma e `grips` diz, para cada textura, o ponto do cabo que vai na mão, a segunda mão e a ponta. Arma nova precisa de uma linha; um teste confere.
 - `data/skin_rigs.json`: posição dos ombros em cada quadro. É gerado, não edite.
 - `arms.png`: peças do braço. `portrait.png`: retrato da janela de personagem e dos Cosméticos.
 
-Para gerar de novo (Python 3 com Pillow): `python tools/art/characters/generate_characters.py`, ou com o id de uma aparência. Para conferir sem abrir o jogo: `python tools/art/characters/preview.py viking_raider build/previa axe_iron`, que grava uma folha com as vistas e um GIF andando.
+Para gerar de novo (Python 3 com Pillow): `python tools/art/characters/generate_characters.py`, ou com o id de uma aparência. Para conferir sem abrir o jogo: `python tools/art/characters/preview.py viking_raider build/previa axe_iron`, que grava uma folha com as vistas, uma folha com o golpe quadro a quadro e um GIF andando.
 
 **Agente de arte.** `.claude/agents/artista-de-personagens.md` é um agente do Claude Code só para desenho e movimento dos heróis, com as regras em `.claude/skills/arte-de-personagem`. Peça, por exemplo: "use o artista-de-personagens para criar uma aparência nova do Viking".
 

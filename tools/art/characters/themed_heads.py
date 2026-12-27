@@ -58,7 +58,8 @@ class ThemedHeadPainter(HeadPainter):
     def _side_spike(self, angle, color, base, length, rise, thick):
         reach = self.turn.at(0, 1, angle)
         inward = 1 - abs(reach)
-        out = reach * length - inward * self.turn.side * length * 0.55
+        pull = -0.6 if self.turn.is_away else 0.55
+        out = reach * length - inward * self.turn.side * length * pull
         x, y = self.x + 38 * reach - inward * self.turn.side * 5, self.y + base
         spike = [(x - out * 0.15, y - thick), (x + out * 0.6, y - rise * 0.55 - thick * 0.5), (x + out, y - rise), (x + out * 0.65, y + thick * 0.4), (x - out * 0.1, y + thick)]
         if inward > 0.5:
@@ -66,8 +67,8 @@ class ThemedHeadPainter(HeadPainter):
         self.brush.shape(smooth(spike, 4), color, outline=3.6)
 
     def _pair(self, draw):
-        far = -90 if self.turn.side >= 0 else 90
-        return lambda: draw(far), lambda: draw(-far)
+        near = -90 if self.turn.side >= 0 else 90
+        return lambda: draw(-near), lambda: draw(near)
 
     def _elf(self):
         turn, x, y = self.turn, self.x, self.y
@@ -81,9 +82,12 @@ class ThemedHeadPainter(HeadPainter):
             self._soft_nose(y + 18, 36)
             self._mouth(y + 30, 33)
         self._fringe(hair)
-        if turn.is_away:
+        if turn.is_away and turn.is_straight:
             near_ear()
             self._long_hair(hair)
+        elif turn.is_away:
+            self._long_hair(hair)
+            near_ear()
         else:
             near_ear()
         self._band(y - 22, GOLD, 5)
@@ -335,9 +339,12 @@ class ThemedHeadPainter(HeadPainter):
                     details.line(smooth([(x, y - 58), ((x + rib) / 2, y - 46), (rib, y - 8)], 5, False), lighter(iron, 0.25), 3, 0.7)
             self._shine(details, iron)
 
+        if turn.is_away:
+            self._crest()
         self.brush.shape(smooth(dome, 7), iron, ribs)
         self._band(y - 13, lacquer, 8, 45)
-        self._crest()
+        if not turn.is_away:
+            self._crest()
 
     def _neck_guard(self, iron, lacquer):
         x, y = self.x - self.turn.side * 6, self.y
@@ -349,14 +356,9 @@ class ThemedHeadPainter(HeadPainter):
 
     def _crest(self):
         turn, y = self.turn, self.y
-        if turn.facing() < -0.05:
-            for angle in (-1, 1):
-                x = self.x + angle * 25 * abs(turn.front)
-                self.brush.shape([(x - 5, y - 46), (x + angle * 11, y - 72), (x + 6, y - 44)], GOLD, outline=3.2)
-            return
-        x = self.face.at(self.x, 42)
+        x = turn.at(self.x, 34) if turn.is_away else self.face.at(self.x, 42)
         for side in (-1, 1):
-            out = side * 33 * max(0.25, turn.front) + turn.side * 7
+            out = side * 33 * max(0.25, abs(turn.front)) + turn.side * 7
             horn = [(x - 4, y - 24), (x + out * 0.7, y - 34), (x + out, y - 66), (x + out * 0.45, y - 46), (x + 4, y - 36)]
             self.brush.shape(smooth(horn, 5), GOLD, outline=3.2)
         self.brush.shape(ellipse((x, y - 27), 7 * max(0.6, turn.front), 7), rgb("d23a3a"), outline=3)

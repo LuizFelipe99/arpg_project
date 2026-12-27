@@ -14,6 +14,7 @@ ESSENCES = {
     "anchor": {"base": (104, 150, 214), "symbol": "anchor"},
     "mutation": {"base": (110, 210, 96), "symbol": "cycle"},
     "ascension": {"base": (255, 112, 64), "symbol": "arrow_up"},
+    "bond": {"base": (62, 190, 164), "symbol": "link"},
 }
 
 
@@ -68,7 +69,12 @@ def draw_arrow_up(draw):
     draw_line(draw, [(25, 48), (39, 48)], 2)
 
 
-SYMBOLS = {"anchor": draw_anchor, "cycle": draw_cycle, "arrow_up": draw_arrow_up}
+def draw_link(draw):
+    draw.ellipse(scaled([(21, 23), (35, 37)]), outline=SYMBOL_COLOR, width=3 * SUPERSAMPLE)
+    draw.ellipse(scaled([(29, 23), (43, 37)]), outline=SYMBOL_COLOR, width=3 * SUPERSAMPLE)
+
+
+SYMBOLS = {"anchor": draw_anchor, "cycle": draw_cycle, "arrow_up": draw_arrow_up, "link": draw_link}
 
 
 def create_icon(name):

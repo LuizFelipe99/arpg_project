@@ -87,11 +87,14 @@ public sealed record ItemDefinition(
     UniqueDefinition? Unique = null,
     string? Focus = null,
     BuildDefinition? Build = null,
-    string? AffixClassId = null)
+    string? AffixClassId = null,
+    string? BaseItemId = null)
 {
     public bool IsUnique => Unique is not null;
 
     public bool IsExclusive => IsUnique || Build is not null;
+
+    public string OriginalItemId => BaseItemId ?? Id;
 
     public string? AffixSourceClassId => AffixClassId ?? ClassId;
 

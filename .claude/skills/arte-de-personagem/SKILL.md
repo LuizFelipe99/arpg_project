@@ -12,11 +12,13 @@ O herói é montado em camadas: o **corpo** (folha de quadros sem braços), os *
 1. **O corpo inteiro gira junto.** Cabeça, tronco, cinto, capa, pernas e pés usam o mesmo ângulo (`Turn`). Nunca troque só a cabeça nem espelhe só uma parte.
 2. **A arma nasce na mão.** O punho fica sobre o cabo, e o cabo passa pelo ponto de pegada. Nunca desenhe punho na textura da arma nem posicione a arma a uma distância fixa do corpo.
 3. **O escudo fica no antebraço de trás** e só aparece se o personagem tiver um equipado. Nunca desenhe escudo no corpo.
-4. **A passada precisa parecer passo:** um pé apoiado no chão indo para trás enquanto o outro sobe e avança, joelho dobrando, corpo mais alto quando as pernas se cruzam, braço oposto à perna.
-5. **O rosto continua visível.** Em repouso, arma e escudo não cobrem os olhos em nenhuma vista.
-6. **Conforto visual:** sem giros rápidos fora das magias, sem clarões, sem tremor. O balanço da cabeça fica em poucos pontos.
-7. **Só arte original** ou com licença adequada, creditada no README. Outros jogos servem de inspiração, nunca de cópia.
-8. Código sem comentários e com nomes em inglês. Textos do jogo em português.
+4. **O que está longe fica atrás.** Nas diagonais, o ombro, a orelha e o chifre do lado de lá passam por trás do corpo ou da cabeça; os do lado de cá, pela frente. O lado de perto é o ângulo -90 (`facing(-90) > 0`). Enfeite da testa some atrás do elmo quando o herói está de costas, e só a ponta aparece.
+5. **No golpe, o punho gira mais que o braço.** A mão faz um arco curto na frente do corpo, o cotovelo aponta para baixo e a arma completa o giro. Em arma pesada as duas mãos ficam no cabo. De costas, a arma passa por trás do corpo quando o golpe vai para o fundo.
+6. **A passada precisa parecer passo:** um pé apoiado no chão indo para trás enquanto o outro sobe e avança, joelho dobrando, corpo mais alto quando as pernas se cruzam, braço oposto à perna.
+7. **O rosto continua visível.** Em repouso, arma e escudo não cobrem os olhos em nenhuma vista.
+8. **Conforto visual:** sem giros rápidos fora das magias, sem clarões, sem tremor. O balanço da cabeça fica em poucos pontos.
+9. **Só arte original** ou com licença adequada, creditada no README. Outros jogos servem de inspiração, nunca de cópia.
+10. Código sem comentários e com nomes em inglês. Textos do jogo em português.
 
 ## As vistas
 
@@ -43,9 +45,9 @@ As três direções da esquerda são o espelho das linhas 1, 2 e 3. `body.png` t
 | `arms.py` | Peças do braço: dois braços, antebraço e punho |
 | `puppet.py` | Imita em Python o que o jogo faz com braços, arma e escudo |
 | `generate_characters.py` | Grava `body`, `spin`, `arms`, `portrait` e `data/skin_rigs.json` |
-| `preview.py` | Folha de conferência e GIF andando |
+| `preview.py` | Folha de conferência, folha do golpe (uma linha por vista) e GIF andando |
 
-No jogo: `HeroFacing` escolhe a direção, `HeroHold` a pose da mão, `HeroGrip` encaixa a arma, `HeroArmBend` dobra o cotovelo e `HeroArms` junta tudo. A pose de repouso existe em `HeroHold.Rest` e em `Puppet._find_rest`; se mudar uma, mude a outra.
+No jogo: `HeroFacing` escolhe a direção, `HeroHold` a pose da mão, `HeroGrip` encaixa a arma, `HeroArmBend` dobra o cotovelo e `HeroArms` junta tudo. A pose de repouso existe em `HeroHold.Rest` e em `Puppet._find_rest`; se mudar uma, mude a outra. O mesmo vale para o golpe: `HeroHold.Aim` e `HeroArms.PlaceLayers` no jogo, `Puppet._find_aimed` e a ordem das camadas em `Puppet.compose` na prévia.
 
 ## Pegada das armas
 
@@ -79,6 +81,10 @@ Os geradores precisam de Python 3 com Pillow. Textura nova precisa do `.import` 
 - [ ] A cabeça e os pés apontam para o mesmo lado.
 - [ ] Punho fechado sobre o cabo em todos os quadros, sem vão entre braço e ombro.
 - [ ] Nas armas de duas mãos, as duas mãos ficam no cabo.
+- [ ] Nas diagonais aparece só um ombro inteiro na frente do peito.
+- [ ] Nenhuma orelha, chifre ou enfeite nasce no meio da testa ou da nuca.
+- [ ] Machado e marreta parados apontam para cima nas cinco vistas.
+- [ ] Na folha do golpe, a arma não atravessa a cabeça nas vistas de costas e o braço não gira como uma vareta.
 - [ ] De costas, a arma e o escudo passam por trás do corpo.
 - [ ] O último quadro da passada emenda no primeiro.
 - [ ] O pé apoiado não sobe nem flutua.
