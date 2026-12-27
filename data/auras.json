@@ -27,7 +27,7 @@
     "id": "winter_veil",
     "name": "Véu do Inverno",
     "style": "FallingMotes",
-    "colorHexes": ["bfe4ff", "ffffff"],
+    "colorHexes": ["7cc0f0", "ffffff"],
     "unlock": "CompletedAct",
     "amount": 3
   },
@@ -85,7 +85,7 @@
     "id": "last_light",
     "name": "Última Luz",
     "style": "Wisps",
-    "colorHexes": ["ffe9a8", "fff8e0"],
+    "colorHexes": ["ffcf5c", "fff8e0"],
     "unlock": "ParagonLevel",
     "amount": 10
   },
