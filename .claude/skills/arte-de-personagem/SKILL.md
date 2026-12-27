@@ -87,6 +87,7 @@ Os geradores precisam de Python 3 com Pillow. Textura nova precisa do `.import` 
 - [ ] Machado e marreta parados apontam para cima nas cinco vistas.
 - [ ] Na folha do golpe, a arma não atravessa a cabeça nas vistas de costas e o braço não gira como uma vareta.
 - [ ] No tiro, dá para ver a corda esticar, a flecha encaixada e a mão soltar. Ao conjurar, o cajado não toca o chão nem tapa o rosto.
+- [ ] De lado, o tronco também está de perfil (peito para a frente, costas curvas, fivela e abertura da roupa só na borda). Virar só a cabeça não vale.
 - [ ] De costas, a arma e o escudo passam por trás do corpo.
 - [ ] O último quadro da passada emenda no primeiro.
 - [ ] O pé apoiado não sobe nem flutua.
