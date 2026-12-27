@@ -279,7 +279,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             DrawArc(Vector2.Zero, ParalysisRingRadius, -Mathf.Pi / 2f, -Mathf.Pi / 2f + paralysisSweep, 40, ParalysisRingColor, 3f);
         }
 
-        foreach (var potion in Character.PotionBelt.ActivePotions)
+        foreach (var potion in Character.PotionBelt.ActiveEffects)
         {
             DrawArc(Vector2.Zero, 26f, 0f, Mathf.Tau, 40, new Color(Color.FromHtml(potion.ColorHex), EffectGlowAlpha), 3f);
         }

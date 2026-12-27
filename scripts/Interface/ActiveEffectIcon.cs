@@ -3,7 +3,7 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class BlessingIcon : Control
+public partial class ActiveEffectIcon : Control
 {
     private const float IconSize = 34f;
     private const float BorderWidth = 2f;
