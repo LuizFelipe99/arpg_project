@@ -412,7 +412,16 @@ A **Caçadora** fica em todas as cidades, ao lado da praça (`HunterCell` em `To
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
 
-A aba Essências da bancada muda um item da mochila. Itens equipados precisam ser tirados antes.
+A bancada é uma janela só, com quatro seções na lateral (`scripts/Interface/Workbench`):
+
+| Seção | O que faz |
+|---|---|
+| **Forjar** | Junta 3 itens em 1. Lista as combinações prontas na mochila; clicar em uma já coloca os 3 itens. Itens com cadeado não entram |
+| **Aprimorar** | Caos, Perfeição, Âncora, Mutação e Ascensão |
+| **Encaixes** | Abertura, Selo e engaste de gemas |
+| **Gemas** | Tabela com todas as gemas por tipo e qualidade, para juntar 3 em 1 |
+
+O item escolhido continua na bancada ao trocar entre Aprimorar e Encaixes. Cada bônus aparece com a faixa, uma barra de qualidade e o que vai acontecer com ele (sai, fica, novo valor); depois de usar, mostra o que é novo e o valor de antes. Clicar numa essência ou gema da mochila abre a seção dela. Itens equipados precisam ser tirados antes.
 
 | Essência | O que faz |
 |---|---|
@@ -424,7 +433,7 @@ A aba Essências da bancada muda um item da mochila. Itens equipados precisam se
 | da Mutação | Troca um bônus escolhido por outro sorteado. Os demais não mudam |
 | da Ascensão | Sobe a raridade em um degrau (Mágico → Raro → Lendário), mantém os bônus e sorteia os que faltam |
 
-O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Âncora e Mutação mostram o campo **Bônus escolhido**, com os bônus do item, para escolher em qual delas agem.
+O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Na Âncora e na Mutação, clique no bônus do item em que quer usar.
 
 - **Âncora:** só um bônus fica travado por vez. A trava aparece na descrição do item ("Âncora: ... fica no próximo Caos") e some no Caos seguinte, que guarda o bônus travado e sorteia o resto. Perfeição, Selo, Abertura, gemas e Ascensão mantêm a trava. A trava fica salva no próprio item (`AnchoredStat`), e itens de saves antigos abrem sem trava. Ela vai junto com o item no chão e nas trocas, então `ProtocolVersion` subiu para 16.
 - **Mutação:** não troca o bônus travado, e o bônus novo nunca repete um que o item já tem.
@@ -432,7 +441,7 @@ O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. A
 
 **Usar direto da mochila:** fora da bancada, botão direito numa essência ou gema da mochila "pega" ela. O cursor vira o ícone, o ícone na mochila ganha borda dourada e a mochila destaca os itens em que ela serve e escurece os outros. Passar o mouse num item mostra o motivo quando não serve (o mesmo texto da bancada, ou "Item travado"). Clicar num item que serve aplica o efeito na hora, em qualquer lugar do mundo, sem abrir a bancada: o item brilha, e a descrição ao lado já mostra os atributos novos. O custo em ouro é o mesmo da bancada e aparece ao passar o mouse no item, antes do clique. Âncora e Mutação abrem embaixo do item uma lista com os bônus do item, para escolher em qual agem. Shift + clique usa e mantém na mão, para usar várias vezes seguidas (vários Caos, por exemplo). Para ver a prévia, as faixas e o antes e depois, use a bancada na cidade. Botão direito, Esc ou um clique fora da interface soltam o que está na mão. Itens equipados não recebem, e o aviso pede para tirar o item. A mochila e a bancada usam a mesma regra, o mesmo custo e a mesma aplicação (`CurrencyApplier`, que usa `EssenceCrafter` e `GemSocketer`).
 
-Uma essência que não serve para o item fica desativada. O que cada essência faz, o custo e o motivo de estar desativada aparecem ao passar o mouse sobre ela, para a bancada caber na tela. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+Uma essência que não serve para o item fica apagada, mas pode ser clicada: a barra de baixo mostra o motivo, ou o que ela faz e o custo quando serve. O texto curto do cartão fica em `summary`, em `data/essences.json`. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
 
 ### Gemas
 
@@ -440,7 +449,7 @@ Os itens nascem com 0 até o máximo de encaixes da raridade (`maximumSockets` e
 
 `data/gems.json` define dez tipos (Rubi: vida, Safira: mana, Ônix: armadura, Diamante: crítico, Granada: dano físico, Cornalina: fogo, Água-marinha: gelo, Citrino: raio, Obsidiana: morte, Esmeralda: veneno) e quatro qualidades (Lascada 40%, Comum 60%, Polida 80% e Perfeita 100% do valor do tipo). Vida, mana e armadura crescem com o nível do item, como os bônus normais, para a gema completar o item sem passar dos bônus dele. Gemas caem de qualquer monstro, com chance maior em elites e chefes; Perfeita não cai, só sai da melhoria.
 
-As gemas ficam na mochila, um espaço por tipo, como as essências (veja abaixo). Na bancada, a aba **Gemas** mostra os encaixes do item escolhido, as gemas que você tem e o bônus exato antes de engastar; o mesmo lugar junta 3 gemas iguais em 1 da qualidade seguinte, por ouro. A mercadora retira as gemas de um item por ouro (marque **Retirar gemas em vez de vender** e clique no item): a gema volta para a bolsa e o item fica inteiro. Forjar 3 itens devolve as gemas deles. Vender, guardar no baú e trocar com amigos levam as gemas junto com o item. O bônus entra nos status, no dano, no DPS e na comparação. No baú, a aba Moedas tem um grupo de gemas. Ícones próprios em `assets/gems`, desenhados por código.
+As gemas ficam na mochila, um espaço por tipo, como as essências (veja abaixo). Na bancada, **Encaixes** mostra os encaixes do item escolhido, as gemas que você tem e o bônus exato antes de engastar; **Gemas** junta 3 iguais em 1 da qualidade seguinte, por ouro. A mercadora retira as gemas de um item por ouro (marque **Retirar gemas em vez de vender** e clique no item): a gema volta para a bolsa e o item fica inteiro. Forjar 3 itens devolve as gemas deles. Vender, guardar no baú e trocar com amigos levam as gemas junto com o item. O bônus entra nos status, no dano, no DPS e na comparação. No baú, a aba Moedas tem um grupo de gemas. Ícones próprios em `assets/gems`, desenhados por código.
 
 As essências caem de elites e chefes e são salvas no personagem. Essências e gemas ficam na mochila, um espaço por tipo, com a quantidade no canto (por exemplo, todas as Essências do Caos num espaço só), sempre no começo da mochila, antes dos itens. Cada tipo que o personagem carrega conta como 1 dos 64 espaços. Com a mochila cheia, uma essência ou gema de um tipo que ele ainda não tem fica no chão, com o aviso "Sem espaço para..."; de um tipo que ele já tem, entra na pilha até o limite. Tirar do baú segue a mesma regra. Forjar, tirar gemas na mercadora e melhorar gemas nunca perdem gemas: se a mochila estiver cheia, ela passa do limite e mostra isso até liberar espaço. O save continua igual (`Essences` e `Gems`). Com o baú aberto, clique guarda 1 e Shift + clique guarda a pilha; com a bancada aberta, clique escolhe a essência ou a gema. O ouro fica ao lado do botão Organizar. `data/essences.json` define nome, efeito, ícone, custo em ouro, chance de drop de elite e de chefe, a chance extra no baú dos chefes da Fenda (`riftBossDropChance`) e o limite da pilha. Âncora e Mutação são incomuns; a Ascensão quase não cai de elites e chefes comuns e sai principalmente dos chefes da Fenda (45% por vitória, fora as rolagens normais de essência). Ícones próprios, em `assets/essences`; os da Âncora, da Mutação e da Ascensão são gerados por `tools/art/generate_essence_icons.py` (Python 3 com Pillow): `python tools/art/generate_essence_icons.py`.
 

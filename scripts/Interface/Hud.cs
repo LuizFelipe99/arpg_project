@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Enemies;
+using ArpgBase.Interface.Workbench;
 using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Players;
@@ -19,7 +20,6 @@ public partial class Hud : CanvasLayer
     private const float QuestTrackerGap = 10f;
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
-    private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
 
     [Export] private PlayerFrame _playerFrame = null!;
     [Export] private Label _zoneLabel = null!;
@@ -28,8 +28,6 @@ public partial class Hud : CanvasLayer
     [Export] private ColorRect _transitionCover = null!;
     [Export] private ActionBar _actionBar = null!;
     [Export] private InventoryPanel _inventoryPanel = null!;
-    [Export] private ForgePanel _forgePanel = null!;
-    [Export] private EssencePanel _essencePanel = null!;
     [Export] private StashPanel _stashPanel = null!;
     [Export] private MerchantPanel _merchantPanel = null!;
     [Export] private RoomPanel _roomPanel = null!;
@@ -49,7 +47,7 @@ public partial class Hud : CanvasLayer
 
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
-    private GemPanel _gemPanel = null!;
+    private WorkbenchPanel _workbenchPanel = null!;
     private MarketPanel _marketPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private BestiaryPanel _bestiaryPanel = null!;
@@ -83,7 +81,7 @@ public partial class Hud : CanvasLayer
         _itemTooltip.Initialize(player.Character, catalog);
         _currencyApplier = new CurrencyApplier(
             player.Character, catalog, services.EssenceCrafter, services.Wallet, services.SaveCharacter);
-        InitializeWorkbench(player.Character, catalog, services);
+        CreateWorkbenchWindow(player.Character, catalog, services);
         var searchQuery = new ItemSearchQuery();
         _stashPanel.Initialize(
             new StashServices(
@@ -98,7 +96,7 @@ public partial class Hud : CanvasLayer
             player.Character,
             catalog,
             services.Wallet,
-            [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _marketPanel, _roomPanel],
+            [_workbenchPanel, _stashPanel, _merchantPanel, _marketPanel, _roomPanel],
             searchQuery,
             _itemTooltip,
             _currencyApplier,
@@ -188,7 +186,7 @@ public partial class Hud : CanvasLayer
 
     public void OpenForge()
     {
-        OpenCounter(_forgePanel);
+        OpenCounter(_workbenchPanel);
     }
 
     public void OpenMerchant()
@@ -213,9 +211,7 @@ public partial class Hud : CanvasLayer
 
     public void CloseCounters()
     {
-        _forgePanel.Visible = false;
-        _essencePanel.Visible = false;
-        _gemPanel.Visible = false;
+        _workbenchPanel.Visible = false;
         _stashPanel.Visible = false;
         _merchantPanel.Visible = false;
         _marketPanel.Visible = false;
@@ -301,39 +297,28 @@ public partial class Hud : CanvasLayer
     {
         return _windowsByAction.Values
             .Concat([
-                _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _marketPanel, _augmentPanel,
+                _workbenchPanel, _stashPanel, _merchantPanel, _marketPanel, _augmentPanel,
                 _riftPanel, _riftLeavePrompt, _hunterPanel, _cosmeticPanel
             ])
             .Where(window => window.Visible)
             .ToList();
     }
 
-    private void InitializeWorkbench(Character character, GameCatalog catalog, HudServices services)
+    private void CreateWorkbenchWindow(Character character, GameCatalog catalog, HudServices services)
     {
-        _forgePanel.Initialize(character, catalog, services.ItemForge, services.Actions, _itemTooltip);
-        _forgePanel.AttachTabs(CreateWorkbenchTabs(0));
-        _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
-        _essencePanel.Initialize(
+        _workbenchPanel = CreateStyledPanel<WorkbenchPanel>();
+        _workbenchPanel.Initialize(new WorkbenchServices(
             character,
             catalog,
+            services.Wallet,
+            services.Actions,
+            services.ItemForge,
             services.EssenceCrafter,
-            services.Wallet,
-            services.Actions,
-            _itemTooltip,
-            CreateWorkbenchTabs(1));
-        _essencePanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
-        _gemPanel = CreateGemPanel();
-        _gemPanel.Initialize(
-            character,
-            catalog,
-            services.Wallet,
-            services.Actions,
-            _itemTooltip,
-            CreateWorkbenchTabs(2));
-        _gemPanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
-        _forgePanel.VisibilityChanged += UpdateItemComparison;
-        _essencePanel.VisibilityChanged += UpdateItemComparison;
-        _gemPanel.VisibilityChanged += UpdateItemComparison;
+            _currencyApplier,
+            _itemTooltip));
+        _workbenchPanel.ItemCrafted += craftedItem => ItemForged?.Invoke(craftedItem);
+        _workbenchPanel.VisibilityChanged += () => _itemTooltip.IsComparisonEnabled = !_workbenchPanel.Visible;
+        MoveChild(_workbenchPanel, _merchantPanel.GetIndex());
     }
 
     public void InitializeRiftBossRules(Func<RiftBossDefinition, RiftFightMode, string?> findBossBlockReason)
@@ -452,40 +437,6 @@ public partial class Hud : CanvasLayer
         return panel;
     }
 
-    private GemPanel CreateGemPanel()
-    {
-        var gemPanel = new GemPanel
-        {
-            Visible = false,
-            Theme = _essencePanel.Theme,
-            OffsetLeft = _essencePanel.OffsetLeft,
-            OffsetTop = _essencePanel.OffsetTop,
-            CustomMinimumSize = _essencePanel.CustomMinimumSize
-        };
-        gemPanel.AddThemeStyleboxOverride("panel", _essencePanel.GetThemeStylebox("panel"));
-        AddChild(gemPanel);
-        MoveChild(gemPanel, _essencePanel.GetIndex() + 1);
-        return gemPanel;
-    }
-
-    private PanelTabs CreateWorkbenchTabs(int activeIndex)
-    {
-        var tabs = new PanelTabs();
-        tabs.Initialize(WorkbenchTabTitles, activeIndex);
-        tabs.TabSelected += tabIndex => OpenCounter(tabIndex switch
-        {
-            0 => _forgePanel,
-            1 => _essencePanel,
-            _ => _gemPanel
-        });
-        return tabs;
-    }
-
-    private void UpdateItemComparison()
-    {
-        _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible && !_gemPanel.Visible;
-    }
-
     private void InitializeCharacterWindows(Character character, GameCatalog catalog)
     {
         _characterWindow.Initialize(character, catalog, _skillTooltip, () => _isInTown);
@@ -541,7 +492,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _marketPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel, _journalPanel
+            _merchantPanel, _marketPanel, _workbenchPanel, _roomPanel, _riftPanel, _hunterPanel, _journalPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows.Append(_cosmeticPanel))
