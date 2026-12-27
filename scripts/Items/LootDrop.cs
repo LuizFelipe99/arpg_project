@@ -55,12 +55,14 @@ public partial class LootDrop : Pickup
 
     public override void _EnterTree()
     {
+        base._EnterTree();
         GameSettings.LootFilterChanged += ApplyLootFilter;
         ApplyLootFilter();
     }
 
     public override void _ExitTree()
     {
+        base._ExitTree();
         GameSettings.LootFilterChanged -= ApplyLootFilter;
     }
 

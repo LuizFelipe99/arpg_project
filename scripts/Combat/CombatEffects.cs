@@ -43,6 +43,8 @@ public partial class CombatEffects : Node2D
     private readonly RandomNumberGenerator _random = new();
     private readonly FlashLimiter _flashLimiter = new();
 
+    private int _impactCount;
+
     private int ActiveFlashCount => _explosions.Count + _slashes.Count;
 
     public void EmitBurst(Vector2 position, Color color, int particleCount, float speed)
@@ -79,13 +81,15 @@ public partial class CombatEffects : Node2D
 
     public void PlayImpact(Vector2 position, float radius, string style)
     {
-        if (GetChildren().OfType<ImpactSprite>().Count() >= MaximumImpacts)
+        if (_impactCount >= MaximumImpacts)
         {
             return;
         }
 
         var impact = new ImpactSprite();
         impact.Initialize(style, position, radius, GameSettings.ReducesFlashes ? ReducedImpactOpacity : ImpactOpacity);
+        impact.TreeExited += () => _impactCount--;
+        _impactCount++;
         AddChild(impact);
     }
 

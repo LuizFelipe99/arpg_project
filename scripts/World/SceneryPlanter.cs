@@ -44,7 +44,7 @@ public sealed class SceneryPlanter(ZoneLayout layout, SceneryDefinition scenery,
             return [];
         }
 
-        var walkableNeighborCount = NeighborOffsets.Count(offset => layout.IsWalkable(cell + offset));
+        var walkableNeighborCount = CountWalkableNeighbors(cell);
         if (walkableNeighborCount == NeighborOffsets.Length)
         {
             return scenery.Boulders;
@@ -58,6 +58,17 @@ public sealed class SceneryPlanter(ZoneLayout layout, SceneryDefinition scenery,
         return walkableNeighborCount > 0 || random.NextSingle() < FillerBushChance ? scenery.Bushes : [];
     }
 
+    private int CountWalkableNeighbors(Vector2I cell)
+    {
+        var walkableNeighborCount = 0;
+        foreach (var offset in NeighborOffsets)
+        {
+            walkableNeighborCount += layout.IsWalkable(cell + offset) ? 1 : 0;
+        }
+
+        return walkableNeighborCount;
+    }
+
     private static bool IsTreeSpot(Vector2I cell)
     {
         var rowShift = Mathf.PosMod(cell.Y, TreeSpacing);
@@ -66,9 +77,18 @@ public sealed class SceneryPlanter(ZoneLayout layout, SceneryDefinition scenery,
 
     private bool HidesFloor(Vector2I cell)
     {
-        var coveredArea = new Rect2I(
-            cell.X - CanopyRadiusInCells, cell.Y - TreeHeightInCells, CanopyRadiusInCells * 2 + 1, TreeHeightInCells);
-        return ZoneLayout.EnumerateCells(coveredArea).Any(layout.IsWalkable);
+        for (var row = cell.Y - TreeHeightInCells; row < cell.Y; row++)
+        {
+            for (var column = cell.X - CanopyRadiusInCells; column <= cell.X + CanopyRadiusInCells; column++)
+            {
+                if (layout.IsWalkable(new Vector2I(column, row)))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private PlantedProp Plant(Vector2I cell, IReadOnlyList<SceneryProp> options)

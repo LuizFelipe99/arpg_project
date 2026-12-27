@@ -13,6 +13,9 @@ public partial class EnemyPortrait : Control
     private static readonly Vector2 StageSize = new(96f, 96f);
     private static readonly Color SilhouetteColor = new(0.02f, 0.02f, 0.04f);
 
+    private EnemyDefinition _enemy = null!;
+    private bool _isDiscovered;
+
     public EnemyPortrait()
     {
         CustomMinimumSize = StageSize;
@@ -22,7 +25,24 @@ public partial class EnemyPortrait : Control
 
     public void Display(EnemyDefinition enemy, bool isDiscovered)
     {
-        var texture = GD.Load<Texture2D>(enemy.TexturePath);
+        _enemy = enemy;
+        _isDiscovered = isDiscovered;
+        ResourceLoader.LoadThreadedRequest(enemy.TexturePath);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (ResourceLoader.LoadThreadedGetStatus(_enemy.TexturePath) == ResourceLoader.ThreadLoadStatus.InProgress)
+        {
+            return;
+        }
+
+        SetProcess(false);
+        Paint(GD.Load<Texture2D>(_enemy.TexturePath), _enemy, _isDiscovered);
+    }
+
+    private void Paint(Texture2D texture, EnemyDefinition enemy, bool isDiscovered)
+    {
         var animation = enemy.Animation;
         var frameHeight = texture.GetHeight() / (float)(animation?.RowCount ?? 1);
         var frameWidth = texture.GetWidth() / (float)(animation?.ColumnCount ?? 1);

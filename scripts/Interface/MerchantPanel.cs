@@ -54,9 +54,10 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         _catalog = catalog;
         _tooltip = tooltip;
         BuildContent();
-        merchant.Changed += Refresh;
-        merchant.CustomerChanged += Refresh;
-        wallet.Changed += Refresh;
+        var frameRefresh = new FrameRefresh(this, Refresh);
+        merchant.Changed += frameRefresh.Request;
+        merchant.CustomerChanged += frameRefresh.Request;
+        wallet.Changed += frameRefresh.Request;
         VisibilityChanged += HandleVisibility;
     }
 

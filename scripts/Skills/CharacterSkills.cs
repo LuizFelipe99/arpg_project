@@ -14,6 +14,7 @@ public sealed class CharacterSkills
     private readonly Func<SkillHaste> _readSkillHaste;
     private readonly Func<Element, int> _readSkillLevelBonus;
     private readonly Func<SkillDefinition, IEnumerable<UniqueEffect>> _findUniqueEffects;
+    private readonly Dictionary<(SkillDefinition Skill, int AdditionalRanks), SkillProfile> _profiles = [];
 
     public CharacterSkills(
         GameCatalog catalog,
@@ -94,6 +95,21 @@ public sealed class CharacterSkills
 
     public SkillProfile CreateProfile(SkillDefinition skill, int additionalRanks = 0)
     {
+        if (_profiles.TryGetValue((skill, additionalRanks), out var knownProfile))
+        {
+            return knownProfile;
+        }
+
+        return _profiles[(skill, additionalRanks)] = CalculateProfile(skill, additionalRanks);
+    }
+
+    public void ForgetProfiles()
+    {
+        _profiles.Clear();
+    }
+
+    private SkillProfile CalculateProfile(SkillDefinition skill, int additionalRanks)
+    {
         var investedRank = Math.Clamp(Book.GetRank(skill.Id) + additionalRanks, 1, SkillBook.MaximumRank);
         var rank = investedRank + GetBonusRank(skill);
         var uniqueEffects = _findUniqueEffects(skill).ToList();
@@ -126,7 +142,7 @@ public sealed class CharacterSkills
             Loadout.AssignToFreeSlot(node.Id, IsLearned);
         }
 
-        Changed?.Invoke();
+        NotifyChange();
     }
 
     public void Invest(AugmentDefinition augment)
@@ -136,7 +152,7 @@ public sealed class CharacterSkills
             return;
         }
 
-        Changed?.Invoke();
+        NotifyChange();
     }
 
     public void Assign(int slotIndex, SkillDefinition skill)
@@ -147,14 +163,14 @@ public sealed class CharacterSkills
         }
 
         Loadout.Assign(slotIndex, skill.Id);
-        Changed?.Invoke();
+        NotifyChange();
     }
 
     public void Reset()
     {
         Book.Reset();
         Augments.Reset();
-        Changed?.Invoke();
+        NotifyChange();
     }
 
     public void Load(CharacterBuildSave build, int level)
@@ -162,12 +178,18 @@ public sealed class CharacterSkills
         Book.Load(build.SkillRanks, level);
         Augments.Load(build.AugmentRanks, level);
         Loadout.Load(build.SkillSlots);
-        Changed?.Invoke();
+        NotifyChange();
     }
 
     public void ResetAugments(SkillDefinition skill)
     {
         Augments.Reset(skill);
+        NotifyChange();
+    }
+
+    private void NotifyChange()
+    {
+        ForgetProfiles();
         Changed?.Invoke();
     }
 }

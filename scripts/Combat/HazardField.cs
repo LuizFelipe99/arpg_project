@@ -15,6 +15,7 @@ public partial class HazardField : Node2D
 
     private readonly List<Player> _players = [];
     private readonly List<IHazard> _hazards = [];
+    private readonly List<IHazard> _advancingHazards = [];
     private readonly List<HazardRock> _rocks = [];
 
     [Export] private CombatEffects _effects = null!;
@@ -49,15 +50,38 @@ public partial class HazardField : Node2D
         Added?.Invoke(hazard);
     }
 
-    public bool HitPlayers(float damage, float slow, Func<Player, bool> isHit)
+    public bool HitPlayersWithin(Vector2 position, float reach, float damage, float slow)
     {
-        var hitPlayers = _players.Where(player => player.IsAlive && isHit(player)).ToList();
-        foreach (var player in hitPlayers)
+        var hasHit = false;
+        foreach (var player in _players)
         {
+            if (!player.IsAlive || player.GlobalPosition.DistanceTo(position) > reach)
+            {
+                continue;
+            }
+
             player.TakeDamage(damage, slow);
+            hasHit = true;
         }
 
-        return hitPlayers.Count > 0;
+        return hasHit;
+    }
+
+    public bool HitPlayers(float damage, float slow, Func<Player, bool> isHit)
+    {
+        var hasHit = false;
+        foreach (var player in _players)
+        {
+            if (!player.IsAlive || !isHit(player))
+            {
+                continue;
+            }
+
+            player.TakeDamage(damage, slow);
+            hasHit = true;
+        }
+
+        return hasHit;
     }
 
     public void StrikeAndParalyzePlayers(float damage, float paralysisSeconds, Func<Player, bool> isHit)
@@ -112,7 +136,9 @@ public partial class HazardField : Node2D
             return;
         }
 
-        foreach (var hazard in _hazards.ToList())
+        _advancingHazards.Clear();
+        _advancingHazards.AddRange(_hazards);
+        foreach (var hazard in _advancingHazards)
         {
             if (hazard.Advance(this, (float)delta))
             {

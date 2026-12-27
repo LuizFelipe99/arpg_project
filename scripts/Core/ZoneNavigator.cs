@@ -52,6 +52,7 @@ public partial class ZoneNavigator : Node
         Vector2? arrivalPosition = null)
     {
         LeaveCurrentZone();
+        TextureCache.ForgetUnused();
         if (!definition.IsTown)
         {
             DiscardSuspendedZone();

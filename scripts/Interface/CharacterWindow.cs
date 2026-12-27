@@ -56,7 +56,7 @@ public partial class CharacterWindow : PanelContainer
         content.AddChild(_paragonPage);
         content.AddChild(CreateFooter());
         AddChild(content);
-        character.Changed += RefreshWhenVisible;
+        character.Changed += new FrameRefresh(this, RefreshWhenVisible).Request;
         VisibilityChanged += RefreshWhenVisible;
     }
 
@@ -170,11 +170,16 @@ public partial class CharacterWindow : PanelContainer
         _experienceLabel.Text = DescribeExperience() + DescribeRiftRecord();
         _skinButton.Text = $"Aparência: {_character.Skin.Name}";
         _cosmeticButton.Text = "Cosméticos";
+        if (_paragonPage.Visible)
+        {
+            _paragonPage.Refresh();
+            return;
+        }
+
         _attributeList.Refresh();
         _statSheet.Refresh();
         _skillTreeBoard.Refresh();
         _buildBar.Refresh();
-        _paragonPage.Refresh();
     }
 
     private string DescribeParagonLevel()

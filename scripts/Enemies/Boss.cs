@@ -88,7 +88,7 @@ public partial class Boss : Enemy
     public void Chase(IEnemyTarget target, float elapsedSeconds)
     {
         var pursuitDirection = GlobalPosition.DirectionTo(target.GlobalPosition);
-        Pursue(target, new EnemySteering(pursuitDirection, Vector2.Zero, true), elapsedSeconds);
+        Pursue(target, new EnemySteering(target.GlobalPosition, pursuitDirection, Vector2.Zero, true), elapsedSeconds);
     }
 
     public void Lift(float height)

@@ -24,9 +24,9 @@ public partial class EnemyHorde : Node2D
     private readonly List<Enemy> _enemiesOnScreen = [];
     private readonly List<IEnemyTarget> _targets = [];
     private readonly List<IDecoy> _decoys = [];
-    private readonly List<IEnemyTarget> _aliveTargets = [];
+    private readonly List<TargetSighting> _aliveTargets = [];
     private readonly List<Enemy> _awakeEnemies = [];
-    private readonly Dictionary<Vector2I, List<Enemy>> _enemiesByCell = [];
+    private readonly Dictionary<Vector2I, List<Vector2>> _positionsByCell = [];
     private readonly EnemyGrid _grid = new(GridCellSize);
 
     [Export] private PackedScene _enemyScene = null!;
@@ -274,13 +274,14 @@ public partial class EnemyHorde : Node2D
             return;
         }
 
-        RefreshFlowField(_aliveTargets);
+        RefreshFlowField();
         AdvanceStatuses((float)delta);
         GroupAwakeEnemies();
         foreach (var enemy in SnapshotAwakeEnemies())
         {
-            var target = FindTarget(enemy);
-            enemy.Advance(target, CalculateSteering(enemy, target), (float)delta);
+            var position = enemy.GlobalPosition;
+            var sighting = FindTarget(enemy, position);
+            enemy.Advance(sighting.Target, CalculateSteering(position, sighting.Position), (float)delta);
         }
     }
 
@@ -340,54 +341,54 @@ public partial class EnemyHorde : Node2D
         {
             if (target.CanBeTargeted)
             {
-                _aliveTargets.Add(target);
+                _aliveTargets.Add(new TargetSighting(target, target.GlobalPosition));
             }
         }
     }
 
-    private IEnemyTarget FindTarget(Enemy enemy)
+    private TargetSighting FindTarget(Enemy enemy, Vector2 position)
     {
         if (enemy.Provoker is { } provoker)
         {
             return FindNearestTarget(provoker.GlobalPosition);
         }
 
-        var target = FindNearestTarget(enemy.GlobalPosition);
-        return FindNoticedDecoy(enemy, target) ?? target;
+        var sighting = FindNearestTarget(position);
+        return FindNoticedDecoy(enemy, position, sighting.Position) ?? sighting;
     }
 
-    private IDecoy? FindNoticedDecoy(Enemy enemy, IEnemyTarget target)
+    private TargetSighting? FindNoticedDecoy(Enemy enemy, Vector2 position, Vector2 targetPosition)
     {
         if (_decoys.Count == 0 || enemy.IgnoresDecoys)
         {
             return null;
         }
 
-        var noticeDistance = Mathf.Min(
-            DecoyNoticeDistance, enemy.GlobalPosition.DistanceTo(target.GlobalPosition));
-        IDecoy? noticedDecoy = null;
+        var noticeDistance = Mathf.Min(DecoyNoticeDistance, position.DistanceTo(targetPosition));
+        TargetSighting? noticedDecoy = null;
         foreach (var decoy in _decoys)
         {
-            var distance = decoy.GlobalPosition.DistanceTo(enemy.GlobalPosition);
+            var decoyPosition = decoy.GlobalPosition;
+            var distance = decoyPosition.DistanceTo(position);
             if (!decoy.CanBeTargeted || distance >= noticeDistance)
             {
                 continue;
             }
 
-            noticedDecoy = decoy;
+            noticedDecoy = new TargetSighting(decoy, decoyPosition);
             noticeDistance = distance;
         }
 
         return noticedDecoy;
     }
 
-    private IEnemyTarget FindNearestTarget(Vector2 position)
+    private TargetSighting FindNearestTarget(Vector2 position)
     {
         var nearestTarget = _aliveTargets[0];
-        var nearestDistance = nearestTarget.GlobalPosition.DistanceSquaredTo(position);
+        var nearestDistance = nearestTarget.Position.DistanceSquaredTo(position);
         for (var targetIndex = 1; targetIndex < _aliveTargets.Count; targetIndex++)
         {
-            var distance = _aliveTargets[targetIndex].GlobalPosition.DistanceSquaredTo(position);
+            var distance = _aliveTargets[targetIndex].Position.DistanceSquaredTo(position);
             if (distance < nearestDistance)
             {
                 nearestTarget = _aliveTargets[targetIndex];
@@ -412,6 +413,7 @@ public partial class EnemyHorde : Node2D
 
         _enemies.Clear();
         _grid.MarkDirty();
+        _positionsByCell.Clear();
         foreach (var fallenBody in GetChildren().OfType<FallenBody>())
         {
             fallenBody.QueueFree();
@@ -475,14 +477,14 @@ public partial class EnemyHorde : Node2D
             Color.FromHtml(enemy.Definition.ProjectileColor)));
     }
 
-    private void RefreshFlowField(List<IEnemyTarget> aliveTargets)
+    private void RefreshFlowField()
     {
-        if (HaveSameCells(aliveTargets, _lastTargetCells))
+        if (HaveSameCells(_aliveTargets, _lastTargetCells))
         {
             return;
         }
 
-        _lastTargetCells = aliveTargets.Select(target => ZoneLayout.ToCell(target.GlobalPosition)).ToList();
+        _lastTargetCells = _aliveTargets.Select(target => ZoneLayout.ToCell(target.Position)).ToList();
         _flowField.Rebuild(_lastTargetCells, PursuitDistance);
         foreach (var enemy in _enemies)
         {
@@ -490,7 +492,7 @@ public partial class EnemyHorde : Node2D
         }
     }
 
-    private static bool HaveSameCells(List<IEnemyTarget> targets, List<Vector2I> cells)
+    private static bool HaveSameCells(List<TargetSighting> targets, List<Vector2I> cells)
     {
         if (targets.Count != cells.Count)
         {
@@ -499,7 +501,7 @@ public partial class EnemyHorde : Node2D
 
         for (var targetIndex = 0; targetIndex < targets.Count; targetIndex++)
         {
-            if (ZoneLayout.ToCell(targets[targetIndex].GlobalPosition) != cells[targetIndex])
+            if (ZoneLayout.ToCell(targets[targetIndex].Position) != cells[targetIndex])
             {
                 return false;
             }
@@ -514,24 +516,27 @@ public partial class EnemyHorde : Node2D
         return distance <= AwakeningDistance || (enemy.IsAwake && distance != FlowField.Unreachable);
     }
 
-    private EnemySteering CalculateSteering(Enemy enemy, IEnemyTarget target)
+    private EnemySteering CalculateSteering(Vector2 position, Vector2 targetPosition)
     {
-        var enemyPosition = enemy.GlobalPosition;
-        var separation = CalculateSeparation(enemy);
-        if (_layout.HasClearPath(enemyPosition, target.GlobalPosition, BodyClearance))
+        var cell = ZoneLayout.ToCell(position);
+        var separation = CalculateSeparation(position);
+        var isAwayFromWalls = _layout.IsOpenAround(cell);
+        if (_layout.HasClearPath(position, targetPosition, BodyClearance))
         {
-            return new EnemySteering(enemyPosition.DirectionTo(target.GlobalPosition), separation, true);
+            return new EnemySteering(
+                targetPosition, position.DirectionTo(targetPosition), separation, true, isAwayFromWalls);
         }
 
-        var nextCell = _flowField.GetNextCell(ZoneLayout.ToCell(enemyPosition));
-        return new EnemySteering(enemyPosition.DirectionTo(ZoneLayout.ToPosition(nextCell)), separation, false);
+        var nextPosition = ZoneLayout.ToPosition(_flowField.GetNextCell(cell));
+        return new EnemySteering(
+            targetPosition, position.DirectionTo(nextPosition), separation, false, isAwayFromWalls);
     }
 
     private void GroupAwakeEnemies()
     {
-        foreach (var cellEnemies in _enemiesByCell.Values)
+        foreach (var cellPositions in _positionsByCell.Values)
         {
-            cellEnemies.Clear();
+            cellPositions.Clear();
         }
 
         foreach (var enemy in _enemies)
@@ -541,45 +546,46 @@ public partial class EnemyHorde : Node2D
                 continue;
             }
 
-            var cell = GetSeparationCell(enemy.GlobalPosition);
-            if (!_enemiesByCell.TryGetValue(cell, out var cellEnemies))
+            var position = enemy.GlobalPosition;
+            var cell = GetSeparationCell(position);
+            if (!_positionsByCell.TryGetValue(cell, out var cellPositions))
             {
-                cellEnemies = [];
-                _enemiesByCell[cell] = cellEnemies;
+                cellPositions = [];
+                _positionsByCell[cell] = cellPositions;
             }
 
-            cellEnemies.Add(enemy);
+            cellPositions.Add(position);
         }
     }
 
-    private Vector2 CalculateSeparation(Enemy enemy)
+    private Vector2 CalculateSeparation(Vector2 position)
     {
         var separation = Vector2.Zero;
-        var centerCell = GetSeparationCell(enemy.GlobalPosition);
+        var centerCell = GetSeparationCell(position);
         for (var columnOffset = -1; columnOffset <= 1; columnOffset++)
         {
             for (var rowOffset = -1; rowOffset <= 1; rowOffset++)
             {
-                separation += CalculateCellRepulsion(enemy, centerCell + new Vector2I(columnOffset, rowOffset));
+                separation += CalculateCellRepulsion(position, centerCell + new Vector2I(columnOffset, rowOffset));
             }
         }
 
         return separation.LimitLength(1f) * SeparationStrength;
     }
 
-    private Vector2 CalculateCellRepulsion(Enemy enemy, Vector2I cell)
+    private Vector2 CalculateCellRepulsion(Vector2 position, Vector2I cell)
     {
-        if (!_enemiesByCell.TryGetValue(cell, out var neighbors))
+        if (!_positionsByCell.TryGetValue(cell, out var neighborPositions))
         {
             return Vector2.Zero;
         }
 
         var repulsion = Vector2.Zero;
-        foreach (var neighbor in neighbors)
+        foreach (var neighborPosition in neighborPositions)
         {
-            var offset = enemy.GlobalPosition - neighbor.GlobalPosition;
+            var offset = position - neighborPosition;
             var distance = offset.Length();
-            if (neighbor == enemy || distance is <= 0.01f or >= SeparationDistance)
+            if (distance is <= 0.01f or >= SeparationDistance)
             {
                 continue;
             }
@@ -589,4 +595,6 @@ public partial class EnemyHorde : Node2D
 
         return repulsion;
     }
+
+    private readonly record struct TargetSighting(IEnemyTarget Target, Vector2 Position);
 }

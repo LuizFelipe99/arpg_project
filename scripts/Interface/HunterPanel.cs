@@ -41,8 +41,9 @@ public partial class HunterPanel : PanelContainer
         _catalog = catalog;
         CustomMinimumSize = new Vector2(440f, 0f);
         BuildContent();
-        tracker.Changed += RefreshWhenVisible;
-        wallet.Changed += RefreshWhenVisible;
+        var frameRefresh = new FrameRefresh(this, RefreshWhenVisible);
+        tracker.Changed += frameRefresh.Request;
+        wallet.Changed += frameRefresh.Request;
         VisibilityChanged += RefreshWhenVisible;
     }
 

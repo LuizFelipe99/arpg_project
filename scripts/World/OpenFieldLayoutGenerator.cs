@@ -225,9 +225,9 @@ public sealed class OpenFieldLayoutGenerator(ZoneDefinition definition, Random r
     {
         var farthestPair = (_clearings[0], _clearings[^1]);
         var farthestDistance = -1;
+        var flowField = new FlowField(_layout);
         foreach (var origin in _clearings)
         {
-            var flowField = new FlowField(_layout);
             flowField.Rebuild([origin], _layout.Width * _layout.Height);
             var destination = _clearings.MaxBy(flowField.GetDistance);
             var distance = flowField.GetDistance(destination);

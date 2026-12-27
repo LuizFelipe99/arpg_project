@@ -24,7 +24,7 @@ public partial class ContractTrackerView : VBoxContainer
         AddThemeConstantOverride("separation", 1);
         _titleLabel.Modulate = TitleColor;
         AddChild(_titleLabel);
-        tracker.Changed += Refresh;
+        tracker.Changed += new FrameRefresh(this, Refresh).Request;
         Refresh();
     }
 

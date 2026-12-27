@@ -743,10 +743,17 @@ Desenho e memória:
 - **Sombras e barras dos monstros em lote:** a sombra e o anel de elite de todos os monstros na tela são desenhados juntos por `EnemyGroundMarks`, logo abaixo dos atores, e as barras de vida por `EnemyHealthBars`, logo acima deles e abaixo das magias e dos números de dano. Antes, cada monstro desenhava os dele no meio dos outros, e o Godot não conseguia juntar nada (2 a 3 chamadas de desenho por monstro). As formas (disco, anel e losango) são texturas geradas uma vez em `ShapeTextures`.
 - **Barra de ações em camadas:** `ActionBarPainter` desenha todos os botões em fases (fundos e ícones, ícones das magias, recarga, bordas e textos) e só redesenha quando algum botão muda. Os ícones são carregados uma vez.
 - **Minimapa:** os monstros, o herói e os marcos são desenhados com as texturas de `ShapeTextures`, que se juntam num lote só, em vez de um círculo ou polígono por ponto.
-- **Cenário fora da tela:** `SceneryCuller` esconde árvores, pedras e o resto do cenário em blocos de 512 px longe da câmera (com 320 px de folga), para o Godot não recolher e ordenar por Y milhares de sprites a cada quadro. Só troca quando a câmera muda de bloco.
+- **Cenário fora da tela:** `SceneryCuller` guarda o plano das árvores, pedras e do resto do cenário em blocos de 512 px e só cria os sprites de um bloco quando a câmera chega perto (320 px de folga). Depois de criados, os blocos longe ficam escondidos. Um mapa tem uns 11 mil enfeites, e criar todos na entrada travava a troca de mapa.
 - **Menos lixo na memória:** as somas das passivas (`SkillBook`), o laço de física da horda, o dano periódico dos monstros, as transformações das magias e os cones do `CombatEffects` não usam mais LINQ nem criam listas e delegates a cada quadro. Isso evita as coletas grandes do .NET, que travavam o jogo por uns 150 ms.
+- **Artes já carregadas:** `TextureCache` guarda as texturas de monstros e cenário do mapa atual e do anterior, para não ler do disco de novo a cada entrada.
+- **Magias calculadas uma vez:** `CharacterSkills.CreateProfile` guarda o resultado até algo do personagem mudar. Atributos (`Character.Stats`) só são refeitos quando mudam nível, equipamento, pontos, magias ou efeitos de poção (`NotifyPowerChange`); XP, ouro, itens na mochila e cargas de poção usam `NotifyChange`, que só avisa.
+- **Janelas no máximo uma vez por quadro:** `FrameRefresh` junta vários avisos de mudança do mesmo quadro numa atualização só. Use-o ao ligar uma janela a `Character.Changed`, `Quests.Changed` ou à carteira.
+- **Monstros sem física em campo aberto:** longe de paredes, o monstro anda somando a velocidade; perto delas, usa `MoveAndSlide`. O resultado é o mesmo.
+- **Caminhos em vetores:** `FlowField` usa vetores do tamanho do mapa em vez de dicionários. O traçado de cada semente continua idêntico, o que o co-op exige.
 
 Num teste com 220 monstros e o herói lançando Bola de Fogo, Chuva de Meteoros e Sopro do Dragão sem parar, as chamadas de desenho por quadro caíram de cerca de 1.180 para cerca de 580, e a memória alocada pelo jogo, de 27,6 MB/s para 3,3 MB/s, sem nenhuma coleta grande em 10 segundos.
+
+Na revisão seguinte, com 220 monstros acordados e cada classe lançando as magias sem parar, a memória alocada caiu de cerca de 150 KB para 46 KB por quadro, o pior quadro caiu de 58–83 ms para 17–49 ms, e a troca de mapa caiu pela metade.
 
 ## Créditos
 

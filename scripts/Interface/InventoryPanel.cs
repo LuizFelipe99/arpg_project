@@ -111,8 +111,9 @@ public partial class InventoryPanel : PanelContainer
         AddPotionSlotBar(character, catalog);
         _sortButton.Pressed += character.SortInventory;
         _closeButton.Pressed += () => Visible = false;
-        character.Changed += RefreshWhenVisible;
-        wallet.Changed += RefreshWhenVisible;
+        var frameRefresh = new FrameRefresh(this, RefreshWhenVisible);
+        character.Changed += frameRefresh.Request;
+        wallet.Changed += frameRefresh.Request;
         searchQuery.Changed += RefreshWhenVisible;
         VisibilityChanged += HandleVisibilityChanged;
         _heldCurrency.Changed += RefreshWhenVisible;

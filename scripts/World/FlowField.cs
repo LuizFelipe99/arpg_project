@@ -2,7 +2,7 @@ using Godot;
 
 namespace ArpgBase.World;
 
-public sealed class FlowField(ZoneLayout layout)
+public sealed class FlowField
 {
     public const int Unreachable = int.MaxValue;
 
@@ -11,24 +11,34 @@ public sealed class FlowField(ZoneLayout layout)
 
     private static readonly Vector2I[] DiagonalDirections = [new(1, 1), new(1, -1), new(-1, 1), new(-1, -1)];
 
-    private readonly Dictionary<Vector2I, int> _distances = [];
-    private readonly Queue<Vector2I> _pendingCells = [];
+    private readonly ZoneLayout _layout;
+    private readonly int[] _distances;
+    private readonly Vector2I[] _visitedCells;
+    private int _visitedCount;
+
+    public FlowField(ZoneLayout layout)
+    {
+        _layout = layout;
+        _distances = new int[layout.Width * layout.Height];
+        _visitedCells = new Vector2I[_distances.Length];
+        Array.Fill(_distances, Unreachable);
+    }
 
     public void Rebuild(IEnumerable<Vector2I> destinations, int maximumDistance)
     {
-        _distances.Clear();
-        _pendingCells.Clear();
+        ForgetVisitedCells();
         foreach (var destination in destinations)
         {
             Visit(destination, 0);
         }
 
-        while (_pendingCells.TryDequeue(out var cell))
+        for (var visitedIndex = 0; visitedIndex < _visitedCount; visitedIndex++)
         {
-            var nextDistance = _distances[cell] + 1;
+            var cell = _visitedCells[visitedIndex];
+            var nextDistance = _distances[ToIndex(cell)] + 1;
             if (nextDistance > maximumDistance)
             {
-                continue;
+                return;
             }
 
             foreach (var direction in StraightDirections)
@@ -38,7 +48,7 @@ public sealed class FlowField(ZoneLayout layout)
         }
     }
 
-    public int GetDistance(Vector2I cell) => _distances.GetValueOrDefault(cell, Unreachable);
+    public int GetDistance(Vector2I cell) => _layout.IsInside(cell) ? _distances[ToIndex(cell)] : Unreachable;
 
     public Vector2I GetNextCell(Vector2I cell)
     {
@@ -46,8 +56,8 @@ public sealed class FlowField(ZoneLayout layout)
         var bestDistance = GetDistance(cell);
         foreach (var direction in DiagonalDirections)
         {
-            var isCornerBlocked = !layout.IsWalkable(cell + new Vector2I(direction.X, 0))
-                || !layout.IsWalkable(cell + new Vector2I(0, direction.Y));
+            var isCornerBlocked = !_layout.IsWalkable(cell + new Vector2I(direction.X, 0))
+                || !_layout.IsWalkable(cell + new Vector2I(0, direction.Y));
             if (isCornerBlocked || GetDistance(cell + direction) >= bestDistance)
             {
                 continue;
@@ -71,13 +81,26 @@ public sealed class FlowField(ZoneLayout layout)
         return bestCell;
     }
 
+    private void ForgetVisitedCells()
+    {
+        for (var visitedIndex = 0; visitedIndex < _visitedCount; visitedIndex++)
+        {
+            _distances[ToIndex(_visitedCells[visitedIndex])] = Unreachable;
+        }
+
+        _visitedCount = 0;
+    }
+
     private void Visit(Vector2I cell, int distance)
     {
-        if (!layout.IsWalkable(cell) || !_distances.TryAdd(cell, distance))
+        if (!_layout.IsWalkable(cell) || _distances[ToIndex(cell)] != Unreachable)
         {
             return;
         }
 
-        _pendingCells.Enqueue(cell);
+        _distances[ToIndex(cell)] = distance;
+        _visitedCells[_visitedCount++] = cell;
     }
+
+    private int ToIndex(Vector2I cell) => cell.Y * _layout.Width + cell.X;
 }
