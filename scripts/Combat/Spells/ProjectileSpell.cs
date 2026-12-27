@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Enemies;
 using ArpgBase.Skills;
 using Godot;
@@ -12,6 +13,7 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
     private const float SpreadStepRadians = 0.16f;
     private const float PierceImpactRadius = 14f;
     private const float MaximumSpreadRadians = 0.9f;
+    private const float BlastSeconds = 0.6f;
 
     public void Cast(SkillCast cast)
     {
@@ -63,11 +65,17 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
             SpellToolkit.GetPalette(cast),
             IsPiercing(cast.Profile),
             skill.HasTag(SkillTag.Arrow) ? ProjectileLook.Arrow : ProjectileLook.Orb,
-            skill.Element != Element.Physical);
+            skill.Element != Element.Physical)
+        {
+            Visual = skill.Visual,
+            Element = skill.Element
+        };
     }
 
     private void Explode(Vector2 position, Enemy? directEnemy, SkillCast cast)
     {
+        toolkit.Effects.ShowWave(new SpellEffectSpec(
+            SpellPainters.ForBlast(cast.Profile.Skill.Element), position, cast.Profile.Radius, SpellToolkit.GetPalette(cast), BlastSeconds));
         var struckEnemies = toolkit.Explode(position, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
         impactEffects.AffectStruck(struckEnemies, cast);
         impactEffects.Erupt(position, cast);

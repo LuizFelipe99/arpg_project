@@ -12,4 +12,5 @@ public readonly record struct HitPower(Element Element, float Multiplier)
     public bool IsDeathEffect { get; init; }
     public float ArmorDamageRatio { get; init; }
     public float ResourceGain { get; init; }
+    public float TauntSeconds { get; init; }
 }

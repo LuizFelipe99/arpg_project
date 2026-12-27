@@ -9,6 +9,9 @@ public readonly record struct ElementPalette(Color Edge, Color Main, Color Core)
     private const float TintStrength = 0.6f;
     private const float TintBrightness = 1.5f;
 
+    public static readonly ElementPalette Ember = new(
+        new Color(0.78f, 0.22f, 0.05f), new Color(1f, 0.52f, 0.14f), new Color(1f, 0.88f, 0.5f));
+
     public Color BodyTint => new(Colors.White.Lerp(Main * TintBrightness, TintStrength), 1f);
 
     public static ElementPalette FromColor(Color color)

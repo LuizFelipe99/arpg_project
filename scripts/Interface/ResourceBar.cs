@@ -1,7 +1,8 @@
-using ArpgBase.Players;
 using Godot;
 
 namespace ArpgBase.Interface;
+
+public readonly record struct GaugeReading(string Name, float Current, float Maximum, Color Color);
 
 public partial class ResourceBar : Control
 {
@@ -13,11 +14,11 @@ public partial class ResourceBar : Control
     private static readonly Color Border = new(0.02f, 0.01f, 0.01f);
 
     private readonly Label _label = new();
-    private PlayerVitals _vitals = null!;
+    private Func<GaugeReading?>? _readGauge;
 
-    public void Initialize(PlayerVitals vitals, float width)
+    public void Initialize(Func<GaugeReading?> readGauge, float width)
     {
-        _vitals = vitals;
+        _readGauge = readGauge;
         CustomMinimumSize = new Vector2(width, BarHeight);
         Size = CustomMinimumSize;
         MouseFilter = MouseFilterEnum.Ignore;
@@ -33,20 +34,20 @@ public partial class ResourceBar : Control
 
     public override void _Process(double delta)
     {
-        var resource = _vitals?.Resource;
-        Visible = resource is not null;
-        if (resource is null)
+        var reading = _readGauge?.Invoke();
+        Visible = reading is not null;
+        if (reading is not { } gauge)
         {
             return;
         }
 
-        _label.Text = $"{resource.Definition.Name} {Mathf.FloorToInt(resource.Current)} / {resource.Definition.Maximum:0}";
+        _label.Text = $"{gauge.Name} {Mathf.FloorToInt(gauge.Current)} / {gauge.Maximum:0}";
         QueueRedraw();
     }
 
     public override void _Draw()
     {
-        if (_vitals?.Resource is not { } resource)
+        if (_readGauge?.Invoke() is not { } gauge)
         {
             return;
         }
@@ -54,6 +55,6 @@ public partial class ResourceBar : Control
         DrawRect(new Rect2(Vector2.Zero, Size), Border);
         var inner = new Rect2(Vector2.One * BorderWidth, Size - Vector2.One * BorderWidth * 2f);
         DrawRect(inner, Background);
-        DrawRect(new Rect2(inner.Position, new Vector2(inner.Size.X * resource.Fraction, inner.Size.Y)), new Color(resource.Definition.ColorHex));
+        DrawRect(new Rect2(inner.Position, new Vector2(inner.Size.X * gauge.Current / gauge.Maximum, inner.Size.Y)), gauge.Color);
     }
 }

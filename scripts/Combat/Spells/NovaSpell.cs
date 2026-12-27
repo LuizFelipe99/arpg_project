@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Skills;
 using Godot;
 
@@ -7,6 +8,8 @@ public sealed class NovaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
 {
     private const float EchoInterval = 0.55f;
     private const float LandingWardSeconds = 3f;
+    private const float LandingWaveSeconds = 0.55f;
+    private const float WaveSeconds = 0.85f;
 
     public void Cast(SkillCast cast)
     {
@@ -14,6 +17,7 @@ public sealed class NovaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
         var center = profile.Has(SkillTransformation.Targeted)
             ? SpellToolkit.ClampAim(cast)
             : cast.Caster.GlobalPosition;
+        ShowWave(center, cast);
         Release(center, cast, SpellToolkit.CreatePower(cast));
         impactEffects.Erupt(center, cast);
         GrantWard(cast);
@@ -32,6 +36,18 @@ public sealed class NovaSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
     private static Vector2 FindEchoCenter(Vector2 center, SkillCast cast)
     {
         return cast.Profile.Has(SkillTransformation.Targeted) ? center : cast.Caster.GlobalPosition;
+    }
+
+    private void ShowWave(Vector2 center, SkillCast cast)
+    {
+        var skill = cast.Profile.Skill;
+        toolkit.Effects.ShowWave(new SpellEffectSpec(
+            SpellPainters.ForWave(skill),
+            center,
+            cast.Profile.Radius,
+            SpellToolkit.GetPalette(cast),
+            skill.Kind == SkillKind.Leap ? LandingWaveSeconds : WaveSeconds,
+            cast.Direction.Angle()));
     }
 
     private void Release(Vector2 center, SkillCast cast, HitPower power)

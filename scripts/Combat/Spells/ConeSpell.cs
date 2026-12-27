@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Skills;
 using Godot;
 
@@ -8,6 +9,8 @@ public sealed class ConeSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
     private const float HalfAngleRadians = 0.55f;
     private const float FocusedHalfAngleRadians = 0.13f;
     private const float EruptionDistanceRatio = 0.6f;
+    private const float BreathSeconds = 0.8f;
+    private const float StrikeSeconds = 0.42f;
 
     public void Cast(SkillCast cast)
     {
@@ -45,20 +48,26 @@ public sealed class ConeSpell(SpellToolkit toolkit, ImpactEffects impactEffects)
 
     private void ShowBreath(ConeShape shape, SkillCast cast)
     {
+        var skill = cast.Profile.Skill;
         var palette = SpellToolkit.GetPalette(cast);
-        if (cast.Profile.Skill.Element == Element.Physical)
+        if (SpellPainters.ForCone(skill) is not { } painter)
         {
             toolkit.Effects.ShowSlash(shape, palette);
             return;
         }
 
-        if (!cast.Profile.Has(SkillTransformation.FullCircle))
+        if (cast.Profile.Has(SkillTransformation.FullCircle))
         {
-            toolkit.Effects.ShowCone(shape, palette);
-            return;
+            painter = SpellPainters.ForWave(skill);
+        }
+        else if (cast.Profile.Has(SkillTransformation.Focused))
+        {
+            painter = SpellPainters.Thrust;
         }
 
-        toolkit.Effects.ShowExplosion(shape.Origin, shape.Range, palette);
-        toolkit.Effects.EmitBurst(shape.Origin, palette.Main, 40, shape.Range * 4f);
+        toolkit.Effects.ShowSpell(new SpellEffectSpec(
+            painter, shape.Origin, shape.Range, palette, IsBreath(skill) ? BreathSeconds : StrikeSeconds, shape.Direction.Angle()));
     }
+
+    private static bool IsBreath(SkillDefinition skill) => skill.Element is not (Element.Physical or Element.Death);
 }

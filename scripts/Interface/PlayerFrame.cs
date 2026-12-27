@@ -23,6 +23,7 @@ public partial class PlayerFrame : Control
     private Label _levelLabel = null!;
     private Label _paragonLabel = null!;
     private SkinDefinition? _shownSkin;
+    private TitleDefinition? _shownTitle;
 
     public void Initialize(Player player, PlayerFrameLayout layout)
     {
@@ -41,9 +42,33 @@ public partial class PlayerFrame : Control
         _belowFrame.MouseFilter = MouseFilterEnum.Ignore;
         _belowFrame.AddThemeConstantOverride("separation", (int)BelowFrameGap);
         AddChild(_belowFrame);
-        var resourceBar = new ResourceBar();
-        resourceBar.Initialize(player.Vitals, barsArea.Size.X);
-        AttachBelow(resourceBar);
+        AttachGauge(ReadResource, barsArea.Size.X);
+        AttachGauge(ReadStyle, barsArea.Size.X);
+    }
+
+    private void AttachGauge(Func<GaugeReading?> readGauge, float width)
+    {
+        var gaugeBar = new ResourceBar();
+        gaugeBar.Initialize(readGauge, width);
+        AttachBelow(gaugeBar);
+    }
+
+    private GaugeReading? ReadResource()
+    {
+        return _player.Vitals.Resource is { } resource
+            ? new GaugeReading(
+                resource.Definition.Name,
+                resource.Current,
+                resource.Definition.Maximum,
+                new Color(resource.Definition.ColorHex))
+            : null;
+    }
+
+    private GaugeReading? ReadStyle()
+    {
+        var style = _player.Style;
+        return new GaugeReading(
+            style.Definition.Name, style.Charge, style.Definition.MaximumCharge, new Color(style.Definition.ColorHex));
     }
 
     public void AttachBelow(Control control)
@@ -61,7 +86,7 @@ public partial class PlayerFrame : Control
         var character = _player.Character;
         var stats = character.Stats;
         ShowPortrait(character.Skin);
-        _nameLabel.Text = character.Class.Name;
+        ShowName(character);
         _healthLabel.Text = DescribeResource(_player.Vitals.Health, stats.MaximumHealth);
         _manaLabel.Text = DescribeResource(_player.Vitals.Mana, stats.MaximumMana);
         _levelLabel.Text = character.Level.ToString();
@@ -73,6 +98,19 @@ public partial class PlayerFrame : Control
             _player.Vitals.Mana / stats.MaximumMana,
             character.ExperienceRatio,
             showsParagon);
+    }
+
+    private void ShowName(Character character)
+    {
+        var title = character.Titles.Worn;
+        if (title == _shownTitle)
+        {
+            return;
+        }
+
+        _shownTitle = title;
+        _nameLabel.Text = title.IsEmpty ? character.Class.Name : title.Name;
+        _nameLabel.AddThemeColorOverride("font_color", title.IsEmpty ? NameColor : Color.FromHtml(title.Color));
     }
 
     private void ShowPortrait(SkinDefinition skin)

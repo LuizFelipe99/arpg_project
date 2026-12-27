@@ -1,3 +1,4 @@
+using ArpgBase.Combat.Visuals;
 using ArpgBase.Skills;
 using Godot;
 
@@ -9,23 +10,22 @@ public readonly record struct SpellRainSpec(
     float StrikeRadius,
     ElementPalette Palette,
     SkillVisual Visual = SkillVisual.Default,
-    bool IsInfused = false);
+    Element Element = Element.Arcane);
 
 public partial class SpellRain : Node2D
 {
     private const float FallSeconds = 0.4f;
-    private const float StoneRadiusRatio = 0.16f;
-    private const float AxeSpinTurns = 2.5f;
-    private const float AxeScale = 1.5f;
-    private const float ArrowScale = 1.4f;
-    private const float WispScale = 1.4f;
-    private const float DropScale = 1.5f;
+    private const float MeteorRadiusRatio = 0.15f;
+    private const float MissileRadius = 8f;
+    private const float ShadowOpacity = 0.4f;
+    private const float TargetRingOpacity = 0.35f;
 
     private static readonly Vector2 FallOffset = new(150f, -360f);
 
     private readonly List<FallingStrike> _fallingStrikes = [];
 
     private SpellRainSpec _spec;
+    private IEffectPainter _missile = null!;
     private Func<Vector2> _chooseTarget = null!;
     private Action<Vector2> _land = null!;
     private int _launchedCount;
@@ -34,6 +34,7 @@ public partial class SpellRain : Node2D
     public void Initialize(SpellRainSpec spec, Func<Vector2> chooseTarget, Action<Vector2> land)
     {
         _spec = spec;
+        _missile = SpellPainters.ForMissile(spec.Visual, spec.Element);
         _chooseTarget = chooseTarget;
         _land = land;
     }
@@ -56,53 +57,23 @@ public partial class SpellRain : Node2D
     {
         foreach (var strike in _fallingStrikes)
         {
-            var progress = Mathf.Min(1f, (_elapsedSeconds - strike.LaunchedAt) / FallSeconds);
-            var stonePosition = strike.Target + FallOffset * (1f - progress);
-            var stoneRadius = _spec.StrikeRadius * StoneRadiusRatio;
-            var trailDirection = FallOffset.Normalized();
-            var trailSide = trailDirection.Orthogonal() * stoneRadius;
-            DrawArc(strike.Target, _spec.StrikeRadius, 0f, Mathf.Tau, 32, new Color(_spec.Palette.Main, 0.35f * progress), 2f);
-            if (DrawShapedStrike(stonePosition, trailDirection, progress))
-            {
-                continue;
-            }
-
-            DrawPolygon(
-                [stonePosition + trailSide, stonePosition - trailSide, stonePosition + trailDirection * stoneRadius * 7f],
-                [new Color(_spec.Palette.Main, 0.75f), new Color(_spec.Palette.Main, 0.75f), new Color(_spec.Palette.Edge, 0f)]);
-            DrawCircle(stonePosition, stoneRadius * 1.2f, _spec.Palette.Edge);
-            DrawCircle(stonePosition, stoneRadius * 0.85f, _spec.Palette.Main);
-            DrawCircle(stonePosition, stoneRadius * 0.4f, _spec.Palette.Core);
+            DrawStrike(strike.Target, _elapsedSeconds - strike.LaunchedAt);
         }
     }
 
-    private bool DrawShapedStrike(Vector2 position, Vector2 trailDirection, float progress)
+    private void DrawStrike(Vector2 target, float fallingSeconds)
     {
-        var fallAngle = (-trailDirection).Angle();
-        switch (_spec.Visual)
-        {
-            case SkillVisual.Axe:
-                DrawSetTransform(position, progress * AxeSpinTurns * Mathf.Tau, Vector2.One);
-                WeaponPainter.PaintAxe(this, AxeScale);
-                break;
-            case SkillVisual.Arrow:
-                DrawSetTransform(position, fallAngle, Vector2.One);
-                ArrowPainter.Paint(this, ArrowScale, _spec.Palette, _spec.IsInfused);
-                break;
-            case SkillVisual.Soul:
-                DrawSetTransform(position, fallAngle - Mathf.Pi / 2f, Vector2.One);
-                WeaponPainter.PaintWisp(this, WispScale, _spec.Palette);
-                break;
-            case SkillVisual.Venom:
-                DrawSetTransform(position, fallAngle - Mathf.Pi / 2f, Vector2.One);
-                WeaponPainter.PaintDrop(this, DropScale, _spec.Palette);
-                break;
-            default:
-                return false;
-        }
-
+        var progress = Mathf.Min(1f, fallingSeconds / FallSeconds);
+        var isMeteor = _spec is { Visual: SkillVisual.Default, Element: Element.Fire };
+        var radius = isMeteor ? _spec.StrikeRadius * MeteorRadiusRatio : MissileRadius;
+        SoftMeshes.DrawGlow(
+            this, target, radius * Mathf.Lerp(1.2f, 3f, progress), new Color(0f, 0f, 0f, ShadowOpacity * progress));
+        SoftMeshes.DrawRing(
+            this, target, _spec.StrikeRadius, new Color(_spec.Palette.Main, TargetRingOpacity * progress));
+        var frame = new Transform2D((-FallOffset).Angle(), target + FallOffset * (1f - progress * progress));
+        DrawSetTransformMatrix(frame);
+        _missile.Paint(this, new EffectMoment(radius, _spec.Palette, fallingSeconds) { Frame = frame });
         DrawSetTransform(Vector2.Zero);
-        return true;
     }
 
     private void LaunchDueStrikes()

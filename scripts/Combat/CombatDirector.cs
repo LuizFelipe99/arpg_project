@@ -4,6 +4,7 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Players;
+using ArpgBase.Players.Styles;
 using Godot;
 
 namespace ArpgBase.Combat;
@@ -39,6 +40,7 @@ public partial class CombatDirector : Node2D
     private SpellVisuals _spellVisuals = null!;
     private CombatEffects _spellEffects = null!;
     private readonly DamageNumberThrottle _damageNumbers = new();
+    private readonly List<Player> _players = [];
 
     public void Initialize(GameCatalog catalog, Random random, SoundBoard soundBoard)
     {
@@ -58,8 +60,19 @@ public partial class CombatDirector : Node2D
         GameSettings.SpellBrightnessChanged -= RefreshSpellVisuals;
     }
 
+    public override void _PhysicsProcess(double delta)
+    {
+        foreach (var player in _players)
+        {
+            player.Style.Observe(new StyleSurroundings(
+                _horde.FindWithin(player.GlobalPosition, player.Style.Definition.Range).Count,
+                _horde.CountDecoys(player)));
+        }
+    }
+
     public void RegisterPlayer(Player player)
     {
+        _players.Add(player);
         player.ShotRequested += Attack;
         player.SkillCast += CastSpell;
         player.Damaged += ShowPlayerDamage;
@@ -120,7 +133,11 @@ public partial class CombatDirector : Node2D
 
     private static HitPower CreateAttackPower(Player attacker, Element element)
     {
-        return new HitPower(element, 1f) { ResourceGain = attacker.Vitals.Resource?.Definition.GainPerAttackHit ?? 0f };
+        var power = new HitPower(element, 1f)
+        {
+            ResourceGain = attacker.Vitals.Resource?.Definition.GainPerAttackHit ?? 0f
+        };
+        return attacker.Style.EmpowerAttack(power);
     }
 
     private void SwingWeapon(ShotRequest request)
@@ -141,6 +158,7 @@ public partial class CombatDirector : Node2D
         var shooter = request.Shooter;
         var element = shooter.Character.AttackElement;
         var palette = shooter.Character.GetPalette(element);
+        var power = CreateAttackPower(shooter, element);
         var projectileCount = shooter.Character.Stats.ProjectileCount;
         var firstAngle = -ShotSpreadRadians * (projectileCount - 1) / 2f;
         for (var projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++)
@@ -159,21 +177,20 @@ public partial class CombatDirector : Node2D
             projectile.Impacted += (position, enemy) =>
             {
                 _spellEffects.EmitBurst(position, palette.Main, 5, 170f);
-                HitWithShot(enemy, shooter, direction, element);
+                HitWithShot(enemy, shooter, direction, power);
             };
         }
     }
 
-    private void HitWithShot(Enemy? enemy, Player shooter, Vector2 direction, Element element)
+    private void HitWithShot(Enemy? enemy, Player shooter, Vector2 direction, HitPower power)
     {
         if (enemy is null)
         {
             return;
         }
 
-        var power = CreateAttackPower(shooter, element);
         _damageDealer.Strike(enemy, shooter, direction, power);
-        if (element != Element.Lightning)
+        if (power.Element != Element.Lightning)
         {
             return;
         }
@@ -252,6 +269,7 @@ public partial class CombatDirector : Node2D
         }
 
         hit.Source.Vitals.Heal(character.Stats.LifeOnKill);
+        hit.Source.Style.RecordKill(DamageDealer.MeasureTarget(enemy, hit.Source));
         if (!hit.IsDeathEffect)
         {
             _damageDealer.TriggerDeathEffects(enemy, hit.Source);

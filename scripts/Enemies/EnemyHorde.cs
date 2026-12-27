@@ -1,5 +1,6 @@
 using ArpgBase.Combat;
 using ArpgBase.Combat.Hazards;
+using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
 
@@ -17,10 +18,12 @@ public partial class EnemyHorde : Node2D
     private const int PursuitDistance = 30;
     private const float GridCellSize = 96f;
     private const float AnimationScreenMargin = 160f;
+    private const float DecoyNoticeDistance = 220f;
 
     private readonly List<Enemy> _enemies = [];
     private readonly List<Enemy> _enemiesOnScreen = [];
     private readonly List<IEnemyTarget> _targets = [];
+    private readonly List<IDecoy> _decoys = [];
     private readonly List<IEnemyTarget> _aliveTargets = [];
     private readonly List<Enemy> _awakeEnemies = [];
     private readonly Dictionary<Vector2I, List<Enemy>> _enemiesByCell = [];
@@ -65,6 +68,21 @@ public partial class EnemyHorde : Node2D
     public void UnregisterTarget(IEnemyTarget target)
     {
         _targets.Remove(target);
+    }
+
+    public void RegisterDecoy(IDecoy decoy)
+    {
+        _decoys.Add(decoy);
+    }
+
+    public void UnregisterDecoy(IDecoy decoy)
+    {
+        _decoys.Remove(decoy);
+    }
+
+    public int CountDecoys(Player summoner)
+    {
+        return _decoys.Count(decoy => decoy.Summoner == summoner && decoy.CanBeTargeted);
     }
 
     public void MirrorAuthority()
@@ -261,7 +279,7 @@ public partial class EnemyHorde : Node2D
         GroupAwakeEnemies();
         foreach (var enemy in SnapshotAwakeEnemies())
         {
-            var target = FindNearestTarget(enemy);
+            var target = FindTarget(enemy);
             enemy.Advance(target, CalculateSteering(enemy, target), (float)delta);
         }
     }
@@ -327,13 +345,49 @@ public partial class EnemyHorde : Node2D
         }
     }
 
-    private IEnemyTarget FindNearestTarget(Enemy enemy)
+    private IEnemyTarget FindTarget(Enemy enemy)
+    {
+        if (enemy.Provoker is { } provoker)
+        {
+            return FindNearestTarget(provoker.GlobalPosition);
+        }
+
+        var target = FindNearestTarget(enemy.GlobalPosition);
+        return FindNoticedDecoy(enemy, target) ?? target;
+    }
+
+    private IDecoy? FindNoticedDecoy(Enemy enemy, IEnemyTarget target)
+    {
+        if (_decoys.Count == 0 || enemy.IgnoresDecoys)
+        {
+            return null;
+        }
+
+        var noticeDistance = Mathf.Min(
+            DecoyNoticeDistance, enemy.GlobalPosition.DistanceTo(target.GlobalPosition));
+        IDecoy? noticedDecoy = null;
+        foreach (var decoy in _decoys)
+        {
+            var distance = decoy.GlobalPosition.DistanceTo(enemy.GlobalPosition);
+            if (!decoy.CanBeTargeted || distance >= noticeDistance)
+            {
+                continue;
+            }
+
+            noticedDecoy = decoy;
+            noticeDistance = distance;
+        }
+
+        return noticedDecoy;
+    }
+
+    private IEnemyTarget FindNearestTarget(Vector2 position)
     {
         var nearestTarget = _aliveTargets[0];
-        var nearestDistance = nearestTarget.GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition);
+        var nearestDistance = nearestTarget.GlobalPosition.DistanceSquaredTo(position);
         for (var targetIndex = 1; targetIndex < _aliveTargets.Count; targetIndex++)
         {
-            var distance = _aliveTargets[targetIndex].GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition);
+            var distance = _aliveTargets[targetIndex].GlobalPosition.DistanceSquaredTo(position);
             if (distance < nearestDistance)
             {
                 nearestTarget = _aliveTargets[targetIndex];
