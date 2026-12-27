@@ -8,6 +8,8 @@ namespace ArpgBase.Online;
 
 public partial class CombatEchoChannel : Node
 {
+    private const double LoadoutIntervalSeconds = 0.5d;
+
     private readonly Dictionary<int, CharacterSave> _loadouts = [];
     private readonly Dictionary<int, Player> _echoes = [];
 
@@ -20,6 +22,8 @@ public partial class CombatEchoChannel : Node
     private CombatDirector _combatDirector = null!;
     private LoadoutSerializer _loadoutSerializer = null!;
     private string _sharedLoadout = string.Empty;
+    private bool _isLoadoutOutdated = true;
+    private double _loadoutCountdown;
 
     private TownPresence Presence => _room.Presence;
     private int SenderId => Multiplayer.GetRemoteSenderId();
@@ -31,11 +35,10 @@ public partial class CombatEchoChannel : Node
         _catalog = catalog;
         _combatDirector = combatDirector;
         _loadoutSerializer = new LoadoutSerializer(catalog);
-        _sharedLoadout = _loadoutSerializer.Serialize(player.Character);
         player.ShotRequested += ShareShot;
         player.SkillCast += ShareCast;
-        player.Character.Changed += ShareLoadoutIfChanged;
-        room.MemberJoined += SendLoadout;
+        player.Character.Changed += () => _isLoadoutOutdated = true;
+        room.MemberJoined += GreetMember;
         room.MemberLeft += ForgetMember;
         room.Closing += ForgetEveryone;
         Presence.RemotePlayerArrived += (memberId, _) => RefreshEcho(memberId);
@@ -44,6 +47,7 @@ public partial class CombatEchoChannel : Node
 
     public override void _PhysicsProcess(double delta)
     {
+        ShareLoadoutInTime(delta);
         foreach (var (memberId, echo) in _echoes)
         {
             if (!Presence.NearbyPlayers.TryGetValue(memberId, out var remotePlayer))
@@ -136,19 +140,51 @@ public partial class CombatEchoChannel : Node
         }
     }
 
-    private void ShareLoadoutIfChanged()
+    private void ShareLoadoutInTime(double elapsedSeconds)
     {
-        var serializedLoadout = _loadoutSerializer.Serialize(_player.Character);
-        if (serializedLoadout == _sharedLoadout)
+        _loadoutCountdown -= elapsedSeconds;
+        if (!_isLoadoutOutdated || _loadoutCountdown > 0d || _room.MemberNames.Count == 0)
         {
             return;
         }
 
-        _sharedLoadout = serializedLoadout;
+        _loadoutCountdown = LoadoutIntervalSeconds;
+        if (TryRefreshLoadout())
+        {
+            SendLoadoutToEveryone();
+        }
+    }
+
+    private void SendLoadoutToEveryone()
+    {
         foreach (var memberId in _room.MemberNames.Keys)
         {
             SendLoadout(memberId);
         }
+    }
+
+    private bool TryRefreshLoadout()
+    {
+        _isLoadoutOutdated = false;
+        var serializedLoadout = _loadoutSerializer.Serialize(_player.Character);
+        if (serializedLoadout == _sharedLoadout)
+        {
+            return false;
+        }
+
+        _sharedLoadout = serializedLoadout;
+        return true;
+    }
+
+    private void GreetMember(int memberId)
+    {
+        if (TryRefreshLoadout())
+        {
+            SendLoadoutToEveryone();
+            return;
+        }
+
+        SendLoadout(memberId);
     }
 
     private void SendLoadout(int memberId)

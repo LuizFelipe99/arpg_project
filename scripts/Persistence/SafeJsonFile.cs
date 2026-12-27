@@ -12,6 +12,8 @@ public static class SafeJsonFile
         Converters = { new JsonStringEnumConverter() }
     };
 
+    public static readonly JsonSerializerOptions CompactOptions = new(SerializerOptions) { WriteIndented = false };
+
     public static TContent? Read<TContent>(string path, string backupPath)
         where TContent : class
     {

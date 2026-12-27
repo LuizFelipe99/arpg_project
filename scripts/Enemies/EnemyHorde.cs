@@ -28,6 +28,7 @@ public partial class EnemyHorde : Node2D
     private readonly List<Enemy> _awakeEnemies = [];
     private readonly Dictionary<Vector2I, List<Enemy>> _enemiesByCell = [];
     private readonly EnemyGrid _grid = new(GridCellSize);
+    private readonly EnemyNetworkIndex _networkIndex = new();
 
     [Export] private PackedScene _enemyScene = null!;
     [Export] private PackedScene _bossScene = null!;
@@ -105,7 +106,7 @@ public partial class EnemyHorde : Node2D
 
     public Enemy? FindByNetworkId(int networkId)
     {
-        return _enemies.FirstOrDefault(enemy => enemy.NetworkId == networkId);
+        return _networkIndex.Find(_enemies, networkId);
     }
 
     public void ScaleHealthForGroup(float multiplier)

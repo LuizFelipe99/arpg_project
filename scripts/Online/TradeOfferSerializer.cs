@@ -11,7 +11,7 @@ public sealed class TradeOfferSerializer(GameCatalog catalog)
 
     public string Serialize(IReadOnlyList<ItemInstance> items)
     {
-        return JsonSerializer.Serialize(items, SafeJsonFile.SerializerOptions);
+        return JsonSerializer.Serialize(items, SafeJsonFile.CompactOptions);
     }
 
     public List<ItemInstance> Deserialize(string serializedItems)

@@ -14,18 +14,29 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
         var loadout = character.ToSave() with
         {
             Experience = 0f,
+            ParagonExperience = 0f,
             Inventory = [],
+            Essences = [],
             Gems = [],
             BossFragments = [],
+            TormentKeys = [],
             FoundUniqueIds = [],
+            FoundMemoryIds = [],
             ReserveWeaponSet = [],
             LockedItemIds = [],
             Builds = [],
             UnlockedZoneIds = [],
             ClearedDifficultyIds = [],
-            Potions = []
+            Potions = [],
+            EffectPotionCharges = [],
+            EnemyKills = [],
+            Contracts = null,
+            QuestProgress = [],
+            ClaimedQuestIds = [],
+            FollowedQuestId = null,
+            AppliedStashTransferIds = []
         };
-        return JsonSerializer.Serialize(loadout, SafeJsonFile.SerializerOptions);
+        return JsonSerializer.Serialize(loadout, SafeJsonFile.CompactOptions);
     }
 
     public CharacterSave? Deserialize(string serializedLoadout)

@@ -21,6 +21,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(Scripts)Audio/AudioRules.cs" LinkBase="Audio" />
+    <Compile Include="$(Scripts)Online/AllyHit.cs" LinkBase="Online" />
+    <Compile Include="$(Scripts)Online/LoadoutSerializer.cs" LinkBase="Online" />
     <Compile Include="$(Scripts)Combat/DamageFormula.cs" LinkBase="Combat" />
     <Compile Include="$(Scripts)Combat/ElementDefinition.cs" LinkBase="Combat" />
     <Compile Include="$(Scripts)Combat/ElementPalette.cs" LinkBase="Combat" />

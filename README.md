@@ -699,6 +699,16 @@ O segundo comando gera só os sons e músicas com esses nomes.
 | `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
 | `tools/audio` | Gerador dos sons e das músicas |
 
+## Rede do co-op
+
+Os jogadores de uma sala conversam direto entre si, sem passar pelo servidor da conta. Cada mensagem fica num canal em `scripts/Online`:
+
+- **Monstros:** quem comanda o mapa envia o estado deles 20 vezes por segundo (`HordeSnapshotChannel`), em pacotes de até 40. `HordeSnapshotFilter` escolhe, para cada amigo, só os que mudaram: perto dele, sempre; a mais de 1300 px, 1 em cada 4 envios. Cada monstro é reenviado inteiro 1 vez por segundo, para corrigir pacote perdido.
+- **Golpes de quem visita:** todos os golpes do mesmo passo de física vão juntos (`AllyStrikeChannel`). Congelar, envenenar e puxar vão à parte.
+- **Ficha do herói:** `CombatEchoChannel` envia só o que muda o golpe que o amigo vê (magias, atributos e equipamento), no máximo a cada meio segundo. XP, abates, moedas, missões e cargas de poção ficam de fora em `LoadoutSerializer`: um campo novo do save que mude durante a luta precisa entrar nessa lista, senão a ficha volta a ser enviada a cada monstro morto (`RoomTrafficTests` confere).
+
+Numa luta com 120 monstros acordados, quem abre a sala enviava 340 a 350 KB/s para um amigo, com picos de 900 KB/s, e agora envia 62 KB/s, com picos de 73. Quem visita enviava 300 a 330 KB/s e agora envia menos de 30.
+
 ## Save
 
 No modo online os saves ficam no servidor (veja [Backend](#backend-em-desenvolvimento)). No offline, no Windows: `%APPDATA%\Godot\app_userdata\ARPG Base\characters\`, um arquivo por personagem
