@@ -8,8 +8,12 @@ public static class MarketEndpoints
 {
     public static void MapMarket(this IEndpointRouteBuilder routes)
     {
-        routes.MapGet("/market", SearchAsync).RequireAuthorization();
-        routes.MapGet("/market/own", ListOwnAsync).RequireAuthorization();
+        routes.MapGet("/market", SearchAsync)
+            .RequireAuthorization()
+            .RequireRateLimiting(RequestRateLimit.AccountPolicy);
+        routes.MapGet("/market/own", ListOwnAsync)
+            .RequireAuthorization()
+            .RequireRateLimiting(RequestRateLimit.AccountPolicy);
     }
 
     private static async Task<IResult> SearchAsync(

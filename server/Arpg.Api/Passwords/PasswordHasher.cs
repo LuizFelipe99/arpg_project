@@ -14,6 +14,7 @@ public sealed class PasswordHasher
     private const int SaltLength = 16;
     private const int HashLength = 32;
 
+    private readonly SemaphoreSlim _availableCores = new(Environment.ProcessorCount);
     private readonly Lazy<Task<string>> _unknownAccountHash;
 
     public PasswordHasher()
@@ -51,7 +52,20 @@ public sealed class PasswordHasher
         return isMatching && storedHash is not null;
     }
 
-    private static async Task<byte[]> DeriveAsync(string password, byte[] salt, HashCost cost)
+    private async Task<byte[]> DeriveAsync(string password, byte[] salt, HashCost cost)
+    {
+        await _availableCores.WaitAsync();
+        try
+        {
+            return await ComputeAsync(password, salt, cost);
+        }
+        finally
+        {
+            _availableCores.Release();
+        }
+    }
+
+    private static async Task<byte[]> ComputeAsync(string password, byte[] salt, HashCost cost)
     {
         using var argon = new Argon2id(Encoding.UTF8.GetBytes(password))
         {

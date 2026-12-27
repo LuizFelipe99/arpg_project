@@ -10,6 +10,7 @@ namespace Arpg.Api.Tests;
 public sealed class ApiFixture : IAsyncLifetime
 {
     private const int UnlimitedAttempts = 10000;
+    private const int UnlimitedRequests = 10000;
 
     private readonly PostgreSqlContainer _database = new PostgreSqlBuilder("postgres:17-alpine").Build();
     private readonly List<WebApplicationFactory<Program>> _applications = [];
@@ -32,12 +33,15 @@ public sealed class ApiFixture : IAsyncLifetime
         await _database.DisposeAsync();
     }
 
-    public WebApplicationFactory<Program> CreateApplication(int attemptsPerMinute)
+    public WebApplicationFactory<Program> CreateApplication(
+        int attemptsPerMinute, int attemptsPerAccount = UnlimitedAttempts, int requestsPerSecond = UnlimitedRequests)
     {
         var application = new WebApplicationFactory<Program>().WithWebHostBuilder(host =>
         {
             host.UseSetting("ConnectionStrings:Database", _database.GetConnectionString());
             host.UseSetting("Credentials:AttemptsPerMinute", attemptsPerMinute.ToString());
+            host.UseSetting("Credentials:AttemptsPerAccount", attemptsPerAccount.ToString());
+            host.UseSetting("Requests:PerSecond", requestsPerSecond.ToString());
         });
         _applications.Add(application);
         return application;

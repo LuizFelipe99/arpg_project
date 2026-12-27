@@ -2393,5 +2393,6 @@
   "A cada giro, Dança das Lâminas lança 2 lâminas nos inimigos próximos, com 30% do dano.": "With each spin, Blade Dance throws 2 blades at nearby enemies, for 30% of the damage.",
   "Nuvem Tóxica persegue os inimigos e termina em uma explosão que vale 3 acertos.": "Toxic Cloud chases enemies and ends in an explosion worth 3 hits.",
   "Flecha Perfurante causa 12% mais dano e recarrega 10% mais rápido.": "Piercing Arrow deals 12% more damage and recharges 10% faster.",
-  "[color=#{0}]Afinidade {1}[/color]\n": "[color=#{0}]{1} affinity[/color]\n"
+  "[color=#{0}]Afinidade {1}[/color]\n": "[color=#{0}]{1} affinity[/color]\n",
+  "Muitas tentativas. Espere um minuto e tente de novo.": "Too many attempts. Wait a minute and try again."
 }

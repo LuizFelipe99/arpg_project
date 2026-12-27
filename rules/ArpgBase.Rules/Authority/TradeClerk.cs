@@ -11,6 +11,7 @@ public sealed record ExchangeResult(CharacterSave Save, ActionOutcome Outcome);
 public sealed class TradeClerk
 {
     private const int MaximumOfferSize = 8;
+    private const int MaximumFingerprintLength = 16_384;
     private const string MissingItemReason = "Um dos itens não está mais na mochila.";
     private const string MismatchReason = "A oferta mudou. Confiram os itens e confirmem de novo.";
 
@@ -37,6 +38,7 @@ public sealed class TradeClerk
     {
         var hasValidOffer = offer.OfferedItemIds is { Count: <= MaximumOfferSize }
             && offer.ExpectedItems is { Count: <= MaximumOfferSize }
+            && offer.ExpectedItems.All(fingerprint => fingerprint is { Length: <= MaximumFingerprintLength })
             && offer.OfferedItemIds.Count + offer.ExpectedItems.Count > 0;
         if (!hasValidOffer || TakeItems(save, offer.OfferedItemIds!) is not { } taken)
         {

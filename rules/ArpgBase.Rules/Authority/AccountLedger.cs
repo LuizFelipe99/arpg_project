@@ -2,7 +2,7 @@ using ArpgBase.Items;
 
 namespace ArpgBase.Authority;
 
-public sealed record PaceWindow(DateTimeOffset StartedAt, int Kills = 0, int Items = 0, long Gold = 0L, bool IsReported = false);
+public sealed record PaceWindow(DateTimeOffset StartedAt, int Kills = 0, int Items = 0, long Gold = 0L, bool IsReported = false, int Rewards = 0);
 
 public sealed record AccountLedger
 {

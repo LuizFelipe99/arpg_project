@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Arpg.Api.Accounts;
 using Arpg.Api.Security;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Arpg.Api.Sessions;
 
@@ -8,7 +9,9 @@ public static class SessionEndpoints
 {
     public static void MapSessions(this IEndpointRouteBuilder routes)
     {
-        routes.MapPost("/sessions", SignInAsync).RequireRateLimiting(CredentialRateLimit.PolicyName);
+        routes.MapPost("/sessions", SignInAsync)
+            .RequireRateLimiting(RequestRateLimit.CredentialPolicy)
+            .WithMetadata(new RequestSizeLimitAttribute(ServerLimits.CredentialRequestBytes));
         routes.MapDelete("/sessions/current", SignOutAsync).RequireAuthorization();
     }
 
