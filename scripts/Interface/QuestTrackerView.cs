@@ -44,6 +44,7 @@ public partial class QuestTrackerView : PanelContainer
     {
         _quests = character.Quests;
         _catalog = catalog;
+        GameSettings.QuestDisplayChanged += Refresh;
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeStyleboxOverride("panel", CreateBackground());
         var content = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
@@ -64,7 +65,6 @@ public partial class QuestTrackerView : PanelContainer
         MinimumSizeChanged += FitToContent;
         character.World.Changed += Refresh;
         _quests.Changed += Refresh;
-        GameSettings.QuestDisplayChanged += Refresh;
         Refresh();
     }
 
