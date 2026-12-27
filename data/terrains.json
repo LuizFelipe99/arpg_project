@@ -1,0 +1,799 @@
+[
+  {
+    "id": "oak_village",
+    "floor": {
+      "material": "grass",
+      "darkColor": "2b4b23",
+      "baseColor": "57833c",
+      "lightColor": "8eb55c",
+      "accentColors": [
+        "f4f0e0",
+        "e8d25a"
+      ]
+    },
+    "wild": {
+      "material": "grass",
+      "darkColor": "152517",
+      "baseColor": "345932",
+      "lightColor": "5e8e4f"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "152517",
+      "baseColor": "345932",
+      "lightColor": "5e8e4f"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "615b46",
+      "baseColor": "918068",
+      "lightColor": "b4a297"
+    }
+  },
+  {
+    "id": "dark_grove",
+    "floor": {
+      "material": "grass",
+      "darkColor": "243e24",
+      "baseColor": "4b7241",
+      "lightColor": "7aa461",
+      "accentColors": [
+        "d8b060",
+        "b8d0a0"
+      ]
+    },
+    "wild": {
+      "material": "grass",
+      "darkColor": "09100e",
+      "baseColor": "264534",
+      "lightColor": "437953"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "09100e",
+      "baseColor": "264534",
+      "lightColor": "437953"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "615b46",
+      "baseColor": "918068",
+      "lightColor": "b4a297"
+    }
+  },
+  {
+    "id": "catacombs",
+    "floor": {
+      "material": "flagstones",
+      "darkColor": "1f2028",
+      "baseColor": "434856",
+      "lightColor": "677384"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "040406",
+      "baseColor": "232632",
+      "lightColor": "454f61"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "23232d",
+      "baseColor": "464a5b",
+      "lightColor": "6a7589"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "2f2f36",
+      "baseColor": "555661",
+      "lightColor": "7b808c"
+    }
+  },
+  {
+    "id": "void_sanctum",
+    "floor": {
+      "material": "basalt",
+      "darkColor": "050407",
+      "baseColor": "2c203b",
+      "lightColor": "4b3e6f",
+      "accentColors": [
+        "9a5ae0",
+        "d8b0ff"
+      ]
+    },
+    "wild": {
+      "material": "basalt",
+      "darkColor": "050407",
+      "baseColor": "1e172a",
+      "lightColor": "3c335f"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "050307",
+      "baseColor": "161020",
+      "lightColor": "342b57"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "1c1522",
+      "baseColor": "403455",
+      "lightColor": "5d5387"
+    }
+  },
+  {
+    "id": "clockwork_hall",
+    "floor": {
+      "material": "flagstones",
+      "darkColor": "302c26",
+      "baseColor": "5e5249",
+      "lightColor": "8c756d"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "1c1a18",
+      "baseColor": "47433e",
+      "lightColor": "736964"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "0b0a09",
+      "baseColor": "37332e",
+      "lightColor": "645853"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "4e4834",
+      "baseColor": "7f6d54",
+      "lightColor": "a98e7c"
+    }
+  },
+  {
+    "id": "ember_rift",
+    "floor": {
+      "material": "ash",
+      "darkColor": "120f0d",
+      "baseColor": "42342f",
+      "lightColor": "725351",
+      "accentColors": [
+        "ff8a3a",
+        "ffb04a"
+      ]
+    },
+    "wild": {
+      "material": "ash",
+      "darkColor": "060504",
+      "baseColor": "29201f",
+      "lightColor": "584143"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "15120f",
+      "baseColor": "453631",
+      "lightColor": "755553"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "2e2923",
+      "baseColor": "5d4e46",
+      "lightColor": "8c6f69"
+    }
+  },
+  {
+    "id": "harbor_village",
+    "floor": {
+      "material": "dirt",
+      "darkColor": "48473e",
+      "baseColor": "746f64",
+      "lightColor": "9c958c",
+      "accentColors": [
+        "9aa4a8",
+        "9aa4a8"
+      ]
+    },
+    "wild": {
+      "material": "dirt",
+      "darkColor": "1d1f23",
+      "baseColor": "424950",
+      "lightColor": "66757c"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "2c2e33",
+      "baseColor": "52595f",
+      "lightColor": "78858b"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "484a4f",
+      "baseColor": "6f737a",
+      "lightColor": "999ea2"
+    }
+  },
+  {
+    "id": "shipwreck_beach",
+    "floor": {
+      "material": "sand",
+      "darkColor": "545039",
+      "baseColor": "85765a",
+      "lightColor": "ac9784",
+      "accentColors": [
+        "f0e6d0",
+        "e0a090"
+      ]
+    },
+    "wild": {
+      "material": "sand",
+      "darkColor": "1d1f22",
+      "baseColor": "434a4e",
+      "lightColor": "68767a"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "2f3133",
+      "baseColor": "565b5d",
+      "lightColor": "7e8687"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "4e4b3a",
+      "baseColor": "7d725c",
+      "lightColor": "a59586"
+    }
+  },
+  {
+    "id": "sunken_swamp",
+    "floor": {
+      "material": "mud",
+      "darkColor": "1d2319",
+      "baseColor": "49523b",
+      "lightColor": "7a825d",
+      "accentColors": [
+        "6a8a3a",
+        "8aa84a"
+      ]
+    },
+    "wild": {
+      "material": "mud",
+      "darkColor": "060806",
+      "baseColor": "2c352a",
+      "lightColor": "56634d"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "131711",
+      "baseColor": "3d4633",
+      "lightColor": "6b7556"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "30352b",
+      "baseColor": "5c624f",
+      "lightColor": "8b8e74"
+    }
+  },
+  {
+    "id": "drowned_temple",
+    "floor": {
+      "material": "bricks",
+      "darkColor": "2c3739",
+      "baseColor": "506767",
+      "lightColor": "75948e"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "0b0f10",
+      "baseColor": "2d3e40",
+      "lightColor": "4f706e"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "2e383a",
+      "baseColor": "526868",
+      "lightColor": "78948f"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "4b5959",
+      "baseColor": "708681",
+      "lightColor": "9caca6"
+    }
+  },
+  {
+    "id": "frost_village",
+    "floor": {
+      "material": "snow",
+      "darkColor": "7a83a8",
+      "baseColor": "abb6c9",
+      "lightColor": "dde3e9"
+    },
+    "wild": {
+      "material": "snow",
+      "darkColor": "626b99",
+      "baseColor": "93a0ba",
+      "lightColor": "c5d0da"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "626b99",
+      "baseColor": "93a0ba",
+      "lightColor": "c5d0da"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "5e6072",
+      "baseColor": "868c9b",
+      "lightColor": "b2b9c0"
+    }
+  },
+  {
+    "id": "tundra_snow",
+    "floor": {
+      "material": "snow",
+      "darkColor": "7a83a8",
+      "baseColor": "abb6c9",
+      "lightColor": "dde3e9",
+      "accentColors": [
+        "a8b8c8",
+        "a8b8c8"
+      ]
+    },
+    "wild": {
+      "material": "snow",
+      "darkColor": "626a98",
+      "baseColor": "929fb9",
+      "lightColor": "c4cfd9"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "626b99",
+      "baseColor": "93a0ba",
+      "lightColor": "c5d0da"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "656a7e",
+      "baseColor": "8f97a6",
+      "lightColor": "bcc4ca"
+    }
+  },
+  {
+    "id": "frozen_lake_ice",
+    "floor": {
+      "material": "ice",
+      "darkColor": "475c85",
+      "baseColor": "6c91b2",
+      "lightColor": "a1c1ce"
+    },
+    "wild": {
+      "material": "snow",
+      "darkColor": "626b99",
+      "baseColor": "93a0ba",
+      "lightColor": "c5d0da"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "626b99",
+      "baseColor": "93a0ba",
+      "lightColor": "c5d0da"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "5e6f94",
+      "baseColor": "8da2b7",
+      "lightColor": "bfcfd7"
+    }
+  },
+  {
+    "id": "ice_citadel",
+    "floor": {
+      "material": "bricks",
+      "darkColor": "444967",
+      "baseColor": "647599",
+      "lightColor": "95a8ba"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "1f2134",
+      "baseColor": "3e4967",
+      "lightColor": "5c799a"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "494e6a",
+      "baseColor": "6a7a9a",
+      "lightColor": "9babbb"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "5a659a",
+      "baseColor": "8b9cbc",
+      "lightColor": "becdd9"
+    }
+  },
+  {
+    "id": "cinder_village",
+    "floor": {
+      "material": "ash",
+      "darkColor": "34312f",
+      "baseColor": "5f5856",
+      "lightColor": "8a7e7d",
+      "accentColors": [
+        "8a7a6a",
+        "8a7a6a"
+      ]
+    },
+    "wild": {
+      "material": "ash",
+      "darkColor": "181513",
+      "baseColor": "463a38",
+      "lightColor": "735c5c"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "201c19",
+      "baseColor": "4e413d",
+      "lightColor": "7b6261"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "474037",
+      "baseColor": "75645b",
+      "lightColor": "9f8883"
+    }
+  },
+  {
+    "id": "ash_fields",
+    "floor": {
+      "material": "ash",
+      "darkColor": "34312f",
+      "baseColor": "5f5856",
+      "lightColor": "8a7e7d",
+      "accentColors": [
+        "ff8a3a",
+        "ff8a3a"
+      ]
+    },
+    "wild": {
+      "material": "ash",
+      "darkColor": "171412",
+      "baseColor": "453937",
+      "lightColor": "725b5b"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "201c19",
+      "baseColor": "4e413d",
+      "lightColor": "7b6261"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "3e3933",
+      "baseColor": "6b5e57",
+      "lightColor": "96827e"
+    }
+  },
+  {
+    "id": "lava_river",
+    "floor": {
+      "material": "basalt",
+      "darkColor": "0d0b0b",
+      "baseColor": "393030",
+      "lightColor": "665558",
+      "accentColors": [
+        "ff7a2a",
+        "ffb04a"
+      ]
+    },
+    "wild": {
+      "material": "basalt",
+      "darkColor": "060505",
+      "baseColor": "292121",
+      "lightColor": "574548"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "0e0c0b",
+      "baseColor": "3d302e",
+      "lightColor": "6b5254"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "2b2621",
+      "baseColor": "5a4b44",
+      "lightColor": "896c67"
+    }
+  },
+  {
+    "id": "magma_forge",
+    "floor": {
+      "material": "bricks",
+      "darkColor": "29231d",
+      "baseColor": "59463f",
+      "lightColor": "896460"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "060504",
+      "baseColor": "342825",
+      "lightColor": "634848"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "30271f",
+      "baseColor": "624a3f",
+      "lightColor": "93655f"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "4e4335",
+      "baseColor": "7f6556",
+      "lightColor": "a8867e"
+    }
+  },
+  {
+    "id": "red_mines",
+    "floor": {
+      "material": "dirt",
+      "darkColor": "483120",
+      "baseColor": "814a38",
+      "lightColor": "b65c55",
+      "accentColors": [
+        "c8603a",
+        "ff9a4a"
+      ]
+    },
+    "wild": {
+      "material": "dirt",
+      "darkColor": "2a1d16",
+      "baseColor": "603b31",
+      "lightColor": "964f4d"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "19110d",
+      "baseColor": "4f2f28",
+      "lightColor": "864343"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "43392f",
+      "baseColor": "735c50",
+      "lightColor": "9f7c76"
+    }
+  },
+  {
+    "id": "tide_grotto",
+    "floor": {
+      "material": "mud",
+      "darkColor": "1e2b2d",
+      "baseColor": "3e5f5f",
+      "lightColor": "5f9087",
+      "accentColors": [
+        "e8dcc8",
+        "6ab0a8"
+      ]
+    },
+    "wild": {
+      "material": "mud",
+      "darkColor": "0f1618",
+      "baseColor": "2f484b",
+      "lightColor": "4e7d78"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "060a0b",
+      "baseColor": "253c3f",
+      "lightColor": "43726e"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "2d3a39",
+      "baseColor": "516861",
+      "lightColor": "769486"
+    }
+  },
+  {
+    "id": "crystal_caverns",
+    "floor": {
+      "material": "basalt",
+      "darkColor": "202337",
+      "baseColor": "3d4b6c",
+      "lightColor": "5b7ca0",
+      "accentColors": [
+        "8ae0ff",
+        "c8f0ff"
+      ]
+    },
+    "wild": {
+      "material": "basalt",
+      "darkColor": "111320",
+      "baseColor": "2e3955",
+      "lightColor": "4a698a"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "090911",
+      "baseColor": "242d47",
+      "lightColor": "3f5b7d"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "35384e",
+      "baseColor": "56617f",
+      "lightColor": "7e92a8"
+    }
+  },
+  {
+    "id": "obsidian_caldera",
+    "floor": {
+      "material": "basalt",
+      "darkColor": "060406",
+      "baseColor": "312833",
+      "lightColor": "594b62",
+      "accentColors": [
+        "ff7a2a",
+        "7a48a8"
+      ]
+    },
+    "wild": {
+      "material": "basalt",
+      "darkColor": "060406",
+      "baseColor": "231b28",
+      "lightColor": "483d58"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "050406",
+      "baseColor": "1b1620",
+      "lightColor": "3f3750"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "1d181b",
+      "baseColor": "493e47",
+      "lightColor": "766375"
+    }
+  },
+  {
+    "id": "umbral_sanctuary",
+    "floor": {
+      "material": "flagstones",
+      "darkColor": "2b2036",
+      "baseColor": "4b3e69",
+      "lightColor": "655c9d"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "060408",
+      "baseColor": "2a1f3f",
+      "lightColor": "433a76"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "110c17",
+      "baseColor": "34274d",
+      "lightColor": "4c4284"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "443453",
+      "baseColor": "635386",
+      "lightColor": "847dae"
+    }
+  },
+  {
+    "id": "dawnless_grove",
+    "floor": {
+      "material": "grass",
+      "darkColor": "191322",
+      "baseColor": "393057",
+      "lightColor": "504d8c",
+      "accentColors": [
+        "b48aff",
+        "7a5ad0"
+      ]
+    },
+    "wild": {
+      "material": "grass",
+      "darkColor": "050307",
+      "baseColor": "211735",
+      "lightColor": "38306e"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "070409",
+      "baseColor": "2a1e41",
+      "lightColor": "413779"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "362844",
+      "baseColor": "554578",
+      "lightColor": "7067a7"
+    }
+  },
+  {
+    "id": "eclipse_necropolis",
+    "floor": {
+      "material": "flagstones",
+      "darkColor": "262030",
+      "baseColor": "474061",
+      "lightColor": "636192"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "050407",
+      "baseColor": "231e37",
+      "lightColor": "3d3a6c"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "0c0910",
+      "baseColor": "2d2645",
+      "lightColor": "464379"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "3d334a",
+      "baseColor": "5d547b",
+      "lightColor": "7e7ba5"
+    }
+  },
+  {
+    "id": "violet_abyss",
+    "floor": {
+      "material": "basalt",
+      "darkColor": "130c1a",
+      "baseColor": "332552",
+      "lightColor": "493f8a",
+      "accentColors": [
+        "a45cff",
+        "d8a8ff"
+      ]
+    },
+    "wild": {
+      "material": "basalt",
+      "darkColor": "050308",
+      "baseColor": "1a102d",
+      "lightColor": "30256a"
+    },
+    "cliff": {
+      "material": "cliff",
+      "darkColor": "050307",
+      "baseColor": "22163a",
+      "lightColor": "372c75"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "322140",
+      "baseColor": "513d76",
+      "lightColor": "695aaa"
+    }
+  },
+  {
+    "id": "sunless_cathedral",
+    "floor": {
+      "material": "bricks",
+      "darkColor": "22172c",
+      "baseColor": "443362",
+      "lightColor": "5c4f97"
+    },
+    "wild": {
+      "material": "stone",
+      "darkColor": "050307",
+      "baseColor": "221737",
+      "lightColor": "392f71"
+    },
+    "cliff": {
+      "material": "masonry",
+      "darkColor": "0c0710",
+      "baseColor": "2d1f4a",
+      "lightColor": "433883"
+    },
+    "paved": {
+      "material": "cobble",
+      "darkColor": "402e50",
+      "baseColor": "604b84",
+      "lightColor": "7d72af"
+    }
+  }
+]

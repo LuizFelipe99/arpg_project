@@ -5,13 +5,7 @@ namespace ArpgBase.World;
 
 public partial class Zone : Node2D
 {
-    private const int PlainFloorTile = 0;
-    private const int FloorVariantCount = 4;
-    private const int WallTopTile = 4;
-    private const int WallFrontTile = 5;
-    private const int PavedTile = 6;
-    private const int AtlasTileCount = 7;
-    private const float PlainFloorChance = 0.75f;
+    private const uint WallPhysicsLayer = 1;
     private const int OutsideMargin = 14;
 
     [Export] private PackedScene _torchScene = null!;
@@ -35,6 +29,7 @@ public partial class Zone : Node2D
     private Node2D _standingProps = null!;
     private Random _random = null!;
     private SceneryDefinition? _scenery;
+    private TerrainDefinition _terrain = null!;
 
     public ZoneDefinition Definition { get; private set; } = null!;
     public ZoneLayout Layout { get; private set; } = null!;
@@ -54,9 +49,15 @@ public partial class Zone : Node2D
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 
-    public void Build(ZoneDefinition definition, SceneryDefinition? scenery, Node2D actors, Random random)
+    public void Build(
+        ZoneDefinition definition,
+        TerrainDefinition terrain,
+        SceneryDefinition? scenery,
+        Node2D actors,
+        Random random)
     {
         Definition = definition;
+        _terrain = terrain;
         _scenery = scenery;
         _random = random;
         Layout = GenerateLayout(definition, random);
@@ -64,8 +65,8 @@ public partial class Zone : Node2D
         _actors = actors;
         _standingProps = new Node2D { YSortEnabled = true };
         actors.AddChild(_standingProps);
-        BuildTiles();
-        PaintLiquid();
+        PaintTerrain();
+        BlockWalls();
         PaintScenery();
         PlaceTorches();
         PlaceHouses();
@@ -150,25 +151,27 @@ public partial class Zone : Node2D
         };
     }
 
-    private void BuildTiles()
+    private void PaintTerrain()
     {
-        var tileLayer = GroundAtlas.CreateLayer(CreateTileSet());
-        foreach (var cell in ZoneLayout.EnumerateCells(PaintedArea))
-        {
-            tileLayer.SetCell(cell, 0, new Vector2I(SelectTile(cell), 0));
-        }
-
-        AddChild(tileLayer);
-    }
-
-    private void PaintLiquid()
-    {
-        if (Definition.Liquid is not { } liquid)
+        var terrainPainter = new TerrainPainter(Layout, PaintedArea);
+        AddChild(terrainPainter.PaintGround(_terrain));
+        if (Definition.Liquid is not { } liquid || Layout.LiquidCells.Count == 0)
         {
             return;
         }
 
-        new LiquidPainter(Layout, liquid, _random).Paint(this);
+        AddChild(terrainPainter.PaintLiquid(liquid, _terrain));
+        AddChild(CollisionGrid.Create(Layout.LiquidCells, LiquidGlow.PhysicsLayer));
+        foreach (var glow in LiquidGlow.Create(Layout, liquid))
+        {
+            AddChild(glow);
+        }
+    }
+
+    private void BlockWalls()
+    {
+        var wallCells = ZoneLayout.EnumerateCells(PaintedArea).Where(Layout.IsWild);
+        AddChild(CollisionGrid.Create(wallCells, WallPhysicsLayer));
     }
 
     private void PaintScenery()
@@ -182,37 +185,6 @@ public partial class Zone : Node2D
         var sceneryCuller = new SceneryCuller();
         sceneryCuller.Track(standingSprites);
         AddChild(sceneryCuller);
-    }
-
-    private TileSet CreateTileSet()
-    {
-        var source = GroundAtlas.CreateSource(Definition.TileTexturePath);
-        for (var tileIndex = 0; tileIndex < AtlasTileCount; tileIndex++)
-        {
-            source.CreateTile(new Vector2I(tileIndex, 0));
-        }
-
-        var tileSet = GroundAtlas.CreateTileSet();
-        tileSet.AddPhysicsLayer();
-        tileSet.AddSource(source, 0);
-        GroundAtlas.BlockCell(source.GetTileData(new Vector2I(WallTopTile, 0), 0));
-        GroundAtlas.BlockCell(source.GetTileData(new Vector2I(WallFrontTile, 0), 0));
-        return tileSet;
-    }
-
-    private int SelectTile(Vector2I cell)
-    {
-        if (Layout.PavedCells.Contains(cell))
-        {
-            return PavedTile;
-        }
-
-        if (Layout.IsWalkable(cell) || Layout.HiddenBlockedCells.Contains(cell) || Layout.IsLiquid(cell))
-        {
-            return _random.NextSingle() < PlainFloorChance ? PlainFloorTile : _random.Next(1, FloorVariantCount);
-        }
-
-        return Layout.IsWallFront(cell) ? WallFrontTile : WallTopTile;
     }
 
     private void PlaceTorches()

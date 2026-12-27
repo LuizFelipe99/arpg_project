@@ -50,6 +50,11 @@ public sealed class ZoneLayout(int width, int height)
         _walkableCells[cell.X, cell.Y] = isWalkable;
     }
 
+    public bool IsWild(Vector2I cell)
+    {
+        return !IsWalkable(cell) && !HiddenBlockedCells.Contains(cell) && !IsLiquid(cell);
+    }
+
     public bool IsLiquid(Vector2I cell) => LiquidCells.Contains(cell);
 
     public void Flood(Vector2I cell)

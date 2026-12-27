@@ -68,7 +68,7 @@ public sealed class RiftPlanner(GameCatalog catalog)
             Level = CalculateMonsterLevel(fightLevel) - BaseDifficulty.LevelBonus,
             NextZoneId = null,
             IsInitiallyUnlocked = false,
-            TileTexturePath = boss.TileTexturePath,
+            TerrainId = boss.TerrainId,
             SceneryId = boss.SceneryId,
             AmbientColor = boss.AmbientColor,
             LightColor = boss.LightColor,

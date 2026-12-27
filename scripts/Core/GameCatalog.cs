@@ -122,7 +122,10 @@ public sealed class GameCatalog
 
     public ZoneDefinition FinalLair => Zones.Last(zone => zone.Kind == ZoneKind.Boss);
     public IReadOnlyList<SceneryDefinition> Sceneries { get; } = LoadTable<SceneryDefinition>("sceneries");
+    public IReadOnlyList<TerrainDefinition> Terrains { get; } = LoadTable<TerrainDefinition>("terrains");
     public IReadOnlyList<ZoneDefinition> Zones { get; } = LoadTable<ZoneDefinition>("zones");
+
+    public TerrainDefinition GetTerrain(string terrainId) => Terrains.Single(terrain => terrain.Id == terrainId);
 
     public SceneryDefinition? FindScenery(ZoneDefinition zone)
     {

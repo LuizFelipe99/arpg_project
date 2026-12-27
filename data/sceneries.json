@@ -2,7 +2,6 @@
   {
     "id": "oak_village",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_village.png",
     "detailChance": 0.07,
     "trees": [
       {
@@ -79,7 +78,6 @@
   {
     "id": "dark_grove",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_forest.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -150,7 +148,6 @@
   {
     "id": "crypt",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_crypt.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -217,7 +214,6 @@
   {
     "id": "void_sanctum",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_void_sanctum.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -280,7 +276,6 @@
   {
     "id": "clockwork_hall",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_clockwork_hall.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -331,7 +326,6 @@
   {
     "id": "ember_rift",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_ember.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -402,7 +396,6 @@
   {
     "id": "frost_village",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_frost_village.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -471,7 +464,6 @@
   {
     "id": "tundra",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_tundra.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -534,7 +526,6 @@
   {
     "id": "frozen_lake",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_frozen_lake.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -597,7 +588,6 @@
   {
     "id": "ice_citadel",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_ice_citadel.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -660,7 +650,6 @@
   {
     "id": "harbor_village",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_harbor_village.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -729,7 +718,6 @@
   {
     "id": "shipwreck_beach",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_shipwreck_beach.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -796,7 +784,6 @@
   {
     "id": "sunken_swamp",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_sunken_swamp.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -859,7 +846,6 @@
   {
     "id": "drowned_temple",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_drowned_temple.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -926,7 +912,6 @@
   {
     "id": "cinder_village",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_cinder_village.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -995,7 +980,6 @@
   {
     "id": "ash_fields",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_ash_fields.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1066,7 +1050,6 @@
   {
     "id": "lava_river",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_lava_river.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1125,7 +1108,6 @@
   {
     "id": "magma_forge",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_magma_forge.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -1180,7 +1162,6 @@
   {
     "id": "red_mines",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_red_mines.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1259,7 +1240,6 @@
   {
     "id": "tide_grotto",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_tide_grotto.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1330,7 +1310,6 @@
   {
     "id": "crystal_caverns",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_crystal_caverns.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1393,7 +1372,6 @@
   {
     "id": "obsidian_caldera",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_obsidian_caldera.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1456,7 +1434,6 @@
   {
     "id": "umbral_sanctuary",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_umbral_sanctuary.png",
     "detailChance": 0.05,
     "trees": [
       {
@@ -1525,7 +1502,6 @@
   {
     "id": "dawnless_grove",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_dawnless_grove.png",
     "detailChance": 0.07,
     "trees": [
       {
@@ -1584,7 +1560,6 @@
   {
     "id": "eclipse_necropolis",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_eclipse_necropolis.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1647,7 +1622,6 @@
   {
     "id": "violet_abyss",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_violet_abyss.png",
     "detailChance": 0.06,
     "trees": [
       {
@@ -1702,7 +1676,6 @@
   {
     "id": "sunless_cathedral",
     "propScale": 2,
-    "fringeTexturePath": "res://assets/pixel_crawler/fringe_sunless_cathedral.png",
     "detailChance": 0.05,
     "trees": [
       {

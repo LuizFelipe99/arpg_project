@@ -20,7 +20,7 @@
     "unlockRiftLevel": 25,
     "arenaName": "Coração da Fenda",
     "baseLairId": "act4_boss",
-    "tileTexturePath": "res://assets/tiles/void_sanctum.png",
+    "terrainId": "void_sanctum",
     "sceneryId": "void_sanctum",
     "ambientColor": "5a2a48",
     "lightColor": "ff7aa8",

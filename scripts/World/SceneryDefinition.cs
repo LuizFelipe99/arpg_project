@@ -5,7 +5,6 @@ public sealed record SceneryProp(string TexturePath, float Weight);
 public sealed record SceneryDefinition(
     string Id,
     float PropScale,
-    string FringeTexturePath,
     float DetailChance,
     IReadOnlyList<SceneryProp> Trees,
     IReadOnlyList<SceneryProp> Bushes,
