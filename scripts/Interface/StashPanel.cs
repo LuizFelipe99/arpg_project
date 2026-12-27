@@ -49,7 +49,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
     public bool IsReceiving => Visible;
 
     public string InventoryHint => _currencyView.Visible
-        ? "Clique nas essências: guardar 1   •   Shift: guardar todas"
+        ? "Cristais: guarde pela aba ao lado"
         : "Clique: guardar na aba aberta   •   Ctrl + clique: na aba que recebe o tipo";
 
     public string CurrencyHint => "Clique: guardar 1 no baú   •   Shift + clique: guardar todas";

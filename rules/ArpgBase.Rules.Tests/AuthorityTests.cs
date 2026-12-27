@@ -282,6 +282,39 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task CrystalsDoNotTakeBackpackSlots()
+    {
+        var state = await CreateAccountAsync();
+        var generator = new LootGenerator(Catalog, new Random(1));
+        var items = Enumerable.Range(0, Character.InventoryCapacity)
+            .Select(_ => generator.Generate(1, LootQuality.Normal, 0f))
+            .ToList();
+        var fullHero = new Character(Hero(state) with { Inventory = items }, Catalog);
+        var crystalHero = new Character(Hero(state) with { Inventory = items.Take(items.Count - 1).ToList() }, Catalog);
+        var currencyIds = Catalog.Essences.Select(essence => essence.Id).Concat(Catalog.Gems.Select(gem => gem.Id)).ToList();
+
+        Assert.True(fullHero.IsInventoryFull);
+        Assert.All(currencyIds, currencyId => Assert.True(fullHero.TryCollectCurrency(currencyId)));
+        Assert.All(currencyIds, currencyId => Assert.True(crystalHero.TryCollectCurrency(currencyId)));
+        Assert.Equal(currencyIds.Count, fullHero.CarriedCurrencyCount);
+        Assert.True(crystalHero.TryCollect(items[^1]));
+    }
+
+    [Fact]
+    public void EveryCrystalHasItsPlaceOnTheBoard()
+    {
+        var currencyIds = Catalog.Essences.Select(essence => essence.Id).Concat(Catalog.Gems.Select(gem => gem.Id));
+        var groupsById = Catalog.StashCurrencyGroups.ToDictionary(group => group.Id);
+
+        Assert.Equal(currencyIds.Order(), Catalog.StashCurrencySlots.Select(slot => slot.CurrencyId).Order());
+        Assert.All(Catalog.StashCurrencySlots, slot =>
+        {
+            Assert.InRange(slot.Row, 0, groupsById[slot.GroupId].Rows - 1);
+            Assert.InRange(slot.Column, 0, groupsById[slot.GroupId].Columns - 1);
+        });
+    }
+
+    [Fact]
     public async Task TheWholeWorldOpensWithoutAnyQuest()
     {
         var state = await CreateAccountAsync();

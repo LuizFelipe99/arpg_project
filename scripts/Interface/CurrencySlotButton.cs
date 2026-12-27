@@ -5,7 +5,7 @@ namespace ArpgBase.Interface;
 
 public partial class CurrencySlotButton : Button
 {
-    private const float IconMargin = 7f;
+    private const float IconMarginRatio = 0.13f;
     private const int CountFontSize = 13;
 
     private static readonly Color EmptyTint = new(1f, 1f, 1f, 0.32f);
@@ -61,7 +61,8 @@ public partial class CurrencySlotButton : Button
             DrawRect(new Rect2(Vector2.Zero, Size), HeldBorderColor, false, HeldBorderWidth);
         }
 
-        var iconRect = new Rect2(Vector2.One * IconMargin, Size - Vector2.One * IconMargin * 2f);
+        var iconMargin = Size * IconMarginRatio;
+        var iconRect = new Rect2(iconMargin, Size - iconMargin * 2f);
         DrawTextureRect(_icon, iconRect, false, _count == 0 ? EmptyTint : Colors.White);
         if (_count == 0)
         {
