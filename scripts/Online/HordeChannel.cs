@@ -9,9 +9,6 @@ namespace ArpgBase.Online;
 
 public partial class HordeChannel : Node
 {
-    private const int PhysicsFramesPerSnapshot = 3;
-    private const int SnapshotTransferChannel = 2;
-
     private GameRoom _room = null!;
     private EnemyHorde _horde = null!;
     private ZoneNavigator _navigator = null!;
@@ -22,7 +19,6 @@ public partial class HordeChannel : Node
     private HordeAuthority _authority = HordeAuthority.None;
     private int _expeditionId;
     private int _rosterSourceId;
-    private int _allyStrikerId;
     private bool _isAwaitingRoster;
     private bool _hasRoster;
 
@@ -34,8 +30,7 @@ public partial class HordeChannel : Node
     public bool IsLeading => IsInSharedMap && _authority.AuthorityId == OwnId && !_isAwaitingRoster;
     public bool IsMirroring => IsInSharedMap && IsAuthorityKnown && _authority.AuthorityId != OwnId;
     public int AuthorityId => _authority.AuthorityId;
-    private bool IsFromAuthority => IsAuthorityKnown && SenderId == _authority.AuthorityId;
-    private bool IsFromRosterSource => SenderId == _rosterSourceId || IsFromAuthority;
+    private bool IsFromRosterSource => SenderId == _rosterSourceId || IsFromAuthority(SenderId);
 
     public void Initialize(GameRoom room, EnemyHorde horde, ZoneNavigator navigator, GameCatalog catalog, Player player)
     {
@@ -56,10 +51,9 @@ public partial class HordeChannel : Node
         horde.EnemyDied += ReportDeath;
         horde.EnemyShot += ReportShot;
         horde.MinionSummoned += ReportMinion;
-        horde.EnemyHitReported += ReportAllyHit;
-        horde.EnemyStatusReported += ReportAllyStatus;
-        horde.EnemyDragReported += ReportAllyDrag;
     }
+
+    public bool IsFromAuthority(int senderId) => IsAuthorityKnown && senderId == _authority.AuthorityId;
 
     public void EnterZone(HordeRole role, int expeditionId, DifficultyDefinition difficulty)
     {
@@ -87,31 +81,6 @@ public partial class HordeChannel : Node
         RefreshRemoteTargets();
         ElectAuthority();
         ScaleHealthForGroup();
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        var isSnapshotFrame = Engine.GetPhysicsFrames() % PhysicsFramesPerSnapshot == 0;
-        if (!IsLeading || !isSnapshotFrame || Presence.NearbyPlayers.Count == 0)
-        {
-            return;
-        }
-
-        var awakeEnemies = _horde.Enemies.Where(enemy => enemy.IsAwake && enemy.IsAlive).ToList();
-        if (awakeEnemies.Count == 0)
-        {
-            return;
-        }
-
-        var networkIds = awakeEnemies.Select(enemy => enemy.NetworkId).ToArray();
-        var positions = awakeEnemies.Select(enemy => enemy.GlobalPosition).ToArray();
-        var healths = awakeEnemies.Select(enemy => enemy.Health).ToArray();
-        var attackCounts = awakeEnemies.Select(enemy => enemy.AttackCount).ToArray();
-        var statusMasks = awakeEnemies.Select(enemy => (int)enemy.Status.Mask).ToArray();
-        foreach (var memberId in Presence.NearbyPlayers.Keys)
-        {
-            RpcId(memberId, MethodName.ReceiveSnapshot, networkIds, positions, healths, attackCounts, statusMasks);
-        }
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
@@ -199,34 +168,6 @@ public partial class HordeChannel : Node
         Claim();
     }
 
-    [Rpc(
-        MultiplayerApi.RpcMode.AnyPeer,
-        TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered,
-        TransferChannel = SnapshotTransferChannel)]
-    private void ReceiveSnapshot(
-        int[] networkIds, Vector2[] positions, float[] healths, int[] attackCounts, int[] statusMasks)
-    {
-        var count = networkIds.Length;
-        var hasMatchingLengths = positions.Length == count && healths.Length == count
-            && attackCounts.Length == count && statusMasks.Length == count;
-        if (!IsMirroring || !IsFromAuthority || !hasMatchingLengths)
-        {
-            return;
-        }
-
-        for (var index = 0; index < count; index++)
-        {
-            var isValid = positions[index].IsFinite() && float.IsFinite(healths[index]);
-            if (!isValid || _horde.FindByNetworkId(networkIds[index]) is not { IsReplica: true } replica)
-            {
-                continue;
-            }
-
-            replica.Mirror(new EnemyReplicaState(
-                positions[index], healths[index], attackCounts[index], (StatusMask)statusMasks[index]));
-        }
-    }
-
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveDeath(int expeditionId, int networkId, int killerId)
     {
@@ -252,51 +193,10 @@ public partial class HordeChannel : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveAllyHit(
-        int networkId, float amount, bool isCritical, Vector2 direction, int element, bool isPeriodic)
-    {
-        var isValid = float.IsFinite(amount) && amount >= 0f && direction.IsFinite()
-            && Enum.IsDefined((Element)element);
-        if (!isValid || FindStruckEnemy(networkId) is not { } enemy)
-        {
-            return;
-        }
-
-        _allyStrikerId = SenderId;
-        enemy.TakeDamage(
-            new DamageHit(amount, isCritical, direction, _player, (Element)element, isPeriodic, IsFromAlly: true));
-        _allyStrikerId = 0;
-    }
-
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveAllyStatus(int networkId, int kind, float value)
-    {
-        var isValid = float.IsFinite(value) && value >= 0f && Enum.IsDefined((StatusKind)kind);
-        if (!isValid || FindStruckEnemy(networkId) is not { } enemy)
-        {
-            return;
-        }
-
-        enemy.ApplyAllyStatus(new StatusApplication((StatusKind)kind, value), _player);
-    }
-
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveAllyDrag(int networkId, Vector2 destination, float speed)
-    {
-        var isValid = destination.IsFinite() && float.IsFinite(speed) && speed >= 0f;
-        if (!isValid || FindStruckEnemy(networkId) is not { } enemy)
-        {
-            return;
-        }
-
-        enemy.Drag(destination, speed);
-    }
-
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveStrike(float amount, float slow)
     {
         var isValid = float.IsFinite(amount) && amount >= 0f && float.IsFinite(slow);
-        if (!IsMirroring || !IsFromAuthority || !isValid)
+        if (!IsMirroring || !IsFromAuthority(SenderId) || !isValid)
         {
             return;
         }
@@ -308,7 +208,7 @@ public partial class HordeChannel : Node
     private void ReceiveShot(int networkId, Vector2 direction)
     {
         var isValid = direction.IsFinite() && !direction.IsZeroApprox();
-        if (!IsMirroring || !IsFromAuthority || !isValid)
+        if (!IsMirroring || !IsFromAuthority(SenderId) || !isValid)
         {
             return;
         }
@@ -462,16 +362,6 @@ public partial class HordeChannel : Node
         return IsInSharedMap && expeditionId == _expeditionId && _horde.IsMirroringAuthority && IsFromRosterSource;
     }
 
-    private Enemy? FindStruckEnemy(int networkId)
-    {
-        if (!IsLeading || !Presence.NearbyPlayers.ContainsKey(SenderId))
-        {
-            return null;
-        }
-
-        return _horde.FindByNetworkId(networkId) is { IsAlive: true } enemy ? enemy : null;
-    }
-
     private Enemy? CreateReplica(int networkId, string definitionId, int level, bool isElite, Vector2 position)
     {
         if (_catalog.FindEnemy(definitionId) is not { } definition)
@@ -586,7 +476,7 @@ public partial class HordeChannel : Node
             return;
         }
 
-        var killerId = hit.IsFromAlly ? _allyStrikerId : OwnId;
+        var killerId = hit.IsFromAlly ? _room.AllyStrikes.StrikerId : OwnId;
         foreach (var memberId in _room.MemberNames.Keys)
         {
             RpcId(memberId, MethodName.ReceiveDeath, _expeditionId, enemy.NetworkId, killerId);
@@ -604,49 +494,6 @@ public partial class HordeChannel : Node
         {
             RpcId(memberId, MethodName.ReceiveShot, enemy.NetworkId, direction);
         }
-    }
-
-    private void ReportAllyHit(Enemy enemy, DamageHit hit)
-    {
-        if (!IsMirroring)
-        {
-            return;
-        }
-
-        RpcId(
-            _authority.AuthorityId,
-            MethodName.ReceiveAllyHit,
-            enemy.NetworkId,
-            hit.Amount,
-            hit.IsCritical,
-            hit.Direction,
-            (int)hit.Element,
-            hit.IsPeriodic);
-    }
-
-    private void ReportAllyStatus(Enemy enemy, StatusApplication application)
-    {
-        if (!IsMirroring)
-        {
-            return;
-        }
-
-        RpcId(
-            _authority.AuthorityId,
-            MethodName.ReceiveAllyStatus,
-            enemy.NetworkId,
-            (int)application.Kind,
-            application.Value);
-    }
-
-    private void ReportAllyDrag(Enemy enemy, Vector2 destination, float speed)
-    {
-        if (!IsMirroring)
-        {
-            return;
-        }
-
-        RpcId(_authority.AuthorityId, MethodName.ReceiveAllyDrag, enemy.NetworkId, destination, speed);
     }
 
     private void ScaleHealthForGroup()

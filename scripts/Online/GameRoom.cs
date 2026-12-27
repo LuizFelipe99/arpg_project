@@ -7,7 +7,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 25;
+    private const int ProtocolVersion = 26;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -36,6 +36,8 @@ public partial class GameRoom : Node
 
     public RiftChannel Rifts { get; private set; } = null!;
     public MapMechanicChannel Mechanics { get; private set; } = null!;
+    public HordeSnapshotChannel HordeSnapshots { get; private set; } = null!;
+    public AllyStrikeChannel AllyStrikes { get; private set; } = null!;
 
     public void Initialize(Character character)
     {
@@ -45,6 +47,10 @@ public partial class GameRoom : Node
         Rifts.Initialize(this);
         Mechanics = new MapMechanicChannel { Name = "MapMechanicChannel" };
         AddChild(Mechanics);
+        HordeSnapshots = new HordeSnapshotChannel { Name = "HordeSnapshotChannel" };
+        AddChild(HordeSnapshots);
+        AllyStrikes = new AllyStrikeChannel { Name = "AllyStrikeChannel" };
+        AddChild(AllyStrikes);
         Multiplayer.PeerConnected += GreetMember;
         Multiplayer.PeerDisconnected += ForgetMember;
         Multiplayer.ConnectedToServer += HandleConnection;
