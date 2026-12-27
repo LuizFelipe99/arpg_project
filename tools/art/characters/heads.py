@@ -62,7 +62,7 @@ class HeadPainter:
     def _viking(self):
         turn, brush, x, y = self.turn, self.brush, self.x, self.y
         beard = self.skin.beard
-        self._horn(-90 if turn.side >= 0 else 90)
+        self._horn(90 if turn.side >= 0 else -90)
         if turn.is_away or turn.side > 0.6:
             self._braid(beard, behind=not turn.is_away)
         hair = [(x - 37, y - 16), (x + 37, y - 16), (x + 38, y + 14), (x + 27, y + 36), (x, y + 41), (x - 27, y + 36), (x - 38, y + 14)]
@@ -75,7 +75,7 @@ class HeadPainter:
         self._helmet()
         if turn.is_away:
             self._braid(beard, behind=False)
-        self._horn(90 if turn.side >= 0 else -90)
+        self._horn(-90 if turn.side >= 0 else 90)
 
     def _viking_beard(self, color):
         turn, brush, x, y = self.face, self.brush, self.x, self.y

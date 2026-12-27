@@ -53,6 +53,55 @@ public sealed class HeroRigTests
         }
     }
 
+    [Fact]
+    public void HeavyWeaponsPointUpInEveryViewWhileResting()
+    {
+        var hold = Catalog.HeroGrips.Holds.Single(entry => entry.IsTwoHanded);
+        var shoulders = new HeroShoulders(new Vector2(-20f, 0f), new Vector2(20f, 0f));
+
+        for (var viewIndex = 0; viewIndex < HeroView.Count; viewIndex++)
+        {
+            Assert.True(Mathf.Sin(hold.Rest(shoulders, new HeroView(viewIndex), 0f).Angle) < -0.2f, $"vista {viewIndex}");
+        }
+    }
+
+    [Theory]
+    [InlineData(-90f)]
+    [InlineData(-29f)]
+    [InlineData(0f)]
+    [InlineData(89f)]
+    public void TheArmFollowsOnlyPartOfTheSwing(float offsetDegrees)
+    {
+        var hold = Catalog.HeroGrips.Holds.Single(entry => entry.Id == "Blade");
+        var shoulders = new HeroShoulders(Vector2.Zero, Vector2.Zero);
+        var offset = Mathf.DegToRad(offsetDegrees);
+
+        var pose = hold.Aim(shoulders, new HeroView(2), new HeroAim(0f, offset, 0f, 0f), 48f);
+
+        Assert.Equal(offset, pose.Angle, Tolerance);
+        Assert.True(Mathf.Abs(pose.Hand.Angle()) <= Mathf.Abs(offset) * 0.5f + Tolerance);
+        Assert.True(pose.Hand.Length() <= 48f);
+    }
+
+    [Fact]
+    public void ARaisedWeaponLiftsTheWholeArm()
+    {
+        var hold = Catalog.HeroGrips.Holds.Single(entry => entry.Id == "Blade");
+        var shoulders = new HeroShoulders(Vector2.Zero, Vector2.Zero);
+
+        var pose = hold.Aim(shoulders, new HeroView(0), new HeroAim(Mathf.Pi / 2f, Mathf.Pi, 0f, 1f), 48f);
+
+        Assert.True(pose.Hand.Y < -30f);
+    }
+
+    [Fact]
+    public void OnlyTheFrontDiagonalHidesTheFarShoulder()
+    {
+        var views = Enumerable.Range(0, HeroView.Count).Select(index => new HeroView(index));
+
+        Assert.Equal([1], views.Where(view => view.HasOffShoulderBehind).Select(view => view.Index));
+    }
+
     [Theory]
     [InlineData(0f, 1f, 0, false)]
     [InlineData(1f, 1f, 1, false)]

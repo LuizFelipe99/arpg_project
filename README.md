@@ -668,13 +668,13 @@ Os arcos (`tools/art/generate_bows.py`) e os Strongbox (`tools/art/generate_stro
 
 Todas as aparências animadas são desenhadas por `tools/art/characters`, com o mesmo traço e em cinco vistas. As folhas de antes ficam em `tools/art/directional_references` e `tools/art/skin_references`, só como referência.
 
-**Braços, arma e escudo.** O corpo é desenhado sem braços. O jogo monta os braços por cima, dobra o cotovelo e prende a arma no punho, então ela acompanha a mão parado, andando e atacando. Marretas, machados grandes e o arco usam as duas mãos (o arco, só no ataque). O escudo equipado aparece no outro braço e vai para a frente nas magias de escudo. Os amigos veem o seu escudo no co-op.
+**Braços, arma e escudo.** O corpo é desenhado sem braços. O jogo monta os braços por cima, dobra o cotovelo e prende a arma no punho, então ela acompanha a mão parado, andando e atacando. Marretas, machados grandes e o arco usam as duas mãos (o arco, só no ataque). O escudo equipado aparece no outro braço e vai para a frente nas magias de escudo. No golpe, a mão faz um arco curto na frente do corpo e o punho gira a arma; de costas, a arma passa por trás do herói. Nas diagonais de frente, o ombro mais distante fica atrás do peito. Os amigos veem o seu escudo no co-op.
 
 - `data/weapon_grips.json`: `holds` é a pose de cada tipo de arma e `grips` diz, para cada textura, o ponto do cabo que vai na mão, a segunda mão e a ponta. Arma nova precisa de uma linha; um teste confere.
 - `data/skin_rigs.json`: posição dos ombros em cada quadro. É gerado, não edite.
 - `arms.png`: peças do braço. `portrait.png`: retrato da janela de personagem e dos Cosméticos.
 
-Para gerar de novo (Python 3 com Pillow): `python tools/art/characters/generate_characters.py`, ou com o id de uma aparência. Para conferir sem abrir o jogo: `python tools/art/characters/preview.py viking_raider build/previa axe_iron`, que grava uma folha com as vistas e um GIF andando.
+Para gerar de novo (Python 3 com Pillow): `python tools/art/characters/generate_characters.py`, ou com o id de uma aparência. Para conferir sem abrir o jogo: `python tools/art/characters/preview.py viking_raider build/previa axe_iron`, que grava uma folha com as vistas, uma folha com o golpe quadro a quadro e um GIF andando.
 
 **Agente de arte.** `.claude/agents/artista-de-personagens.md` é um agente do Claude Code só para desenho e movimento dos heróis, com as regras em `.claude/skills/arte-de-personagem`. Peça, por exemplo: "use o artista-de-personagens para criar uma aparência nova do Viking".
 

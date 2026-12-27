@@ -2,10 +2,10 @@
   "holds": [
     { "id": "Empty", "handForward": 2, "handDown": 44, "angle": 80, "isTwoHanded": false },
     { "id": "Blade", "handForward": 26, "handDown": 28, "angle": -52, "isTwoHanded": false },
-    { "id": "Heavy", "handForward": 12, "handDown": 33, "angle": -16, "isTwoHanded": true },
-    { "id": "Staff", "handForward": 29, "handDown": 22, "angle": -82, "isTwoHanded": false },
+    { "id": "Heavy", "handForward": 12, "handDown": 33, "angle": -25, "isTwoHanded": true },
+    { "id": "Staff", "handForward": 34, "handDown": 24, "angle": -66, "isTwoHanded": false },
     { "id": "Wand", "handForward": 29, "handDown": 22, "angle": -38, "isTwoHanded": false },
-    { "id": "Bow", "handForward": 30, "handDown": 28, "angle": 42, "isTwoHanded": false }
+    { "id": "Bow", "handForward": 30, "handDown": 30, "angle": 72, "isTwoHanded": false }
   ],
   "grips": [
     { "weapon": "axe_iron", "holdId": "Blade", "x": 76, "y": 114, "artAngle": -45, "supportDistance": 0, "tipDistance": 78 },
