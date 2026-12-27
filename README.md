@@ -57,6 +57,7 @@ O jogo abre na tela de login (`scenes/Login.tscn`).
 | Mercado dos jogadores | Não tem | Na banca do mercado de qualquer cidade |
 
 - O personagem online começa do zero: nada do offline é enviado, porque o arquivo pode ter sido editado.
+- **Criar conta** pede nome de 3 a 20 letras sem acento, números ou `_`, e senha de 8 caracteres ou mais. O aviso embaixo da senha conta os caracteres enquanto a pessoa digita, e o jogo confere os dois antes de chamar o servidor (`CredentialRules`).
 - **Lembrar minha conta** guarda neste computador uma sessão que vale 30 dias, nunca a senha.
 - O endereço do servidor fica na tela de login. O padrão está em `data/online.json`.
 - **O servidor decide:** loot, XP, essências, gemas, bancada, mercadora, Caçadora, contratos e trocas. O jogo pede e espera a resposta. Combate e movimento não esperam.
