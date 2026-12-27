@@ -8,7 +8,7 @@ public sealed record RiftBossDefinition(
     int UnlockRiftLevel,
     string ArenaName,
     string BaseLairId,
-    string TileTexturePath,
+    string TerrainId,
     string SceneryId,
     string AmbientColor,
     string LightColor,

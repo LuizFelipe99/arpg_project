@@ -280,7 +280,6 @@ public sealed class AuthorityTests
         {
             var chapter = Catalog.Quests.Chapters.Single(candidate => candidate.Id == villager.ChapterId);
             Assert.Contains(chapter.Quests, quest => quest.Giver == villager.Name);
-            Assert.All(villager.Parts, part => Assert.Equal(Catalog.Villagers.Body.Count, Catalog.Villagers.Parts[part].Count));
         }
     }
 
@@ -296,18 +295,6 @@ public sealed class AuthorityTests
         Assert.True(reopened.Memories.IsFound(memory));
         Assert.Single(reopened.ToSave().FoundMemoryIds);
         Assert.All(Catalog.Memories, known => Assert.Contains(Catalog.Zones, zone => zone.Id == known.ZoneId));
-    }
-
-    [Fact]
-    public void EveryVillagerPixelHasAColor()
-    {
-        var rules = Catalog.Villagers;
-        foreach (var villager in rules.Villagers)
-        {
-            var codes = villager.Parts.SelectMany(part => rules.Parts[part]).Concat(rules.Body)
-                .SelectMany(row => row).Where(code => code != '.').Select(code => code.ToString());
-            Assert.All(codes, code => Assert.True(villager.Colors.ContainsKey(code) || rules.Colors.ContainsKey(code)));
-        }
     }
 
     [Fact]

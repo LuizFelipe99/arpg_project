@@ -23,7 +23,7 @@ public sealed record ZoneDefinition(
     int Act,
     ZoneKind Kind,
     int Level,
-    string TileTexturePath,
+    string TerrainId,
     string AmbientColor,
     string LightColor,
     string? NextZoneId,
