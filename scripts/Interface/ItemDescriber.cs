@@ -25,7 +25,7 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
             + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n")
             + DescribeRarity(rarity)
             + DescribeFocus(definition)
-            + DescribeAffinity(definition)
+            + DescribeAffinity(definition, showsRanges)
             + DescribeBuild(definition)
             + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
@@ -135,10 +135,12 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
         return definition.Focus is null ? string.Empty : $"[color=#{MutedColorHex}]{definition.Focus}[/color]\n";
     }
 
-    private string DescribeAffinity(ItemDefinition definition)
+    private string DescribeAffinity(ItemDefinition definition, bool showsDetails)
     {
         var affinity = catalog.SlotAffinities.Get(definition.Slot);
-        return Localize($"[color=#{MutedColorHex}]Afinidade {affinity.Name}: {affinity.Description}[/color]\n");
+        return showsDetails
+            ? Localize($"[color=#{MutedColorHex}]Afinidade {affinity.Name}: {affinity.Description}[/color]\n")
+            : Localize($"[color=#{MutedColorHex}]Afinidade {affinity.Name}[/color]\n");
     }
 
     private string DescribeBuild(ItemDefinition definition)
