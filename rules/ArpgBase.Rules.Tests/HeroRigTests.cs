@@ -123,7 +123,7 @@ public sealed class HeroRigTests
         {
             Assert.NotNull(bow.String);
             Assert.True(bow.String.X < bow.X);
-            Assert.True(bow.String.FindNock(1f, new HeroView(2)).X < bow.String.RestPoint.X);
+            Assert.True(bow.String.FindNock(1f).X < bow.String.RestPoint.X);
         });
     }
 
@@ -138,6 +138,60 @@ public sealed class HeroRigTests
             var pulled = motion.Keys.ToList().FindIndex(key => key is { Draw: >= 1f, Hold: 1f });
             Assert.True(pulled >= 0, motion.Id);
             Assert.Contains(motion.Keys.Skip(pulled), key => key.Hold == 0f);
+        });
+    }
+
+    [Fact]
+    public void EveryViewButTheProfileHasItsOwnBowStance()
+    {
+        Assert.Equal([0, 1, 3, 4], Catalog.HeroGrips.BowStances.Select(stance => stance.View).Order());
+        Assert.Null(Catalog.HeroGrips.FindBowStance(new HeroView(2)));
+    }
+
+    [Fact]
+    public void TheBowStaysUprightWhileAiming()
+    {
+        Assert.All(BowPoses(), entry =>
+            Assert.True(Mathf.Abs(Mathf.Cos(entry.Pose.Angle)) > 0.6f, $"vista {entry.Stance.View}"));
+    }
+
+    [Fact]
+    public void BothHandsReachTheBowInEveryStance()
+    {
+        Assert.All(BowPoses(), entry =>
+        {
+            var turned = entry.Stance.TurnShoulders(entry.Shoulders, 1f);
+            var pull = entry.Stance.FindPullPoint(entry.Shoulders);
+            Assert.True(turned.Off.DistanceTo(entry.Pose.Hand) <= entry.ArmLength, $"arco na vista {entry.Stance.View}");
+            Assert.True(turned.Main.DistanceTo(pull) <= entry.ArmLength, $"corda na vista {entry.Stance.View}");
+            Assert.True(entry.Pose.Hand.DistanceTo(pull) > 22f, $"puxão curto na vista {entry.Stance.View}");
+        });
+    }
+
+    [Fact]
+    public void ThePullingHandStaysBelowTheFace()
+    {
+        Assert.All(BowPoses(), entry =>
+        {
+            var highest = Mathf.Min(entry.Shoulders.Main.Y, entry.Shoulders.Off.Y) - 14f;
+            Assert.True(entry.Stance.FindPullPoint(entry.Shoulders).Y >= highest, $"vista {entry.Stance.View}");
+        });
+    }
+
+    [Fact]
+    public void ThePullingElbowNeverJumps()
+    {
+        const int steps = 40;
+        Assert.All(BowPoses(), entry =>
+        {
+            var shoulder = entry.Stance.TurnShoulders(entry.Shoulders, 1f).Main;
+            var pull = entry.Stance.FindPullPoint(entry.Shoulders);
+            var elbows = Enumerable.Range(0, steps + 1)
+                .Select(step => entry.Pose.Hand.Lerp(pull, (float)step / steps))
+                .Select(hand => HeroArmBend.Reach(shoulder, hand, entry.ArmLength / 2f, entry.Stance.PullElbow).Elbow)
+                .ToList();
+            Assert.All(elbows.Zip(elbows.Skip(1)), pair =>
+                Assert.True(pair.First.DistanceTo(pair.Second) < 6f, $"vista {entry.Stance.View}"));
         });
     }
 
@@ -194,6 +248,23 @@ public sealed class HeroRigTests
         Assert.Equal(24f, near.Elbow.DistanceTo(near.Hand), Tolerance);
         Assert.True(far.Hand.X < 48f);
     }
+
+    private static IEnumerable<BowPose> BowPoses()
+    {
+        return
+            from skin in RiggedSkins
+            where skin.WeaponFolder.EndsWith("ranger_weapons")
+            let rig = Catalog.FindHeroRig(skin.Id)!
+            from stance in Catalog.HeroGrips.BowStances
+            let view = new HeroView(stance.View)
+            let shoulders = rig.GetShoulders(view, false, 0)
+            from turn in new[] { -30f, 0f, 30f }
+            let forward = new Vector2(view.Side, view.Front).Angle()
+            let pose = stance.Aim(shoulders, new HeroAim(forward, Mathf.DegToRad(turn), 0f, 0f))
+            select new BowPose(stance, shoulders, pose, rig.ArmLength);
+    }
+
+    private sealed record BowPose(HeroBowStance Stance, HeroShoulders Shoulders, HeroHandPose Pose, float ArmLength);
 
     private static void AssertReachesInEveryFrame(HeroRig rig, HeroHold hold, int frameCount)
     {

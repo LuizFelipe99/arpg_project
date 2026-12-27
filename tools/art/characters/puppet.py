@@ -34,7 +34,8 @@ BOW_STRETCH = 0.98
 BOW_DROP = -11
 BOW_SHOULDER_SHIFT = 11
 BOW_BACK_SHIFT = 0.8
-BOW_PULL_LOSS = 0.6
+BOW_TILT = 0.6
+WIDEST_BOW_TURN = 35
 STRING_COLOR = (237, 230, 209)
 STRING_OUTLINE = (31, 18, 15)
 ARROW_WOOD = (107, 74, 43)
@@ -98,6 +99,7 @@ class Puppet:
         self.grip = next((entry for entry in table["grips"] if entry["weapon"] == weapon), None)
         hold_id = self.grip["holdId"] if self.grip else "Empty"
         self.hold = next(entry for entry in table["holds"] if entry["id"] == hold_id)
+        self.stances = {stance["view"]: stance for stance in table["bowStances"]}
         weapon_folder = self.definition["weaponFolder"].replace("res://", "")
         self.weapon = weapon and Image.open(PROJECT_DIRECTORY / weapon_folder / f"{weapon}.png").convert("RGBA")
         self.shield = shield and Image.open(PROJECT_DIRECTORY / "assets" / "items" / f"{shield}.png").convert("RGBA")
@@ -135,36 +137,46 @@ class Puppet:
 
     def _compose_bow(self, canvas, body, shoulders, step, turn, aim):
         main, off = (self._place(point) for point in shoulders)
+        stance = self.stances.get(round(turn.yaw / 45))
+        squash = 1
         if aim is None:
             hand, angle = self._find_rest(off, step, turn, -1)
+            if stance:
+                off, hand = ((x + stance["restShift"], y) for x, y in (off, hand))
+                angle = math.radians(stance["restAngle"] + step.swing * 5)
             elbow, hand = bend_arm(off, hand, 1)
             pull_hand = self._find_support(hand, angle, main, step, turn, -1)
             pull_elbow, pull_hand = bend_arm(main, pull_hand, -1 if turn.front < -0.9 else 1)
+        elif stance:
+            hand, angle, squash = self._find_stance(stance, main, off, aim, turn)
+            anchor = self._find_middle(main, off, stance["pullX"], stance["pullY"])
+            off = (off[0] + stance["bowShoulder"], off[1])
+            elbow, hand = bend_arm(off, hand, stance["bowElbow"])
+            string = self._weapon_matrix(hand, angle, squash) @ (self.grip["string"]["x"], self.grip["string"]["middle"], 1)
+            nock = [blend(start, end, aim.draw) for start, end in zip(string, anchor)]
+            main = (main[0] + stance["pullShoulder"], main[1])
+            pull_elbow, pull_hand = bend_arm(main, nock, stance["pullElbow"])
         else:
             shift = math.cos(math.radians(aim.angle + aim.offset)) * BOW_SHOULDER_SHIFT
             off = (off[0] + shift, off[1])
             main = (main[0] - shift * BOW_BACK_SHIFT, main[1])
-            hand, angle = self._find_bow_aim(main, off, aim, turn)
+            hand, angle = self._find_bow_aim(main, off, aim)
             elbow, hand = bend_arm(off, hand, find_elbow_side(off, hand))
-            nock = self._weapon_matrix(hand, angle) @ (*self._find_nock(aim, turn), 1)
+            nock = self._weapon_matrix(hand, angle) @ (*self._find_nock(aim), 1)
             pull_elbow, pull_hand = bend_arm(main, nock[:2], -1)
         body_layer = lambda: self._draw(canvas, body, translate(ORIGIN[0] - CENTER, ORIGIN[1] - 250))
         shoulder_layer = lambda: self._draw_limb(canvas, 1, off, elbow)
         pull_layer = lambda: self._draw_arm(canvas, main, pull_elbow, pull_hand, angle, 0, None, turn)
-        reach_layer = lambda: self._draw_arm(canvas, main, pull_elbow, pull_hand, angle, None, None, turn)
-        pull_shoulder_layer = lambda: self._draw_limb(canvas, 0, main, pull_elbow)
 
         def bow_layer(upper_cell=1):
             if upper_cell is not None:
                 shoulder_layer()
             self._draw_limb(canvas, 2, elbow, hand)
-            self._draw_weapon(canvas, hand, angle)
-            self._draw_string(canvas, hand, angle, pull_hand, aim.hold if aim else 0)
+            self._draw(canvas, self.weapon, self._weapon_matrix(hand, angle, squash))
+            self._draw_string(canvas, hand, angle, squash, pull_hand, aim.hold if aim else 0)
             self._draw(canvas, self._cell(3), translate(*hand) @ turn_matrix(angle) @ translate(-CELL / 2, -CELL / 2))
 
-        if turn.is_away and aim:
-            layers = [bow_layer, reach_layer, body_layer, pull_shoulder_layer]
-        elif turn.is_away:
+        if turn.is_away:
             layers = [bow_layer, pull_layer, body_layer] if turn.is_straight else [bow_layer, body_layer, pull_layer]
         elif turn.front > 0.9:
             layers = [body_layer, bow_layer, pull_layer]
@@ -174,20 +186,30 @@ class Puppet:
             layer()
         return canvas.convert("RGBA")
 
-    def _find_bow_aim(self, main, off, aim, turn):
+    @staticmethod
+    def _find_middle(main, off, x, y):
+        return (main[0] + off[0]) / 2 + x, (main[1] + off[1]) / 2 + y
+
+    def _find_stance(self, stance, main, off, aim, turn):
+        tilt = math.radians(max(-WIDEST_BOW_TURN, min(WIDEST_BOW_TURN, math.remainder(aim.angle + aim.offset - 90 + turn.yaw, 360)))) * BOW_TILT
+        x, y = stance["bowX"], stance["bowY"]
+        cosine, sine = math.cos(tilt), math.sin(tilt)
+        hand = self._find_middle(main, off, x * cosine - y * sine, x * sine + y * cosine)
+        return hand, math.radians(stance["angle"]) + tilt, stance["squash"]
+
+    def _find_bow_aim(self, main, off, aim):
         angle = math.radians(aim.angle + aim.offset)
         distance = ARM_LENGTH * BOW_STRETCH
-        depth = 1 - DEPTH_LOSS * abs(turn.front) * (1 - aim.rise)
         anchor = [blend(start, end, CHEST_SHARE) for start, end in zip(off, main)]
-        return (anchor[0] + math.cos(angle) * distance, anchor[1] + BOW_DROP + math.sin(angle) * distance * depth), angle
+        return (anchor[0] + math.cos(angle) * distance, anchor[1] + BOW_DROP + math.sin(angle) * distance), angle
 
-    def _find_nock(self, aim, turn):
+    def _find_nock(self, aim):
         string = self.grip["string"]
-        return string["x"] - string["pull"] * aim.draw * (1 - BOW_PULL_LOSS * abs(turn.front)), string["middle"]
+        return string["x"] - string["pull"] * aim.draw, string["middle"]
 
-    def _draw_string(self, canvas, hand, angle, pull_hand, hold):
+    def _draw_string(self, canvas, hand, angle, squash, pull_hand, hold):
         string = self.grip["string"]
-        matrix = self._weapon_matrix(hand, angle)
+        matrix = self._weapon_matrix(hand, angle, squash)
         held = np.linalg.inv(matrix) @ (*pull_hand, 1)
         nock = [blend(start, end, hold) for start, end in zip((string["x"], string["middle"]), held)]
         layer = Image.new("RGBA", (256 * STRING_SCALE, 256 * STRING_SCALE))
@@ -288,10 +310,10 @@ class Puppet:
     def _draw_weapon(self, canvas, hand, angle):
         self._draw(canvas, self.weapon, self._weapon_matrix(hand, angle))
 
-    def _weapon_matrix(self, hand, angle):
+    def _weapon_matrix(self, hand, angle, squash=1):
         size = self.definition["weaponScale"] / self.definition["bodyScale"]
         flip = -1 if self.grip["artAngle"] and math.cos(angle) >= 0 else 1
-        matrix = translate(*hand) @ turn_matrix(angle) @ scale(size, size * flip) @ turn_matrix(-math.radians(self.grip["artAngle"]))
+        matrix = translate(*hand) @ turn_matrix(angle) @ scale(size * squash, size * flip) @ turn_matrix(-math.radians(self.grip["artAngle"]))
         return matrix @ translate(-self.grip["x"], -self.grip["y"])
 
     def _draw_shield(self, canvas, hand, turn):

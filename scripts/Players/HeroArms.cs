@@ -23,7 +23,6 @@ public sealed class HeroArms
     private readonly Node _hero;
     private readonly HeroGripRules _rules;
     private readonly HeroArm _farShoulder = new(1) { Visible = false, ShowBehindParent = true };
-    private readonly HeroArm _nearShoulder = new(0) { Visible = false };
     private readonly HeroArm _off = new(1) { Visible = false };
     private readonly HeroArm _main = new(0) { Visible = false };
     private readonly BowString _bowString = new() { Visible = false };
@@ -39,9 +38,8 @@ public sealed class HeroArms
         _hero = hero;
         _rules = rules;
         _hold = rules.GetHold(null);
-        _parts = [_farShoulder, _off, _main, _nearShoulder];
+        _parts = [_farShoulder, _off, _main];
         _farShoulder.ShowOnlyShoulder();
-        _nearShoulder.ShowOnlyShoulder();
         _off.Weapon.AddChild(_bowString);
         foreach (var part in _parts)
         {
@@ -66,7 +64,6 @@ public sealed class HeroArms
         _main.Visible = IsWorn;
         _off.Visible = IsWorn;
         _farShoulder.Visible = false;
-        _nearShoulder.Visible = false;
         if (skin.ArmsTexturePath is not { } armsPath)
         {
             return;
@@ -109,21 +106,26 @@ public sealed class HeroArms
         var frame = PlaceFrame(body, facing.IsFlipped);
         var view = facing.View;
         var aim = FindAim(frame, state);
-        var shoulders = _hold.TurnShoulders(
-            _rig.GetShoulders(view, state.IsWalking, state.FrameIndex), aim, state.Engagement);
+        var stillShoulders = _rig.GetShoulders(view, state.IsWalking, state.FrameIndex);
+        var stance = _hold.IsOffHanded ? _rules.FindBowStance(view) : null;
+        var shoulders = stance?.TurnShoulders(stillShoulders, state.Engagement)
+            ?? _hold.TurnShoulders(stillShoulders, aim, state.Engagement);
+        var rest = _hold.Rest(stance is null ? shoulders : stillShoulders, view, state.Swing);
         var pose = HeroHandPose.Blend(
-            _hold.Rest(shoulders, view, state.Swing),
-            _hold.Aim(shoulders, view, aim, _rig.ArmLength),
+            stance?.Rest(rest, state.Swing) ?? rest,
+            stance?.Aim(stillShoulders, aim) ?? _hold.Aim(shoulders, view, aim, _rig.ArmLength),
             state.Engagement);
         var restElbowSide = _hold.IsOffHanded ? 1f : view.MainElbowSide;
-        var carrierBend = BendTowards(_hold.FindShoulder(shoulders), pose.Hand, restElbowSide, state.Engagement);
+        var carrierBend = BendTowards(
+            _hold.FindShoulder(shoulders), pose.Hand, restElbowSide, state.Engagement, stance?.BowElbow);
         pose = pose with { Hand = carrierBend.Hand };
         Carrier.Bend(carrierBend, pose.Angle);
         PlaceWeapon(pose);
         if (_hold.IsOffHanded)
         {
             _farShoulder.Bend(carrierBend, 0f);
-            PlacePullArm(shoulders.Main, view, pose, state, aim);
+            var pullPoint = stance?.FindPullPoint(stillShoulders);
+            PlacePullArm(shoulders.Main, view, pose, state, FindNock(aim.Draw, pullPoint), stance?.PullElbow ?? PullElbowSide);
         }
         else
         {
@@ -169,23 +171,20 @@ public sealed class HeroArms
         }
     }
 
-    private void PlaceBowLayers(HeroView view, HeroArmsState state)
+    private void PlaceBowLayers(HeroView view)
     {
-        var isPullingAway = view.IsAway && state.Engagement >= 0.5f;
         var isShoulderBehind = !view.IsAway && view.Index > 0;
         _off.ShowBehindParent = view.IsAway;
         _off.HideShoulder(isShoulderBehind);
         _farShoulder.Visible = isShoulderBehind;
-        _main.ShowBehindParent = view.HasMainArmBehind || isPullingAway;
-        _main.HideShoulder(isPullingAway);
-        _nearShoulder.Visible = isPullingAway;
+        _main.ShowBehindParent = view.HasMainArmBehind;
     }
 
     private void PlaceLayers(HeroView view, HeroArmsState state)
     {
         if (_hold.IsOffHanded)
         {
-            PlaceBowLayers(view, state);
+            PlaceBowLayers(view);
             return;
         }
 
@@ -198,8 +197,6 @@ public sealed class HeroArms
         _off.ShowBehindParent = isOffBehind;
         _off.HideShoulder(isShoulderBehind);
         _farShoulder.Visible = isShoulderBehind;
-        _main.HideShoulder(false);
-        _nearShoulder.Visible = false;
     }
 
     private bool IsOffHandBusy(HeroArmsState state)
@@ -216,9 +213,11 @@ public sealed class HeroArms
             aimAngle, Mathf.AngleDifference(aimAngle, weaponAngle), state.Reach / _skin.BodyScale, state.Rise, state.Draw);
     }
 
-    private HeroArmBend BendTowards(Vector2 shoulder, Vector2 target, float restElbowSide, float engagement)
+    private HeroArmBend BendTowards(
+        Vector2 shoulder, Vector2 target, float restElbowSide, float engagement, float? aimedElbowSide = null)
     {
-        var elbowSide = Mathf.Lerp(restElbowSide, HeroArmBend.FindLowElbowSide(shoulder, target), engagement);
+        var aimedSide = aimedElbowSide ?? HeroArmBend.FindLowElbowSide(shoulder, target);
+        var elbowSide = Mathf.Lerp(restElbowSide, aimedSide, engagement);
         return HeroArmBend.Reach(shoulder, target, _rig!.ArmSegment, elbowSide);
     }
 
@@ -230,17 +229,24 @@ public sealed class HeroArms
         }
     }
 
-    private void PlacePullArm(Vector2 shoulder, HeroView view, HeroHandPose bow, HeroArmsState state, HeroAim aim)
+    private Vector2 FindNock(float draw, Vector2? pullPoint)
     {
         var bowFrame = Carrier.Weapon.Transform;
-        var nock = _grip?.String is { } bowString ? bowFrame * bowString.FindNock(aim.Draw, view) : bow.Hand;
+        var bowString = _grip!.String!;
+        return pullPoint is { } point
+            ? (bowFrame * bowString.RestPoint).Lerp(point, draw)
+            : bowFrame * bowString.FindNock(draw);
+    }
+
+    private void PlacePullArm(
+        Vector2 shoulder, HeroView view, HeroHandPose bow, HeroArmsState state, Vector2 nock, float pullElbowSide)
+    {
         var target = FindHangingHand(shoulder, view, -state.Swing, -1f).Lerp(nock, state.Engagement);
-        var elbowSide = Mathf.Lerp(view.MainElbowSide, PullElbowSide, state.Engagement);
+        var elbowSide = Mathf.Lerp(view.MainElbowSide, pullElbowSide, state.Engagement);
         var bend = HeroArmBend.Reach(shoulder, target, _rig!.ArmSegment, elbowSide);
         var forearmAngle = (bend.Hand - bend.Elbow).Angle();
         _main.Bend(bend, Mathf.LerpAngle(forearmAngle, bow.Angle, state.Engagement));
-        _nearShoulder.Bend(bend, 0f);
-        _bowString.Pull(bowFrame.AffineInverse() * bend.Hand, state.Hold * state.Engagement);
+        _bowString.Pull(Carrier.Weapon.Transform.AffineInverse() * bend.Hand, state.Hold * state.Engagement);
         ShowShield(view);
     }
 

@@ -7,6 +7,12 @@
     { "id": "Wand", "handForward": 29, "handDown": 22, "angle": -38, "isTwoHanded": false, "isUpright": true },
     { "id": "Bow", "handForward": 24, "handDown": 26, "angle": 72, "isTwoHanded": false, "isOffHanded": true }
   ],
+  "bowStances": [
+    { "view": 0, "bowX": 24, "bowY": 22, "angle": 30, "squash": 0.75, "pullX": -17, "pullY": -6, "bowElbow": -1, "pullElbow": -1, "bowShoulder": 0, "pullShoulder": -2, "restAngle": 80, "restShift": 0 },
+    { "view": 1, "bowX": 43, "bowY": 20, "angle": 18, "squash": 0.9, "pullX": 1, "pullY": 3, "bowElbow": 1, "pullElbow": -1, "bowShoulder": 14, "pullShoulder": 0, "restAngle": 71, "restShift": 0 },
+    { "view": 3, "bowX": 47, "bowY": -20, "angle": -20, "squash": 0.9, "pullX": 20, "pullY": 1, "bowElbow": 1, "pullElbow": 1, "bowShoulder": 22, "pullShoulder": -19, "restAngle": 40, "restShift": 34 },
+    { "view": 4, "bowX": -38, "bowY": -28, "angle": 214, "squash": 0.8, "pullX": 18, "pullY": -12, "bowElbow": 1, "pullElbow": 1, "bowShoulder": -4, "pullShoulder": 6, "restAngle": 140, "restShift": -8 }
+  ],
   "grips": [
     { "weapon": "axe_iron", "holdId": "Blade", "x": 76, "y": 114, "artAngle": -45, "supportDistance": 0, "tipDistance": 78 },
     { "weapon": "sword_north", "holdId": "Blade", "x": 77, "y": 114, "artAngle": -45, "supportDistance": 0, "tipDistance": 108 },

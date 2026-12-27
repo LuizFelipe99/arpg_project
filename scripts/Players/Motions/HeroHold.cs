@@ -73,7 +73,7 @@ public sealed record HeroHold(
     {
         if (IsOffHanded)
         {
-            return AimBow(shoulders, view, aim, armLength);
+            return AimBow(shoulders, aim, armLength);
         }
 
         var anchor = shoulders.Main.Lerp(shoulders.Off, IsTwoHanded ? TwoHandedChestRatio : ChestRatio);
@@ -84,13 +84,11 @@ public sealed record HeroHold(
         return new HeroHandPose(hand + Vector2.Left * FindOutwardShift(view, aim), FindWeaponAngle(view, aim));
     }
 
-    private static HeroHandPose AimBow(HeroShoulders shoulders, HeroView view, HeroAim aim, float armLength)
+    private static HeroHandPose AimBow(HeroShoulders shoulders, HeroAim aim, float armLength)
     {
         var angle = aim.Angle + aim.Offset;
-        var depth = 1f - DepthLoss * Mathf.Abs(view.Front) * (1f - aim.Rise);
         var anchor = shoulders.Off.Lerp(shoulders.Main, ChestRatio) + Vector2.Down * BowDrop;
-        return new HeroHandPose(
-            anchor + Vector2.FromAngle(angle) * armLength * BowStretch * new Vector2(1f, depth), angle);
+        return new HeroHandPose(anchor + Vector2.FromAngle(angle) * armLength * BowStretch, angle);
     }
 
     private float FindWeaponAngle(HeroView view, HeroAim aim)
