@@ -631,13 +631,23 @@ Os arcos (`tools/art/generate_bows.py`) e os Strongbox (`tools/art/generate_stro
 
 ## Aparências
 
-`data/skins.json` lista as aparências e as cores de elemento de cada uma, que valem para magias, ataque e ícones. As duas aparências do Duelista têm arte própria, desenhada para o jogo no mesmo estilo do Viking: espadachim de cabelo preso, casaco escuro longo, camisa clara, ombreira de metal e capa. Lâmina Errante tem cabelo loiro e capa verde; Sombra Gélida, cabelo prateado, casaco azul-escuro e capa azul. Ficam em `assets/skins/duelist_blade` e `assets/skins/duelist_shadow`. As cores físicas delas são escuras e sem branco (violeta e azul acinzentado), também para evitar clarões fortes. A troca fica na janela de personagem (C). Uma aparência com `skillFolder` usa os ícones de magia dessa pasta no lugar dos normais, nas magias do elemento com cor própria; o Arquimago tem só os de fogo, e uma magia sem ícone na pasta usa o normal.
+`data/skins.json` lista as aparências e as cores de elemento de cada uma, que valem para magias, ataque e ícones. As duas aparências do Duelista têm arte própria, desenhada para o jogo no mesmo estilo do Viking: espadachim de cabelo preso, casaco escuro longo, camisa clara, ombreira de metal e capa. Lâmina Errante tem cabelo loiro e capa verde; Sombra Gélida, cabelo prateado, casaco azul-escuro e capa azul. Ficam em `assets/skins/duelist_blade` e `assets/skins/duelist_shadow`. As cores físicas delas são escuras e sem branco (violeta e azul acinzentado), também para evitar clarões fortes. A troca fica na aba **Aparências** da janela de cosméticos. Uma aparência com `skillFolder` usa os ícones de magia dessa pasta no lugar dos normais, nas magias do elemento com cor própria; o Arquimago tem só os de fogo, e uma magia sem ícone na pasta usa o normal.
 
 As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do Patrulheiro do Ocaso eram em cores chapadas e ganharam sombreado suave com `tools/art/shade_skins.py`: cada parte do corpo (cabelo, capuz, capa, roupa) recebe volume com luz do alto à esquerda, puxada para o amarelo, e sombra puxada para o roxo, mais leve na pele para o rosto não manchar. As folhas originais ficam em `tools/art/skin_references`. O Arquimago e os Vikings já eram sombreados e não mudaram.
 
+**Aparências por classe.** Cada família tem três aparências próprias, além das que já existiam:
+
+- Mago: Astrônomo da Meia-Noite, Druida do Bosque e Arauto do Vazio.
+- Guerreiro: Paladino do Sol, Ronin Carmesim e Cavaleiro Dracônico.
+- Arqueiro: Sentinela Élfica, Corvo da Noite e Nômade das Dunas.
+
+As três especializações de uma família usam qualquer aparência dela; `classId` diz a família, e a primeira da lista é a `titleSkinId` da especialização. Todas estão liberadas. Para exigir uma conquista, acrescente `unlock`, `amount` e `targetId` em `data/skins.json`, com os mesmos valores das auras.
+
+Essas nove são arte original do projeto, desenhada por código em `tools/art/heroes` (frente e costas, parado e andando): `python tools/art/heroes/generate_heroes.py`, com `Pillow` e `cairocffi`; passe os ids para gerar só algumas. Depois rode `node tools/art/generate_skin_spins.mjs`. O giro do Astrônomo, do Druida e do Cavaleiro Dracônico sai direto do `generate_heroes.py`, para não deformar o anel e os chifres. Não edite o PNG: mude o desenho e gere de novo.
+
 ### Cosméticos
 
-Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre três abas, **Auras**, **Bolsinho** e **Títulos**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`AuraId`, `CompanionOutfitId` e `TitleId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os três tipos.
+Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janela de personagem (C) abre quatro abas, **Aparências**, **Auras**, **Bolsinho** e **Títulos**, que mostram cada opção e, nas bloqueadas, o que falta fazer. A escolha fica no personagem (`SkinId`, `AuraId`, `CompanionOutfitId` e `TitleId`); saves antigos abrem sem enfeite, com os que já mereceram liberados. As regras de liberação ficam em `Wardrobe`, iguais para os quatro tipos.
 
 **Roupas do Bolsinho** (`data/companion_outfits.json`): Couro (a de sempre), Do Bosque, Marujo, Agasalhado, Fagulha e Noturno (chefes dos atos 1 a 5), Diabrete (vencer o Inferno) e Real (Paragon 25). Cada uma troca as cores e tem um acessório próprio, desenhado por código em `CompanionSprite`. Os amigos não veem o seu Bolsinho, como antes.
 

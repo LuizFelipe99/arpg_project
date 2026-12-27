@@ -56,7 +56,6 @@ public sealed class Character
         Quests = new QuestLog(catalog, World, save.QuestProgress, save.ClaimedQuestIds, save.FollowedQuestId);
         Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
         Memories.Changed += NotifyChange;
-        Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(
             catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
         Skills.Changed += NotifyPowerChange;
@@ -82,6 +81,8 @@ public sealed class Character
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
+        Skins = new Wardrobe<SkinDefinition>(catalog.FindSkins(Class), catalog, World, Paragon, save.SkinId);
+        Skins.Changed += ApplySkinChange;
         Auras = new Wardrobe<AuraDefinition>(catalog.Auras, catalog, World, Paragon, save.AuraId);
         Auras.Changed += NotifyChange;
         CompanionOutfits = new Wardrobe<CompanionOutfit>(
@@ -107,7 +108,8 @@ public sealed class Character
     public CharacterClass Class { get; }
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
-    public SkinDefinition Skin { get; private set; }
+    public SkinDefinition Skin => Skins.Worn;
+    public Wardrobe<SkinDefinition> Skins { get; }
     public Wardrobe<AuraDefinition> Auras { get; }
     public Wardrobe<CompanionOutfit> CompanionOutfits { get; }
     public Wardrobe<TitleDefinition> Titles { get; }
@@ -453,11 +455,8 @@ public sealed class Character
         return _palettes[element] = ElementPalette.Create(colors);
     }
 
-    public void WearNextSkin()
+    private void ApplySkinChange()
     {
-        var skins = _catalog.FindSkins(Class);
-        var currentIndex = skins.TakeWhile(skin => skin != Skin).Count();
-        Skin = skins[(currentIndex + 1) % skins.Count];
         _palettes.Clear();
         NotifyChange();
     }

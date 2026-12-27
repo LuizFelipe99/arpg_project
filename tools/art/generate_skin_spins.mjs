@@ -20,7 +20,13 @@ const SKINS = [
   { id: "viking_frost", horns: HORNS },
   { id: "duelist_blade" },
   { id: "duelist_shadow" },
-  { id: "ranger" }
+  { id: "ranger" },
+  { id: "mage_void" },
+  { id: "warrior_sun" },
+  { id: "warrior_ronin" },
+  { id: "archer_elf" },
+  { id: "archer_raven" },
+  { id: "archer_nomad" }
 ];
 const skinsFolder = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "assets", "skins");
 

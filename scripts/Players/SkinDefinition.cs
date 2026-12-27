@@ -23,7 +23,10 @@ public sealed record SkinDefinition(
     string ClassId,
     bool HasBackView = false,
     string? SpinTexturePath = null,
-    int SpinFrameCount = 0)
+    int SpinFrameCount = 0,
+    CosmeticUnlock Unlock = CosmeticUnlock.Always,
+    int Amount = 0,
+    string? TargetId = null) : ICosmetic
 {
     public bool IsAnimated => WalkFrameCount > 1;
 
