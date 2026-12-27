@@ -22,7 +22,7 @@ public partial class SettingsPage : VBoxContainer
     {
         var header = new PanelHeader();
         header.Initialize("Configurações", close);
-        AddThemeConstantOverride("separation", 4);
+        AddThemeConstantOverride("separation", 1);
         AddChild(header);
         AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
         AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
@@ -39,6 +39,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle(
             "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
         AddChild(CreateToggle("Mostrar as falas da história", GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
+        AddChild(CreateToggle("Mostrar as missões na tela e no mapa", GameSettings.ShowsQuests, GameSettings.ChangeQuestDisplay));
         AddChild(CreateInterfaceSizeRow());
         AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);

@@ -15,6 +15,7 @@ public static class GameSettings
 
     public static event Action? LootFilterChanged;
     public static event Action? SpellBrightnessChanged;
+    public static event Action? QuestDisplayChanged;
 
     public static float Volume => Current.Volume;
     public static float MusicVolume => Current.MusicVolume;
@@ -27,6 +28,7 @@ public static class GameSettings
     public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
     public static bool ShowsStory => Current.ShowsStory;
+    public static bool ShowsQuests => Current.ShowsQuests;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float InterfaceSize => Current.InterfaceSize;
@@ -116,6 +118,13 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeQuestDisplay(bool showsQuests)
+    {
+        _current = Current with { ShowsQuests = showsQuests };
+        Save();
+        QuestDisplayChanged?.Invoke();
+    }
+
     public static void ChangeCameraZoom(float cameraZoom)
     {
         _current = Current with { CameraZoom = cameraZoom };
@@ -202,5 +211,6 @@ public static class GameSettings
         bool ShowsFrameRate = false,
         float SpellBrightness = 1f,
         bool ShowsStory = true,
-        float InterfaceSize = InterfaceScale.Compact);
+        float InterfaceSize = InterfaceScale.Compact,
+        bool ShowsQuests = true);
 }

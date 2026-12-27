@@ -23,7 +23,7 @@
           "amount": 60,
           "reward": {
             "experience": 420,
-            "gold": 80
+            "gold": 150
           }
         },
         {
@@ -37,7 +37,7 @@
           "amount": 1,
           "reward": {
             "experience": 700,
-            "gold": 120
+            "gold": 200
           }
         },
         {
@@ -50,9 +50,13 @@
           "amount": 8,
           "reward": {
             "experience": 800,
-            "gold": 150,
+            "gold": 250,
             "essenceId": "chaos",
-            "essenceAmount": 2
+            "essenceAmount": 2,
+            "equipment": {
+              "rarityId": "rare",
+              "itemLevel": 9
+            }
           }
         },
         {
@@ -65,7 +69,7 @@
           "amount": 1,
           "reward": {
             "experience": 1300,
-            "gold": 300,
+            "gold": 500,
             "essenceId": "chaos",
             "essenceAmount": 4
           }
@@ -89,7 +93,7 @@
           "amount": 70,
           "reward": {
             "experience": 3000,
-            "gold": 260
+            "gold": 600
           }
         },
         {
@@ -103,7 +107,7 @@
           "amount": 1,
           "reward": {
             "experience": 3600,
-            "gold": 320
+            "gold": 700
           }
         },
         {
@@ -116,9 +120,13 @@
           "amount": 12,
           "reward": {
             "experience": 4000,
-            "gold": 380,
+            "gold": 800,
             "essenceId": "perfection",
-            "essenceAmount": 2
+            "essenceAmount": 2,
+            "equipment": {
+              "rarityId": "rare",
+              "itemLevel": 19
+            }
           }
         },
         {
@@ -131,7 +139,7 @@
           "amount": 1,
           "reward": {
             "experience": 6500,
-            "gold": 700,
+            "gold": 1400,
             "essenceId": "chaos",
             "essenceAmount": 6
           }
@@ -155,7 +163,7 @@
           "amount": 80,
           "reward": {
             "experience": 8000,
-            "gold": 520
+            "gold": 1300
           }
         },
         {
@@ -169,7 +177,7 @@
           "amount": 1,
           "reward": {
             "experience": 9000,
-            "gold": 600
+            "gold": 1500
           }
         },
         {
@@ -182,9 +190,13 @@
           "amount": 15,
           "reward": {
             "experience": 10000,
-            "gold": 680,
+            "gold": 1700,
             "essenceId": "opening",
-            "essenceAmount": 1
+            "essenceAmount": 1,
+            "equipment": {
+              "rarityId": "legendary",
+              "itemLevel": 29
+            }
           }
         },
         {
@@ -197,7 +209,7 @@
           "amount": 1,
           "reward": {
             "experience": 15000,
-            "gold": 1200,
+            "gold": 3000,
             "essenceId": "perfection",
             "essenceAmount": 4
           }
@@ -221,7 +233,7 @@
           "amount": 90,
           "reward": {
             "experience": 18000,
-            "gold": 900
+            "gold": 2000
           }
         },
         {
@@ -235,7 +247,7 @@
           "amount": 1,
           "reward": {
             "experience": 20000,
-            "gold": 1000
+            "gold": 2300
           }
         },
         {
@@ -248,9 +260,13 @@
           "amount": 18,
           "reward": {
             "experience": 21000,
-            "gold": 1100,
+            "gold": 2600,
             "essenceId": "seal",
-            "essenceAmount": 1
+            "essenceAmount": 1,
+            "equipment": {
+              "rarityId": "legendary",
+              "itemLevel": 39
+            }
           }
         },
         {
@@ -263,7 +279,7 @@
           "amount": 1,
           "reward": {
             "experience": 32000,
-            "gold": 2000,
+            "gold": 4500,
             "essenceId": "chaos",
             "essenceAmount": 10
           }
@@ -287,7 +303,7 @@
           "amount": 100,
           "reward": {
             "experience": 26000,
-            "gold": 1300
+            "gold": 2800
           }
         },
         {
@@ -301,7 +317,7 @@
           "amount": 1,
           "reward": {
             "experience": 28000,
-            "gold": 1400
+            "gold": 3200
           }
         },
         {
@@ -314,9 +330,13 @@
           "amount": 20,
           "reward": {
             "experience": 30000,
-            "gold": 1500,
+            "gold": 3600,
             "essenceId": "ascension",
-            "essenceAmount": 1
+            "essenceAmount": 1,
+            "equipment": {
+              "rarityId": "legendary",
+              "itemLevel": 50
+            }
           }
         },
         {
@@ -329,7 +349,7 @@
           "amount": 1,
           "reward": {
             "experience": 45000,
-            "gold": 3000,
+            "gold": 6000,
             "essenceId": "perfection",
             "essenceAmount": 8
           }
@@ -356,7 +376,11 @@
             "experience": 80000,
             "gold": 6000,
             "essenceId": "ascension",
-            "essenceAmount": 2
+            "essenceAmount": 2,
+            "equipment": {
+              "rarityId": "legendary",
+              "itemLevel": 80
+            }
           }
         },
         {
@@ -372,7 +396,11 @@
             "experience": 140000,
             "gold": 12000,
             "essenceId": "ascension",
-            "essenceAmount": 3
+            "essenceAmount": 3,
+            "equipment": {
+              "rarityId": "legendary",
+              "itemLevel": 110
+            }
           }
         },
         {

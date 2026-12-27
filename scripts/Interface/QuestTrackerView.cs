@@ -64,8 +64,11 @@ public partial class QuestTrackerView : PanelContainer
         MinimumSizeChanged += FitToContent;
         character.World.Changed += Refresh;
         _quests.Changed += Refresh;
+        GameSettings.QuestDisplayChanged += Refresh;
         Refresh();
     }
+
+    public override void _ExitTree() => GameSettings.QuestDisplayChanged -= Refresh;
 
     public void ShowZone(ZoneDefinition zone)
     {
@@ -83,7 +86,7 @@ public partial class QuestTrackerView : PanelContainer
 
     private void Refresh()
     {
-        var quest = _quests.CurrentQuest;
+        var quest = GameSettings.ShowsQuests ? _quests.CurrentQuest : null;
         Advice = quest is null ? null : _quests.Guide.Advise(quest, _zone);
         SelfModulate = quest is null ? Colors.Transparent : Colors.White;
         _titleRow.Visible = quest is not null;
@@ -114,7 +117,9 @@ public partial class QuestTrackerView : PanelContainer
 
     private void DisplayOthers(QuestDefinition? currentQuest)
     {
-        var others = _quests.ListActive().Where(quest => quest != currentQuest).ToList();
+        var others = GameSettings.ShowsQuests
+            ? _quests.ListActive().Where(quest => quest != currentQuest).ToList()
+            : [];
         var pendingQuests = others.Where(quest => !_quests.IsComplete(quest)).ToList();
         _othersLabel.Visible = _isDetailed && pendingQuests.Count > 0;
         _othersLabel.Text = "Outras ativas:\n"

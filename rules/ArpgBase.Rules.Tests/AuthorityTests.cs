@@ -7,6 +7,7 @@ using ArpgBase.Inspection;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
+using ArpgBase.Quests;
 using ArpgBase.Rifts;
 using Xunit;
 
@@ -243,6 +244,66 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task AnEliteQuestDeliversEquipmentForTheWeakestSlot()
+    {
+        var state = await CreateAccountAsync();
+        var quest = FindEquipmentQuest();
+        state = Review(state, CompleteQuest(Hero(state), quest), null).State!;
+        var hero = new Character(Hero(state), Catalog);
+        var weakestSlot = new QuestSupplier(Catalog, hero, new LootGenerator(Catalog, new Random(1))).FindWeakestSlot();
+
+        var claimed = await RunAsync(state, new ClaimQuest(quest.Id));
+
+        var item = claimed.Outcome.Item!;
+        Assert.Equal(quest.Reward.Equipment!.RarityId, item.RarityId);
+        Assert.Equal(weakestSlot, Catalog.GetItem(item.DefinitionId).Slot);
+        Assert.True(hero.CanUse(item));
+        Assert.Contains(Hero(claimed.State).Inventory, carried => carried.Id == item.Id);
+        Assert.NotNull(Review(claimed.State, Hero(claimed.State), null).State);
+    }
+
+    [Fact]
+    public async Task AFullBackpackKeepsTheQuestRewardForLater()
+    {
+        var state = await CreateAccountAsync();
+        var quest = FindEquipmentQuest();
+        var generator = new LootGenerator(Catalog, new Random(1));
+        var items = Enumerable.Range(0, Character.InventoryCapacity)
+            .Select(_ => generator.Generate(1, LootQuality.Normal, 0f))
+            .ToList();
+        var hero = CompleteQuest(Hero(state), quest) with { Inventory = items };
+        state = state.WithCharacter(hero.Id, hero);
+
+        var refused = await RunAsync(state, new ClaimQuest(quest.Id));
+
+        Assert.False(refused.Outcome.IsCompleted);
+        Assert.Same(state, refused.State);
+        Assert.DoesNotContain(quest.Id, Hero(refused.State).ClaimedQuestIds);
+    }
+
+    [Fact]
+    public async Task TheWholeWorldOpensWithoutAnyQuest()
+    {
+        var state = await CreateAccountAsync();
+        var hero = new Character(Hero(state), Catalog);
+        foreach (var difficulty in Catalog.Difficulties)
+        {
+            Assert.True(hero.World.HasUnlocked(difficulty));
+            hero.World.SelectDifficulty(difficulty);
+            foreach (var zone in Catalog.Zones)
+            {
+                hero.World.TryUnlock(zone);
+            }
+
+            hero.World.ClearDifficulty();
+        }
+
+        Assert.True(hero.World.HasUnlockedRifts);
+        Assert.Empty(hero.Quests.ClaimedIds);
+        Assert.NotNull(Review(state, hero.ToSave(), null).State);
+    }
+
+    [Fact]
     public async Task AQuestOfALockedActIsNotPaid()
     {
         var state = await CreateAccountAsync();
@@ -269,6 +330,11 @@ public sealed class AuthorityTests
             if (quest.Reward.EssenceId is { } essenceId)
             {
                 Assert.NotNull(Catalog.GetEssence(essenceId));
+            }
+
+            if (quest.Reward.Equipment is { } equipment)
+            {
+                Assert.True(equipment.ItemLevel >= Catalog.GetRarity(equipment.RarityId).MinimumItemLevel);
             }
         }
     }
@@ -346,6 +412,16 @@ public sealed class AuthorityTests
         Assert.Contains(Hero(finder).Inventory, carried => carried.Id == item.Id);
         Assert.False((await RunAsync(owner, new PickUpItem(item.Id))).Outcome.IsCompleted);
         Assert.NotNull(Review(owner, Hero(owner) with { Inventory = [item] }, null).Problem);
+    }
+
+    private static QuestDefinition FindEquipmentQuest()
+    {
+        return Catalog.Quests.Chapters[0].Quests.First(quest => quest.Reward.Equipment is not null);
+    }
+
+    private static CharacterSave CompleteQuest(CharacterSave hero, QuestDefinition quest)
+    {
+        return hero with { QuestProgress = new() { [quest.Id] = quest.Amount } };
     }
 
     private static CharacterSave Hero(AccountState state) => state.Characters.Values.Single();

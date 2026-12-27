@@ -10,7 +10,14 @@ public enum QuestKind
     ReachRiftLevel
 }
 
-public sealed record QuestReward(float Experience, long Gold, string? EssenceId = null, int EssenceAmount = 0);
+public sealed record QuestEquipment(string RarityId, int ItemLevel);
+
+public sealed record QuestReward(
+    float Experience,
+    long Gold,
+    string? EssenceId = null,
+    int EssenceAmount = 0,
+    QuestEquipment? Equipment = null);
 
 public sealed record QuestDefinition(
     string Id,
