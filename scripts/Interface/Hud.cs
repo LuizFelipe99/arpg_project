@@ -127,7 +127,7 @@ public partial class Hud : CanvasLayer
         };
         ArrangeWindows();
         AddWeaponSwap(player.Character);
-        AddBlessingIcons(player.Character.PotionBelt);
+        AddActiveEffectIcons(player.Character.PotionBelt);
         AddFrameRateCounter();
         player.Character.Changed += new FrameRefresh(this, RefreshHints).Request;
         RefreshHints();
@@ -480,11 +480,11 @@ public partial class Hud : CanvasLayer
         });
     }
 
-    private void AddBlessingIcons(PotionBelt belt)
+    private void AddActiveEffectIcons(PotionBelt belt)
     {
-        var blessingIconBar = new BlessingIconBar();
-        blessingIconBar.Initialize(belt, _skillTooltip);
-        _playerFrame.AttachBelow(blessingIconBar);
+        var activeEffectIconBar = new ActiveEffectIconBar();
+        activeEffectIconBar.Initialize(belt, _skillTooltip);
+        _playerFrame.AttachBelow(activeEffectIconBar);
     }
 
     private void ArrangeWindows()

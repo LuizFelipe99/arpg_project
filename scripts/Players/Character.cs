@@ -56,7 +56,6 @@ public sealed class Character
         Quests = new QuestLog(catalog, World, save.QuestProgress, save.ClaimedQuestIds, save.FollowedQuestId);
         Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
         Memories.Changed += NotifyChange;
-        Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(
             catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
         Skills.Changed += NotifyPowerChange;
@@ -82,6 +81,8 @@ public sealed class Character
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
+        Skins = new Wardrobe<SkinDefinition>(catalog.FindSkins(Class), catalog, World, Paragon, save.SkinId);
+        Skins.Changed += ApplySkinChange;
         Auras = new Wardrobe<AuraDefinition>(catalog.Auras, catalog, World, Paragon, save.AuraId);
         Auras.Changed += NotifyChange;
         CompanionOutfits = new Wardrobe<CompanionOutfit>(
@@ -107,7 +108,8 @@ public sealed class Character
     public CharacterClass Class { get; }
     public AttributeAllocation Attributes { get; }
     public CharacterSkills Skills { get; }
-    public SkinDefinition Skin { get; private set; }
+    public SkinDefinition Skin => Skins.Worn;
+    public Wardrobe<SkinDefinition> Skins { get; }
     public Wardrobe<AuraDefinition> Auras { get; }
     public Wardrobe<CompanionOutfit> CompanionOutfits { get; }
     public Wardrobe<TitleDefinition> Titles { get; }
@@ -133,9 +135,8 @@ public sealed class Character
     public int ActiveWeaponSet { get; private set; }
     public int ActiveBuildIndex { get; private set; }
     public IReadOnlyList<string> BuildNames => _builds.Select(build => build.Name).ToList();
-    public int CarriedCurrencyStackCount => Essences.Counts.Count + Gems.Counts.Count;
-    public int UsedInventorySlots => _inventory.Count + CarriedCurrencyStackCount;
-    public bool IsInventoryFull => UsedInventorySlots >= InventoryCapacity;
+    public int CarriedCurrencyCount => Essences.Counts.Values.Sum() + Gems.Counts.Values.Sum();
+    public bool IsInventoryFull => _inventory.Count >= InventoryCapacity;
     public float ExperienceToNextLevel => BaseExperienceToLevel * MathF.Pow(Level, ExperienceGrowthExponent);
 
     public Element AttackElement => EquippedWeapon?.Element ?? Class.DefaultElement;
@@ -365,7 +366,7 @@ public sealed class Character
         var definition = _catalog.GetItem(item.DefinitionId);
         var replacedSlots = FindReplacedSlots(definition).Where(_equipment.ContainsKey).ToList();
         var inventoryIndex = _inventory.IndexOf(item);
-        var hasRoomForReplacedItems = UsedInventorySlots - 1 + replacedSlots.Count <= InventoryCapacity;
+        var hasRoomForReplacedItems = _inventory.Count - 1 + replacedSlots.Count <= InventoryCapacity;
         if (inventoryIndex < 0 || !hasRoomForReplacedItems)
         {
             return false;
@@ -394,7 +395,7 @@ public sealed class Character
     public bool CanExchange(IReadOnlyCollection<ItemInstance> consumedItems, int receivedCount)
     {
         return consumedItems.All(_inventory.Contains)
-            && UsedInventorySlots - consumedItems.Count + receivedCount <= InventoryCapacity;
+            && _inventory.Count - consumedItems.Count + receivedCount <= InventoryCapacity;
     }
 
     public void ReceiveTradedItems(IReadOnlyCollection<ItemInstance> items)
@@ -453,11 +454,8 @@ public sealed class Character
         return _palettes[element] = ElementPalette.Create(colors);
     }
 
-    public void WearNextSkin()
+    private void ApplySkinChange()
     {
-        var skins = _catalog.FindSkins(Class);
-        var currentIndex = skins.TakeWhile(skin => skin != Skin).Count();
-        Skin = skins[(currentIndex + 1) % skins.Count];
         _palettes.Clear();
         NotifyChange();
     }
@@ -689,12 +687,7 @@ public sealed class Character
 
     public CurrencyPouch FindCurrencyPouch(string currencyId) => Gems.Accepts(currencyId) ? Gems : Essences;
 
-    public int CountCurrencyRoom(string currencyId)
-    {
-        var pouch = FindCurrencyPouch(currencyId);
-        var needsNewSlot = pouch.Count(currencyId) == 0;
-        return needsNewSlot && IsInventoryFull ? 0 : pouch.CountRoom(currencyId);
-    }
+    public int CountCurrencyRoom(string currencyId) => FindCurrencyPouch(currencyId).CountRoom(currencyId);
 
     public bool TryCollectCurrency(string currencyId)
     {

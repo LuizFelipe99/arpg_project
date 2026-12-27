@@ -9,7 +9,6 @@ public partial class CharacterWindow : PanelContainer
 {
     private const float AttributeColumnWidth = 300f;
     private const float ButtonHeight = 32f;
-    private const float SkinButtonWidth = 250f;
     private const int PageSpacing = 18;
     private const int ScrollBarGap = 14;
 
@@ -22,7 +21,6 @@ public partial class CharacterWindow : PanelContainer
     private readonly CharacterAttributeList _attributeList = new();
     private readonly CharacterStatSheet _statSheet = new();
     private readonly SkillTreeBoard _skillTreeBoard = new();
-    private readonly Button _skinButton = new() { ClipText = true };
     private readonly Button _cosmeticButton = new() { ClipText = true };
     private readonly BuildBar _buildBar = new();
     private readonly PanelTabs _pageTabs = new();
@@ -123,10 +121,6 @@ public partial class CharacterWindow : PanelContainer
     {
         var footer = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         footer.AddThemeConstantOverride("separation", 10);
-        _skinButton.CustomMinimumSize = new Vector2(SkinButtonWidth, ButtonHeight);
-        _skinButton.FocusMode = FocusModeEnum.None;
-        _skinButton.Pressed += _character.WearNextSkin;
-        footer.AddChild(_skinButton);
         _cosmeticButton.CustomMinimumSize = new Vector2(130f, ButtonHeight);
         _cosmeticButton.FocusMode = FocusModeEnum.None;
         _cosmeticButton.Pressed += () => CosmeticsRequested?.Invoke();
@@ -168,7 +162,6 @@ public partial class CharacterWindow : PanelContainer
         _titleLabel.Text = $"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}"
             + DescribeParagonLevel();
         _experienceLabel.Text = DescribeExperience() + DescribeRiftRecord();
-        _skinButton.Text = $"Aparência: {_character.Skin.Name}";
         _cosmeticButton.Text = "Cosméticos";
         if (_paragonPage.Visible)
         {

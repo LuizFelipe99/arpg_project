@@ -268,7 +268,7 @@ public partial class ForgeSection : WorkbenchSection
         return _ingredients.Count switch
         {
             0 => CraftMessage.Hint("Escolha uma combinação pronta ou clique em 3 itens da mochila."),
-            ItemForge.IngredientCount => CraftMessage.Explain("Os 3 itens somem e nasce 1 novo. As gemas deles voltam para a mochila."),
+            ItemForge.IngredientCount => CraftMessage.Explain("Os 3 itens somem e nasce 1 novo. As gemas deles voltam para você."),
             _ => CraftMessage.Explain($"{_ingredients.Count} de {ItemForge.IngredientCount} itens na bancada.")
         };
     }
@@ -297,7 +297,7 @@ public partial class ForgeSection : WorkbenchSection
 
     private string DescribeForgedItem(ItemInstance forgedItem, int returnedGemCount)
     {
-        var returnedGems = returnedGemCount > 0 ? $" {returnedGemCount} gema(s) voltaram para a mochila." : string.Empty;
+        var returnedGems = returnedGemCount > 0 ? $" {returnedGemCount} gema(s) voltaram para você." : string.Empty;
         return $"{Services.Catalog.GetItem(forgedItem.DefinitionId).Name} está na mochila.{returnedGems}";
     }
 }

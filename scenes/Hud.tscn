@@ -354,7 +354,7 @@ custom_minimum_size = Vector2(120, 30)
 focus_mode = 0
 text = "Fechar"
 
-[node name="InventoryPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_equipmentArea", "_inventoryGrid", "_capacityLabel", "_goldLabel", "_attackLabel", "_defenseLabel", "_hintLabel", "_sortButton", "_closeButton")]
+[node name="InventoryPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_equipmentArea", "_inventoryGrid", "_goldLabel", "_attackLabel", "_defenseLabel", "_hintLabel", "_sortButton", "_closeButton")]
 visible = false
 anchor_left = 1.0
 anchor_right = 1.0
@@ -367,7 +367,6 @@ theme_override_styles/panel = SubResource("panel")
 script = ExtResource("2")
 _equipmentArea = NodePath("Content/EquipmentArea")
 _inventoryGrid = NodePath("Content/InventoryScroll/InventoryGrid")
-_capacityLabel = NodePath("Content/BagRow/CapacityLabel")
 _goldLabel = NodePath("Content/BagRow/GoldLabel")
 _attackLabel = NodePath("Content/EquipmentArea/AttackLabel")
 _defenseLabel = NodePath("Content/EquipmentArea/DefenseLabel")
@@ -417,19 +416,15 @@ horizontal_alignment = 2
 
 [node name="BagRow" type="HBoxContainer" parent="InventoryPanel/Content"]
 
-[node name="CapacityLabel" type="Label" parent="InventoryPanel/Content/BagRow"]
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.94, 0.81, 0.53, 1)
-theme_override_font_sizes/font_size = 15
-
 [node name="GoldLabel" type="Label" parent="InventoryPanel/Content/BagRow"]
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.83, 0.4, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 
 [node name="SortButton" type="Button" parent="InventoryPanel/Content/BagRow"]
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(80, 0)
 focus_mode = 0
+theme_override_font_sizes/font_size = 13
 text = "Organizar"
 
 [node name="InventoryScroll" type="ScrollContainer" parent="InventoryPanel/Content"]
