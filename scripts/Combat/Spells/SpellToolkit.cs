@@ -104,7 +104,7 @@ public sealed class SpellToolkit(
     public HomingBolt SendBolt(Vector2 origin, Vector2 destination, Enemy? target, SkillCast cast)
     {
         var bolt = new HomingBolt();
-        bolt.Initialize(origin, destination, target, GetPalette(cast));
+        bolt.Initialize(origin, destination, target, cast);
         addArea(bolt);
         return bolt;
     }

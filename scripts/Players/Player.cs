@@ -20,6 +20,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private const float MessageInterval = 0.8f;
     private const float MinimumLeapSeconds = 0.15f;
     private const float Acceleration = 14f;
+    private const float AttackMotionSeconds = 0.25f;
     private const float ParalysisImmunitySeconds = 3f;
     private const float ParalysisRingRadius = 24f;
     private const float MaximumBlockChance = 0.6f;
@@ -94,6 +95,10 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public bool IsParalyzed => !_paralysisDuration.IsReady;
     public PlayerMotion Motion => new(GlobalPosition, _aimAngle, LiftRatio, !_dashDuration.IsReady, _attackCount);
 
+    public float? WhirlAngle => _appearance.WhirlAngle;
+    public bool IsLeaping => !_leapDuration.IsReady;
+    public float SkillMotionSeconds => _appearance.SkillSeconds;
+
     private float LiftRatio => _isFlickering || _leapDuration.IsReady
         ? 0f
         : Mathf.Sin(_leapDuration.RemainingRatio * Mathf.Pi);
@@ -109,7 +114,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var body = GetNode<Sprite2D>("Body");
         var weapon = GetNode<Sprite2D>("Staff");
         BodySprite = body;
-        _appearance = new PlayerAppearance(body, weapon, character.Look);
+        _appearance = new PlayerAppearance(body, weapon, character.Look, catalog);
+        SkillCast += cast => ShowSkill(cast.Profile, cast.Direction);
         AddOverheadBars();
         _auraLayers = AuraSprite.Attach(this, character.Look.Aura);
         character.Changed += () => Wear(character.Look);
@@ -353,6 +359,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _leapVelocity = offset / leapSeconds;
         _land = land;
         _leapDuration.Start(leapSeconds);
+        _appearance.FitLeap(leapSeconds);
         _damageImmunity.Start(leapSeconds);
     }
 
@@ -446,6 +453,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _land = null;
         _leapDuration.Start(0f);
         StopFlicker();
+        _appearance.StopMotion();
         Camera.Recenter();
         ResetPhysicsInterpolation();
         if (IsAlive)
@@ -766,7 +774,12 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public void ShowAttack()
     {
         _attackCount++;
-        _appearance.Recoil();
+        _appearance.PlayAttack(_attackCooldown.IsReady ? AttackMotionSeconds : _attackCooldown.RemainingSeconds);
+    }
+
+    public void ShowSkill(SkillProfile profile, Vector2 direction)
+    {
+        _appearance.PlaySkill(profile, direction.Angle());
     }
 
     private Color GetBodyTint()

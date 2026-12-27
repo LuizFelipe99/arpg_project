@@ -1,11 +1,15 @@
+using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Players;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Online;
 
 public partial class RemotePlayer : Node2D, IEnemyTarget
 {
+    private const float AttackMotionSeconds = 0.28f;
+
     private readonly MotionPlayback _playback = new();
 
     private PlayerAppearance _appearance = null!;
@@ -18,10 +22,10 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
 
     public bool CanBeTargeted => _playback.HasStarted;
 
-    public void Initialize(string memberName, PlayerLook look)
+    public void Initialize(string memberName, PlayerLook look, GameCatalog catalog)
     {
         _memberName = memberName;
-        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look);
+        _appearance = new PlayerAppearance(GetNode<Sprite2D>("Body"), GetNode<Sprite2D>("Staff"), look, catalog);
         _auraLayers = AuraSprite.Attach(this, look.Aura);
         Visible = false;
         Wear(look);
@@ -52,6 +56,11 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         }
 
         _playback.Add(sentSeconds, motion);
+    }
+
+    public void ShowSkill(SkillDefinition skill, float seconds, Vector2 direction)
+    {
+        _appearance.PlaySkill(skill, seconds, direction.Angle());
     }
 
     public void ShowHealth(float healthRatio)
@@ -100,7 +109,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         }
 
         _shownAttackCount = attackCount;
-        _appearance.Recoil();
+        _appearance.PlayAttack(AttackMotionSeconds);
     }
 
     private string DescribeMember(PlayerLook look)

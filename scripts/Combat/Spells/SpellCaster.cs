@@ -20,7 +20,7 @@ public sealed class SpellCaster
             [SkillKind.Chain] = new ChainSpell(toolkit, impactEffects),
             [SkillKind.Nova] = novaSpell,
             [SkillKind.Shout] = novaSpell,
-            [SkillKind.Leap] = new LeapSpell(novaSpell),
+            [SkillKind.Leap] = new LeapSpell(toolkit, novaSpell),
             [SkillKind.Flicker] = new FlickerSpell(toolkit, impactEffects),
             [SkillKind.Cone] = new ConeSpell(toolkit, impactEffects),
             [SkillKind.Smite] = new SmiteSpell(toolkit, impactEffects),

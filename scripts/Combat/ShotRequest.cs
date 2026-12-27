@@ -35,4 +35,9 @@ public readonly record struct ProjectileSpec(
     ElementPalette Palette,
     bool IsPiercing = false,
     ProjectileLook Look = ProjectileLook.Orb,
-    bool IsInfused = false);
+    bool IsInfused = false)
+{
+    public SkillVisual Visual { get; init; } = SkillVisual.Default;
+
+    public Element Element { get; init; } = Element.Arcane;
+}

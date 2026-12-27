@@ -60,7 +60,7 @@ public sealed class SecondaryStrikes(SpellToolkit toolkit)
             GroundPulseInterval,
             SpellToolkit.GetPalette(cast),
             0f,
-            false));
+            cast.Profile.Skill.Element == Element.Physical ? Element.Fire : cast.Profile.Skill.Element));
         ground.Position = position;
         ground.Pulsed += pulsePosition =>
             toolkit.StrikeWithin(pulsePosition, radius, cast, SpellToolkit.CreateSecondaryPower(cast));
@@ -102,7 +102,11 @@ public sealed class SecondaryStrikes(SpellToolkit toolkit)
             var angle = burst.ArcRadians * shardIndex / burst.CountIntervals(shardCount) - burst.StartRadians;
             var direction = burst.Direction.Rotated(angle);
             var shard = toolkit.LaunchProjectile(new ProjectileSpec(
-                burst.Origin, direction, ShardSpeed, ShardLifetime, ShardScale, SpellToolkit.GetPalette(cast), true));
+                burst.Origin, direction, ShardSpeed, ShardLifetime, ShardScale, SpellToolkit.GetPalette(cast), true)
+            {
+                Visual = cast.Profile.Skill.Visual,
+                Element = cast.Profile.Skill.Element
+            });
             shard.Ignore(burst.IgnoredEnemy);
             shard.Impacted += (_, enemy) => StrikeArrival(enemy, burst.Origin, cast);
         }

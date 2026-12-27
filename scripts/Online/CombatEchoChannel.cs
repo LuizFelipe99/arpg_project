@@ -106,7 +106,12 @@ public partial class CombatEchoChannel : Node
         }
 
         var profile = echo.Character.Skills.CreateProfile(skill);
+        echo.ShowSkill(profile, direction);
         _combatDirector.Replay(new SkillCast(echo, profile, origin, direction.Normalized(), aimPosition));
+        if (Presence.NearbyPlayers.TryGetValue(SenderId, out var remotePlayer))
+        {
+            remotePlayer.ShowSkill(skill, echo.SkillMotionSeconds, direction);
+        }
     }
 
     private void ShareShot(ShotRequest request)

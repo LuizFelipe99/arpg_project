@@ -16,7 +16,7 @@ public sealed class ChainSpell(SpellToolkit toolkit, ImpactEffects impactEffects
         var reach = SpellToolkit.FindCastRange(cast) + AimTolerance;
         var target = toolkit.FindNearest(aimPosition, cast.Profile.Radius)
             .FirstOrDefault(enemy => enemy.Center.DistanceTo(cast.Origin) <= reach);
-        toolkit.Effects.ShowBolt(cast.Origin, target?.Center ?? aimPosition, SpellToolkit.GetPalette(cast));
+        ShowLink(cast.Origin, target?.Center ?? aimPosition, cast);
         if (target is null)
         {
             return;
@@ -40,8 +40,14 @@ public sealed class ChainSpell(SpellToolkit toolkit, ImpactEffects impactEffects
 
         var width = cast.Profile.Has(SkillTransformation.Fork) ? ForkWidth : 1;
         var struckEnemies = toolkit.DamageDealer.ChainFrom(
-            target, cast.Caster, new ChainPath(cast.Profile.Count - 1, width), SpellToolkit.CreatePower(cast));
+            target, cast.Caster, new ChainPath(cast.Profile.Count - 1, width, cast.Profile.Skill.Visual), SpellToolkit.CreatePower(cast));
         impactEffects.AffectStruck(struckEnemies, cast);
+    }
+
+    private void ShowLink(Vector2 origin, Vector2 destination, SkillCast cast)
+    {
+        var skill = cast.Profile.Skill;
+        toolkit.Effects.ShowLink(origin, destination, SpellToolkit.GetPalette(cast), skill.Visual, skill.Element);
     }
 
     private void StrikeAgain(Enemy target, SkillCast cast)
@@ -51,7 +57,7 @@ public sealed class ChainSpell(SpellToolkit toolkit, ImpactEffects impactEffects
             return;
         }
 
-        toolkit.Effects.ShowBolt(cast.Caster.GlobalPosition, target.Center, SpellToolkit.GetPalette(cast));
+        ShowLink(cast.Caster.GlobalPosition, target.Center, cast);
         toolkit.DamageDealer.Strike(
             target, cast.Caster, cast.Direction, SpellToolkit.CreateSecondaryPower(cast));
     }
