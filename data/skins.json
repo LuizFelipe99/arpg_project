@@ -7,8 +7,8 @@
     "bodyHeight": 37,
     "idleFrameCount": 8,
     "idleFramesPerSecond": 6,
-    "walkFrameCount": 8,
-    "walkFramesPerSecond": 13,
+    "walkFrameCount": 12,
+    "walkFramesPerSecond": 20,
     "bobHeight": 0,
     "handHeight": 24,
     "weaponFolder": "res://assets/skins/archmage",
@@ -23,9 +23,10 @@
       }
     },
     "classId": "arcanist",
-    "hasBackView": true,
     "spinTexturePath": "res://assets/skins/archmage/spin.png",
-    "spinFrameCount": 16
+    "spinFrameCount": 16,
+    "portraitTexturePath": "res://assets/skins/archmage/portrait.png",
+    "armsTexturePath": "res://assets/skins/archmage/arms.png"
   },
   {
     "id": "classic",
@@ -54,8 +55,8 @@
     "bodyHeight": 38,
     "idleFrameCount": 8,
     "idleFramesPerSecond": 6,
-    "walkFrameCount": 8,
-    "walkFramesPerSecond": 13,
+    "walkFrameCount": 12,
+    "walkFramesPerSecond": 20,
     "bobHeight": 0,
     "handHeight": 24,
     "weaponFolder": "res://assets/skins/viking_weapons",
@@ -64,9 +65,10 @@
     "skillFolder": null,
     "elementColors": {},
     "classId": "viking",
-    "hasBackView": true,
     "spinTexturePath": "res://assets/skins/viking_raider/spin.png",
-    "spinFrameCount": 16
+    "spinFrameCount": 16,
+    "portraitTexturePath": "res://assets/skins/viking_raider/portrait.png",
+    "armsTexturePath": "res://assets/skins/viking_raider/arms.png"
   },
   {
     "id": "viking_frost",
@@ -76,8 +78,8 @@
     "bodyHeight": 38,
     "idleFrameCount": 8,
     "idleFramesPerSecond": 6,
-    "walkFrameCount": 8,
-    "walkFramesPerSecond": 13,
+    "walkFrameCount": 12,
+    "walkFramesPerSecond": 20,
     "bobHeight": 0,
     "handHeight": 24,
     "weaponFolder": "res://assets/skins/viking_weapons",
@@ -92,9 +94,10 @@
       }
     },
     "classId": "viking",
-    "hasBackView": true,
     "spinTexturePath": "res://assets/skins/viking_frost/spin.png",
-    "spinFrameCount": 16
+    "spinFrameCount": 16,
+    "portraitTexturePath": "res://assets/skins/viking_frost/portrait.png",
+    "armsTexturePath": "res://assets/skins/viking_frost/arms.png"
   },
   {
     "id": "duelist_blade",
@@ -104,8 +107,8 @@
     "bodyHeight": 38,
     "idleFrameCount": 8,
     "idleFramesPerSecond": 6,
-    "walkFrameCount": 8,
-    "walkFramesPerSecond": 13,
+    "walkFrameCount": 12,
+    "walkFramesPerSecond": 20,
     "bobHeight": 0,
     "handHeight": 24,
     "weaponFolder": "res://assets/skins/viking_weapons",
@@ -120,9 +123,10 @@
       }
     },
     "classId": "duelist",
-    "hasBackView": true,
     "spinTexturePath": "res://assets/skins/duelist_blade/spin.png",
-    "spinFrameCount": 16
+    "spinFrameCount": 16,
+    "portraitTexturePath": "res://assets/skins/duelist_blade/portrait.png",
+    "armsTexturePath": "res://assets/skins/duelist_blade/arms.png"
   },
   {
     "id": "duelist_shadow",
@@ -132,8 +136,8 @@
     "bodyHeight": 38,
     "idleFrameCount": 8,
     "idleFramesPerSecond": 6,
-    "walkFrameCount": 8,
-    "walkFramesPerSecond": 13,
+    "walkFrameCount": 12,
+    "walkFramesPerSecond": 20,
     "bobHeight": 0,
     "handHeight": 24,
     "weaponFolder": "res://assets/skins/viking_weapons",
@@ -148,9 +152,10 @@
       }
     },
     "classId": "duelist",
-    "hasBackView": true,
     "spinTexturePath": "res://assets/skins/duelist_shadow/spin.png",
-    "spinFrameCount": 16
+    "spinFrameCount": 16,
+    "portraitTexturePath": "res://assets/skins/duelist_shadow/portrait.png",
+    "armsTexturePath": "res://assets/skins/duelist_shadow/arms.png"
   },
   {
     "id": "ranger",
@@ -160,8 +165,8 @@
     "bodyHeight": 38,
     "idleFrameCount": 8,
     "idleFramesPerSecond": 6,
-    "walkFrameCount": 8,
-    "walkFramesPerSecond": 13,
+    "walkFrameCount": 12,
+    "walkFramesPerSecond": 20,
     "bobHeight": 0,
     "handHeight": 24,
     "weaponFolder": "res://assets/skins/ranger_weapons",
@@ -176,8 +181,9 @@
       }
     },
     "classId": "volley",
-    "hasBackView": true,
     "spinTexturePath": "res://assets/skins/ranger/spin.png",
-    "spinFrameCount": 16
+    "spinFrameCount": 16,
+    "portraitTexturePath": "res://assets/skins/ranger/portrait.png",
+    "armsTexturePath": "res://assets/skins/ranger/arms.png"
   }
 ]

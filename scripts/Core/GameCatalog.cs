@@ -85,6 +85,8 @@ public sealed class GameCatalog
         LoadTable<Rifts.RiftBossDefinition>("rift_bosses").OrderBy(boss => boss.UnlockRiftLevel).ToList();
     public ParagonRules Paragon { get; } = Load<ParagonRules>("paragon");
     public AudioRules Audio { get; } = Load<AudioRules>("audio");
+    public HeroGripRules HeroGrips { get; } = Load<HeroGripRules>("weapon_grips");
+    public IReadOnlyList<HeroRig> HeroRigs { get; } = LoadTable<HeroRig>("skin_rigs");
     public HeroMotionRules HeroMotions { get; } = Load<HeroMotionRules>("hero_motions");
     public IReadOnlyList<ItemDefinition> Items { get; }
     public IReadOnlyList<ItemDefinition> BuildItems { get; }
@@ -277,6 +279,13 @@ public sealed class GameCatalog
                 ? weapon
                 : null;
     }
+
+    public ItemDefinition? FindShield(string itemId)
+    {
+        return _itemsById.GetValueOrDefault(itemId) is { Slot: EquipmentSlot.Shield } shield ? shield : null;
+    }
+
+    public HeroRig? FindHeroRig(string skinId) => HeroRigs.FirstOrDefault(rig => rig.SkinId == skinId);
 
     public RarityDefinition GetRarity(string rarityId) => _raritiesById[rarityId];
 

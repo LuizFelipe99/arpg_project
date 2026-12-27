@@ -194,9 +194,7 @@ public partial class CosmeticPanel : PanelContainer
 
     private static void ShowHero(Sprite2D hero, SkinDefinition skin)
     {
-        hero.Texture = GD.Load<Texture2D>(skin.BodyTexturePath);
-        hero.Hframes = Math.Max(skin.IdleFrameCount, skin.WalkFrameCount);
-        hero.Vframes = skin.SheetRowCount;
+        hero.Texture = GD.Load<Texture2D>(skin.PortraitPath);
         hero.Scale = Vector2.One * skin.BodyScale;
         hero.Position = Vector2.Up * skin.BodyHeight;
     }
