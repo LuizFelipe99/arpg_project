@@ -38,6 +38,8 @@ def limb_points(bow, direction):
         progress = step / STEPS
         reach = bow["depth"] * math.cos(progress * math.pi / 2) ** 0.85
         curl = bow["curl"] * max(0, (progress - 0.72) / 0.28) ** 1.6
+        if bow.get("is_edge_on"):
+            reach, curl = bow["depth"], 0
         points.append((STRING_X + reach - curl, SIZE / 2 + direction * progress * bow["half_height"]))
     return points
 
@@ -120,12 +122,13 @@ def describe(name, bow):
     return {
         "weapon": name, "holdId": "Bow", "x": STRING_X + bow["depth"], "y": SIZE // 2, "artAngle": 0,
         "supportDistance": 0, "tipDistance": 8,
-        "string": {"x": STRING_X - bow["curl"], "middle": SIZE // 2, "halfHeight": bow["half_height"] - 1, "pull": 25}}
+        "string": {"x": STRING_X - bow["curl"], "middle": SIZE // 2, "halfHeight": bow["half_height"] - 1}}
 
 
 def main():
     for name, bow in BOWS.items():
         render(bow).save(WEAPON_DIRECTORY / f"{name}.png")
+        render(bow | {"is_edge_on": True}).save(WEAPON_DIRECTORY / f"{name}_front.png")
         print(json.dumps(describe(name, bow)))
 
 

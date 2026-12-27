@@ -1,6 +1,9 @@
 namespace ArpgBase.Players.Motions;
 
-public sealed record HeroGripRules(IReadOnlyList<HeroHold> Holds, IReadOnlyList<HeroGrip> Grips)
+public sealed record HeroGripRules(
+    IReadOnlyList<HeroHold> Holds,
+    IReadOnlyList<HeroBowStance> BowStances,
+    IReadOnlyList<HeroGrip> Grips)
 {
     private const string EmptyHoldId = "Empty";
 
@@ -11,6 +14,8 @@ public sealed record HeroGripRules(IReadOnlyList<HeroHold> Holds, IReadOnlyList<
     {
         return _gripsByWeapon.GetValueOrDefault(Path.GetFileNameWithoutExtension(iconPath));
     }
+
+    public HeroBowStance GetBowStance(HeroView view) => BowStances.First(stance => stance.View == view.Index);
 
     public HeroHold GetHold(HeroGrip? grip) => _holdsById[grip?.HoldId ?? EmptyHoldId];
 }

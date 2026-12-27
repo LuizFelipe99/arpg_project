@@ -19,6 +19,7 @@ public partial class BowString : Node2D
     private HeroGrip? _grip;
     private Vector2 _nock;
     private bool _hasArrow;
+    private bool _isEdgeOn;
 
     public void Wear(HeroGrip? grip)
     {
@@ -26,14 +27,16 @@ public partial class BowString : Node2D
         Visible = _grip is not null;
     }
 
-    public void Pull(Vector2 heldPoint, float hold)
+    public void Pull(Vector2 heldPoint, float hold, bool isEdgeOn)
     {
         if (_grip?.String is not { } bowString)
         {
             return;
         }
 
-        _nock = bowString.RestPoint.Lerp(heldPoint, hold);
+        _isEdgeOn = isEdgeOn;
+        ShowBehindParent = isEdgeOn;
+        _nock = bowString.FindMiddle(_grip, isEdgeOn).Lerp(heldPoint, hold);
         _hasArrow = hold > NockedHold;
         QueueRedraw();
     }
@@ -45,12 +48,14 @@ public partial class BowString : Node2D
             return;
         }
 
-        Vector2[] points = [bowString.TopTip, _nock, bowString.BottomTip];
+        var middle = bowString.FindMiddle(_grip, _isEdgeOn);
+        var limb = Vector2.Down * bowString.HalfHeight;
+        Vector2[] points = [middle - limb, _nock, middle + limb];
         DrawPolyline(points, Outline, OutlineWidth, true);
         DrawPolyline(points, Thread, StringWidth, true);
         if (_hasArrow)
         {
-            DrawArrow(_grip.Point + Vector2.Right * ArrowOverhang);
+            DrawArrow(_isEdgeOn ? _grip.Point : _grip.Point + Vector2.Right * ArrowOverhang);
         }
     }
 
