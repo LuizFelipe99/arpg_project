@@ -108,9 +108,9 @@ public sealed class HeroArms
 
         var frame = PlaceFrame(body, facing.IsFlipped);
         var view = facing.View;
+        var aim = FindAim(frame, state);
         var shoulders = _hold.TurnShoulders(
             _rig.GetShoulders(view, state.IsWalking, state.FrameIndex), aim, state.Engagement);
-        var aim = FindAim(frame, state);
         var pose = HeroHandPose.Blend(
             _hold.Rest(shoulders, view, state.Swing),
             _hold.Aim(shoulders, view, aim, _rig.ArmLength),
