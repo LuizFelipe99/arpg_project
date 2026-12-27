@@ -11,6 +11,9 @@ public partial class SkillTreeBoard : VBoxContainer
 
     private const string UsageText = "Clique investe 1, Shift + clique investe 5. 1 a 4 sobre a magia define o atalho.";
 
+    private const float StyleTextWidth = 600f;
+    private const float StyleTextLightening = 0.35f;
+
     private static readonly Color DescriptionColor = new(0.68f, 0.65f, 0.75f);
     private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
     private static readonly Color LockColor = new(0.85f, 0.55f, 0.45f);
@@ -34,6 +37,7 @@ public partial class SkillTreeBoard : VBoxContainer
         _pointsLabel.AddThemeFontSizeOverride("font_size", 14);
         _treeRow.AddThemeConstantOverride("separation", 10);
         AddChild(_pointsLabel);
+        AddChild(CreateStyleLabel(catalog));
         AddChild(_treeRow);
         var describer = new SkillDescriber(catalog, character);
         foreach (var tree in character.Skills.Trees)
@@ -107,6 +111,21 @@ public partial class SkillTreeBoard : VBoxContainer
         var choiceText = _character.Skills.Access.DescribeChoice(tree);
         accessLabel.Text = lockText ?? choiceText ?? string.Empty;
         accessLabel.AddThemeColorOverride("font_color", lockText is null ? ChoiceColor : LockColor);
+    }
+
+    private Label CreateStyleLabel(GameCatalog catalog)
+    {
+        var style = catalog.GetCombatStyle(_character.Class);
+        var styleLabel = new Label
+        {
+            Text = $"{style.Name}: {style.Description}",
+            Modulate = new Color(style.ColorHex).Lightened(StyleTextLightening),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(StyleTextWidth, 0f)
+        };
+        styleLabel.AddThemeFontSizeOverride("font_size", 12);
+        return styleLabel;
     }
 
     private void AddTree(

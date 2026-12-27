@@ -29,10 +29,17 @@ public sealed class DamageEstimator(GameCatalog catalog, Character character)
         var rhythm = new AttackRhythm(
             hitCount,
             hitCount,
-            profile.Cooldown,
+            CalculateInterval(profile),
             profile.Skill.Kind == SkillKind.Shout ? 0f : profile.Duration,
             profile.FinalBlast + CountExtraHits(profile));
         return Estimate(profile.CreateHitPower(character.Stats.SkillDamageBonus), rhythm);
+    }
+
+    private static float CalculateInterval(SkillProfile profile)
+    {
+        return profile.Skill.Kind == SkillKind.Summon
+            ? Math.Max(profile.Cooldown, profile.Duration)
+            : profile.Cooldown;
     }
 
     private static int CountGuaranteedHits(SkillProfile profile)

@@ -59,7 +59,10 @@ public sealed record SkillDefinition(
     bool ConsumesResource = false,
     float DamagePerResourceSpent = 0f,
     float TargetRange = 0f,
-    FlickerTuning? Flicker = null)
+    FlickerTuning? Flicker = null,
+    float TauntSeconds = 0f,
+    bool IsCenteredOnCaster = false,
+    float MinionHealthRatio = 0f)
 {
     public bool IsQuick => Pace == SkillPace.Quick;
 

@@ -5,7 +5,7 @@ using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
-public partial class Minion : Node2D
+public partial class Minion : Node2D, IDecoy
 {
     private const string TexturePath = "res://assets/pixel_crawler/skeletons/grunt.png";
     private const int FrameColumns = 6;
@@ -31,9 +31,13 @@ public partial class Minion : Node2D
     private ImpactEffects _impactEffects = null!;
     private Vector2 _slotOffset;
     private float _lifeLeft;
+    private float _health;
     private float _attackCooldown;
     private float _frameClock;
     private AnimationRow _row = Idle;
+
+    public Player Summoner => _cast.Caster;
+    public bool CanBeTargeted => !IsExpired;
 
     public bool IsExpired => _lifeLeft <= 0f || !IsInstanceValid(this);
 
@@ -44,6 +48,7 @@ public partial class Minion : Node2D
         _impactEffects = impactEffects;
         _slotOffset = slotOffset;
         _lifeLeft = cast.Profile.Duration;
+        _health = cast.Caster.Character.Stats.MaximumHealth * cast.Profile.Skill.MinionHealthRatio;
         GlobalPosition = cast.Caster.GlobalPosition + slotOffset;
         _sprite.Texture = GD.Load<Texture2D>(TexturePath);
         _sprite.Hframes = FrameColumns;
@@ -53,6 +58,27 @@ public partial class Minion : Node2D
         _sprite.TextureFilter = TextureFilterEnum.Nearest;
         _sprite.Modulate = Tint;
         AddChild(_sprite);
+    }
+
+    public override void _EnterTree()
+    {
+        _toolkit.Horde.RegisterDecoy(this);
+    }
+
+    public override void _ExitTree()
+    {
+        _toolkit.Horde.UnregisterDecoy(this);
+    }
+
+    public void TakeDamage(float amount, float slow = 0f)
+    {
+        _health -= amount * (1f - Summoner.Character.Stats.DamageReduction);
+        if (_health > 0f)
+        {
+            return;
+        }
+
+        Dismiss();
     }
 
     public void Dismiss()
