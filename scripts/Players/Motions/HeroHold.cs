@@ -31,27 +31,12 @@ public sealed record HeroHold(
     private const float UprightDrop = 0.3f;
     private const float UprightSwing = 0.65f;
     private const float UprightSwingLoss = 0.7f;
-    private const float BowStretch = 0.98f;
-    private const float BowDrop = -11f;
-    private const float BowShoulderShift = 11f;
-    private const float BowBackShift = 0.8f;
     private const float ChestRatio = 0.15f;
     private const float TwoHandedChestRatio = 0.55f;
 
     private float Outward => IsOffHanded ? -1f : 1f;
 
     public Vector2 FindShoulder(HeroShoulders shoulders) => IsOffHanded ? shoulders.Off : shoulders.Main;
-
-    public HeroShoulders TurnShoulders(HeroShoulders shoulders, HeroAim aim, float engagement)
-    {
-        if (!IsOffHanded)
-        {
-            return shoulders;
-        }
-
-        var shift = Vector2.Right * Mathf.Cos(aim.Angle + aim.Offset) * BowShoulderShift * engagement;
-        return new HeroShoulders(shoulders.Main - shift * BowBackShift, shoulders.Off + shift);
-    }
 
     public HeroHandPose Rest(HeroShoulders shoulders, HeroView view, float swing)
     {
@@ -71,24 +56,12 @@ public sealed record HeroHold(
 
     public HeroHandPose Aim(HeroShoulders shoulders, HeroView view, HeroAim aim, float armLength)
     {
-        if (IsOffHanded)
-        {
-            return AimBow(shoulders, aim, armLength);
-        }
-
         var anchor = shoulders.Main.Lerp(shoulders.Off, IsTwoHanded ? TwoHandedChestRatio : ChestRatio);
         var armAngle = aim.Angle + aim.Offset * Mathf.Lerp(ArmShare, 1f, aim.Rise);
         var distance = Mathf.Clamp(armLength * FindStretch(aim) + aim.Reach * (IsUpright ? UprightReachRatio : ReachRatio), ShortestReach, armLength);
         var depth = 1f - DepthLoss * Mathf.Abs(view.Front) * (1f - aim.Rise);
         var hand = anchor + Vector2.FromAngle(armAngle) * distance * new Vector2(1f, depth);
         return new HeroHandPose(hand + Vector2.Left * FindOutwardShift(view, aim), FindWeaponAngle(view, aim));
-    }
-
-    private static HeroHandPose AimBow(HeroShoulders shoulders, HeroAim aim, float armLength)
-    {
-        var angle = aim.Angle + aim.Offset;
-        var anchor = shoulders.Off.Lerp(shoulders.Main, ChestRatio) + Vector2.Down * BowDrop;
-        return new HeroHandPose(anchor + Vector2.FromAngle(angle) * armLength * BowStretch, angle);
     }
 
     private float FindWeaponAngle(HeroView view, HeroAim aim)

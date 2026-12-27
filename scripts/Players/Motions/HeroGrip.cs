@@ -19,8 +19,7 @@ public sealed record HeroGrip(
     public Transform2D PlaceArt(HeroHandPose pose, float scale)
     {
         var isMirrored = ArtAngle != 0f && Mathf.Cos(pose.Angle) >= 0f;
-        var size = new Vector2(scale * pose.Squash, isMirrored ? -scale : scale);
-        var inHand = new Transform2D(pose.Angle, size, 0f, pose.Hand);
+        var inHand = new Transform2D(pose.Angle, new Vector2(scale, isMirrored ? -scale : scale), 0f, pose.Hand);
         return inHand * new Transform2D(-Mathf.DegToRad(ArtAngle), Vector2.Zero) * new Transform2D(0f, -Point);
     }
 }

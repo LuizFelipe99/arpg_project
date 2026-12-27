@@ -7,7 +7,7 @@ public sealed record HeroBowStance(
     float BowX,
     float BowY,
     float Angle,
-    float Squash,
+    bool IsEdgeOn,
     float PullX,
     float PullY,
     float BowElbow,
@@ -38,7 +38,12 @@ public sealed record HeroBowStance(
     {
         var tilt = FindTilt(aim);
         var hand = FindMiddle(shoulders) + new Vector2(BowX, BowY).Rotated(tilt);
-        return new HeroHandPose(hand, Mathf.DegToRad(Angle) + tilt, Squash);
+        return new HeroHandPose(hand, Mathf.DegToRad(Angle) + (IsEdgeOn ? 0f : tilt));
+    }
+
+    public Vector2 FindNock(Vector2 restNock, HeroShoulders shoulders, float draw)
+    {
+        return restNock.Lerp(FindPullPoint(shoulders), Mathf.Min(draw, 1f));
     }
 
     public Vector2 FindPullPoint(HeroShoulders shoulders) => FindMiddle(shoulders) + new Vector2(PullX, PullY);

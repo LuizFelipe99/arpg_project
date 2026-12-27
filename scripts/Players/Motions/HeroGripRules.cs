@@ -15,10 +15,7 @@ public sealed record HeroGripRules(
         return _gripsByWeapon.GetValueOrDefault(Path.GetFileNameWithoutExtension(iconPath));
     }
 
-    public HeroBowStance? FindBowStance(HeroView view)
-    {
-        return BowStances.FirstOrDefault(stance => stance.View == view.Index);
-    }
+    public HeroBowStance GetBowStance(HeroView view) => BowStances.First(stance => stance.View == view.Index);
 
     public HeroHold GetHold(HeroGrip? grip) => _holdsById[grip?.HoldId ?? EmptyHoldId];
 }
