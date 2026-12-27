@@ -16,5 +16,6 @@
     <Compile Include="../../scripts/Accounts/CompressedContent.cs" LinkBase="Client" />
     <Compile Include="../../scripts/Accounts/OnlineMarket.cs" LinkBase="Client" />
     <Compile Include="../../scripts/Accounts/OnlineSaveStore.cs" LinkBase="Client" />
+    <Compile Include="../../scripts/Core/GlobalUsings.cs" LinkBase="Client" />
   </ItemGroup>
 </Project>
