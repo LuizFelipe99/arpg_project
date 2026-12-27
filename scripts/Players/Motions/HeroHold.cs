@@ -8,6 +8,7 @@ public sealed record HeroHold(string Id, float HandForward, float HandDown, floa
     private const float HandLift = 3f;
     private const float WeaponSway = 5f;
     private const float OutwardShift = 7f;
+    private const float RaisedShift = 44f;
     private const float DepthRatio = 0.45f;
     private const float ArmShare = 0.45f;
     private const float BentStretch = 0.6f;
@@ -42,8 +43,12 @@ public sealed record HeroHold(string Id, float HandForward, float HandDown, floa
         var distance = Mathf.Clamp(armLength * FindStretch(aim) + aim.Reach * ReachRatio, ShortestReach, armLength);
         var depth = 1f - DepthLoss * Mathf.Abs(view.Front) * (1f - aim.Rise);
         var hand = anchor + Vector2.FromAngle(armAngle) * distance * new Vector2(1f, depth);
-        var outward = IsTwoHanded ? 0f : view.Front * OutwardShift;
-        return new HeroHandPose(hand + Vector2.Left * outward, aim.Angle + aim.Offset);
+        return new HeroHandPose(hand + Vector2.Left * FindOutwardShift(view, aim), aim.Angle + aim.Offset);
+    }
+
+    private float FindOutwardShift(HeroView view, HeroAim aim)
+    {
+        return IsTwoHanded ? 0f : view.Front * OutwardShift + (view.Front - view.Side) * RaisedShift * aim.Rise;
     }
 
     private float FindStretch(HeroAim aim)
