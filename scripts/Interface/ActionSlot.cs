@@ -6,7 +6,7 @@ public readonly record struct ActionSlotState(string IconPath, float CooldownRat
 
 public partial class ActionSlot : Control
 {
-    public const float SlotSize = 48f;
+    public const float SlotSize = 44f;
     public const int KeyFontSize = 11;
 
     private Func<ActionSlotState> _readState = null!;

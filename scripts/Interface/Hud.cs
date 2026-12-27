@@ -15,6 +15,7 @@ public partial class Hud : CanvasLayer
     private const double AnnouncementSeconds = 1.8;
     private const double TransitionSeconds = 0.25;
     private const float DamageFlashOpacity = 0.28f;
+    private const int LastLevelWithControls = 10;
     private const float QuestTrackerGap = 10f;
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
@@ -39,6 +40,7 @@ public partial class Hud : CanvasLayer
     [Export] private AugmentPanel _augmentPanel = null!;
     [Export] private SkillTooltip _skillTooltip = null!;
     [Export] private Label _pointsHintLabel = null!;
+    [Export] private Label _controlsLabel = null!;
     [Export] private MinimapView _minimap = null!;
     [Export] private MinimapView _areaMap = null!;
     [Export] private BossBar _bossBar = null!;
@@ -129,8 +131,8 @@ public partial class Hud : CanvasLayer
         AddWeaponSwap(player.Character);
         AddBlessingIcons(player.Character.PotionBelt);
         AddFrameRateCounter();
-        player.Character.Changed += RefreshPointsHint;
-        RefreshPointsHint();
+        player.Character.Changed += RefreshHints;
+        RefreshHints();
         player.Damaged += _ => FlashDamage();
     }
 
@@ -143,7 +145,7 @@ public partial class Hud : CanvasLayer
         _objectiveMarker.ShowZone(zone);
         _questTrackerView.ShowZone(zone.Definition);
         var difficulty = visit.Rift is null ? _player.Character.World.Difficulty : visit.Difficulty;
-        _zoneLabel.Text = $"{difficulty.Name}  •  {DescribeZone(zone.Definition, difficulty)}";
+        _zoneLabel.Text = DescribeZone(zone.Definition, difficulty);
         Announce(zone.Definition.Name, Colors.White);
     }
 
@@ -362,7 +364,7 @@ public partial class Hud : CanvasLayer
         {
             AnchorLeft = 1f,
             AnchorRight = 1f,
-            OffsetLeft = -300f,
+            OffsetLeft = -254f,
             OffsetTop = _zoneLabel.OffsetBottom + 8f,
             OffsetRight = _zoneLabel.OffsetRight
         };
@@ -379,7 +381,7 @@ public partial class Hud : CanvasLayer
         {
             AnchorLeft = 1f,
             AnchorRight = 1f,
-            OffsetLeft = -300f,
+            OffsetLeft = -254f,
             OffsetTop = _zoneLabel.OffsetBottom + 8f,
             OffsetRight = _zoneLabel.OffsetRight
         };
@@ -415,10 +417,17 @@ public partial class Hud : CanvasLayer
         _contractTrackerView.VisibilityChanged += () => _questTrackerView.Visible = _contractTrackerView.Visible;
         _questTrackerView.Visible = _contractTrackerView.Visible;
         PlaceContractTracker();
+        _areaMap.VisibilityChanged += ShowTrackerDetails;
         _objectiveMarker = new ObjectiveMarker(_questTrackerView);
         _minimap.Objective = _objectiveMarker;
         _areaMap.Objective = _objectiveMarker;
         _worldMapPanel.Objective = _objectiveMarker;
+    }
+
+    private void ShowTrackerDetails()
+    {
+        _questTrackerView.ShowDetails(_areaMap.Visible);
+        _contractTrackerView.ShowDetails(_areaMap.Visible);
     }
 
     private void PlaceContractTracker()
@@ -587,8 +596,9 @@ public partial class Hud : CanvasLayer
         Announce(message, RoomMessageColor);
     }
 
-    private void RefreshPointsHint()
+    private void RefreshHints()
     {
+        _controlsLabel.Visible = _player.Character.Level <= LastLevelWithControls;
         _pointsHintLabel.Text = DescribeAvailablePoints(_player.Character);
     }
 
@@ -597,46 +607,46 @@ public partial class Hud : CanvasLayer
         var hints = new List<string>();
         if (character.AvailableAttributePoints > 0)
         {
-            hints.Add($"{character.AvailableAttributePoints} pontos de atributo [C]");
+            hints.Add($"{character.AvailableAttributePoints} atributo [C]");
         }
 
         if (character.Skills.CanInvestSkillPoint())
         {
-            hints.Add($"{character.Skills.AvailableSkillPoints} pontos de magia [K]");
+            hints.Add($"{character.Skills.AvailableSkillPoints} magia [K]");
         }
 
         if (character.Skills.CanInvestAugmentPoint())
         {
-            hints.Add($"{character.Skills.AvailableAugmentPoints} de aprimoramento [K]");
+            hints.Add($"{character.Skills.AvailableAugmentPoints} aprimoramento [K]");
         }
 
         if (character.IsAtMaximumLevel && character.Paragon.HasInvestableNode())
         {
-            hints.Add($"{character.Paragon.AvailablePoints} pontos de paragon [C]");
+            hints.Add($"{character.Paragon.AvailablePoints} paragon [C]");
         }
 
-        return string.Join("   •   ", hints);
+        return hints.Count == 0 ? string.Empty : $"Pontos livres:  {string.Join("  •  ", hints)}";
     }
 
     private static string DescribeZone(ZoneDefinition zone, DifficultyDefinition difficulty)
     {
         if (RiftZones.IsBossArena(zone))
         {
-            return $"{zone.Name}\nChefe da Fenda nível {difficulty.GetLevel(zone)}";
+            return $"{zone.Name}\n{difficulty.Name}  •  Chefe da Fenda nível {difficulty.GetLevel(zone)}";
         }
 
         if (RiftZones.IsRift(zone))
         {
             return RiftZones.IsArena(zone)
-                ? $"{zone.Name}\nGuardião nível {difficulty.GetLevel(zone)}"
-                : $"{zone.Name}\nInimigos nível {difficulty.GetLevel(zone)}  •  encha a barra";
+                ? $"{zone.Name}\n{difficulty.Name}  •  Guardião nível {difficulty.GetLevel(zone)}"
+                : $"{zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}";
         }
 
         return zone.Kind switch
         {
-            ZoneKind.Town => $"Ato {zone.Act}  •  {zone.Name}\nÁrea segura",
-            ZoneKind.Boss => $"Ato {zone.Act}  •  {zone.Name}\nChefe nível {difficulty.GetLevel(zone)}",
-            _ => $"Ato {zone.Act}  •  {zone.Name}\nInimigos nível {difficulty.GetLevel(zone)}  •  ache a saída"
+            ZoneKind.Town => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Área segura",
+            ZoneKind.Boss => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Chefe nível {difficulty.GetLevel(zone)}",
+            _ => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}"
         };
     }
 

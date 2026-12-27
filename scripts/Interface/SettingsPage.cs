@@ -8,6 +8,13 @@ public partial class SettingsPage : VBoxContainer
 {
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
+    private static readonly (string Name, float Factor)[] InterfaceSizes =
+    [
+        ("Compacta", InterfaceScale.Compact),
+        ("Média", InterfaceScale.Medium),
+        ("Grande", InterfaceScale.Large)
+    ];
+
     private readonly Label _areaMapOpacityLabel = new();
     private readonly Label _spellBrightnessLabel = new();
 
@@ -15,7 +22,7 @@ public partial class SettingsPage : VBoxContainer
     {
         var header = new PanelHeader();
         header.Initialize("Configurações", close);
-        AddThemeConstantOverride("separation", 5);
+        AddThemeConstantOverride("separation", 4);
         AddChild(header);
         AddChild(CreateVolumeRow(AudioChannel.Master, "Volume geral"));
         AddChild(CreateVolumeRow(AudioChannel.Music, "Música"));
@@ -32,6 +39,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle(
             "Mostrar FPS no canto da tela", GameSettings.ShowsFrameRate, GameSettings.ChangeFrameRateDisplay));
         AddChild(CreateToggle("Mostrar as falas da história", GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
+        AddChild(CreateInterfaceSizeRow());
         AddChild(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());
@@ -47,18 +55,36 @@ public partial class SettingsPage : VBoxContainer
         return toggle;
     }
 
-    private static HBoxContainer CreateLeftClickRow()
+    private static HBoxContainer CreateInterfaceSizeRow()
+    {
+        var picker = new OptionButton { FocusMode = FocusModeEnum.None };
+        foreach (var (name, _) in InterfaceSizes)
+        {
+            picker.AddItem(name);
+        }
+
+        picker.Select(Array.FindIndex(InterfaceSizes, size => Mathf.IsEqualApprox(size.Factor, GameSettings.InterfaceSize)));
+        picker.ItemSelected += index => GameSettings.ChangeInterfaceSize(InterfaceSizes[index].Factor);
+        return CreatePickerRow("Tamanho da interface", picker);
+    }
+
+    private static HBoxContainer CreatePickerRow(string title, OptionButton picker)
     {
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 10);
-        row.AddChild(new Label { Text = "Botão esquerdo", SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        row.AddChild(new Label { Text = title, SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        row.AddChild(picker);
+        return row;
+    }
+
+    private static HBoxContainer CreateLeftClickRow()
+    {
         var picker = new OptionButton { FocusMode = FocusModeEnum.None };
         picker.AddItem("Ataque básico", (int)LeftClickAction.Attack);
         picker.AddItem("Andar (Shift + esquerdo ataca)", (int)LeftClickAction.Move);
         picker.Select(picker.GetItemIndex((int)GameSettings.LeftClickAction));
         picker.ItemSelected += index => GameSettings.ChangeLeftClickAction((LeftClickAction)picker.GetItemId((int)index));
-        row.AddChild(picker);
-        return row;
+        return CreatePickerRow("Botão esquerdo", picker);
     }
 
     private static Button CreateBackButton(Action close)

@@ -5,7 +5,7 @@ namespace ArpgBase.Interface;
 
 public partial class ContractTrackerView : VBoxContainer
 {
-    private const int TitleFontSize = 13;
+    private const int TitleFontSize = 12;
     private const int LineFontSize = 12;
 
     private static readonly Color TitleColor = new(0.95f, 0.8f, 0.45f);
@@ -15,22 +15,30 @@ public partial class ContractTrackerView : VBoxContainer
     private readonly Label _titleLabel = CreateLabel(TitleFontSize);
     private readonly List<Label> _lineLabels = [];
     private ContractTracker _tracker = null!;
+    private bool _isDetailed;
 
     public void Initialize(ContractTracker tracker)
     {
         _tracker = tracker;
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeConstantOverride("separation", 1);
-        _titleLabel.Text = "Contratos da semana (Caçadora)";
         _titleLabel.Modulate = TitleColor;
         AddChild(_titleLabel);
         tracker.Changed += Refresh;
         Refresh();
     }
 
+    public void ShowDetails(bool isDetailed)
+    {
+        _isDetailed = isDetailed;
+        Refresh();
+    }
+
     private void Refresh()
     {
         var contracts = _tracker.Contracts;
+        var completedCount = contracts.Count(_tracker.Progress.IsComplete);
+        _titleLabel.Text = $"Contratos da semana  {completedCount}/{contracts.Count}";
         while (_lineLabels.Count < contracts.Count)
         {
             var lineLabel = CreateLabel(LineFontSize);
@@ -40,7 +48,7 @@ public partial class ContractTrackerView : VBoxContainer
 
         for (var lineIndex = 0; lineIndex < _lineLabels.Count; lineIndex++)
         {
-            _lineLabels[lineIndex].Visible = lineIndex < contracts.Count;
+            _lineLabels[lineIndex].Visible = _isDetailed && lineIndex < contracts.Count;
             if (lineIndex < contracts.Count)
             {
                 DisplayContract(_lineLabels[lineIndex], contracts[lineIndex]);

@@ -10,18 +10,18 @@ public partial class RiftTracker : VBoxContainer
     private static readonly Color RulesColor = new(1f, 0.78f, 0.55f);
     private static readonly Color RemainingColor = new(0.85f, 0.8f, 1f);
 
-    private readonly Label _titleLabel = CreateLabel(16);
+    private readonly Label _titleLabel = CreateLabel(15);
     private readonly ProgressBar _progressBar = new()
     {
-        CustomMinimumSize = new Vector2(260f, 14f),
+        CustomMinimumSize = new Vector2(222f, 10f),
         MaxValue = 1d,
         Step = 0.001d,
         ShowPercentage = false,
         MouseFilter = MouseFilterEnum.Ignore
     };
-    private readonly Label _statusLabel = CreateLabel(14);
-    private readonly Label _remainingLabel = CreateLabel(14);
-    private readonly Label _rulesLabel = CreateLabel(13);
+    private readonly Label _statusLabel = CreateLabel(13);
+    private readonly Label _remainingLabel = CreateLabel(13);
+    private readonly Label _rulesLabel = CreateLabel(12);
 
     private RiftRun? _run;
 

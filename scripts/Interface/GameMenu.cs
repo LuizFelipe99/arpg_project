@@ -5,6 +5,10 @@ namespace ArpgBase.Interface;
 
 public partial class GameMenu : Control
 {
+    private const string ShortcutHelp =
+        "I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala";
+
+    private static readonly Color ShortcutColor = new(1f, 1f, 1f, 0.65f);
     private static readonly Vector2 ButtonSize = new(320f, 40f);
 
     private readonly VBoxContainer _mainPage = new();
@@ -27,6 +31,7 @@ public partial class GameMenu : Control
         _mainPage.AddChild(CreateButton("Filtro de loot", () => ShowPage(_lootFilterPage)));
         _mainPage.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
         _mainPage.AddChild(CreateButton("Salvar e sair do jogo", () => QuitRequested?.Invoke()));
+        _mainPage.AddChild(CreateShortcutHelp());
         _settingsPage.Initialize(ShowMainPage);
         _lootFilterPage.Initialize(catalog, ShowMainPage);
         _panel.AddChild(_mainPage);
@@ -34,6 +39,18 @@ public partial class GameMenu : Control
         _panel.AddChild(_lootFilterPage);
         ShowMainPage();
         VisibilityChanged += ShowMainPage;
+    }
+
+    private static Label CreateShortcutHelp()
+    {
+        var label = new Label
+        {
+            Text = ShortcutHelp,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Modulate = ShortcutColor
+        };
+        label.AddThemeFontSizeOverride("font_size", 13);
+        return label;
     }
 
     private static Button CreateButton(string text, Action press)
