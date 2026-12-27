@@ -27,6 +27,7 @@ public static class GameSettings
     public static bool ReducesFlashes => Current.ReducesFlashes;
     public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
+    public static bool AbbreviatesDamage => Current.AbbreviatesDamage;
     public static bool ShowsStory => Current.ShowsStory;
     public static bool ShowsQuests => Current.ShowsQuests;
     public static GameLanguage Language => Current.Language;
@@ -111,6 +112,12 @@ public static class GameSettings
     public static void ChangeFrameRateDisplay(bool showsFrameRate)
     {
         _current = Current with { ShowsFrameRate = showsFrameRate };
+        Save();
+    }
+
+    public static void ChangeDamageAbbreviation(bool abbreviatesDamage)
+    {
+        _current = Current with { AbbreviatesDamage = abbreviatesDamage };
         Save();
     }
 
@@ -221,5 +228,6 @@ public static class GameSettings
         bool ShowsStory = true,
         float InterfaceSize = InterfaceScale.Compact,
         bool ShowsQuests = true,
-        GameLanguage Language = GameLanguage.Portuguese);
+        GameLanguage Language = GameLanguage.Portuguese,
+        bool AbbreviatesDamage = true);
 }

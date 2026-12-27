@@ -235,9 +235,10 @@ public partial class CombatDirector : Node2D
             return;
         }
 
+        var amount = DamageText.Describe(hit.Amount, GameSettings.AbbreviatesDamage);
         if (hit.IsPeriodic)
         {
-            _effects.ShowText(position, $"{hit.Amount:0}", elementColor, 13);
+            _effects.ShowText(position, amount, elementColor, 13);
             return;
         }
 
@@ -246,11 +247,11 @@ public partial class CombatDirector : Node2D
         var fontSize = hit.IsCritical ? 28 : 18;
         if (resistance > 0f)
         {
-            _effects.ShowText(position, Localize($"{hit.Amount:0} resistiu"), ResistedColor, fontSize - 4);
+            _effects.ShowText(position, Localize($"{amount} resistiu"), ResistedColor, fontSize - 4);
             return;
         }
 
-        var text = resistance < 0f ? Localize($"{hit.Amount:0} fraco!") : $"{hit.Amount:0}";
+        var text = resistance < 0f ? Localize($"{amount} fraco!") : amount;
         _effects.ShowText(position, text, resistance < 0f ? WeakColor : color, resistance < 0f ? fontSize + 2 : fontSize);
     }
 
