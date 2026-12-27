@@ -40,8 +40,9 @@ public partial class JournalPanel : PanelContainer
         _actions = actions;
         _chapter = character.Quests.CurrentChapter;
         BuildContent();
-        character.Quests.Changed += RefreshWhenVisible;
-        character.Memories.Changed += RefreshWhenVisible;
+        var frameRefresh = new FrameRefresh(this, RefreshWhenVisible);
+        character.Quests.Changed += frameRefresh.Request;
+        character.Memories.Changed += frameRefresh.Request;
         VisibilityChanged += OpenCurrentChapter;
     }
 

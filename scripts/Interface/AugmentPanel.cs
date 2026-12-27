@@ -27,7 +27,7 @@ public partial class AugmentPanel : PanelContainer
         _treeView.Initialize(character, catalog, tooltip);
         _resetButton.Pressed += ResetAugments;
         _backButton.Pressed += () => BackRequested?.Invoke();
-        character.Changed += RefreshWhenVisible;
+        character.Changed += new FrameRefresh(this, RefreshWhenVisible).Request;
     }
 
     public void Open(SkillDefinition skill)

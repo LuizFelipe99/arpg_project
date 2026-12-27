@@ -7,21 +7,25 @@ public partial class SceneryCuller : Node
     private const float CellSize = 512f;
     private const float ScreenMargin = 320f;
 
-    private readonly Dictionary<Vector2I, List<CanvasItem>> _propsByCell = [];
+    private readonly Dictionary<Vector2I, List<PlantedProp>> _pendingPropsByCell = [];
+    private readonly Dictionary<Vector2I, List<Sprite2D>> _spritesByCell = [];
+    private Node2D _standingProps = null!;
+    private Func<PlantedProp, Sprite2D> _createSprite = null!;
     private Rect2I _visibleCells;
 
-    public void Track(IEnumerable<Node2D> props)
+    public void Initialize(IEnumerable<PlantedProp> props, Node2D standingProps, Func<PlantedProp, Sprite2D> createSprite)
     {
+        _standingProps = standingProps;
+        _createSprite = createSprite;
         foreach (var prop in props)
         {
             var cell = ToCell(prop.Position);
-            if (!_propsByCell.TryGetValue(cell, out var cellProps))
+            if (!_pendingPropsByCell.TryGetValue(cell, out var cellProps))
             {
                 cellProps = [];
-                _propsByCell[cell] = cellProps;
+                _pendingPropsByCell[cell] = cellProps;
             }
 
-            prop.Visible = false;
             cellProps.Add(prop);
         }
     }
@@ -46,17 +50,32 @@ public partial class SceneryCuller : Node
             for (var column = cells.Position.X; column < cells.End.X; column++)
             {
                 var cell = new Vector2I(column, row);
-                if (excludedCells.HasPoint(cell) || !_propsByCell.TryGetValue(cell, out var cellProps))
+                if (excludedCells.HasPoint(cell))
                 {
                     continue;
                 }
 
-                foreach (var prop in cellProps)
-                {
-                    prop.Visible = isVisible;
-                }
+                SetCellVisible(cell, isVisible);
             }
         }
+    }
+
+    private void SetCellVisible(Vector2I cell, bool isVisible)
+    {
+        if (_spritesByCell.TryGetValue(cell, out var sprites))
+        {
+            sprites.ForEach(sprite => sprite.Visible = isVisible);
+            return;
+        }
+
+        if (!isVisible || !_pendingPropsByCell.Remove(cell, out var props))
+        {
+            return;
+        }
+
+        var createdSprites = props.Select(_createSprite).ToList();
+        createdSprites.ForEach(sprite => _standingProps.AddChild(sprite));
+        _spritesByCell[cell] = createdSprites;
     }
 
     private Rect2I FindVisibleCells()

@@ -43,7 +43,7 @@ public partial class CosmeticPanel : PanelContainer
         content.AddChild(CreatePage(character.Titles, AddTitledHero));
         AddChild(content);
         ShowPage(0);
-        character.Changed += RefreshWhenVisible;
+        character.Changed += new FrameRefresh(this, RefreshWhenVisible).Request;
         VisibilityChanged += RefreshWhenVisible;
     }
 

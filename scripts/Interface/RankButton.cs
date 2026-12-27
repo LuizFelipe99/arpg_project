@@ -25,6 +25,7 @@ public partial class RankButton : Button
     private float _contentMargin;
     private Label _rankLabel = null!;
     private Label _badgeLabel = null!;
+    private RankButtonState? _shownState;
 
     public void Initialize(float size, bool isRound, float? contentMargin = null)
     {
@@ -42,6 +43,12 @@ public partial class RankButton : Button
 
     public void Refresh(RankButtonState state)
     {
+        if (state == _shownState)
+        {
+            return;
+        }
+
+        _shownState = state;
         var borderColor = state.Rank > 0
             ? state.AccentColor
             : state.IsUnlocked ? state.AccentColor.Darkened(0.5f) : LockedColor;

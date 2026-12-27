@@ -11,6 +11,7 @@ public partial class Pickup : Area2D
     private Sprite2D _icon = null!;
     private Vector2 _iconRestPosition;
     private float _elapsedSeconds;
+    private Player? _touchingPlayer;
 
     public event Action<Player>? PlayerTouched;
 
@@ -40,21 +41,41 @@ public partial class Pickup : Area2D
         _icon.Scale = Vector2.One * displaySize / _icon.Texture.GetHeight();
     }
 
+    public override void _EnterTree()
+    {
+        BodyEntered += Touch;
+        BodyExited += Release;
+    }
+
+    public override void _ExitTree()
+    {
+        BodyEntered -= Touch;
+        BodyExited -= Release;
+        _touchingPlayer = null;
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         _elapsedSeconds += (float)delta;
         _icon.Position = _iconRestPosition + Vector2.Up * Mathf.Sin(_elapsedSeconds * BobSpeed) * BobAmplitude;
-        if (!IsCollectedOnTouch)
-        {
-            return;
-        }
-
-        var touchingPlayer = GetOverlappingBodies().OfType<Player>().FirstOrDefault(player => player.IsAlive);
-        if (touchingPlayer is null || IsQueuedForDeletion())
+        if (!IsCollectedOnTouch || _touchingPlayer is not { IsAlive: true } touchingPlayer || IsQueuedForDeletion())
         {
             return;
         }
 
         PlayerTouched?.Invoke(touchingPlayer);
+    }
+
+    private void Touch(Node2D body)
+    {
+        _touchingPlayer = body as Player ?? _touchingPlayer;
+    }
+
+    private void Release(Node2D body)
+    {
+        if (body == _touchingPlayer)
+        {
+            _touchingPlayer = null;
+        }
     }
 }

@@ -63,8 +63,9 @@ public partial class QuestTrackerView : PanelContainer
 
         AddChild(content);
         MinimumSizeChanged += FitToContent;
-        character.World.Changed += Refresh;
-        _quests.Changed += Refresh;
+        var frameRefresh = new FrameRefresh(this, Refresh);
+        character.World.Changed += frameRefresh.Request;
+        _quests.Changed += frameRefresh.Request;
         Refresh();
     }
 

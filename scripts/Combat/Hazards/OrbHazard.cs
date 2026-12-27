@@ -13,8 +13,7 @@ public sealed class OrbHazard(Vector2 origin, Vector2 velocity, float damage, fl
     public bool Advance(HazardField field, float elapsedSeconds)
     {
         _position += velocity * elapsedSeconds;
-        var hasHitPlayer = field.HitPlayers(damage, slow, player =>
-            player.GlobalPosition.DistanceTo(_position) <= OrbRadius + PlayerRadius);
+        var hasHitPlayer = field.HitPlayersWithin(_position, OrbRadius + PlayerRadius, damage, slow);
         return hasHitPlayer || !field.Layout.IsWalkable(ZoneLayout.ToCell(_position));
     }
 

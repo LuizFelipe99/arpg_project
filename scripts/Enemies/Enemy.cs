@@ -26,6 +26,7 @@ public partial class Enemy : CharacterBody2D
     private const float MinimumReplicaHealth = 1f;
     private const float ProvokedReach = 70f;
     private const float MaximumChaseSpeed = 245f;
+    private const float MaximumFreeStep = 24f;
 
     private static readonly Color EliteTint = new(1f, 0.78f, 0.35f);
     private static readonly Color FrozenTint = new(0.45f, 0.8f, 1.5f);
@@ -184,7 +185,7 @@ public partial class Enemy : CharacterBody2D
     public virtual void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
         Pursue(target, steering, elapsedSeconds);
-        UpdateAppearance(target, elapsedSeconds);
+        RefreshAppearance(steering.TargetPosition.X < GlobalPosition.X, elapsedSeconds);
     }
 
     public void TakeDamage(DamageHit hit)
@@ -351,13 +352,26 @@ public partial class Enemy : CharacterBody2D
     {
         _attackCooldown = Mathf.Max(0f, _attackCooldown - elapsedSeconds);
         _knockback = _knockback.Lerp(Vector2.Zero, Mathf.Min(1f, KnockbackDecay * elapsedSeconds));
-        Velocity = (CalculatePursuit(target, steering) + steering.Separation) * Status.SpeedMultiplier + _knockback;
+        var velocity = (CalculatePursuit(steering) + steering.Separation) * Status.SpeedMultiplier + _knockback;
+        Velocity = velocity;
         if (Definition.Speed > 0f)
         {
-            MoveAndSlide();
+            Move(velocity, steering.IsAwayFromWalls, elapsedSeconds);
         }
 
-        TryAttack(target, steering.HasClearPath);
+        TryAttack(target, steering);
+    }
+
+    private void Move(Vector2 velocity, bool isAwayFromWalls, float elapsedSeconds)
+    {
+        var displacement = velocity * elapsedSeconds;
+        if (isAwayFromWalls && displacement.LengthSquared() < MaximumFreeStep * MaximumFreeStep)
+        {
+            GlobalPosition += displacement;
+            return;
+        }
+
+        MoveAndSlide();
     }
 
     protected void UpdateAppearance(IEnemyTarget target, float elapsedSeconds)
@@ -456,8 +470,8 @@ public partial class Enemy : CharacterBody2D
     private void ConfigureBody()
     {
         var visualScale = Definition.Scale * _scaleMultiplier;
-        var texture = GD.Load<Texture2D>(
-            HasEliteTexture ? Definition.Animation!.EliteTexturePath : Definition.TexturePath);
+        var texture = TextureCache.Load(
+            HasEliteTexture ? Definition.Animation!.EliteTexturePath! : Definition.TexturePath);
         var bodyHeight = Definition.Animation?.BodyHeight ?? Mathf.RoundToInt(texture.GetHeight() / ArtResolution.SpriteDensity);
         _halfSize = bodyHeight / 2f * visualScale;
         _body = GetNode<Sprite2D>("Body");
@@ -527,14 +541,14 @@ public partial class Enemy : CharacterBody2D
         return Definition.IsRanged ? Definition.AttackRange : Definition.AttackRange * _scaleMultiplier;
     }
 
-    private Vector2 CalculatePursuit(IEnemyTarget target, EnemySteering steering)
+    private Vector2 CalculatePursuit(EnemySteering steering)
     {
         if (FleeSpeed > 0f)
         {
             return -steering.PursuitDirection * FleeSpeed;
         }
 
-        var distance = GlobalPosition.DistanceTo(target.GlobalPosition);
+        var distance = GlobalPosition.DistanceTo(steering.TargetPosition);
         var preferredReach = Provoker is null ? GetAttackReach() * 0.8f : Math.Min(ProvokedReach, GetAttackReach() * 0.8f);
         var isWithinReach = distance < preferredReach;
         if (isWithinReach && steering.HasClearPath)
@@ -556,15 +570,15 @@ public partial class Enemy : CharacterBody2D
         return Math.Max(MoveSpeed, Math.Min(MaximumChaseSpeed, chaseSpeed));
     }
 
-    private void TryAttack(IEnemyTarget target, bool hasClearPath)
+    private void TryAttack(IEnemyTarget target, EnemySteering steering)
     {
         if (_attackCooldown > 0f || _damage <= 0f || Status.IsImmobilized)
         {
             return;
         }
 
-        var isOutOfReach = GlobalPosition.DistanceTo(target.GlobalPosition) > GetAttackReach();
-        if (isOutOfReach || (Definition.IsRanged && !hasClearPath))
+        var isOutOfReach = GlobalPosition.DistanceTo(steering.TargetPosition) > GetAttackReach();
+        if (isOutOfReach || (Definition.IsRanged && !steering.HasClearPath))
         {
             return;
         }
@@ -574,7 +588,7 @@ public partial class Enemy : CharacterBody2D
         _animator?.PlayAttack();
         if (Definition.IsRanged)
         {
-            ShotFired?.Invoke(this, Center.DirectionTo(target.GlobalPosition));
+            ShotFired?.Invoke(this, Center.DirectionTo(steering.TargetPosition));
             return;
         }
 

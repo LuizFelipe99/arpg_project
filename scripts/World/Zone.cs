@@ -181,10 +181,7 @@ public partial class Zone : Node2D
             return;
         }
 
-        var standingSprites = new SceneryPainter(Layout, _scenery, _random).Paint(this, _standingProps, PaintedArea);
-        var sceneryCuller = new SceneryCuller();
-        sceneryCuller.Track(standingSprites);
-        AddChild(sceneryCuller);
+        AddChild(new SceneryPainter(Layout, _scenery, _random).Paint(this, _standingProps, PaintedArea));
     }
 
     private void PlaceTorches()

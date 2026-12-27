@@ -9,6 +9,10 @@ public sealed class TerrainPainter(ZoneLayout layout, Rect2I area)
     private const string LiquidMaterial = "liquid";
     private const string BorderNoise = "border_noise";
     private const int AccentCount = 2;
+    private const int ChannelCount = 3;
+    private const int WildChannel = 0;
+    private const int PavedChannel = 1;
+    private const int LiquidChannel = 2;
 
     private readonly ImageTexture _cellMap = CreateCellMap(layout, area);
 
@@ -33,28 +37,35 @@ public sealed class TerrainPainter(ZoneLayout layout, Rect2I area)
 
     private static ImageTexture CreateCellMap(ZoneLayout layout, Rect2I area)
     {
-        var image = Image.CreateEmpty(area.Size.X, area.Size.Y, false, Image.Format.Rgb8);
+        var pixels = new byte[area.Size.X * area.Size.Y * ChannelCount];
         foreach (var cell in ZoneLayout.EnumerateCells(area))
         {
-            image.SetPixelv(cell - area.Position, ClassifyCell(layout, cell));
+            if (FindChannel(layout, cell) is not { } channel)
+            {
+                continue;
+            }
+
+            var pixelCell = cell - area.Position;
+            pixels[(pixelCell.Y * area.Size.X + pixelCell.X) * ChannelCount + channel] = byte.MaxValue;
         }
 
-        return ImageTexture.CreateFromImage(image);
+        return ImageTexture.CreateFromImage(
+            Image.CreateFromData(area.Size.X, area.Size.Y, false, Image.Format.Rgb8, pixels));
     }
 
-    private static Color ClassifyCell(ZoneLayout layout, Vector2I cell)
+    private static int? FindChannel(ZoneLayout layout, Vector2I cell)
     {
         if (layout.IsLiquid(cell))
         {
-            return Colors.Blue;
+            return LiquidChannel;
         }
 
         if (layout.PavedCells.Contains(cell))
         {
-            return Colors.Lime;
+            return PavedChannel;
         }
 
-        return layout.IsWild(cell) ? Colors.Red : Colors.Black;
+        return layout.IsWild(cell) ? WildChannel : null;
     }
 
     private ShaderMaterial CreateMaterial(string shaderPath)

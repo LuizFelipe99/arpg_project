@@ -43,6 +43,22 @@ public sealed class ZoneLayout(int width, int height)
 
     public bool IsWalkable(Vector2I cell) => IsInside(cell) && _walkableCells[cell.X, cell.Y];
 
+    public bool IsOpenAround(Vector2I cell)
+    {
+        for (var column = cell.X - 1; column <= cell.X + 1; column++)
+        {
+            for (var row = cell.Y - 1; row <= cell.Y + 1; row++)
+            {
+                if (!IsWalkable(new Vector2I(column, row)))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
     public bool IsWallFront(Vector2I cell) => !IsWalkable(cell) && IsWalkable(cell + Vector2I.Down);
 
     public void SetWalkable(Vector2I cell, bool isWalkable)

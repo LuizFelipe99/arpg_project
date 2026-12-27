@@ -39,7 +39,7 @@ public partial class BestiaryPanel : PanelContainer
         _catalog = catalog;
         _pages = catalog.Bestiary.Entries.Select(entry => entry.Page).Distinct().ToList();
         BuildContent();
-        _log.Changed += RefreshWhenVisible;
+        _log.Changed += new FrameRefresh(this, RefreshWhenVisible).Request;
         VisibilityChanged += RefreshWhenVisible;
     }
 

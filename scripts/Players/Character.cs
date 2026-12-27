@@ -59,7 +59,7 @@ public sealed class Character
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
         Skills = new CharacterSkills(
             catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindUniqueEffects, World.HasReachedOnAnyDifficulty);
-        Skills.Changed += NotifyChange;
+        Skills.Changed += NotifyPowerChange;
         Essences = new CurrencyPouch(save.Essences, essenceId => catalog.FindEssence(essenceId)?.StackLimit);
         Essences.Changed += NotifyChange;
         Gems = new CurrencyPouch(save.Gems ?? [], gemId => catalog.FindGem(gemId) is null ? null : catalog.GemRules.StackLimit);
@@ -78,7 +78,7 @@ public sealed class Character
             new PotionBeltSave(save.EffectPotionSlots, save.OwnedEffectPotionIds, save.EffectPotionCharges),
             Class);
         PotionBelt.Changed += NotifyChange;
-        PotionBelt.EffectsChanged += NotifyChange;
+        PotionBelt.EffectsChanged += NotifyPowerChange;
         Paragon = new ParagonProgress(catalog.Paragon, save.ParagonLevel, save.ParagonExperience, save.ParagonRanks ?? []);
         Paragon.Changed += NotifyChange;
         Paragon.LeveledUp += () => ParagonLeveledUp?.Invoke();
@@ -224,13 +224,21 @@ public sealed class Character
             Experience = 0f;
         }
 
-        NotifyChange();
-        if (Level > previousLevel)
-        {
-            LeveledUp?.Invoke();
-        }
+        NotifyExperience(previousLevel);
 
         Paragon.GainExperience(paragonExperience);
+    }
+
+    private void NotifyExperience(int previousLevel)
+    {
+        if (Level == previousLevel)
+        {
+            NotifyChange();
+            return;
+        }
+
+        NotifyPowerChange();
+        LeveledUp?.Invoke();
     }
 
     public int CountPotions(PotionType type) => _potions.GetValueOrDefault(type);
@@ -371,7 +379,7 @@ public sealed class Character
         }
 
         _equipment[definition.Slot] = item;
-        NotifyChange();
+        NotifyPowerChange();
         return true;
     }
 
@@ -425,13 +433,13 @@ public sealed class Character
             return;
         }
 
-        NotifyChange();
+        NotifyPowerChange();
     }
 
     public void ResetAttributes()
     {
         Attributes.Reset();
-        NotifyChange();
+        NotifyPowerChange();
     }
 
     public ElementPalette GetPalette(Element element)
@@ -466,7 +474,7 @@ public sealed class Character
         var build = _builds[buildIndex];
         Attributes.Load(build.AttributePoints, Level);
         Skills.Load(build, Level);
-        NotifyChange();
+        NotifyPowerChange();
     }
 
     public void CopyActiveBuild(int targetIndex)
@@ -510,7 +518,7 @@ public sealed class Character
         }
 
         ActiveWeaponSet = WeaponSet.Other(ActiveWeaponSet);
-        NotifyChange();
+        NotifyPowerChange();
     }
 
     public void Unequip(EquipmentSlot slot)
@@ -521,7 +529,7 @@ public sealed class Character
         }
 
         _inventory.Add(removedItem);
-        NotifyChange();
+        NotifyPowerChange();
     }
 
     public void RequestDrop(ItemInstance item)
@@ -581,7 +589,7 @@ public sealed class Character
         var hasLeveledUp = change.Level > Level;
         Level = LimitLevel(change.Level);
         Experience = change.Experience;
-        NotifyChange();
+        NotifyPowerChange();
         if (hasLeveledUp)
         {
             LeveledUp?.Invoke();
@@ -807,9 +815,15 @@ public sealed class Character
             _catalog.StatLimits);
     }
 
-    private void NotifyChange()
+    private void NotifyPowerChange()
     {
         Stats = CalculateStats();
+        Skills.ForgetProfiles();
+        NotifyChange();
+    }
+
+    private void NotifyChange()
+    {
         Changed?.Invoke();
     }
 }

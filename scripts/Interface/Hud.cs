@@ -131,7 +131,7 @@ public partial class Hud : CanvasLayer
         AddWeaponSwap(player.Character);
         AddBlessingIcons(player.Character.PotionBelt);
         AddFrameRateCounter();
-        player.Character.Changed += RefreshHints;
+        player.Character.Changed += new FrameRefresh(this, RefreshHints).Request;
         RefreshHints();
         player.Damaged += _ => FlashDamage();
     }

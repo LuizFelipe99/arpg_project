@@ -33,7 +33,12 @@ public sealed record EnemyDefinition(
     public Color BodyTint => TintHex is null ? Colors.White : Color.FromHtml(TintHex);
 }
 
-public readonly record struct EnemySteering(Vector2 PursuitDirection, Vector2 Separation, bool HasClearPath);
+public readonly record struct EnemySteering(
+    Vector2 TargetPosition,
+    Vector2 PursuitDirection,
+    Vector2 Separation,
+    bool HasClearPath,
+    bool IsAwayFromWalls = false);
 
 public readonly record struct EnemySpawn(
     EnemyDefinition Definition,
