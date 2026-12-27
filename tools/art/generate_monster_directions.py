@@ -11,7 +11,7 @@ from pixel_canvas import PixelCanvas
 ART_DIRECTORY = Path(__file__).resolve().parent
 PROJECT_DIRECTORY = ART_DIRECTORY.parents[1]
 REFERENCE_DIRECTORY = ART_DIRECTORY / "directional_references" / "monsters"
-MONSTER_DIRECTORY = PROJECT_DIRECTORY / "assets" / "pixel_crawler"
+MONSTER_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "pixel_crawler"
 FRAME_WIDTH = 80
 FRAME_HEIGHT = 48
 SOURCE_ROW_COUNT = 4

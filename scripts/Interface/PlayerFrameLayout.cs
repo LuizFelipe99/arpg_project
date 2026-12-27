@@ -40,6 +40,8 @@ public sealed record PlayerFrameLayout(
         return new Rect2(left * PixelScale, top * PixelScale, width * PixelScale, height * PixelScale);
     }
 
+    public Vector2 ToScreen(Vector2 gridPoint) => gridPoint * PixelScale;
+
     public Vector2 Size => new Vector2(
         BarsLeft + BarWidth + 4,
         Mathf.Max(LevelBadgeTop + LevelBadgeHeight, ExperienceTop + ExperienceHeight) + 1) * PixelScale;

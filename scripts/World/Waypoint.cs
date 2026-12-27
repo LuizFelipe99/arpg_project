@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.World;
@@ -24,7 +25,7 @@ public partial class Waypoint : Interactable
 
     public override void _Draw()
     {
-        DrawSetTransform(-PlatformCenter * PixelScale, 0f, Vector2.One * PixelScale);
+        DrawSetTransform(-PlatformCenter * PixelScale, 0f, Vector2.One * PixelScale / ArtResolution.SpriteDensity);
         DrawTexture(_isActive ? _activeTexture : _dormantTexture, Vector2.Zero);
         if (!_isActive)
         {

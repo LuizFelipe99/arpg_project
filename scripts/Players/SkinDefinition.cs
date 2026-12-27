@@ -18,7 +18,6 @@ public sealed record SkinDefinition(
     string WeaponFolder,
     float WeaponScale,
     float Brightness,
-    bool IsSmooth,
     string? SkillFolder,
     IReadOnlyDictionary<Element, ElementColors> ElementColors,
     string ClassId,

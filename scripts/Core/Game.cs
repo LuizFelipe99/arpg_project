@@ -495,7 +495,7 @@ public partial class Game : Node2D, ILiveAccount
         foreach (var definition in _catalog.Villagers.Villagers.Where(villager => villager.ChapterId == chapter?.Id))
         {
             var villager = new Villager();
-            villager.Initialize(_catalog.Villagers, definition, quests);
+            villager.Initialize(definition, quests);
             villager.Interacted += () => _hud.OpenJournal(chapter!);
             town.PlaceStoryLandmark(villager, town.Layout.WaypointCell!.Value + new Vector2I(definition.Column, definition.Row));
         }

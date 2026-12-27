@@ -458,11 +458,11 @@ public partial class Enemy : CharacterBody2D
         var visualScale = Definition.Scale * _scaleMultiplier;
         var texture = GD.Load<Texture2D>(
             HasEliteTexture ? Definition.Animation!.EliteTexturePath : Definition.TexturePath);
-        var bodyHeight = Definition.Animation?.BodyHeight ?? texture.GetHeight();
+        var bodyHeight = Definition.Animation?.BodyHeight ?? Mathf.RoundToInt(texture.GetHeight() / ArtResolution.SpriteDensity);
         _halfSize = bodyHeight / 2f * visualScale;
         _body = GetNode<Sprite2D>("Body");
         _body.Texture = texture;
-        _body.Scale = Vector2.One * visualScale;
+        _body.Scale = Vector2.One * visualScale / ArtResolution.SpriteDensity;
         _body.Modulate = _baseTint;
         _bodyRestPosition = Vector2.Up * _halfSize * BodyLift;
         _body.Position = _bodyRestPosition;
@@ -517,7 +517,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         var frameHeight = _body.Texture.GetHeight() / animation.RowCount;
-        _body.Offset = Vector2.Up * (frameHeight - bodyHeight * BodyLift) / 2f;
+        _body.Offset = Vector2.Up * (frameHeight - bodyHeight * ArtResolution.SpriteDensity * BodyLift) / 2f;
         _animator = new EnemyAnimator();
         _animator.Initialize(_body, animation);
     }

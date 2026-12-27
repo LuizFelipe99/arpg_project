@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
 using Godot;
@@ -15,7 +16,7 @@ public readonly record struct GuardedChestProgress(GuardedChestState State, int 
 
 public partial class GuardedChest : MapMechanicSite
 {
-    private const float SpriteScale = 3f;
+    private const float SpriteScale = 3f / ArtResolution.SpriteDensity;
     private const float GroundOffset = 6f;
     private const float GlowRadius = 44f;
     private const float TitleWidth = 260f;

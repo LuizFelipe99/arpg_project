@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-OUTPUT_PATH = PROJECT_DIRECTORY / "assets" / "sprites" / "stash.png"
+OUTPUT_PATH = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "sprites" / "stash.png"
 
 WIDTH = 28
 HEIGHT = 24

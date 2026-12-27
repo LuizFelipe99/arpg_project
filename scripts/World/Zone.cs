@@ -151,7 +151,7 @@ public partial class Zone : Node2D
 
     private void BuildTiles()
     {
-        var tileLayer = new TileMapLayer { TileSet = CreateTileSet() };
+        var tileLayer = GroundAtlas.CreateLayer(CreateTileSet());
         foreach (var cell in ZoneLayout.EnumerateCells(PaintedArea))
         {
             tileLayer.SetCell(cell, 0, new Vector2I(SelectTile(cell), 0));
@@ -185,35 +185,18 @@ public partial class Zone : Node2D
 
     private TileSet CreateTileSet()
     {
-        var cellSize = Vector2I.One * ZoneLayout.CellSize;
-        var source = new TileSetAtlasSource
-        {
-            Texture = GD.Load<Texture2D>(Definition.TileTexturePath),
-            TextureRegionSize = cellSize
-        };
+        var source = GroundAtlas.CreateSource(Definition.TileTexturePath);
         for (var tileIndex = 0; tileIndex < AtlasTileCount; tileIndex++)
         {
             source.CreateTile(new Vector2I(tileIndex, 0));
         }
 
-        var tileSet = new TileSet { TileSize = cellSize };
+        var tileSet = GroundAtlas.CreateTileSet();
         tileSet.AddPhysicsLayer();
         tileSet.AddSource(source, 0);
-        AddWallCollision(source, WallTopTile);
-        AddWallCollision(source, WallFrontTile);
+        GroundAtlas.BlockCell(source.GetTileData(new Vector2I(WallTopTile, 0), 0));
+        GroundAtlas.BlockCell(source.GetTileData(new Vector2I(WallFrontTile, 0), 0));
         return tileSet;
-    }
-
-    private static void AddWallCollision(TileSetAtlasSource source, int tileIndex)
-    {
-        const float halfSize = ZoneLayout.CellSize / 2f;
-        var tileData = source.GetTileData(new Vector2I(tileIndex, 0), 0);
-        tileData.AddCollisionPolygon(0);
-        tileData.SetCollisionPolygonPoints(0, 0,
-        [
-            new Vector2(-halfSize, -halfSize), new Vector2(halfSize, -halfSize),
-            new Vector2(halfSize, halfSize), new Vector2(-halfSize, halfSize)
-        ]);
     }
 
     private int SelectTile(Vector2I cell)
@@ -293,7 +276,7 @@ public partial class Zone : Node2D
         var body = prop.GetNode<Sprite2D>("Body");
         var bottom = body.Position.Y + body.Texture.GetHeight() * body.Scale.Y / 2f;
         body.Texture = GD.Load<Texture2D>(texturePath);
-        body.Scale = Vector2.One * _scenery.PropScale;
+        body.Scale = Vector2.One * _scenery.PropScale / ArtResolution.SpriteDensity;
         body.Position = new Vector2(body.Position.X, bottom - body.Texture.GetHeight() * body.Scale.Y / 2f);
     }
 

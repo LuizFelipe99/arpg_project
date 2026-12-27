@@ -6,7 +6,7 @@ from pixel_canvas import OUTLINE, PixelCanvas, preview, ramp, rgba
 from shaded_shapes import line, shaded_polygon, sphere_ellipse
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-SPRITES_DIRECTORY = PROJECT_DIRECTORY / "assets" / "sprites"
+SPRITES_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "sprites"
 
 OBSIDIAN = ((22, 10, 12), (46, 18, 18), (76, 30, 26), (108, 46, 34), (140, 66, 44), (172, 92, 60))
 LAVA = ((150, 40, 16), (222, 92, 26), (255, 150, 48), (255, 206, 96), (255, 244, 190))

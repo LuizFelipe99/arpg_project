@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.Combat.Hazards;
@@ -36,7 +37,7 @@ public sealed class VoidCloneHazard(IReadOnlyList<Vector2> positions, float dela
     {
         var progress = Mathf.Clamp(_elapsedSeconds / delay, 0f, 1f);
         var texture = CloneTexture;
-        var size = texture.GetSize() * scale;
+        var size = texture.GetSize() * scale / ArtResolution.SpriteDensity;
         var flicker = 0.78f + 0.12f * Mathf.Sin(_elapsedSeconds * FlickerSpeed);
         foreach (var position in positions)
         {

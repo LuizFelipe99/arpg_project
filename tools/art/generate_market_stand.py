@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-TOWN_DIRECTORY = PROJECT_DIRECTORY / "assets" / "pixel_crawler" / "town"
+TOWN_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "pixel_crawler" / "town"
 FRAME_WIDTH = 84
 
 COLOR_SWAPS = {

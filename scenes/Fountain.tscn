@@ -40,7 +40,7 @@ texture_scale = 2.0
 
 [node name="Body" type="Sprite2D" parent="."]
 position = Vector2(0, -20)
-scale = Vector2(3, 3)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2")
 
 [node name="Basin" type="StaticBody2D" parent="."]

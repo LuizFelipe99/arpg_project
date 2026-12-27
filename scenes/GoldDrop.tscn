@@ -21,4 +21,4 @@ shape = SubResource("shape")
 [node name="Icon" type="Sprite2D" parent="."]
 use_parent_material = true
 position = Vector2(0, -8)
-scale = Vector2(1.8, 1.8)
+scale = Vector2(0.45, 0.45)

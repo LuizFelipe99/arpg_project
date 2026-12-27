@@ -470,6 +470,7 @@
       "row": -2,
       "greeting": "Tinha doze fogões acesos nesta rua. Hoje são três.",
       "farewell": "Se precisar de lenha limpa, é só pedir.",
+      "texturePath": "res://assets/villagers/act1_tobias.png",
       "parts": [
         "beard",
         "axe"
@@ -490,6 +491,7 @@
       "row": -2,
       "greeting": "Enterrar uma vez já é triste. Duas é falta de respeito.",
       "farewell": "Eles dormem de novo. Eu também.",
+      "texturePath": "res://assets/villagers/act1_alda.png",
       "parts": [
         "dress",
         "hood",
@@ -508,6 +510,7 @@
       "row": -2,
       "greeting": "Meu navio voltou sem mim. Ainda não perdoei nenhum dos dois.",
       "farewell": "Um dia volto ao mar. Hoje, só olho.",
+      "texturePath": "res://assets/villagers/act2_nerissa.png",
       "parts": [
         "longhair",
         "hat",
@@ -530,6 +533,7 @@
       "row": -2,
       "greeting": "O farol ainda gira. Só não sei mais para quem.",
       "farewell": "Ontem um barco respondeu à luz. Um barco de verdade.",
+      "texturePath": "res://assets/villagers/act2_baltasar.png",
       "parts": [
         "beard",
         "cap",
@@ -551,6 +555,7 @@
       "row": -2,
       "greeting": "Não fique parado. Aqui o frio escuta.",
       "farewell": "A neve de hoje caiu macia. Lembrei como era.",
+      "texturePath": "res://assets/villagers/act3_sigrun.png",
       "parts": [
         "longhair",
         "spear"
@@ -571,6 +576,7 @@
       "row": -2,
       "greeting": "Trinta invernos de guarda. Nenhum como este.",
       "farewell": "Posso tirar o elmo agora. Acho que posso.",
+      "texturePath": "res://assets/villagers/act3_hallvard.png",
       "parts": [
         "beard",
         "helmet"
@@ -590,6 +596,7 @@
       "row": -2,
       "greeting": "Fale alto. A bigorna levou metade do meu ouvido.",
       "farewell": "Hoje bati no ferro e só o ferro respondeu.",
+      "texturePath": "res://assets/villagers/act4_ilka.png",
       "parts": [
         "apron",
         "bun",
@@ -613,6 +620,7 @@
       "row": -2,
       "greeting": "Conto os clarões no horizonte. Perdi a conta ontem.",
       "farewell": "Quem vigia o leste agora sou eu. Alguém tem que vigiar.",
+      "texturePath": "res://assets/villagers/act4_doran.png",
       "parts": [
         "helmet",
         "spear"
@@ -632,6 +640,7 @@
       "row": -2,
       "greeting": "Chegue mais perto da luz. Isso, aí está bom.",
       "farewell": "Acendi uma a mais hoje. Só porque podia.",
+      "texturePath": "res://assets/villagers/act5_lia.png",
       "parts": [
         "dress",
         "longhair",
@@ -652,6 +661,7 @@
       "row": -2,
       "greeting": "Eu rezava para o escuro. Ele respondia. Esse era o problema.",
       "farewell": "O silêncio voltou a ser só silêncio.",
+      "texturePath": "res://assets/villagers/act5_oto.png",
       "parts": [
         "dress",
         "hood",

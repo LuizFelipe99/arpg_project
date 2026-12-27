@@ -7,6 +7,7 @@ public sealed record VillagerDefinition(
     int Row,
     string Greeting,
     string Farewell,
+    string TexturePath,
     IReadOnlyList<string> Parts,
     IReadOnlyDictionary<string, string> Colors);
 

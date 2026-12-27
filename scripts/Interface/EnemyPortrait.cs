@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using ArpgBase.Enemies;
 using Godot;
 
@@ -25,7 +26,7 @@ public partial class EnemyPortrait : Control
         var animation = enemy.Animation;
         var frameHeight = texture.GetHeight() / (float)(animation?.RowCount ?? 1);
         var frameWidth = texture.GetWidth() / (float)(animation?.ColumnCount ?? 1);
-        var bodyHeight = animation?.BodyHeight ?? frameHeight;
+        var bodyHeight = animation?.BodyHeight * ArtResolution.SpriteDensity ?? frameHeight;
         var bodyWidth = animation is null ? frameWidth : bodyHeight;
         var scale = Mathf.Min(MaximumBodyHeight / bodyHeight, MaximumBodyWidth / bodyWidth);
         AddChild(new Sprite2D
@@ -36,8 +37,7 @@ public partial class EnemyPortrait : Control
             FrameCoords = new Vector2I(0, animation?.Idle.Row ?? 0),
             Scale = Vector2.One * scale,
             Position = new Vector2(StageSize.X / 2f, StageSize.Y - FloorMargin - frameHeight * scale / 2f),
-            Modulate = isDiscovered ? enemy.BodyTint : SilhouetteColor,
-            TextureFilter = TextureFilterEnum.Nearest
+            Modulate = isDiscovered ? enemy.BodyTint : SilhouetteColor
         });
     }
 }
