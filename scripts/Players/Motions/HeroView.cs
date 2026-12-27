@@ -18,6 +18,8 @@ public readonly record struct HeroView(int Index)
 
     public bool HasOffArmBehind => Index > 1;
 
+    public bool HasOffShoulderBehind => Index == 1;
+
     public float MainElbowSide => Index == 4 ? -1f : 1f;
 
     public float OffElbowSide => Index == 0 ? -1f : 1f;

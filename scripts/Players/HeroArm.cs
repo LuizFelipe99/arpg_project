@@ -34,6 +34,17 @@ public partial class HeroArm : Node2D
 
     public Sprite2D Shield { get; } = new() { Visible = false };
 
+    public void ShowOnlyShoulder()
+    {
+        _forearm.Visible = false;
+        _hand.Visible = false;
+    }
+
+    public void HideShoulder(bool isHidden)
+    {
+        _upper.Visible = !isHidden;
+    }
+
     public void Wear(Texture2D armsTexture)
     {
         _upper.Texture = armsTexture;
