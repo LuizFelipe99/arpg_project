@@ -3,9 +3,9 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Arpg.Api.Accounts;
-using ArpgBase.Accounts;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
+using CompressedContent = ArpgBase.Accounts.CompressedContent;
 
 namespace Arpg.Api.Tests;
 
