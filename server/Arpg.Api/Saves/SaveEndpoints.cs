@@ -10,9 +10,12 @@ public static class SaveEndpoints
 
     public static void MapSaves(this IEndpointRouteBuilder routes)
     {
-        routes.MapGet("/saves", LoadAsync).RequireAuthorization();
+        routes.MapGet("/saves", LoadAsync)
+            .RequireAuthorization()
+            .RequireRateLimiting(RequestRateLimit.AccountPolicy);
         routes.MapPost("/actions", RunAsync)
             .RequireAuthorization()
+            .RequireRateLimiting(RequestRateLimit.AccountPolicy)
             .WithMetadata(new RequestSizeLimitAttribute(MaximumRequestBytes));
     }
 

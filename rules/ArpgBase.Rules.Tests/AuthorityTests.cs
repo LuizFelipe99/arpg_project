@@ -315,6 +315,25 @@ public sealed class AuthorityTests
     }
 
     [Fact]
+    public async Task LootBeyondAnyHumanPaceIsRefused()
+    {
+        var state = await CreateAccountAsync();
+        var kills = new CollectLoot(Enumerable
+            .Repeat<LootSource>(new KillLoot(HuntPlace, "crawler", false, false), Limits.LootSourcesPerRequest)
+            .ToList());
+        for (var request = 0; request < Limits.MaximumKillsPerMinute / Limits.LootSourcesPerRequest; request++)
+        {
+            state = (await RunAsync(state, kills)).State;
+        }
+
+        var refused = await RunAsync(state, kills);
+
+        Assert.False(refused.Outcome.IsCompleted);
+        Assert.Same(state, refused.State);
+        Assert.NotNull(refused.PaceWarning);
+    }
+
+    [Fact]
     public async Task TheWholeWorldOpensWithoutAnyQuest()
     {
         var state = await CreateAccountAsync();

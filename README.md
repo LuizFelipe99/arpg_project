@@ -99,7 +99,9 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 | `GET /market/own` | Anúncios da própria conta, com os vendidos que ainda não foram recebidos |
 
 - **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
-- **Segurança:** a senha é guardada só como hash Argon2id, e o banco guarda só o hash do token. São no máximo 10 tentativas por minuto por endereço (`Credentials:AttemptsPerMinute`).
+- **Segurança:** a senha é guardada só como hash Argon2id, e o banco guarda só o hash do token. São no máximo 10 tentativas por minuto em cada conta (`Credentials:AttemptsPerAccount`) e 30 por endereço (`Credentials:AttemptsPerMinute`). No Docker para Windows todos chegam com o mesmo endereço, por isso o limite por conta é o que segura quem tenta adivinhar uma senha.
+- **Excesso de pedidos:** cada conta pode fazer 30 pedidos por segundo (`Requests:PerSecond`), com folga para rajadas. Quem passa disso espera na fila e, com a fila cheia, recebe `429`; o jogo tenta de novo sozinho e não perde a sessão. O corpo dos pedidos tem limite de 8 KB na entrada e de 8 MB em `/actions`, já descompactado.
+- **Contêineres:** a API roda sem privilégios, com o disco só para leitura e 1 GB de memória. O banco fica numa rede interna do Docker, sem porta aberta e sem internet. Os registros param em 30 MB por contêiner.
 - **Nada nasce no jogo:** o servidor só aceita item que ele criou, sem nenhuma alteração e em um lugar só. Ouro, Marcas, essências e gemas também precisam ter saído dele. Nível e XP enviados pelo jogo são ignorados.
 - **Ordem do jogo:** o servidor recusa dificuldade, mapa ou nível de Fenda fora de ordem e pontos acima do nível. O jogo volta ao login, e a conta continua no último save válido.
 - **O que ainda é na confiança:** o servidor sorteia o loot, mas acredita no jogo quando ele diz que matou o monstro. Isso só muda com o servidor de jogo (#216).
@@ -110,7 +112,7 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 - **Só o que mudou:** a cada pedido o servidor grava apenas os personagens, o baú e as moedas que a ação alterou, e reaproveita as conexões do banco.
 - **Envios compactados:** respostas e pedidos com mais de 1 KB vão em gzip (`TransferCompression` e `CompressedContent`). O jogo só compacta depois que o servidor avisa que aceita, no cabeçalho `X-Accepted-Encoding`, então um servidor antigo continua funcionando.
 - **Loot em grupo:** os abates são enviados juntos, no máximo a cada 0,25 s, e o save só vai junto quando já está na hora dele (1 s). Item recolhido do chão é salvo em até 1 s. O jogo nunca espera a rede para desenhar o próximo quadro.
-- **Ritmo:** abates, itens ou ouro demais em um minuto só aparecem no registro (`docker compose logs api`). Os limites ficam em `data/save_limits.json`.
+- **Ritmo:** abates, itens ou ouro demais em um minuto aparecem no registro (`docker compose logs api`). Acima de 6.000 abates ou 300 outras recompensas por minuto, muito além do que dá para jogar, o servidor recusa. Os limites ficam em `data/save_limits.json`.
 - **Mudou item, bônus ou regra?** Atualize também o servidor, com `docker compose up -d --build`. Se ele ficar com as tabelas antigas, recusa os itens novos.
 - **Backup:** o contêiner `backup` copia o banco ao subir e a cada 6 horas em `server/backups`, um arquivo por dia, por 14 dias. A pasta fica no mesmo computador: guarde uma cópia em outro lugar. Para restaurar, troque a data:
 

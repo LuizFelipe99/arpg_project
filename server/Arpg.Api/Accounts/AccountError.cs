@@ -5,7 +5,8 @@ public enum AccountError
     InvalidName,
     InvalidPassword,
     NameTaken,
-    WrongCredentials
+    WrongCredentials,
+    TooManyAttempts
 }
 
 public static class AccountErrors
@@ -28,6 +29,8 @@ public static class AccountErrors
             AccountError.InvalidPassword =>
                 (StatusCodes.Status400BadRequest, "A senha precisa ter de 8 a 128 caracteres."),
             AccountError.NameTaken => (StatusCodes.Status409Conflict, "Já existe uma conta com esse nome."),
+            AccountError.TooManyAttempts =>
+                (StatusCodes.Status429TooManyRequests, "Muitas tentativas. Espere um minuto e tente de novo."),
             _ => (StatusCodes.Status401Unauthorized, "Conta ou senha incorreta.")
         };
     }

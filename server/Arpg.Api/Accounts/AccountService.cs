@@ -1,5 +1,6 @@
 using Arpg.Api.Passwords;
 using Arpg.Api.Persistence;
+using Arpg.Api.Security;
 using Arpg.Api.Sessions;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -7,7 +8,11 @@ using Npgsql;
 namespace Arpg.Api.Accounts;
 
 public sealed class AccountService(
-    ArpgDatabase database, PasswordHasher passwordHasher, SessionService sessions, TimeProvider clock)
+    ArpgDatabase database,
+    PasswordHasher passwordHasher,
+    SessionService sessions,
+    SignInThrottle throttle,
+    TimeProvider clock)
 {
     public async Task<SignInResult> RegisterAsync(Credentials credentials, CancellationToken cancellationToken)
     {
@@ -48,6 +53,11 @@ public sealed class AccountService(
         }
 
         var normalizedName = CredentialRules.Normalize(credentials.Name!);
+        if (!throttle.TryAttempt(normalizedName))
+        {
+            return SignInResult.Fail(AccountError.TooManyAttempts);
+        }
+
         var account = await database.Accounts
             .SingleOrDefaultAsync(candidate => candidate.NormalizedName == normalizedName, cancellationToken);
         if (!await passwordHasher.VerifyAsync(credentials.Password!, account?.PasswordHash) || account is null)

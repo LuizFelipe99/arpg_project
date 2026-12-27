@@ -8,5 +8,7 @@
   "looseItemCapacity": 1000,
   "unsuspiciousKillsPerMinute": 600,
   "unsuspiciousItemsPerMinute": 200,
-  "unsuspiciousGoldPerMinute": 500000
+  "unsuspiciousGoldPerMinute": 500000,
+  "maximumKillsPerMinute": 6000,
+  "maximumRewardsPerMinute": 300
 }

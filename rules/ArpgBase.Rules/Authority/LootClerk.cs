@@ -23,6 +23,14 @@ public sealed class LootClerk(GameCatalog catalog, SaveLimits limits)
         return sources.Contains(null) ? null : new CollectLoot(sources!);
     }
 
+    public bool IsWithinPace(AccountLedger ledger, CollectLoot loot, DateTimeOffset now)
+    {
+        var pace = FindPace(ledger, now);
+        var killCount = CountKills(loot);
+        return pace.Kills + killCount <= limits.MaximumKillsPerMinute
+            && pace.Rewards + loot.Sources.Count - killCount <= limits.MaximumRewardsPerMinute;
+    }
+
     public (AccountLedger Ledger, string? Warning) Register(AccountLedger ledger, CollectLoot loot, ActionOutcome outcome, DateTimeOffset now)
     {
         var items = outcome.Loot.SelectMany(bundle => bundle.Items).Select(lootItem => lootItem.Item).ToList();
@@ -33,10 +41,12 @@ public sealed class LootClerk(GameCatalog catalog, SaveLimits limits)
             currencies[currencyId] = currencies.GetValueOrDefault(currencyId) + 1;
         }
 
-        var pace = ledger.Pace is { } current && now - current.StartedAt < PaceDuration ? current : new PaceWindow(now);
+        var pace = FindPace(ledger, now);
+        var killCount = CountKills(loot);
         pace = pace with
         {
-            Kills = pace.Kills + loot.Sources.Count(source => source is KillLoot),
+            Kills = pace.Kills + killCount,
+            Rewards = pace.Rewards + loot.Sources.Count - killCount,
             Items = pace.Items + items.Count,
             Gold = pace.Gold + gold
         };
@@ -50,6 +60,13 @@ public sealed class LootClerk(GameCatalog catalog, SaveLimits limits)
         };
         return (updatedLedger, warning);
     }
+
+    private static PaceWindow FindPace(AccountLedger ledger, DateTimeOffset now)
+    {
+        return ledger.Pace is { } current && now - current.StartedAt < PaceDuration ? current : new PaceWindow(now);
+    }
+
+    private static int CountKills(CollectLoot loot) => loot.Sources.Count(source => source is KillLoot);
 
     private string? FindPaceProblem(PaceWindow pace)
     {

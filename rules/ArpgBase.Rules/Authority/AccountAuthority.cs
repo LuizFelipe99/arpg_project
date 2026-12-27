@@ -139,6 +139,11 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
             return Refuse(state, "Origem de loot desconhecida.");
         }
 
+        if (!_lootClerk.IsWithinPace(state.Ledger, correctedLoot, now))
+        {
+            return Refuse(state, "Recompensas demais em um minuto.") with { PaceWarning = "loot recusado por excesso" };
+        }
+
         var result = Execute(state, characterId, save, correctedLoot);
         var (ledger, warning) = _lootClerk.Register(result.State.Ledger, correctedLoot, result.Outcome, now);
         return result with { State = result.State with { Ledger = ledger }, PaceWarning = warning };

@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Arpg.Api.Security;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Arpg.Api.Accounts;
 
@@ -7,7 +8,9 @@ public static class AccountEndpoints
 {
     public static void MapAccounts(this IEndpointRouteBuilder routes)
     {
-        routes.MapPost("/accounts", RegisterAsync).RequireRateLimiting(CredentialRateLimit.PolicyName);
+        routes.MapPost("/accounts", RegisterAsync)
+            .RequireRateLimiting(RequestRateLimit.CredentialPolicy)
+            .WithMetadata(new RequestSizeLimitAttribute(ServerLimits.CredentialRequestBytes));
         routes.MapGet("/accounts/me", DescribeCurrent).RequireAuthorization();
     }
 

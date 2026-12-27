@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Arpg.Api.Accounts;
+using ArpgBase.Accounts;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -171,6 +172,61 @@ public sealed class AccountTests(ApiFixture fixture) : IClassFixture<ApiFixture>
         var blocked = await limitedClient.PostAsJsonAsync("/sessions", credentials);
 
         Assert.Equal(HttpStatusCode.TooManyRequests, blocked.StatusCode);
+    }
+
+    [Fact]
+    public async Task GuessingOnePasswordDoesNotBlockTheOtherAccounts()
+    {
+        var limitedClient = fixture.CreateApplication(attemptsPerMinute: 1000, attemptsPerAccount: 3).CreateClient();
+        var name = CreateName();
+        await RegisterAsync(name);
+        var otherName = CreateName();
+        await RegisterAsync(otherName);
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            await limitedClient.PostAsJsonAsync("/sessions", new Credentials(name, "outra-senha-errada"));
+        }
+
+        var blocked = await limitedClient.PostAsJsonAsync("/sessions", new Credentials(name.ToUpperInvariant(), Password));
+        var allowed = await limitedClient.PostAsJsonAsync("/sessions", new Credentials(otherName, Password));
+
+        await AssertProblemAsync(blocked, HttpStatusCode.TooManyRequests, AccountError.TooManyAttempts);
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+    }
+
+    [Fact]
+    public async Task AFloodFromOneAccountIsRefusedAndTheOthersKeepPlaying()
+    {
+        var limitedClient = fixture.CreateApplication(attemptsPerMinute: 1000, requestsPerSecond: 1).CreateClient();
+        var flooder = await RegisterAsync(CreateName());
+        var player = await RegisterAsync(CreateName());
+
+        var flood = await Task.WhenAll(
+            Enumerable.Range(0, 40).Select(_ => LoadSavesAsync(limitedClient, flooder.Token)));
+
+        Assert.Contains(HttpStatusCode.OK, flood);
+        Assert.Contains(HttpStatusCode.TooManyRequests, flood);
+        Assert.Equal(HttpStatusCode.OK, await LoadSavesAsync(limitedClient, player.Token));
+    }
+
+    [Fact]
+    public async Task HugeCredentialsAreRefused()
+    {
+        var content = CompressedContent.Create(
+            new Credentials(new string('a', 1_000_000), Password),
+            new JsonSerializerOptions(JsonSerializerDefaults.Web),
+            isCompressionAccepted: true);
+
+        var response = await _client.PostAsync("/accounts", content);
+
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+    }
+
+    private static async Task<HttpStatusCode> LoadSavesAsync(HttpClient client, string token)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Get, "/saves");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        return (await client.SendAsync(request)).StatusCode;
     }
 
     private static string CreateName() => $"t_{Guid.NewGuid():N}"[..16];

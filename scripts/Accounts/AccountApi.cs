@@ -130,6 +130,13 @@ public sealed class AccountApi(HttpClient client)
         }
 
         var problem = await ReadProblemAsync(response);
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        {
+            return new ApiFailure(
+                ApiFailureKind.Unreachable,
+                LocalizeMessage(problem?.Detail ?? Localizable("Muitas tentativas. Espere um minuto e tente de novo.")));
+        }
+
         if (response.StatusCode == HttpStatusCode.Unauthorized && problem?.Code is null)
         {
             return new ApiFailure(ApiFailureKind.SignedOut, Localize("Sua sessão terminou. Entre de novo."));
