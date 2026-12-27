@@ -9,7 +9,7 @@ from pixel_canvas import (
 )
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-SPRITES_DIRECTORY = PROJECT_DIRECTORY / "assets" / "sprites"
+SPRITES_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "sprites"
 
 EARTH = ((50, 32, 28), (82, 54, 42), (116, 80, 60), (150, 108, 80), (184, 140, 106), (214, 176, 140))
 BASALT = ((26, 22, 28), (44, 38, 44), (64, 56, 62), (88, 78, 84), (116, 104, 108), (150, 138, 140))

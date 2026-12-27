@@ -8,7 +8,7 @@ from pixel_canvas import (
 )
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-SPRITES_DIRECTORY = PROJECT_DIRECTORY / "assets" / "sprites"
+SPRITES_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "sprites"
 
 
 def stone_level(x, y, left, right, base):

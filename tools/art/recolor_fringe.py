@@ -5,8 +5,8 @@ from pathlib import Path
 from PIL import Image
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-PROPS_DIRECTORY = PROJECT_DIRECTORY / "assets" / "pixel_crawler"
-TILES_DIRECTORY = PROJECT_DIRECTORY / "assets" / "tiles"
+PROPS_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "pixel_crawler"
+TILES_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "tiles"
 TILE_SIZE = 48
 WALL_TOP_TILE = 4
 

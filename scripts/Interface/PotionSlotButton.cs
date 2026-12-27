@@ -24,7 +24,6 @@ public partial class PotionSlotButton : Button
         _keyName = keyName;
         CustomMinimumSize = slotSize;
         FocusMode = FocusModeEnum.None;
-        TextureFilter = TextureFilterEnum.Nearest;
     }
 
     public void Display(Texture2D? icon, string countText, bool isDepleted, string tooltip)

@@ -32,12 +32,12 @@ shape = SubResource("shape")
 
 [node name="Body" type="Sprite2D" parent="."]
 position = Vector2(0, -22)
-scale = Vector2(3, 3)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("3")
 
 [node name="Staff" type="Sprite2D" parent="."]
 position = Vector2(24, -16)
-scale = Vector2(2.5, 2.5)
+scale = Vector2(0.625, 0.625)
 texture = ExtResource("4")
 
 [node name="Light" type="PointLight2D" parent="."]

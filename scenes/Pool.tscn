@@ -27,7 +27,7 @@ shape = SubResource("shape")
 
 [node name="Body" type="Sprite2D" parent="."]
 material = SubResource("unshaded")
-scale = Vector2(3, 3)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("1")
 
 [node name="Light" type="PointLight2D" parent="."]

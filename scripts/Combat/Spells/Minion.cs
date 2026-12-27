@@ -1,6 +1,7 @@
+using ArpgBase.Core;
 using ArpgBase.Enemies;
-using ArpgBase.Skills;
 using ArpgBase.Players;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Combat.Spells;
@@ -9,8 +10,8 @@ public partial class Minion : Node2D, IDecoy
 {
     private const string TexturePath = "res://assets/pixel_crawler/skeletons/grunt.png";
     private const int FrameColumns = 6;
-    private const int FrameRows = 4;
-    private const float SpriteScale = 2f;
+    private const int FrameRows = 6;
+    private const float SpriteScale = 2f / ArtResolution.SpriteDensity;
     private const float MoveSpeed = 230f;
     private const float HuntRange = 420f;
     private const float LeashRange = 520f;
@@ -55,7 +56,6 @@ public partial class Minion : Node2D, IDecoy
         _sprite.Vframes = FrameRows;
         _sprite.Scale = Vector2.One * SpriteScale;
         _sprite.Offset = new Vector2(0f, -_sprite.Texture.GetHeight() / (float)FrameRows / 2f);
-        _sprite.TextureFilter = TextureFilterEnum.Nearest;
         _sprite.Modulate = Tint;
         AddChild(_sprite);
     }

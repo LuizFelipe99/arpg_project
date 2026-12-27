@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-TILES_DIRECTORY = PROJECT_DIRECTORY / "assets" / "tiles"
+TILES_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "tiles"
 THEMES_PATH = Path(__file__).resolve().parent / "tile_themes.json"
 
 ART_SIZE = 24

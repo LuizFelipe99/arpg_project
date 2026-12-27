@@ -312,9 +312,6 @@ public sealed class PlayerAppearance
         _body.Position = Vector2.Up * skin.BodyHeight;
         _weapon.Modulate = new Color(Colors.White * skin.Brightness, 1f);
         _weapon.Scale = Vector2.One * skin.WeaponScale;
-        _body.TextureFilter = _weapon.TextureFilter = skin.IsSmooth
-            ? CanvasItem.TextureFilterEnum.LinearWithMipmaps
-            : CanvasItem.TextureFilterEnum.Nearest;
         _trail.Tint(skin.ElementColors.GetValueOrDefault(Element.Physical) is { } colors
             ? ElementPalette.Create(colors).Core
             : PaleSteel);

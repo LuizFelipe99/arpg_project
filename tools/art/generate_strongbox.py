@@ -1,259 +1,180 @@
-import sys
+import math
 from pathlib import Path
 
-from PIL import Image
+import cairocffi as cairo
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
 OUTPUT_DIRECTORY = PROJECT_DIRECTORY / "assets" / "mechanics"
 
-WIDTH = 22
-HEIGHT = 38
+UNIT = 4
+WIDTH, HEIGHT = 22, 38
+OUTLINE = (0.05, 0.04, 0.07)
+IRON = (0.24, 0.22, 0.29)
+IRON_LIGHT = (0.47, 0.44, 0.55)
+IRON_DARK = (0.13, 0.12, 0.17)
+HOLLOW = (0.08, 0.07, 0.11)
+BRASS = (0.78, 0.56, 0.27)
+BRASS_LIGHT = (0.97, 0.82, 0.5)
+BRASS_DARK = (0.46, 0.29, 0.14)
+EMBER = (0.95, 0.45, 0.15)
 
-OUTLINE = (24, 19, 26, 255)
-IRON_DARK = (40, 38, 47, 255)
-IRON = (56, 54, 66, 255)
-IRON_LIGHT = (82, 80, 95, 255)
-IRON_SHINE = (118, 115, 132, 255)
-LATTICE_PANEL = (62, 58, 72, 255)
-LATTICE_LINE = (26, 24, 31, 255)
-LATTICE_GLINT = (120, 114, 134, 255)
-TOP_FACE = (96, 92, 108, 255)
-BAR_DARK = (70, 58, 46, 255)
-BAR = (112, 94, 72, 255)
-BAR_LIGHT = (158, 135, 102, 255)
-INTERIOR = (20, 14, 12, 255)
-SHADOW = (0, 0, 0, 70)
-SCORCH = (34, 26, 24, 255)
-EMBER = (196, 112, 52, 255)
+TORN_EDGE = (
+    (0, 9), (3, 7), (5, 13), (7.5, 15), (9.6, 21), (12, 19), (14.4, 14.5), (17, 12), (18.6, 6.6), (22, 9))
 
 LOCK_COLORS = {
-    "common": ((236, 232, 244, 255), (170, 164, 182, 255)),
-    "magic": ((112, 160, 255, 255), (52, 92, 196, 255)),
-    "rare": ((250, 222, 96, 255), (186, 146, 34, 255)),
-    "profane": ((238, 72, 88, 255), (150, 30, 44, 255)),
+    "strongbox_common": (0.88, 0.88, 0.94),
+    "strongbox_magic": (0.3, 0.55, 0.98),
+    "strongbox_rare": (0.98, 0.82, 0.22),
+    "strongbox_profane": (0.9, 0.16, 0.2),
 }
 
-BODY_LEFT = 3
-BODY_RIGHT = 18
-LID_TOP = 2
-LID_BOTTOM = 6
-BODY_TOP = 7
-BODY_BOTTOM = 32
-PLINTH_TOP = 33
-PLINTH_BOTTOM = 34
-BAR_ROWS = (12, 19, 26)
-LATTICE_PERIOD = 5
+
+def panel(context, left, top, width, height, dark, middle, light, outline=0.7):
+    context.rectangle(left - outline, top - outline, width + outline * 2, height + outline * 2)
+    context.set_source_rgb(*OUTLINE)
+    context.fill()
+    shading = cairo.LinearGradient(left, top, left + width, top + height)
+    shading.add_color_stop_rgb(0, *light)
+    shading.add_color_stop_rgb(0.35, *middle)
+    shading.add_color_stop_rgb(1, *dark)
+    context.rectangle(left, top, width, height)
+    context.set_source(shading)
+    context.fill()
 
 
-def create_canvas():
-    return Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+def iron(context, left, top, width, height, outline=0.7):
+    panel(context, left, top, width, height, IRON_DARK, IRON, IRON_LIGHT, outline)
 
 
-def fill(image, left, top, right, bottom, color):
-    for x in range(left, right + 1):
-        for y in range(top, bottom + 1):
-            image.putpixel((x, y), color)
+def brass(context, left, top, width, height):
+    panel(context, left, top, width, height, BRASS_DARK, BRASS, BRASS_LIGHT, 0.45)
 
 
-def outline_box(image, left, top, right, bottom, color):
-    fill(image, left - 1, top - 1, right + 1, bottom + 1, OUTLINE)
-    fill(image, left, top, right, bottom, color)
+def rivet(context, x, y):
+    for radius, color, offset in ((0.62, OUTLINE, 0), (0.42, BRASS, 0), (0.17, BRASS_LIGHT, -0.12)):
+        context.arc(x + offset, y + offset, radius, 0, math.tau)
+        context.set_source_rgb(*color)
+        context.fill()
 
 
-def draw_shadow(image):
-    for x in range(1, WIDTH - 1):
-        distance = abs(x - (WIDTH - 1) / 2) / (WIDTH / 2)
-        if distance < 0.95:
-            image.putpixel((x, HEIGHT - 2), SHADOW)
-        if distance < 0.75:
-            image.putpixel((x, HEIGHT - 3), SHADOW)
+def lattice(context, left, top, width, height):
+    context.save()
+    context.rectangle(left, top, width, height)
+    context.set_source_rgb(*HOLLOW)
+    context.fill_preserve()
+    context.clip()
+    for line_width, color, shift in ((0.95, OUTLINE, 0.18), (0.6, IRON, 0), (0.18, IRON_LIGHT, -0.14)):
+        context.set_line_width(line_width)
+        context.set_source_rgb(*color)
+        for start in range(-12, 24, 3):
+            for direction in (1, -1):
+                middle = left + width / 2
+                context.move_to(middle + direction * (start - height / 2 * 0.75) + shift, top + shift)
+                context.line_to(middle + direction * (start + height / 2 * 0.75) + shift, top + height + shift)
+        context.stroke()
+    context.restore()
 
 
-def draw_lid(image):
-    outline_box(image, BODY_LEFT - 1, LID_TOP, BODY_RIGHT + 1, LID_BOTTOM, IRON)
-    fill(image, BODY_LEFT, LID_TOP, BODY_RIGHT, LID_TOP + 1, TOP_FACE)
-    fill(image, BODY_LEFT - 1, LID_TOP + 2, BODY_RIGHT + 1, LID_TOP + 2, IRON_SHINE)
-    fill(image, BODY_LEFT - 1, LID_TOP + 3, BODY_RIGHT + 1, LID_TOP + 3, IRON_LIGHT)
-    fill(image, BODY_LEFT - 1, LID_BOTTOM, BODY_RIGHT + 1, LID_BOTTOM, IRON_DARK)
+def lock(context, color):
+    dark = tuple(channel * 0.45 for channel in color)
+    light = tuple(channel + (1 - channel) * 0.55 for channel in color)
+    context.arc(11, 17.4, 1.8, math.pi, math.tau)
+    for line_width, shackle_color in ((1.7, OUTLINE), (0.8, IRON_LIGHT)):
+        context.set_line_width(line_width)
+        context.set_source_rgb(*shackle_color)
+        context.stroke_preserve()
+    context.new_path()
+    panel(context, 8.4, 17.4, 5.2, 4.8, dark, color, light)
+    context.set_source_rgb(*OUTLINE)
+    context.arc(11, 19.3, 0.75, 0, math.tau)
+    context.fill()
+    context.rectangle(10.65, 19.4, 0.7, 1.7)
+    context.fill()
 
 
-def draw_body(image):
-    outline_box(image, BODY_LEFT, BODY_TOP, BODY_RIGHT, BODY_BOTTOM, IRON)
-    fill(image, BODY_LEFT, BODY_TOP, BODY_LEFT, BODY_BOTTOM, IRON_LIGHT)
-    fill(image, BODY_RIGHT, BODY_TOP, BODY_RIGHT, BODY_BOTTOM, IRON_DARK)
-    outline_box(image, BODY_LEFT - 1, PLINTH_TOP, BODY_RIGHT + 1, PLINTH_BOTTOM, IRON_DARK)
-    fill(image, BODY_LEFT - 1, PLINTH_TOP, BODY_RIGHT + 1, PLINTH_TOP, IRON)
+def ground_shadow(context):
+    context.save()
+    context.translate(WIDTH / 2, HEIGHT - 1.4)
+    context.scale(1, 0.13)
+    context.arc(0, 0, WIDTH / 2, 0, math.tau)
+    context.restore()
+    context.set_source_rgba(0, 0, 0, 0.35)
+    context.fill()
 
 
-def draw_lattice(image, left, right):
-    top = BODY_TOP + 1
-    bottom = BODY_BOTTOM - 1
-    fill(image, left, top, right, bottom, LATTICE_PANEL)
-    for x in range(left, right + 1):
-        for y in range(top, bottom + 1):
-            if (x + y) % LATTICE_PERIOD == 0 or (x - y) % LATTICE_PERIOD == 0:
-                image.putpixel((x, y), LATTICE_LINE)
-            elif (x + y) % LATTICE_PERIOD == 1 or (x - y) % LATTICE_PERIOD == 1:
-                image.putpixel((x, y), LATTICE_GLINT)
+def cabinet(context):
+    ground_shadow(context)
+    iron(context, 2.2, 4.4, 17.6, 29.6)
+    for left in (3.6, 11.5):
+        lattice(context, left, 6.4, 6.9, 26)
+        context.rectangle(left, 6.4, 6.9, 26)
+        context.set_line_width(0.5)
+        context.set_source_rgb(*OUTLINE)
+        context.stroke()
+    for left in (3.4, 14.9):
+        for top in (8.4, 28.2):
+            brass(context, left, top, 3.7, 1.5)
+            rivet(context, left + 0.9, top + 0.75)
+            rivet(context, left + 2.8, top + 0.75)
 
 
-def draw_doors(image):
-    center = (BODY_LEFT + BODY_RIGHT) // 2
-    draw_lattice(image, BODY_LEFT + 1, center - 1)
-    draw_lattice(image, center + 2, BODY_RIGHT - 1)
-    fill(image, center, BODY_TOP + 1, center + 1, BODY_BOTTOM - 1, OUTLINE)
+def closed(context, color):
+    cabinet(context)
+    iron(context, 1, 1.2, 20, 3.6)
+    iron(context, 1, 33, 20, 3.4)
+    for x in (2.4, 19.6):
+        rivet(context, x, 3)
+        rivet(context, x, 34.7)
+    for top in (12, 19, 26):
+        iron(context, 2.6, top, 16.8, 1.7, 0.5)
+        for x in (3.7, 18.3):
+            rivet(context, x, top + 0.85)
+    lock(context, color)
 
 
-def draw_bar(image, row):
-    center = (BODY_LEFT + BODY_RIGHT) // 2
-    for left, right in [(BODY_LEFT + 1, center), (center + 1, BODY_RIGHT - 1)]:
-        fill(image, left, row - 1, right, row - 1, OUTLINE)
-        fill(image, left, row, right, row, BAR_LIGHT)
-        fill(image, left, row + 1, right, row + 1, BAR_DARK)
-    for clasp_x in (center - 4, center + 5):
-        fill(image, clasp_x - 1, row - 2, clasp_x + 1, row + 3, OUTLINE)
-        fill(image, clasp_x, row - 1, clasp_x, row + 2, BAR)
-        image.putpixel((clasp_x, row - 1), BAR_LIGHT)
+def broken(context):
+    for point in TORN_EDGE:
+        context.line_to(*point)
+    context.line_to(WIDTH, HEIGHT)
+    context.line_to(0, HEIGHT)
+    context.close_path()
+    context.save()
+    context.clip()
+    cabinet(context)
+    iron(context, 1, 33, 20, 3.4)
+    iron(context, 2.6, 26, 16.8, 1.7, 0.5)
+    for point in TORN_EDGE:
+        context.line_to(*point)
+    context.set_line_width(1.5)
+    context.set_source_rgb(*OUTLINE)
+    context.stroke()
+    context.restore()
+    for x, y in ((8.2, 24.4), (11.4, 23), (13.6, 25.2)):
+        for radius, alpha in ((1.3, 0.25), (0.5, 1)):
+            context.arc(x, y, radius, 0, math.tau)
+            context.set_source_rgba(*EMBER, alpha)
+            context.fill()
+    context.save()
+    context.translate(3.4, 34.4)
+    context.rotate(-0.3)
+    iron(context, 0, 0, 6.5, 1.5, 0.5)
+    context.restore()
 
 
-def draw_lock(image, rarity_id):
-    bright, dark = LOCK_COLORS[rarity_id]
-    center = (BODY_LEFT + BODY_RIGHT) // 2
-    row = BAR_ROWS[1]
-    fill(image, center - 2, row - 3, center + 3, row + 3, OUTLINE)
-    fill(image, center - 1, row - 2, center + 2, row + 2, dark)
-    fill(image, center - 1, row - 2, center + 1, row - 1, bright)
-    image.putpixel((center, row), OUTLINE)
-    image.putpixel((center + 1, row), OUTLINE)
-    image.putpixel((center, row + 1), OUTLINE)
+def render(name, draw):
+    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, WIDTH * UNIT, HEIGHT * UNIT)
+    context = cairo.Context(surface)
+    context.scale(UNIT, UNIT)
+    context.set_line_join(cairo.LINE_JOIN_ROUND)
+    draw(context)
+    surface.write_to_png(str(OUTPUT_DIRECTORY / f"{name}.png"))
 
 
-def draw_strongbox(rarity_id):
-    image = create_canvas()
-    draw_shadow(image)
-    draw_body(image)
-    draw_doors(image)
-    draw_lid(image)
-    for row in BAR_ROWS:
-        draw_bar(image, row)
-    draw_lock(image, rarity_id)
-    return image
-
-
-BROKEN_TOP_OFFSETS = (3, 2, 4, 7, 10, 13, 15, 16, 16, 15, 12, 9, 6, 4, 3, 5)
-PEELED_PLATE = ((19, 9), (20, 8), (20, 9), (21, 7), (2, 10), (1, 9), (1, 10))
-
-
-def broken_top(x):
-    return BODY_TOP + BROKEN_TOP_OFFSETS[(x - BODY_LEFT) % len(BROKEN_TOP_OFFSETS)]
-
-
-def draw_broken_body(image):
-    outline_box(image, BODY_LEFT - 1, PLINTH_TOP, BODY_RIGHT + 1, PLINTH_BOTTOM, IRON_DARK)
-    fill(image, BODY_LEFT - 1, PLINTH_TOP, BODY_RIGHT + 1, PLINTH_TOP, IRON)
-    for x in range(BODY_LEFT - 1, BODY_RIGHT + 2):
-        top = broken_top(max(BODY_LEFT, min(BODY_RIGHT, x)))
-        fill(image, x, top - 1, x, BODY_BOTTOM + 1, OUTLINE)
-    for x in range(BODY_LEFT, BODY_RIGHT + 1):
-        top = broken_top(x)
-        fill(image, x, top, x, BODY_BOTTOM, IRON)
-        image.putpixel((x, top), IRON_SHINE)
-    draw_peeled_plates(image)
-
-
-def draw_peeled_plates(image):
-    for x, y in PEELED_PLATE:
-        for neighbor_x, neighbor_y in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-            if 0 <= neighbor_x < WIDTH and image.getpixel((neighbor_x, neighbor_y))[3] == 0:
-                image.putpixel((neighbor_x, neighbor_y), OUTLINE)
-    for x, y in PEELED_PLATE:
-        image.putpixel((x, y), IRON_LIGHT)
-    fill(image, BODY_LEFT, broken_top(BODY_LEFT) + 1, BODY_LEFT, BODY_BOTTOM, IRON_LIGHT)
-    fill(image, BODY_RIGHT, broken_top(BODY_RIGHT) + 1, BODY_RIGHT, BODY_BOTTOM, IRON_DARK)
-
-
-def draw_broken_lattice(image):
-    center = (BODY_LEFT + BODY_RIGHT) // 2
-    for x in range(BODY_LEFT + 1, BODY_RIGHT):
-        top = broken_top(x) + 1
-        for y in range(top, BODY_BOTTOM):
-            is_hole = BODY_LEFT + 3 <= x <= BODY_RIGHT - 3 and y < top + 3
-            if is_hole:
-                image.putpixel((x, y), INTERIOR)
-            elif (x + y) % LATTICE_PERIOD == 0 or (x - y) % LATTICE_PERIOD == 0:
-                image.putpixel((x, y), LATTICE_LINE)
-            elif (x + y) % LATTICE_PERIOD == 1:
-                image.putpixel((x, y), LATTICE_GLINT)
-            else:
-                image.putpixel((x, y), LATTICE_PANEL)
-    for x, y in ((center - 1, broken_top(center - 1) + 3), (center + 2, broken_top(center + 2) + 2)):
-        image.putpixel((x, y), EMBER)
-
-
-def draw_bent_bar(image, row):
-    center = (BODY_LEFT + BODY_RIGHT) // 2
-    pieces = ((BODY_LEFT + 1, center - 2, 0), (center + 3, BODY_RIGHT - 1, 1))
-    for left, right, drop in pieces:
-        for x in range(left, right + 1):
-            bend = drop if x > (left + right) // 2 else 0
-            bar_row = row + bend
-            if bar_row - 1 <= broken_top(x):
-                continue
-            image.putpixel((x, bar_row - 1), OUTLINE)
-            image.putpixel((x, bar_row), BAR_LIGHT)
-            image.putpixel((x, bar_row + 1), BAR_DARK)
-
-
-def draw_scorch(image):
-    for x, y in ((5, 30), (6, 31), (15, 29), (16, 30), (11, 31), (9, 28)):
-        image.putpixel((x, y), SCORCH)
-
-
-def draw_hanging_lock(image):
-    center = (BODY_LEFT + BODY_RIGHT) // 2
-    row = BAR_ROWS[2] + 2
-    fill(image, center - 3, row - 1, center + 1, row + 3, OUTLINE)
-    fill(image, center - 2, row, center, row + 2, (170, 164, 182, 255))
-    image.putpixel((center - 2, row), (236, 232, 244, 255))
-    image.putpixel((center - 1, row + 1), OUTLINE)
-
-
-def draw_ground_shards(image):
-    shards = ((0, 35, IRON_LIGHT), (1, 35, IRON), (20, 34, IRON_LIGHT), (21, 35, IRON),
-              (4, 36, BAR), (18, 36, BAR_LIGHT), (2, 33, IRON_DARK))
-    for x, y, color in shards:
-        image.putpixel((x, y), color)
-
-
-def draw_broken_strongbox():
-    image = create_canvas()
-    draw_shadow(image)
-    draw_broken_body(image)
-    draw_broken_lattice(image)
-    for row in BAR_ROWS[1:]:
-        draw_bent_bar(image, row)
-    draw_scorch(image)
-    draw_hanging_lock(image)
-    draw_ground_shards(image)
-    return image
-
-
-def main(preview_scale):
-    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
-    images = {f"strongbox_{rarity_id}": draw_strongbox(rarity_id) for rarity_id in LOCK_COLORS}
-    images["strongbox_broken"] = draw_broken_strongbox()
-    for name, image in images.items():
-        image.save(OUTPUT_DIRECTORY / f"{name}.png")
-        print(f"arte {name}.png {image.size[0]}x{image.size[1]}")
-    if preview_scale <= 0:
-        return
-
-    preview = Image.new("RGBA", ((WIDTH + 4) * len(images) * preview_scale, HEIGHT * preview_scale), (58, 52, 48, 255))
-    for index, image in enumerate(images.values()):
-        enlarged = image.resize((WIDTH * preview_scale, HEIGHT * preview_scale), Image.NEAREST)
-        preview.alpha_composite(enlarged, (index * (WIDTH + 4) * preview_scale, 0))
-    preview.save(Path("/tmp") / "strongbox_preview.png")
+def main():
+    for name, color in LOCK_COLORS.items():
+        render(name, lambda context, color=color: closed(context, color))
+    render("strongbox_broken", broken)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
+    main()

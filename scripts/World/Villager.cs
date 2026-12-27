@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using ArpgBase.Quests;
 using Godot;
 
@@ -5,7 +6,7 @@ namespace ArpgBase.World;
 
 public partial class Villager : Interactable
 {
-    private const float ArtScale = 3f;
+    private const float ArtScale = 3f / ArtResolution.SpriteDensity;
     private const float TalkRadius = 74f;
     private const float BodyRadius = 14f;
     private const float FloorSquash = 0.45f;
@@ -27,7 +28,7 @@ public partial class Villager : Interactable
     private QuestLog _quests = null!;
     private QuestChapter _chapter = null!;
 
-    public void Initialize(VillagerRules rules, VillagerDefinition definition, QuestLog quests)
+    public void Initialize(VillagerDefinition definition, QuestLog quests)
     {
         _definition = definition;
         _quests = quests;
@@ -37,14 +38,13 @@ public partial class Villager : Interactable
         Monitorable = false;
         AddChild(new CollisionShape2D { Shape = new CircleShape2D { Radius = TalkRadius } });
         AddBody();
-        var art = VillagerArt.Paint(rules, definition);
+        var art = GD.Load<Texture2D>(definition.TexturePath);
         AddChild(new Sprite2D
         {
             Texture = art,
             Scale = Vector2.One * ArtScale,
             Modulate = BodyTint,
-            Position = new Vector2(BodyCenterOffset, -art.GetHeight() * ArtScale / 2f),
-            TextureFilter = TextureFilterEnum.Nearest
+            Position = new Vector2(BodyCenterOffset, -art.GetHeight() * ArtScale / 2f)
         });
         AddLabels();
         PlayerApproached += _ => Speak();

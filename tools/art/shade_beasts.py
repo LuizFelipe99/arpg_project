@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-BEASTS_DIRECTORY = PROJECT_DIRECTORY / "assets" / "pixel_crawler" / "beasts"
+BEASTS_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals" / "pixel_crawler" / "beasts"
 REFERENCES_DIRECTORY = Path(__file__).resolve().parent / "beast_references"
 
 FRAME_WIDTH, FRAME_HEIGHT = 80, 48

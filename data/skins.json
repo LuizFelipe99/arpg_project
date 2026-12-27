@@ -14,7 +14,6 @@
     "weaponFolder": "res://assets/skins/archmage",
     "weaponScale": 0.42,
     "brightness": 0.8,
-    "isSmooth": true,
     "skillFolder": "res://assets/skins/archmage/skills",
     "elementColors": {
       "Fire": {
@@ -32,7 +31,7 @@
     "id": "classic",
     "name": "Aprendiz Clássico",
     "bodyTexturePath": "res://assets/sprites/hero.png",
-    "bodyScale": 3,
+    "bodyScale": 0.75,
     "bodyHeight": 22,
     "idleFrameCount": 1,
     "idleFramesPerSecond": 0,
@@ -41,9 +40,8 @@
     "bobHeight": 4,
     "handHeight": 16,
     "weaponFolder": "res://assets/sprites",
-    "weaponScale": 2.5,
+    "weaponScale": 0.625,
     "brightness": 1,
-    "isSmooth": false,
     "skillFolder": null,
     "elementColors": {},
     "classId": "arcanist"
@@ -63,7 +61,6 @@
     "weaponFolder": "res://assets/skins/viking_weapons",
     "weaponScale": 0.46,
     "brightness": 0.85,
-    "isSmooth": true,
     "skillFolder": null,
     "elementColors": {},
     "classId": "viking",
@@ -86,7 +83,6 @@
     "weaponFolder": "res://assets/skins/viking_weapons",
     "weaponScale": 0.46,
     "brightness": 0.85,
-    "isSmooth": true,
     "skillFolder": null,
     "elementColors": {
       "Physical": {
@@ -115,7 +111,6 @@
     "weaponFolder": "res://assets/skins/viking_weapons",
     "weaponScale": 0.46,
     "brightness": 0.85,
-    "isSmooth": true,
     "skillFolder": null,
     "elementColors": {
       "Physical": {
@@ -144,7 +139,6 @@
     "weaponFolder": "res://assets/skins/viking_weapons",
     "weaponScale": 0.46,
     "brightness": 0.85,
-    "isSmooth": true,
     "skillFolder": null,
     "elementColors": {
       "Physical": {
@@ -173,7 +167,6 @@
     "weaponFolder": "res://assets/skins/ranger_weapons",
     "weaponScale": 0.46,
     "brightness": 0.85,
-    "isSmooth": true,
     "skillFolder": null,
     "elementColors": {
       "Physical": {

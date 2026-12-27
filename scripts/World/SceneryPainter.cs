@@ -1,3 +1,4 @@
+using ArpgBase.Core;
 using Godot;
 
 namespace ArpgBase.World;
@@ -32,7 +33,7 @@ public sealed class SceneryPainter(ZoneLayout layout, SceneryDefinition scenery,
 
     private TileMapLayer CreateFringes()
     {
-        var fringeLayer = new TileMapLayer { TileSet = CreateFringeTileSet() };
+        var fringeLayer = GroundAtlas.CreateLayer(CreateFringeTileSet());
         foreach (var cell in ZoneLayout.EnumerateCells(new Rect2I(0, 0, layout.Width, layout.Height)))
         {
             if (FindFringe(cell) is { } fringe)
@@ -46,19 +47,14 @@ public sealed class SceneryPainter(ZoneLayout layout, SceneryDefinition scenery,
 
     private TileSet CreateFringeTileSet()
     {
-        var cellSize = Vector2I.One * ZoneLayout.CellSize;
-        var source = new TileSetAtlasSource
-        {
-            Texture = GD.Load<Texture2D>(scenery.FringeTexturePath),
-            TextureRegionSize = cellSize
-        };
+        var source = GroundAtlas.CreateSource(scenery.FringeTexturePath);
         for (var edges = 1; edges < EdgeCombinationCount; edges++)
         {
             source.CreateTile(new Vector2I(edges, WildFringeRow));
             source.CreateTile(new Vector2I(edges, GrassFringeRow));
         }
 
-        var tileSet = new TileSet { TileSize = cellSize };
+        var tileSet = GroundAtlas.CreateTileSet();
         tileSet.AddSource(source, 0);
         return tileSet;
     }
@@ -99,7 +95,7 @@ public sealed class SceneryPainter(ZoneLayout layout, SceneryDefinition scenery,
         {
             Texture = texture,
             Position = planted.Position,
-            Scale = Vector2.One * scenery.PropScale,
+            Scale = Vector2.One * scenery.PropScale / ArtResolution.SpriteDensity,
             Centered = false,
             Offset = new Vector2(-(texture.GetWidth() / 2), -texture.GetHeight()),
             FlipH = planted.IsMirrored

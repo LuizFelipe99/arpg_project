@@ -32,11 +32,8 @@ public sealed class LiquidPainter(ZoneLayout layout, LiquidFeature liquid, Rando
 
     private TileMapLayer CreateLiquidLayer()
     {
-        var liquidLayer = new TileMapLayer
-        {
-            TileSet = CreateTileSet(),
-            Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded }
-        };
+        var liquidLayer = GroundAtlas.CreateLayer(CreateTileSet());
+        liquidLayer.Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
         foreach (var cell in layout.LiquidCells)
         {
             liquidLayer.SetCell(cell, 0, new Vector2I(CombineEdges(cell), random.Next(VariantCount)));
@@ -47,13 +44,8 @@ public sealed class LiquidPainter(ZoneLayout layout, LiquidFeature liquid, Rando
 
     private TileSet CreateTileSet()
     {
-        var cellSize = Vector2I.One * ZoneLayout.CellSize;
-        var source = new TileSetAtlasSource
-        {
-            Texture = GD.Load<Texture2D>(liquid.TexturePath),
-            TextureRegionSize = cellSize
-        };
-        var tileSet = new TileSet { TileSize = cellSize };
+        var source = GroundAtlas.CreateSource(liquid.TexturePath);
+        var tileSet = GroundAtlas.CreateTileSet();
         tileSet.AddPhysicsLayer();
         tileSet.SetPhysicsLayerCollisionLayer(0, LiquidPhysicsLayer);
         tileSet.SetPhysicsLayerCollisionMask(0, 0);
@@ -64,22 +56,11 @@ public sealed class LiquidPainter(ZoneLayout layout, LiquidFeature liquid, Rando
             {
                 var atlasCoordinates = new Vector2I(edges, variant);
                 source.CreateTile(atlasCoordinates);
-                AddCollision(source.GetTileData(atlasCoordinates, 0));
+                GroundAtlas.BlockCell(source.GetTileData(atlasCoordinates, 0));
             }
         }
 
         return tileSet;
-    }
-
-    private static void AddCollision(TileData tileData)
-    {
-        const float halfSize = ZoneLayout.CellSize / 2f;
-        tileData.AddCollisionPolygon(0);
-        tileData.SetCollisionPolygonPoints(0, 0,
-        [
-            new Vector2(-halfSize, -halfSize), new Vector2(halfSize, -halfSize),
-            new Vector2(halfSize, halfSize), new Vector2(-halfSize, halfSize)
-        ]);
     }
 
     private int CombineEdges(Vector2I cell)

@@ -16,7 +16,7 @@ public enum MapZoneState
 public partial class WorldMapView : Control
 {
     private const float MarkerRadius = 15f;
-    private const float MapScale = 2f;
+    private const float MapScale = 2f / ArtResolution.SpriteDensity;
     private const float WheelScrollDistance = 90f;
     private const float RouteDotSpacing = 13f;
     private const float RouteCurvature = 0.14f;

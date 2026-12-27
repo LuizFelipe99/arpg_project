@@ -11,7 +11,7 @@ from pixel_canvas import dither
 from recolor_fringe import recolor as recolor_fringe
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
-ASSETS_DIRECTORY = PROJECT_DIRECTORY / "assets"
+ASSETS_DIRECTORY = PROJECT_DIRECTORY / "tools" / "art" / "pixel_originals"
 PACK_DIRECTORY = ASSETS_DIRECTORY / "pixel_crawler"
 UMBRAL_DIRECTORY = PACK_DIRECTORY / "umbral"
 SPRITES_DIRECTORY = ASSETS_DIRECTORY / "sprites"

@@ -199,7 +199,6 @@ public partial class CosmeticPanel : PanelContainer
         hero.Vframes = skin.SheetRowCount;
         hero.Scale = Vector2.One * skin.BodyScale;
         hero.Position = Vector2.Up * skin.BodyHeight;
-        hero.TextureFilter = skin.IsSmooth ? TextureFilterEnum.LinearWithMipmaps : TextureFilterEnum.Nearest;
     }
 
     private static Label CreateText(string text, Color color)

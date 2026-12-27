@@ -35,7 +35,7 @@ texture_scale = 2.0
 
 [node name="Body" type="Sprite2D" parent="."]
 position = Vector2(0, -64)
-scale = Vector2(4, 4)
+scale = Vector2(1, 1)
 texture = ExtResource("2")
 
 [node name="PromptLabel" type="Label" parent="."]
