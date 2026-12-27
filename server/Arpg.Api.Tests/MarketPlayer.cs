@@ -63,6 +63,19 @@ public sealed class MarketPlayer
         return item;
     }
 
+    public int CountCrystals(string crystalId)
+    {
+        return _saves.Find(_characterId.ToString("N"))!.Essences.GetValueOrDefault(crystalId);
+    }
+
+    public async Task ReceiveCrystalsAsync(ApiFixture fixture, string crystalId, int amount)
+    {
+        var essences = $$"""{"{{crystalId}}":{{amount}}}""";
+        await fixture.QueryAsync(database => database.Database.ExecuteSqlAsync(
+            $"UPDATE characters SET content = jsonb_set(content, ARRAY['essences'], {essences}::jsonb) WHERE id = {_characterId}"));
+        await ReloadAsync();
+    }
+
     public async Task<ActionOutcome> RunAsync(GameAction action) => await SendAsync(PrepareRequest(action));
 
     public ActionRequest PrepareRequest(GameAction action) => _saves.TakeRequest(_characterId, action)!;

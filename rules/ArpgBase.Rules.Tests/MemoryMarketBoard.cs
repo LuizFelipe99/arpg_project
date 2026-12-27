@@ -33,10 +33,9 @@ public sealed class MemoryMarketBoard : IMarketBoard
         return Task.CompletedTask;
     }
 
-    public Task<long> TakeSalesAsync(Guid accountId)
+    public Task<IReadOnlyList<MarketListing>> LockSalesAsync(Guid accountId)
     {
-        var sales = _listings.Values.Where(listing => listing.AccountId == accountId && listing.IsSold).ToList();
-        sales.ForEach(sale => _listings.Remove(sale.Id));
-        return Task.FromResult(sales.Sum(sale => sale.Price));
+        return Task.FromResult<IReadOnlyList<MarketListing>>(
+            _listings.Values.Where(listing => listing.AccountId == accountId && listing.IsSold).ToList());
     }
 }

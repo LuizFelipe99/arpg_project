@@ -14,6 +14,7 @@ public sealed class MarketTests
 {
     private const long StartingGold = 10_000L;
     private const long Price = 700L;
+    private const string CrystalId = "chaos";
 
     private static readonly GameCatalog Catalog = new();
     private static readonly SaveLimits Limits = SaveLimits.Load();
@@ -48,6 +49,117 @@ public sealed class MarketTests
         Assert.Equal(StartingGold + Price, seller.Wallet.Gold);
         await AssertRefusedAsync(seller, new CollectMarketSales());
         Assert.Empty(_market.Listings);
+    }
+
+    [Fact]
+    public async Task ACrystalSaleMovesTheCrystalsOnce()
+    {
+        var seller = await CreateAccountAsync(1);
+        var buyer = GiveCrystals(await CreateAccountAsync(0), 12);
+        var item = Hero(seller).Inventory[0];
+        seller = await CompleteAsync(seller, new ListOnMarket(item.Id, 5L, CrystalId));
+        var listingId = Assert.Single(_market.Listings).Id;
+
+        await AssertRefusedAsync(buyer, new BuyFromMarket(listingId, 5L));
+        await AssertRefusedAsync(buyer, new BuyFromMarket(listingId, 5L, "gem_ruby_1"));
+        await AssertRefusedAsync(await CreateAccountAsync(0), new BuyFromMarket(listingId, 5L, CrystalId));
+        var purchase = await RunAsync(buyer, new BuyFromMarket(listingId, 5L, CrystalId));
+        buyer = purchase.State;
+        seller = await CompleteAsync(seller, new CollectMarketSales());
+
+        Assert.Equal(-5, purchase.Change!.Essences[CrystalId]);
+        Assert.Equal(item.Id, Assert.Single(Hero(buyer).Inventory).Id);
+        Assert.Equal(7, Hero(buyer).Essences[CrystalId]);
+        Assert.Equal(5, Hero(seller).Essences[CrystalId]);
+        Assert.Equal(StartingGold, buyer.Wallet.Gold);
+        Assert.Equal(StartingGold, seller.Wallet.Gold);
+        await AssertRefusedAsync(seller, new CollectMarketSales());
+    }
+
+    [Fact]
+    public async Task ASaleThatDoesNotFitWaitsForRoom()
+    {
+        var stackLimit = Catalog.FindCurrencyStackLimit(CrystalId)!.Value;
+        var seller = GiveCrystals(await CreateAccountAsync(2), stackLimit - 3);
+        var buyer = GiveCrystals(await CreateAccountAsync(0), 10);
+        foreach (var item in Hero(seller).Inventory.ToList())
+        {
+            seller = await CompleteAsync(seller, new ListOnMarket(item.Id, 3L, CrystalId));
+            buyer = await CompleteAsync(
+                buyer, new BuyFromMarket(_market.Listings.Single(listing => !listing.IsSold).Id, 3L, CrystalId));
+        }
+
+        seller = await CompleteAsync(seller, new CollectMarketSales());
+
+        Assert.Equal(stackLimit, Hero(seller).Essences[CrystalId]);
+        Assert.Single(_market.Listings);
+        await AssertRefusedAsync(seller, new CollectMarketSales());
+        Assert.Single(_market.Listings);
+    }
+
+    [Theory]
+    [InlineData(1L, "moeda_inventada")]
+    [InlineData(1L, "gold")]
+    [InlineData(0L, CrystalId)]
+    [InlineData(100_000L, CrystalId)]
+    public async Task ImpossibleCrystalPricesAreRefused(long price, string currencyId)
+    {
+        var seller = await CreateAccountAsync(1);
+
+        await AssertRefusedAsync(seller, new ListOnMarket(Hero(seller).Inventory[0].Id, price, currencyId));
+        Assert.Empty(_market.Listings);
+    }
+
+    [Theory]
+    [InlineData("inteligencia", StatType.Intelligence)]
+    [InlineData("Dano de Fo", StatType.FireDamage)]
+    [InlineData("intelligence", StatType.Intelligence)]
+    public void TypingAnAffixSuggestsIt(string text, StatType stat)
+    {
+        Assert.Equal(stat, new MarketCatalog(Catalog).Suggest(text)[0].Stat);
+    }
+
+    [Fact]
+    public void ABaseFindsItsBuildAndUniqueVersions()
+    {
+        var marketCatalog = new MarketCatalog(Catalog);
+        var unique = Catalog.Items.First(item => item.IsUnique);
+        var baseId = unique.Unique!.BaseItemId;
+        var build = Catalog.BuildItems.First(item => item.Build!.IsMadeFrom(item, Catalog.GetItem(baseId)));
+
+        var foundIds = marketCatalog.ListDefinitionIds([baseId], null);
+
+        Assert.Equal(Catalog.GetItem(baseId), marketCatalog.Suggest(Catalog.GetItem(baseId).Name)[0].Base);
+        Assert.Contains(baseId, foundIds);
+        Assert.Contains(unique.Id, foundIds);
+        Assert.Contains(build.Id, foundIds);
+        Assert.True(foundIds.Count < 20);
+        Assert.Equal(Catalog.Items.Count, marketCatalog.ListDefinitionIds([], null).Count);
+        Assert.All(
+            marketCatalog.ListDefinitionIds([], Catalog.Classes[0].Id),
+            itemId => Assert.True(Catalog.IsSameFamily(Catalog.GetItem(itemId).ClassId, Catalog.Classes[0])));
+    }
+
+    [Theory]
+    [InlineData("Intelligence:20", 20)]
+    [InlineData("FireDamage:0.05", 0.05)]
+    public void AffixRequirementsSurviveTheTrip(string text, double minimum)
+    {
+        var requirement = AffixRequirement.Parse(text)!;
+
+        Assert.Equal((decimal)minimum, requirement.Minimum);
+        Assert.Equal(text, requirement.ToQuery());
+    }
+
+    [Theory]
+    [InlineData("Intelligence")]
+    [InlineData("Intelligence:-1")]
+    [InlineData("Intelligence:1) || true")]
+    [InlineData("Inventado:1")]
+    [InlineData("9999:1")]
+    public void BrokenAffixRequirementsAreRefused(string text)
+    {
+        Assert.Null(AffixRequirement.Parse(text));
     }
 
     [Fact]
@@ -162,7 +274,7 @@ public sealed class MarketTests
         var accounts = new List<AccountState>();
         for (var accountIndex = 0; accountIndex < 4; accountIndex++)
         {
-            accounts.Add(await CreateAccountAsync(6));
+            accounts.Add(GiveCrystals(await CreateAccountAsync(6), 100));
         }
 
         var expectedIds = accounts.SelectMany(ListItemIds).Order().ToList();
@@ -178,7 +290,12 @@ public sealed class MarketTests
             Assert.Null(Review(result.State, Hero(result.State)).Problem);
             var unsold = _market.Listings.Where(listing => !listing.IsSold).Select(listing => listing.Item.Id);
             Assert.Equal(expectedIds, accounts.SelectMany(ListItemIds).Concat(unsold).Order());
-            var uncollectedGold = _market.Listings.Where(listing => listing.IsSold).Sum(listing => listing.Price);
+            var sales = _market.Listings.Where(listing => listing.IsSold).ToList();
+            var uncollectedGold = sales.Where(sale => sale.CurrencyId is null).Sum(sale => sale.Price);
+            var uncollectedCrystals = sales.Where(sale => sale.CurrencyId is not null).Sum(sale => sale.Price);
+            Assert.Equal(
+                100L * accounts.Count,
+                accounts.Sum(account => Hero(account).Essences.GetValueOrDefault(CrystalId)) + uncollectedCrystals);
             Assert.Equal(expectedGold, accounts.Sum(account => account.Wallet.Gold) + uncollectedGold);
         }
 
@@ -193,11 +310,13 @@ public sealed class MarketTests
         return random.Next(4) switch
         {
             0 when Hero(accounts[accountIndex]).Inventory is { Count: > 0 } ownItems =>
-                new ListOnMarket(ownItems[random.Next(ownItems.Count)].Id, random.Next(1, 3000)),
+                random.Next(2) == 0
+                    ? new ListOnMarket(ownItems[random.Next(ownItems.Count)].Id, random.Next(1, 3000))
+                    : new ListOnMarket(ownItems[random.Next(ownItems.Count)].Id, random.Next(1, 40), CrystalId),
             1 when listing is not null => new WithdrawFromMarket(listing.Id),
             2 => new CollectMarketSales(),
             3 when items.Count > 0 && random.Next(4) == 0 => new ListOnMarket(items[random.Next(items.Count)].Id, Price),
-            _ => new BuyFromMarket(listing?.Id ?? Guid.NewGuid(), listing?.Price ?? Price)
+            _ => new BuyFromMarket(listing?.Id ?? Guid.NewGuid(), listing?.Price ?? Price, listing?.CurrencyId)
         };
     }
 
@@ -212,6 +331,12 @@ public sealed class MarketTests
     {
         var hero = Hero(state);
         return state.WithCharacter(hero.Id, hero with { Inventory = [.. hero.Inventory, .. items] });
+    }
+
+    private static AccountState GiveCrystals(AccountState state, int amount)
+    {
+        var hero = Hero(state);
+        return state.WithCharacter(hero.Id, hero with { Essences = new() { [CrystalId] = amount } });
     }
 
     private static TContent Transfer<TContent>(TContent content)

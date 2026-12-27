@@ -5,6 +5,7 @@ namespace ArpgBase.Authority;
 public sealed record MarketListing(
     Guid Id, Guid AccountId, string SellerName, ItemInstance Item, long Price, DateTimeOffset ExpiresAt)
 {
+    public string? CurrencyId { get; init; }
     public bool IsSold { get; init; }
 }
 
@@ -20,5 +21,5 @@ public interface IMarketBoard
 
     Task RemoveAsync(Guid listingId);
 
-    Task<long> TakeSalesAsync(Guid accountId);
+    Task<IReadOnlyList<MarketListing>> LockSalesAsync(Guid accountId);
 }

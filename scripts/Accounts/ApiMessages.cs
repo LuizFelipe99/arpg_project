@@ -31,11 +31,11 @@ public sealed record ActionReply(
     long Revision, JsonElement? Outcome, JsonElement? Change, CharacterDocument? CreatedCharacter);
 
 public sealed record OfferDocument(
-    Guid Id, JsonElement Item, long Price, string SellerName, DateTimeOffset ExpiresAt, bool IsOwn);
+    Guid Id, JsonElement Item, long Price, string SellerName, DateTimeOffset ExpiresAt, bool IsOwn, string? CurrencyId = null);
 
 public sealed record MarketPageDocument(IReadOnlyList<OfferDocument> Offers, bool HasNextPage);
 
 public sealed record OwnListingDocument(
-    Guid Id, JsonElement Item, long Price, DateTimeOffset ExpiresAt, bool IsSold);
+    Guid Id, JsonElement Item, long Price, DateTimeOffset ExpiresAt, bool IsSold, string? CurrencyId = null);
 
 public sealed record OwnMarketDocument(IReadOnlyList<OwnListingDocument> Listings);

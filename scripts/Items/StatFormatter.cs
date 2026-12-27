@@ -55,6 +55,13 @@ public static class StatFormatter
 
     public static string GetLabel(StatType stat) => Localize(Formats[stat].Label);
 
+    public static bool IsPercentage(StatType stat) => Formats[stat].IsPercentage;
+
+    public static decimal ReadDisplayed(StatType stat, decimal displayedValue)
+    {
+        return IsPercentage(stat) ? displayedValue / 100m : displayedValue;
+    }
+
     public static string DescribeBonus(StatType stat, float value)
     {
         var sign = value < 0f ? "-" : "+";

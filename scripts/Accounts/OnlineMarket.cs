@@ -10,14 +10,51 @@ public sealed record MarketSearch(
     EquipmentSlot? Slot = null,
     string? RarityId = null,
     MarketOrder Order = MarketOrder.Newest,
-    int Page = 0);
+    int Page = 0)
+{
+    public string? ClassId { get; init; }
+    public string? CurrencyId { get; init; }
+    public long? MinimumLevel { get; init; }
+    public long? MaximumLevel { get; init; }
+    public long? MinimumPrice { get; init; }
+    public long? MaximumPrice { get; init; }
+    public int MinimumSockets { get; init; }
+    public IReadOnlyList<string> BaseIds { get; init; } = [];
+    public IReadOnlyList<AffixRequirement> Affixes { get; init; } = [];
+    public IReadOnlyDictionary<string, long>? Budget { get; init; }
+
+    public string ToQuery()
+    {
+        IEnumerable<(string Name, string? Value)> parameters =
+        [
+            ("order", Order.ToString()),
+            ("page", Page.ToString()),
+            ("slot", Slot?.ToString()),
+            ("rarityId", RarityId),
+            ("text", Text),
+            ("classId", ClassId),
+            ("currencyId", CurrencyId),
+            ("minimumLevel", MinimumLevel?.ToString()),
+            ("maximumLevel", MaximumLevel?.ToString()),
+            ("minimumPrice", MinimumPrice?.ToString()),
+            ("maximumPrice", MaximumPrice?.ToString()),
+            ("minimumSockets", MinimumSockets > 0 ? MinimumSockets.ToString() : null),
+            .. BaseIds.Select(baseId => ("base", (string?)baseId)),
+            .. Affixes.Select(affix => ("affix", (string?)affix.ToQuery())),
+            .. (Budget ?? new Dictionary<string, long>()).Select(entry => ("budget", (string?)$"{entry.Key}:{entry.Value}"))
+        ];
+        return string.Join('&', parameters
+            .Where(parameter => !string.IsNullOrEmpty(parameter.Value))
+            .Select(parameter => $"{parameter.Name}={Uri.EscapeDataString(parameter.Value!)}"));
+    }
+}
 
 public sealed record MarketOffer(
-    Guid Id, ItemInstance Item, long Price, string SellerName, DateTimeOffset ExpiresAt, bool IsOwn);
+    Guid Id, ItemInstance Item, long Price, string SellerName, DateTimeOffset ExpiresAt, bool IsOwn, string? CurrencyId = null);
 
 public sealed record MarketPage(IReadOnlyList<MarketOffer> Offers, bool HasNextPage);
 
-public sealed record OwnListing(Guid Id, ItemInstance Item, long Price, DateTimeOffset ExpiresAt, bool IsSold);
+public sealed record OwnListing(Guid Id, ItemInstance Item, long Price, DateTimeOffset ExpiresAt, bool IsSold, string? CurrencyId = null);
 
 public sealed record OwnMarket(IReadOnlyList<OwnListing> Listings);
 
@@ -26,7 +63,7 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
     public async Task<ApiResult<MarketPage>> SearchAsync(
         MarketSearch search, CancellationToken cancellationToken = default)
     {
-        var result = await api.SearchMarketAsync(DescribeQuery(search), cancellationToken);
+        var result = await api.SearchMarketAsync(search.ToQuery(), cancellationToken);
         if (result.Content is not { } page)
         {
             return ApiResult<MarketPage>.Fail(result.Failure!);
@@ -38,7 +75,7 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
             if (ReadItem(offer.Item) is { } item)
             {
                 offers.Add(new MarketOffer(
-                    offer.Id, item, offer.Price, offer.SellerName, offer.ExpiresAt, offer.IsOwn));
+                    offer.Id, item, offer.Price, offer.SellerName, offer.ExpiresAt, offer.IsOwn, offer.CurrencyId));
             }
         }
 
@@ -58,27 +95,12 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
         {
             if (ReadItem(listing.Item) is { } item)
             {
-                listings.Add(new OwnListing(listing.Id, item, listing.Price, listing.ExpiresAt, listing.IsSold));
+                listings.Add(new OwnListing(
+                    listing.Id, item, listing.Price, listing.ExpiresAt, listing.IsSold, listing.CurrencyId));
             }
         }
 
         return ApiResult<OwnMarket>.Succeed(new OwnMarket(listings));
-    }
-
-    private static string DescribeQuery(MarketSearch search)
-    {
-        var query = $"order={search.Order}&page={search.Page}";
-        if (search.Slot is { } slot)
-        {
-            query += $"&slot={slot}";
-        }
-
-        if (search.RarityId is { } rarityId)
-        {
-            query += $"&rarityId={Uri.EscapeDataString(rarityId)}";
-        }
-
-        return search.Text.Length == 0 ? query : $"{query}&text={Uri.EscapeDataString(search.Text)}";
     }
 
     private ItemInstance? ReadItem(JsonElement content)
