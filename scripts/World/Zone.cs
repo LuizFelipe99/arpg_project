@@ -50,6 +50,7 @@ public partial class Zone : Node2D
     public Interactable? MarketStand { get; private set; }
     public IReadOnlyList<MapMechanicSite> Mechanics => _mechanics;
     public IReadOnlyList<Portal> RiftPortals => _riftPortals;
+    public IEnumerable<Villager> Villagers => _standingProps.GetChildren().OfType<Villager>();
 
     private Rect2I PaintedArea => new Rect2I(0, 0, Layout.Width, Layout.Height).Grow(OutsideMargin);
 

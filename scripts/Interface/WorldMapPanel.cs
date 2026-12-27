@@ -32,6 +32,11 @@ public partial class WorldMapPanel : PanelContainer
 
     public bool IsTravelAllowed { get; set; }
 
+    public ObjectiveMarker? Objective
+    {
+        set => _mapView.Objective = value;
+    }
+
     public void Initialize(Character character, GameCatalog catalog)
     {
         _catalog = catalog;

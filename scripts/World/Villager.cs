@@ -28,6 +28,8 @@ public partial class Villager : Interactable
     private QuestLog _quests = null!;
     private QuestChapter _chapter = null!;
 
+    public string PersonName => _definition.Name;
+
     public void Initialize(VillagerDefinition definition, QuestLog quests)
     {
         _definition = definition;

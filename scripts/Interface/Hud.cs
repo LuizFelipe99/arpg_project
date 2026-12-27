@@ -54,6 +54,7 @@ public partial class Hud : CanvasLayer
     private ContractTrackerView _contractTrackerView = null!;
     private JournalPanel _journalPanel = null!;
     private QuestTrackerView _questTrackerView = null!;
+    private ObjectiveMarker _objectiveMarker = null!;
     private StoryCaption _storyCaption = null!;
     private CurrencyApplier _currencyApplier = null!;
     private RiftPanel _riftPanel = null!;
@@ -139,6 +140,8 @@ public partial class Hud : CanvasLayer
         _minimap.ShowZone(zone);
         _areaMap.ShowZone(zone);
         _worldMapPanel.ShowZone(zone.Definition);
+        _objectiveMarker.ShowZone(zone);
+        _questTrackerView.ShowZone(zone.Definition);
         var difficulty = visit.Rift is null ? _player.Character.World.Difficulty : visit.Difficulty;
         _zoneLabel.Text = $"{difficulty.Name}  •  {DescribeZone(zone.Definition, difficulty)}";
         Announce(zone.Definition.Name, Colors.White);
@@ -400,23 +403,29 @@ public partial class Hud : CanvasLayer
         {
             AnchorLeft = 1f,
             AnchorRight = 1f,
-            OffsetLeft = _contractTrackerView.OffsetLeft,
+            GrowHorizontal = Control.GrowDirection.Begin,
+            OffsetLeft = _contractTrackerView.OffsetRight - 1f,
+            OffsetTop = _zoneLabel.OffsetBottom + 8f,
             OffsetRight = _contractTrackerView.OffsetRight
         };
         _questTrackerView.Initialize(character, catalog);
         AddChild(_questTrackerView);
         MoveChild(_questTrackerView, _contractTrackerView.GetIndex() + 1);
-        _contractTrackerView.Resized += PlaceQuestTracker;
+        _questTrackerView.Resized += PlaceContractTracker;
         _contractTrackerView.VisibilityChanged += () => _questTrackerView.Visible = _contractTrackerView.Visible;
         _questTrackerView.Visible = _contractTrackerView.Visible;
-        PlaceQuestTracker();
+        PlaceContractTracker();
+        _objectiveMarker = new ObjectiveMarker(_questTrackerView);
+        _minimap.Objective = _objectiveMarker;
+        _areaMap.Objective = _objectiveMarker;
+        _worldMapPanel.Objective = _objectiveMarker;
     }
 
-    private void PlaceQuestTracker()
+    private void PlaceContractTracker()
     {
-        var top = _contractTrackerView.Position.Y + _contractTrackerView.Size.Y + QuestTrackerGap;
-        _questTrackerView.OffsetTop = top;
-        _questTrackerView.OffsetBottom = top;
+        var top = _questTrackerView.Position.Y + _questTrackerView.Size.Y + QuestTrackerGap;
+        _contractTrackerView.OffsetTop = top;
+        _contractTrackerView.OffsetBottom = top;
     }
 
     private static string? FindRiftBlockReason(GameRoom room)

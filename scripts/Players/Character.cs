@@ -53,7 +53,7 @@ public sealed class Character
         ActiveBuildIndex = Math.Clamp(save.ActiveBuildIndex, 0, BuildCount - 1);
         World = new WorldProgress(catalog, save);
         World.Changed += NotifyChange;
-        Quests = new QuestLog(catalog, World, save.QuestProgress, save.ClaimedQuestIds);
+        Quests = new QuestLog(catalog, World, save.QuestProgress, save.ClaimedQuestIds, save.FollowedQuestId);
         Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
         Memories.Changed += NotifyChange;
         Skin = catalog.GetSkinOrDefault(save.SkinId, Class);
@@ -173,6 +173,7 @@ public sealed class Character
             Contracts = Contracts.ToSave(),
             QuestProgress = new Dictionary<string, int>(Quests.Progress),
             ClaimedQuestIds = [.. Quests.ClaimedIds],
+            FollowedQuestId = Quests.FollowedId,
             FoundMemoryIds = [.. Memories.FoundIds],
             TormentVictoryIds = [.. World.TormentVictoryIds],
             TormentKeys = new Dictionary<string, int>(TormentKeys.Counts),

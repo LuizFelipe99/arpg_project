@@ -13,12 +13,18 @@ public sealed class QuestLog
     private readonly HashSet<string> _announcedIds;
 
     public QuestLog(
-        GameCatalog catalog, WorldProgress world, IReadOnlyDictionary<string, int>? progress, IEnumerable<string>? claimedIds)
+        GameCatalog catalog,
+        WorldProgress world,
+        IReadOnlyDictionary<string, int>? progress,
+        IEnumerable<string>? claimedIds,
+        string? followedId = null)
     {
         _catalog = catalog;
         _world = world;
         _progress = new Dictionary<string, int>(progress ?? new Dictionary<string, int>());
         _claimedIds = [.. claimedIds ?? []];
+        FollowedId = catalog.Quests.FindQuest(followedId ?? string.Empty)?.Id;
+        Guide = new QuestGuide(catalog, world, this);
         _announcedIds = ListCompleted().Select(quest => quest.Id).ToHashSet();
         world.Changed += Refresh;
     }
@@ -26,6 +32,9 @@ public sealed class QuestLog
     public event Action? Changed;
     public event Action<QuestDefinition>? QuestCompleted;
 
+    public QuestGuide Guide { get; }
+    public string? FollowedId { get; private set; }
+    public QuestDefinition? CurrentQuest => FindFollowed() ?? FindNext();
     public IReadOnlyList<QuestChapter> Chapters => _catalog.Quests.Chapters;
     public IReadOnlyDictionary<string, int> Progress => _progress;
     public IReadOnlyCollection<string> ClaimedIds => _claimedIds;
@@ -43,6 +52,26 @@ public sealed class QuestLog
 
         return chapter.Act <= 1 || _world.HasCompletedAct(chapter.Act - 1);
     }
+
+    public bool IsActive(QuestDefinition quest) => !IsClaimed(quest) && IsOpen(FindChapter(quest));
+
+    public void Follow(QuestDefinition quest)
+    {
+        if (!IsActive(quest) || FollowedId == quest.Id)
+        {
+            return;
+        }
+
+        FollowedId = quest.Id;
+        Changed?.Invoke();
+    }
+
+    public IReadOnlyList<QuestDefinition> ListActive()
+    {
+        return Chapters.Where(IsOpen).SelectMany(chapter => chapter.Quests).Where(IsActive).ToList();
+    }
+
+    public QuestChapter FindChapter(QuestDefinition quest) => Chapters.First(chapter => chapter.Quests.Contains(quest));
 
     public bool IsClaimed(QuestDefinition quest) => _claimedIds.Contains(quest.Id);
 
@@ -108,7 +137,18 @@ public sealed class QuestLog
 
     private bool IsFinished(QuestChapter chapter) => chapter.Quests.All(IsClaimed);
 
-    private QuestChapter FindChapter(QuestDefinition quest) => Chapters.First(chapter => chapter.Quests.Contains(quest));
+    private QuestDefinition? FindFollowed()
+    {
+        return FollowedId is { } followedId && _catalog.Quests.FindQuest(followedId) is { } quest && IsActive(quest)
+            ? quest
+            : null;
+    }
+
+    private QuestDefinition? FindNext()
+    {
+        var pendingQuests = CurrentChapter.Quests.Where(IsActive).ToList();
+        return pendingQuests.FirstOrDefault(quest => !IsComplete(quest)) ?? pendingQuests.FirstOrDefault();
+    }
 
     private List<QuestDefinition> ListCompleted()
     {
