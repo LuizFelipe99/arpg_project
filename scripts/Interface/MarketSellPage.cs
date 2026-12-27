@@ -18,7 +18,7 @@ public partial class MarketSellPage : VBoxContainer
     {
         MinValue = 1d,
         Step = 1d,
-        Suffix = "ouro",
+        Suffix = Localize("ouro"),
         SizeFlagsHorizontal = SizeFlags.ExpandFill
     };
 
@@ -43,7 +43,7 @@ public partial class MarketSellPage : VBoxContainer
     {
         _services = services;
         _tooltip = tooltip;
-        _listButton = MarketControls.CreateButton("Anunciar", ListItem, ButtonSize);
+        _listButton = MarketControls.CreateButton(Localize("Anunciar"), ListItem, ButtonSize);
         _collectButton = MarketControls.CreateButton(string.Empty, CollectSales, ButtonSize);
         AddThemeConstantOverride("separation", 8);
         AddChild(CreateOfferRow());
@@ -96,7 +96,7 @@ public partial class MarketSellPage : VBoxContainer
         pricing.AddChild(_listButton);
         var hintLabel = new Label
         {
-            Text = $"O anúncio dura {_services.Catalog.Market.ListingDays} dias. Você pode retirar o item antes da venda.",
+            Text = Localize($"O anúncio dura {_services.Catalog.Market.ListingDays} dias. Você pode retirar o item antes da venda."),
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         hintLabel.AddThemeFontSizeOverride("font_size", 12);
@@ -146,8 +146,8 @@ public partial class MarketSellPage : VBoxContainer
         _listButton.Disabled = ChosenItem is null || _isRunning;
         var listedCount = _ownMarket.Listings.Count(listing => !listing.IsSold);
         var gold = _ownMarket.Listings.Where(listing => listing.IsSold).Sum(listing => listing.Price);
-        _countLabel.Text = $"Seus anúncios: {listedCount}/{_services.Catalog.Market.MaximumListings}";
-        _collectButton.Text = gold > 0L ? $"Receber {gold:N0} de ouro" : "Nada para receber";
+        _countLabel.Text = Localize($"Seus anúncios: {listedCount}/{_services.Catalog.Market.MaximumListings}");
+        _collectButton.Text = gold > 0L ? Localize($"Receber {gold:N0} de ouro") : Localize("Nada para receber");
         _collectButton.Disabled = gold == 0L || _isRunning;
         DisplayListings();
     }
@@ -176,10 +176,10 @@ public partial class MarketSellPage : VBoxContainer
 
     private void DisplayListing(MarketRow row, OwnListing listing)
     {
-        var detail = listing.IsSold ? "vendido" : MarketTexts.DescribeTimeLeft(listing.ExpiresAt);
+        var detail = listing.IsSold ? Localize("vendido") : MarketTexts.DescribeTimeLeft(listing.ExpiresAt);
         row.Display(listing.Item, detail, listing.Price, _services.Catalog);
         row.OfferAction(
-            listing.IsSold ? "Vendido" : "Retirar",
+            listing.IsSold ? Localize("Vendido") : Localize("Retirar"),
             () => Withdraw(listing),
             FindBlockReason(listing));
     }
@@ -188,10 +188,10 @@ public partial class MarketSellPage : VBoxContainer
     {
         if (listing.IsSold)
         {
-            return "Use Receber para pegar o ouro.";
+            return Localize("Use Receber para pegar o ouro.");
         }
 
-        return _isRunning ? "Espere o servidor responder." : null;
+        return _isRunning ? Localize("Espere o servidor responder.") : null;
     }
 
     private void ListItem()
@@ -203,24 +203,24 @@ public partial class MarketSellPage : VBoxContainer
 
         _priceBox.Apply();
         var price = (long)_priceBox.Value;
-        Run(new ListOnMarket(item.Id, price), $"Anunciado por {price:N0} de ouro.");
+        Run(new ListOnMarket(item.Id, price), Localize($"Anunciado por {price:N0} de ouro."));
     }
 
     private void Withdraw(OwnListing listing)
     {
-        Run(new WithdrawFromMarket(listing.Id), "O item voltou para a sua mochila.");
+        Run(new WithdrawFromMarket(listing.Id), Localize("O item voltou para a sua mochila."));
     }
 
     private void CollectSales()
     {
-        Run(new CollectMarketSales(), "O ouro das vendas foi para a sua conta.");
+        Run(new CollectMarketSales(), Localize("O ouro das vendas foi para a sua conta."));
     }
 
     private async void Run(MarketAction action, string completedStatus)
     {
         if (_services.Actions.IsBusy)
         {
-            StatusChanged?.Invoke("Espere o servidor responder.", true);
+            StatusChanged?.Invoke(Localize("Espere o servidor responder."), true);
             return;
         }
 

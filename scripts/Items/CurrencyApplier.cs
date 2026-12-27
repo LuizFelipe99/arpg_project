@@ -7,10 +7,10 @@ namespace ArpgBase.Items;
 public sealed class CurrencyApplier(
     Character character, GameCatalog catalog, EssenceCrafter crafter, AccountWallet wallet, Action saveCharacter)
 {
-    private const string NothingChangedText = "Não foi possível usar. Nada mudou.";
-    private const string PaymentFailure = "Não foi possível pagar o ouro. Nada mudou.";
-    private const string MissingEssenceFailure = "O item ou a essência não estão mais na mochila. O ouro voltou.";
-    private const string MissingGemFailure = "O item ou a gema não estão mais na mochila. Nada mudou.";
+    private static string NothingChangedText => Localize("Não foi possível usar. Nada mudou.");
+    private static string PaymentFailure => Localize("Não foi possível pagar o ouro. Nada mudou.");
+    private static string MissingEssenceFailure => Localize("O item ou a essência não estão mais na mochila. O ouro voltou.");
+    private static string MissingGemFailure => Localize("O item ou a gema não estão mais na mochila. Nada mudou.");
 
     private readonly GemSocketer _socketer = new(catalog);
 
@@ -18,7 +18,7 @@ public sealed class CurrencyApplier(
     {
         if (character.FindCurrencyPouch(currencyId).Count(currencyId) == 0)
         {
-            return "Você não tem mais nenhuma.";
+            return Localize("Você não tem mais nenhuma.");
         }
 
         if (catalog.FindEssence(currencyId) is not { } essence)
@@ -32,7 +32,7 @@ public sealed class CurrencyApplier(
         }
 
         var goldCost = CalculateCost(item, currencyId);
-        return wallet.Gold < goldCost ? $"Falta ouro: custa {goldCost:N0}." : null;
+        return wallet.Gold < goldCost ? Localize($"Falta ouro: custa {goldCost:N0}.") : null;
     }
 
     public long CalculateCost(ItemInstance item, string currencyId)

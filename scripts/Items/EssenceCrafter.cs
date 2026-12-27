@@ -13,7 +13,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         if (essence.Effect is EssenceEffect.RerollAffixes or EssenceEffect.RerollValues
             && catalog.GetRarity(item.RarityId).AffixCount == 0)
         {
-            return "Itens comuns não têm bônus para mudar.";
+            return Localize("Itens comuns não têm bônus para mudar.");
         }
 
         return essence.Effect switch
@@ -25,7 +25,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
             EssenceEffect.AnchorAffix => FindAnchorRejection(item),
             EssenceEffect.MutateAffix => FindMutationRejection(item),
             EssenceEffect.AscendRarity => FindAscensionRejection(item),
-            _ => "Essência desconhecida."
+            _ => Localize("Essência desconhecida.")
         };
     }
 
@@ -138,11 +138,11 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     {
         if (CountCurrentAffixes(item) == 0)
         {
-            return "O item não tem bônus para travar.";
+            return Localize("O item não tem bônus para travar.");
         }
 
         return item.AnchoredStat is { } anchoredStat
-            ? $"{StatFormatter.GetLabel(anchoredStat)} já está ancorado. O próximo Caos gasta a trava."
+            ? Localize($"{StatFormatter.GetLabel(anchoredStat)} já está ancorado. O próximo Caos gasta a trava.")
             : null;
     }
 
@@ -150,15 +150,15 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     {
         if (CountCurrentAffixes(item) == 0)
         {
-            return "O item não tem bônus para trocar.";
+            return Localize("O item não tem bônus para trocar.");
         }
 
         if (ListMutableAffixes(item).Count == 0)
         {
-            return "O único bônus está ancorado. Use um Caos para gastar a trava.";
+            return Localize("O único bônus está ancorado. Use um Caos para gastar a trava.");
         }
 
-        return ListMutationAffixes(item).Count == 0 ? "Nenhum bônus novo pode sair neste item." : null;
+        return ListMutationAffixes(item).Count == 0 ? Localize("Nenhum bônus novo pode sair neste item.") : null;
     }
 
     private string? FindAscensionRejection(ItemInstance item)
@@ -166,11 +166,11 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         var rarity = catalog.GetRarity(item.RarityId);
         if (rarity.IsUnique)
         {
-            return "Itens únicos não mudam de raridade.";
+            return Localize("Itens únicos não mudam de raridade.");
         }
 
         return FindAscendedRarity(item) is null
-            ? $"A Ascensão sobe só de Mágico para Raro e de Raro para Lendário. Este item é {rarity.Name}."
+            ? Localize($"A Ascensão sobe só de Mágico para Raro e de Raro para Lendário. Este item é {rarity.Name}.")
             : null;
     }
 
@@ -213,7 +213,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     {
         var maximumSockets = catalog.GetRarity(item.RarityId).MaximumSockets;
         return item.SocketCount >= maximumSockets
-            ? $"O item já tem o máximo de encaixes da raridade ({maximumSockets})."
+            ? Localize($"O item já tem o máximo de encaixes da raridade ({maximumSockets}).")
             : null;
     }
 
@@ -221,15 +221,15 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
     {
         if (item.IsSealed)
         {
-            return "Este item já foi selado uma vez.";
+            return Localize("Este item já foi selado uma vez.");
         }
 
         if (item.FreeSocketCount == 0)
         {
-            return "O item não tem encaixe vazio. Encaixe com gema não pode ser fechado.";
+            return Localize("O item não tem encaixe vazio. Encaixe com gema não pode ser fechado.");
         }
 
-        return ListSealAffixes(item).Count == 0 ? "Nenhum bônus novo pode sair neste item." : null;
+        return ListSealAffixes(item).Count == 0 ? Localize("Nenhum bônus novo pode sair neste item.") : null;
     }
 
     private ItemInstance SealSocket(ItemInstance item)
@@ -251,14 +251,14 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
 
     private string? FindAffixRejection(ItemInstance item)
     {
-        return CountRolledAffixes(item) == 0 ? "Nenhum bônus pode sair neste item." : null;
+        return CountRolledAffixes(item) == 0 ? Localize("Nenhum bônus pode sair neste item.") : null;
     }
 
     private string? FindValueRejection(ItemInstance item)
     {
         var hasVariableAffix = MeasureAffixes(item)
             .Any(measured => measured is { Range: not null, Bounds.HasSpread: true });
-        return hasVariableAffix ? null : "Nenhum bônus deste item tem faixa para sortear.";
+        return hasVariableAffix ? null : Localize("Nenhum bônus deste item tem faixa para sortear.");
     }
 
     private ItemInstance RerollAffixes(ItemInstance item)

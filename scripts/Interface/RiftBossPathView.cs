@@ -183,9 +183,9 @@ public partial class RiftBossPathView : Control
             DrawCenteredText("✔", position + new Vector2(MarkerRadius - 2f, -MarkerRadius + 10f), 16, DefeatedColor);
         }
 
-        var name = isUnlocked ? _catalog.GetEnemy(boss.EnemyId).Name.Split(',')[0] : "Bloqueado";
+        var name = isUnlocked ? _catalog.GetEnemy(boss.EnemyId).Name.Split(',')[0] : Localize("Bloqueado");
         DrawCenteredText(name, position + Vector2.Down * (MarkerRadius + 17f), LabelFontSize, isUnlocked ? Colors.White : HiddenLabelColor);
-        var subtitle = boss.IsFinal ? $"Selos {world.TormentSealCount}/{_catalog.RiftBosses.Count}" : $"Nível {boss.UnlockRiftLevel}";
+        var subtitle = boss.IsFinal ? Localize($"Selos {world.TormentSealCount}/{_catalog.RiftBosses.Count}") : Localize($"Nível {boss.UnlockRiftLevel}");
         DrawCenteredText(subtitle, position + Vector2.Down * (MarkerRadius + 32f), LabelFontSize - 2, HiddenLabelColor);
         if (world.HasTormentSeal(boss))
         {
@@ -199,8 +199,8 @@ public partial class RiftBossPathView : Control
         var position = GetSlotPosition(slotIndex);
         DrawMarkerBase(position, LockedColor);
         DrawCenteredText("?", position + Vector2.Down * 7f, 20, HiddenLabelColor);
-        DrawCenteredText("Em breve", position + Vector2.Down * (MarkerRadius + 17f), LabelFontSize, HiddenLabelColor);
-        DrawCenteredText($"Nível {GetSlotLevel(slotIndex)}", position + Vector2.Down * (MarkerRadius + 32f), LabelFontSize - 2, HiddenLabelColor);
+        DrawCenteredText(Localize("Em breve"), position + Vector2.Down * (MarkerRadius + 17f), LabelFontSize, HiddenLabelColor);
+        DrawCenteredText(Localize($"Nível {GetSlotLevel(slotIndex)}"), position + Vector2.Down * (MarkerRadius + 32f), LabelFontSize - 2, HiddenLabelColor);
     }
 
     private void DrawMarkerBase(Vector2 position, Color color)

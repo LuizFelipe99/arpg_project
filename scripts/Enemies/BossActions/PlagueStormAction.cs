@@ -12,7 +12,7 @@ public sealed class PlagueStormAction : IBossAction
         if (!_hasAnnounced)
         {
             _hasAnnounced = true;
-            boss.Announce("PESTE! Duas nuvens e contágio ao mesmo tempo!");
+            boss.Announce(Localize("PESTE! Duas nuvens e contágio ao mesmo tempo!"));
         }
 
         _haveCloudsFinished = _haveCloudsFinished || _clouds.Advance(boss, target, elapsedSeconds);

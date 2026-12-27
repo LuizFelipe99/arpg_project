@@ -20,8 +20,8 @@ public sealed class ItemDescriber(GameCatalog catalog)
         var rarity = catalog.GetRarity(item.RarityId);
         var measuredStats = _measurer.Measure(item);
         var statLines = measuredStats.Select(measured => StatLineDescriber.Describe(measured, showsRanges));
-        return $"[font_size=16][color=#{rarity.ColorHex}]{definition.Name}[/color][/font_size]\n"
-            + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n"
+        return Localize($"[font_size=16][color=#{rarity.ColorHex}]{definition.Name}[/color][/font_size]\n"
+            + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n")
             + DescribeRarity(rarity)
             + DescribeFocus(definition)
             + DescribeBuild(definition)
@@ -35,7 +35,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private static string DescribeAnchor(ItemInstance item)
     {
         return item.AnchoredStat is { } anchoredStat
-            ? $"\n\n[color=#{AnchorColorHex}]Âncora:[/color] {StatFormatter.GetLabel(anchoredStat)} fica no próximo Caos"
+            ? Localize($"\n\n[color=#{AnchorColorHex}]Âncora:[/color] {StatFormatter.GetLabel(anchoredStat)} fica no próximo Caos")
             : string.Empty;
     }
 
@@ -54,7 +54,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
             .Where(roll => Math.Abs(roll.Value) > 0.0005f)
             .OrderByDescending(roll => roll.Value > 0f)
             .Select(DescribeChange);
-        return $"\n\n[color=#{MutedColorHex}]Ao equipar:[/color]\n{string.Join("\n", differenceLines)}";
+        return Localize($"\n\n[color=#{MutedColorHex}]Ao equipar:[/color]\n{string.Join("\n", differenceLines)}");
     }
 
     private string DescribeUniqueEffect(ItemDefinition definition)
@@ -65,9 +65,9 @@ public sealed class ItemDescriber(GameCatalog catalog)
         }
 
         var bossName = catalog.GetEnemy(unique.BossEnemyId).Name;
-        return $"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
+        return Localize($"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
             + $"\n[color=#{MutedColorHex}]Exclusivo de {bossName}[/color]"
-            + $"\n\n[color=#{LoreColorHex}]“{unique.Lore}”[/color]";
+            + $"\n\n[color=#{LoreColorHex}]“{unique.Lore}”[/color]");
     }
 
     private string DescribeSockets(ItemInstance item)
@@ -78,10 +78,10 @@ public sealed class ItemDescriber(GameCatalog catalog)
         }
 
         var gemLines = item.SocketedGems.Select(gem => catalog.FindGem(gem.GemId) is { } definition
-            ? $"[color=#{definition.ColorHex}]Gema {definition.Name}:[/color] {StatFormatter.Describe(gem.Roll)}"
-            : $"Gema: {StatFormatter.Describe(gem.Roll)}");
-        var emptyLines = Enumerable.Repeat($"[color=#{MutedColorHex}]Encaixe vazio[/color]", item.FreeSocketCount);
-        var sealedLine = item.IsSealed ? $"\n[color=#{MutedColorHex}]Selado: já trocou um encaixe por um bônus[/color]" : string.Empty;
+            ? Localize($"[color=#{definition.ColorHex}]Gema {definition.Name}:[/color] {StatFormatter.Describe(gem.Roll)}")
+            : Localize($"Gema: {StatFormatter.Describe(gem.Roll)}"));
+        var emptyLines = Enumerable.Repeat($"[color=#{MutedColorHex}]{Localize("Encaixe vazio")}[/color]", item.FreeSocketCount);
+        var sealedLine = item.IsSealed ? $"\n[color=#{MutedColorHex}]{Localize("Selado: já trocou um encaixe por um bônus")}[/color]" : string.Empty;
         var socketLines = gemLines.Concat(emptyLines).ToList();
         var socketPart = socketLines.Count == 0 ? string.Empty : $"\n\n{string.Join("\n", socketLines)}";
         return socketPart + sealedLine;
@@ -90,7 +90,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private static string DescribeQuality(IReadOnlyList<MeasuredStat> measuredStats)
     {
         return ItemStatMeasurer.CalculateItemQuality(measuredStats) is { } quality
-            ? $"[color=#{MutedColorHex}]Qualidade {MathF.Round(quality * 100f):0}%[/color]\n"
+            ? Localize($"[color=#{MutedColorHex}]Qualidade {MathF.Round(quality * 100f):0}%[/color]\n")
             : string.Empty;
     }
 
@@ -115,7 +115,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     private string DescribeBuild(ItemDefinition definition)
     {
         return definition.Build is { } build
-            ? $"[color=#{catalog.GetElement(build.Element).ColorHex}]Build {build.Name}:[/color] {build.Description}\n"
+            ? Localize($"[color=#{catalog.GetElement(build.Element).ColorHex}]Build {build.Name}:[/color] {build.Description}\n")
             : string.Empty;
     }
 
@@ -123,7 +123,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
     {
         return definition.ClassId is null
             ? string.Empty
-            : $"[color=#{MutedColorHex}]Só para {catalog.GetFamily(catalog.GetClassOrDefault(definition.ClassId)).Name}[/color]\n";
+            : Localize($"[color=#{MutedColorHex}]Só para {catalog.GetFamily(catalog.GetClassOrDefault(definition.ClassId)).Name}[/color]\n");
     }
 
     private string DescribeWeapon(ItemDefinition definition)
@@ -134,7 +134,7 @@ public sealed class ItemDescriber(GameCatalog catalog)
         }
 
         var element = catalog.GetElement(weaponElement);
-        var hands = definition.IsTwoHanded ? "2 mãos" : "1 mão";
+        var hands = definition.IsTwoHanded ? Localize("2 mãos") : Localize("1 mão");
         return $"[color=#{element.ColorHex}]{element.Name}[/color] • {hands}\n";
     }
 }

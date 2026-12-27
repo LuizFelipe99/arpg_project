@@ -29,6 +29,7 @@ public static class GameSettings
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
     public static bool ShowsStory => Current.ShowsStory;
     public static bool ShowsQuests => Current.ShowsQuests;
+    public static GameLanguage Language => Current.Language;
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float InterfaceSize => Current.InterfaceSize;
@@ -42,6 +43,7 @@ public static class GameSettings
 
     public static void Apply()
     {
+        LanguageSwitcher.Apply();
         ApplyVolume();
         InterfaceScale.Attach(((SceneTree)Engine.GetMainLoop()).Root);
         Callable.From(ApplyWindowMode).CallDeferred();
@@ -123,6 +125,12 @@ public static class GameSettings
         _current = Current with { ShowsQuests = showsQuests };
         Save();
         QuestDisplayChanged?.Invoke();
+    }
+
+    public static void ChangeLanguage(GameLanguage language)
+    {
+        _current = Current with { Language = language };
+        Save();
     }
 
     public static void ChangeCameraZoom(float cameraZoom)
@@ -212,5 +220,6 @@ public static class GameSettings
         float SpellBrightness = 1f,
         bool ShowsStory = true,
         float InterfaceSize = InterfaceScale.Compact,
-        bool ShowsQuests = true);
+        bool ShowsQuests = true,
+        GameLanguage Language = GameLanguage.Portuguese);
 }

@@ -38,7 +38,7 @@ public partial class ContractTrackerView : VBoxContainer
     {
         var contracts = _tracker.Contracts;
         var completedCount = contracts.Count(_tracker.Progress.IsComplete);
-        _titleLabel.Text = $"Contratos da semana  {completedCount}/{contracts.Count}";
+        _titleLabel.Text = Localize($"Contratos da semana  {completedCount}/{contracts.Count}");
         while (_lineLabels.Count < contracts.Count)
         {
             var lineLabel = CreateLabel(LineFontSize);

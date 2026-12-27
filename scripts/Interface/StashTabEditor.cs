@@ -7,7 +7,7 @@ namespace ArpgBase.Interface;
 
 public partial class StashTabEditor : VBoxContainer
 {
-    private const string AnyOptionText = "Qualquer";
+    private static string AnyOptionText => Localize("Qualquer");
 
     private static readonly Vector2 SwatchSize = new(22f, 22f);
 
@@ -15,7 +15,7 @@ public partial class StashTabEditor : VBoxContainer
     {
         CustomMinimumSize = new Vector2(150f, 0f),
         MaxLength = 24,
-        PlaceholderText = "Nome da aba"
+        PlaceholderText = Localize("Nome da aba")
     };
 
     private readonly OptionButton _slotOption = new() { FocusMode = FocusModeEnum.None };
@@ -78,7 +78,7 @@ public partial class StashTabEditor : VBoxContainer
     {
         var affinityRow = new HBoxContainer();
         affinityRow.AddThemeConstantOverride("separation", 4);
-        var titleLabel = new Label { Text = "Recebe:", TooltipText = "Ctrl + clique e Guardar tudo mandam para cá os itens que combinam" };
+        var titleLabel = new Label { Text = Localize("Recebe:"), TooltipText = Localize("Ctrl + clique e Guardar tudo mandam para cá os itens que combinam") };
         titleLabel.MouseFilter = MouseFilterEnum.Pass;
         titleLabel.AddThemeFontSizeOverride("font_size", 13);
         affinityRow.AddChild(titleLabel);
@@ -101,7 +101,7 @@ public partial class StashTabEditor : VBoxContainer
 
     private static string DescribeSlot(EquipmentSlot slot, IEnumerable<ItemDefinition> definitions)
     {
-        return slot == EquipmentSlot.Weapon ? "Armas" : ItemTypeNames.Describe(definitions.First());
+        return slot == EquipmentSlot.Weapon ? Localize("Armas") : ItemTypeNames.Describe(definitions.First());
     }
 
     private static void AddChoices<TChoice>(

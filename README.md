@@ -9,7 +9,7 @@ A lore do jogo (mundo, atos, chefes, classes e raridades) fica em `docs/LORE.md`
 A história aparece no jogo de três jeitos, todos com textos em `data/quests.json`:
 
 - **Diário (J):** um capítulo por ato e um epílogo. O capítulo seguinte abre quando o chefe do ato anterior cai (o epílogo, ao vencer o Normal). Cada capítulo tem quatro missões pedidas por moradores da cidade, em qualquer ordem: caçar monstros de um mapa, chegar a um mapa, derrotar elites do ato e vencer o chefe. O epílogo pede o Pesadelo, o Inferno e as Fendas 10 e 25.
-- **Falas:** quatro frases abrem a história de um herói novo, cada mapa tem uma frase na primeira visita da sessão, e os dez chefes falam ao acordar e ao cair. As frases ficam paradas na parte de baixo da tela e só aparecem e somem devagar (`StoryCaption`). A opção **Mostrar as falas da história**, em Configurações, desliga as falas; o aviso de missão cumprida continua.
+- **Falas:** quatro frases abrem a história de um herói novo, cada mapa tem uma frase na primeira visita da sessão, e os dez chefes falam ao acordar e ao cair. As frases aparecem numa faixa escura com bordas coloridas na parte de baixo da tela (`StoryCaption`): azul para lugares, laranja para chefes, com o nome dele, e dourado para a narração e as missões. A faixa entra devagar, subindo um pouco, fica de 3,5 a 11 segundos conforme o tamanho do texto e some aos poucos. A fala de um chefe tira a frase do lugar para não atrasar. A opção **Mostrar as falas da história**, em Configurações, desliga as falas; o aviso de missão cumprida continua.
 - **Moradores:** os dez que pedem missões ficam dos dois lados da rua, dois em cada cidade (`Villager`). Ao chegar perto, falam uma frase, que muda quando todas as missões deles foram recebidas; **F** ou clique abre o Diário no capítulo. Um **!** sobre a cabeça mostra que há recompensa a receber. São desenhados em pixels por `VillagerArt`, a partir das partes (corpo, cabelo, capuz, ferramenta) e cores de `data/villagers.json`: arte original do projeto.
 - **Pedras da memória:** cada um dos 20 mapas de caça tem uma pedra com um trecho do passado (`MemoryStone`), num canto longe da entrada. **F** ou clique lê uma vez, e o texto fica no Diário, no capítulo do ato, com a contagem do que falta. Juntas, contam quem partiu a forja. Não dão prêmio. Textos em `data/memories.json`; o save guarda `FoundMemoryIds`. Fendas não têm pedras, e no co-op cada um acha a sua.
 - **Rastreador:** um quadro embaixo do minimapa mostra a missão atual, a contagem, a barra de progresso e o que fazer agora, conforme o lugar onde o herói está (`QuestTrackerView`), além das recompensas a receber. Com o mapa da área aberto (Tab), ele mostra também o objetivo completo, até três outras missões ativas e os contratos da semana. As missões ficam ativas sozinhas quando o capítulo abre. A atual é a primeira que falta, ou a que o jogador escolher em **Seguir** no Diário (`FollowedQuestId` no save).
@@ -412,7 +412,16 @@ A **Caçadora** fica em todas as cidades, ao lado da praça (`HunterCell` em `To
 
 Na cidade, 3 itens do mesmo tipo e da mesma raridade viram 1 item da raridade seguinte. O nível é a média dos três.
 
-A aba Essências da bancada muda um item da mochila. Itens equipados precisam ser tirados antes.
+A bancada é uma janela só, com quatro seções na lateral (`scripts/Interface/Workbench`):
+
+| Seção | O que faz |
+|---|---|
+| **Forjar** | Junta 3 itens em 1. Lista as combinações prontas na mochila; clicar em uma já coloca os 3 itens. Itens com cadeado não entram |
+| **Aprimorar** | Caos, Perfeição, Âncora, Mutação e Ascensão |
+| **Encaixes** | Abertura, Selo e engaste de gemas |
+| **Gemas** | Tabela com todas as gemas por tipo e qualidade, para juntar 3 em 1 |
+
+O item escolhido continua na bancada ao trocar entre Aprimorar e Encaixes. Cada bônus aparece com a faixa, uma barra de qualidade e o que vai acontecer com ele (sai, fica, novo valor); depois de usar, mostra o que é novo e o valor de antes. Clicar numa essência ou gema da aba Cristais do inventário abre a seção dela. Itens equipados precisam ser tirados antes.
 
 | Essência | O que faz |
 |---|---|
@@ -424,7 +433,7 @@ A aba Essências da bancada muda um item da mochila. Itens equipados precisam se
 | da Mutação | Troca um bônus escolhido por outro sorteado. Os demais não mudam |
 | da Ascensão | Sobe a raridade em um degrau (Mágico → Raro → Lendário), mantém os bônus e sorteia os que faltam |
 
-O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Âncora e Mutação mostram o campo **Bônus escolhido**, com os bônus do item, para escolher em qual delas agem.
+O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. Antes de confirmar, a janela mostra o que pode mudar e as faixas; depois, compara o antes e o depois. O resultado não pode ser desfeito. Itens comuns não aceitam Caos nem Perfeição. O Selo nunca fecha encaixe com gema, e o Caos sorteia um bônus a mais em item selado. Na Âncora e na Mutação, clique no bônus do item em que quer usar.
 
 - **Âncora:** só um bônus fica travado por vez. A trava aparece na descrição do item ("Âncora: ... fica no próximo Caos") e some no Caos seguinte, que guarda o bônus travado e sorteia o resto. Perfeição, Selo, Abertura, gemas e Ascensão mantêm a trava. A trava fica salva no próprio item (`AnchoredStat`), e itens de saves antigos abrem sem trava. Ela vai junto com o item no chão e nas trocas, então `ProtocolVersion` subiu para 16.
 - **Mutação:** não troca o bônus travado, e o bônus novo nunca repete um que o item já tem.
@@ -432,7 +441,7 @@ O atributo base e o nível nunca mudam, e a raridade só muda com a Ascensão. A
 
 **Usar direto do inventário:** fora da bancada, botão direito numa essência ou gema da aba Cristais "pega" ela. O cursor vira o ícone, o inventário volta sozinho para a aba Mochila e a mochila destaca os itens em que ela serve e escurece os outros. Passar o mouse num item mostra o motivo quando não serve (o mesmo texto da bancada, ou "Item travado"). Clicar num item que serve aplica o efeito na hora, em qualquer lugar do mundo, sem abrir a bancada: o item brilha, e a descrição ao lado já mostra os atributos novos. O custo em ouro é o mesmo da bancada e aparece ao passar o mouse no item, antes do clique. Âncora e Mutação abrem embaixo do item uma lista com os bônus do item, para escolher em qual agem. Shift + clique usa e mantém na mão, para usar várias vezes seguidas (vários Caos, por exemplo). Para ver a prévia, as faixas e o antes e depois, use a bancada na cidade. Botão direito, Esc ou um clique fora da interface soltam o que está na mão. Itens equipados não recebem, e o aviso pede para tirar o item. A mochila e a bancada usam a mesma regra, o mesmo custo e a mesma aplicação (`CurrencyApplier`, que usa `EssenceCrafter` e `GemSocketer`).
 
-Uma essência que não serve para o item fica desativada. O que cada essência faz, o custo e o motivo de estar desativada aparecem ao passar o mouse sobre ela, para a bancada caber na tela. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
+Uma essência que não serve para o item fica apagada, mas pode ser clicada: a barra de baixo mostra o motivo, ou o que ela faz e o custo quando serve. O texto curto do cartão fica em `summary`, em `data/essences.json`. Cada uso gasta 1 essência e ouro, que cresce com o nível do item.
 
 ### Gemas
 
@@ -440,7 +449,7 @@ Os itens nascem com 0 até o máximo de encaixes da raridade (`maximumSockets` e
 
 `data/gems.json` define dez tipos (Rubi: vida, Safira: mana, Ônix: armadura, Diamante: crítico, Granada: dano físico, Cornalina: fogo, Água-marinha: gelo, Citrino: raio, Obsidiana: morte, Esmeralda: veneno) e quatro qualidades (Lascada 40%, Comum 60%, Polida 80% e Perfeita 100% do valor do tipo). Vida, mana e armadura crescem com o nível do item, como os bônus normais, para a gema completar o item sem passar dos bônus dele. Gemas caem de qualquer monstro, com chance maior em elites e chefes; Perfeita não cai, só sai da melhoria.
 
-As gemas ficam na aba **Cristais** do inventário, como as essências (veja abaixo). Na bancada, a aba **Gemas** mostra os encaixes do item escolhido, as gemas que você tem e o bônus exato antes de engastar; o mesmo lugar junta 3 gemas iguais em 1 da qualidade seguinte, por ouro. A mercadora retira as gemas de um item por ouro (marque **Retirar gemas em vez de vender** e clique no item): a gema volta para a bolsa e o item fica inteiro. Forjar 3 itens devolve as gemas deles. Vender, guardar no baú e trocar com amigos levam as gemas junto com o item. O bônus entra nos status, no dano, no DPS e na comparação. No baú, a aba Moedas tem um grupo de gemas. Ícones próprios em `assets/gems`, desenhados por código.
+As gemas ficam na aba **Cristais** do inventário, como as essências (veja abaixo). Na bancada, **Encaixes** mostra os encaixes do item escolhido, as gemas que você tem e o bônus exato antes de engastar; **Gemas** junta 3 iguais em 1 da qualidade seguinte, por ouro. A mercadora retira as gemas de um item por ouro (marque **Retirar gemas em vez de vender** e clique no item): a gema volta para a bolsa e o item fica inteiro. Forjar 3 itens devolve as gemas deles. Vender, guardar no baú e trocar com amigos levam as gemas junto com o item. O bônus entra nos status, no dano, no DPS e na comparação. No baú, a aba Moedas tem um grupo de gemas. Ícones próprios em `assets/gems`, desenhados por código.
 
 As essências caem de elites e chefes e são salvas no personagem. O inventário tem duas abas: **Mochila**, com os itens, e **Cristais**, com as essências e as gemas. Cada tipo tem um lugar fixo na aba Cristais (`CurrencyBoard`, o mesmo quadro da aba Moedas do baú), com a quantidade no canto; o que o personagem não tem aparece apagado. Os cristais não ocupam os 64 espaços da mochila e são coletados mesmo com ela cheia, até o limite de 999 por tipo, quando aparece o aviso "Limite de... atingido". O save continua igual (`Essences` e `Gems`). Com o baú aberto, clique guarda 1 e Shift + clique guarda a pilha; com a bancada aberta, clique escolhe a essência ou a gema. O ouro fica ao lado do botão Organizar. `data/essences.json` define nome, efeito, ícone, custo em ouro, chance de drop de elite e de chefe, a chance extra no baú dos chefes da Fenda (`riftBossDropChance`) e o limite da pilha. Âncora e Mutação são incomuns; a Ascensão quase não cai de elites e chefes comuns e sai principalmente dos chefes da Fenda (45% por vitória, fora as rolagens normais de essência). Ícones próprios, em `assets/essences`; os da Âncora, da Mutação e da Ascensão são gerados por `tools/art/generate_essence_icons.py` (Python 3 com Pillow): `python tools/art/generate_essence_icons.py`.
 
@@ -607,6 +616,24 @@ Cada `SkillKind` tem um conjurador em `scripts/Combat/Spells`. `DamageFormula` �
 ## Boneco de treino
 
 Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e o DPS somado do grupo. A medição zera após 10 s sem receber dano. Na cidade as magias não gastam mana.
+
+## Idiomas
+
+O jogo tem português e inglês. A escolha fica no login, na tela de personagens e em **Esc > Configurações**; dentro do jogo, o botão **Aplicar** volta para a tela de personagens, onde tudo já abre no idioma novo. A opção fica em `settings.json`, em cada computador. Numa sala, cada jogador vê o próprio idioma.
+
+O português é o texto original, no código e nas tabelas, e também a chave da tradução:
+
+- **No código**, todo texto que aparece na tela passa por `Localize("...")` ou `Localize($"... {valor}")`. Em listas fixas (`static readonly`), marque com `Localizable("...")` e chame `Localize` na hora de mostrar. Uma constante de cor fica fora: `$"[color=#{Cor}]{Localize("texto")}[/color]"`.
+- **Nas tabelas** de `data/`, `TableLocalizer` traduz os campos de texto (`name`, `description`, `lore`...) ao carregar.
+- **Nas cenas**, o próprio Godot traduz os textos dos nós.
+
+As traduções ficam em `data/translations_en.json` (código e tabelas) e `data/translations_en_scenes.json` (cenas). Texto sem tradução aparece em português, sem erro. Para ver o que falta, rode com Python 3:
+
+```powershell
+python tools/localization/check_translations.py
+```
+
+Com `--missing faltando.json`, ele grava a lista para preencher. Na busca de itens, valem as palavras dos dois idiomas; no mercado online, isso vale para os anúncios criados depois que o servidor for atualizado.
 
 ## Arte em alta resolução
 

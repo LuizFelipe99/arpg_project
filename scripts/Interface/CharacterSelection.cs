@@ -1,4 +1,3 @@
-using System.Globalization;
 using ArpgBase.Accounts;
 using ArpgBase.Actions;
 using ArpgBase.Core;
@@ -34,7 +33,6 @@ public partial class CharacterSelection : Control
 
     public override void _Ready()
     {
-        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
         GameSettings.Apply();
         _catalog = new GameCatalog();
         BuildFamilyPicker();
@@ -44,15 +42,16 @@ public partial class CharacterSelection : Control
         ShowCharacters();
         AddChild(CreateVersionLabel());
         AddChild(CreateAccountRow());
+        AddChild(LanguagePicker.CreateForScreen(GetTree(), GameSession.CharacterSelectionScenePath));
     }
 
     private HBoxContainer CreateAccountRow()
     {
         var accountLabel = new Label
         {
-            Text = GameSession.IsOnline ? $"Conta: {GameSession.AccountName}" : "Modo offline"
+            Text = GameSession.IsOnline ? Localize($"Conta: {GameSession.AccountName}") : Localize("Modo offline")
         };
-        var switchButton = new Button { Text = GameSession.IsOnline ? "Trocar de conta" : "Voltar ao login" };
+        var switchButton = new Button { Text = GameSession.IsOnline ? Localize("Trocar de conta") : Localize("Voltar ao login") };
         switchButton.Pressed += () => SwitchAccount(switchButton);
         var accountRow = new HBoxContainer();
         accountRow.AddThemeConstantOverride("separation", 12);
@@ -74,7 +73,7 @@ public partial class CharacterSelection : Control
         switchButton.Disabled = false;
         if (GameSession.IsOnline)
         {
-            _statusLabel.Text = "Espere a conexão voltar para trocar de conta.";
+            _statusLabel.Text = Localize("Espere a conexão voltar para trocar de conta.");
         }
     }
 
@@ -187,7 +186,7 @@ public partial class CharacterSelection : Control
             AddCard(slotName);
         }
 
-        _statusLabel.Text = slotNames.Count == 0 ? "Crie seu primeiro personagem ao lado." : string.Empty;
+        _statusLabel.Text = slotNames.Count == 0 ? Localize("Crie seu primeiro personagem ao lado.") : string.Empty;
         _createButton.Disabled = slotNames.Count >= MaximumCharacterCount;
     }
 
@@ -210,7 +209,7 @@ public partial class CharacterSelection : Control
         var characterName = _nameField.Text.Trim();
         if (characterName.Length == 0)
         {
-            _statusLabel.Text = "Dê um nome ao personagem.";
+            _statusLabel.Text = Localize("Dê um nome ao personagem.");
             _nameField.GrabFocus();
             return;
         }
@@ -259,6 +258,6 @@ public partial class CharacterSelection : Control
     private void Play(string slotName)
     {
         GameSession.SlotName = slotName;
-        GetTree().ChangeSceneToFile(GameSession.GameScenePath);
+        GameSession.OpenScene(GetTree(), GameSession.GameScenePath);
     }
 }

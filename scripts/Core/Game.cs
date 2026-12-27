@@ -60,7 +60,6 @@ public partial class Game : Node2D, ILiveAccount
 
     public override void _Ready()
     {
-        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("pt-BR");
         GameSettings.Apply();
         _catalog = new GameCatalog();
         _riftPlanner = new RiftPlanner(_catalog);
@@ -90,7 +89,7 @@ public partial class Game : Node2D, ILiveAccount
         _hud.ItemForged += CelebrateForge;
         _hud.DestinationSelected += zone => TravelOnOwn(zone, true);
         _hud.CharacterSwitchRequested += () =>
-            GetTree().ChangeSceneToFile(GameSession.CharacterSelectionScenePath);
+            GameSession.OpenScene(GetTree(), GameSession.CharacterSelectionScenePath);
         _hud.QuitRequested += () => GameSession.Quit(GetTree());
         _hud.DifficultySelected += ChangeDifficulty;
         _horde.EnemyDied += HandleEnemyDeath;
@@ -190,13 +189,14 @@ public partial class Game : Node2D, ILiveAccount
 
     private void AnnounceContract(WeeklyContract contract)
     {
-        _hud.Announce($"Contrato cumprido!\n{contract.Description}\n+{contract.Marks} Marcas do Caçador", RewardColor);
+        _hud.Announce(Localize($"Contrato cumprido!\n{contract.Description}\n+{contract.Marks} Marcas do Caçador"), RewardColor);
         _autosave.SavePendingChanges();
     }
 
     private void AnnounceQuest(QuestDefinition quest)
     {
-        _hud.Narrate($"Missão cumprida: {quest.Title}. A recompensa está no Diário [J].", StoryTone.Quest);
+        _hud.Narrate(new StoryLine(
+            StoryTone.Quest, Localize($"{quest.Title}\nA recompensa está no Diário [J]"), Localize("Missão cumprida")));
     }
 
     private void RecordQuestKill(ZoneDefinition zone, bool isElite)
@@ -304,7 +304,7 @@ public partial class Game : Node2D, ILiveAccount
     {
         if (_actions.IsBusy)
         {
-            _player.RaiseMessage("Espere o servidor responder");
+            _player.RaiseMessage(Localize("Espere o servidor responder"));
             return;
         }
 
@@ -425,7 +425,7 @@ public partial class Game : Node2D, ILiveAccount
         }
 
         var placedCount = zone.Mechanics.Count;
-        _hud.Announce($"{zone.Definition.Name}: {placedCount} mecânicas de mapa (Tab mostra onde)", RewardColor);
+        _hud.Announce(Localize($"{zone.Definition.Name}: {placedCount} mecânicas de mapa (Tab mostra onde)"), RewardColor);
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
@@ -443,7 +443,7 @@ public partial class Game : Node2D, ILiveAccount
         GetViewport().SetInputAsHandled();
         if (_room.IsOpen)
         {
-            _hud.Announce("O Campo de Testes só abre fora da sala", DangerColor);
+            _hud.Announce(Localize("O Campo de Testes só abre fora da sala"), DangerColor);
             return;
         }
 
@@ -486,7 +486,7 @@ public partial class Game : Node2D, ILiveAccount
 
         var portalPosition = ZoneLayout.ToPosition(town.Layout.WaypointCell!.Value) + ReturnPortalOffset;
         var returnPortal = town.OpenTownPortal(portalPosition);
-        returnPortal.SetPrompt($"[F] Voltar para {suspendedDefinition.Name}");
+        returnPortal.SetPrompt(Localize($"[F] Voltar para {suspendedDefinition.Name}"));
         returnPortal.Interacted += () => Travel(_navigator.ReturnThroughPortal);
     }
 
@@ -545,7 +545,7 @@ public partial class Game : Node2D, ILiveAccount
     {
         var nextZone = FindNextZone(zone.Definition);
         var exit = zone.OpenExit(nextZone);
-        exit.SetPrompt($"[F] Ir para {nextZone.Name}");
+        exit.SetPrompt(Localize($"[F] Ir para {nextZone.Name}"));
         exit.Interacted += () => TravelOnOwn(nextZone, nextZone.IsTown);
     }
 
@@ -565,7 +565,7 @@ public partial class Game : Node2D, ILiveAccount
 
         if (_horde.Boss is { IsAwake: true })
         {
-            player.RaiseMessage("O portal não abre durante a luta");
+            player.RaiseMessage(Localize("O portal não abre durante a luta"));
             return;
         }
 
@@ -576,14 +576,14 @@ public partial class Game : Node2D, ILiveAccount
     {
         if (_horde.Boss is { IsAwake: true })
         {
-            player.RaiseMessage("O portal não abre durante a luta");
+            player.RaiseMessage(Localize("O portal não abre durante a luta"));
             return;
         }
 
         var zone = _navigator.CurrentZone;
         var town = _catalog.GetTownOfAct(zone.Definition.Act);
         var townPortal = zone.OpenTownPortal(player.GlobalPosition + TownPortalOffset);
-        townPortal.SetPrompt($"[F] Voltar para {town.Name}");
+        townPortal.SetPrompt(Localize($"[F] Voltar para {town.Name}"));
         townPortal.Interacted += () => Travel(() => _navigator.EnterTownThroughPortal(town));
         _effects.EmitBurst(player.GlobalPosition, RewardColor, 30, 300f);
     }
@@ -597,7 +597,7 @@ public partial class Game : Node2D, ILiveAccount
 
         waypoint.SetActive(true);
         _effects.EmitBurst(waypoint.GlobalPosition, RewardColor, 50, 380f);
-        _hud.Announce($"Waypoint ativado: {definition.Name}", RewardColor);
+        _hud.Announce(Localize($"Waypoint ativado: {definition.Name}"), RewardColor);
     }
 
     private void RestAtFountain(Player player)
@@ -610,7 +610,7 @@ public partial class Game : Node2D, ILiveAccount
         }
 
         _effects.ShowText(
-            player.GlobalPosition + Vector2.Up * 70f, "Vida, mana e poções restauradas", RewardColor, 18);
+            player.GlobalPosition + Vector2.Up * 70f, Localize("Vida, mana e poções restauradas"), RewardColor, 18);
     }
 
     private void CelebrateForge(ItemInstance forgedItem)
@@ -622,13 +622,13 @@ public partial class Game : Node2D, ILiveAccount
     private void CelebrateLevel()
     {
         _effects.EmitBurst(_player.GlobalPosition, RewardColor, 40, 380f);
-        _hud.Announce($"Nível {_player.Character.Level}!{DescribeNewSkills()}", RewardColor);
+        _hud.Announce(Localize($"Nível {_player.Character.Level}!{DescribeNewSkills()}"), RewardColor);
     }
 
     private void CelebrateParagonLevel()
     {
         _effects.EmitBurst(_player.GlobalPosition, ParagonColor, 40, 380f);
-        _hud.Announce($"Paragon {_player.Character.Paragon.Level}! +1 ponto na {_catalog.Paragon.TreeName} [C]", ParagonColor);
+        _hud.Announce(Localize($"Paragon {_player.Character.Paragon.Level}! +1 ponto na {_catalog.Paragon.TreeName} [C]"), ParagonColor);
     }
 
     private string DescribeNewSkills()
@@ -639,7 +639,7 @@ public partial class Game : Node2D, ILiveAccount
             .Select(node => _catalog.FindSkill(node.Id)?.Name)
             .OfType<string>()
             .ToList();
-        return newSkillNames.Count == 0 ? string.Empty : $"\nNova magia: {string.Join(" ou ", newSkillNames)}";
+        return newSkillNames.Count == 0 ? string.Empty : Localize($"\nNova magia: {string.Join(Localize(" ou "), newSkillNames)}");
     }
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
@@ -667,7 +667,7 @@ public partial class Game : Node2D, ILiveAccount
         _hazards.Clear();
         _lootSpawner.DropBossReward(boss);
         var progress = _rifts.Complete(boss) ?? _riftBosses.Complete(boss) ?? CompleteLair(zone.Definition);
-        _hud.Announce($"{boss.Definition.Name}: vitória!\n{progress}", BossColor);
+        _hud.Announce(Localize($"{boss.Definition.Name}: vitória!\n{progress}"), BossColor);
         _autosave.SavePendingChanges();
         Callable.From(() =>
         {
@@ -690,7 +690,7 @@ public partial class Game : Node2D, ILiveAccount
     {
         if (!_groupTravel.IsAtOwnDifficulty)
         {
-            return "Vitória em outra dificuldade: seu progresso não muda";
+            return Localize("Vitória em outra dificuldade: seu progresso não muda");
         }
 
         UnlockNextTown(lair);
@@ -701,12 +701,12 @@ public partial class Game : Node2D, ILiveAccount
     {
         if (lair != _catalog.FinalLair)
         {
-            return $"O caminho para o Ato {lair.Act + 1} está aberto";
+            return Localize($"O caminho para o Ato {lair.Act + 1} está aberto");
         }
 
         return _player.Character.World.ClearDifficulty() is { } nextDifficulty
-            ? $"Dificuldade {nextDifficulty.Name} liberada no mapa do mundo"
-            : $"Você venceu a dificuldade {_player.Character.World.Difficulty.Name}";
+            ? Localize($"Dificuldade {nextDifficulty.Name} liberada no mapa do mundo")
+            : Localize($"Você venceu a dificuldade {_player.Character.World.Difficulty.Name}");
     }
 
     private string DescribeMechanicUnlock(int act)
@@ -719,11 +719,11 @@ public partial class Game : Node2D, ILiveAccount
         var place = _catalog.GetZone(mechanic.ZoneId).Name;
         if (mechanic.MinimumDifficultyId is { } difficultyId)
         {
-            place += $", a partir do {_catalog.GetDifficultyOrDefault(difficultyId).Name}";
+            place += Localize($", a partir do {_catalog.GetDifficultyOrDefault(difficultyId).Name}");
         }
 
-        return $"\nNova mecânica: {mechanic.Name}. {mechanic.Description}"
-            + $"\nOnde: {place} (marcado no mapa do mundo)";
+        return Localize($"\nNova mecânica: {mechanic.Name}. {mechanic.Description}"
+            + $"\nOnde: {place} (marcado no mapa do mundo)");
     }
 
     private void UnlockNextTown(ZoneDefinition lair)
@@ -751,7 +751,7 @@ public partial class Game : Node2D, ILiveAccount
             return;
         }
 
-        var message = _groupTravel.IsInGroupMap ? "Você morreu\nVolte ao grupo pelo portal da cidade" : "Você morreu";
+        var message = _groupTravel.IsInGroupMap ? Localize("Você morreu\nVolte ao grupo pelo portal da cidade") : Localize("Você morreu");
         _hud.Announce(message, DangerColor);
         GetTree().CreateTimer(RespawnDelaySeconds).Timeout += ReturnAfterDeath;
     }

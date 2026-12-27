@@ -337,11 +337,19 @@ public sealed class AccountStash(ISaveStore saves, GameCatalog catalog, Action s
         return placedItems;
     }
 
+    public string DescribeTab(int tabIndex)
+    {
+        var tabName = Tabs[tabIndex].Name;
+        return tabName == CreateDefaultTabName(tabIndex) ? Localize($"Aba {tabIndex + 1}") : tabName;
+    }
+
+    private static string CreateDefaultTabName(int tabIndex) => $"Aba {tabIndex + 1}";
+
     private StashTabSave CreateTab(int tabIndex)
     {
         return new StashTabSave
         {
-            Name = $"Aba {tabIndex + 1}",
+            Name = CreateDefaultTabName(tabIndex),
             ColorHex = Rules.PickDefaultColor(tabIndex)
         };
     }

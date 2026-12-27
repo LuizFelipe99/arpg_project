@@ -9,6 +9,6 @@ public static class GameVersion
     public static string Describe()
     {
         var version = ProjectSettings.GetSetting(SettingName, string.Empty).AsString();
-        return string.IsNullOrEmpty(version) ? "Versão de desenvolvimento" : $"Versão {version}";
+        return string.IsNullOrEmpty(version) ? Localize("Versão de desenvolvimento") : Localize($"Versão {version}");
     }
 }

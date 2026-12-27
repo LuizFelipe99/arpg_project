@@ -57,7 +57,7 @@ public partial class MarketRow : HBoxContainer
         _slotButton.Display(item, catalog);
         _nameLabel.Text = catalog.GetItem(item.DefinitionId).Name;
         _nameLabel.Modulate = Color.FromHtml(catalog.GetRarity(item.RarityId).ColorHex);
-        _detailLabel.Text = $"Nível {item.ItemLevel}  •  {detail}";
+        _detailLabel.Text = Localize($"Nível {item.ItemLevel}  •  {detail}");
         _priceLabel.Text = $"{price:N0}";
         Visible = true;
     }

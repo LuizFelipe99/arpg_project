@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Enemies;
+using ArpgBase.Interface.Workbench;
 using ArpgBase.Items;
 using ArpgBase.Online;
 using ArpgBase.Players;
@@ -12,14 +13,15 @@ namespace ArpgBase.Interface;
 
 public partial class Hud : CanvasLayer
 {
-    private const double AnnouncementSeconds = 1.8;
+    private const double AnnouncementSeconds = 3.2;
+    private const double AnnouncementEntranceSeconds = 0.3;
+    private const double AnnouncementExitSeconds = 0.9;
     private const double TransitionSeconds = 0.25;
     private const float DamageFlashOpacity = 0.28f;
     private const int LastLevelWithControls = 10;
     private const float QuestTrackerGap = 10f;
 
     private static readonly Color RoomMessageColor = new(0.6f, 0.85f, 1f);
-    private static readonly string[] WorkbenchTabTitles = ["Forja 3 para 1", "Essências", "Gemas"];
 
     [Export] private PlayerFrame _playerFrame = null!;
     [Export] private Label _zoneLabel = null!;
@@ -28,8 +30,6 @@ public partial class Hud : CanvasLayer
     [Export] private ColorRect _transitionCover = null!;
     [Export] private ActionBar _actionBar = null!;
     [Export] private InventoryPanel _inventoryPanel = null!;
-    [Export] private ForgePanel _forgePanel = null!;
-    [Export] private EssencePanel _essencePanel = null!;
     [Export] private StashPanel _stashPanel = null!;
     [Export] private MerchantPanel _merchantPanel = null!;
     [Export] private RoomPanel _roomPanel = null!;
@@ -49,7 +49,7 @@ public partial class Hud : CanvasLayer
 
     private Dictionary<string, Control> _windowsByAction = [];
     private bool _isInTown = true;
-    private GemPanel _gemPanel = null!;
+    private WorkbenchPanel _workbenchPanel = null!;
     private MarketPanel _marketPanel = null!;
     private HunterPanel _hunterPanel = null!;
     private BestiaryPanel _bestiaryPanel = null!;
@@ -83,7 +83,7 @@ public partial class Hud : CanvasLayer
         _itemTooltip.Initialize(player.Character, catalog);
         _currencyApplier = new CurrencyApplier(
             player.Character, catalog, services.EssenceCrafter, services.Wallet, services.SaveCharacter);
-        InitializeWorkbench(player.Character, catalog, services);
+        CreateWorkbenchWindow(player.Character, catalog, services);
         var searchQuery = new ItemSearchQuery();
         _stashPanel.Initialize(
             new StashServices(
@@ -98,7 +98,7 @@ public partial class Hud : CanvasLayer
             player.Character,
             catalog,
             services.Wallet,
-            [_forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _marketPanel, _roomPanel],
+            [_workbenchPanel, _stashPanel, _merchantPanel, _marketPanel, _roomPanel],
             searchQuery,
             _itemTooltip,
             _currencyApplier,
@@ -188,7 +188,7 @@ public partial class Hud : CanvasLayer
 
     public void OpenForge()
     {
-        OpenCounter(_forgePanel);
+        OpenCounter(_workbenchPanel);
     }
 
     public void OpenMerchant()
@@ -213,9 +213,7 @@ public partial class Hud : CanvasLayer
 
     public void CloseCounters()
     {
-        _forgePanel.Visible = false;
-        _essencePanel.Visible = false;
-        _gemPanel.Visible = false;
+        _workbenchPanel.Visible = false;
         _stashPanel.Visible = false;
         _merchantPanel.Visible = false;
         _marketPanel.Visible = false;
@@ -236,11 +234,12 @@ public partial class Hud : CanvasLayer
     public void Announce(string message, Color color)
     {
         _announcementLabel.Text = message;
-        _announcementLabel.Modulate = color;
+        _announcementLabel.Modulate = new Color(color, 0f);
         _announcementTween?.Kill();
         _announcementTween = CreateTween();
+        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", color.A, AnnouncementEntranceSeconds);
         _announcementTween.TweenInterval(AnnouncementSeconds);
-        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, 0.5);
+        _announcementTween.TweenProperty(_announcementLabel, "modulate:a", 0f, AnnouncementExitSeconds);
     }
 
     public void OpenJournal(QuestChapter chapter)
@@ -248,9 +247,9 @@ public partial class Hud : CanvasLayer
         _journalPanel.Open(chapter);
     }
 
-    public void Narrate(string text, StoryTone tone)
+    public void Narrate(StoryLine line)
     {
-        _storyCaption.Narrate(text, tone);
+        _storyCaption.Narrate(line);
     }
 
     public override void _UnhandledInput(InputEvent inputEvent)
@@ -301,39 +300,28 @@ public partial class Hud : CanvasLayer
     {
         return _windowsByAction.Values
             .Concat([
-                _forgePanel, _essencePanel, _gemPanel, _stashPanel, _merchantPanel, _marketPanel, _augmentPanel,
+                _workbenchPanel, _stashPanel, _merchantPanel, _marketPanel, _augmentPanel,
                 _riftPanel, _riftLeavePrompt, _hunterPanel, _cosmeticPanel
             ])
             .Where(window => window.Visible)
             .ToList();
     }
 
-    private void InitializeWorkbench(Character character, GameCatalog catalog, HudServices services)
+    private void CreateWorkbenchWindow(Character character, GameCatalog catalog, HudServices services)
     {
-        _forgePanel.Initialize(character, catalog, services.ItemForge, services.Actions, _itemTooltip);
-        _forgePanel.AttachTabs(CreateWorkbenchTabs(0));
-        _forgePanel.ItemForged += forgedItem => ItemForged?.Invoke(forgedItem);
-        _essencePanel.Initialize(
+        _workbenchPanel = CreateStyledPanel<WorkbenchPanel>();
+        _workbenchPanel.Initialize(new WorkbenchServices(
             character,
             catalog,
+            services.Wallet,
+            services.Actions,
+            services.ItemForge,
             services.EssenceCrafter,
-            services.Wallet,
-            services.Actions,
-            _itemTooltip,
-            CreateWorkbenchTabs(1));
-        _essencePanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
-        _gemPanel = CreateGemPanel();
-        _gemPanel.Initialize(
-            character,
-            catalog,
-            services.Wallet,
-            services.Actions,
-            _itemTooltip,
-            CreateWorkbenchTabs(2));
-        _gemPanel.ItemModified += modifiedItem => ItemForged?.Invoke(modifiedItem);
-        _forgePanel.VisibilityChanged += UpdateItemComparison;
-        _essencePanel.VisibilityChanged += UpdateItemComparison;
-        _gemPanel.VisibilityChanged += UpdateItemComparison;
+            _currencyApplier,
+            _itemTooltip));
+        _workbenchPanel.ItemCrafted += craftedItem => ItemForged?.Invoke(craftedItem);
+        _workbenchPanel.VisibilityChanged += () => _itemTooltip.IsComparisonEnabled = !_workbenchPanel.Visible;
+        MoveChild(_workbenchPanel, _merchantPanel.GetIndex());
     }
 
     public void InitializeRiftBossRules(Func<RiftBossDefinition, RiftFightMode, string?> findBossBlockReason)
@@ -440,7 +428,7 @@ public partial class Hud : CanvasLayer
     private static string? FindRiftBlockReason(GameRoom room)
     {
         return room.IsGuest
-            ? $"Na sala, {room.Expedition.LeaderName} abre a Fenda. Aperte P e use Ir até o grupo."
+            ? Localize($"Na sala, {room.Expedition.LeaderName} abre a Fenda. Aperte P e use Ir até o grupo.")
             : null;
     }
 
@@ -450,40 +438,6 @@ public partial class Hud : CanvasLayer
         panel.AddThemeStyleboxOverride("panel", _roomPanel.GetThemeStylebox("panel"));
         AddChild(panel);
         return panel;
-    }
-
-    private GemPanel CreateGemPanel()
-    {
-        var gemPanel = new GemPanel
-        {
-            Visible = false,
-            Theme = _essencePanel.Theme,
-            OffsetLeft = _essencePanel.OffsetLeft,
-            OffsetTop = _essencePanel.OffsetTop,
-            CustomMinimumSize = _essencePanel.CustomMinimumSize
-        };
-        gemPanel.AddThemeStyleboxOverride("panel", _essencePanel.GetThemeStylebox("panel"));
-        AddChild(gemPanel);
-        MoveChild(gemPanel, _essencePanel.GetIndex() + 1);
-        return gemPanel;
-    }
-
-    private PanelTabs CreateWorkbenchTabs(int activeIndex)
-    {
-        var tabs = new PanelTabs();
-        tabs.Initialize(WorkbenchTabTitles, activeIndex);
-        tabs.TabSelected += tabIndex => OpenCounter(tabIndex switch
-        {
-            0 => _forgePanel,
-            1 => _essencePanel,
-            _ => _gemPanel
-        });
-        return tabs;
-    }
-
-    private void UpdateItemComparison()
-    {
-        _itemTooltip.IsComparisonEnabled = !_forgePanel.Visible && !_essencePanel.Visible && !_gemPanel.Visible;
     }
 
     private void InitializeCharacterWindows(Character character, GameCatalog catalog)
@@ -541,7 +495,7 @@ public partial class Hud : CanvasLayer
         Control[] leftWindows =
         [
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
-            _merchantPanel, _marketPanel, _forgePanel, _essencePanel, _gemPanel, _roomPanel, _riftPanel, _hunterPanel, _journalPanel
+            _merchantPanel, _marketPanel, _workbenchPanel, _roomPanel, _riftPanel, _hunterPanel, _journalPanel
         ];
         var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
         foreach (var window in leftWindows.Append(_cosmeticPanel))
@@ -607,46 +561,46 @@ public partial class Hud : CanvasLayer
         var hints = new List<string>();
         if (character.AvailableAttributePoints > 0)
         {
-            hints.Add($"{character.AvailableAttributePoints} atributo [C]");
+            hints.Add(Localize($"{character.AvailableAttributePoints} atributo [C]"));
         }
 
         if (character.Skills.CanInvestSkillPoint())
         {
-            hints.Add($"{character.Skills.AvailableSkillPoints} magia [K]");
+            hints.Add(Localize($"{character.Skills.AvailableSkillPoints} magia [K]"));
         }
 
         if (character.Skills.CanInvestAugmentPoint())
         {
-            hints.Add($"{character.Skills.AvailableAugmentPoints} aprimoramento [K]");
+            hints.Add(Localize($"{character.Skills.AvailableAugmentPoints} aprimoramento [K]"));
         }
 
         if (character.IsAtMaximumLevel && character.Paragon.HasInvestableNode())
         {
-            hints.Add($"{character.Paragon.AvailablePoints} paragon [C]");
+            hints.Add(Localize($"{character.Paragon.AvailablePoints} paragon [C]"));
         }
 
-        return hints.Count == 0 ? string.Empty : $"Pontos livres:  {string.Join("  •  ", hints)}";
+        return hints.Count == 0 ? string.Empty : Localize($"Pontos livres:  {string.Join("  •  ", hints)}");
     }
 
     private static string DescribeZone(ZoneDefinition zone, DifficultyDefinition difficulty)
     {
         if (RiftZones.IsBossArena(zone))
         {
-            return $"{zone.Name}\n{difficulty.Name}  •  Chefe da Fenda nível {difficulty.GetLevel(zone)}";
+            return Localize($"{zone.Name}\n{difficulty.Name}  •  Chefe da Fenda nível {difficulty.GetLevel(zone)}");
         }
 
         if (RiftZones.IsRift(zone))
         {
             return RiftZones.IsArena(zone)
-                ? $"{zone.Name}\n{difficulty.Name}  •  Guardião nível {difficulty.GetLevel(zone)}"
-                : $"{zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}";
+                ? Localize($"{zone.Name}\n{difficulty.Name}  •  Guardião nível {difficulty.GetLevel(zone)}")
+                : Localize($"{zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}");
         }
 
         return zone.Kind switch
         {
-            ZoneKind.Town => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Área segura",
-            ZoneKind.Boss => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Chefe nível {difficulty.GetLevel(zone)}",
-            _ => $"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}"
+            ZoneKind.Town => Localize($"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Área segura"),
+            ZoneKind.Boss => Localize($"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Chefe nível {difficulty.GetLevel(zone)}"),
+            _ => Localize($"Ato {zone.Act}  •  {zone.Name}\n{difficulty.Name}  •  Inimigos nível {difficulty.GetLevel(zone)}")
         };
     }
 

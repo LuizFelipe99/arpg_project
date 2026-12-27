@@ -13,7 +13,7 @@ public sealed class GlacialGazeAction : IBossAction
     {
         if (_elapsedSeconds == 0f)
         {
-            boss.Announce("Olhar Glacial! Esconda-se atrás de um pilar!");
+            boss.Announce(Localize("Olhar Glacial! Esconda-se atrás de um pilar!"));
             boss.Hazards.Add(new GlacialGazeHazard(
                 boss.Layout, boss.GlobalPosition, WarningSeconds, boss.Traits.SweepDamage));
         }

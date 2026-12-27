@@ -33,12 +33,12 @@ public partial class CosmeticPanel : PanelContainer
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 10);
         var header = new PanelHeader();
-        header.Initialize("Cosméticos", Hide);
+        header.Initialize(Localize("Cosméticos"), Hide);
         content.AddChild(header);
-        _tabs.Initialize(["Aparências", "Auras", catalog.Companion.Name, "Títulos"], 0);
+        _tabs.Initialize([Localize("Aparências"), Localize("Auras"), catalog.Companion.Name, Localize("Títulos")], 0);
         _tabs.TabSelected += ShowPage;
         content.AddChild(_tabs);
-        content.AddChild(CreateText("Só enfeite: nada aqui muda dano, defesa ou drop.", HintColor));
+        content.AddChild(CreateText(Localize("Só enfeite: nada aqui muda dano, defesa ou drop."), HintColor));
         content.AddChild(CreatePage(character.Skins, AddSkinModel));
         content.AddChild(CreatePage(character.Auras, AddHeroModel));
         _companionPage = CreatePage(character.CompanionOutfits, AddCompanionModel);
@@ -107,7 +107,7 @@ public partial class CosmeticPanel : PanelContainer
             button.Disabled = !isUnlocked;
             stage.Modulate = new Color(Colors.White, isUnlocked ? 1f : LockedOpacity);
             nameLabel.Modulate = isWorn ? WornColor : Colors.White;
-            stateLabel.Text = isWorn ? "Em uso" : isUnlocked ? "Clique para usar" : wardrobe.DescribeUnlock(cosmetic);
+            stateLabel.Text = isWorn ? Localize("Em uso") : isUnlocked ? Localize("Clique para usar") : wardrobe.DescribeUnlock(cosmetic);
         });
         return button;
     }

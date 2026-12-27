@@ -15,8 +15,8 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
         return offer.Kind switch
         {
             HunterOfferKind.Essence => $"{catalog.GetEssence(offer.EssenceId!).Name} ×{offer.Amount}",
-            HunterOfferKind.Crate => "Baú do Caçador: um item de chefe do tipo escolhido",
-            HunterOfferKind.TormentKey => "Chave do Tormento do chefe escolhido",
+            HunterOfferKind.Crate => Localize("Baú do Caçador: um item de chefe do tipo escolhido"),
+            HunterOfferKind.TormentKey => Localize("Chave do Tormento do chefe escolhido"),
             _ => offer.Id
         };
     }
@@ -25,16 +25,16 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
     {
         if (wallet.HunterMarks < offer.Price)
         {
-            return $"Faltam {offer.Price - wallet.HunterMarks} Marcas do Caçador.";
+            return Localize($"Faltam {offer.Price - wallet.HunterMarks} Marcas do Caçador.");
         }
 
         return offer.Kind switch
         {
             HunterOfferKind.Essence when character.CountCurrencyRoom(offer.EssenceId!) < offer.Amount =>
-                "Você já carrega o máximo desta essência.",
-            HunterOfferKind.Crate when character.IsInventoryFull => "Libere um espaço na mochila.",
+                Localize("Você já carrega o máximo desta essência."),
+            HunterOfferKind.Crate when character.IsInventoryFull => Localize("Libere um espaço na mochila."),
             HunterOfferKind.TormentKey when !character.World.HasReachedTorment =>
-                $"As chaves só servem a partir da Fenda nível {catalog.Torment.MinimumRiftLevel}.",
+                Localize($"As chaves só servem a partir da Fenda nível {catalog.Torment.MinimumRiftLevel}."),
             _ => null
         };
     }

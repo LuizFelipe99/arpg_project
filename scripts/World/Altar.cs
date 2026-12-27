@@ -38,8 +38,8 @@ public partial class Altar : MapMechanicSite
 
     private static string DescribeOffer(AltarOffer offer, AltarRules rules)
     {
-        return $"[F] {offer.Name}: {DescribeEffect(offer.Boon)} por {rules.DurationSeconds:0} s"
-            + $"\nRisco: {DescribeEffect(offer.Bane)}";
+        return Localize($"[F] {offer.Name}: {DescribeEffect(offer.Boon)} por {rules.DurationSeconds:0} s"
+            + $"\nRisco: {DescribeEffect(offer.Bane)}");
     }
 
     private static string DescribeEffect(AltarEffect effect)
@@ -63,7 +63,7 @@ public partial class Altar : MapMechanicSite
             CreateEffect("altar_boon", _offer.Boon, _rules.BoonColorHex),
             CreateEffect("altar_bane", _offer.Bane, _rules.BaneColorHex)
         ]);
-        SetPrompt($"{_offer.Name}: usado");
+        SetPrompt(Localize($"{_offer.Name}: usado"));
     }
 
     private EffectPotionDefinition CreateEffect(string id, AltarEffect effect, string colorHex)

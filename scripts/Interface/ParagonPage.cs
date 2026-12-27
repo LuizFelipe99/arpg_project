@@ -11,10 +11,10 @@ public partial class ParagonPage : HBoxContainer
     private const float ButtonHeight = 32f;
     private const int PageSpacing = 18;
 
-    private const string UsageText = "Clique investe 1, Shift + clique investe 5. Todo ramo começa no Despertar, no centro.";
-    private const string LockedText = "Chegue ao nível {0} para liberar o Paragon. A partir dele, cada nível de Paragon dá 1 ponto.";
-    private const string DescriptionText =
-        "Monte a sua Constelação para fortalecer as mecânicas de mapa: chance de aparecer a mais, raridade, intensidade e tesouro.";
+    private static string UsageText => Localize("Clique investe 1, Shift + clique investe 5. Todo ramo começa no Despertar, no centro.");
+    private static string LockedText => Localize("Chegue ao nível {0} para liberar o Paragon. A partir dele, cada nível de Paragon dá 1 ponto.");
+    private static string DescriptionText =>
+        Localize("Monte a sua Constelação para fortalecer as mecânicas de mapa: chance de aparecer a mais, raridade, intensidade e tesouro.");
     private const string MutedColor = "a8a3b8";
 
     private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
@@ -33,7 +33,7 @@ public partial class ParagonPage : HBoxContainer
         SizeFlagsVertical = SizeFlags.ExpandFill
     };
     private readonly ParagonTreeView _treeView = new();
-    private readonly Button _resetButton = new() { Text = "Redistribuir paragon", FocusMode = FocusModeEnum.None };
+    private readonly Button _resetButton = new() { Text = Localize("Redistribuir paragon"), FocusMode = FocusModeEnum.None };
 
     private Character _character = null!;
     private IReadOnlyList<MapMechanicDefinition> _mechanics = [];
@@ -54,8 +54,8 @@ public partial class ParagonPage : HBoxContainer
     public void Refresh()
     {
         var paragon = _character.Paragon;
-        _pointsLabel.Text = $"Paragon {paragon.Level}/{paragon.Rules.MaximumLevel}\n"
-            + $"Pontos: {paragon.AvailablePoints}   •   Investidos: {paragon.SpentPoints}";
+        _pointsLabel.Text = Localize($"Paragon {paragon.Level}/{paragon.Rules.MaximumLevel}\n"
+            + $"Pontos: {paragon.AvailablePoints}   •   Investidos: {paragon.SpentPoints}");
         _lockLabel.Visible = !_character.IsAtMaximumLevel;
         _resetButton.Disabled = paragon.SpentPoints == 0;
         _bonusLabel.Text = string.Join("\n", _mechanics.Select(mechanic => DescribeBonus(mechanic, paragon)));
@@ -65,9 +65,9 @@ public partial class ParagonPage : HBoxContainer
     private static string DescribeBonus(MapMechanicDefinition mechanic, ParagonProgress paragon)
     {
         var boost = paragon.FindBoost(mechanic.Id);
-        return $"[color=#{mechanic.ColorHex}]{mechanic.Name}[/color]\n"
+        return Localize($"[color=#{mechanic.ColorHex}]{mechanic.Name}[/color]\n"
             + $"[color=#{MutedColor}]Aparecer a mais {boost.SpawnChance:P0}  •  Raridade +{boost.Rarity:P0}\n"
-            + $"Intensidade +{boost.Intensity:P0}  •  Tesouro +{boost.Reward:P0}[/color]";
+            + $"Intensidade +{boost.Intensity:P0}  •  Tesouro +{boost.Reward:P0}[/color]");
     }
 
     private VBoxContainer CreateInfoColumn(string treeName)
@@ -87,7 +87,7 @@ public partial class ParagonPage : HBoxContainer
         column.AddChild(CreateLabel(DescriptionText, 12, DescriptionColor));
         column.AddChild(_pointsLabel);
         column.AddChild(_lockLabel);
-        column.AddChild(CreateLabel("Bônus ativos", 16, SectionTitleColor));
+        column.AddChild(CreateLabel(Localize("Bônus ativos"), 16, SectionTitleColor));
         column.AddChild(_bonusLabel);
         column.AddChild(CreateLabel(UsageText, 11, DescriptionColor));
         column.AddChild(_resetButton);

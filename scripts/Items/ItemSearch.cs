@@ -18,11 +18,11 @@ public sealed class ItemSearch(GameCatalog catalog)
             {
                 definition.Name,
                 ItemTypeNames.Describe(definition),
-                definition.Slot == EquipmentSlot.Weapon ? "arma" : string.Empty,
+                definition.Slot == EquipmentSlot.Weapon ? Localize("arma") : string.Empty,
                 catalog.GetRarity(item.RarityId).Name,
                 className ?? string.Empty
             }
             .Concat(statLabels);
-        return string.Join(' ', searchableParts);
+        return string.Join(' ', searchableParts.SelectMany(part => new[] { part, ToEnglish(part) }).Distinct());
     }
 }

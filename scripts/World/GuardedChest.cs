@@ -124,8 +124,8 @@ public partial class GuardedChest : MapMechanicSite
         _rules = rules;
         _tier = tier;
         _rarityColor = Color.FromHtml(rarity.ColorHex);
-        var title = $"Strongbox {rarity.Name}";
-        BuildSite(markerColor, $"[F] Abrir ({tier.WaveCount} ondas)");
+        var title = Localize($"Strongbox {rarity.Name}");
+        BuildSite(markerColor, Localize($"[F] Abrir ({tier.WaveCount} ondas)"));
         PaintPrompt(_rarityColor);
         _body = CreateBody(tier.TexturePath);
         _bodyRestX = _body.Position.X;
@@ -242,13 +242,13 @@ public partial class GuardedChest : MapMechanicSite
         Interacted -= RequestOpening;
         if (State == GuardedChestState.Fighting)
         {
-            SetPrompt($"Onda {Math.Max(1, _calledWaves)} de {_tier.WaveCount}");
+            SetPrompt(Localize($"Onda {Math.Max(1, _calledWaves)} de {_tier.WaveCount}"));
             return;
         }
 
         IsMarked = false;
         _body.Texture = GD.Load<Texture2D>(_rules.BrokenTexturePath);
-        SetPrompt("Strongbox destruído");
+        SetPrompt(Localize("Strongbox destruído"));
     }
 
     private void Finish()

@@ -9,7 +9,7 @@ public sealed class TestGrounds(GameCatalog catalog)
     public const int CopiesPerMechanic = 3;
 
     private const string ZoneId = "test_grounds";
-    private const string ZoneName = "Campo de Testes";
+    private static string ZoneName => Localize("Campo de Testes");
     private const int Width = 72;
     private const int Height = 52;
     private const int RoomCount = 12;

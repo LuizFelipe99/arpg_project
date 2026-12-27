@@ -78,7 +78,7 @@ public sealed class ChargeAction : IBossAction
         var hasHitPillar = boss.Layout.PillarCells.Contains(struckCell);
         if (hasHitPillar)
         {
-            boss.Announce("Atordoado! Ataque agora!");
+            boss.Announce(Localize("Atordoado! Ataque agora!"));
         }
 
         boss.PlanAction(new StunnedAction(hasHitPillar ? PillarStunSeconds : WallStunSeconds, hasHitPillar));

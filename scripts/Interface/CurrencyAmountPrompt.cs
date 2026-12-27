@@ -16,8 +16,8 @@ public partial class CurrencyAmountPrompt : HBoxContainer
     {
         AddThemeConstantOverride("separation", 6);
         _nameLabel.AddThemeFontSizeOverride("font_size", 13);
-        var confirmButton = new Button { Text = "Tirar", FocusMode = FocusModeEnum.None };
-        var cancelButton = new Button { Text = "Cancelar", FocusMode = FocusModeEnum.None };
+        var confirmButton = new Button { Text = Localize("Tirar"), FocusMode = FocusModeEnum.None };
+        var cancelButton = new Button { Text = Localize("Cancelar"), FocusMode = FocusModeEnum.None };
         confirmButton.Pressed += Confirm;
         cancelButton.Pressed += Close;
         _amountBox.GetLineEdit().TextSubmitted += _ => Confirm();
@@ -37,7 +37,7 @@ public partial class CurrencyAmountPrompt : HBoxContainer
         }
 
         _currency = currency;
-        _nameLabel.Text = $"Tirar {currency.Name}";
+        _nameLabel.Text = Localize($"Tirar {currency.Name}");
         _amountBox.MaxValue = storedCount;
         _amountBox.Value = Math.Min(10, storedCount);
         Visible = true;

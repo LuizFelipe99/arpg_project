@@ -5,8 +5,8 @@ namespace ArpgBase.Interface;
 
 public partial class GameMenu : Control
 {
-    private const string ShortcutHelp =
-        "I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala";
+    private static string ShortcutHelp =>
+        Localize("I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala");
 
     private static readonly Color ShortcutColor = new(1f, 1f, 1f, 0.65f);
     private static readonly Vector2 ButtonSize = new(320f, 40f);
@@ -23,16 +23,17 @@ public partial class GameMenu : Control
     public void Initialize(GameCatalog catalog)
     {
         var header = new PanelHeader();
-        header.Initialize("Menu", Hide);
+        header.Initialize(Localize("Menu"), Hide);
         _mainPage.AddThemeConstantOverride("separation", 12);
         _mainPage.AddChild(header);
-        _mainPage.AddChild(CreateButton("Continuar", Hide));
-        _mainPage.AddChild(CreateButton("Configurações", () => ShowPage(_settingsPage)));
-        _mainPage.AddChild(CreateButton("Filtro de loot", () => ShowPage(_lootFilterPage)));
-        _mainPage.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
-        _mainPage.AddChild(CreateButton("Salvar e sair do jogo", () => QuitRequested?.Invoke()));
+        _mainPage.AddChild(CreateButton(Localize("Continuar"), Hide));
+        _mainPage.AddChild(CreateButton(Localize("Configurações"), () => ShowPage(_settingsPage)));
+        _mainPage.AddChild(CreateButton(Localize("Filtro de loot"), () => ShowPage(_lootFilterPage)));
+        _mainPage.AddChild(CreateButton(Localize("Trocar personagem"), () => CharacterSwitchRequested?.Invoke()));
+        _mainPage.AddChild(CreateButton(Localize("Salvar e sair do jogo"), () => QuitRequested?.Invoke()));
         _mainPage.AddChild(CreateShortcutHelp());
         _settingsPage.Initialize(ShowMainPage);
+        _settingsPage.LanguageApplicationRequested += () => CharacterSwitchRequested?.Invoke();
         _lootFilterPage.Initialize(catalog, ShowMainPage);
         _panel.AddChild(_mainPage);
         _panel.AddChild(_settingsPage);

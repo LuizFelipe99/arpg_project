@@ -4,19 +4,19 @@ public static class ItemTypeNames
 {
     private static readonly Dictionary<EquipmentSlot, string> NamesBySlot = new()
     {
-        [EquipmentSlot.Weapon] = "Varinha",
-        [EquipmentSlot.Shield] = "Escudo",
-        [EquipmentSlot.Helmet] = "Capacete",
-        [EquipmentSlot.Armor] = "Armadura",
-        [EquipmentSlot.Pants] = "Calça",
-        [EquipmentSlot.Boots] = "Botas",
-        [EquipmentSlot.Amulet] = "Amuleto",
-        [EquipmentSlot.Ring] = "Anel",
-        [EquipmentSlot.Belt] = "Cinto"
+        [EquipmentSlot.Weapon] = Localizable("Varinha"),
+        [EquipmentSlot.Shield] = Localizable("Escudo"),
+        [EquipmentSlot.Helmet] = Localizable("Capacete"),
+        [EquipmentSlot.Armor] = Localizable("Armadura"),
+        [EquipmentSlot.Pants] = Localizable("Calça"),
+        [EquipmentSlot.Boots] = Localizable("Botas"),
+        [EquipmentSlot.Amulet] = Localizable("Amuleto"),
+        [EquipmentSlot.Ring] = Localizable("Anel"),
+        [EquipmentSlot.Belt] = Localizable("Cinto")
     };
 
     public static string Describe(ItemDefinition definition)
     {
-        return definition.IsTwoHanded ? "Cajado" : NamesBySlot[definition.Slot];
+        return definition.IsTwoHanded ? Localize("Cajado") : Localize(NamesBySlot[definition.Slot]);
     }
 }

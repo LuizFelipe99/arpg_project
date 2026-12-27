@@ -134,7 +134,7 @@ public partial class ParagonTreeView : Control
         };
         if (rank > 0 && rank < node.MaximumRank)
         {
-            lines.Add($"[color=#{NextRankColor}]Próximo ponto: {node.DescribeValue(rank + 1)}[/color]");
+            lines.Add(Localize($"[color=#{NextRankColor}]Próximo ponto: {node.DescribeValue(rank + 1)}[/color]"));
         }
 
         if (DescribeLock(node) is { } lockText)
@@ -149,14 +149,14 @@ public partial class ParagonTreeView : Control
     {
         return node.MechanicId is { } mechanicId && _mechanicsById.TryGetValue(mechanicId, out var mechanic)
             ? mechanic.Name
-            : "Todas as mecânicas";
+            : Localize("Todas as mecânicas");
     }
 
     private string? DescribeLock(ParagonNode node)
     {
         if (!_character.IsAtMaximumLevel)
         {
-            return $"Libera no nível {Character.MaximumLevel}";
+            return Localize($"Libera no nível {Character.MaximumLevel}");
         }
 
         if (Progress.IsReachable(node))
@@ -168,6 +168,6 @@ public partial class ParagonTreeView : Control
             .Select(Progress.Rules.FindNode)
             .OfType<ParagonNode>()
             .Select(requiredNode => requiredNode.Name);
-        return $"Exige 1 ponto em {string.Join(" ou ", requiredNames)}";
+        return Localize($"Exige 1 ponto em {string.Join(Localize(" ou "), requiredNames)}");
     }
 }

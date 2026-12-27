@@ -8,7 +8,7 @@ namespace ArpgBase.Interface;
 public partial class CharacterAttributeList : VBoxContainer
 {
     private const float UsageWidth = 280f;
-    private const string UsageText = "Passe o mouse para ver o efeito. Shift + clique investe 5.";
+    private static string UsageText => Localize("Passe o mouse para ver o efeito. Shift + clique investe 5.");
 
     private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
 
@@ -43,7 +43,7 @@ public partial class CharacterAttributeList : VBoxContainer
     public void Refresh()
     {
         var availablePoints = _character.AvailableAttributePoints;
-        _pointsLabel.Text = $"Pontos de atributo: {availablePoints} de {_character.EarnedAttributePoints}";
+        _pointsLabel.Text = Localize($"Pontos de atributo: {availablePoints} de {_character.EarnedAttributePoints}");
         foreach (var attributeRow in _attributeRows)
         {
             attributeRow.Refresh(_character, availablePoints > 0);
@@ -65,10 +65,10 @@ public partial class CharacterAttributeList : VBoxContainer
         var effectLines = attribute.Effects
             .Select(effect => StatFormatter.Describe(
                 new StatRoll(_character.Class.ResolveStat(effect.Stat), effect.ValuePerPoint)));
-        var description = $"{attribute.Name}: {attribute.Description}\nPor ponto:\n{string.Join("\n", effectLines)}";
+        var description = Localize($"{attribute.Name}: {attribute.Description}\nPor ponto:\n{string.Join("\n", effectLines)}");
         var characterClass = _character.Class;
         return attribute.Attribute == characterClass.PrimaryAttribute
-            ? $"{description}\n+{characterClass.DamagePerPrimaryPoint * 100f:0.##}% de dano total ({characterClass.Name})"
+            ? Localize($"{description}\n+{characterClass.DamagePerPrimaryPoint * 100f:0.##}% de dano total ({characterClass.Name})")
             : description;
     }
 }

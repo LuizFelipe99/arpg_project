@@ -86,7 +86,7 @@ public partial class ItemTooltip : HBoxContainer
             ? _describer.DescribeDifference(item, replacedItems, _character.Class)
             : string.Empty;
         _cards[^1].Display(
-            isEquipped ? "EQUIPADO" : string.Empty,
+            isEquipped ? Localize("EQUIPADO") : string.Empty,
             _describer.Describe(item, showsRanges) + difference + DescribeMarkedPrice(item),
             GetRarityColor(item));
         for (var cardIndex = 0; cardIndex < MaximumCardCount - 1; cardIndex++)
@@ -109,7 +109,7 @@ public partial class ItemTooltip : HBoxContainer
             return;
         }
 
-        card.Display("EQUIPADO AGORA", _describer.Describe(replacedItem, showsRanges), GetRarityColor(replacedItem));
+        card.Display(Localize("EQUIPADO AGORA"), _describer.Describe(replacedItem, showsRanges), GetRarityColor(replacedItem));
     }
 
     private Color GetRarityColor(ItemInstance item)

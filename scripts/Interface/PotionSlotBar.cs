@@ -7,9 +7,9 @@ namespace ArpgBase.Interface;
 
 public partial class PotionSlotBar : HBoxContainer
 {
-    private const string EmptyChoiceText = "Vazio";
-    private const string ChangeHint = "Clique: trocar a poção desta tecla.";
-    private const string EmptySlotText = "Espaço vazio.";
+    private static string EmptyChoiceText => Localize("Vazio");
+    private static string ChangeHint => Localize("Clique: trocar a poção desta tecla.");
+    private static string EmptySlotText => Localize("Espaço vazio.");
 
     private static readonly Vector2 SlotSize = new(52f, 52f);
 
@@ -68,7 +68,7 @@ public partial class PotionSlotBar : HBoxContainer
         {
             var count = _character.CountPotions(basicPotion.Type);
             var capacity = _character.GetPotionCapacity(basicPotion);
-            var basicTooltip = $"{basicPotion.Name}: {count} de {capacity}\n{ChangeHint}";
+            var basicTooltip = Localize($"{basicPotion.Name}: {count} de {capacity}\n{ChangeHint}");
             slotButton.Display(LoadIcon(potionId), $"{count}/{capacity}", count == 0, basicTooltip);
             return;
         }
@@ -81,10 +81,10 @@ public partial class PotionSlotBar : HBoxContainer
     private string DescribeEffectPotion(EffectPotionDefinition potion)
     {
         var remainingSeconds = Belt.GetRemainingSeconds(potion);
-        var activeLine = remainingSeconds > 0f ? $"\nAtiva: mais {remainingSeconds:0} s" : string.Empty;
-        return $"{potion.Name}: {EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s{activeLine}\n"
+        var activeLine = remainingSeconds > 0f ? Localize($"\nAtiva: mais {remainingSeconds:0} s") : string.Empty;
+        return Localize($"{potion.Name}: {EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s{activeLine}\n"
             + $"{Belt.CountUses(potion)} usos ({Belt.CountCharges(potion)}/{Belt.Rules.MaximumCharges} cargas)\n"
-            + "Só faz efeito quando usada pela tecla, não por estar aqui.\n"
+            + $"Só faz efeito quando usada pela tecla, não por estar aqui.\n")
             + ChangeHint;
     }
 

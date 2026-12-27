@@ -58,7 +58,7 @@ public sealed class RiftDirector(
         }
 
         var entrance = town.OpenRiftPortal(ZoneLayout.ToPosition(riftCell), RiftColor);
-        entrance.SetPrompt("[F] Fendas");
+        entrance.SetPrompt(Localize("[F] Fendas"));
         entrance.Interacted += hud.OpenRiftPanel;
         entrance.PlayerLeft += hud.CloseRiftPanel;
     }
@@ -122,7 +122,7 @@ public sealed class RiftDirector(
 
         if (_run!.IsCompleted)
         {
-            hud.Announce("Você morreu", DangerColor);
+            hud.Announce(Localize("Você morreu"), DangerColor);
             return true;
         }
 
@@ -132,7 +132,7 @@ public sealed class RiftDirector(
         }
 
         _run.ApplyDeathPenalty();
-        hud.Announce($"Você morreu\n+{Rules.DeathPenaltySeconds:0} s no tempo da Fenda", DangerColor);
+        hud.Announce(Localize($"Você morreu\n+{Rules.DeathPenaltySeconds:0} s no tempo da Fenda"), DangerColor);
         return true;
     }
 
@@ -226,7 +226,7 @@ public sealed class RiftDirector(
         _run = new RiftRun(plan);
         _run.GuardianAwakened += HandleGuardianAwakened;
         _run.TimeRanOut += () => hud.Announce(
-            "Tempo esgotado\nVencer o guardião ainda dá recompensa, mas não libera o próximo nível", DangerColor);
+            Localize("Tempo esgotado\nVencer o guardião ainda dá recompensa, mas não libera o próximo nível"), DangerColor);
         _snapshotCountdown = 0f;
         if (!IsAuthority || !RiftZones.IsMap(zone.Definition))
         {
@@ -263,7 +263,7 @@ public sealed class RiftDirector(
 
     private void HandleGuardianAwakened()
     {
-        hud.Announce("O guardião da Fenda despertou!\nEntre no portal para enfrentá-lo", RiftColor);
+        hud.Announce(Localize("O guardião da Fenda despertou!\nEntre no portal para enfrentá-lo"), RiftColor);
         if (RiftZones.IsMap(CurrentZone))
         {
             OpenGuardianPortal();
@@ -281,7 +281,7 @@ public sealed class RiftDirector(
 
         var zone = navigator.CurrentZone;
         _guardianPortal = zone.OpenRiftPortal(FindGuardianPortalPosition(zone.Layout), RiftColor);
-        _guardianPortal.SetPrompt(room.IsGuest ? "Portal do guardião: o líder do grupo entra" : "[F] Enfrentar o guardião");
+        _guardianPortal.SetPrompt(room.IsGuest ? Localize("Portal do guardião: o líder do grupo entra") : Localize("[F] Enfrentar o guardião"));
         _guardianPortal.Interacted += EnterArena;
     }
 
@@ -349,24 +349,24 @@ public sealed class RiftDirector(
         var time = RiftTexts.FormatTime(run.ElapsedSeconds);
         if (!run.WasCompletedInTime)
         {
-            return $"Fenda nível {level} vencida fora do tempo ({time})\nO próximo nível continua fechado";
+            return Localize($"Fenda nível {level} vencida fora do tempo ({time})\nO próximo nível continua fechado");
         }
 
         return player.Character.World.RecordRiftVictory(level)
-            ? $"Fenda nível {level} vencida em {time}!\nNível {level + 1} liberado"
-            : $"Fenda nível {level} vencida em {time}";
+            ? Localize($"Fenda nível {level} vencida em {time}!\nNível {level + 1} liberado")
+            : Localize($"Fenda nível {level} vencida em {time}");
     }
 
     private static string DescribeEntrance(Zone zone, RiftPlan plan)
     {
         if (RiftZones.IsArena(zone.Definition))
         {
-            return $"Guardião da Fenda nível {plan.Level}\n{zone.Definition.Name}";
+            return Localize($"Guardião da Fenda nível {plan.Level}\n{zone.Definition.Name}");
         }
 
         var rules = RiftTexts.DescribeModifiers(plan.Modifiers);
         return rules.Length == 0
-            ? $"Fenda nível {plan.Level}\nEncha a barra com abates"
-            : $"Fenda nível {plan.Level}\nRegras: {rules}";
+            ? Localize($"Fenda nível {plan.Level}\nEncha a barra com abates")
+            : Localize($"Fenda nível {plan.Level}\nRegras: {rules}");
     }
 }

@@ -46,7 +46,7 @@ public sealed class ShockwaveHazard(Vector2 origin, float windupSeconds, float d
 
         if (field.Rocks.Any(rock => rock.Shelters(origin, player.GlobalPosition)))
         {
-            field.Effects.ShowText(player.GlobalPosition + Vector2.Up * 50f, "Protegido!", HazardField.SafeColor, 18);
+            field.Effects.ShowText(player.GlobalPosition + Vector2.Up * 50f, Localize("Protegido!"), HazardField.SafeColor, 18);
             return;
         }
 

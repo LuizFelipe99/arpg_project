@@ -231,7 +231,7 @@ public partial class CombatDirector : Node2D
         var elementColor = hit.Source.Character.GetPalette(hit.Element).Main;
         if (hit.Amount < 0.5f)
         {
-            _effects.ShowText(position, "Imune", ImmuneColor, 13);
+            _effects.ShowText(position, Localize("Imune"), ImmuneColor, 13);
             return;
         }
 
@@ -246,11 +246,11 @@ public partial class CombatDirector : Node2D
         var fontSize = hit.IsCritical ? 28 : 18;
         if (resistance > 0f)
         {
-            _effects.ShowText(position, $"{hit.Amount:0} resistiu", ResistedColor, fontSize - 4);
+            _effects.ShowText(position, Localize($"{hit.Amount:0} resistiu"), ResistedColor, fontSize - 4);
             return;
         }
 
-        var text = resistance < 0f ? $"{hit.Amount:0} fraco!" : $"{hit.Amount:0}";
+        var text = resistance < 0f ? Localize($"{hit.Amount:0} fraco!") : $"{hit.Amount:0}";
         _effects.ShowText(position, text, resistance < 0f ? WeakColor : color, resistance < 0f ? fontSize + 2 : fontSize);
     }
 

@@ -39,7 +39,7 @@ public sealed class ShockwaveAction : IBossAction
             return false;
         }
 
-        boss.Announce($"{boss.Definition.Name.Split(',')[0]} está exposto! Ataque agora!");
+        boss.Announce(Localize($"{boss.Definition.Name.Split(',')[0]} está exposto! Ataque agora!"));
         boss.PlanAction(new StunnedAction(ExposedSeconds, true));
         return true;
     }
@@ -61,7 +61,7 @@ public sealed class ShockwaveAction : IBossAction
         _hasStruck = true;
         var reach = boss.Layout.Bounds.Size.Length();
         boss.Hazards.Add(new ShockwaveHazard(boss.GlobalPosition, WindupSeconds, boss.Traits.ShockwaveDamage, WaveSpeed, reach));
-        boss.Announce("ONDA DE CHOQUE! Esconda-se atrás de uma rocha!");
+        boss.Announce(Localize("ONDA DE CHOQUE! Esconda-se atrás de uma rocha!"));
         _waveSeconds = WindupSeconds + reach / WaveSpeed;
     }
 }

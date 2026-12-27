@@ -7,7 +7,7 @@ namespace ArpgBase.Interface;
 
 public partial class WeaponSetTabs : HBoxContainer
 {
-    private const string EmptySetText = "vazio";
+    private static string EmptySetText => Localize("vazio");
 
     private static readonly Vector2 TabSize = new(44f, 22f);
     private static readonly Color ActiveColor = new(1f, 0.85f, 0.4f);
@@ -74,7 +74,7 @@ public partial class WeaponSetTabs : HBoxContainer
             .Select(item => _catalog.GetItem(item.DefinitionId).Name)
             .ToList();
         var contents = itemNames.Count == 0 ? EmptySetText : string.Join(" + ", itemNames);
-        var state = isActive ? "em uso" : "clique ou X para trocar";
-        return $"Conjunto {setIndex + 1} ({state}): {contents}";
+        var state = isActive ? Localize("em uso") : Localize("clique ou X para trocar");
+        return Localize($"Conjunto {setIndex + 1} ({state}): {contents}");
     }
 }

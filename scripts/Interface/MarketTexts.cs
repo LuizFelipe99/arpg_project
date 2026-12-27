@@ -7,11 +7,11 @@ public static class MarketTexts
         var timeLeft = expiresAt - DateTimeOffset.UtcNow;
         if (timeLeft <= TimeSpan.Zero)
         {
-            return "prazo encerrado";
+            return Localize("prazo encerrado");
         }
 
         return timeLeft.TotalHours >= 1d
-            ? $"faltam {timeLeft.Days}d {timeLeft.Hours}h"
-            : "falta menos de 1h";
+            ? Localize($"faltam {timeLeft.Days}d {timeLeft.Hours}h")
+            : Localize("falta menos de 1h");
     }
 }

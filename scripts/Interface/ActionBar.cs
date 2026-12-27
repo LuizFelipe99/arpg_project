@@ -12,8 +12,8 @@ public partial class ActionBar : HBoxContainer
     private const string EmptySkillIconPath = "res://assets/sprites/talent_keystone.png";
     private const string DashIconPath = "res://assets/sprites/dash.png";
     private const string PortalIconPath = "res://assets/sprites/portal.png";
-    private const string EmptySlotDescription =
-        "Espaço vazio\n[color=#8c879c]Na árvore de magias (K), passe o mouse em uma magia aprendida e aperte a tecla.[/color]";
+    private static string EmptySlotDescription =>
+        Localize("Espaço vazio\n[color=#8c879c]Na árvore de magias (K), passe o mouse em uma magia aprendida e aperte a tecla.[/color]");
 
     private Player _player = null!;
     private GameCatalog _catalog = null!;
@@ -30,7 +30,7 @@ public partial class ActionBar : HBoxContainer
         _catalog = catalog;
         _tooltip = tooltip;
         _describer = new SkillDescriber(catalog, player.Character);
-        AddSlot("Esq.", ReadAttackState, _describer.DescribeAttack);
+        AddSlot(Localize("Esq."), ReadAttackState, _describer.DescribeAttack);
         for (var slotIndex = 0; slotIndex < SkillLoadout.SlotCount; slotIndex++)
         {
             AddSkillSlot(slotIndex);
@@ -41,7 +41,7 @@ public partial class ActionBar : HBoxContainer
             AddPotionSlot(slotIndex);
         }
 
-        AddSlot("Espaço", () => new ActionSlotState(DashIconPath, _player.DashCooldown.RemainingRatio, true, ""));
+        AddSlot(Localize("Espaço"), () => new ActionSlotState(DashIconPath, _player.DashCooldown.RemainingRatio, true, ""));
         AddSlot("T", () => new ActionSlotState(PortalIconPath, 0f, !_player.IsInTown, ""));
         _painter = new ActionBarPainter(_slots);
         _smoothIconLayer.Initialize(_painter.PaintSmoothIcons);
@@ -123,15 +123,15 @@ public partial class ActionBar : HBoxContainer
 
         if (belt.FindInSlot(slotIndex) is not { } potion)
         {
-            return "Espaço de poção vazio\n[color=#8c879c]Escolha as poções no inventário (I).[/color]";
+            return Localize("Espaço de poção vazio\n[color=#8c879c]Escolha as poções no inventário (I).[/color]");
         }
 
         var rules = belt.Rules;
         var remainingSeconds = belt.GetRemainingSeconds(potion);
-        var activeLine = remainingSeconds > 0f ? $"\nAtiva: {remainingSeconds:0.0} s" : "";
-        return $"[color=#{potion.ColorHex}]{potion.Name}[/color]\n"
+        var activeLine = remainingSeconds > 0f ? Localize($"\nAtiva: {remainingSeconds:0.0} s") : "";
+        return Localize($"[color=#{potion.ColorHex}]{potion.Name}[/color]\n"
             + $"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s\n"
-            + $"Cargas: {belt.CountCharges(potion)}/{rules.MaximumCharges} ({belt.CountUses(potion)} usos)"
+            + $"Cargas: {belt.CountCharges(potion)}/{rules.MaximumCharges} ({belt.CountUses(potion)} usos)")
             + activeLine
             + $"\n[color=#8c879c]{EffectPotionTexts.DescribeCharging(rules)}[/color]";
     }

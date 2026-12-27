@@ -40,14 +40,14 @@ public sealed class ContractBoard(GameCatalog catalog)
     {
         return kind switch
         {
-            ContractKind.RiftWithoutDeath => $"Vença uma Fenda nível {amount} ou mais sem ninguém morrer",
-            ContractKind.OpenStrongboxes => $"Abra {amount} Strongbox do tipo {catalog.GetRarity(option!).Name} ou melhor",
+            ContractKind.RiftWithoutDeath => Localize($"Vença uma Fenda nível {amount} ou mais sem ninguém morrer"),
+            ContractKind.OpenStrongboxes => Localize($"Abra {amount} Strongbox do tipo {catalog.GetRarity(option!).Name} ou melhor"),
             ContractKind.RiftBossInTime =>
-                $"Derrote {FindBossName(option!)} na Fenda em menos de {amount / SecondsPerMinute}:{amount % SecondsPerMinute:00}",
+                Localize($"Derrote {FindBossName(option!)} na Fenda em menos de {amount / SecondsPerMinute}:{amount % SecondsPerMinute:00}"),
             ContractKind.LairOnDifficulty =>
-                $"Derrote o chefe do Ato {amount} na dificuldade {catalog.GetDifficultyOrDefault(option).Name}",
-            ContractKind.KillElites => $"Derrote {amount} monstros elite",
-            ContractKind.CompleteMechanics => $"Complete {amount} mecânicas de mapa",
+                Localize($"Derrote o chefe do Ato {amount} na dificuldade {catalog.GetDifficultyOrDefault(option).Name}"),
+            ContractKind.KillElites => Localize($"Derrote {amount} monstros elite"),
+            ContractKind.CompleteMechanics => Localize($"Complete {amount} mecânicas de mapa"),
             _ => string.Empty
         };
     }

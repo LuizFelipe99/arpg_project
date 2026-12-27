@@ -14,9 +14,9 @@ public static class RiftTexts
     {
         return ticket.Mode switch
         {
-            RiftFightMode.Torment => $"chefe da Fenda nível {ticket.Level} no Tormento",
-            RiftFightMode.Final => "chefe final das Fendas",
-            _ => $"chefe da Fenda nível {ticket.Level}"
+            RiftFightMode.Torment => Localize($"chefe da Fenda nível {ticket.Level} no Tormento"),
+            RiftFightMode.Final => Localize("chefe final das Fendas"),
+            _ => Localize($"chefe da Fenda nível {ticket.Level}")
         };
     }
 
@@ -32,8 +32,8 @@ public static class RiftTexts
             return string.Empty;
         }
 
-        var count = remaining == 1 ? "Falta 1 monstro" : $"Faltam {remaining} monstros";
-        var eliteHint = run.PointsPerElite > 1 ? $"  •  elite vale {run.PointsPerElite}" : string.Empty;
+        var count = remaining == 1 ? Localize("Falta 1 monstro") : Localize($"Faltam {remaining} monstros");
+        var eliteHint = run.PointsPerElite > 1 ? Localize($"  •  elite vale {run.PointsPerElite}") : string.Empty;
         return $"{count}{eliteHint}";
     }
 
@@ -42,13 +42,13 @@ public static class RiftTexts
         if (run.IsCompleted)
         {
             return run.WasCompletedInTime
-                ? $"Vencida em {FormatTime(run.ElapsedSeconds)}"
-                : "Vencida fora do tempo";
+                ? Localize($"Vencida em {FormatTime(run.ElapsedSeconds)}")
+                : Localize("Vencida fora do tempo");
         }
 
-        var clock = run.IsOverTime ? "tempo esgotado" : FormatTime(run.RemainingSeconds);
+        var clock = run.IsOverTime ? Localize("tempo esgotado") : FormatTime(run.RemainingSeconds);
         return run.Phase == RiftPhase.GuardianAwake
-            ? $"Guardião desperto  •  {clock}"
-            : $"Progresso {run.Progress * 100f:0}%  •  {clock}";
+            ? Localize($"Guardião desperto  •  {clock}")
+            : Localize($"Progresso {run.Progress * 100f:0}%  •  {clock}");
     }
 }

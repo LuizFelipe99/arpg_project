@@ -28,9 +28,9 @@ public static class EliteTraits
     {
         return trait switch
         {
-            EliteTrait.Swift => "Veloz",
-            EliteTrait.Armored => "Blindado",
-            EliteTrait.Explosive => "Explosivo",
+            EliteTrait.Swift => Localize("Veloz"),
+            EliteTrait.Armored => Localize("Blindado"),
+            EliteTrait.Explosive => Localize("Explosivo"),
             _ => string.Empty
         };
     }

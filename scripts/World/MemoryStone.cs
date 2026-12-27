@@ -56,7 +56,7 @@ public partial class MemoryStone : Interactable
         promptLabel.Name = "PromptLabel";
         promptLabel.Position = new Vector2(-PromptSize.X / 2f, 10f);
         AddChild(promptLabel);
-        SetPrompt("[F] Pedra da memória");
+        SetPrompt(Localize("[F] Pedra da memória"));
         if (isRead)
         {
             MarkRead();
@@ -66,7 +66,7 @@ public partial class MemoryStone : Interactable
     public void MarkRead()
     {
         IsRead = true;
-        SetPrompt($"{Memory.Title} (no Diário)");
+        SetPrompt(Localize($"{Memory.Title} (no Diário)"));
     }
 
     public override void _Draw()

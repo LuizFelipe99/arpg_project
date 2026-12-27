@@ -9,7 +9,7 @@ public partial class SkillTreeBoard : VBoxContainer
 {
     private const float AccessLabelHeight = 40f;
 
-    private const string UsageText = "Clique investe 1, Shift + clique investe 5. 1 a 4 sobre a magia define o atalho.";
+    private static string UsageText => Localize("Clique investe 1, Shift + clique investe 5. 1 a 4 sobre a magia define o atalho.");
 
     private const float StyleTextWidth = 700f;
     private const float StyleTextLightening = 0.35f;
