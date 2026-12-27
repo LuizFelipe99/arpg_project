@@ -2334,5 +2334,6 @@
   "Provisões": "Provisions",
   "poções, vida e mana": "potions, life and mana",
   "[color=#{0}]Afinidade {1}: {2}[/color]\n": "[color=#{0}]{1} affinity: {2}[/color]\n",
+  "[color=#{0}]Afinidade {1}[/color]\n": "[color=#{0}]{1} affinity[/color]\n",
   "Bônus que podem entrar (ao menos um com ★)": "Bonuses that can come in (at least one with ★)"
 }
