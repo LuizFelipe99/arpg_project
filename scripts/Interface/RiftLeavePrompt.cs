@@ -32,11 +32,11 @@ public partial class RiftLeavePrompt : CenterContainer
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 14);
         var header = new PanelHeader();
-        header.Initialize("Sair da Fenda?", Hide);
+        header.Initialize(Localize("Sair da Fenda?"), Hide);
         content.AddChild(header);
         var message = new Label
         {
-            Text = "Voltar para a cidade encerra a Fenda.\nO progresso e o tempo desta Fenda se perdem.",
+            Text = Localize("Voltar para a cidade encerra a Fenda.\nO progresso e o tempo desta Fenda se perdem."),
             HorizontalAlignment = HorizontalAlignment.Center,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             CustomMinimumSize = new Vector2(PanelWidth - 40f, 0f)
@@ -45,8 +45,8 @@ public partial class RiftLeavePrompt : CenterContainer
         content.AddChild(message);
         var buttons = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         buttons.AddThemeConstantOverride("separation", 12);
-        buttons.AddChild(CreateButton("Encerrar e voltar", Confirm));
-        buttons.AddChild(CreateButton("Continuar na Fenda", Hide));
+        buttons.AddChild(CreateButton(Localize("Encerrar e voltar"), Confirm));
+        buttons.AddChild(CreateButton(Localize("Continuar na Fenda"), Hide));
         content.AddChild(buttons);
         return content;
     }

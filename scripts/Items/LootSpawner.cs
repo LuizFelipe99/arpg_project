@@ -20,7 +20,7 @@ public partial class LootSpawner : Node2D
     private const float MaximumDropDistance = 75f;
     private const double DroppedItemLifetimeSeconds = 600d;
     private const string EssenceDropScenePath = "res://scenes/EssenceDrop.tscn";
-    private const string DroppedItemWarning = "Itens no chão somem em 10 minutos, ao sair do mapa ou ao fechar o jogo";
+    private static string DroppedItemWarning => Localize("Itens no chão somem em 10 minutos, ao sair do mapa ou ao fechar o jogo");
 
     [Export] private PackedScene _lootDropScene = null!;
     [Export] private PackedScene _potionDropScene = null!;
@@ -146,16 +146,16 @@ public partial class LootSpawner : Node2D
         {
             case LootHighlight.Unique:
                 SpawnItem(item, position);
-                _effects.ShowText(position + Vector2.Up * 60f, "Item único!", rarityColor, 24);
+                _effects.ShowText(position + Vector2.Up * 60f, Localize("Item único!"), rarityColor, 24);
                 return;
             case LootHighlight.Profane:
                 SpawnItem(item, position);
-                _effects.ShowText(position + Vector2.Up * 90f, "Item profano!", rarityColor, 24);
+                _effects.ShowText(position + Vector2.Up * 90f, Localize("Item profano!"), rarityColor, 24);
                 return;
             case LootHighlight.Build:
                 var buildPosition = position + Vector2.Down * ScatterDistance;
                 SpawnItem(item, buildPosition);
-                _effects.ShowText(buildPosition + Vector2.Down * 40f, "Item de build!", rarityColor, 20);
+                _effects.ShowText(buildPosition + Vector2.Down * 40f, Localize("Item de build!"), rarityColor, 20);
                 return;
             default:
                 SpawnItem(item, position + CalculateSpread(spreadIndex, spreadCount));
@@ -190,7 +190,7 @@ public partial class LootSpawner : Node2D
         {
             ShowCollected(
                 _player,
-                $"+{bundle.FragmentCount} fragmento(s) de {_catalog.GetEnemy(bossId).Name}",
+                Localize($"+{bundle.FragmentCount} fragmento(s) de {_catalog.GetEnemy(bossId).Name}"),
                 _catalog.UniqueRarity.ColorHex);
         }
 
@@ -199,7 +199,7 @@ public partial class LootSpawner : Node2D
             var bossName = _catalog.GetEnemy(keyBoss.EnemyId).Name.Split(',')[0];
             _effects.ShowText(
                 _player.GlobalPosition + Vector2.Up * 110f,
-                $"+1 Chave do Tormento: {bossName}",
+                Localize($"+1 Chave do Tormento: {bossName}"),
                 Color.FromHtml(keyBoss.ColorHex),
                 22);
         }
@@ -303,7 +303,7 @@ public partial class LootSpawner : Node2D
     {
         if (!player.Character.TryCollectCurrency(gem.Id))
         {
-            player.RaiseMessage($"Limite de {gem.Name} atingido");
+            player.RaiseMessage(Localize($"Limite de {gem.Name} atingido"));
             return;
         }
 
@@ -346,7 +346,7 @@ public partial class LootSpawner : Node2D
     private void CollectGold(GoldDrop goldDrop, long amount, Player player)
     {
         _wallet.Earn(amount);
-        ShowCollected(player, $"+{amount:N0} ouro", GoldColorHex);
+        ShowCollected(player, Localize($"+{amount:N0} ouro"), GoldColorHex);
         goldDrop.QueueFree();
     }
 
@@ -361,7 +361,7 @@ public partial class LootSpawner : Node2D
         var item = lootDrop.Item;
         if (!player.Character.TryCollect(item))
         {
-            player.RaiseMessage("Mochila cheia");
+            player.RaiseMessage(Localize("Mochila cheia"));
             return;
         }
 
@@ -385,7 +385,7 @@ public partial class LootSpawner : Node2D
     {
         if (!player.Character.TryCollectCurrency(essence.Id))
         {
-            player.RaiseMessage($"Limite de {essence.Name} atingido");
+            player.RaiseMessage(Localize($"Limite de {essence.Name} atingido"));
             return;
         }
 

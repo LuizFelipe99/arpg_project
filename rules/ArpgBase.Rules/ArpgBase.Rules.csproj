@@ -33,7 +33,13 @@
     <Compile Include="$(Scripts)Combat/StatusEffects.cs" LinkBase="Combat" />
     <Compile Include="$(Scripts)Core/CharacterFactory.cs" LinkBase="Core" />
     <Compile Include="$(Scripts)Core/GameCatalog.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/GameLanguage.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/GlobalUsings.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/Localization.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/LocalizedText.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/MessageMatcher.cs" LinkBase="Core" />
     <Compile Include="$(Scripts)Core/RandomExtensions.cs" LinkBase="Core" />
+    <Compile Include="$(Scripts)Core/TableLocalizer.cs" LinkBase="Core" />
     <Compile Include="$(Scripts)Core/SearchText.cs" LinkBase="Core" />
     <Compile Include="$(Scripts)Enemies/BossDefinition.cs" LinkBase="Enemies" />
     <Compile Include="$(Scripts)Enemies/EnemyAnimation.cs" LinkBase="Enemies" />

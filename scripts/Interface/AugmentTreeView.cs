@@ -115,7 +115,7 @@ public partial class AugmentTreeView : Control
         var augments = _character.Skills.Augments;
         return augments.GetTier(augment).FindLevelForNextRank(augments.GetRank(augment)) is { } requiredLevel
             && requiredLevel > _character.Level
-                ? $"Nv {requiredLevel}"
+                ? Localize($"Nv {requiredLevel}")
                 : string.Empty;
     }
 

@@ -11,7 +11,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private const int SoldColumnCount = 8;
     private const int EffectPotionColumnCount = 2;
     private const float TextWidth = 430f;
-    private const string DefaultStatus = "Clique em um item para comprar. Clique na mochila para vender.";
+    private static string DefaultStatus => Localize("Clique em um item para comprar. Clique na mochila para vender.");
 
     private static readonly Vector2 StockSlotSize = new(64f, 64f);
     private static readonly Vector2 SoldSlotSize = new(48f, 48f);
@@ -29,7 +29,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private readonly List<string> _fragmentBossIds = [];
     private readonly CheckButton _gemRemovalToggle = new()
     {
-        Text = "Retirar gemas em vez de vender",
+        Text = Localize("Retirar gemas em vez de vender"),
         FocusMode = FocusModeEnum.None
     };
 
@@ -43,8 +43,8 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
 
     public bool IsReceiving => Visible;
     public string InventoryHint => _gemRemovalToggle.ButtonPressed
-        ? "Clique: retirar as gemas do item (a gema e o item continuam inteiros)"
-        : "Clique: vender";
+        ? Localize("Clique: retirar as gemas do item (a gema e o item continuam inteiros)")
+        : Localize("Clique: vender");
 
     public void Initialize(Merchant merchant, AccountWallet wallet, GameCatalog catalog, IActionRunner actions, ItemTooltip tooltip)
     {
@@ -74,7 +74,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         }
 
         var price = _merchant.GetSalePrice(item);
-        Trade(new SellItems([item.Id]), $"Vendido por {price:N0} de ouro.");
+        Trade(new SellItems([item.Id]), Localize($"Vendido por {price:N0} de ouro."));
     }
 
     private static Label CreateText(string text)
@@ -87,19 +87,19 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private void BuildContent()
     {
         var header = new PanelHeader();
-        header.Initialize("Mercadora", () => Visible = false);
+        header.Initialize(Localize("Mercadora"), () => Visible = false);
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 8);
         content.AddChild(header);
-        content.AddChild(CreateText("À venda (muda quando você volta de um mapa)"));
+        content.AddChild(CreateText(Localize("À venda (muda quando você volta de um mapa)")));
         content.AddChild(CreateStockRow());
         content.AddChild(CreatePotionRow());
-        content.AddChild(CreateText("Poções de efeito (compra permanente, recarregam com abates)"));
+        content.AddChild(CreateText(Localize("Poções de efeito (compra permanente, recarregam com abates)")));
         content.AddChild(CreateEffectPotionGrid());
         content.AddChild(_bulkSaleButton);
         content.AddChild(CreateGemRemovalToggle());
         content.AddChild(CreateFragmentRow());
-        content.AddChild(CreateText("Vendidos nesta visita (clique para desfazer)"));
+        content.AddChild(CreateText(Localize("Vendidos nesta visita (clique para desfazer)")));
         content.AddChild(CreateSoldArea());
         _statusLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _statusLabel.CustomMinimumSize = new Vector2(TextWidth, 0f);
@@ -110,7 +110,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
 
     private HBoxContainer CreateFragmentRow()
     {
-        var titleLabel = new Label { Text = "Fragmentos:" };
+        var titleLabel = new Label { Text = Localize("Fragmentos:") };
         titleLabel.AddThemeFontSizeOverride("font_size", 13);
         _fragmentBossOption.AddThemeFontSizeOverride("font_size", 13);
         _fragmentBossOption.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -151,7 +151,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     private void RefreshFragmentButton()
     {
         var requiredCount = _catalog.UniqueRules.FragmentsPerExchange;
-        _fragmentExchangeButton.Text = $"Trocar {requiredCount} por um único";
+        _fragmentExchangeButton.Text = Localize($"Trocar {requiredCount} por um único");
         var selectedIndex = _fragmentBossOption.Selected;
         _fragmentExchangeButton.Disabled = selectedIndex < 0
             || selectedIndex >= _fragmentBossIds.Count
@@ -174,9 +174,9 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         var outcome = await _actions.RunAsync(new ExchangeFragments(_fragmentBossIds[selectedIndex]));
         _statusLabel.Text = outcome.MerchantResult switch
         {
-            MerchantResult.Completed => "Item único trocado. Confira a mochila.",
-            MerchantResult.NoRoom => "Sua mochila está cheia.",
-            _ => "Não há fragmentos suficientes ou nenhum item deste chefe serve na sua classe."
+            MerchantResult.Completed => Localize("Item único trocado. Confira a mochila."),
+            MerchantResult.NoRoom => Localize("Sua mochila está cheia."),
+            _ => Localize("Não há fragmentos suficientes ou nenhum item deste chefe serve na sua classe.")
         };
     }
 
@@ -184,7 +184,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     {
         _gemRemovalToggle.AddThemeFontSizeOverride("font_size", 13);
         _gemRemovalToggle.TooltipText =
-            $"Custa {_catalog.GemRules.SocketRemovalGoldCost:N0} ouro por gema. A gema volta para a sua bolsa.";
+            Localize($"Custa {_catalog.GemRules.SocketRemovalGoldCost:N0} ouro por gema. A gema volta para a sua bolsa.");
         _gemRemovalToggle.Toggled += _ => ReservationsChanged?.Invoke();
         return _gemRemovalToggle;
     }
@@ -199,17 +199,17 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         var price = _merchant.GetGemRemovalPrice(item);
         if (price == 0)
         {
-            _statusLabel.Text = "Este item não tem gemas.";
+            _statusLabel.Text = Localize("Este item não tem gemas.");
             return;
         }
 
         var outcome = await _actions.RunAsync(new RemoveGems(item.Id));
         _statusLabel.Text = outcome.MerchantResult switch
         {
-            MerchantResult.Completed => $"Gemas retiradas por {price:N0} de ouro.",
-            MerchantResult.NotEnoughGold => $"Falta ouro: custa {price:N0}.",
-            MerchantResult.NoRoom => "Sua bolsa de gemas está cheia.",
-            _ => "Não foi possível retirar as gemas."
+            MerchantResult.Completed => Localize($"Gemas retiradas por {price:N0} de ouro."),
+            MerchantResult.NotEnoughGold => Localize($"Falta ouro: custa {price:N0}."),
+            MerchantResult.NoRoom => Localize("Sua bolsa de gemas está cheia."),
+            _ => Localize("Não foi possível retirar as gemas.")
         };
     }
 
@@ -283,7 +283,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
                 FocusMode = FocusModeEnum.None,
                 SizeFlagsHorizontal = SizeFlags.ExpandFill,
                 CustomMinimumSize = new Vector2(0f, 36f),
-                TooltipText = $"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s"
+                TooltipText = Localize($"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s")
             };
             potionButton.AddThemeFontSizeOverride("font_size", 13);
             potionButton.Pressed += () => BuyEffectPotion(potion);
@@ -298,34 +298,34 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     {
         Trade(
             new BuyEffectPotion(potion.Id),
-            $"{potion.Name} comprada por {potion.Price:N0} de ouro. Escolha o espaço dela no inventário (I).");
+            Localize($"{potion.Name} comprada por {potion.Price:N0} de ouro. Escolha o espaço dela no inventário (I)."));
     }
 
     private void Buy(ItemInstance item)
     {
         var price = _merchant.GetPurchasePrice(item);
-        Trade(new BuyItem(item.Id), $"Comprado por {price:N0} de ouro.");
+        Trade(new BuyItem(item.Id), Localize($"Comprado por {price:N0} de ouro."));
     }
 
     private void BuyPotion(PotionDefinition potion)
     {
         var price = _merchant.GetPotionPrice(potion);
-        Trade(new BuyPotion(potion.Type), $"{potion.Name} comprada por {price:N0} de ouro.");
+        Trade(new BuyPotion(potion.Type), Localize($"{potion.Name} comprada por {price:N0} de ouro."));
     }
 
     private void SellInBulk()
     {
         var items = _merchant.FindBulkItems();
         var total = items.Sum(_merchant.GetSalePrice);
-        Trade(new SellItems(items.Select(item => item.Id).ToList()), $"{items.Count} itens vendidos por {total:N0} de ouro.");
+        Trade(new SellItems(items.Select(item => item.Id).ToList()), Localize($"{items.Count} itens vendidos por {total:N0} de ouro."));
     }
 
     private void RefreshBulkSale()
     {
         var items = _merchant.FindBulkItems();
         var rarityNames = _catalog.Rarities.Where(rarity => rarity.IsSoldInBulk).Select(rarity => rarity.Name);
-        _bulkSaleButton.Text = $"Vender tudo: {string.Join(" e ", rarityNames)}"
-            + $"  ({items.Count} itens, {items.Sum(_merchant.GetSalePrice):N0} de ouro)";
+        _bulkSaleButton.Text = Localize($"Vender tudo: {string.Join(Localize(" e "), rarityNames)}"
+            + $"  ({items.Count} itens, {items.Sum(_merchant.GetSalePrice):N0} de ouro)");
         _bulkSaleButton.Disabled = items.Count == 0;
     }
 
@@ -340,9 +340,9 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         _statusLabel.Text = outcome.MerchantResult switch
         {
             MerchantResult.Completed => completedStatus,
-            MerchantResult.NotEnoughGold => "Você não tem ouro suficiente.",
-            MerchantResult.NoRoom => "Não cabe mais nada. Libere espaço primeiro.",
-            _ => "Não deu certo. Nada mudou."
+            MerchantResult.NotEnoughGold => Localize("Você não tem ouro suficiente."),
+            MerchantResult.NoRoom => Localize("Não cabe mais nada. Libere espaço primeiro."),
+            _ => Localize("Não deu certo. Nada mudou.")
         };
     }
 
@@ -375,8 +375,8 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
     {
         var isForSale = _merchant.Stock.Contains(item) || _merchant.SoldItems.Contains(item);
         return isForSale
-            ? $"Custa {_merchant.GetPurchasePrice(item):N0} de ouro"
-            : $"Vende por {_merchant.GetSalePrice(item):N0} de ouro";
+            ? Localize($"Custa {_merchant.GetPurchasePrice(item):N0} de ouro")
+            : Localize($"Vende por {_merchant.GetSalePrice(item):N0} de ouro");
     }
 
     private void Refresh()
@@ -403,7 +403,7 @@ public partial class MerchantPanel : PanelContainer, IItemReceiver
         foreach (var (potion, potionButton) in _effectPotionButtons)
         {
             var isOwned = _merchant.OwnsEffectPotion(potion);
-            potionButton.Text = isOwned ? $"{potion.Name}  ·  já tem" : $"{potion.Name}  ·  {potion.Price:N0}";
+            potionButton.Text = isOwned ? Localize($"{potion.Name}  ·  já tem") : $"{potion.Name}  ·  {potion.Price:N0}";
             potionButton.Disabled = isOwned || potion.Price > _wallet.Gold;
         }
     }

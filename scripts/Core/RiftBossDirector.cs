@@ -58,11 +58,11 @@ public sealed class RiftBossDirector(
     {
         return mode switch
         {
-            RiftFightMode.Torment when !World.HasDefeated(boss) => "Derrote o chefe na Fenda antes do Tormento.",
+            RiftFightMode.Torment when !World.HasDefeated(boss) => Localize("Derrote o chefe na Fenda antes do Tormento."),
             RiftFightMode.Torment when player.Character.TormentKeys.Count(TormentRules.FindKeyId(boss.Id)) == 0 =>
-                $"Precisa de uma Chave do Tormento deste chefe. Elas caem nas Fendas nível {catalog.Torment.MinimumRiftLevel} ou mais.",
-            RiftFightMode.Final when !World.HasAllTormentSeals => "Vença os quatro chefes no Tormento para juntar os quatro Selos.",
-            RiftFightMode.Normal when !World.HasUnlocked(boss) => $"Vença a Fenda nível {boss.UnlockRiftLevel}.",
+                Localize($"Precisa de uma Chave do Tormento deste chefe. Elas caem nas Fendas nível {catalog.Torment.MinimumRiftLevel} ou mais."),
+            RiftFightMode.Final when !World.HasAllTormentSeals => Localize("Vença os quatro chefes no Tormento para juntar os quatro Selos."),
+            RiftFightMode.Normal when !World.HasUnlocked(boss) => Localize($"Vença a Fenda nível {boss.UnlockRiftLevel}."),
             _ => null
         };
     }
@@ -101,9 +101,9 @@ public sealed class RiftBossDirector(
         var name = catalog.GetEnemy(fight.Boss.EnemyId).Name;
         var subtitle = fight.Ticket.Mode switch
         {
-            RiftFightMode.Torment => "Tormento",
-            RiftFightMode.Final => "Chefe final das Fendas",
-            _ => $"Chefe da Fenda nível {fight.Boss.UnlockRiftLevel}"
+            RiftFightMode.Torment => Localize("Tormento"),
+            RiftFightMode.Final => Localize("Chefe final das Fendas"),
+            _ => Localize($"Chefe da Fenda nível {fight.Boss.UnlockRiftLevel}")
         };
         hud.Announce($"{name}\n{subtitle}", Color.FromHtml(fight.Boss.ColorHex));
     }
@@ -113,33 +113,33 @@ public sealed class RiftBossDirector(
         var isFirstVictory = World.RecordTormentVictory(boss);
         if (boss.IsFinal)
         {
-            return isFirstVictory ? "O Coração da Fenda caiu!\nVocê venceu o topo das Fendas" : "Chefe final vencido de novo";
+            return isFirstVictory ? Localize("O Coração da Fenda caiu!\nVocê venceu o topo das Fendas") : Localize("Chefe final vencido de novo");
         }
 
         if (!isFirstVictory)
         {
-            return "Chefe do Tormento vencido de novo";
+            return Localize("Chefe do Tormento vencido de novo");
         }
 
         return World.HasAllTormentSeals
-            ? "Quarto Selo do Tormento!\nO chefe final está aberto na aba Chefes"
-            : $"Selo do Tormento {World.TormentSealCount} de {catalog.RiftBosses.Count}";
+            ? Localize("Quarto Selo do Tormento!\nO chefe final está aberto na aba Chefes")
+            : Localize($"Selo do Tormento {World.TormentSealCount} de {catalog.RiftBosses.Count}");
     }
 
     private string DescribeVictory(RiftBossDefinition boss)
     {
         if (!World.HasUnlocked(boss))
         {
-            return $"Vença a Fenda nível {boss.UnlockRiftLevel} para esta vitória contar no seu progresso";
+            return Localize($"Vença a Fenda nível {boss.UnlockRiftLevel} para esta vitória contar no seu progresso");
         }
 
         if (!World.RecordRiftBossVictory(boss))
         {
-            return "Chefe da Fenda vencido de novo";
+            return Localize("Chefe da Fenda vencido de novo");
         }
 
         return World.HighestOpenableRiftLevel > boss.UnlockRiftLevel
-            ? $"Fenda nível {boss.UnlockRiftLevel + 1} liberada"
-            : "Chefe da Fenda vencido pela primeira vez";
+            ? Localize($"Fenda nível {boss.UnlockRiftLevel + 1} liberada")
+            : Localize("Chefe da Fenda vencido pela primeira vez");
     }
 }

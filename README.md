@@ -617,6 +617,24 @@ Cada `SkillKind` tem um conjurador em `scripts/Combat/Spells`. `DamageFormula` �
 
 Toda cidade tem um boneco isolado na praça e, ao sul, um campo com 12 bonecos e o DPS somado do grupo. A medição zera após 10 s sem receber dano. Na cidade as magias não gastam mana.
 
+## Idiomas
+
+O jogo tem português e inglês. A escolha fica no login, na tela de personagens e em **Esc > Configurações**; dentro do jogo, o botão **Aplicar** volta para a tela de personagens, onde tudo já abre no idioma novo. A opção fica em `settings.json`, em cada computador. Numa sala, cada jogador vê o próprio idioma.
+
+O português é o texto original, no código e nas tabelas, e também a chave da tradução:
+
+- **No código**, todo texto que aparece na tela passa por `Localize("...")` ou `Localize($"... {valor}")`. Em listas fixas (`static readonly`), marque com `Localizable("...")` e chame `Localize` na hora de mostrar. Uma constante de cor fica fora: `$"[color=#{Cor}]{Localize("texto")}[/color]"`.
+- **Nas tabelas** de `data/`, `TableLocalizer` traduz os campos de texto (`name`, `description`, `lore`...) ao carregar.
+- **Nas cenas**, o próprio Godot traduz os textos dos nós.
+
+As traduções ficam em `data/translations_en.json` (código e tabelas) e `data/translations_en_scenes.json` (cenas). Texto sem tradução aparece em português, sem erro. Para ver o que falta, rode com Python 3:
+
+```powershell
+python tools/localization/check_translations.py
+```
+
+Com `--missing faltando.json`, ele grava a lista para preencher. Na busca de itens, valem as palavras dos dois idiomas; no mercado online, isso vale para os anúncios criados depois que o servidor for atualizado.
+
 ## Arte em alta resolução
 
 Todo o jogo usa um só estilo: desenho liso, com contorno escuro e sombreado, igual ao das aparências, das armas e dos ícones. Há dois caminhos.

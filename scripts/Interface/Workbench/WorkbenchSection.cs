@@ -7,7 +7,7 @@ namespace ArpgBase.Interface.Workbench;
 public abstract partial class WorkbenchSection : VBoxContainer
 {
     private const int SectionSeparation = 10;
-    private const string BusyText = "Espere a ação anterior terminar.";
+    private static string BusyText => Localize("Espere a ação anterior terminar.");
 
     protected WorkbenchServices Services { get; private set; } = null!;
     protected bool IsWorking { get; private set; }

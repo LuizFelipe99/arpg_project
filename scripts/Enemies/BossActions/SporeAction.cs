@@ -36,7 +36,7 @@ public sealed class SporeAction(float fuseSeconds) : IBossAction
     {
         _hasSprouted = true;
         _spores = boss.SummonMinions();
-        boss.Announce($"Esporos! Destrua-os em {fuseSeconds:0} s antes que estourem!");
+        boss.Announce(Localize($"Esporos! Destrua-os em {fuseSeconds:0} s antes que estourem!"));
     }
 
     private void Burst(Boss boss, IEnemyTarget target)

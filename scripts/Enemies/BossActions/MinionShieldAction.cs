@@ -27,7 +27,7 @@ public sealed class MinionShieldAction : IBossAction
         if (_minions.TrueForAll(minion => !minion.IsAlive))
         {
             boss.IsShielded = false;
-            boss.Announce("O escudo caiu! Ataque agora!");
+            boss.Announce(Localize("O escudo caiu! Ataque agora!"));
             boss.PlanAction(new StunnedAction(ExhaustionSeconds, true));
             return true;
         }

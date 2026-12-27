@@ -336,10 +336,10 @@ public partial class OnlineLink : Node
     {
         var dialog = new ConfirmationDialog
         {
-            Title = "Sem conexão",
-            DialogText = "O servidor não está respondendo.\nSe sair agora, o que você fez desde a queda se perde.",
-            OkButtonText = "Sair assim mesmo",
-            CancelButtonText = "Esperar",
+            Title = Localize("Sem conexão"),
+            DialogText = Localize("O servidor não está respondendo.\nSe sair agora, o que você fez desde a queda se perde."),
+            OkButtonText = Localize("Sair assim mesmo"),
+            CancelButtonText = Localize("Esperar"),
             ProcessMode = ProcessModeEnum.Always
         };
         dialog.Confirmed += confirmed;

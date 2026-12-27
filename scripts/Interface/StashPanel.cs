@@ -9,12 +9,12 @@ namespace ArpgBase.Interface;
 
 public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 {
-    private const string FailureStatus = "Não foi possível salvar o baú. O item ficou onde estava.";
-    private const string PrivacyText = "Só você vê. Vale para todos os seus personagens.";
-    private const string ItemsUsageText =
-        "Clique: tirar   •   Arraste para mover ou para outra aba   •   Botão direito na aba: nome, cor e o que recebe";
+    private static string FailureStatus => Localize("Não foi possível salvar o baú. O item ficou onde estava.");
+    private static string PrivacyText => Localize("Só você vê. Vale para todos os seus personagens.");
+    private static string ItemsUsageText =>
+        Localize("Clique: tirar   •   Arraste para mover ou para outra aba   •   Botão direito na aba: nome, cor e o que recebe");
 
-    private static readonly string[] SortOrderNames = ["Raridade", "Tipo", "Nível", "Classe"];
+    private static string[] SortOrderNames => [Localize("Raridade"), Localize("Tipo"), Localize("Nível"), Localize("Classe")];
 
     private static readonly Vector2 SlotSize = new(46f, 46f);
 
@@ -28,7 +28,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
     private readonly StashTabEditor _tabEditor = new();
     private readonly LineEdit _searchEdit = new()
     {
-        PlaceholderText = "Buscar: nome, raridade, tipo ou atributo (Ctrl + F)",
+        PlaceholderText = Localize("Buscar: nome, raridade, tipo ou atributo (Ctrl + F)"),
         ClearButtonEnabled = true,
         SizeFlagsHorizontal = SizeFlags.ExpandFill
     };
@@ -49,10 +49,10 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
     public bool IsReceiving => Visible;
 
     public string InventoryHint => _currencyView.Visible
-        ? "Cristais: guarde pela aba ao lado"
-        : "Clique: guardar na aba aberta   •   Ctrl + clique: na aba que recebe o tipo";
+        ? Localize("Cristais: guarde pela aba ao lado")
+        : Localize("Clique: guardar na aba aberta   •   Ctrl + clique: na aba que recebe o tipo");
 
-    public string CurrencyHint => "Clique: guardar 1 no baú   •   Shift + clique: guardar todas";
+    public string CurrencyHint => Localize("Clique: guardar 1 no baú   •   Shift + clique: guardar todas");
 
     public void Initialize(StashServices services, ItemTooltip tooltip)
     {
@@ -86,12 +86,12 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
 
     public void Receive(ItemInstance item)
     {
-        ShowResult(_stash.Deposit(item, _character, _lastItemTabIndex), "Esta aba do baú está cheia.");
+        ShowResult(_stash.Deposit(item, _character, _lastItemTabIndex), Localize("Esta aba do baú está cheia."));
     }
 
     public void QuickReceive(ItemInstance item)
     {
-        ShowResult(_stash.DepositByAffinity(item, _character, _lastItemTabIndex), "A aba de destino está cheia.");
+        ShowResult(_stash.DepositByAffinity(item, _character, _lastItemTabIndex), Localize("A aba de destino está cheia."));
     }
 
     public void ReceiveCurrency(string currencyId, bool isMovingAll)
@@ -108,7 +108,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
     private void BuildContent(ItemTooltip tooltip)
     {
         var header = new PanelHeader();
-        header.Initialize("Baú compartilhado", () => Visible = false);
+        header.Initialize(Localize("Baú compartilhado"), () => Visible = false);
         _tabBar.Initialize(_stash);
         _tabBar.TabSelected += ShowTab;
         _tabBar.EditRequested += _tabEditor.Open;
@@ -170,7 +170,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
 
     private HBoxContainer CreateFooter()
     {
-        var sortButton = new Button { Text = "Organizar por", FocusMode = FocusModeEnum.None };
+        var sortButton = new Button { Text = Localize("Organizar por"), FocusMode = FocusModeEnum.None };
         sortButton.Pressed += () => _stash.Sort(_activeTabIndex, (ItemSortOrder)_sortOrderOption.Selected);
         foreach (var sortOrderName in SortOrderNames)
         {
@@ -179,12 +179,12 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
 
         var depositAllButton = new Button
         {
-            Text = "Guardar tudo",
+            Text = Localize("Guardar tudo"),
             FocusMode = FocusModeEnum.None,
-            TooltipText = "Guarda a mochila inteira, menos os itens travados, nas abas que recebem cada tipo"
+            TooltipText = Localize("Guarda a mochila inteira, menos os itens travados, nas abas que recebem cada tipo")
         };
         depositAllButton.Pressed += DepositAll;
-        var editButton = new Button { Text = "Editar aba", FocusMode = FocusModeEnum.None };
+        var editButton = new Button { Text = Localize("Editar aba"), FocusMode = FocusModeEnum.None };
         editButton.Pressed += () => _tabEditor.Open(_activeTabIndex);
         _countLabel.AddThemeFontSizeOverride("font_size", 13);
         _countLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -271,15 +271,15 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
         _statusLabel.Text = summary switch
         {
             { HasFailed: true } => FailureStatus,
-            { DepositedCount: 0, SkippedCount: 0 } => "Nada para guardar.",
-            { SkippedCount: > 0 } => $"{summary.DepositedCount} guardados, {summary.SkippedCount} não couberam.",
-            _ => $"{summary.DepositedCount} guardados."
+            { DepositedCount: 0, SkippedCount: 0 } => Localize("Nada para guardar."),
+            { SkippedCount: > 0 } => Localize($"{summary.DepositedCount} guardados, {summary.SkippedCount} não couberam."),
+            _ => Localize($"{summary.DepositedCount} guardados.")
         };
     }
 
     private void Withdraw(ItemInstance item)
     {
-        ShowResult(_stash.Withdraw(item, _character), "Sua mochila está cheia.");
+        ShowResult(_stash.Withdraw(item, _character), Localize("Sua mochila está cheia."));
     }
 
     private void MoveToSlot(StashDragPayload payload, int slotPosition)
@@ -299,7 +299,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
             return;
         }
 
-        _statusLabel.Text = payload.Source.TabIndex == tabIndex ? string.Empty : "Essa aba está cheia.";
+        _statusLabel.Text = payload.Source.TabIndex == tabIndex ? string.Empty : Localize("Essa aba está cheia.");
     }
 
     private async void BuyTab()
@@ -312,7 +312,7 @@ public partial class StashPanel : PanelContainer, IItemReceiver, ICurrencyReceiv
         var price = _stash.NextTabPrice;
         if (_wallet.Gold < price)
         {
-            _statusLabel.Text = $"Faltam {price - _wallet.Gold:N0} de ouro para a aba nova.";
+            _statusLabel.Text = Localize($"Faltam {price - _wallet.Gold:N0} de ouro para a aba nova.");
             return;
         }
 

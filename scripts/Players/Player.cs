@@ -213,7 +213,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         GlobalPosition = position;
         _flickDestination = position;
         Velocity = Vector2.Zero;
-        MessageRaised?.Invoke("Rebobinado!");
+        MessageRaised?.Invoke(Localize("Rebobinado!"));
     }
 
     private bool IsOnTheMove(PlayerCommand command)
@@ -243,8 +243,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _paralysisDuration.Start(seconds);
         _paralysisImmunity.Start(seconds + ParalysisImmunitySeconds);
         _walkOrder.Cancel();
-        InterruptPortal("Portal interrompido");
-        MessageRaised?.Invoke("Paralisado!");
+        InterruptPortal(Localize("Portal interrompido"));
+        MessageRaised?.Invoke(Localize("Paralisado!"));
         QueueRedraw();
     }
 
@@ -305,7 +305,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             QueueRedraw();
             open();
         });
-        RaiseMessage("Abrindo portal... fique parado");
+        RaiseMessage(Localize("Abrindo portal... fique parado"));
     }
 
     public void TakeDamage(float amount, float slow = 0f)
@@ -320,7 +320,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         if (GD.Randf() < Math.Min(MaximumBlockChance, Character.Stats.BlockChance + Style.BlockChanceBonus))
         {
             Style.RecordBlock();
-            MessageRaised?.Invoke("Bloqueado!");
+            MessageRaised?.Invoke(Localize("Bloqueado!"));
             return;
         }
 
@@ -333,7 +333,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             _slowDuration.Start(SlowSeconds);
         }
 
-        InterruptPortal("Portal interrompido");
+        InterruptPortal(Localize("Portal interrompido"));
         Damaged?.Invoke(this);
         if (IsAlive)
         {
@@ -479,7 +479,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             || command.RequestedSkillSlots.Count > 0;
         if (isActing)
         {
-            InterruptPortal("Portal cancelado");
+            InterruptPortal(Localize("Portal cancelado"));
             return;
         }
 
@@ -602,7 +602,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         if (!belt.TryDrink(potion))
         {
-            RaiseMessage($"{potion.Name}: faltam cargas");
+            RaiseMessage(Localize($"{potion.Name}: faltam cargas"));
             return;
         }
 
@@ -631,7 +631,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         var potion = _catalog.GetPotion(type);
         if (!Character.TryConsumePotion(type))
         {
-            RaiseMessage($"Sem {potion.Name}");
+            RaiseMessage(Localize($"Sem {potion.Name}"));
             return;
         }
 
@@ -675,7 +675,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     {
         if (Character.Skills.FindInSlot(slotIndex) is not { } profile)
         {
-            RaiseMessage("Espaço vazio: aprenda magias na árvore (K)");
+            RaiseMessage(Localize("Espaço vazio: aprenda magias na árvore (K)"));
             return;
         }
 
@@ -716,7 +716,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         if (_sustainedSkills.IsActive(profile.Skill.Id))
         {
             skillCooldown.Start(_sustainedSkills.Stop(profile.Skill.Id));
-            RaiseMessage($"{profile.Skill.Name} desligado");
+            RaiseMessage(Localize($"{profile.Skill.Name} desligado"));
             return;
         }
 
@@ -745,7 +745,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         if (!IsInTown && !Vitals.TrySpendFor(profile))
         {
             _sustainedSkills.Stop(profile.Skill.Id);
-            RaiseMessage($"Sem mana: {profile.Skill.Name} desligado");
+            RaiseMessage(Localize($"Sem mana: {profile.Skill.Name} desligado"));
             return;
         }
 
@@ -756,8 +756,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     private string DescribeMissingCost(SkillProfile profile)
     {
         return profile.Skill.ResourceCost > 0f && Vitals.Resource is { } resource
-            ? $"{resource.Definition.Name} insuficiente"
-            : "Mana insuficiente";
+            ? Localize($"{resource.Definition.Name} insuficiente")
+            : Localize("Mana insuficiente");
     }
 
     private SkillProfile EmpowerWithResource(SkillProfile profile)

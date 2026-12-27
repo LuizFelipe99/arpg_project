@@ -5,13 +5,13 @@ namespace ArpgBase.Interface.Workbench;
 
 public partial class ItemCraftDetails : PanelContainer
 {
-    private const string NoAffixText = "Este item não tem bônus.";
-    private const string NoSocketText = "Este item não tem encaixes.";
+    private static string NoAffixText => Localize("Este item não tem bônus.");
+    private static string NoSocketText => Localize("Este item não tem encaixes.");
 
     private readonly CraftRowList _affixList = new();
     private readonly CraftRowList _socketList = new();
-    private readonly Label _affixTitle = WorkbenchStyle.CreateTitle("Bônus do item");
-    private readonly Label _socketTitle = WorkbenchStyle.CreateTitle("Encaixes");
+    private readonly Label _affixTitle = WorkbenchStyle.CreateTitle(Localize("Bônus do item"));
+    private readonly Label _socketTitle = WorkbenchStyle.CreateTitle(Localize("Encaixes"));
     private readonly Label _noAffixLabel = WorkbenchStyle.CreateLabel(12, WorkbenchStyle.MutedColor, NoAffixText);
     private readonly Label _noSocketLabel = WorkbenchStyle.CreateLabel(12, WorkbenchStyle.MutedColor, NoSocketText);
     private readonly Label _extraTitle = WorkbenchStyle.CreateTitle(string.Empty);
@@ -50,7 +50,7 @@ public partial class ItemCraftDetails : PanelContainer
         if (item is null)
         {
             DisplayRows(false, [], []);
-            DisplayExtra("Como funciona", _introduction);
+            DisplayExtra(Localize("Como funciona"), _introduction);
             return;
         }
 
@@ -60,7 +60,7 @@ public partial class ItemCraftDetails : PanelContainer
         DisplayRows(true, _showsSockets ? _forecast.ListSockets(item, essence, gem) : [], affixRows);
         if (previousItem is not null)
         {
-            DisplayExtra("Saíram", string.Join("\n", _forecast.ListLostAffixes(previousItem, item)));
+            DisplayExtra(Localize("Saíram"), string.Join("\n", _forecast.ListLostAffixes(previousItem, item)));
             return;
         }
 

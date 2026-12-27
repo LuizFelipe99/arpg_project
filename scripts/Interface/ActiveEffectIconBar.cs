@@ -9,8 +9,8 @@ public partial class ActiveEffectIconBar : HBoxContainer
     private const int IconSpacing = 6;
     private const string TitleColorHex = "f2e6c8";
     private const string MutedColorHex = "a8a3b8";
-    private const string BoonTitle = "Bônus";
-    private const string BaneTitle = "Risco";
+    private static string BoonTitle => Localize("Bônus");
+    private static string BaneTitle => Localize("Risco");
 
     private readonly List<ActiveEffectIcon> _icons = [];
     private PotionBelt _belt = null!;
@@ -71,7 +71,7 @@ public partial class ActiveEffectIconBar : HBoxContainer
         var lines = new List<string> { $"[color=#{TitleColorHex}]{effect.Name}[/color]" };
         lines.AddRange(DescribeGroup(BoonTitle, sourceEffects.Where(sourceEffect => sourceEffect.Bonus >= 0f)));
         lines.AddRange(DescribeGroup(BaneTitle, sourceEffects.Where(sourceEffect => sourceEffect.Bonus < 0f)));
-        lines.Add($"[color=#{MutedColorHex}]Termina em {FormatTime(_belt.GetRemainingSeconds(effect))}[/color]");
+        lines.Add(Localize($"[color=#{MutedColorHex}]Termina em {FormatTime(_belt.GetRemainingSeconds(effect))}[/color]"));
         return string.Join("\n", lines);
     }
 

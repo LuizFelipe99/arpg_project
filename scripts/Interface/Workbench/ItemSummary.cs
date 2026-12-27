@@ -6,8 +6,8 @@ namespace ArpgBase.Interface.Workbench;
 
 public partial class ItemSummary : PanelContainer
 {
-    private const string EmptyTitle = "Escolha um item da mochila";
-    private const string EmptyDetails = "Clique nele para trazer para a bancada.\nItens equipados precisam ser tirados antes.";
+    private static string EmptyTitle => Localize("Escolha um item da mochila");
+    private static string EmptyDetails => Localize("Clique nele para trazer para a bancada.\nItens equipados precisam ser tirados antes.");
 
     private static readonly Vector2 SlotSize = new(72f, 72f);
 
@@ -42,12 +42,12 @@ public partial class ItemSummary : PanelContainer
         var rarity = _catalog.GetRarity(item.RarityId);
         var measuredStats = _measurer.Measure(item);
         var quality = ItemStatMeasurer.CalculateItemQuality(measuredStats) is { } itemQuality
-            ? $"  •  qualidade {itemQuality * 100f:0}%"
+            ? Localize($"  •  qualidade {itemQuality * 100f:0}%")
             : string.Empty;
         DisplayTexts(
             definition.Name,
-            $"{ItemTypeNames.Describe(definition)}  •  {rarity.Name}  •  nível {item.ItemLevel}{quality}\n"
-                + $"Base: {StatFormatter.Describe(measuredStats[0].Roll)}",
+            Localize($"{ItemTypeNames.Describe(definition)}  •  {rarity.Name}  •  nível {item.ItemLevel}{quality}\n"
+                + $"Base: {StatFormatter.Describe(measuredStats[0].Roll)}"),
             Color.FromHtml(rarity.ColorHex));
     }
 

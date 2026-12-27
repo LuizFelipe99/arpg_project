@@ -7,7 +7,7 @@ public partial class StashTabBar : HBoxContainer
 {
     public const int CurrencyTabIndex = -1;
 
-    private const string CurrencyTabTitle = "Moedas";
+    private static string CurrencyTabTitle => Localize("Moedas");
     private const int ScrollStep = 160;
 
     private static readonly Color CurrencyTabColor = new(0.85f, 0.7f, 0.35f);
@@ -65,8 +65,8 @@ public partial class StashTabBar : HBoxContainer
 
         _buyButton.Disabled = !_stash.CanBuyTab;
         _buyButton.TooltipText = _stash.CanBuyTab
-            ? $"Comprar uma aba nova por {_stash.NextTabPrice:N0} de ouro"
-            : "Limite de abas atingido";
+            ? Localize($"Comprar uma aba nova por {_stash.NextTabPrice:N0} de ouro")
+            : Localize("Limite de abas atingido");
         RefreshList();
     }
 
@@ -111,13 +111,13 @@ public partial class StashTabBar : HBoxContainer
         listMenu.AddItem(CurrencyTabTitle, CurrencyTabIndex + 1);
         for (var tabIndex = 0; tabIndex < _stash.Tabs.Count; tabIndex++)
         {
-            listMenu.AddItem(_stash.Tabs[tabIndex].Name, tabIndex + 1);
+            listMenu.AddItem(_stash.DescribeTab(tabIndex), tabIndex + 1);
         }
     }
 
     private string DescribeTitle(int tabIndex)
     {
-        return tabIndex == CurrencyTabIndex ? CurrencyTabTitle : _stash.Tabs[tabIndex].Name;
+        return tabIndex == CurrencyTabIndex ? CurrencyTabTitle : _stash.DescribeTab(tabIndex);
     }
 
     private Color DescribeColor(int tabIndex)

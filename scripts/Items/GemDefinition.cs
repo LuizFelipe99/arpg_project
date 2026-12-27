@@ -35,12 +35,14 @@ public sealed record GemRules(
 public sealed record GemDefinition(GemType Type, int QualityIndex, GemQuality Quality, int MaximumQualityIndex)
 {
     public string Id => CreateId(Type.Id, QualityIndex);
-    public string Name => $"{Type.Name} {(Type.IsFeminine ? Quality.FeminineName : Quality.Name)}";
+    public string Name => IsTranslating ? $"{QualityName} {Type.Name}" : $"{Type.Name} {QualityName}";
     public string IconPath => $"res://assets/gems/gem_{Type.Id}_{QualityIndex + 1}.png";
     public string ColorHex => Type.ColorHex;
     public bool CanUpgrade => QualityIndex < MaximumQualityIndex;
 
     public StatRange Range => new(Type.Stat, Type.PerfectValue * Quality.Power, Type.PerfectValue * Quality.Power, Type.ScalesWithLevel);
+
+    private string QualityName => Type.IsFeminine ? Quality.FeminineName : Quality.Name;
 
     public static string CreateId(string typeId, int qualityIndex) => $"gem_{typeId}_{qualityIndex + 1}";
 }

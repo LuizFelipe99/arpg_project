@@ -75,13 +75,13 @@ public partial class GameRoom : Node
         var peer = new ENetMultiplayerPeer();
         if (peer.CreateServer(Port, MaximumGuestCount) != Error.Ok)
         {
-            Notify($"Não foi possível abrir a sala. A porta {Port} já está em uso?");
+            Notify(Localize($"Não foi possível abrir a sala. A porta {Port} já está em uso?"));
             return;
         }
 
         Multiplayer.MultiplayerPeer = peer;
         IsOpen = true;
-        Notify("Sala aberta. Passe um dos seus endereços para os amigos.");
+        Notify(Localize("Sala aberta. Passe um dos seus endereços para os amigos."));
     }
 
     public void Join(string address)
@@ -90,17 +90,17 @@ public partial class GameRoom : Node
         var peer = new ENetMultiplayerPeer();
         if (address.Length == 0 || peer.CreateClient(address, Port) != Error.Ok)
         {
-            Notify("Endereço inválido.");
+            Notify(Localize("Endereço inválido."));
             return;
         }
 
         Multiplayer.MultiplayerPeer = peer;
-        Notify("Conectando...");
+        Notify(Localize("Conectando..."));
     }
 
     public void Leave()
     {
-        Close("Você saiu da sala.");
+        Close(Localize("Você saiu da sala."));
     }
 
     public void Refresh()
@@ -119,7 +119,7 @@ public partial class GameRoom : Node
     {
         if (protocolVersion != ProtocolVersion)
         {
-            Notify("Um jogador da sala está com outra versão do jogo.");
+            Notify(Localize("Um jogador da sala está com outra versão do jogo."));
             return;
         }
 
@@ -132,7 +132,7 @@ public partial class GameRoom : Node
 
         _memberNames[memberId] = memberName.Left(MaximumNameLength);
         MemberJoined?.Invoke(memberId);
-        Notify($"{_memberNames[memberId]} está na sala.");
+        Notify(Localize($"{_memberNames[memberId]} está na sala."));
     }
 
     private void GreetMember(long memberId)
@@ -145,11 +145,11 @@ public partial class GameRoom : Node
         if (Multiplayer.IsServer())
         {
             Multiplayer.MultiplayerPeer.DisconnectPeer(memberId);
-            Notify($"Um jogador no modo {DescribeMode(isOnline)} tentou entrar. A sala é {DescribeMode(!isOnline)}.");
+            Notify(Localize($"Um jogador no modo {DescribeMode(isOnline)} tentou entrar. A sala é {DescribeMode(!isOnline)}."));
             return;
         }
 
-        Close($"Esta sala é do modo {DescribeMode(isOnline)}, e você está no {DescribeMode(!isOnline)}.");
+        Close(Localize($"Esta sala é do modo {DescribeMode(isOnline)}, e você está no {DescribeMode(!isOnline)}."));
     }
 
     private static string DescribeMode(bool isOnline) => isOnline ? "online" : "offline";
@@ -159,24 +159,24 @@ public partial class GameRoom : Node
         MemberLeft?.Invoke((int)memberId);
         if (_memberNames.Remove((int)memberId, out var memberName))
         {
-            Notify($"{memberName} saiu da sala.");
+            Notify(Localize($"{memberName} saiu da sala."));
         }
     }
 
     private void HandleConnection()
     {
         IsOpen = true;
-        Notify("Você entrou na sala.");
+        Notify(Localize("Você entrou na sala."));
     }
 
     private void HandleConnectionFailure()
     {
-        Close("Não foi possível conectar. Confira o endereço e se a sala está aberta.");
+        Close(Localize("Não foi possível conectar. Confira o endereço e se a sala está aberta."));
     }
 
     private void HandleHostDeparture()
     {
-        Close("A sala foi fechada.");
+        Close(Localize("A sala foi fechada."));
     }
 
     private void Close(string message)

@@ -12,7 +12,7 @@ public partial class JournalPanel : PanelContainer
     private const float QuestListHeight = 372f;
     private const int TextFontSize = 14;
     private const int DetailFontSize = 12;
-    private const string OptionalNotice = "As missões são opcionais: nenhum mapa, chefe ou Fenda depende delas.";
+    private static string OptionalNotice => Localize("As missões são opcionais: nenhum mapa, chefe ou Fenda depende delas.");
 
     private static readonly Color ChapterColor = new(0.93f, 0.72f, 0.28f);
     private static readonly Color StoryColor = new(0.82f, 0.79f, 0.74f);
@@ -57,7 +57,7 @@ public partial class JournalPanel : PanelContainer
         var content = new VBoxContainer { CustomMinimumSize = new Vector2(ContentWidth, 0f) };
         content.AddThemeConstantOverride("separation", 8);
         var header = new PanelHeader();
-        header.Initialize("Diário", Hide);
+        header.Initialize(Localize("Diário"), Hide);
         content.AddChild(header);
         var chapters = _character.Quests.Chapters;
         _tabs.Initialize(chapters.Select(chapter => chapter.Name).ToList(), 0);
@@ -115,8 +115,8 @@ public partial class JournalPanel : PanelContainer
         _tabs.Select(quests.Chapters.TakeWhile(chapter => chapter != _chapter).Count());
         ShrinkOnNextFrame();
         _claimAllButton.Visible = quests.ClaimableCount > 1;
-        _claimAllButton.Text = $"Receber tudo ({quests.ClaimableCount})";
-        _titleLabel.Text = isOpen ? _chapter.Title : "Página em branco";
+        _claimAllButton.Text = Localize($"Receber tudo ({quests.ClaimableCount})");
+        _titleLabel.Text = isOpen ? _chapter.Title : Localize("Página em branco");
         _storyLabel.Text = isOpen ? _chapter.Story : DescribeLock();
         foreach (var child in _questList.GetChildren())
         {
@@ -151,7 +151,7 @@ public partial class JournalPanel : PanelContainer
 
         var foundCount = memories.Count(entry => log.IsFound(entry.Memory));
         _questList.AddChild(new HSeparator());
-        _questList.AddChild(CreateLine($"Pedras da memória: {foundCount}/{memories.Count}", 16, ChapterColor));
+        _questList.AddChild(CreateLine(Localize($"Pedras da memória: {foundCount}/{memories.Count}"), 16, ChapterColor));
         foreach (var (memory, zone) in memories)
         {
             _questList.AddChild(log.IsFound(memory)
@@ -181,8 +181,8 @@ public partial class JournalPanel : PanelContainer
     private string DescribeLock()
     {
         return _chapter.RequiredDifficultyId is { } difficultyId
-            ? $"Vença a dificuldade {_catalog.GetDifficultyOrDefault(difficultyId).Name} para continuar a história."
-            : $"Derrote o chefe do Ato {_chapter.Act - 1} para continuar a história.";
+            ? Localize($"Vença a dificuldade {_catalog.GetDifficultyOrDefault(difficultyId).Name} para continuar a história.")
+            : Localize($"Derrote o chefe do Ato {_chapter.Act - 1} para continuar a história.");
     }
 
     private VBoxContainer CreateQuestEntry(QuestDefinition quest)
@@ -208,7 +208,7 @@ public partial class JournalPanel : PanelContainer
         {
             AddSteps(entry, quest);
             entry.AddChild(CreateLine(
-                $"Recompensa: {QuestTexts.DescribeReward(quest.Reward, _catalog)}", DetailFontSize, ChapterColor));
+                Localize($"Recompensa: {QuestTexts.DescribeReward(quest.Reward, _catalog)}"), DetailFontSize, ChapterColor));
         }
 
         return entry;
@@ -231,15 +231,15 @@ public partial class JournalPanel : PanelContainer
         var quests = _character.Quests;
         if (quests.IsClaimed(quest))
         {
-            return "Concluída";
+            return Localize("Concluída");
         }
 
         if (quests.CanClaim(quest))
         {
-            return "Pronta para receber";
+            return Localize("Pronta para receber");
         }
 
-        return quests.CurrentQuest == quest ? "Seguindo na tela" : "Ativa";
+        return quests.CurrentQuest == quest ? Localize("Seguindo na tela") : Localize("Ativa");
     }
 
     private Button CreateFollowButton(QuestDefinition quest)
@@ -247,11 +247,11 @@ public partial class JournalPanel : PanelContainer
         var isFollowed = _character.Quests.CurrentQuest == quest;
         var button = new Button
         {
-            Text = isFollowed ? "Seguindo" : "Seguir",
+            Text = isFollowed ? Localize("Seguindo") : Localize("Seguir"),
             FocusMode = FocusModeEnum.None,
             CustomMinimumSize = new Vector2(110f, 30f),
             Disabled = isFollowed,
-            TooltipText = "Mostra esta missão embaixo do minimapa"
+            TooltipText = Localize("Mostra esta missão embaixo do minimapa")
         };
         button.Pressed += () => _character.Quests.Follow(quest);
         return button;
@@ -261,7 +261,7 @@ public partial class JournalPanel : PanelContainer
     {
         var button = new Button
         {
-            Text = "Receber",
+            Text = Localize("Receber"),
             FocusMode = FocusModeEnum.None,
             CustomMinimumSize = new Vector2(110f, 30f),
             Disabled = !_character.Quests.CanClaim(quest)
@@ -274,7 +274,7 @@ public partial class JournalPanel : PanelContainer
     {
         if (_actions.IsBusy)
         {
-            ShowStatus("Espere o servidor responder", WarningColor);
+            ShowStatus(Localize("Espere o servidor responder"), WarningColor);
             return;
         }
 
@@ -285,7 +285,7 @@ public partial class JournalPanel : PanelContainer
     {
         if (_actions.IsBusy)
         {
-            ShowStatus("Espere o servidor responder", WarningColor);
+            ShowStatus(Localize("Espere o servidor responder"), WarningColor);
             return;
         }
 
@@ -300,7 +300,7 @@ public partial class JournalPanel : PanelContainer
             claimedCount++;
         }
 
-        ShowStatus($"{claimedCount} recompensas recebidas. Os equipamentos estão na mochila.", DoneColor);
+        ShowStatus(Localize($"{claimedCount} recompensas recebidas. Os equipamentos estão na mochila."), DoneColor);
     }
 
     private async Task<bool> RunClaimAsync(QuestDefinition quest)
@@ -312,7 +312,7 @@ public partial class JournalPanel : PanelContainer
         }
 
         ShowStatus(
-            outcome.IsCompleted ? $"Recebido: {DescribeDelivery(quest, outcome)}" : outcome.FailureReason,
+            outcome.IsCompleted ? Localize($"Recebido: {DescribeDelivery(quest, outcome)}") : outcome.FailureReason,
             outcome.IsCompleted ? DoneColor : WarningColor);
         RefreshWhenVisible();
         return outcome.IsCompleted;
@@ -321,7 +321,7 @@ public partial class JournalPanel : PanelContainer
     private string DescribeDelivery(QuestDefinition quest, ActionOutcome outcome)
     {
         return outcome.Item is { } item
-            ? $"{_catalog.GetItem(item.DefinitionId).Name} e {quest.Reward.Gold:N0} de ouro"
+            ? Localize($"{_catalog.GetItem(item.DefinitionId).Name} e {quest.Reward.Gold:N0} de ouro")
             : QuestTexts.DescribeReward(quest.Reward, _catalog);
     }
 

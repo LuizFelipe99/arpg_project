@@ -187,7 +187,7 @@ public partial class MapMechanicChannel : Node
     {
         if (!_room.Presence.NearbyPlayers.ContainsKey(LeaderId))
         {
-            _room.Notify($"Espere {_room.Expedition.LeaderName} voltar ao mapa para abrir o Strongbox.");
+            _room.Notify(Localize($"Espere {_room.Expedition.LeaderName} voltar ao mapa para abrir o Strongbox."));
             return;
         }
 

@@ -17,7 +17,7 @@ public sealed class TidalWaveAction(int waveCount) : IBossAction
     {
         if (_launchedWaves == 0)
         {
-            boss.Announce("Maré alta! Passe pela abertura!");
+            boss.Announce(Localize("Maré alta! Passe pela abertura!"));
         }
 
         _timeUntilWave -= elapsedSeconds;

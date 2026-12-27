@@ -8,7 +8,7 @@ public sealed record CraftOutcomes(string Title, IReadOnlyList<string> Lines);
 
 public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, GemSocketer socketer)
 {
-    private const string EmptySocketText = "Encaixe vazio";
+    private static string EmptySocketText => Localize("Encaixe vazio");
 
     public IReadOnlyList<CraftRowContent> ListAffixes(ItemInstance item, EssenceDefinition? essence, StatType? chosenStat)
     {
@@ -55,7 +55,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
         if (effect == EssenceEffect.OpenSocket)
         {
-            rows.Add(new CraftRowContent("Encaixe novo") { Tag = "abre", TagColor = WorkbenchStyle.GainColor });
+            rows.Add(new CraftRowContent(Localize("Encaixe novo")) { Tag = Localize("abre"), TagColor = WorkbenchStyle.GainColor });
         }
 
         return rows;
@@ -70,9 +70,9 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
         return essence.Effect switch
         {
-            EssenceEffect.RerollAffixes => CreateOutcomes("Bônus que podem entrar", ListRerollPossibilities(item)),
-            EssenceEffect.MutateAffix => CreateOutcomes("Um destes entra no lugar", crafter.ListMutationAffixes(item)),
-            EssenceEffect.SealSocket => CreateOutcomes("Um destes entra no item", crafter.ListSealAffixes(item)),
+            EssenceEffect.RerollAffixes => CreateOutcomes(Localize("Bônus que podem entrar"), ListRerollPossibilities(item)),
+            EssenceEffect.MutateAffix => CreateOutcomes(Localize("Um destes entra no lugar"), crafter.ListMutationAffixes(item)),
+            EssenceEffect.SealSocket => CreateOutcomes(Localize("Um destes entra no item"), crafter.ListSealAffixes(item)),
             EssenceEffect.AscendRarity => FindAscensionOutcomes(item),
             _ => null
         };
@@ -85,8 +85,8 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
             return essence.Description;
         }
 
-        return $"Sobe de {catalog.GetRarity(item.RarityId).Name} para {ascendedRarity.Name}. Os bônus atuais ficam iguais "
-            + $"e entram mais {crafter.CountAscensionAffixes(item, ascendedRarity)}.";
+        return Localize($"Sobe de {catalog.GetRarity(item.RarityId).Name} para {ascendedRarity.Name}. Os bônus atuais ficam iguais "
+            + $"e entram mais {crafter.CountAscensionAffixes(item, ascendedRarity)}.");
     }
 
     private CraftOutcomes? FindAscensionOutcomes(ItemInstance item)
@@ -97,7 +97,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         }
 
         var addedCount = crafter.CountAscensionAffixes(item, ascendedRarity);
-        return addedCount == 0 ? null : CreateOutcomes($"Entram mais {addedCount} destes", crafter.ListNewAffixes(item, ascendedRarity));
+        return addedCount == 0 ? null : CreateOutcomes(Localize($"Entram mais {addedCount} destes"), crafter.ListNewAffixes(item, ascendedRarity));
     }
 
     private IEnumerable<StatRangePreview> ListRerollPossibilities(ItemInstance item)
@@ -130,7 +130,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
         return row with
         {
-            Caption = $"faixa {StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}",
+            Caption = Localize($"faixa {StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}"),
             Quality = bounds.MeasureQuality(measured.Roll.Value)
         };
     }
@@ -142,13 +142,13 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         var isChosen = chosenStat == measured.Roll.Stat;
         return essence?.Effect switch
         {
-            EssenceEffect.RerollAffixes when !isAnchored => ("sai", WorkbenchStyle.ChangeColor),
-            EssenceEffect.RerollValues when measured.Bounds is { HasSpread: true } => ("novo valor", WorkbenchStyle.ChangeColor),
-            EssenceEffect.AnchorAffix when isChosen => ("ancorar", WorkbenchStyle.AnchorColor),
-            EssenceEffect.MutateAffix when isChosen => ("sai", WorkbenchStyle.ChangeColor),
-            _ when isAnchored => ("ancorado", WorkbenchStyle.AnchorColor),
+            EssenceEffect.RerollAffixes when !isAnchored => (Localize("sai"), WorkbenchStyle.ChangeColor),
+            EssenceEffect.RerollValues when measured.Bounds is { HasSpread: true } => (Localize("novo valor"), WorkbenchStyle.ChangeColor),
+            EssenceEffect.AnchorAffix when isChosen => (Localize("ancorar"), WorkbenchStyle.AnchorColor),
+            EssenceEffect.MutateAffix when isChosen => (Localize("sai"), WorkbenchStyle.ChangeColor),
+            _ when isAnchored => (Localize("ancorado"), WorkbenchStyle.AnchorColor),
             null => (string.Empty, WorkbenchStyle.MutedColor),
-            _ => ("fica", WorkbenchStyle.MutedColor)
+            _ => (Localize("fica"), WorkbenchStyle.MutedColor)
         };
     }
 
@@ -156,18 +156,18 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
     {
         if (previousRoll is null)
         {
-            return row with { Tag = "novo", TagColor = WorkbenchStyle.GainColor };
+            return row with { Tag = Localize("novo"), TagColor = WorkbenchStyle.GainColor };
         }
 
         var difference = roll.Value - previousRoll.Value;
         if (Mathf.IsZeroApprox(difference))
         {
-            return row with { Tag = "igual", TagColor = WorkbenchStyle.MutedColor };
+            return row with { Tag = Localize("igual"), TagColor = WorkbenchStyle.MutedColor };
         }
 
         return row with
         {
-            Tag = $"antes {StatFormatter.DescribeBonus(previousRoll.Stat, previousRoll.Value)}",
+            Tag = Localize($"antes {StatFormatter.DescribeBonus(previousRoll.Stat, previousRoll.Value)}"),
             TagColor = difference > 0f ? WorkbenchStyle.GainColor : WorkbenchStyle.LossColor
         };
     }
@@ -180,7 +180,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
     private CraftRowContent CreateGemRow(SocketedGem socketedGem)
     {
         var gem = catalog.FindGem(socketedGem.GemId);
-        return new CraftRowContent(StatFormatter.Describe(socketedGem.Roll)) { Caption = gem?.Name ?? "Gema", IconPath = gem?.IconPath };
+        return new CraftRowContent(StatFormatter.Describe(socketedGem.Roll)) { Caption = gem?.Name ?? Localize("Gema"), IconPath = gem?.IconPath };
     }
 
     private CraftRowContent CreateIncomingGemRow(ItemInstance item, GemDefinition gem)
@@ -189,7 +189,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         {
             Caption = gem.Name,
             IconPath = gem.IconPath,
-            Tag = "entra",
+            Tag = Localize("entra"),
             TagColor = WorkbenchStyle.GainColor
         };
     }
@@ -199,7 +199,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         return new CraftRowContent(EmptySocketText)
         {
             TextColor = WorkbenchStyle.MutedColor,
-            Tag = isSealing ? "fecha" : string.Empty,
+            Tag = isSealing ? Localize("fecha") : string.Empty,
             TagColor = WorkbenchStyle.ChangeColor
         };
     }

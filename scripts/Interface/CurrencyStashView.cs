@@ -11,12 +11,12 @@ public partial class CurrencyStashView : VBoxContainer
     private const int SlotSpacing = 4;
     private const float CellSize = 56f;
     private const float GemCellSize = 50f;
-    private const string FailureStatus = "Não foi possível salvar o baú. Nada mudou.";
-    private const string FullStatus = "Você já carrega o máximo desta moeda.";
-    private const string WithdrawHint = "Clique: tirar 1   •   Shift + clique: tirar tudo\nBotão direito: escolher a quantidade";
-    private const string UsageText = "Clique: tirar 1   •   Shift + clique: tirar tudo   •   Botão direito: quantidade\n"
+    private static string FailureStatus => Localize("Não foi possível salvar o baú. Nada mudou.");
+    private static string FullStatus => Localize("Você já carrega o máximo desta moeda.");
+    private static string WithdrawHint => Localize("Clique: tirar 1   •   Shift + clique: tirar tudo\nBotão direito: escolher a quantidade");
+    private static string UsageText => Localize("Clique: tirar 1   •   Shift + clique: tirar tudo   •   Botão direito: quantidade\n"
         + "Para guardar, clique nas essências ou nas gemas da aba Cristais do inventário.\n"
-        + "Só você vê. Vale para todos os seus personagens.";
+        + "Só você vê. Vale para todos os seus personagens.");
 
     private readonly CurrencyBoard _board = new();
     private readonly Label _statusLabel = new() { HorizontalAlignment = HorizontalAlignment.Center };
@@ -50,7 +50,7 @@ public partial class CurrencyStashView : VBoxContainer
         var carriedCount = _character.FindCurrencyPouch(currencyId).Count(currencyId);
         if (carriedCount == 0)
         {
-            _statusLabel.Text = "Você não tem esta moeda.";
+            _statusLabel.Text = Localize("Você não tem esta moeda.");
             return;
         }
 
@@ -83,7 +83,7 @@ public partial class CurrencyStashView : VBoxContainer
     {
         if (_currencyStash.Count(currency.Id) == 0)
         {
-            _statusLabel.Text = "O baú não tem esta moeda.";
+            _statusLabel.Text = Localize("O baú não tem esta moeda.");
             return;
         }
 

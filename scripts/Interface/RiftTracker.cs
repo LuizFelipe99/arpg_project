@@ -51,7 +51,7 @@ public partial class RiftTracker : VBoxContainer
             return;
         }
 
-        _titleLabel.Text = $"Fenda nível {run.Plan.Level}";
+        _titleLabel.Text = Localize($"Fenda nível {run.Plan.Level}");
         _rulesLabel.Text = RiftTexts.DescribeModifiers(run.Plan.Modifiers);
         _rulesLabel.Visible = run.Plan.Modifiers.Count > 0;
     }

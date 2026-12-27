@@ -18,7 +18,7 @@ public sealed class ContagionAction : IBossAction
         {
             _hasInfected = true;
             boss.Hazards.Add(new ContagionHazard(MarkSeconds, PuddleRadius, PuddleSeconds, boss.Traits.ContagionDamage));
-            boss.Announce("Contágio! Você deixa veneno por onde passa: não volte pelo mesmo caminho.");
+            boss.Announce(Localize("Contágio! Você deixa veneno por onde passa: não volte pelo mesmo caminho."));
         }
 
         _elapsedSeconds += elapsedSeconds;

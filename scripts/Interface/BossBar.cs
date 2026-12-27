@@ -37,8 +37,8 @@ public partial class BossBar : VBoxContainer
             .ToList();
         var resisted = resistances.Where(entry => entry.Resistance > 0f).Select(DescribeEntry).ToList();
         var weak = resistances.Where(entry => entry.Resistance < 0f).Select(DescribeEntry).ToList();
-        var resistedPart = resisted.Count > 0 ? $"  •  Resiste: {string.Join(", ", resisted)}" : string.Empty;
-        var weakPart = weak.Count > 0 ? $"  •  Fraco: {string.Join(", ", weak)}" : string.Empty;
+        var resistedPart = resisted.Count > 0 ? Localize($"  •  Resiste: {string.Join(", ", resisted)}") : string.Empty;
+        var weakPart = weak.Count > 0 ? Localize($"  •  Fraco: {string.Join(", ", weak)}") : string.Empty;
         return resistedPart + weakPart;
     }
 
@@ -51,11 +51,11 @@ public partial class BossBar : VBoxContainer
     {
         if (boss.IsShielded)
         {
-            return $"{boss.Definition.Name}  •  PROTEGIDO";
+            return Localize($"{boss.Definition.Name}  •  PROTEGIDO");
         }
 
         return boss.IsVulnerable
-            ? $"{boss.Definition.Name}  •  VULNERÁVEL (+50% de dano)"
-            : $"{boss.Definition.Name}  •  Fase {boss.Phase}";
+            ? Localize($"{boss.Definition.Name}  •  VULNERÁVEL (+50% de dano)")
+            : Localize($"{boss.Definition.Name}  •  Fase {boss.Phase}");
     }
 }

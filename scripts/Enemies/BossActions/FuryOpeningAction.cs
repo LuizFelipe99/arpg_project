@@ -12,7 +12,7 @@ public sealed class FuryOpeningAction : IBossAction
         if (!_hasAnnounced)
         {
             _hasAnnounced = true;
-            boss.Announce("FÚRIA! Três saltos seguidos!");
+            boss.Announce(Localize("FÚRIA! Três saltos seguidos!"));
         }
 
         return _leaps.Advance(boss, target, elapsedSeconds);

@@ -13,8 +13,8 @@ public sealed class AccountApi(HttpClient client)
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan ConnectionLifetime = TimeSpan.FromMinutes(10);
-    private static readonly ApiFailure Unreachable =
-        new(ApiFailureKind.Unreachable, "O servidor não respondeu. Confira o endereço e se ele está ligado.");
+    private static ApiFailure Unreachable =>
+        new(ApiFailureKind.Unreachable, Localize("O servidor não respondeu. Confira o endereço e se ele está ligado."));
 
     private volatile bool _acceptsCompression;
 
@@ -132,10 +132,11 @@ public sealed class AccountApi(HttpClient client)
         var problem = await ReadProblemAsync(response);
         if (response.StatusCode == HttpStatusCode.Unauthorized && problem?.Code is null)
         {
-            return new ApiFailure(ApiFailureKind.SignedOut, "Sua sessão terminou. Entre de novo.");
+            return new ApiFailure(ApiFailureKind.SignedOut, Localize("Sua sessão terminou. Entre de novo."));
         }
 
-        return new ApiFailure(ApiFailureKind.Rejected, problem?.Detail ?? "O servidor recusou o pedido.");
+        return new ApiFailure(
+            ApiFailureKind.Rejected, LocalizeMessage(problem?.Detail ?? Localizable("O servidor recusou o pedido.")));
     }
 
     private static async Task<ApiProblem?> ReadProblemAsync(HttpResponseMessage response)

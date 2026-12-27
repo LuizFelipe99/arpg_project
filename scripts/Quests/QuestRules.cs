@@ -38,7 +38,7 @@ public sealed record QuestChapter(
     IReadOnlyList<QuestDefinition> Quests,
     string? RequiredDifficultyId = null)
 {
-    public string Name => Act > 0 ? $"Ato {Act}" : "Epílogo";
+    public string Name => Act > 0 ? Localize($"Ato {Act}") : Localize("Epílogo");
 }
 
 public sealed record BossLines(string Awakening, string Defeat);

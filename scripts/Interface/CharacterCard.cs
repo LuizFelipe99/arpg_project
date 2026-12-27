@@ -8,8 +8,8 @@ namespace ArpgBase.Interface;
 public partial class CharacterCard : PanelContainer
 {
     private const float PortraitSize = 84f;
-    private const string DeleteText = "Excluir";
-    private const string ConfirmationText = "Confirmar?";
+    private static string DeleteText => Localize("Excluir");
+    private static string ConfirmationText => Localize("Confirmar?");
 
     private static readonly Color BackgroundColor = new(0.11f, 0.1f, 0.15f, 0.95f);
     private static readonly Color BorderColor = new(0.45f, 0.34f, 0.2f);
@@ -33,13 +33,13 @@ public partial class CharacterCard : PanelContainer
             SizeFlagsVertical = SizeFlags.ShrinkCenter
         };
         description.AddChild(CreateLabel(save.Name, 20, Colors.White));
-        description.AddChild(CreateLabel($"{characterClass.Name}  •  Nível {Character.LimitLevel(save.Level)}", 14, DetailColor));
+        description.AddChild(CreateLabel(Localize($"{characterClass.Name}  •  Nível {Character.LimitLevel(save.Level)}"), 14, DetailColor));
         description.AddChild(CreateLabel(
-            $"{difficulty.Name}  •  Ato {town.Act}, {town.Name}", 13, Color.FromHtml(difficulty.ColorHex)));
+            Localize($"{difficulty.Name}  •  Ato {town.Act}, {town.Name}"), 13, Color.FromHtml(difficulty.ColorHex)));
         if (save.HighestRiftLevel > 0)
         {
             description.AddChild(CreateLabel(
-                $"Maior Fenda vencida: nível {save.HighestRiftLevel}", 13, Color.FromHtml(catalog.Rifts.ColorHex)));
+                Localize($"Maior Fenda vencida: nível {save.HighestRiftLevel}"), 13, Color.FromHtml(catalog.Rifts.ColorHex)));
         }
 
         var row = new HBoxContainer();
@@ -69,7 +69,7 @@ public partial class CharacterCard : PanelContainer
 
     private VBoxContainer CreateButtons()
     {
-        var playButton = new Button { Text = "Jogar", CustomMinimumSize = new Vector2(116f, 40f) };
+        var playButton = new Button { Text = Localize("Jogar"), CustomMinimumSize = new Vector2(116f, 40f) };
         playButton.Pressed += () => PlayRequested?.Invoke();
         var deleteButton = new Button { Text = DeleteText };
         deleteButton.Pressed += () => ConfirmDeletion(deleteButton);

@@ -28,8 +28,8 @@ public partial class RiftPanel : PanelContainer
     private readonly Button _lowerButton = CreateButton("−", StepButtonSize);
     private readonly Button _raiseButton = CreateButton("+", StepButtonSize);
     private readonly Button _openButton = CreateButton(string.Empty, new Vector2(320f, 40f));
-    private readonly Button _levelsTab = CreateTab("Níveis");
-    private readonly Button _bossesTab = CreateTab("Chefes");
+    private readonly Button _levelsTab = CreateTab(Localize("Níveis"));
+    private readonly Button _bossesTab = CreateTab(Localize("Chefes"));
     private readonly VBoxContainer _levelsPage = new();
     private readonly VBoxContainer _bossesPage = new();
     private readonly RiftBossPathView _bossPath = new();
@@ -120,7 +120,7 @@ public partial class RiftPanel : PanelContainer
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 10);
         var header = new PanelHeader();
-        header.Initialize("Fendas", Hide);
+        header.Initialize(Localize("Fendas"), Hide);
         content.AddChild(header);
         content.AddChild(CreateTabRow());
         BuildLevelsPage();
@@ -146,7 +146,7 @@ public partial class RiftPanel : PanelContainer
     private void BuildLevelsPage()
     {
         _levelsPage.AddThemeConstantOverride("separation", 10);
-        _levelsPage.AddChild(CreateText("Mapas sorteados com monstros misturados. Encha a barra com abates, vença o guardião dentro do tempo e libere o próximo nível."));
+        _levelsPage.AddChild(CreateText(Localize("Mapas sorteados com monstros misturados. Encha a barra com abates, vença o guardião dentro do tempo e libere o próximo nível.")));
         _recordLabel.Modulate = RecordColor;
         _levelsPage.AddChild(_recordLabel);
         _levelsPage.AddChild(CreateLevelSelector());
@@ -159,7 +159,7 @@ public partial class RiftPanel : PanelContainer
     private void BuildBossesPage()
     {
         _bossesPage.AddThemeConstantOverride("separation", 10);
-        _bossesPage.AddChild(CreateText($"A cada {FindBossLevelStep()} níveis de Fenda vencidos, um chefe é liberado. Derrote-o para abrir os níveis seguintes."));
+        _bossesPage.AddChild(CreateText(Localize($"A cada {FindBossLevelStep()} níveis de Fenda vencidos, um chefe é liberado. Derrote-o para abrir os níveis seguintes.")));
         _bossesPage.AddChild(CreateCentered(_bossPath));
         _tormentSummaryLabel.Modulate = TormentColor;
         _bossesPage.AddChild(_tormentSummaryLabel);
@@ -243,15 +243,15 @@ public partial class RiftPanel : PanelContainer
     {
         var world = _character.World;
         _recordLabel.Text = world.HighestRiftLevel > 0
-            ? $"Maior nível vencido: {world.HighestRiftLevel}"
-            : "Nenhuma Fenda vencida ainda";
-        _levelLabel.Text = $"Nível {_selectedLevel}";
+            ? Localize($"Maior nível vencido: {world.HighestRiftLevel}")
+            : Localize("Nenhuma Fenda vencida ainda");
+        _levelLabel.Text = Localize($"Nível {_selectedLevel}");
         _lowerButton.Disabled = _selectedLevel <= 1;
         _raiseButton.Disabled = _selectedLevel >= world.HighestOpenableRiftLevel;
         _detailsLabel.Text = DescribeLevel(_planner.Preview(_selectedLevel));
         var blockReason = _findBlockReason();
         _hintLabel.Text = blockReason ?? DescribeLevelHint(world);
-        _openButton.Text = $"Abrir Fenda nível {_selectedLevel}";
+        _openButton.Text = Localize($"Abrir Fenda nível {_selectedLevel}");
         _openButton.Disabled = blockReason is not null;
     }
 
@@ -263,11 +263,11 @@ public partial class RiftPanel : PanelContainer
             && world.HasUnlocked(blockingBoss);
         if (!isAtGate)
         {
-            return "Voltar à cidade no meio encerra a Fenda.";
+            return Localize("Voltar à cidade no meio encerra a Fenda.");
         }
 
         var name = _catalog.GetEnemy(blockingBoss!.EnemyId).Name;
-        return $"Para abrir o nível {blockingBoss.UnlockRiftLevel + 1}, derrote {name} na aba Chefes.";
+        return Localize($"Para abrir o nível {blockingBoss.UnlockRiftLevel + 1}, derrote {name} na aba Chefes.");
     }
 
     private void RefreshBosses()
@@ -275,7 +275,7 @@ public partial class RiftPanel : PanelContainer
         RefreshTormentSummary();
         if (_bossPath.SelectedBoss is not { } boss)
         {
-            _bossTitleLabel.Text = "Nenhum chefe ainda";
+            _bossTitleLabel.Text = Localize("Nenhum chefe ainda");
             _bossStatusLabel.Text = string.Empty;
             _bossMechanicsLabel.Text = string.Empty;
             _bossHintLabel.Text = string.Empty;
@@ -287,7 +287,7 @@ public partial class RiftPanel : PanelContainer
         var world = _character.World;
         var name = _catalog.GetEnemy(boss.EnemyId).Name;
         var isUnlocked = world.HasUnlocked(boss);
-        _bossTitleLabel.Text = isUnlocked ? name : "Chefe bloqueado";
+        _bossTitleLabel.Text = isUnlocked ? name : Localize("Chefe bloqueado");
         _bossTitleLabel.Modulate = Color.FromHtml(boss.ColorHex);
         _bossStatusLabel.Text = DescribeBossStatus(boss, world);
         _bossMechanicsScroll.ScrollVertical = 0;
@@ -303,22 +303,22 @@ public partial class RiftPanel : PanelContainer
         var roomBlockReason = _findBlockReason();
         var fightMode = boss.IsFinal ? RiftFightMode.Final : RiftFightMode.Normal;
         var fightBlockReason = roomBlockReason ?? _findBossBlockReason(boss, fightMode);
-        _bossHintLabel.Text = fightBlockReason ?? "Sem tempo limite. Morrer leva você para a cidade.";
+        _bossHintLabel.Text = fightBlockReason ?? Localize("Sem tempo limite. Morrer leva você para a cidade.");
         _fightButton.Visible = true;
-        _fightButton.Text = isUnlocked ? $"Enfrentar {name.Split(',')[0]}" : DescribeLockedFight(boss);
+        _fightButton.Text = isUnlocked ? Localize($"Enfrentar {name.Split(',')[0]}") : DescribeLockedFight(boss);
         _fightButton.Disabled = fightBlockReason is not null;
         var keyCount = _character.TormentKeys.Count(TormentRules.FindKeyId(boss.Id));
         var tormentBlockReason = roomBlockReason ?? _findBossBlockReason(boss, RiftFightMode.Torment);
         _tormentButton.Visible = !boss.IsFinal && _character.World.HasReachedTorment;
         _fightButton.CustomMinimumSize = _tormentButton.Visible ? SharedFightButtonSize : SingleFightButtonSize;
-        _tormentButton.Text = keyCount == 1 ? "Tormento (1 chave)" : $"Tormento ({keyCount} chaves)";
+        _tormentButton.Text = keyCount == 1 ? Localize("Tormento (1 chave)") : Localize($"Tormento ({keyCount} chaves)");
         _tormentButton.Disabled = tormentBlockReason is not null;
-        _tormentButton.TooltipText = tormentBlockReason ?? "Enfrentar no Tormento: gasta 1 Chave do Tormento deste chefe.";
+        _tormentButton.TooltipText = tormentBlockReason ?? Localize("Enfrentar no Tormento: gasta 1 Chave do Tormento deste chefe.");
     }
 
     private static string DescribeLockedFight(RiftBossDefinition boss)
     {
-        return boss.IsFinal ? "Junte os quatro Selos do Tormento" : $"Vença a Fenda nível {boss.UnlockRiftLevel}";
+        return boss.IsFinal ? Localize("Junte os quatro Selos do Tormento") : Localize($"Vença a Fenda nível {boss.UnlockRiftLevel}");
     }
 
     private void RefreshTormentSummary()
@@ -333,13 +333,13 @@ public partial class RiftPanel : PanelContainer
         var keys = _catalog.RiftBosses.Select(boss =>
             $"{_catalog.GetEnemy(boss.EnemyId).Name.Split(',')[0]} {_character.TormentKeys.Count(TormentRules.FindKeyId(boss.Id))}");
         _tormentSummaryLabel.Text =
-            $"Tormento  •  Selos {world.TormentSealCount}/{_catalog.RiftBosses.Count}\nChaves: {string.Join("  ·  ", keys)}";
+            Localize($"Tormento  •  Selos {world.TormentSealCount}/{_catalog.RiftBosses.Count}\nChaves: {string.Join("  ·  ", keys)}");
     }
 
     private string DescribeTormentMechanic(RiftBossDefinition boss)
     {
         return boss.TormentMechanic is { } mechanic && _character.World.HasReachedTorment
-            ? $"\n• {mechanic.Name} (Tormento): {mechanic.Description}"
+            ? Localize($"\n• {mechanic.Name} (Tormento): {mechanic.Description}")
             : string.Empty;
     }
 
@@ -357,14 +357,14 @@ public partial class RiftPanel : PanelContainer
         }
 
         var lines = uniques.Select(DescribeExclusiveDrop);
-        return $"\n\nDrops exclusivos (também pelos fragmentos na mercadora):\n{string.Join("\n", lines)}"
+        return Localize($"\n\nDrops exclusivos (também pelos fragmentos na mercadora):\n{string.Join("\n", lines)}")
             + DescribeBuildDrops(boss);
     }
 
     private string DescribeBuildDrops(RiftBossDefinition boss)
     {
         var buildNames = _catalog.FindBossBuilds(boss.EnemyId).Select(build => build.Name).ToList();
-        return buildNames.Count == 0 ? string.Empty : $"\nItens de build: {string.Join(", ", buildNames)}";
+        return buildNames.Count == 0 ? string.Empty : Localize($"\nItens de build: {string.Join(", ", buildNames)}");
     }
 
     private string DescribeExclusiveDrop(ItemDefinition unique)
@@ -372,7 +372,7 @@ public partial class RiftPanel : PanelContainer
         var familyName = _catalog.GetFamily(_catalog.GetClassOrDefault(unique.ClassId)).Name;
         return _character.FoundUniqueIds.Contains(unique.Id)
             ? $"• {unique.Name} ({familyName}): {unique.Unique!.Effect.Description}"
-            : $"• ??? ({familyName}, ainda não encontrado)";
+            : Localize($"• ??? ({familyName}, ainda não encontrado)");
     }
 
     private string DescribeBossStatus(RiftBossDefinition boss, WorldProgress world)
@@ -380,19 +380,19 @@ public partial class RiftPanel : PanelContainer
         if (boss.IsFinal)
         {
             return world.HasDefeated(boss)
-                ? "Derrotado  •  o topo das Fendas"
-                : $"Selos do Tormento: {world.TormentSealCount} de {_catalog.RiftBosses.Count}";
+                ? Localize("Derrotado  •  o topo das Fendas")
+                : Localize($"Selos do Tormento: {world.TormentSealCount} de {_catalog.RiftBosses.Count}");
         }
 
         if (world.HasDefeated(boss))
         {
-            var seal = world.HasTormentSeal(boss) ? "  •  Selo do Tormento" : string.Empty;
-            return $"Derrotado  •  força da Fenda nível {boss.UnlockRiftLevel}{seal}";
+            var seal = world.HasTormentSeal(boss) ? Localize("  •  Selo do Tormento") : string.Empty;
+            return Localize($"Derrotado  •  força da Fenda nível {boss.UnlockRiftLevel}{seal}");
         }
 
         return world.HasUnlocked(boss)
-            ? $"Liberado  •  libera a Fenda nível {boss.UnlockRiftLevel + 1}"
-            : $"Libera ao vencer a Fenda nível {boss.UnlockRiftLevel}";
+            ? Localize($"Liberado  •  libera a Fenda nível {boss.UnlockRiftLevel + 1}")
+            : Localize($"Libera ao vencer a Fenda nível {boss.UnlockRiftLevel}");
     }
 
     private void RequestBoss(bool isTorment)
@@ -417,15 +417,15 @@ public partial class RiftPanel : PanelContainer
     {
         var lines = new List<string>
         {
-            $"Monstros nível {preview.MonsterLevel}",
-            $"Vida dos monstros: +{preview.HealthBonus * 100f:0}% sobre o Inferno",
-            $"Dano dos monstros: +{preview.DamageBonus * 100f:0}% sobre o Inferno",
-            $"Raridade dos itens: +{preview.RarityBonus * 100f:0}% sobre o Inferno",
-            $"Tempo: {RiftTexts.FormatTime(preview.TimeLimitSeconds)} (morrer custa {_rules.DeathPenaltySeconds:0} s)",
-            $"Mecânicas no mapa: {preview.MechanicCount}",
+            Localize($"Monstros nível {preview.MonsterLevel}"),
+            Localize($"Vida dos monstros: +{preview.HealthBonus * 100f:0}% sobre o Inferno"),
+            Localize($"Dano dos monstros: +{preview.DamageBonus * 100f:0}% sobre o Inferno"),
+            Localize($"Raridade dos itens: +{preview.RarityBonus * 100f:0}% sobre o Inferno"),
+            Localize($"Tempo: {RiftTexts.FormatTime(preview.TimeLimitSeconds)} (morrer custa {_rules.DeathPenaltySeconds:0} s)"),
+            Localize($"Mecânicas no mapa: {preview.MechanicCount}"),
             preview.ModifierCount > 0
-                ? $"Regras sorteadas ao entrar: {preview.ModifierCount}"
-                : $"Regras sorteadas: a partir do nível {_rules.FindFirstModifierLevel()}"
+                ? Localize($"Regras sorteadas ao entrar: {preview.ModifierCount}")
+                : Localize($"Regras sorteadas: a partir do nível {_rules.FindFirstModifierLevel()}")
         };
         return string.Join("\n", lines);
     }

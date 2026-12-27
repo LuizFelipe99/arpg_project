@@ -49,7 +49,7 @@ public sealed class StoryTeller(QuestRules rules, Character character, Action<st
     {
         narrate(memory.Text, StoryTone.Narration);
         narrate(
-            $"Memória guardada no Diário [J]: {memories.FoundIds.Count}/{memories.Memories.Count}", StoryTone.Quest);
+            Localize($"Memória guardada no Diário [J]: {memories.FoundIds.Count}/{memories.Memories.Count}"), StoryTone.Quest);
     }
 
     private bool IsNewHero()

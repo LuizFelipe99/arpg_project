@@ -44,7 +44,7 @@ public partial class TrainingDummy : Enemy
         base._Draw();
         if (_group is null)
         {
-            DrawMeasurement(_meter, "Boneco de treino", NameBaseline);
+            DrawMeasurement(_meter, Localize("Boneco de treino"), NameBaseline);
             return;
         }
 
@@ -55,7 +55,7 @@ public partial class TrainingDummy : Enemy
 
         if (_showsGroupTotal)
         {
-            DrawMeasurement(_group.Meter, "Campo de treino: teste magias em área", GroupBaseline);
+            DrawMeasurement(_group.Meter, Localize("Campo de treino: teste magias em área"), GroupBaseline);
         }
     }
 
@@ -73,11 +73,11 @@ public partial class TrainingDummy : Enemy
             return;
         }
 
-        var struckSummary = _group is null ? string.Empty : $", {_group.StruckCount} alvos";
+        var struckSummary = _group is null ? string.Empty : Localize($", {_group.StruckCount} alvos");
         DrawCenteredText(
-            $"DPS {meter.DamagePerSecond:N0}", baseline - HeadlineSpacing, HeadlineFontSize, HeadlineColor);
+            Localize($"DPS {meter.DamagePerSecond:N0}"), baseline - HeadlineSpacing, HeadlineFontSize, HeadlineColor);
         DrawCenteredText(
-            $"{meter.TotalDamage:N0} de dano em {meter.MeasuredSeconds:0.0} s{struckSummary}",
+            Localize($"{meter.TotalDamage:N0} de dano em {meter.MeasuredSeconds:0.0} s{struckSummary}"),
             baseline,
             DetailFontSize,
             DetailColor);

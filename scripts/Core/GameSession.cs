@@ -23,10 +23,16 @@ public static class GameSession
     public static OnlineLink? Link => _link;
     public static string? AccountName => _link?.AccountName;
 
+    public static void OpenScene(SceneTree tree, string scenePath)
+    {
+        LanguageSwitcher.Apply();
+        tree.ChangeSceneToFile(scenePath);
+    }
+
     public static void PlayOffline(SceneTree tree)
     {
         LoginNotice = null;
-        tree.ChangeSceneToFile(CharacterSelectionScenePath);
+        OpenScene(tree, CharacterSelectionScenePath);
     }
 
     public static void PlayOnline(SceneTree tree, OnlineLink link)
@@ -35,7 +41,7 @@ public static class GameSession
         _link = link;
         link.SessionLost += message => ReturnToLogin(tree, message);
         tree.Root.AddChild(link);
-        tree.ChangeSceneToFile(CharacterSelectionScenePath);
+        OpenScene(tree, CharacterSelectionScenePath);
     }
 
     public static async Task SwitchAccountAsync(SceneTree tree)
@@ -76,7 +82,7 @@ public static class GameSession
         }
 
         LoginNotice = notice;
-        tree.ChangeSceneToFile(LoginScenePath);
+        OpenScene(tree, LoginScenePath);
         _link?.Close();
         _link = null;
     }

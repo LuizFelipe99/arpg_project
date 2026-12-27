@@ -41,13 +41,13 @@ public partial class ConnectionNotice : CanvasLayer
     public void ShowDisconnected()
     {
         _remainingSeconds = 0d;
-        Display("Sem conexão com o servidor. Seu progresso não está sendo salvo. Tentando de novo...", WarningColor);
+        Display(Localize("Sem conexão com o servidor. Seu progresso não está sendo salvo. Tentando de novo..."), WarningColor);
     }
 
     public void ShowWaiting()
     {
         _remainingSeconds = 0d;
-        Display("Aguardando o servidor...", Colors.White);
+        Display(Localize("Aguardando o servidor..."), Colors.White);
     }
 
     public void HideWaiting()
@@ -58,7 +58,7 @@ public partial class ConnectionNotice : CanvasLayer
     public void ShowReconnected()
     {
         _remainingSeconds = SuccessSeconds;
-        Display("Conexão de volta. Tudo salvo.", SuccessColor);
+        Display(Localize("Conexão de volta. Tudo salvo."), SuccessColor);
     }
 
     private void Display(string text, Color color)

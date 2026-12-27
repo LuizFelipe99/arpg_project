@@ -48,7 +48,7 @@ public partial class BestiaryPanel : PanelContainer
         var content = new VBoxContainer { CustomMinimumSize = new Vector2(ContentWidth, 0f) };
         content.AddThemeConstantOverride("separation", 8);
         var header = new PanelHeader();
-        header.Initialize("Bestiário", Hide);
+        header.Initialize(Localize("Bestiário"), Hide);
         content.AddChild(header);
         _tabs.Initialize(_pages, 0);
         _tabs.TabSelected += ShowPage;
@@ -83,7 +83,7 @@ public partial class BestiaryPanel : PanelContainer
         }
 
         var total = _catalog.Bestiary.Entries.Count;
-        _summaryLabel.Text = $"Descobertos {_log.DiscoveredCount}/{total}  •  Dominados {_log.MasteredCount}/{total}";
+        _summaryLabel.Text = Localize($"Descobertos {_log.DiscoveredCount}/{total}  •  Dominados {_log.MasteredCount}/{total}");
         foreach (var child in _list.GetChildren())
         {
             child.QueueFree();
@@ -134,7 +134,7 @@ public partial class BestiaryPanel : PanelContainer
         }
         else
         {
-            texts.AddChild(CreateText("Derrote um para abrir esta página.", TextFontSize, UnknownColor));
+            texts.AddChild(CreateText(Localize("Derrote um para abrir esta página."), TextFontSize, UnknownColor));
         }
 
         row.AddChild(texts);
@@ -160,8 +160,8 @@ public partial class BestiaryPanel : PanelContainer
             return;
         }
 
-        AddResistances(texts, "Resiste", enemy, 1f, ResistedColor);
-        AddResistances(texts, "Fraco", enemy, -1f, WeakColor);
+        AddResistances(texts, Localize("Resiste"), enemy, 1f, ResistedColor);
+        AddResistances(texts, Localize("Fraco"), enemy, -1f, WeakColor);
     }
 
     private string DescribeKills(BestiaryEntry entry)
@@ -170,12 +170,12 @@ public partial class BestiaryPanel : PanelContainer
         var kills = _log.CountKills(entry);
         if (_log.IsMastered(entry))
         {
-            return $"Derrotados: {kills:N0}  •  Dominado";
+            return Localize($"Derrotados: {kills:N0}  •  Dominado");
         }
 
         return _log.KnowsResistances(entry)
-            ? $"Derrotados: {kills:N0}/{goals.Mastery} para dominar"
-            : $"Derrotados: {kills:N0}/{goals.Resistances} para conhecer as fraquezas";
+            ? Localize($"Derrotados: {kills:N0}/{goals.Mastery} para dominar")
+            : Localize($"Derrotados: {kills:N0}/{goals.Resistances} para conhecer as fraquezas");
     }
 
     private static void AddResistances(

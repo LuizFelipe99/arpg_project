@@ -14,7 +14,7 @@ public partial class CharacterWindow : PanelContainer
 
     private static readonly Color ExperienceColor = new(1f, 1f, 1f, 0.6f);
     private static readonly Color SectionTitleColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly string[] PageTitles = ["Personagem", "Paragon"];
+    private static string[] PageTitles => [Localize("Personagem"), Localize("Paragon")];
 
     private readonly Label _titleLabel = new() { ThemeTypeVariation = "WindowTitle" };
     private readonly Label _experienceLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -94,9 +94,9 @@ public partial class CharacterWindow : PanelContainer
         body.AddThemeConstantOverride("separation", PageSpacing);
         var attributeColumn = new VBoxContainer { CustomMinimumSize = new Vector2(AttributeColumnWidth, 0f) };
         attributeColumn.AddThemeConstantOverride("separation", 10);
-        attributeColumn.AddChild(CreateSectionTitle("Atributos"));
+        attributeColumn.AddChild(CreateSectionTitle(Localize("Atributos")));
         attributeColumn.AddChild(_attributeList);
-        attributeColumn.AddChild(CreateSectionTitle("Status"));
+        attributeColumn.AddChild(CreateSectionTitle(Localize("Status")));
         var statScroll = new ScrollContainer
         {
             SizeFlagsVertical = SizeFlags.ExpandFill,
@@ -125,9 +125,9 @@ public partial class CharacterWindow : PanelContainer
         _cosmeticButton.FocusMode = FocusModeEnum.None;
         _cosmeticButton.Pressed += () => CosmeticsRequested?.Invoke();
         footer.AddChild(_cosmeticButton);
-        footer.AddChild(CreateButton("Trocar personagem", () => CharacterSwitchRequested?.Invoke()));
-        footer.AddChild(CreateButton("Redistribuir atributos", _character.ResetAttributes));
-        footer.AddChild(CreateButton("Redistribuir magias", _character.Skills.Reset));
+        footer.AddChild(CreateButton(Localize("Trocar personagem"), () => CharacterSwitchRequested?.Invoke()));
+        footer.AddChild(CreateButton(Localize("Redistribuir atributos"), _character.ResetAttributes));
+        footer.AddChild(CreateButton(Localize("Redistribuir magias"), _character.Skills.Reset));
 
         return footer;
     }
@@ -159,10 +159,10 @@ public partial class CharacterWindow : PanelContainer
             return;
         }
 
-        _titleLabel.Text = $"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}"
+        _titleLabel.Text = Localize($"{_character.Name}  •  {_character.Class.Name}  •  Nível {_character.Level}")
             + DescribeParagonLevel();
         _experienceLabel.Text = DescribeExperience() + DescribeRiftRecord();
-        _cosmeticButton.Text = "Cosméticos";
+        _cosmeticButton.Text = Localize("Cosméticos");
         if (_paragonPage.Visible)
         {
             _paragonPage.Refresh();
@@ -177,25 +177,25 @@ public partial class CharacterWindow : PanelContainer
 
     private string DescribeParagonLevel()
     {
-        return _character.IsAtMaximumLevel ? $"  •  Paragon {_character.Paragon.Level}" : string.Empty;
+        return _character.IsAtMaximumLevel ? Localize($"  •  Paragon {_character.Paragon.Level}") : string.Empty;
     }
 
     private string DescribeExperience()
     {
         if (!_character.IsAtMaximumLevel)
         {
-            return $"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}";
+            return Localize($"Experiência {_character.Experience:N0} / {_character.ExperienceToNextLevel:N0}");
         }
 
         var paragon = _character.Paragon;
         return paragon.IsAtMaximumLevel
-            ? "Paragon máximo"
-            : $"Experiência de Paragon {paragon.Experience:N0} / {paragon.ExperienceToNextLevel:N0}";
+            ? Localize("Paragon máximo")
+            : Localize($"Experiência de Paragon {paragon.Experience:N0} / {paragon.ExperienceToNextLevel:N0}");
     }
 
     private string DescribeRiftRecord()
     {
         var highestRiftLevel = _character.World.HighestRiftLevel;
-        return highestRiftLevel > 0 ? $"  •  Maior Fenda: {highestRiftLevel}" : string.Empty;
+        return highestRiftLevel > 0 ? Localize($"  •  Maior Fenda: {highestRiftLevel}") : string.Empty;
     }
 }

@@ -5,27 +5,27 @@ namespace ArpgBase.Interface.Workbench;
 
 public partial class WorkbenchPanel : PanelContainer, IItemReceiver, ICurrencyReceiver
 {
-    private const string Title = "Bancada de Forja";
+    private static string Title => Localize("Bancada de Forja");
     private const float NavigationWidth = 164f;
     private const float NavigationCardHeight = 58f;
     private const float NavigationIconSize = 32f;
 
     private static readonly Vector2 BodySize = new(738f, 580f);
 
-    private static readonly ItemCraftOptions EnhanceOptions = new(
-        "Clique: escolher o item para mudar os bônus",
-        "Escolha uma essência.",
-        "Aqui você muda os bônus de um item.\n\nEscolha o item e depois a essência. Este quadro mostra o que sai, o que fica e o que pode entrar, antes de você confirmar.",
+    private static ItemCraftOptions EnhanceOptions => new(
+        Localize("Clique: escolher o item para mudar os bônus"),
+        Localize("Escolha uma essência."),
+        Localize("Aqui você muda os bônus de um item.\n\nEscolha o item e depois a essência. Este quadro mostra o que sai, o que fica e o que pode entrar, antes de você confirmar."),
         [
             EssenceEffect.RerollAffixes, EssenceEffect.RerollValues, EssenceEffect.AnchorAffix,
             EssenceEffect.MutateAffix, EssenceEffect.AscendRarity
         ],
         false);
 
-    private static readonly ItemCraftOptions SocketOptions = new(
-        "Clique: escolher o item para os encaixes",
-        "Escolha uma essência ou uma gema.",
-        "Aqui você abre encaixes e coloca gemas no item.\n\nEscolha o item e depois a essência ou a gema. O bônus exato aparece neste quadro, antes de você confirmar.",
+    private static ItemCraftOptions SocketOptions => new(
+        Localize("Clique: escolher o item para os encaixes"),
+        Localize("Escolha uma essência ou uma gema."),
+        Localize("Aqui você abre encaixes e coloca gemas no item.\n\nEscolha o item e depois a essência ou a gema. O bônus exato aparece neste quadro, antes de você confirmar."),
         [EssenceEffect.OpenSocket, EssenceEffect.SealSocket],
         true);
 
@@ -43,7 +43,7 @@ public partial class WorkbenchPanel : PanelContainer, IItemReceiver, ICurrencyRe
 
     public bool IsReceiving => Visible;
     public string InventoryHint => _activeSection.InventoryHint;
-    public string CurrencyHint => "Clique: usar na bancada";
+    public string CurrencyHint => Localize("Clique: usar na bancada");
     public bool RefusesLockedItems => _activeSection.RefusesLockedItems;
 
     public void Initialize(WorkbenchServices services)
@@ -91,19 +91,19 @@ public partial class WorkbenchPanel : PanelContainer, IItemReceiver, ICurrencyRe
     {
         var forgeSection = new ForgeSection();
         forgeSection.Initialize(services);
-        AddSection(forgeSection, "Forjar", "3 itens viram 1", "res://assets/ui/workbench_forge.svg");
+        AddSection(forgeSection, Localize("Forjar"), Localize("3 itens viram 1"), "res://assets/ui/workbench_forge.svg");
 
         var enhanceSection = new ItemCraftSection();
         enhanceSection.Initialize(services, _selection, EnhanceOptions);
-        AddSection(enhanceSection, "Aprimorar", "mudar os bônus", "res://assets/essences/essence_chaos.png");
+        AddSection(enhanceSection, Localize("Aprimorar"), Localize("mudar os bônus"), "res://assets/essences/essence_chaos.png");
 
         var socketSection = new ItemCraftSection();
         socketSection.Initialize(services, _selection, SocketOptions);
-        AddSection(socketSection, "Encaixes", "abrir e engastar", "res://assets/essences/essence_opening.png");
+        AddSection(socketSection, Localize("Encaixes"), Localize("abrir e engastar"), "res://assets/essences/essence_opening.png");
 
         var fusionSection = new GemFusionSection();
         fusionSection.Initialize(services);
-        AddSection(fusionSection, "Gemas", "3 viram 1 melhor", "res://assets/gems/gem_ruby_4.png");
+        AddSection(fusionSection, Localize("Gemas"), Localize("3 viram 1 melhor"), "res://assets/gems/gem_ruby_4.png");
     }
 
     private void AddSection(WorkbenchSection section, string title, string caption, string iconPath)

@@ -36,7 +36,7 @@ public partial class TreasureMonsterTrail : MapMechanicSite
 
         if (!IsInstanceValid(_monster) || !_monster.IsAlive)
         {
-            Finish("Tesouro conquistado");
+            Finish(Localize("Tesouro conquistado"));
             _grantReward(GlobalPosition);
             ReportCompletion();
             return;
@@ -76,7 +76,7 @@ public partial class TreasureMonsterTrail : MapMechanicSite
             return;
         }
 
-        Finish($"{_rules.Title} fugiu");
+        Finish(Localize($"{_rules.Title} fugiu"));
         _letEscape(_monster);
     }
 

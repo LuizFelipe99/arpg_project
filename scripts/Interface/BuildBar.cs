@@ -5,7 +5,7 @@ namespace ArpgBase.Interface;
 
 public partial class BuildBar : HBoxContainer
 {
-    private const string OutsideTownStatus = "Troque de build na cidade.";
+    private static string OutsideTownStatus => Localize("Troque de build na cidade.");
 
     private static readonly Color ActiveColor = new(1f, 0.85f, 0.4f);
     private static readonly Color InactiveColor = new(1f, 1f, 1f, 0.6f);
@@ -15,10 +15,10 @@ public partial class BuildBar : HBoxContainer
     {
         CustomMinimumSize = new Vector2(110f, 0f),
         MaxLength = Character.MaximumBuildNameLength,
-        TooltipText = "Nome da build ativa (Enter para salvar)"
+        TooltipText = Localize("Nome da build ativa (Enter para salvar)")
     };
 
-    private readonly MenuButton _copyButton = new() { Text = "Copiar para", FocusMode = FocusModeEnum.None };
+    private readonly MenuButton _copyButton = new() { Text = Localize("Copiar para"), FocusMode = FocusModeEnum.None };
     private readonly Label _statusLabel = new();
     private readonly Label _pointsLabel = new()
     {
@@ -61,7 +61,7 @@ public partial class BuildBar : HBoxContainer
         {
             var isActive = buildIndex == _character.ActiveBuildIndex;
             _buildButtons[buildIndex].Text = $"{buildIndex + 1}";
-            _buildButtons[buildIndex].TooltipText = isActive ? $"{buildNames[buildIndex]} (ativa)" : buildNames[buildIndex];
+            _buildButtons[buildIndex].TooltipText = isActive ? Localize($"{buildNames[buildIndex]} (ativa)") : buildNames[buildIndex];
             _buildButtons[buildIndex].Modulate = isActive ? ActiveColor : InactiveColor;
         }
 
@@ -77,10 +77,10 @@ public partial class BuildBar : HBoxContainer
     private void RefreshPoints()
     {
         var skills = _character.Skills;
-        _pointsLabel.Text = $"Magia: {skills.AvailableSkillPoints} de {skills.EarnedSkillPoints}"
-            + $"   •   Aprimoramento: {skills.AvailableAugmentPoints} de {skills.EarnedAugmentPoints}";
+        _pointsLabel.Text = Localize($"Magia: {skills.AvailableSkillPoints} de {skills.EarnedSkillPoints}"
+            + $"   •   Aprimoramento: {skills.AvailableAugmentPoints} de {skills.EarnedAugmentPoints}");
         _pointsLabel.TooltipText = _character.IsAtMaximumLevel
-            ? $"Total máximo: depois do nível {Character.MaximumLevel}, só Paragon."
+            ? Localize($"Total máximo: depois do nível {Character.MaximumLevel}, só Paragon.")
             : string.Empty;
     }
 

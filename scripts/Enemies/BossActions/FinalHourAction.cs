@@ -12,7 +12,7 @@ public sealed class FinalHourAction : IBossAction
         if (!_hasAnnounced)
         {
             _hasAnnounced = true;
-            boss.Announce("HORA FINAL! Ponteiros e Rebobinar ao mesmo tempo!");
+            boss.Announce(Localize("HORA FINAL! Ponteiros e Rebobinar ao mesmo tempo!"));
         }
 
         _hasRewindFinished = _hasRewindFinished || _rewind.Advance(boss, target, elapsedSeconds);

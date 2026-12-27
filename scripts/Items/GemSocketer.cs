@@ -14,10 +14,10 @@ public sealed class GemSocketer(GameCatalog catalog)
     {
         if (item.SocketCount == 0)
         {
-            return "Este item não tem encaixes. A Essência da Abertura cria um.";
+            return Localize("Este item não tem encaixes. A Essência da Abertura cria um.");
         }
 
-        return item.FreeSocketCount == 0 ? "Todos os encaixes deste item já têm gema." : null;
+        return item.FreeSocketCount == 0 ? Localize("Todos os encaixes deste item já têm gema.") : null;
     }
 
     public ItemInstance? Socket(ItemInstance item, GemDefinition gem)

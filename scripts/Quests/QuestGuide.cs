@@ -30,16 +30,16 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
 
     public string DescribeGoal(QuestDefinition quest)
     {
-        var progress = $"{quests.GetProgress(quest):N0} de {quest.Amount:N0}";
+        var progress = Localize($"{quests.GetProgress(quest):N0} de {quest.Amount:N0}");
         var act = quests.FindChapter(quest).Act;
         return quest.Kind switch
         {
-            QuestKind.KillInZone => $"{catalog.GetZone(quest.TargetId!).Name}: {progress} monstros",
-            QuestKind.KillElites => $"Mapas do Ato {act}: {progress} elites",
-            QuestKind.ReachZone => $"Chegar a {catalog.GetZone(quest.TargetId!).Name}",
-            QuestKind.CompleteAct => $"Derrotar {FindBossName(FindLair(act))}, o chefe do Ato {act}",
-            QuestKind.ClearDifficulty => $"Vencer os cinco atos: {catalog.GetDifficultyOrDefault(quest.TargetId).Name}",
-            QuestKind.ReachRiftLevel => $"Maior Fenda vencida: {progress}",
+            QuestKind.KillInZone => Localize($"{catalog.GetZone(quest.TargetId!).Name}: {progress} monstros"),
+            QuestKind.KillElites => Localize($"Mapas do Ato {act}: {progress} elites"),
+            QuestKind.ReachZone => Localize($"Chegar a {catalog.GetZone(quest.TargetId!).Name}"),
+            QuestKind.CompleteAct => Localize($"Derrotar {FindBossName(FindLair(act))}, o chefe do Ato {act}"),
+            QuestKind.ClearDifficulty => Localize($"Vencer os cinco atos: {catalog.GetDifficultyOrDefault(quest.TargetId).Name}"),
+            QuestKind.ReachRiftLevel => Localize($"Maior Fenda vencida: {progress}"),
             _ => string.Empty
         };
     }
@@ -47,7 +47,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
     public IReadOnlyList<QuestStep> ListSteps(QuestDefinition quest)
     {
         var steps = ListGoalSteps(quest);
-        steps.Add(new QuestStep($"Receber a recompensa ({quest.Giver})", quests.IsClaimed(quest)));
+        steps.Add(new QuestStep(Localize($"Receber a recompensa ({quest.Giver})"), quests.IsClaimed(quest)));
         return steps;
     }
 
@@ -61,18 +61,18 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
             QuestKind.KillInZone =>
             [
                 new QuestStep(
-                    $"Ir para {DescribeZone(catalog.GetZone(quest.TargetId!))}",
+                    Localize($"Ir para {DescribeZone(catalog.GetZone(quest.TargetId!))}"),
                     isComplete || quests.GetProgress(quest) > 0),
-                new QuestStep($"Derrotar {quest.Amount} monstros lá: {progress}", isComplete)
+                new QuestStep(Localize($"Derrotar {quest.Amount} monstros lá: {progress}"), isComplete)
             ],
             QuestKind.KillElites =>
             [
-                new QuestStep($"Derrotar {quest.Amount} elites em qualquer mapa do Ato {chapter.Act}: {progress}", isComplete)
+                new QuestStep(Localize($"Derrotar {quest.Amount} elites em qualquer mapa do Ato {chapter.Act}: {progress}"), isComplete)
             ],
             QuestKind.ReachZone => ListPathSteps(catalog.GetZone(quest.TargetId!), isComplete),
             QuestKind.CompleteAct => ListBossSteps(FindLair(chapter.Act), isComplete),
             QuestKind.ClearDifficulty => ListActSteps(catalog.GetDifficultyOrDefault(quest.TargetId), isComplete),
-            QuestKind.ReachRiftLevel => [new QuestStep($"Vencer a Fenda de nível {quest.Amount}: {progress}", isComplete)],
+            QuestKind.ReachRiftLevel => [new QuestStep(Localize($"Vencer a Fenda de nível {quest.Amount}: {progress}"), isComplete)],
             _ => []
         };
     }
@@ -85,7 +85,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
             .Take(route.IndexOf(target) + 1)
             .Skip(FirstWaypointIndex)
             .Select((zone, order) => new QuestStep(
-                $"Ativar o waypoint: {DescribeZone(zone)}", isComplete || order + FirstWaypointIndex <= reachedIndex))
+                Localize($"Ativar o waypoint: {DescribeZone(zone)}"), isComplete || order + FirstWaypointIndex <= reachedIndex))
             .ToList();
     }
 
@@ -93,7 +93,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
     {
         var lastMap = catalog.Zones.Single(zone => zone.NextZoneId == lair.Id);
         var steps = ListPathSteps(lastMap, isComplete);
-        steps.Add(new QuestStep($"Derrotar {FindBossName(lair)}: {DescribeZone(lair)}", isComplete));
+        steps.Add(new QuestStep(Localize($"Derrotar {FindBossName(lair)}: {DescribeZone(lair)}"), isComplete));
         return steps;
     }
 
@@ -102,7 +102,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
         return catalog.Zones
             .Where(zone => zone.Kind == ZoneKind.Boss)
             .Select(lair => new QuestStep(
-                $"Ato {lair.Act}: derrotar {FindBossName(lair)}", isComplete || HasWonOn(difficulty, lair)))
+                Localize($"Ato {lair.Act}: derrotar {FindBossName(lair)}"), isComplete || HasWonOn(difficulty, lair)))
             .ToList();
     }
 
@@ -110,15 +110,15 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
     {
         var act = quests.FindChapter(quest).Act;
         return currentZone is { IsTown: true } && currentZone.Act == act
-            ? new QuestAdvice($"Pronta! Fale com {FindShortName(quest.Giver)} ou aperte J para receber.", QuestLandmark.Giver)
-            : new QuestAdvice("Pronta! Aperte J e clique em Receber.");
+            ? new QuestAdvice(Localize($"Pronta! Fale com {FindShortName(quest.Giver)} ou aperte J para receber."), QuestLandmark.Giver)
+            : new QuestAdvice(Localize("Pronta! Aperte J e clique em Receber."));
     }
 
     private QuestAdvice AdviseHunt(ZoneDefinition target, ZoneDefinition? currentZone)
     {
         if (currentZone == target)
         {
-            return new QuestAdvice("É aqui! Derrote os monstros deste mapa.");
+            return new QuestAdvice(Localize("É aqui! Derrote os monstros deste mapa."));
         }
 
         return world.HasUnlocked(target) ? AdviseTravel(target, currentZone) : AdvisePath(target, currentZone);
@@ -128,7 +128,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
     {
         if (currentZone is { Kind: ZoneKind.Hunt } && currentZone.Act == act)
         {
-            return new QuestAdvice("É aqui! Elites são os monstros maiores, com pontos grandes no minimapa.");
+            return new QuestAdvice(Localize("É aqui! Elites são os monstros maiores, com pontos grandes no minimapa."));
         }
 
         var route = ListRoute(act);
@@ -139,7 +139,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
     private QuestAdvice AdviseBoss(ZoneDefinition lair, ZoneDefinition? currentZone)
     {
         return currentZone == lair
-            ? new QuestAdvice($"É aqui! Derrote {FindBossName(lair)}.")
+            ? new QuestAdvice(Localize($"É aqui! Derrote {FindBossName(lair)}."))
             : AdvisePath(lair, currentZone);
     }
 
@@ -147,13 +147,13 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
     {
         if (!world.HasUnlocked(difficulty))
         {
-            return new QuestAdvice($"Vença antes a dificuldade {world.FindPrevious(difficulty)!.Name}.");
+            return new QuestAdvice(Localize($"Vença antes a dificuldade {world.FindPrevious(difficulty)!.Name}."));
         }
 
         if (world.Difficulty != difficulty)
         {
             return new QuestAdvice(
-                $"Num waypoint, abra o mapa (M) e escolha {difficulty.Name} no topo.", QuestLandmark.Waypoint);
+                Localize($"Num waypoint, abra o mapa (M) e escolha {difficulty.Name} no topo."), QuestLandmark.Waypoint);
         }
 
         var nextLair = catalog.Zones.First(zone => zone.Kind == ZoneKind.Boss && !HasWonOn(difficulty, zone));
@@ -165,19 +165,19 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
         if (!world.HasUnlockedRifts)
         {
             var requiredDifficulty = catalog.GetDifficultyOrDefault(catalog.Rifts.RequiredDifficultyId);
-            return new QuestAdvice($"As Fendas abrem quando você vencer a dificuldade {requiredDifficulty.Name}.");
+            return new QuestAdvice(Localize($"As Fendas abrem quando você vencer a dificuldade {requiredDifficulty.Name}."));
         }
 
         if (currentZone is not { IsTown: true })
         {
-            return new QuestAdvice("Volte à cidade (T). O portal das Fendas fica lá.");
+            return new QuestAdvice(Localize("Volte à cidade (T). O portal das Fendas fica lá."));
         }
 
         var nextLevel = world.HighestRiftLevel + 1;
         return nextLevel <= world.HighestOpenableRiftLevel
-            ? new QuestAdvice($"Entre no portal das Fendas e vença o nível {nextLevel}.", QuestLandmark.RiftGate)
+            ? new QuestAdvice(Localize($"Entre no portal das Fendas e vença o nível {nextLevel}."), QuestLandmark.RiftGate)
             : new QuestAdvice(
-                $"No portal das Fendas, aba Chefes, derrote {FindBlockingBossName()}.", QuestLandmark.RiftGate);
+                Localize($"No portal das Fendas, aba Chefes, derrote {FindBlockingBossName()}."), QuestLandmark.RiftGate);
     }
 
     private QuestAdvice AdvisePath(ZoneDefinition target, ZoneDefinition? currentZone)
@@ -186,26 +186,26 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
         var reachedIndex = Math.Min(FindReachedIndex(route), route.IndexOf(target) - 1);
         if (reachedIndex < 0)
         {
-            return new QuestAdvice($"Avance na história até chegar ao Ato {target.Act}.");
+            return new QuestAdvice(Localize($"Avance na história até chegar ao Ato {target.Act}."));
         }
 
         var currentIndex = currentZone is null ? -1 : route.IndexOf(currentZone);
         var startIndex = Math.Max(reachedIndex, FirstMapIndex);
         if (currentIndex > startIndex && currentZone!.Kind == ZoneKind.Hunt)
         {
-            return new QuestAdvice("Ache o waypoint deste mapa e passe por ele.", QuestLandmark.Waypoint);
+            return new QuestAdvice(Localize("Ache o waypoint deste mapa e passe por ele."), QuestLandmark.Waypoint);
         }
 
         return currentIndex == startIndex
-            ? new QuestAdvice($"Ache a saída deste mapa. Ela leva a {route[startIndex + 1].Name}.", QuestLandmark.Exit)
+            ? new QuestAdvice(Localize($"Ache a saída deste mapa. Ela leva a {route[startIndex + 1].Name}."), QuestLandmark.Exit)
             : AdviseTravel(route[startIndex], currentZone);
     }
 
     private static QuestAdvice AdviseTravel(ZoneDefinition destination, ZoneDefinition? currentZone)
     {
         var text = currentZone is { IsTown: true }
-            ? $"No waypoint, abra o mapa (M) e viaje para {destination.Name}."
-            : $"Volte à cidade (T) e viaje para {destination.Name} pelo mapa (M).";
+            ? Localize($"No waypoint, abra o mapa (M) e viaje para {destination.Name}.")
+            : Localize($"Volte à cidade (T) e viaje para {destination.Name} pelo mapa (M).");
         return new QuestAdvice(text, QuestLandmark.Waypoint, destination.Id);
     }
 
@@ -241,7 +241,7 @@ public sealed class QuestGuide(GameCatalog catalog, WorldProgress world, QuestLo
 
     private string FindBossName(ZoneDefinition lair) => FindShortName(catalog.GetEnemy(lair.Enemies[0].EnemyId).Name);
 
-    private string DescribeZone(ZoneDefinition zone) => $"{zone.Name} (nível {world.Difficulty.GetLevel(zone)})";
+    private string DescribeZone(ZoneDefinition zone) => Localize($"{zone.Name} (nível {world.Difficulty.GetLevel(zone)})");
 
     private static string FindShortName(string fullName) => fullName.Split(',')[0];
 }
