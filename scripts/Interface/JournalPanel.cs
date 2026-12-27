@@ -105,6 +105,7 @@ public partial class JournalPanel : PanelContainer
         _storyLabel.Text = isOpen ? _chapter.Story : DescribeLock();
         foreach (var child in _questList.GetChildren())
         {
+            _questList.RemoveChild(child);
             child.QueueFree();
         }
 
@@ -181,24 +182,64 @@ public partial class JournalPanel : PanelContainer
         titleRow.AddChild(title);
         if (!isClaimed)
         {
-            titleRow.AddChild(CreateClaimButton(quest));
+            titleRow.AddChild(quests.CanClaim(quest) ? CreateClaimButton(quest) : CreateFollowButton(quest));
         }
 
         entry.AddChild(titleRow);
-        entry.AddChild(CreateLine(quest.Giver, DetailFontSize, GiverColor));
+        entry.AddChild(CreateLine($"{quest.Giver}  •  {DescribeState(quest)}", DetailFontSize, GiverColor));
         entry.AddChild(CreateLine(
             isClaimed ? $"“{quest.Completion}”" : quest.Description, TextFontSize, isClaimed ? StoryColor : Colors.White));
         if (!isClaimed)
         {
-            entry.AddChild(CreateLine(
-                $"{QuestTexts.DescribeGoal(quest, _catalog)}: {quests.GetProgress(quest):N0}/{quest.Amount:N0}",
-                DetailFontSize,
-                quests.IsComplete(quest) ? DoneColor : StoryColor));
+            AddSteps(entry, quest);
             entry.AddChild(CreateLine(
                 $"Recompensa: {QuestTexts.DescribeReward(quest.Reward, _catalog)}", DetailFontSize, ChapterColor));
         }
 
         return entry;
+    }
+
+    private void AddSteps(VBoxContainer entry, QuestDefinition quest)
+    {
+        var steps = _character.Quests.Guide.ListSteps(quest);
+        var currentStep = steps.FirstOrDefault(step => !step.IsDone);
+        foreach (var step in steps)
+        {
+            var mark = step.IsDone ? "✓" : step == currentStep ? "»" : "•";
+            var color = step.IsDone ? DoneColor : step == currentStep ? ChapterColor : GiverColor;
+            entry.AddChild(CreateLine($"   {mark}  {step.Text}", DetailFontSize + 1, color));
+        }
+    }
+
+    private string DescribeState(QuestDefinition quest)
+    {
+        var quests = _character.Quests;
+        if (quests.IsClaimed(quest))
+        {
+            return "Concluída";
+        }
+
+        if (quests.CanClaim(quest))
+        {
+            return "Pronta para receber";
+        }
+
+        return quests.CurrentQuest == quest ? "Seguindo na tela" : "Ativa";
+    }
+
+    private Button CreateFollowButton(QuestDefinition quest)
+    {
+        var isFollowed = _character.Quests.CurrentQuest == quest;
+        var button = new Button
+        {
+            Text = isFollowed ? "Seguindo" : "Seguir",
+            FocusMode = FocusModeEnum.None,
+            CustomMinimumSize = new Vector2(110f, 30f),
+            Disabled = isFollowed,
+            TooltipText = "Mostra esta missão embaixo do minimapa"
+        };
+        button.Pressed += () => _character.Quests.Follow(quest);
+        return button;
     }
 
     private Button CreateClaimButton(QuestDefinition quest)

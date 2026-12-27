@@ -22,6 +22,7 @@ public partial class WorldMapView : Control
     private const float RouteCurvature = 0.14f;
     private const int RouteSampleCount = 40;
     private const int LabelFontSize = 15;
+    private const string ObjectiveText = "Missão";
 
     private static readonly Rect2 ClickableArea = new(-58f, -24f, 116f, 70f);
     private static readonly Color OutlineColor = new(0.08f, 0.06f, 0.1f);
@@ -51,6 +52,7 @@ public partial class WorldMapView : Control
 
     private Vector2 MapSize => _mapTexture.GetSize() * MapScale;
 
+    public ObjectiveMarker? Objective { get; set; }
     public ZoneDefinition? CurrentZone { get; set; }
     public ZoneDefinition? HoveredZone { get; private set; }
 
@@ -216,6 +218,12 @@ public partial class WorldMapView : Control
         {
             var pulse = 0.5f + 0.5f * Mathf.Sin(_elapsedSeconds * 3f);
             DrawArc(position, radius + 7f + pulse * 4f, 0f, Mathf.Tau, 40, new Color(color, 0.9f - pulse * 0.5f), 3f);
+        }
+
+        if (zone.Id == Objective?.DestinationZoneId)
+        {
+            DrawArc(position, radius + 10f, 0f, Mathf.Tau, 40, ObjectiveMarker.MarkerColor, 4f, true);
+            DrawCenteredText(ObjectiveText, position + Vector2.Up * (radius + 18f), LabelFontSize, ObjectiveMarker.MarkerColor);
         }
 
         DrawCircle(position, radius + 4f, OutlineColor);

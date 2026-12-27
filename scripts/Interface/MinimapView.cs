@@ -11,6 +11,8 @@ public partial class MinimapView : Control
     private const float ZoomStep = 1.25f;
     private const float MinimumZoom = 0.5f;
     private const float MaximumZoom = 3f;
+    private const float ObjectiveMargin = 12f;
+    private const float ObjectiveRadius = 8f;
 
     private static readonly Color BackgroundColor = new(0.04f, 0.04f, 0.07f, 0.72f);
     private static readonly Color BorderColor = new(0.42f, 0.37f, 0.52f);
@@ -33,6 +35,8 @@ public partial class MinimapView : Control
     private EnemyHorde _horde = null!;
     private Zone? _zone;
     private float _zoom = 1f;
+
+    public ObjectiveMarker? Objective { get; set; }
 
     private float PixelsPerCell => _pixelsPerCell * _zoom;
 
@@ -108,6 +112,36 @@ public partial class MinimapView : Control
         DrawShape(ShapeTextures.Disc, ToView(_player.GlobalPosition), PixelsPerCell * 1.1f + 1.5f, Colors.Black);
         DrawShape(ShapeTextures.Disc, ToView(_player.GlobalPosition), PixelsPerCell * 1.1f, PlayerColor);
         DrawRect(area, BorderColor, false, 2f);
+        DrawObjective();
+    }
+
+    private void DrawObjective()
+    {
+        if (Objective?.FindPosition() is not { } worldPosition)
+        {
+            return;
+        }
+
+        var position = ToView(worldPosition);
+        var visibleArea = new Rect2(Vector2.Zero, Size).Grow(-ObjectiveMargin);
+        if (visibleArea.HasPoint(position))
+        {
+            DrawArc(position, ObjectiveRadius + 1f, 0f, Mathf.Tau, 24, Colors.Black, 5f, true);
+            DrawArc(position, ObjectiveRadius + 1f, 0f, Mathf.Tau, 24, ObjectiveMarker.MarkerColor, 2.5f, true);
+            return;
+        }
+
+        var edgePosition = position.Clamp(visibleArea.Position, visibleArea.End);
+        var direction = (Size / 2f).DirectionTo(position);
+        DrawArrow(edgePosition, direction, ObjectiveRadius + 3f, Colors.Black);
+        DrawArrow(edgePosition, direction, ObjectiveRadius, ObjectiveMarker.MarkerColor);
+    }
+
+    private void DrawArrow(Vector2 center, Vector2 direction, float radius, Color color)
+    {
+        var side = direction.Orthogonal() * radius * 0.8f;
+        var back = center - direction * radius * 0.7f;
+        DrawColoredPolygon([center + direction * radius, back + side, back - side], color);
     }
 
     private Vector2 ToView(Vector2 worldPosition)
