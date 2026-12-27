@@ -633,7 +633,17 @@ Os arcos (`tools/art/generate_bows.py`) e os Strongbox (`tools/art/generate_stro
 
 `data/skins.json` lista as aparências e as cores de elemento de cada uma, que valem para magias, ataque e ícones. As duas aparências do Duelista têm arte própria, desenhada para o jogo no mesmo estilo do Viking: espadachim de cabelo preso, casaco escuro longo, camisa clara, ombreira de metal e capa. Lâmina Errante tem cabelo loiro e capa verde; Sombra Gélida, cabelo prateado, casaco azul-escuro e capa azul. Ficam em `assets/skins/duelist_blade` e `assets/skins/duelist_shadow`. As cores físicas delas são escuras e sem branco (violeta e azul acinzentado), também para evitar clarões fortes. A troca fica na janela de personagem (C). Uma aparência com `skillFolder` usa os ícones de magia dessa pasta no lugar dos normais, nas magias do elemento com cor própria; o Arquimago tem só os de fogo, e uma magia sem ícone na pasta usa o normal.
 
-As aparências da Duelista (Lâmina Errante e a versão de cabelo branco) e do Patrulheiro do Ocaso eram em cores chapadas e ganharam sombreado suave com `tools/art/shade_skins.py`: cada parte do corpo (cabelo, capuz, capa, roupa) recebe volume com luz do alto à esquerda, puxada para o amarelo, e sombra puxada para o roxo, mais leve na pele para o rosto não manchar. As folhas originais ficam em `tools/art/skin_references`. O Arquimago e os Vikings já eram sombreados e não mudaram.
+Todas as aparências animadas (Arquimago, Vikings, Duelistas e Patrulheiro) são desenhadas por `tools/art/characters`, com o mesmo traço e em cinco vistas. As folhas de antes ficam em `tools/art/directional_references` e `tools/art/skin_references`, só como referência.
+
+**Braços, arma e escudo.** O corpo é desenhado sem braços. O jogo monta os braços por cima, dobra o cotovelo e prende a arma no punho, então ela acompanha a mão parado, andando e atacando. Marretas, machados grandes e o arco usam as duas mãos (o arco, só no ataque). O escudo equipado aparece no outro braço e vai para a frente nas magias de escudo. Os amigos veem o seu escudo no co-op.
+
+- `data/weapon_grips.json`: `holds` é a pose de cada tipo de arma e `grips` diz, para cada textura, o ponto do cabo que vai na mão, a segunda mão e a ponta. Arma nova precisa de uma linha; um teste confere.
+- `data/skin_rigs.json`: posição dos ombros em cada quadro. É gerado, não edite.
+- `arms.png`: peças do braço. `portrait.png`: retrato da janela de personagem e dos Cosméticos.
+
+Para gerar de novo (Python 3 com Pillow): `python tools/art/characters/generate_characters.py`, ou com o id de uma aparência. Para conferir sem abrir o jogo: `python tools/art/characters/preview.py viking_raider build/previa axe_iron`, que grava uma folha com as vistas e um GIF andando.
+
+**Agente de arte.** `.claude/agents/artista-de-personagens.md` é um agente do Claude Code só para desenho e movimento dos heróis, com as regras em `.claude/skills/arte-de-personagem`. Peça, por exemplo: "use o artista-de-personagens para criar uma aparência nova do Viking".
 
 ### Cosméticos
 
@@ -731,7 +741,7 @@ Um inimigo com o campo `animation` em `data/enemies.json` usa uma folha com uma 
 
 **Andar em 4 direções.** `runDown` e `runUp` em `animation` dão a corrida de frente e de costas; o monstro usa a de lado quando anda mais para os lados e a de frente ou de costas quando o movimento é bem mais vertical. Sem elas, ele continua correndo de lado. Todos os monstros animados e os elites têm frente e costas nas linhas 5 e 6 da folha, menos dois casos: os golems já são desenhados de frente, então `runDown` usa a própria corrida e só as costas (linha 5, sem os olhos) são novas; e o Caranguejo de Concha anda de lado como todo caranguejo, então não mudou. As linhas novas são geradas por `tools/art/generate_monster_directions.py` (Python 3 com Pillow): `python tools/art/generate_monster_directions.py`. Cada desenho de base (orc, esqueleto, espectro, lobo...) é feito uma vez com as cores da própria folha, e as variantes recoloridas e os elites recebem as mesmas linhas com as cores trocadas pela correspondência de pixels entre as duas folhas. As folhas originais, só com as 4 linhas de lado, ficam em `tools/art/directional_references/monsters`.
 
-Nas aparências, `hasBackView` em `data/skins.json` diz que a folha tem mais duas linhas, parado e andando de costas (linhas 3 e 4). O herói vira de costas quando anda para cima ou, parado, quando mira para cima; andando para baixo ou para os lados, usa a arte de 3/4 de frente de sempre. Todas as aparências animadas têm costas; a Clássica é uma imagem só e não muda. As costas são desenhadas por `tools/art/generate_skin_backs.py` (Python 3 com Pillow e cairocffi): `python tools/art/generate_skin_backs.py`, com a altura e a posição ajustadas à arte de frente. As folhas de antes ficam em `tools/art/directional_references`. Se rodar de novo `shade_skins.py` ou `shade_beasts.py`, rode depois os dois geradores de direção, porque eles regravam as folhas só com as linhas de lado.
+**Andar em 8 direções (heróis).** `body.png` tem 12 colunas e 10 linhas: parado e andando em cinco vistas (baixo, diagonal para baixo, lado, diagonal para cima e cima). As da esquerda são espelhadas. Cabeça, tronco e pernas giram juntos. Andando, o herói olha para onde vai; atacando ou parado, para a mira. Se ele recua enquanto ataca, a passada roda ao contrário. O ritmo do passo acompanha a velocidade. A Clássica é uma imagem só e não muda.
 
 **Movimento das magias.** O herói mexe o corpo e a arma em toda magia e no ataque básico: inclina, avança, agacha, gira, rola e ergue a arma. No Redemoinho de Machados ele gira de verdade, mostrando frente, lados e costas, e os machados e o vento acompanham o mesmo ângulo; no fim, termina a volta e para virado para a mira. Tudo fica em `data/hero_motions.json`:
 
@@ -742,7 +752,7 @@ Nas aparências, `hasBackView` em `data/skins.json` diz que a folha tem mais dua
 
 Os movimentos são só visuais: não mudam dano, alcance, recarga nem velocidade. No co-op, os amigos veem os mesmos movimentos.
 
-O giro usa `spin.png` na pasta de cada aparência, com 16 direções, indicado por `spinTexturePath` e `spinFrameCount` em `data/skins.json`. `tools/art/generate_skin_spins.mjs` monta essa folha a partir da frente e das costas de `body.png`, então os autores e a licença são os da aparência. Se mudar o `body.png`, rode `node tools/art/generate_skin_spins.mjs` (Node.js, sem pacotes). Uma aparência sem essa folha só vira de lado durante o giro.
+O giro usa `spin.png` na pasta de cada aparência, com 16 direções, indicado por `spinTexturePath` e `spinFrameCount` em `data/skins.json`. É gerado junto com `body.png` por `tools/art/characters/generate_characters.py`. Uma aparência sem essa folha só vira de lado durante o giro.
 
 ## Desempenho
 
