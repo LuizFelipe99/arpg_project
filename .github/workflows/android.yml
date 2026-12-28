@@ -1,8 +1,8 @@
 name: Conferir o Android
 
 on:
-  push:
-    branches: [teste/apk-no-emulador]
+  pull_request:
+    paths: ["ArpgBase.csproj", "project.godot", "export_presets.cfg", "scripts/Mobile/**", "tools/release/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
