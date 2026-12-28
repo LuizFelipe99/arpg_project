@@ -1,4 +1,5 @@
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -91,6 +92,9 @@ public partial class CurrencySlotButton : Button
 
         switch (mouseButton.ButtonIndex)
         {
+            case MouseButton.Left when MobilePlatform.IsActive:
+                SecondaryClicked?.Invoke(Currency);
+                return;
             case MouseButton.Left:
                 PrimaryClicked?.Invoke(Currency, mouseButton.ShiftPressed);
                 return;

@@ -1,6 +1,7 @@
 using ArpgBase.Actions;
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -10,10 +11,15 @@ namespace ArpgBase.Interface;
 
 public partial class InventoryPanel : PanelContainer
 {
-    private static string EquipHint => Localize("Clique ou botão direito: equipar ou usar");
-    private static string ReceiverEquipHint => Localize("Botão direito: equipar ou usar");
-    private static string ShortcutsHint =>
-        Localize("Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar\nShift + clique: mostrar no chat   •   Alt: faixas");
+    private static string EquipHint => MobilePlatform.IsActive
+        ? Localize("Toque: ver   •   Toque de novo: equipar ou usar")
+        : Localize("Clique ou botão direito: equipar ou usar");
+    private static string ReceiverEquipHint => MobilePlatform.IsActive
+        ? Localize("Segure: mais opções")
+        : Localize("Botão direito: equipar ou usar");
+    private static string ShortcutsHint => MobilePlatform.IsActive
+        ? Localize("Segure: travar, jogar no chão ou mostrar no chat")
+        : Localize("Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar\nShift + clique: mostrar no chat   •   Alt: faixas");
     private static string LockedHint => Localize("Item travado. Shift + botão direito destrava.");
     private static string OtherClassHint => Localize("Item de outra classe. Guarde no baú ou troque com um amigo.");
     private static string FullInventoryHint => Localize("Libere espaço no inventário para trocar este item.");

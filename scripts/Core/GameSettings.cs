@@ -1,6 +1,7 @@
 using ArpgBase.Audio;
 using ArpgBase.Interface;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Persistence;
 using Godot;
 
@@ -41,10 +42,11 @@ public static class GameSettings
     public static LootFilterRules LootFilter => Current.LootFilter ?? LootFilterRules.ShowEverything;
 
     private static SettingsSave Current =>
-        _current ??= SafeJsonFile.Read<SettingsSave>(SettingsPath, BackupPath) ?? new SettingsSave();
+        _current ??= SafeJsonFile.Read<SettingsSave>(SettingsPath, BackupPath) ?? CreateDefaults();
 
     public static void Apply()
     {
+        MobilePlatform.Configure();
         LanguageSwitcher.Apply();
         ApplyVolume();
         InterfaceScale.Attach(((SceneTree)Engine.GetMainLoop()).Root);
@@ -203,8 +205,15 @@ public static class GameSettings
         }
     }
 
+    private static SettingsSave CreateDefaults() => new(ShowsWeather: !MobilePlatform.IsActive);
+
     private static void ApplyWindowMode()
     {
+        if (MobilePlatform.IsActive)
+        {
+            return;
+        }
+
         var isWindowFullscreen = DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Fullscreen;
         if (isWindowFullscreen == IsFullscreen)
         {

@@ -1,0 +1,93 @@
+using Godot;
+
+namespace ArpgBase.Mobile;
+
+public partial class MoveStick : Control
+{
+    private const float Reach = 74f;
+    private const float KnobRadius = 32f;
+    private const float DeadZone = 0.18f;
+    private const float ZoneWidthRatio = 0.4f;
+    private const float ZoneHeightRatio = 0.68f;
+
+    private static readonly Vector2 RestOffset = new(150f, -150f);
+    private static readonly Color BaseColor = new(0.06f, 0.05f, 0.1f, 0.4f);
+    private static readonly Color RimColor = new(0.85f, 0.68f, 0.38f, 0.5f);
+    private static readonly Color KnobColor = new(0.85f, 0.75f, 0.55f, 0.6f);
+
+    private int? _touchIndex;
+    private Vector2 _center;
+    private Vector2 _pull;
+
+    public event Action<Vector2>? Moved;
+
+    public override void _Ready()
+    {
+        SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        MouseFilter = MouseFilterEnum.Ignore;
+        Resized += QueueRedraw;
+    }
+
+    public bool TryPress(int touchIndex, Vector2 position)
+    {
+        if (_touchIndex is not null || !IsInsideZone(position))
+        {
+            return false;
+        }
+
+        _touchIndex = touchIndex;
+        _center = position;
+        Pull(position);
+        return true;
+    }
+
+    public bool TryDrag(int touchIndex, Vector2 position)
+    {
+        if (_touchIndex != touchIndex)
+        {
+            return false;
+        }
+
+        Pull(position);
+        return true;
+    }
+
+    public bool TryRelease(int touchIndex)
+    {
+        if (_touchIndex != touchIndex)
+        {
+            return false;
+        }
+
+        Release();
+        return true;
+    }
+
+    public void Release()
+    {
+        _touchIndex = null;
+        _pull = Vector2.Zero;
+        QueueRedraw();
+        Moved?.Invoke(Vector2.Zero);
+    }
+
+    public override void _Draw()
+    {
+        var center = _touchIndex is null ? new Vector2(RestOffset.X, Size.Y + RestOffset.Y) : _center;
+        DrawCircle(center, Reach, BaseColor, antialiased: true);
+        DrawArc(center, Reach, 0f, Mathf.Tau, 48, RimColor, 2.5f, true);
+        DrawCircle(center + _pull * Reach, KnobRadius, KnobColor, antialiased: true);
+    }
+
+    private bool IsInsideZone(Vector2 position)
+    {
+        return position.X <= Size.X * ZoneWidthRatio && position.Y >= Size.Y * (1f - ZoneHeightRatio);
+    }
+
+    private void Pull(Vector2 position)
+    {
+        _pull = ((position - _center) / Reach).LimitLength(1f);
+        QueueRedraw();
+        Moved?.Invoke(_pull.Length() < DeadZone ? Vector2.Zero : _pull);
+    }
+}
