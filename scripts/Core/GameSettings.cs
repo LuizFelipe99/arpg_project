@@ -34,6 +34,7 @@ public static class GameSettings
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float InterfaceSize => Current.InterfaceSize;
+    public static ChatPlacement? ChatPlacement => Current.ChatPlacement;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
     public static float MinimapZoom => Current.MinimapZoom;
     public static float AreaMapZoom => Current.AreaMapZoom;
@@ -153,6 +154,12 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeChatPlacement(ChatPlacement? chatPlacement)
+    {
+        _current = Current with { ChatPlacement = chatPlacement };
+        Save();
+    }
+
     public static void ChangeLeftClickAction(LeftClickAction leftClickAction)
     {
         _current = Current with { LeftClickAction = leftClickAction };
@@ -229,5 +236,6 @@ public static class GameSettings
         float InterfaceSize = InterfaceScale.Compact,
         bool ShowsQuests = true,
         GameLanguage Language = GameLanguage.Portuguese,
-        bool AbbreviatesDamage = true);
+        bool AbbreviatesDamage = true,
+        ChatPlacement? ChatPlacement = null);
 }
