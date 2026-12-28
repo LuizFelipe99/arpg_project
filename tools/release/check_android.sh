@@ -9,7 +9,7 @@ mkdir -p "$report_directory"
 adb install "$package_path"
 adb logcat -c
 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$package_name"
-sleep 240
+sleep 60
 adb logcat -d > "$report_directory/log.txt"
 adb exec-out screencap -p > "$report_directory/screen.png"
 grep -iE "godot|dotnet|AndroidRuntime|arpgbase|libc " "$report_directory/log.txt" | tail -200

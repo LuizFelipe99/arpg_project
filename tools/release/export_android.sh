@@ -53,7 +53,7 @@ prepare_project
 
 godot="$(find "$HOME/godot" -name '*_linux.x86_64' -type f)"
 mkdir -p "$(dirname "$output_path")"
-dotnet build ArpgBase.sln 
+dotnet build ArpgBase.sln -warnaserror
 "$godot" --headless --path . --import
 "$godot" --headless --path . --export-release Android "$output_path"
 test -f "$output_path"
