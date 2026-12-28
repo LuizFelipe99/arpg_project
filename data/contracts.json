@@ -80,26 +80,26 @@
       "kind": "Essence",
       "price": 3,
       "essenceId": "chaos",
-      "amount": 5
+      "amount": 3
     },
     {
       "id": "perfection_bundle",
       "kind": "Essence",
-      "price": 3,
+      "price": 12,
       "essenceId": "perfection",
-      "amount": 3
+      "amount": 1
     },
     {
       "id": "anchor",
       "kind": "Essence",
-      "price": 4,
+      "price": 6,
       "essenceId": "anchor",
       "amount": 1
     },
     {
       "id": "mutation",
       "kind": "Essence",
-      "price": 4,
+      "price": 6,
       "essenceId": "mutation",
       "amount": 1
     },

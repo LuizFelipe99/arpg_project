@@ -150,7 +150,7 @@ public sealed class LootRoller(GameCatalog catalog, LootGenerator lootGenerator,
             site.Specialty));
         for (var essenceRoll = 0; essenceRoll < treasure.EssenceRolls; essenceRoll++)
         {
-            RollEssences(bundle, treasure.Quality);
+            RollEssences(bundle, LootQuality.Boss);
         }
 
         RollGem(bundle, treasure.Quality);

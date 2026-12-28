@@ -6,7 +6,7 @@
   "profaneDropChance": 0.35,
   "uniqueChanceBonus": 0.3,
   "ascensionEssenceCount": 1,
-  "finalAscensionEssenceCount": 2,
+  "finalAscensionEssenceCount": 1,
   "reward": {
     "itemCount": 7,
     "bonusItemCountInTime": 0,
