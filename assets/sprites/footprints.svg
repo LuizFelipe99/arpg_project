@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g fill="#ecd9ae" stroke="#2a1d14" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
+    <g transform="translate(37 77) rotate(-8) scale(1.22)">
+    <path d="M0-30C11-30 17-20 16-7C15 2 12 9 9 13C3 16-4 16-9 13C-13 7-16 0-16-9C-16-21-10-30 0-30Z"/>
+    <path d="M-9 20C-3 23 4 23 9 20C12 27 9 37 0 37C-9 37-12 28-9 20Z"/>
+    </g>
+    <g transform="translate(91 47) rotate(8) scale(1.22)">
+    <path d="M0-30C11-30 17-20 16-7C15 2 12 9 9 13C3 16-4 16-9 13C-13 7-16 0-16-9C-16-21-10-30 0-30Z"/>
+    <path d="M-9 20C-3 23 4 23 9 20C12 27 9 37 0 37C-9 37-12 28-9 20Z"/>
+    </g>
+  </g>
+</svg>

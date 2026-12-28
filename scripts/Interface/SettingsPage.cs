@@ -50,7 +50,6 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle(Localize("Mostrar as falas da história"), GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
         AddChild(CreateToggle(Localize("Mostrar as missões na tela e no mapa"), GameSettings.ShowsQuests, GameSettings.ChangeQuestDisplay));
         AddDesktopRow(CreateInterfaceSizeRow());
-        AddDesktopRow(CreateLeftClickRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());
         AddChild(CreateBackButton(close));
@@ -108,16 +107,6 @@ public partial class SettingsPage : VBoxContainer
         row.AddChild(new Label { Text = title, SizeFlagsHorizontal = SizeFlags.ExpandFill });
         row.AddChild(picker);
         return row;
-    }
-
-    private static HBoxContainer CreateLeftClickRow()
-    {
-        var picker = new OptionButton { FocusMode = FocusModeEnum.None };
-        picker.AddItem(Localize("Ataque básico"), (int)LeftClickAction.Attack);
-        picker.AddItem(Localize("Andar (Shift + esquerdo ataca)"), (int)LeftClickAction.Move);
-        picker.Select(picker.GetItemIndex((int)GameSettings.LeftClickAction));
-        picker.ItemSelected += index => GameSettings.ChangeLeftClickAction((LeftClickAction)picker.GetItemId((int)index));
-        return CreatePickerRow(Localize("Botão esquerdo"), picker);
     }
 
     private static Button CreateBackButton(Action close)
