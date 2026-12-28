@@ -61,7 +61,8 @@ public partial class Hud : CanvasLayer
     private CurrencyApplier _currencyApplier = null!;
     private RiftPanel _riftPanel = null!;
     private RiftTracker _riftTracker = null!;
-    private RiftLeavePrompt _riftLeavePrompt = null!;
+    private ConfirmationPrompt _riftLeavePrompt = null!;
+    private ConfirmationPrompt _quitPrompt = null!;
     private CosmeticPanel _cosmeticPanel = null!;
     private Player _player = null!;
     private Tween? _announcementTween;
@@ -132,6 +133,8 @@ public partial class Hud : CanvasLayer
         AddWeaponSwap(player.Character);
         AddActiveEffectIcons(player.Character.PotionBelt);
         AddFrameRateCounter();
+        _quitPrompt = CreatePrompt(new PromptTexts(
+            Localize("Fechar o jogo?"), Localize("Fechar o jogo"), Localize("Continuar jogando")));
         player.Character.Changed += new FrameRefresh(this, RefreshHints).Request;
         RefreshHints();
         player.Damaged += _ => FlashDamage();
@@ -168,7 +171,13 @@ public partial class Hud : CanvasLayer
 
     public void ConfirmRiftLeave(Action leave)
     {
-        _riftLeavePrompt.Open(leave);
+        _riftLeavePrompt.Open(
+            Localize("Voltar para a cidade encerra a Fenda.\nO progresso e o tempo desta Fenda se perdem."), leave);
+    }
+
+    public void ConfirmQuit(string message, Action quit)
+    {
+        _quitPrompt.Open(message, quit);
     }
 
     public void AllowTravel()
@@ -278,6 +287,12 @@ public partial class Hud : CanvasLayer
 
     private void HandleEscape()
     {
+        if (_quitPrompt.Visible)
+        {
+            _quitPrompt.Visible = false;
+            return;
+        }
+
         if (_gameMenu.Visible)
         {
             _gameMenu.Visible = false;
@@ -354,9 +369,8 @@ public partial class Hud : CanvasLayer
         _riftPanel.Initialize(character, catalog, services.RiftPlanner, () => FindRiftBlockReason(services.Room));
         _riftPanel.RiftRequested += level => RiftRequested?.Invoke(level);
         _riftPanel.BossRequested += (bossId, mode) => RiftBossRequested?.Invoke(bossId, mode);
-        _riftLeavePrompt = new RiftLeavePrompt();
-        AddChild(_riftLeavePrompt);
-        _riftLeavePrompt.Initialize(_roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"));
+        _riftLeavePrompt = CreatePrompt(new PromptTexts(
+            Localize("Sair da Fenda?"), Localize("Encerrar e voltar"), Localize("Continuar na Fenda")));
         _riftTracker = new RiftTracker
         {
             AnchorLeft = 1f,
@@ -368,6 +382,14 @@ public partial class Hud : CanvasLayer
         _riftTracker.Initialize(Color.FromHtml(catalog.Rifts.ColorHex));
         AddChild(_riftTracker);
         MoveChild(_riftTracker, _zoneLabel.GetIndex() + 1);
+    }
+
+    private ConfirmationPrompt CreatePrompt(PromptTexts texts)
+    {
+        var prompt = new ConfirmationPrompt();
+        AddChild(prompt);
+        prompt.Initialize(texts, _roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"));
+        return prompt;
     }
 
     private void CreateContractWindows(GameCatalog catalog, HudServices services)

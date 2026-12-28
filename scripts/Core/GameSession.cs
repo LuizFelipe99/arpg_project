@@ -54,7 +54,7 @@ public static class GameSession
                 return;
             }
 
-            if (link.IsDisconnected && link.HasUnsentWork)
+            if (link.WouldLoseChanges)
             {
                 return;
             }

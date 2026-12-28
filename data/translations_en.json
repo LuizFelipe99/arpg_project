@@ -2401,5 +2401,11 @@
   "Falar com todos que estão online": "Talk to everyone online",
   "Falar com a sala": "Talk to the room",
   "Para conversar, entre em uma sala (P) ou jogue no modo online.": "To chat, join a room (P) or play in online mode.",
-  "Espere um pouco antes de mandar outra mensagem.": "Wait a moment before sending another message."
+  "Espere um pouco antes de mandar outra mensagem.": "Wait a moment before sending another message.",
+  "Fechar o jogo?": "Close the game?",
+  "Fechar o jogo": "Close the game",
+  "Continuar jogando": "Keep playing",
+  "Seu progresso é salvo ao fechar.": "Your progress is saved when you close.",
+  "O progresso e o tempo desta Fenda se perdem.": "This Rift's progress and time will be lost.",
+  "A sala fecha para os seus amigos.": "The room closes for your friends."
 }

@@ -44,6 +44,7 @@ public partial class OnlineLink : Node
     public string AccountName { get; }
     public OnlineSaveStore Saves { get; }
     public bool IsDisconnected { get; private set; }
+    public bool WouldLoseChanges => IsDisconnected && HasUnsentWork;
     public bool IsBusy => _current?.IsRequestedByPlayer == true || _playerRequests.Count > 0;
     public bool HasUnsentWork => _current is not null || _playerRequests.Count > 0 || Saves.HasUnsentChanges;
 
@@ -55,7 +56,7 @@ public partial class OnlineLink : Node
 
     public override void _Notification(int what)
     {
-        if (what == NotificationWMCloseRequest)
+        if (what == NotificationWMCloseRequest && _liveAccount is null)
         {
             RequestQuit();
         }
@@ -118,7 +119,7 @@ public partial class OnlineLink : Node
 
     public void RequestQuit()
     {
-        if (!IsDisconnected || !HasUnsentWork)
+        if (!WouldLoseChanges)
         {
             GetTree().Quit();
             return;

@@ -2,51 +2,54 @@ using Godot;
 
 namespace ArpgBase.Interface;
 
-public partial class RiftLeavePrompt : CenterContainer
+public sealed record PromptTexts(string Title, string ConfirmLabel, string CancelLabel);
+
+public partial class ConfirmationPrompt : CenterContainer
 {
     private const float PanelWidth = 480f;
 
     private static readonly Vector2 ButtonSize = new(220f, 40f);
 
+    private readonly Label _messageLabel = new()
+    {
+        HorizontalAlignment = HorizontalAlignment.Center,
+        AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        CustomMinimumSize = new Vector2(PanelWidth - 40f, 0f)
+    };
+
     private Action? _confirm;
 
-    public void Initialize(Theme theme, StyleBox panelStyle)
+    public void Initialize(PromptTexts texts, Theme theme, StyleBox panelStyle)
     {
         Visible = false;
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         var panel = new PanelContainer { Theme = theme, CustomMinimumSize = new Vector2(PanelWidth, 0f) };
         panel.AddThemeStyleboxOverride("panel", panelStyle);
-        panel.AddChild(CreateContent());
+        panel.AddChild(CreateContent(texts));
         AddChild(panel);
     }
 
-    public void Open(Action confirm)
+    public void Open(string message, Action confirm)
     {
+        _messageLabel.Text = message;
         _confirm = confirm;
         Visible = true;
     }
 
-    private VBoxContainer CreateContent()
+    private VBoxContainer CreateContent(PromptTexts texts)
     {
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 14);
         var header = new PanelHeader();
-        header.Initialize(Localize("Sair da Fenda?"), Hide);
+        header.Initialize(texts.Title, Hide);
         content.AddChild(header);
-        var message = new Label
-        {
-            Text = Localize("Voltar para a cidade encerra a Fenda.\nO progresso e o tempo desta Fenda se perdem."),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            CustomMinimumSize = new Vector2(PanelWidth - 40f, 0f)
-        };
-        message.AddThemeFontSizeOverride("font_size", 15);
-        content.AddChild(message);
+        _messageLabel.AddThemeFontSizeOverride("font_size", 15);
+        content.AddChild(_messageLabel);
         var buttons = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         buttons.AddThemeConstantOverride("separation", 12);
-        buttons.AddChild(CreateButton(Localize("Encerrar e voltar"), Confirm));
-        buttons.AddChild(CreateButton(Localize("Continuar na Fenda"), Hide));
+        buttons.AddChild(CreateButton(texts.ConfirmLabel, Confirm));
+        buttons.AddChild(CreateButton(texts.CancelLabel, Hide));
         content.AddChild(buttons);
         return content;
     }
