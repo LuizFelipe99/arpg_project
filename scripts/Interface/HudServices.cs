@@ -21,4 +21,5 @@ public sealed record HudServices(
     ContractTracker Contracts,
     HunterShop HunterShop,
     IActionRunner Actions,
-    OnlineMarket? Market);
+    OnlineMarket? Market,
+    GlobalChat? GlobalChat);

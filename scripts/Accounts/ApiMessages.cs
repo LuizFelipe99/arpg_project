@@ -39,3 +39,9 @@ public sealed record OwnListingDocument(
     Guid Id, JsonElement Item, long Price, DateTimeOffset ExpiresAt, bool IsSold, string? CurrencyId = null);
 
 public sealed record OwnMarketDocument(IReadOnlyList<OwnListingDocument> Listings);
+
+public sealed record ChatDraft(string Text);
+
+public sealed record ChatMessageDocument(long Id, string Sender, string Text);
+
+public sealed record ChatPageDocument(IReadOnlyList<ChatMessageDocument> Messages, long LastMessageId);

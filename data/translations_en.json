@@ -1609,7 +1609,7 @@
   "de dano": "damage",
   "Cada uso gasta {0} cargas. Abates dão {1}, elites {2}, e cada 10% da vida de um chefe dá {3}. A fonte enche tudo.": "Each use spends {0} charges. Kills give {1}, elites {2}, and every 10% of a boss's life gives {3}. The fountain refills everything.",
   "{0:0} FPS  •  {1:0.0} ms": "{0:0} FPS  •  {1:0.0} ms",
-  "I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala": "I inventory  •  C character  •  K skills\nJ journal  •  M world  •  Tab area\nB bestiary  •  P room",
+  "I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala  •  Enter chat": "I inventory  •  C character  •  K skills\nJ journal  •  M world  •  Tab area\nB bestiary  •  P room  •  Enter chat",
   "Menu": "Menu",
   "Continuar": "Continue",
   "Configurações": "Settings",
@@ -2394,5 +2394,12 @@
   "Nuvem Tóxica persegue os inimigos e termina em uma explosão que vale 3 acertos.": "Toxic Cloud chases enemies and ends in an explosion worth 3 hits.",
   "Flecha Perfurante causa 12% mais dano e recarrega 10% mais rápido.": "Piercing Arrow deals 12% more damage and recharges 10% faster.",
   "[color=#{0}]Afinidade {1}[/color]\n": "[color=#{0}]{1} affinity[/color]\n",
-  "Muitas tentativas. Espere um minuto e tente de novo.": "Too many attempts. Wait a minute and try again."
+  "Muitas tentativas. Espere um minuto e tente de novo.": "Too many attempts. Wait a minute and try again.",
+  "Global": "Global",
+  "Sala": "Room",
+  "Tab: trocar entre Sala e Global": "Tab: switch between Room and Global",
+  "Falar com todos que estão online": "Talk to everyone online",
+  "Falar com a sala": "Talk to the room",
+  "Para conversar, entre em uma sala (P) ou jogue no modo online.": "To chat, join a room (P) or play in online mode.",
+  "Espere um pouco antes de mandar outra mensagem.": "Wait a moment before sending another message."
 }

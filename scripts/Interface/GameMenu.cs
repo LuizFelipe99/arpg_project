@@ -6,7 +6,7 @@ namespace ArpgBase.Interface;
 public partial class GameMenu : Control
 {
     private static string ShortcutHelp =>
-        Localize("I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala");
+        Localize("I inventário  •  C personagem  •  K magias\nJ diário  •  M mundo  •  Tab área\nB bestiário  •  P sala  •  Enter chat");
 
     private static readonly Color ShortcutColor = new(1f, 1f, 1f, 0.65f);
     private static readonly Vector2 ButtonSize = new(320f, 40f);

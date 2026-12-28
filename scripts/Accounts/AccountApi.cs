@@ -67,6 +67,17 @@ public sealed class AccountApi(HttpClient client)
         return SendAsync<OwnMarketDocument>(HttpMethod.Get, "market/own", null, cancellationToken);
     }
 
+    public Task<ApiResult<ChatPageDocument>> ReadChatAsync(long? afterMessageId, CancellationToken cancellationToken)
+    {
+        var path = afterMessageId is null ? "chat" : $"chat?after={afterMessageId}";
+        return SendAsync<ChatPageDocument>(HttpMethod.Get, path, null, cancellationToken);
+    }
+
+    public Task<ApiResult<ChatMessageDocument>> SendChatAsync(ChatDraft draft)
+    {
+        return SendAsync<ChatMessageDocument>(HttpMethod.Post, "chat", draft);
+    }
+
     public async Task SignOutAsync()
     {
         try
