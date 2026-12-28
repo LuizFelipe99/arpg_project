@@ -224,7 +224,7 @@ godot --path . -- --celular
 
 O jogo fica deitado, limitado a 60 FPS, com a interface no tamanho grande e o clima desligado por padrão. Ao sair do aplicativo, o personagem é salvo. Os botões ficam em `TouchControls`, que escreve em `TouchIntent`; `TouchCommandSource` transforma isso no mesmo `PlayerCommand` do teclado, então o herói não sabe de onde veio o comando.
 
-Ainda falta: testar em um aparelho de verdade, afastar os botões do recorte da câmera e aumentar os espaços de item das janelas.
+Os primeiros testes em um aparelho de verdade passaram. Ainda falta: afastar os botões do recorte da câmera e aumentar os espaços de item das janelas.
 
 ## Progressão
 

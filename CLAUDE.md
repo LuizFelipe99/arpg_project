@@ -72,9 +72,23 @@ Ajustes pequenos pedidos na conversa não precisam de issue.
 - Se mudar as mensagens de rede em `scripts/Online`, aumente `ProtocolVersion` em `GameRoom`.
 - Plano do co-op: quem abre a sala controla monstros, dano e drops. Cada jogador salva o próprio personagem no próprio computador.
 
+## PC e celular
+
+O jogo sai para PC e Android a partir da mesma `main`. Toda tarefa que o jogador vê ou usa precisa funcionar nos dois, na mesma branch, mesmo que a pessoa não peça o celular. Uma tarefa só está pronta quando:
+
+- **Tem caminho pelo toque.** O que usa tecla, botão direito, Shift, Ctrl, roda do mouse ou passar o mouse por cima precisa de um equivalente: botão em `TouchControls`, atalho no **Menu**, segundo toque ou segurar o dedo.
+- **Cabe na tela do celular.** Botões em tamanho bom para o dedo, sem ficar embaixo do analógico, dos botões de ataque ou do recorte da câmera.
+- **Não mostra tecla no celular.** Textos com tecla passam por `MobilePlatform.HideKeys` ou têm uma versão para o toque.
+- **É leve.** Efeitos novos precisam rodar bem no celular.
+- **Foi testada nos dois modos:** o normal e `godot --path . -- --celular`, em 1280x720 e 1600x720.
+
+Regras, dano, itens e saves são os mesmos nos dois. Código do jogo precisa compilar em .NET 9, usado no Android, e em .NET 10, usado no PC. Se algo não fizer sentido no celular, diga isso no Pull Request e explique o motivo. Na descrição, escreva o que testar no PC e o que testar no celular.
+
+Os controles estão em "Celular" e a geração do APK em "Gerar o APK para Android", no `README.md`.
+
 ## Antes do push
 
 1. `dotnet build ArpgBase.sln` com 0 erros e 0 avisos.
 2. Importação sem erros, com o executável do Godot .NET: `godot --headless --path . --import`.
-3. Teste do que mudou. Diga com clareza o que não foi possível testar.
+3. Teste do que mudou, no PC e no modo celular (`-- --celular`). Diga com clareza o que não foi possível testar.
 4. Revise o `git diff` e atualize o `README.md` se o comportamento mudou.
