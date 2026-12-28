@@ -57,7 +57,8 @@ public sealed class Character
         Memories = new MemoryLog(catalog.Memories, save.FoundMemoryIds);
         Memories.Changed += NotifyChange;
         Skills = new CharacterSkills(
-            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindEquipmentEffects, World.HasReachedOnAnyDifficulty);
+            catalog, Class, save, () => Level, ReadSkillHaste, ReadSkillLevelBonus, FindEquipmentEffects, ReadStatBonus,
+            World.HasReachedOnAnyDifficulty);
         Skills.Changed += NotifyPowerChange;
         Essences = new CurrencyPouch(save.Essences, essenceId => catalog.FindEssence(essenceId)?.StackLimit);
         Essences.Changed += NotifyChange;
@@ -812,6 +813,8 @@ public sealed class Character
     private SkillHaste ReadSkillHaste() => Stats.SkillHaste;
 
     private int ReadSkillLevelBonus(Element element) => Stats.GetSkillLevelBonus(element);
+
+    private float ReadStatBonus(StatType stat) => Stats.GetBonus(stat);
 
     private CharacterStats CalculateStats()
     {

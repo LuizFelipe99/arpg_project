@@ -26,6 +26,8 @@ public sealed record SkillProfile(
     private const float ColossalRadiusRatio = 1.9f;
     private const int SustainPulsesPerRenewal = 4;
 
+    public IReadOnlyList<MinionSquad> Squads { get; init; } = [];
+
     public float WardFraction => Skill.WardFraction + FindPower(SkillTransformation.Ward);
 
     public bool IsSustained => Has(SkillTransformation.Perpetual);

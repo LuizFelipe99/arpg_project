@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Combat.Spells;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
@@ -81,6 +82,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public Character Character { get; private set; } = null!;
     public PlayerVitals Vitals { get; private set; } = null!;
     public CombatStyle Style { get; private set; } = null!;
+    public MinionRoster Minions { get; } = new();
     public PlayerCamera Camera { get; private set; } = null!;
     public Sprite2D BodySprite { get; private set; } = null!;
     public Cooldown DashCooldown { get; } = new();

@@ -200,11 +200,18 @@
         "requiredNodeId": "plague_dart"
       },
       {
-        "id": "plague_cloud",
+        "id": "bone_archers",
         "column": 0,
         "row": 2,
         "requiredLevel": 10,
         "requiredNodeId": "raise_skeletons"
+      },
+      {
+        "id": "plague_cloud",
+        "column": 0,
+        "row": 3,
+        "requiredLevel": 10,
+        "requiredNodeId": "plague"
       },
       {
         "id": "plague",
@@ -240,6 +247,13 @@
         "row": 4,
         "requiredLevel": 22,
         "requiredNodeId": "corpse_burst"
+      },
+      {
+        "id": "bone_mages",
+        "column": 2,
+        "row": 4,
+        "requiredLevel": 24,
+        "requiredNodeId": "legion"
       }
     ]
   },

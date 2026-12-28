@@ -71,6 +71,13 @@ public partial class PlayerFrame : Control
             style.Definition.Name, style.Charge, style.Definition.MaximumCharge, new Color(style.Definition.ColorHex));
     }
 
+    public void ShowMinions(SkillTooltip tooltip)
+    {
+        var minionCounterBar = new MinionCounterBar { Position = _layout.MinionCounterPosition };
+        minionCounterBar.Initialize(_player, tooltip);
+        AddChild(minionCounterBar);
+    }
+
     public void AttachBelow(Control control)
     {
         _belowFrame.AddChild(control);

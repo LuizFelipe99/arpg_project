@@ -717,5 +717,35 @@
         "stat": null
       }
     ]
+  },
+  {
+    "id": "bone_archers",
+    "name": "Arqueiros Sepulcrais",
+    "description": "Erguer Esqueletos também ergue arqueiros, que atiram de longe. Um a mais por ponto.",
+    "iconPath": "res://assets/skills/bone_archers.png",
+    "maximumRank": 3,
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 1,
+        "element": null,
+        "stat": "MinionArchers"
+      }
+    ]
+  },
+  {
+    "id": "bone_mages",
+    "name": "Magos da Cripta",
+    "description": "Erguer Esqueletos também ergue magos, que explodem veneno no grupo. Um a mais por ponto.",
+    "iconPath": "res://assets/skills/bone_mages.png",
+    "maximumRank": 2,
+    "effects": [
+      {
+        "kind": "Stat",
+        "valuePerRank": 1,
+        "element": null,
+        "stat": "MinionMages"
+      }
+    ]
   }
 ]

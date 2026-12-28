@@ -110,6 +110,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             description.Append($"\n[color=#{NextRankColor}]{path.Name}: {path.Description}[/color]");
         }
 
+        AppendSquads(description, profile);
         description.Append('\n');
         AppendEstimate(description, _estimator.EstimateSkill(profile), element);
         description.Append($"\n[color=#{MutedColor}]{DescribeCosts(profile)}[/color]");
@@ -121,6 +122,17 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         }
 
         return description.ToString();
+    }
+
+    private static void AppendSquads(StringBuilder text, SkillProfile profile)
+    {
+        if (profile.Squads.Count == 0)
+        {
+            return;
+        }
+
+        var squadTexts = profile.Squads.Select(squad => $"{squad.Definition.Name}: {squad.Count}");
+        text.Append($"\n[color=#{HighlightColor}]{string.Join("  •  ", squadTexts)}[/color]");
     }
 
     public string DescribePassive(PassiveDefinition passive)

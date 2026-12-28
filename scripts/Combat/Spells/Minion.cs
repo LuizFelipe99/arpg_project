@@ -8,9 +8,8 @@ namespace ArpgBase.Combat.Spells;
 
 public partial class Minion : Node2D, IDecoy
 {
-    private const string TexturePath = "res://assets/pixel_crawler/skeletons/grunt.png";
     private const int FrameColumns = 6;
-    private const int FrameRows = 6;
+    private const int FrameHeight = 192;
     private const float SpriteScale = 2f / ArtResolution.SpriteDensity;
     private const float MoveSpeed = 230f;
     private const float HuntRange = 420f;
@@ -20,7 +19,6 @@ public partial class Minion : Node2D, IDecoy
     private const float FadeSeconds = 0.4f;
     private const float BurstRadius = 110f;
 
-    private static readonly Color Tint = new(0.78f, 1f, 0.78f);
     private static readonly AnimationRow Idle = new(0, 4, 6f);
     private static readonly AnimationRow Run = new(1, 6, 11f);
     private static readonly AnimationRow Strike = new(2, 5, 14f);
@@ -29,45 +27,58 @@ public partial class Minion : Node2D, IDecoy
 
     private SkillCast _cast;
     private SpellToolkit _toolkit = null!;
-    private ImpactEffects _impactEffects = null!;
+    private MinionSquad _squad = null!;
+    private IMinionAttack _attack = null!;
+    private Enemy? _aimedEnemy;
     private Vector2 _slotOffset;
     private float _lifeLeft;
     private float _health;
     private float _attackCooldown;
+    private float _windupLeft;
     private float _frameClock;
     private AnimationRow _row = Idle;
 
     public Player Summoner => _cast.Caster;
     public bool CanBeTargeted => !IsExpired;
-
+    public string DefinitionId => _squad.Definition.Id;
+    public bool IsStanding => _lifeLeft > FadeSeconds;
     public bool IsExpired => _lifeLeft <= 0f || !IsInstanceValid(this);
 
-    public void Initialize(SkillCast cast, SpellToolkit toolkit, ImpactEffects impactEffects, Vector2 slotOffset)
+    public void Initialize(
+        SkillCast cast, MinionSquad squad, IMinionAttack attack, SpellToolkit toolkit, Vector2 slotOffset)
     {
         _cast = cast;
         _toolkit = toolkit;
-        _impactEffects = impactEffects;
+        _squad = squad;
+        _attack = attack;
         _slotOffset = slotOffset;
         _lifeLeft = cast.Profile.Duration;
-        _health = cast.Caster.Character.Stats.MaximumHealth * cast.Profile.Skill.MinionHealthRatio;
+        _health = cast.Caster.Character.Stats.MaximumHealth * squad.HealthRatio;
         GlobalPosition = cast.Caster.GlobalPosition + slotOffset;
-        _sprite.Texture = GD.Load<Texture2D>(TexturePath);
+        DressSprite(squad.Definition);
+    }
+
+    private void DressSprite(MinionDefinition definition)
+    {
+        _sprite.Texture = GD.Load<Texture2D>(definition.TexturePath);
         _sprite.Hframes = FrameColumns;
-        _sprite.Vframes = FrameRows;
+        _sprite.Vframes = _sprite.Texture.GetHeight() / FrameHeight;
         _sprite.Scale = Vector2.One * SpriteScale;
-        _sprite.Offset = new Vector2(0f, -_sprite.Texture.GetHeight() / (float)FrameRows / 2f);
-        _sprite.Modulate = Tint;
+        _sprite.Offset = new Vector2(0f, -FrameHeight / 2f);
+        _sprite.Modulate = Color.FromHtml(definition.TintHex);
         AddChild(_sprite);
     }
 
     public override void _EnterTree()
     {
         _toolkit.Horde.RegisterDecoy(this);
+        Summoner.Minions.Add(this);
     }
 
     public override void _ExitTree()
     {
         _toolkit.Horde.UnregisterDecoy(this);
+        Summoner.Minions.Remove(this);
     }
 
     public void TakeDamage(float amount, float slow = 0f)
@@ -130,6 +141,12 @@ public partial class Minion : Node2D, IDecoy
             GlobalPosition = caster.GlobalPosition + _slotOffset;
         }
 
+        if (_aimedEnemy is not null)
+        {
+            FinishAttack(seconds);
+            return;
+        }
+
         if (FindTarget(caster) is { } target)
         {
             Engage(target, seconds);
@@ -154,8 +171,7 @@ public partial class Minion : Node2D, IDecoy
 
     private void Engage(Enemy target, float seconds)
     {
-        var reach = _cast.Profile.Radius;
-        if (GlobalPosition.DistanceTo(target.Center) > reach)
+        if (GlobalPosition.DistanceTo(target.Center) > _attack.Reach)
         {
             MoveToward(target.Center, seconds);
             return;
@@ -167,10 +183,33 @@ public partial class Minion : Node2D, IDecoy
             return;
         }
 
-        _attackCooldown = _cast.Profile.Skill.PulseInterval / DamageEstimator.CalculateMinionPace(_cast.Profile);
+        if (!_attack.CanReach(GlobalPosition, target))
+        {
+            MoveToward(target.Center, seconds);
+            return;
+        }
+
+        _attackCooldown = _cast.Profile.Skill.PulseInterval / _squad.Pace;
+        _windupLeft = _squad.Definition.WindupSeconds;
+        _aimedEnemy = target;
         Play(Strike, true);
-        var struckEnemies = _toolkit.StrikeWithin(target.Center, reach, _cast, SpellToolkit.CreatePower(_cast));
-        _impactEffects.AffectStruck(struckEnemies, _cast);
+        FinishAttack(0f);
+    }
+
+    private void FinishAttack(float seconds)
+    {
+        _windupLeft -= seconds;
+        if (_windupLeft > 0f)
+        {
+            return;
+        }
+
+        if (IsInstanceValid(_aimedEnemy) && _aimedEnemy!.IsAlive)
+        {
+            _attack.Strike(GlobalPosition, _aimedEnemy);
+        }
+
+        _aimedEnemy = null;
     }
 
     private void MoveToward(Vector2 destination, float seconds)
