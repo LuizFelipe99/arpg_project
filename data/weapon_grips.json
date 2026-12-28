@@ -11,7 +11,7 @@
     { "view": 0, "bowX": 15, "bowY": 21, "angle": 0, "isEdgeOn": true, "pullX": -19, "pullY": 15, "bowElbow": -1, "pullElbow": 1, "bowShoulder": 0, "pullShoulder": -2, "restAngle": 80, "restShift": 0 },
     { "view": 1, "bowX": 38, "bowY": 33, "angle": 27, "isEdgeOn": false, "pullX": -7, "pullY": 11, "bowElbow": 1, "pullElbow": 1, "bowShoulder": 14, "pullShoulder": 0, "restAngle": 71, "restShift": 0 },
     { "view": 2, "bowX": 47, "bowY": 5, "angle": 0, "isEdgeOn": false, "pullX": -4, "pullY": 6, "bowElbow": 1, "pullElbow": 1, "bowShoulder": 11, "pullShoulder": -9, "restAngle": 72, "restShift": 0 },
-    { "view": 3, "bowX": 46, "bowY": -15, "angle": -26, "isEdgeOn": false, "pullX": 6, "pullY": 6, "bowElbow": 1, "pullElbow": 1, "bowShoulder": 22, "pullShoulder": -17, "restAngle": 40, "restShift": 34 },
+    { "view": 3, "bowX": 46, "bowY": -15, "angle": -26, "isEdgeOn": false, "pullX": 6, "pullY": 6, "bowElbow": 1, "pullElbow": 1, "bowShoulder": 22, "pullShoulder": -17, "restAngle": 142, "restShift": -31 },
     { "view": 4, "bowX": -40, "bowY": 1, "angle": 180, "isEdgeOn": true, "pullX": 18, "pullY": 15, "bowElbow": -1, "pullElbow": -1, "bowShoulder": -4, "pullShoulder": 4, "restAngle": 140, "restShift": -8 }
   ],
   "grips": [

@@ -20,12 +20,29 @@ public sealed record HeroBowStance(
     private const float TiltShare = 0.6f;
     private const float WidestTurn = 35f;
     private const float RestSway = 5f;
+    private const float NearRestAngle = 72f;
+    private const float ComfortableStretch = 0.94f;
 
     public HeroShoulders TurnShoulders(HeroShoulders shoulders, float engagement)
     {
         return new HeroShoulders(
             shoulders.Main + Vector2.Right * PullShoulder * engagement,
             shoulders.Off + Vector2.Right * Mathf.Lerp(RestShift, BowShoulder, engagement));
+    }
+
+    public static HeroShoulders LeanTowardsBow(
+        HeroShoulders shoulders, Vector2 bowHand, float armLength, float engagement)
+    {
+        var height = bowHand.Y - shoulders.Off.Y;
+        var stretch = armLength * ComfortableStretch;
+        var widest = Mathf.Sqrt(Mathf.Max(0f, stretch * stretch - height * height));
+        var leaned = Mathf.Max(shoulders.Off.X, bowHand.X - widest);
+        return shoulders with { Off = new Vector2(Mathf.Lerp(shoulders.Off.X, leaned, engagement), shoulders.Off.Y) };
+    }
+
+    public static HeroHandPose RestNear(HeroHandPose rest, float swing)
+    {
+        return rest with { Angle = Mathf.DegToRad(NearRestAngle - swing * RestSway) };
     }
 
     public HeroHandPose Rest(HeroHandPose rest, float swing)

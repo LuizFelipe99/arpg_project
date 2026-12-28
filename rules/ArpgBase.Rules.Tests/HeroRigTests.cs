@@ -13,6 +13,9 @@ public sealed class HeroRigTests
 
     private static readonly GameCatalog Catalog = new();
 
+    private static readonly IReadOnlyList<HeroView> EveryView =
+        [new(0), new(1), new(2), new(3), new(4), new(1, true), new(2, true), new(3, true)];
+
     private static IEnumerable<SkinDefinition> RiggedSkins => Catalog.Skins.Where(skin => skin.ArmsTexturePath is not null);
 
     [Fact]
@@ -59,10 +62,52 @@ public sealed class HeroRigTests
         var hold = Catalog.HeroGrips.Holds.Single(entry => entry.IsTwoHanded);
         var shoulders = new HeroShoulders(new Vector2(-20f, 0f), new Vector2(20f, 0f));
 
-        for (var viewIndex = 0; viewIndex < HeroView.Count; viewIndex++)
+        Assert.All(EveryView, view =>
+            Assert.True(Mathf.Sin(hold.Rest(shoulders, view, 0f).Angle) < -0.2f, $"{view}"));
+    }
+
+    [Theory]
+    [InlineData(0f, 1f)]
+    [InlineData(1f, 1f)]
+    [InlineData(-1f, 1f)]
+    [InlineData(0f, -1f)]
+    [InlineData(1f, -1f)]
+    [InlineData(-1f, -1f)]
+    public void TheWeaponStaysInTheSameHandInEveryDirection(float x, float y)
+    {
+        var facing = new HeroFacing();
+        facing.Face(new Vector2(x, y));
+        var rightHandSide = -y * (facing.IsFlipped ? -1f : 1f);
+
+        Assert.All(RiggedSkins, skin =>
         {
-            Assert.True(Mathf.Sin(hold.Rest(shoulders, new HeroView(viewIndex), 0f).Angle) < -0.2f, $"vista {viewIndex}");
-        }
+            var shoulders = Catalog.FindHeroRig(skin.Id)!.GetShoulders(facing.View, false, 0);
+            Assert.True((shoulders.Main.X - shoulders.Off.X) * rightHandSide > 0f, skin.Id);
+            foreach (var hold in Catalog.HeroGrips.Holds.Where(hold => hold is { IsOffHanded: false, Id: not "Empty" }))
+            {
+                var pose = hold.Rest(shoulders, facing.View, 0f);
+                Assert.True(Mathf.Cos(pose.Angle) * rightHandSide > 0f, $"{skin.Id} {hold.Id}");
+            }
+        });
+    }
+
+    [Fact]
+    public void ALeaningArcherReachesTheBowOnTheMirroredSide()
+    {
+        Assert.All(RiggedSkins.Where(skin => skin.WeaponFolder.EndsWith("ranger_weapons")), skin =>
+        {
+            var rig = Catalog.FindHeroRig(skin.Id)!;
+            foreach (var view in EveryView.Where(view => view.IsMirrored))
+            {
+                var shoulders = rig.GetShoulders(view, false, 0);
+                var forward = new Vector2(view.Side, view.Front).Angle();
+                var bow = Catalog.HeroGrips.GetBowStance(view).Aim(shoulders, new HeroAim(forward, 0f, 0f, 0f)).Hand;
+                var leaned = HeroBowStance.LeanTowardsBow(shoulders, bow, rig.ArmLength, 1f);
+                Assert.True(leaned.Off.DistanceTo(bow) <= rig.ArmLength, $"{skin.Id} {view}");
+                Assert.Equal(shoulders.Main, leaned.Main);
+                Assert.Equal(shoulders, HeroBowStance.LeanTowardsBow(shoulders, bow, rig.ArmLength, 0f));
+            }
+        });
     }
 
     [Theory]
@@ -101,14 +146,14 @@ public sealed class HeroRigTests
     {
         var hold = Catalog.HeroGrips.Holds.Single(entry => entry.Id == holdId);
         var shoulders = new HeroShoulders(new Vector2(-20f, 0f), new Vector2(20f, 0f));
-        for (var viewIndex = 0; viewIndex < HeroView.Count; viewIndex++)
+        foreach (var view in EveryView)
         {
-            var aimAngle = Mathf.Pi / 2f - viewIndex * Mathf.Pi / 4f;
+            var aimAngle = Mathf.Pi / 2f - view.Index * Mathf.Pi / 4f;
             foreach (var swing in new[] { -34f, 0f, 26f })
             {
                 var aim = new HeroAim(aimAngle, Mathf.DegToRad(swing), 0f, 0f);
-                var pose = hold.Aim(shoulders, new HeroView(viewIndex), aim, 48f);
-                Assert.True(Mathf.Sin(pose.Angle) < -0.3f, $"vista {viewIndex} giro {swing}");
+                var pose = hold.Aim(shoulders, view, aim, 48f);
+                Assert.True(Mathf.Sin(pose.Angle) < -0.3f, $"{view} giro {swing}");
             }
         }
     }
@@ -224,7 +269,7 @@ public sealed class HeroRigTests
     {
         var views = Enumerable.Range(0, HeroView.Count).Select(index => new HeroView(index));
 
-        Assert.Equal([1], views.Where(view => view.HasOffShoulderBehind).Select(view => view.Index));
+        Assert.Equal([1], views.Where(view => view.HasFarShoulderBehind).Select(view => view.Index));
     }
 
     [Theory]
@@ -292,16 +337,15 @@ public sealed class HeroRigTests
 
     private static void AssertReachesInEveryFrame(HeroRig rig, HeroHold hold, int frameCount)
     {
-        for (var viewIndex = 0; viewIndex < HeroView.Count; viewIndex++)
+        foreach (var view in EveryView)
         {
-            var view = new HeroView(viewIndex);
             for (var frameIndex = 0; frameIndex < frameCount; frameIndex++)
             {
                 var swing = Mathf.Cos(Mathf.Tau * frameIndex / frameCount);
                 var shoulders = rig.GetShoulders(view, true, frameIndex);
                 var pose = hold.Rest(shoulders, view, swing);
                 var isReachable = hold.FindShoulder(shoulders).DistanceTo(pose.Hand) <= rig.ArmLength + 1f;
-                Assert.True(isReachable, $"{rig.SkinId} {hold.Id} vista {viewIndex} quadro {frameIndex}");
+                Assert.True(isReachable, $"{rig.SkinId} {hold.Id} {view} quadro {frameIndex}");
             }
         }
     }
