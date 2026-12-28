@@ -8,10 +8,10 @@ package_name="com.arpgbase.game"
 mkdir -p "$report_directory"
 adb install "$package_path"
 adb logcat -c
-adb shell monkey -p "$package_name" -c android.intent.category.LAUNCHER 1
+adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$package_name"
 sleep 60
 adb logcat -d > "$report_directory/log.txt"
 adb exec-out screencap -p > "$report_directory/screen.png"
-grep -iE "godot|dotnet|mono|AndroidRuntime" "$report_directory/log.txt" | tail -80
+grep -iE "godot|dotnet|AndroidRuntime|arpgbase|libc " "$report_directory/log.txt" | tail -200
 adb shell pidof "$package_name"
 ! grep -E "SCRIPT ERROR|USER ERROR|Unhandled exception|FATAL EXCEPTION" "$report_directory/log.txt"
