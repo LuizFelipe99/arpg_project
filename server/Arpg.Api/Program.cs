@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Arpg.Api.Accounts;
+using Arpg.Api.Chat;
 using Arpg.Api.Health;
 using Arpg.Api.Market;
 using Arpg.Api.Passwords;
@@ -32,6 +33,7 @@ builder.Services.AddSingleton<ItemSearch>();
 builder.Services.AddSingleton<MarketCatalog>();
 builder.Services.AddScoped<DatabaseMarketBoard>();
 builder.Services.AddScoped<MarketService>();
+builder.Services.AddSingleton<ChatHub>();
 builder.Services.AddScoped<SaveService>();
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -56,6 +58,7 @@ application.MapAccounts();
 application.MapSessions();
 application.MapSaves();
 application.MapMarket();
+application.MapChat();
 
 await using (var scope = application.Services.CreateAsyncScope())
 {

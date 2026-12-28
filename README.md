@@ -96,6 +96,8 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 | `GET /saves` | Personagens, baú, moedas e ouro da conta |
 | `POST /actions` | Envia as arrumações feitas no jogo e, se houver, uma ação (craft, compra, loot, troca). Vale tudo ou nada. Um pedido repetido devolve a mesma resposta sem cobrar de novo |
 | `GET /market` | Anúncios à venda, em páginas. Filtros: `text`, `slot`, `rarityId`, `order` e `page` |
+| `GET /chat` | Mensagens do chat global depois de `after`. Sem mensagem nova, espera até 7 s. Sem `after`, devolve as últimas 50 |
+| `POST /chat` | Fala no chat global. Corpo: `text` |
 | `GET /market/own` | Anúncios da própria conta, com os vendidos que ainda não foram recebidos |
 
 - **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
@@ -160,6 +162,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | B | Bestiário: monstros já derrotados, história e fraquezas |
 | Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
+| Enter | Chat: abre o campo para escrever, e Enter de novo envia. Tab troca entre **Sala** e **Global** |
 | J | Diário: a história e as missões de cada ato |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
 | Alt | Mostra a faixa de cada atributo na descrição do item e os itens escondidos pelo filtro de loot |
@@ -757,6 +760,7 @@ O segundo comando gera só os sons e músicas com esses nomes.
 | `scripts/Skills` | Árvores, passivas, aprimoramentos, atalhos e estimativa de DPS |
 | `scripts/Combat` | Projéteis, magias, dano e efeitos |
 | `scripts/Items` | Geração de loot, poções e coleta |
+| `scripts/Chat` | Limpeza do texto e limite de mensagens, usados pelo jogo e pelo servidor |
 | `scripts/Online` | Sala, jogadores juntos na cidade e nos mapas, e troca de itens |
 | `scripts/Persistence` | Contrato de save e implementação em JSON |
 | `scripts/Accounts` | Login, pedidos ao servidor e aviso de conexão |
@@ -764,6 +768,15 @@ O segundo comando gera só os sons e músicas com esses nomes.
 | `scripts/Interface` | HUD, barra de ações e janelas |
 | `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
 | `tools/audio` | Gerador dos sons e das músicas |
+
+## Chat
+
+O chat fica no canto de baixo à esquerda (`ChatPanel`). **Enter** abre o campo, Enter de novo envia e fecha, e Esc ou um clique fora fecha sem enviar. Enquanto se escreve, o herói não anda nem ataca, mas o jogo não para. As mensagens somem depois de 10 segundos e voltam ao abrir o chat ou quando chega outra.
+
+- **Sala** (azul): só quem está na mesma sala de amigos vê. Vai direto entre os jogadores (`RoomChatChannel`), com o nome do personagem, e funciona também no offline.
+- **Global** (amarelo): todos que estão com um personagem aberto no modo online veem. Passa pelo servidor da conta (`GlobalChat` e `ChatHub`), com o nome da conta, conferido pelo servidor, para ninguém falar no nome de outro. Quem entra vê as últimas 50 mensagens ao abrir o chat.
+- **Limites:** 200 letras por mensagem e 5 mensagens a cada 6 segundos por pessoa (`ChatPace`). O texto é limpo por `ChatText` e aparece sempre como texto puro, sem formatação.
+- **Nada é gravado:** o servidor guarda as últimas mensagens só na memória, e elas se perdem quando ele reinicia. O jogo deixa um pedido aberto por até 7 segundos, respondido assim que alguém fala, então a mensagem chega na hora sem o jogo ficar perguntando.
 
 ## Rede do co-op
 

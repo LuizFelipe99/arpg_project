@@ -94,6 +94,7 @@ public partial class Hud : CanvasLayer
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;
         services.Room.Notified += AnnounceRoomMessage;
+        CreateChat(player.Character, services);
         _inventoryPanel.Initialize(
             player.Character,
             catalog,
@@ -305,6 +306,14 @@ public partial class Hud : CanvasLayer
             ])
             .Where(window => window.Visible)
             .ToList();
+    }
+
+    private void CreateChat(Character character, HudServices services)
+    {
+        var chatPanel = new ChatPanel { Theme = _roomPanel.Theme };
+        AddChild(chatPanel);
+        chatPanel.Initialize(services.Room, services.GlobalChat, character.Name, () => _gameMenu.Visible);
+        MoveChild(chatPanel, _controlsLabel.GetIndex() + 1);
     }
 
     private void CreateWorkbenchWindow(Character character, GameCatalog catalog, HudServices services)
