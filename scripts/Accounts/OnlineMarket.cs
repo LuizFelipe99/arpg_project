@@ -1,7 +1,5 @@
-using System.Text.Json;
 using ArpgBase.Core;
 using ArpgBase.Items;
-using ArpgBase.Persistence;
 
 namespace ArpgBase.Accounts;
 
@@ -72,7 +70,7 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
         var offers = new List<MarketOffer>();
         foreach (var offer in page.Offers)
         {
-            if (ReadItem(offer.Item) is { } item)
+            if (OnlineItems.Read(offer.Item, catalog) is { } item)
             {
                 offers.Add(new MarketOffer(
                     offer.Id, item, offer.Price, offer.SellerName, offer.ExpiresAt, offer.IsOwn, offer.CurrencyId));
@@ -93,7 +91,7 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
         var listings = new List<OwnListing>();
         foreach (var listing in market.Listings)
         {
-            if (ReadItem(listing.Item) is { } item)
+            if (OnlineItems.Read(listing.Item, catalog) is { } item)
             {
                 listings.Add(new OwnListing(
                     listing.Id, item, listing.Price, listing.ExpiresAt, listing.IsSold, listing.CurrencyId));
@@ -101,18 +99,5 @@ public sealed class OnlineMarket(AccountApi api, GameCatalog catalog)
         }
 
         return ApiResult<OwnMarket>.Succeed(new OwnMarket(listings));
-    }
-
-    private ItemInstance? ReadItem(JsonElement content)
-    {
-        try
-        {
-            var item = content.Deserialize<ItemInstance>(SafeJsonFile.SerializerOptions);
-            return item is not null && catalog.Recognizes(item) ? item : null;
-        }
-        catch (JsonException)
-        {
-            return null;
-        }
     }
 }

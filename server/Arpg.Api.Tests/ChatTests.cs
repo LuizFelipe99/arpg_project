@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Net;
 using ArpgBase.Accounts;
 using ArpgBase.Chat;
+using ArpgBase.Core;
+using ArpgBase.Items;
 using Xunit;
 
 namespace Arpg.Api.Tests;
@@ -49,6 +51,33 @@ public sealed class ChatTests(ApiFixture fixture) : IClassFixture<ApiFixture>
         }
 
         Assert.NotNull((await speaker.SendChatAsync(new ChatDraft("mais uma"))).Failure);
+    }
+
+    [Fact]
+    public async Task OnlyAnItemThatThePlayerCarriesCanBeShown()
+    {
+        var owner = await MarketPlayer.EnterAsync(fixture, "Dona", 0);
+        var stranger = await MarketPlayer.EnterAsync(fixture, "Estranha", 0);
+        var item = await owner.EarnItemAsync();
+
+        var shown = (await owner.ShowInChatAsync($"olha {ChatItemMark.Mark}", item.Id)).Content!;
+        var refused = await stranger.ShowInChatAsync($"olha {ChatItemMark.Mark}", item.Id);
+
+        Assert.Equal($"olha {ChatItemMark.Mark}", shown.Text);
+        var shownItem = OnlineItems.Read(shown.Item!.Value, new GameCatalog())!;
+        Assert.Equal(ItemFingerprint.Create(item), ItemFingerprint.Create(shownItem));
+        Assert.NotNull(refused.Failure);
+    }
+
+    [Fact]
+    public async Task ATextWithoutAnItemLosesTheMark()
+    {
+        var (speaker, _) = await EnterAsync();
+
+        var message = (await speaker.SendChatAsync(new ChatDraft($"olha {ChatItemMark.Mark}"))).Content!;
+
+        Assert.Equal("olha", message.Text);
+        Assert.Null(message.Item);
     }
 
     private static async Task<ChatPageDocument> ReadAsync(AccountApi api, long? afterMessageId)

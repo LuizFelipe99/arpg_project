@@ -35,6 +35,25 @@ public sealed class ChatTests
     }
 
     [Fact]
+    public void AnItemTakesThePlaceOfItsNameInTheText()
+    {
+        var label = ChatItemMark.CreateLabel("Machado Real");
+
+        Assert.Equal($"vendo {ChatItemMark.Mark} barato", ChatItemMark.Attach("vendo [Machado Real] barato", label));
+        Assert.Null(ChatItemMark.Attach("vendo [Machado] barato", label));
+    }
+
+    [Theory]
+    [InlineData("vendo \uFFFC e \uFFFC", true, "vendo \uFFFC e")]
+    [InlineData("vendo \uFFFC", false, "vendo")]
+    [InlineData("\uFFFC", true, "\uFFFC")]
+    [InlineData("\uFFFC", false, null)]
+    public void OnlyOneItemMarkIsKept(string text, bool hasItem, string? expected)
+    {
+        Assert.Equal(expected, ChatItemMark.Clean(text, hasItem));
+    }
+
+    [Fact]
     public void AFloodIsStoppedAndThePaceComesBack()
     {
         var pace = new ChatPace();

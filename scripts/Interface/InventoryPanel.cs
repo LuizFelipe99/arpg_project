@@ -13,7 +13,7 @@ public partial class InventoryPanel : PanelContainer
     private static string EquipHint => Localize("Clique ou botão direito: equipar ou usar");
     private static string ReceiverEquipHint => Localize("Botão direito: equipar ou usar");
     private static string ShortcutsHint =>
-        Localize("Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar   •   Alt: faixas");
+        Localize("Ctrl + botão direito: jogar no chão   •   Shift + botão direito: travar\nShift + clique: mostrar no chat   •   Alt: faixas");
     private static string LockedHint => Localize("Item travado. Shift + botão direito destrava.");
     private static string OtherClassHint => Localize("Item de outra classe. Guarde no baú ou troque com um amigo.");
     private static string FullInventoryHint => Localize("Libere espaço no inventário para trocar este item.");
@@ -65,6 +65,8 @@ public partial class InventoryPanel : PanelContainer
     [Export] private Label _hintLabel = null!;
     [Export] private Button _sortButton = null!;
     [Export] private Button _closeButton = null!;
+
+    public event Action<ItemInstance>? ItemLinkRequested;
 
     private int _openTabIndex = ItemTabIndex;
     private string _idleHint = string.Empty;
@@ -140,6 +142,7 @@ public partial class InventoryPanel : PanelContainer
             slotButton.Initialize(layout.Area.Size, $"res://assets/items/{layout.GhostIcon}.png");
             slotButton.Position = layout.Area.Position;
             slotButton.PrimaryClicked += item => HandleEquipmentClick(layout.Slot, item);
+            slotButton.LinkClicked += item => ItemLinkRequested?.Invoke(item);
             slotButton.Hovered += tooltip.Track;
             _equipmentButtons[layout.Slot] = slotButton;
             _equipmentArea.AddChild(slotButton);
@@ -154,6 +157,7 @@ public partial class InventoryPanel : PanelContainer
             inventoryButton.Initialize(InventorySlotSize);
             inventoryButton.PrimaryClicked += item => HandleInventoryClick(inventoryButton, item, Activate);
             inventoryButton.QuickMoveClicked += item => HandleInventoryClick(inventoryButton, item, QuickMove);
+            inventoryButton.LinkClicked += item => ItemLinkRequested?.Invoke(item);
             inventoryButton.LockToggleClicked += _character.ToggleLock;
             inventoryButton.SecondaryClicked += item => HandleInventorySecondaryClick(inventoryButton, item);
             inventoryButton.Hovered += ShowHeldCurrencyVerdict;

@@ -91,7 +91,7 @@ public partial class OnlineLink : Node
 
     public OnlineMarket OpenMarket(GameCatalog catalog) => new(_api, catalog);
 
-    public GlobalChat OpenChat() => new(_api);
+    public GlobalChat OpenChat(Guid characterId) => new(_api, characterId);
 
     public Task<ActionOutcome> RunAsync(Guid? characterId, GameAction action)
     {

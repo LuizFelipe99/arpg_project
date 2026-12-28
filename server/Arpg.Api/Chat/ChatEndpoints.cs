@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.Text.Json;
 using Arpg.Api.Security;
 using ArpgBase.Chat;
 
@@ -11,7 +12,7 @@ public static class ChatEndpoints
         routes.MapGet("/chat", ReadAsync)
             .RequireAuthorization()
             .RequireRateLimiting(RequestRateLimit.AccountPolicy);
-        routes.MapPost("/chat", Send)
+        routes.MapPost("/chat", SendAsync)
             .RequireAuthorization()
             .RequireRateLimiting(RequestRateLimit.AccountPolicy);
     }
@@ -28,16 +29,30 @@ public static class ChatEndpoints
         return await hub.ReadAsync(user.GetAccountId(), after, cancellation.Token);
     }
 
-    private static IResult Send(ChatDraft draft, ClaimsPrincipal user, ChatHub hub)
+    private static async Task<IResult> SendAsync(
+        ChatDraft draft,
+        ClaimsPrincipal user,
+        ChatHub hub,
+        ChatItemFinder itemFinder,
+        CancellationToken cancellationToken)
     {
-        if (ChatText.Clean(draft.Text) is not { } text)
+        JsonElement? item = null;
+        if (draft is { CharacterId: { } characterId, ItemId: { } itemId })
         {
-            return Results.Problem("A mensagem está vazia.", statusCode: StatusCodes.Status400BadRequest);
+            item = await itemFinder.FindAsync(user.GetAccountId(), characterId, itemId, cancellationToken);
+            if (item is null)
+            {
+                return ChatError.UnknownItem.ToProblem();
+            }
         }
 
-        return hub.TrySend(user.GetAccountId(), user.GetAccountName(), text) is { } message
+        if (ChatItemMark.Clean(draft.Text, item is not null) is not { } text)
+        {
+            return ChatError.EmptyMessage.ToProblem();
+        }
+
+        return hub.TrySend(user.GetAccountId(), user.GetAccountName(), text, item) is { } message
             ? Results.Ok(message)
-            : Results.Problem(
-                "Espere um pouco antes de mandar outra mensagem.", statusCode: StatusCodes.Status429TooManyRequests);
+            : ChatError.TooManyMessages.ToProblem();
     }
 }
