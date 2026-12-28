@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Net;
 using ArpgBase.Accounts;
+using ArpgBase.Actions;
+using ArpgBase.Authority;
 using ArpgBase.Chat;
 using ArpgBase.Core;
 using ArpgBase.Items;
@@ -67,6 +69,28 @@ public sealed class ChatTests(ApiFixture fixture) : IClassFixture<ApiFixture>
         var shownItem = OnlineItems.Read(shown.Item!.Value, new GameCatalog())!;
         Assert.Equal(ItemFingerprint.Create(item), ItemFingerprint.Create(shownItem));
         Assert.NotNull(refused.Failure);
+    }
+
+    [Fact]
+    public async Task AUniqueDropIsAnnouncedOnceToEveryone()
+    {
+        var hunter = await MarketPlayer.EnterAsync(fixture, "Dona", 0);
+        var (listener, _) = await EnterAsync();
+        var start = await ReadAsync(listener, null);
+        var victory = new BossLoot(new LootPlace("act1_map4", "normal", 8), "ember_devourer");
+        var request = hunter.PrepareRequest(new CollectLoot(Enumerable.Repeat<LootSource>(victory, 60).ToList()));
+
+        var outcome = await hunter.SendAsync(request);
+        await hunter.SendRawAsync(request);
+
+        var expectedIds = new DropHerald(new GameCatalog()).FindAnnouncedItems(outcome).Select(item => item.Id).ToList();
+        var announcements = (await ReadAsync(listener, start.LastMessageId)).Messages;
+        Assert.NotEmpty(expectedIds);
+        Assert.All(announcements, message => Assert.True(message.IsDrop));
+        Assert.All(announcements, message => Assert.StartsWith("Dona (m_", message.Sender));
+        Assert.Equal(
+            expectedIds,
+            announcements.Select(message => OnlineItems.Read(message.Item!.Value, new GameCatalog())!.Id));
     }
 
     [Fact]

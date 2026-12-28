@@ -503,11 +503,24 @@ public partial class ChatPanel : PanelContainer
     private void ShowGlobalMessage(ChatMessageDocument message, bool isHistory)
     {
         var item = message.Item is { } content ? OnlineItems.Read(content, _catalog) : null;
-        Show(new ChatEntry(ChatScope.Global, message.Sender, message.Text, item));
+        Show(message.IsDrop && item is not null
+            ? new ChatEntry(ChatScope.Global, string.Empty, DescribeDrop(message.Sender, item), item)
+            : new ChatEntry(ChatScope.Global, message.Sender, message.Text, item));
         if (!isHistory)
         {
             Reveal();
         }
+    }
+
+    private string DescribeDrop(string finder, ItemInstance item)
+    {
+        if (_catalog.GetItem(item.DefinitionId).Unique is not { } unique)
+        {
+            return Localize($"{finder} encontrou {ChatItemMark.Mark}!");
+        }
+
+        var bossName = _catalog.GetEnemy(unique.BossEnemyId).Name;
+        return Localize($"{finder} encontrou {ChatItemMark.Mark}, de {bossName}!");
     }
 
     private void ShowNotice(string text)

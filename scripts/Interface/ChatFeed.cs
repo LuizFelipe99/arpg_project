@@ -99,7 +99,8 @@ public partial class ChatFeed : RichTextLabel
             return;
         }
 
-        WriteColored($"[{GetName(entry.Scope)}] {entry.Sender}: ", GetColor(entry.Scope));
+        var senderPrefix = entry.IsAnnouncement ? string.Empty : $"{entry.Sender}: ";
+        WriteColored($"[{GetName(entry.Scope)}] {senderPrefix}", GetColor(entry.Scope));
         WriteMessage(entry, entryIndex);
     }
 
@@ -112,13 +113,14 @@ public partial class ChatFeed : RichTextLabel
             return;
         }
 
-        WriteColored(entry.Text[..markIndex], Colors.White);
+        var textColor = entry.IsAnnouncement ? GetColor(entry.Scope) : Colors.White;
+        WriteColored(entry.Text[..markIndex], textColor);
         PushMeta(entryIndex, MetaUnderline.OnHover);
         WriteColored(
             ChatItemMark.CreateLabel(_catalog.GetItem(item.DefinitionId).Name),
             Color.FromHtml(_catalog.GetRarity(item.RarityId).ColorHex));
         Pop();
-        WriteColored(entry.Text[(markIndex + 1)..], Colors.White);
+        WriteColored(entry.Text[(markIndex + 1)..], textColor);
     }
 
     private void WriteColored(string text, Color color)

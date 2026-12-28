@@ -32,9 +32,19 @@ public sealed class ChatHub
             return null;
         }
 
+        return Publish(sender, text, item, isDrop: false);
+    }
+
+    public void AnnounceDrop(string finder, JsonElement item)
+    {
+        Publish(finder, ChatItemMark.Mark.ToString(), item, isDrop: true);
+    }
+
+    private ChatMessage Publish(string sender, string text, JsonElement? item, bool isDrop)
+    {
         lock (_gate)
         {
-            var message = new ChatMessage(++_lastMessageId, sender, text, item);
+            var message = new ChatMessage(++_lastMessageId, sender, text, item, isDrop);
             _history.Enqueue(message);
             if (_history.Count > HistorySize)
             {

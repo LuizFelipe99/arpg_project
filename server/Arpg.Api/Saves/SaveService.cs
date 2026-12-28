@@ -1,8 +1,10 @@
 using System.Text.Json;
+using Arpg.Api.Chat;
 using Arpg.Api.Market;
 using Arpg.Api.Persistence;
 using ArpgBase.Actions;
 using ArpgBase.Authority;
+using ArpgBase.Items;
 using ArpgBase.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +16,8 @@ public sealed class SaveService(
     AccountAuthority authority,
     DatabaseItemExchange exchange,
     DatabaseMarketBoard market,
+    DropHerald herald,
+    ChatHub chat,
     TimeProvider clock,
     ILogger<SaveService> logger)
 {
@@ -77,9 +81,31 @@ public sealed class SaveService(
         save.LastRequestId = request.RequestId;
         save.LastReply = SaveDocuments.Write(reply);
         save.UpdatedAt = clock.GetUtcNow();
+        var announcedItems = herald.FindAnnouncedItems(result?.Outcome);
+        var finder = announcedItems.Count == 0 ? string.Empty : await DescribeFinderAsync(result!.State, request.CharacterId, cancellationToken);
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        Announce(finder, announcedItems);
         return SaveResult.Succeed(reply);
+    }
+
+    private async Task<string> DescribeFinderAsync(
+        AccountState state, Guid? characterId, CancellationToken cancellationToken)
+    {
+        var accountName = await database.Accounts
+            .Where(account => account.Id == state.AccountId)
+            .Select(account => account.Name)
+            .FirstAsync(cancellationToken);
+        var character = state.Characters.GetValueOrDefault(characterId ?? Guid.Empty);
+        return DropHerald.DescribeFinder(character?.Name, accountName);
+    }
+
+    private void Announce(string finder, IReadOnlyList<ItemInstance> items)
+    {
+        foreach (var item in items)
+        {
+            chat.AnnounceDrop(finder, SaveDocuments.ToElement(item));
+        }
     }
 
     private static bool TryReceive(ActionRequest request, out ReceivedChanges changes, out GameAction? action)

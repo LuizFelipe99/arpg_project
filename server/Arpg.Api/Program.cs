@@ -35,6 +35,7 @@ builder.Services.AddScoped<DatabaseMarketBoard>();
 builder.Services.AddScoped<MarketService>();
 builder.Services.AddSingleton<ChatHub>();
 builder.Services.AddScoped<ChatItemFinder>();
+builder.Services.AddSingleton<DropHerald>();
 builder.Services.AddScoped<SaveService>();
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
