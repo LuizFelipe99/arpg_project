@@ -11,6 +11,11 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
 
     public string? FindRejection(ItemInstance item, EssenceDefinition essence)
     {
+        if (item.IsUnidentified)
+        {
+            return ItemInstance.UnidentifiedRejection;
+        }
+
         if (essence.Effect is EssenceEffect.RerollAffixes or EssenceEffect.RerollValues
             && catalog.GetRarity(item.RarityId).AffixCount == 0)
         {

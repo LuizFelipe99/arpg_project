@@ -19,10 +19,14 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
     {
         var definition = catalog.GetItem(item.DefinitionId);
         var rarity = catalog.GetRarity(item.RarityId);
+        if (item.IsUnidentified)
+        {
+            return DescribeUnidentified(item, definition, rarity);
+        }
+
         var measuredStats = _measurer.Measure(item);
         var statLines = measuredStats.Select(measured => StatLineDescriber.Describe(measured, showsRanges));
-        return Localize($"[font_size=16][color=#{rarity.ColorHex}]{definition.Name}[/color][/font_size]\n"
-            + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n")
+        return DescribeTitle(item, definition, rarity)
             + DescribeRarity(rarity)
             + DescribeFocus(definition)
             + DescribeAffinity(definition, showsRanges)
@@ -33,6 +37,22 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
             + DescribeSet(definition)
             + DescribeSockets(item)
             + DescribeAnchor(item);
+    }
+
+    private static string DescribeTitle(ItemInstance item, ItemDefinition definition, RarityDefinition rarity)
+    {
+        return Localize($"[font_size=16][color=#{rarity.ColorHex}]{definition.Name}[/color][/font_size]\n"
+            + $"[color=#{MutedColorHex}]{rarity.Name} • nível {item.ItemLevel}[/color]\n");
+    }
+
+    private string DescribeUnidentified(ItemInstance item, ItemDefinition definition, RarityDefinition rarity)
+    {
+        return DescribeTitle(item, definition, rarity)
+            + DescribeClass(definition)
+            + DescribeWeapon(definition)
+            + $"\n[color=#{LossColorHex}]{Localize("Não identificado")}[/color]\n[color=#{MutedColorHex}]"
+            + Localize("Os atributos só aparecem ao identificar.\nNa mochila: botão direito identifica.")
+            + "[/color]";
     }
 
     private static string DescribeAnchor(ItemInstance item)

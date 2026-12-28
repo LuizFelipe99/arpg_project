@@ -5,6 +5,7 @@ namespace ArpgBase.Actions;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
 [JsonDerivedType(typeof(UseCurrency), "useCurrency")]
+[JsonDerivedType(typeof(IdentifyItem), "identifyItem")]
 [JsonDerivedType(typeof(ForgeItems), "forgeItems")]
 [JsonDerivedType(typeof(UpgradeGem), "upgradeGem")]
 [JsonDerivedType(typeof(ClaimQuest), "claimQuest")]
@@ -33,6 +34,8 @@ namespace ArpgBase.Actions;
 public abstract record GameAction;
 
 public sealed record UseCurrency(Guid ItemId, string CurrencyId, StatType? ChosenStat = null) : GameAction;
+
+public sealed record IdentifyItem(Guid ItemId) : GameAction;
 
 public sealed record ForgeItems(IReadOnlyList<Guid> ItemIds) : GameAction;
 

@@ -470,6 +470,12 @@ public partial class InventoryPanel : PanelContainer
             return;
         }
 
+        if (item.IsUnidentified)
+        {
+            Identify(sourceButton, item);
+            return;
+        }
+
         var equippedItem = new ItemDeparture(item, sourceButton.GetGlobalIconRect());
         var replacedItems = DescribeReplacedItems(item);
         if (_character.TryEquip(item))
@@ -480,6 +486,25 @@ public partial class InventoryPanel : PanelContainer
 
         sourceButton.Shake();
         ShowHint(_character.CanUse(item) ? FullInventoryHint : OtherClassHint, WarningColor);
+    }
+
+    private async void Identify(ItemSlotButton sourceButton, ItemInstance item)
+    {
+        if (_actions.IsBusy)
+        {
+            return;
+        }
+
+        var result = await _actions.RunAsync(new IdentifyItem(item.Id));
+        if (result.Item is not { } identifiedItem)
+        {
+            sourceButton.Shake();
+            ShowHint(result.FailureReason, WarningColor);
+            return;
+        }
+
+        sourceButton.Glow(Color.FromHtml(_catalog.GetRarity(identifiedItem.RarityId).ColorHex));
+        ShowHint(Localize($"{_catalog.GetItem(identifiedItem.DefinitionId).Name}: identificado!"), SuccessColor);
     }
 
     private List<ItemDeparture> DescribeReplacedItems(ItemInstance item)

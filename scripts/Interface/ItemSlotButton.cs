@@ -20,12 +20,16 @@ public partial class ItemSlotButton : Button
     private const float GlowSeconds = 0.25f;
     private const float GlowFillOpacity = 0.22f;
     private const float GlowBorderOpacity = 0.55f;
+    private const float UnidentifiedMarkRatio = 0.6f;
+    private const string UnidentifiedMark = "?";
     private const float ShakeStepSeconds = 0.04f;
 
     private static readonly Color EmptyTint = new(0.36f, 0.34f, 0.46f);
     private static readonly Color GhostTint = new(0f, 0f, 0f, 0.42f);
     private static readonly Color OccupiedTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
+    private static readonly Color UnidentifiedTint = new(0.42f, 0.38f, 0.55f);
+    private static readonly Color UnidentifiedMarkColor = new(1f, 0.9f, 0.55f);
     private static readonly Color ReservedBorderColor = new(0.35f, 0.95f, 0.95f);
     private static readonly Color SearchMatchColor = new(1f, 0.82f, 0.3f);
     private static readonly Color EmptySocketColor = new(0.85f, 0.82f, 0.95f, 0.85f);
@@ -196,7 +200,8 @@ public partial class ItemSlotButton : Button
     {
         if (_itemIcon is not null && !IsItemConcealed)
         {
-            DrawIcon(_itemIcon, _isReserved ? ReservedTint : Colors.White);
+            DrawIcon(_itemIcon, ChooseIconTint());
+            DrawUnidentifiedMark();
             return;
         }
 
@@ -212,6 +217,32 @@ public partial class ItemSlotButton : Button
         }
 
         DrawIcon(_ghostIcon, GhostTint);
+    }
+
+    private Color ChooseIconTint()
+    {
+        if (_isReserved)
+        {
+            return ReservedTint;
+        }
+
+        return Item?.IsUnidentified == true ? UnidentifiedTint : Colors.White;
+    }
+
+    private void DrawUnidentifiedMark()
+    {
+        if (Item?.IsUnidentified != true)
+        {
+            return;
+        }
+
+        var font = GetThemeDefaultFont();
+        var fontSize = Mathf.RoundToInt(Mathf.Min(Size.X, Size.Y) * UnidentifiedMarkRatio);
+        var markSize = font.GetStringSize(UnidentifiedMark, fontSize: fontSize);
+        var baseline = new Vector2(
+            (Size.X - markSize.X) / 2f, (Size.Y - markSize.Y) / 2f + font.GetAscent(fontSize));
+        DrawStringOutline(font, baseline, UnidentifiedMark, fontSize: fontSize, size: 6, modulate: Colors.Black);
+        DrawString(font, baseline, UnidentifiedMark, fontSize: fontSize, modulate: UnidentifiedMarkColor);
     }
 
     private static List<Color?> DescribeSockets(ItemInstance? item, GameCatalog catalog)

@@ -370,7 +370,7 @@ public sealed class Character
 
     public bool TryEquip(ItemInstance item)
     {
-        if (!CanUse(item))
+        if (item.IsUnidentified || !CanUse(item))
         {
             return false;
         }
@@ -606,6 +606,12 @@ public sealed class Character
         }
 
         Paragon.Synchronize(change.ParagonLevel, change.ParagonExperience);
+    }
+
+    public void RevealCarried(ItemInstance identifiedItem)
+    {
+        ReplaceCarried(identifiedItem);
+        NotifyChange();
     }
 
     private void ReplaceCarried(ItemInstance changedItem)

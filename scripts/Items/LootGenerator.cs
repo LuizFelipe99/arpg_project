@@ -109,6 +109,17 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
         return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls, socketCount);
     }
 
+    public static ItemInstance CreateUnidentified(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
+    {
+        return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, []);
+    }
+
+    public ItemInstance Identify(ItemInstance item)
+    {
+        var definition = catalog.GetItem(item.DefinitionId);
+        return Create(definition, catalog.GetRarity(item.RarityId), item.ItemLevel) with { Id = item.Id };
+    }
+
     public GemDefinition RollGem()
     {
         var rules = catalog.GemRules;
