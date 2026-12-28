@@ -52,7 +52,8 @@ public sealed record CharacterClass(
     string FamilyId = "",
     string? StartingShieldId = null,
     ProjectileLook ProjectileLook = ProjectileLook.Orb,
-    string? AffixClassId = null)
+    string? AffixClassId = null,
+    bool CommandsMinions = false)
 {
     public string LootClassId => AffixClassId ?? Id;
 
@@ -62,6 +63,11 @@ public sealed record CharacterClass(
 
     public bool BenefitsFrom(StatType stat)
     {
+        if (MinionStats.Includes(stat))
+        {
+            return CommandsMinions;
+        }
+
         return stat is not (StatType.AttackSpeed or StatType.CastSpeed) || stat == SpeedStat;
     }
 }

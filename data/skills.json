@@ -1051,7 +1051,7 @@
   {
     "id": "raise_skeletons",
     "name": "Erguer Esqueletos",
-    "description": "Ergue quatro esqueletos que caçam os inimigos, envenenam o que atacam e apanham no seu lugar. Usar de novo troca os mais antigos.",
+    "description": "Ergue quatro esqueletos que caçam os inimigos, envenenam o que atacam e apanham no seu lugar. Arqueiros e magos da árvore ou dos itens vêm junto. Usar de novo troca todos.",
     "element": "Poison",
     "iconPath": "res://assets/skills/raise_skeletons.png",
     "kind": "Summon",

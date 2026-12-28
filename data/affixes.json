@@ -981,5 +981,167 @@
     ],
     "weight": 8,
     "classId": "duelist"
+  },
+  {
+    "range": {
+      "stat": "MinionSkeletons",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 6,
+    "classId": "arcanist",
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 12
+  },
+  {
+    "range": {
+      "stat": "MinionSkeletons",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Helmet",
+      "Amulet"
+    ],
+    "weight": 3,
+    "classId": "arcanist",
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 12
+  },
+  {
+    "range": {
+      "stat": "MinionArchers",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 4,
+    "classId": "arcanist",
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 20
+  },
+  {
+    "range": {
+      "stat": "MinionArchers",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Helmet"
+    ],
+    "weight": 2,
+    "classId": "arcanist",
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 20
+  },
+  {
+    "range": {
+      "stat": "MinionMages",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 3,
+    "classId": "arcanist",
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 30
+  },
+  {
+    "range": {
+      "stat": "MinionMages",
+      "minimum": 1,
+      "maximum": 1,
+      "scalesWithLevel": false
+    },
+    "slots": [
+      "Helmet"
+    ],
+    "weight": 2,
+    "classId": "arcanist",
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 30
+  },
+  {
+    "range": {
+      "stat": "MinionDamage",
+      "minimum": 0.06,
+      "maximum": 0.15,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 8,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "MinionDamage",
+      "minimum": 0.03,
+      "maximum": 0.08,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Amulet"
+    ],
+    "weight": 4,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "MinionAttackSpeed",
+      "minimum": 0.05,
+      "maximum": 0.12,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Weapon"
+    ],
+    "weight": 6,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "MinionAttackSpeed",
+      "minimum": 0.03,
+      "maximum": 0.07,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Ring"
+    ],
+    "weight": 3,
+    "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "MinionHealth",
+      "minimum": 0.1,
+      "maximum": 0.25,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Helmet",
+      "Armor"
+    ],
+    "weight": 4,
+    "classId": "arcanist"
   }
 ]

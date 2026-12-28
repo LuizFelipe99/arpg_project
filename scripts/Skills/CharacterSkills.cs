@@ -14,6 +14,7 @@ public sealed class CharacterSkills
     private readonly Func<SkillHaste> _readSkillHaste;
     private readonly Func<Element, int> _readSkillLevelBonus;
     private readonly Func<SkillDefinition, IEnumerable<UniqueEffect>> _findEquipmentEffects;
+    private readonly MinionSquadPlanner _squadPlanner;
     private readonly Dictionary<(SkillDefinition Skill, int AdditionalRanks), SkillProfile> _profiles = [];
 
     public CharacterSkills(
@@ -24,6 +25,7 @@ public sealed class CharacterSkills
         Func<SkillHaste> readSkillHaste,
         Func<Element, int> readSkillLevelBonus,
         Func<SkillDefinition, IEnumerable<UniqueEffect>> findEquipmentEffects,
+        Func<StatType, float> readStatBonus,
         Func<string, bool> hasReachedZone)
     {
         _catalog = catalog;
@@ -32,6 +34,7 @@ public sealed class CharacterSkills
         _readSkillHaste = readSkillHaste;
         _readSkillLevelBonus = readSkillLevelBonus;
         _findEquipmentEffects = findEquipmentEffects;
+        _squadPlanner = new MinionSquadPlanner(catalog.Minions, readStatBonus);
         Trees = catalog.FindTrees(characterClass);
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
         Access = new SkillTreeAccess(Trees, characterClass.Id, catalog.TreeUnlockRules, Book, readLevel, hasReachedZone);
@@ -122,7 +125,15 @@ public sealed class CharacterSkills
 
         var profile = SkillProfile.Create(skill, rank, modifiers, transformations, _readSkillHaste());
         var tagScale = SkillTagRules.CalculateDamageScale(skill, _catalog.SkillTagBalances);
-        return profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale * tagScale };
+        return _squadPlanner.Arrange(
+            profile with { DamageMultiplier = profile.DamageMultiplier * _skillDamageScale * tagScale });
+    }
+
+    public IEnumerable<MinionSquad> FindSquads()
+    {
+        return _catalog.Skills
+            .Where(skill => skill.Kind == SkillKind.Summon && IsLearned(skill.Id))
+            .SelectMany(skill => CreateProfile(skill).Squads);
     }
 
     public int GetBonusRank(SkillDefinition skill)

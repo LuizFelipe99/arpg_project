@@ -102,6 +102,7 @@ public sealed class GameCatalog
     public IReadOnlyList<StashCurrencyGroup> StashCurrencyGroups { get; } =
         LoadTable<StashCurrencyGroup>("stash_currency_groups");
     public IReadOnlyList<SkillDefinition> Skills { get; } = LoadTable<SkillDefinition>("skills");
+    public IReadOnlyList<MinionDefinition> Minions { get; } = LoadTable<MinionDefinition>("minions");
     public IReadOnlyList<ElementDefinition> Elements { get; } = LoadTable<ElementDefinition>("elements");
     public IReadOnlyList<PassiveDefinition> Passives { get; } = LoadTable<PassiveDefinition>("passives");
     public IReadOnlyList<SkillTreeDefinition> SkillTrees { get; } = LoadTable<SkillTreeDefinition>("skill_trees");

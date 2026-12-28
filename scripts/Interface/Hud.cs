@@ -81,6 +81,7 @@ public partial class Hud : CanvasLayer
     {
         _player = player;
         _playerFrame.Initialize(player, catalog.PlayerFrame);
+        _playerFrame.ShowMinions(_skillTooltip);
         _actionBar.Initialize(player, catalog, _skillTooltip);
         _itemTooltip.Initialize(player.Character, catalog);
         _currencyApplier = new CurrencyApplier(

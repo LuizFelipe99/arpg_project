@@ -14,7 +14,10 @@ public static class StatScaling
         StatType.LightningSkillLevels,
         StatType.DeathSkillLevels,
         StatType.PoisonSkillLevels,
-        StatType.PhysicalSkillLevels
+        StatType.PhysicalSkillLevels,
+        StatType.MinionSkeletons,
+        StatType.MinionArchers,
+        StatType.MinionMages
     ];
 
     public static float Scale(StatRange range, RarityDefinition rarity, int itemLevel, float baseValue)

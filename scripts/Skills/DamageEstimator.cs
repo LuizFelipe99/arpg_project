@@ -31,7 +31,7 @@ public sealed class DamageEstimator(GameCatalog catalog, Character character)
             hitCount,
             CalculateInterval(profile),
             profile.Skill.Kind == SkillKind.Shout ? 0f : profile.Duration,
-            profile.FinalBlast + CountExtraHits(profile));
+            profile.FinalBlast + CountExtraHits(profile) + CountMinionStrengthGap(profile));
         return Estimate(profile.CreateHitPower(character.Stats.SkillDamageBonus), rhythm);
     }
 
@@ -48,15 +48,20 @@ public sealed class DamageEstimator(GameCatalog catalog, Character character)
         {
             SkillKind.Ground or SkillKind.Aura or SkillKind.Orb => profile.PulseCount,
             SkillKind.Rain => profile.Count,
-            SkillKind.Summon => (int)MathF.Round(profile.PulseCount * profile.Count * CalculateMinionPace(profile)),
+            SkillKind.Summon => profile.Squads.Sum(squad => CountSquadHits(profile, squad)),
             SkillKind.Flicker => 1 + profile.FindCount(SkillTransformation.ChainingTargets),
             _ => 1
         };
     }
 
-    public static float CalculateMinionPace(SkillProfile profile)
+    private static int CountSquadHits(SkillProfile profile, MinionSquad squad)
     {
-        return 1f + profile.FindPower(SkillTransformation.Swift);
+        return (int)MathF.Round(profile.PulseCount * squad.Count * squad.Pace);
+    }
+
+    private static float CountMinionStrengthGap(SkillProfile profile)
+    {
+        return profile.Squads.Sum(squad => CountSquadHits(profile, squad) * (squad.Definition.DamageRatio - 1f));
     }
 
     private static float CountExtraHits(SkillProfile profile)
@@ -74,7 +79,7 @@ public sealed class DamageEstimator(GameCatalog catalog, Character character)
             SkillTransformation.Cluster
                 or SkillTransformation.Returning
                 or SkillTransformation.RadialShards => 1f,
-            SkillTransformation.Exploding => profile.Count,
+            SkillTransformation.Exploding => profile.Squads.Sum(squad => squad.Count * squad.Definition.DamageRatio),
             _ => 0f
         };
     }

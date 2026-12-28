@@ -35,6 +35,10 @@ public sealed record PlayerFrameLayout(
     public int ParagonBadgeLeft => LevelBadgeLeft + LevelBadgeWidth + ParagonBadgeGap;
     public int ParagonBadgeTop => LevelBadgeTop + (LevelBadgeHeight - ParagonBadgeSize) / 2;
 
+    public Vector2 MinionCounterPosition => new Vector2(
+        ParagonBadgeLeft + ParagonBadgeSize + ParagonBadgeGap,
+        ExperienceTop + ExperienceHeight + ParagonBadgeGap) * PixelScale;
+
     public Rect2 ToScreen(int left, int top, int width, int height)
     {
         return new Rect2(left * PixelScale, top * PixelScale, width * PixelScale, height * PixelScale);

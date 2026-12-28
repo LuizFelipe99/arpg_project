@@ -1,54 +1,60 @@
 using ArpgBase.Combat.Visuals;
-using ArpgBase.Players;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Combat.Spells;
 
 public sealed class MinionSpell(SpellToolkit toolkit, ImpactEffects impactEffects) : ISpell
 {
-    private const float FormationRadius = 60f;
     private const float SummoningRadius = 48f;
     private const float SummoningSeconds = 0.8f;
 
-    private readonly Dictionary<Player, List<Minion>> _minionsByCaster = [];
-
     public void Cast(SkillCast cast)
     {
-        var minions = CollectAlive(cast.Caster);
-        var limit = Math.Max(1, cast.Profile.Count);
+        cast.Caster.Minions.DismissAll();
+        foreach (var squad in cast.Profile.Squads)
+        {
+            RaiseSquad(CreateSquadCast(cast, squad.Definition), squad);
+        }
+    }
+
+    private void RaiseSquad(SkillCast cast, MinionSquad squad)
+    {
         var palette = SpellToolkit.GetPalette(cast);
-        for (var index = 0; index < cast.Profile.Count; index++)
+        var attack = CreateAttack(cast, squad.Definition);
+        for (var index = 0; index < squad.Count; index++)
         {
             var minion = new Minion();
-            minion.Initialize(cast, toolkit, impactEffects, CreateSlot(index, cast.Profile.Count));
+            minion.Initialize(cast, squad, attack, toolkit, CreateSlot(index, squad));
             toolkit.AddArea(minion);
             toolkit.Effects.ShowSpell(new SpellEffectSpec(
                 SpellPainters.Summoning, minion.GlobalPosition, SummoningRadius, palette, SummoningSeconds));
-            minions.Add(minion);
-        }
-
-        while (minions.Count > limit)
-        {
-            minions[0].Dismiss();
-            minions.RemoveAt(0);
         }
     }
 
-    private List<Minion> CollectAlive(Player caster)
+    private static SkillCast CreateSquadCast(SkillCast cast, MinionDefinition definition)
     {
-        if (!_minionsByCaster.TryGetValue(caster, out var minions))
+        var skill = cast.Profile.Skill;
+        return cast with
         {
-            minions = [];
-            _minionsByCaster[caster] = minions;
-        }
-
-        minions.RemoveAll(minion => !GodotObject.IsInstanceValid(minion) || minion.IsExpired);
-        return minions;
+            Profile = cast.Profile with
+            {
+                Skill = skill with { Visual = definition.MissileVisual ?? skill.Visual },
+                DamageMultiplier = cast.Profile.DamageMultiplier * definition.DamageRatio
+            }
+        };
     }
 
-    private static Vector2 CreateSlot(int index, int count)
+    private IMinionAttack CreateAttack(SkillCast cast, MinionDefinition definition)
     {
-        var angle = Mathf.Tau * index / Math.Max(1, count) + Mathf.Pi / 2f;
-        return Vector2.FromAngle(angle) * FormationRadius;
+        return definition.IsRanged
+            ? new RangedMinionAttack(cast, definition, toolkit, impactEffects)
+            : new MeleeMinionAttack(cast, toolkit, impactEffects);
+    }
+
+    private static Vector2 CreateSlot(int index, MinionSquad squad)
+    {
+        var angle = Mathf.Tau * index / squad.Count + Mathf.DegToRad(squad.Definition.FormationDegrees);
+        return Vector2.FromAngle(angle) * squad.Definition.FormationRadius;
     }
 }

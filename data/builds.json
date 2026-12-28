@@ -466,7 +466,13 @@
         "ManaRegeneration",
         "MaximumMana",
         "CooldownReduction",
-        "Vitality"
+        "Vitality",
+        "MinionSkeletons",
+        "MinionArchers",
+        "MinionMages",
+        "MinionDamage",
+        "MinionAttackSpeed",
+        "MinionHealth"
       ],
       "baseItemIds": [
         "poison_staff",

@@ -98,6 +98,7 @@
     "startingItemId": "poison_wand",
     "titleSkinId": "classic",
     "familyId": "mage",
+    "commandsMinions": true,
     "affixClassId": "arcanist"
   },
   {

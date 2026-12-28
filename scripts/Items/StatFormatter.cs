@@ -45,6 +45,12 @@ public static class StatFormatter
         [StatType.PoisonSkillLevels] = (Localizable("nível nas magias de Veneno"), false),
         [StatType.PhysicalSkillLevels] = (Localizable("nível nas magias Físicas"), false),
         [StatType.ResistancePenetration] = (Localizable("Ignora resistência"), true),
+        [StatType.MinionSkeletons] = (Localizable("Esqueletos invocados"), false),
+        [StatType.MinionArchers] = (Localizable("Arqueiros invocados"), false),
+        [StatType.MinionMages] = (Localizable("Magos invocados"), false),
+        [StatType.MinionDamage] = (Localizable("Dano das invocações"), true),
+        [StatType.MinionAttackSpeed] = (Localizable("Velocidade de ataque das invocações"), true),
+        [StatType.MinionHealth] = (Localizable("Vida das invocações"), true),
         [StatType.DamageBoost] = (Localizable("Dano total"), true)
     };
 

@@ -51,6 +51,16 @@ public partial class CharacterStatSheet : VBoxContainer
         ])
     ];
 
+    private static StatSection MinionSection => new(Localize("Invocações"),
+    [
+        CreateMinionCountRow(StatType.MinionSkeletons),
+        CreateMinionCountRow(StatType.MinionArchers),
+        CreateMinionCountRow(StatType.MinionMages),
+        CreateMinionPowerRow(Localize("Dano"), StatType.MinionDamage),
+        CreateMinionPowerRow(Localize("Velocidade"), StatType.MinionAttackSpeed),
+        CreateMinionPowerRow(Localize("Vida"), StatType.MinionHealth)
+    ]);
+
     private static StatSection[] DefensiveSections =>
     [
         new(Localize("Sobrevivência"),
@@ -88,7 +98,10 @@ public partial class CharacterStatSheet : VBoxContainer
 
         _tabs.TabSelected += ShowTab;
         AddChild(_tabs);
-        foreach (var sections in new[] { BaseSections, OffensiveSections, DefensiveSections })
+        StatSection[] offensiveSections = character.Class.CommandsMinions
+            ? [.. OffensiveSections, MinionSection]
+            : OffensiveSections;
+        foreach (var sections in new[] { BaseSections, offensiveSections, DefensiveSections })
         {
             _tabGrids.Add(CreateGrid(sections));
         }
@@ -118,6 +131,16 @@ public partial class CharacterStatSheet : VBoxContainer
             label,
             stats => $"+{stats.GetElementBonus(element) * 100f:0.#}%",
             ElementStats.FindDamageStat(element));
+    }
+
+    private static StatRow CreateMinionCountRow(StatType stat)
+    {
+        return new StatRow(StatFormatter.GetLabel(stat), stats => $"+{stats.GetBonus(stat):0}", stat);
+    }
+
+    private static StatRow CreateMinionPowerRow(string label, StatType stat)
+    {
+        return new StatRow(label, stats => $"+{stats.GetBonus(stat) * 100f:0.#}%", stat);
     }
 
     private void ShowTab(int tabIndex)

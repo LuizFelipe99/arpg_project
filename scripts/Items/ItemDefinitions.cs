@@ -58,7 +58,13 @@ public enum StatType
     DeathSkillLevels,
     PoisonSkillLevels,
     PhysicalSkillLevels,
-    ResistancePenetration
+    ResistancePenetration,
+    MinionSkeletons,
+    MinionArchers,
+    MinionMages,
+    MinionDamage,
+    MinionAttackSpeed,
+    MinionHealth
 }
 
 public enum LootQuality
