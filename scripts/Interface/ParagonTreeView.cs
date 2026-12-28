@@ -1,3 +1,4 @@
+using ArpgBase.Mobile;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
 using ArpgBase.World;
@@ -106,7 +107,13 @@ public partial class ParagonTreeView : Control
     {
         var button = new RankButton { Position = GetPosition(node) };
         button.Initialize(FindSize(node), true, IconMargin);
-        button.Pressed += () => Invest(node);
+        button.Pressed += () =>
+        {
+            if (TouchInspection.Confirms(node))
+            {
+                Invest(node);
+            }
+        };
         button.MouseEntered += () => _tooltip.Track(button, () => Describe(node));
         button.MouseExited += () => _tooltip.Release(button);
         _buttonsByNode[node] = button;

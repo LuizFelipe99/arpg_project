@@ -1,3 +1,4 @@
+using ArpgBase.Mobile;
 using System.Globalization;
 using ArpgBase.Accounts;
 using ArpgBase.Actions;
@@ -29,6 +30,7 @@ public partial class Game : Node2D, ILiveAccount
     private static readonly Color BossColor = new(1f, 0.62f, 0.25f);
 
     private readonly Random _random = new();
+    private readonly TouchIntent _touchIntent = new();
 
     [Export] private ZoneNavigator _navigator = null!;
     [Export] private LootSpawner _lootSpawner = null!;
@@ -84,6 +86,11 @@ public partial class Game : Node2D, ILiveAccount
             _catalog, _player.Character, contract => _actions.RunAsync(new CompleteContract(contract.Id)));
         _contracts.RefreshWeek();
         _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
+        if (MobilePlatform.IsActive)
+        {
+            _hud.AddTouchControls(_touchIntent);
+        }
+
         _story = new StoryTeller(_catalog.Quests, _player.Character, _hud.Narrate);
         _player.Character.Quests.QuestCompleted += AnnounceQuest;
         _hud.ItemForged += CelebrateForge;
@@ -117,19 +124,29 @@ public partial class Game : Node2D, ILiveAccount
     public override void _EnterTree()
     {
         GetTree().AutoAcceptQuit = false;
+        GetTree().QuitOnGoBack = false;
     }
 
     public override void _ExitTree()
     {
         GameSession.Link?.Detach(this);
         GetTree().AutoAcceptQuit = !GameSession.IsOnline;
+        GetTree().QuitOnGoBack = true;
     }
 
     public override void _Notification(int what)
     {
-        if (what == NotificationWMCloseRequest)
+        switch ((long)what)
         {
-            ConfirmWindowClose();
+            case NotificationWMCloseRequest:
+                ConfirmWindowClose();
+                return;
+            case NotificationWMGoBackRequest:
+                MobilePlatform.Press("close_windows");
+                return;
+            case NotificationApplicationPaused:
+                _autosave.SaveEverything();
+                return;
         }
     }
 
@@ -320,7 +337,7 @@ public partial class Game : Node2D, ILiveAccount
     private void InitializePlayer()
     {
         var character = _autosave.LoadCharacter(_catalog);
-        _player.Initialize(character, _catalog, new LocalPlayerInput());
+        _player.Initialize(character, _catalog, CreateCommandSource());
         _player.Died += HandlePlayerDeath;
         _player.PortalRequested += OpenTownPortal;
         _horde.RegisterTarget(_player);
@@ -328,6 +345,11 @@ public partial class Game : Node2D, ILiveAccount
         _combatDirector.RegisterPlayer(_player);
         character.LeveledUp += CelebrateLevel;
         character.ParagonLeveledUp += CelebrateParagonLevel;
+    }
+
+    private IPlayerCommandSource CreateCommandSource()
+    {
+        return MobilePlatform.IsActive ? new TouchCommandSource(_touchIntent, _horde) : new LocalPlayerInput();
     }
 
     private void TravelOnOwn(ZoneDefinition destination, bool isArrivingAtWaypoint)

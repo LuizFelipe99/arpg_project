@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using Godot;
 
@@ -32,6 +33,7 @@ public partial class CharacterAttributeList : VBoxContainer
         var usageLabel = new Label
         {
             Text = UsageText,
+            Visible = !MobilePlatform.IsActive,
             Modulate = new Color(1f, 1f, 1f, 0.55f),
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             CustomMinimumSize = new Vector2(UsageWidth, 0f)

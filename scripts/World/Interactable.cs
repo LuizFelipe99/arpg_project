@@ -1,3 +1,4 @@
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using Godot;
 
@@ -19,6 +20,7 @@ public partial class Interactable : Area2D
     public override void _Ready()
     {
         _promptLabel = GetNode<Label>("PromptLabel");
+        _promptLabel.Text = MobilePlatform.HideKeys(_promptLabel.Text);
         _promptLabel.Visible = false;
         BodyEntered += HandleBodyEntered;
         BodyExited += HandleBodyExited;
@@ -56,7 +58,7 @@ public partial class Interactable : Area2D
 
     public void SetPrompt(string prompt)
     {
-        GetNode<Label>("PromptLabel").Text = prompt;
+        GetNode<Label>("PromptLabel").Text = MobilePlatform.HideKeys(prompt);
     }
 
     private void HandleBodyEntered(Node2D body)

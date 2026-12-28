@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -25,6 +26,14 @@ public partial class ActionBar : HBoxContainer
     private readonly ActionBarLayer _overlayLayer = new();
     private readonly LeftClickMenu _leftClickMenu = new();
     private ActionBarPainter _painter = null!;
+
+    private static bool WalksWithLeftClick =>
+        !MobilePlatform.IsActive && GameSettings.LeftClickAction == LeftClickAction.Move;
+
+    public ActionSlot AttackSlot => _slots[0];
+    public IReadOnlyList<ActionSlot> SkillSlots => _slots.GetRange(1, SkillLoadout.SlotCount);
+    public IReadOnlyList<ActionSlot> PotionSlots => _slots.GetRange(1 + SkillLoadout.SlotCount, PotionBelt.SlotCount);
+    public ActionSlot DashSlot => _slots[1 + SkillLoadout.SlotCount + PotionBelt.SlotCount];
 
     public void Initialize(Player player, GameCatalog catalog, SkillTooltip tooltip)
     {
@@ -98,7 +107,7 @@ public partial class ActionBar : HBoxContainer
 
     private string DescribeLeftClick()
     {
-        var description = GameSettings.LeftClickAction == LeftClickAction.Move
+        var description = WalksWithLeftClick
             ? Localize("Andar\nSegure para andar na direção do mouse. Shift + botão esquerdo ataca parado.")
             : _describer.DescribeAttack();
         return description + Localize("\n[color=#8c879c]Clique: escolher entre atacar e andar.[/color]");
@@ -191,7 +200,7 @@ public partial class ActionBar : HBoxContainer
 
     private ActionSlotState ReadLeftClickState()
     {
-        var iconPath = GameSettings.LeftClickAction == LeftClickAction.Move ? WalkIconPath : FindAttackIconPath();
+        var iconPath = WalksWithLeftClick ? WalkIconPath : FindAttackIconPath();
         return new ActionSlotState(iconPath, 0f, true, "");
     }
 

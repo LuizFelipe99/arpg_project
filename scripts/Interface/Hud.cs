@@ -2,6 +2,7 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Interface.Workbench;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Online;
 using ArpgBase.Players;
 using ArpgBase.Quests;
@@ -139,6 +140,22 @@ public partial class Hud : CanvasLayer
         player.Character.Changed += new FrameRefresh(this, RefreshHints).Request;
         RefreshHints();
         player.Damaged += _ => FlashDamage();
+    }
+
+    public void AddTouchControls(TouchIntent intent)
+    {
+        _actionBar.Visible = false;
+        _controlsLabel.Visible = false;
+        var touchControls = new TouchControls();
+        AddChild(touchControls);
+        MoveChild(touchControls, _actionBar.GetIndex() + 1);
+        touchControls.Initialize(
+            intent, _actionBar, _roomPanel.Theme, _roomPanel.GetThemeStylebox("panel"), IsCoveredByWindow);
+    }
+
+    private bool IsCoveredByWindow()
+    {
+        return _gameMenu.Visible || _quitPrompt.Visible || FindOpenWindows().Any(window => window != _areaMap);
     }
 
     public void ShowZone(Zone zone, ZoneVisit visit)
@@ -594,8 +611,8 @@ public partial class Hud : CanvasLayer
 
     private void RefreshHints()
     {
-        _controlsLabel.Visible = _player.Character.Level <= LastLevelWithControls;
-        _pointsHintLabel.Text = DescribeAvailablePoints(_player.Character);
+        _controlsLabel.Visible = !MobilePlatform.IsActive && _player.Character.Level <= LastLevelWithControls;
+        _pointsHintLabel.Text = MobilePlatform.HideKeys(DescribeAvailablePoints(_player.Character));
     }
 
     private static string DescribeAvailablePoints(Character character)

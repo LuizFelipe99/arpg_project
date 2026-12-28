@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -177,7 +178,13 @@ public partial class AugmentTreeView : Control
             Position = GetNodePosition(augment) - Vector2.One * size / 2f
         };
         button.Initialize(size, true);
-        button.Pressed += () => _character.Skills.Invest(augment);
+        button.Pressed += () =>
+        {
+            if (TouchInspection.Confirms(augment))
+            {
+                _character.Skills.Invest(augment);
+            }
+        };
         button.MouseEntered += () => _tooltip.Track(button, () => _describer.DescribeAugment(augment));
         button.MouseExited += () => _tooltip.Release(button);
         _buttonsByAugment[augment] = button;

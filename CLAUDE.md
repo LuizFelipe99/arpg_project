@@ -59,6 +59,7 @@ Ajustes pequenos pedidos na conversa não precisam de issue.
 - Early return, métodos curtos e uma responsabilidade por classe.
 - Indentação de 4 espaços em C# e 2 em JSON.
 - Números de balanceamento, itens, magias, inimigos e zonas ficam nas tabelas de `data/` sempre que possível.
+- O que é só do celular fica em `scripts/Mobile`. Fora dela, só atrás de `MobilePlatform.IsActive`. O PC não pode mudar por causa do celular.
 - O dano real e o DPS mostrado usam a mesma conta, em `DamageFormula`. Não crie outra.
 
 ## Regras do jogo

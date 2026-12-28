@@ -1,5 +1,6 @@
 using ArpgBase.Audio;
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -31,7 +32,7 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateVolumeRow(AudioChannel.Master, Localize("Volume geral")));
         AddChild(CreateVolumeRow(AudioChannel.Music, Localize("Música")));
         AddChild(CreateVolumeRow(AudioChannel.Effects, Localize("Efeitos")));
-        AddChild(CreateToggle(Localize("Tela cheia"), GameSettings.IsFullscreen, GameSettings.ChangeWindowMode));
+        AddDesktopRow(CreateToggle(Localize("Tela cheia"), GameSettings.IsFullscreen, GameSettings.ChangeWindowMode));
         AddChild(CreateToggle(
             Localize("Barra de vida sobre o personagem"), GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
         AddChild(CreateToggle(Localize("Barra de mana abaixo da vida"), GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
@@ -48,7 +49,7 @@ public partial class SettingsPage : VBoxContainer
             GameSettings.ChangeDamageAbbreviation));
         AddChild(CreateToggle(Localize("Mostrar as falas da história"), GameSettings.ShowsStory, GameSettings.ChangeStoryDisplay));
         AddChild(CreateToggle(Localize("Mostrar as missões na tela e no mapa"), GameSettings.ShowsQuests, GameSettings.ChangeQuestDisplay));
-        AddChild(CreateInterfaceSizeRow());
+        AddDesktopRow(CreateInterfaceSizeRow());
         AddChild(_areaMapOpacityLabel);
         AddChild(CreateAreaMapOpacitySlider());
         AddChild(CreateBackButton(close));
@@ -91,6 +92,12 @@ public partial class SettingsPage : VBoxContainer
         picker.Select(Array.FindIndex(InterfaceSizes, size => Mathf.IsEqualApprox(size.Factor, GameSettings.InterfaceSize)));
         picker.ItemSelected += index => GameSettings.ChangeInterfaceSize(InterfaceSizes[index].Factor);
         return CreatePickerRow(Localize("Tamanho da interface"), picker);
+    }
+
+    private void AddDesktopRow(Control row)
+    {
+        row.Visible = !MobilePlatform.IsActive;
+        AddChild(row);
     }
 
     private static HBoxContainer CreatePickerRow(string title, OptionButton picker)
@@ -162,7 +169,7 @@ public partial class SettingsPage : VBoxContainer
 
     private void ShowAreaMapOpacity()
     {
-        _areaMapOpacityLabel.Text = Localize($"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%");
+        _areaMapOpacityLabel.Text = MobilePlatform.HideKeys(Localize($"Mapa da área (Tab)  {GameSettings.AreaMapOpacity * 100f:0}%"));
     }
 
     private HSlider CreateSpellBrightnessSlider()

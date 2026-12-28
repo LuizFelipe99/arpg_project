@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -47,6 +48,7 @@ public partial class GameMenu : Control
         var label = new Label
         {
             Text = ShortcutHelp,
+            Visible = !MobilePlatform.IsActive,
             HorizontalAlignment = HorizontalAlignment.Center,
             Modulate = ShortcutColor
         };

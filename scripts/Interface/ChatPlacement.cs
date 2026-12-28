@@ -26,6 +26,11 @@ public sealed record ChatPlacement(float HorizontalRatio, float VerticalRatio, f
         return new Rect2(new Vector2(LeftMargin, area.Y - BottomMargin - DefaultSize.Y), DefaultSize);
     }
 
+    public static Rect2 PlaceAtTop(Vector2 topLeft)
+    {
+        return new Rect2(topLeft, DefaultSize);
+    }
+
     public Rect2 Place(Vector2 area)
     {
         var size = new Vector2(Width, Height).Clamp(MinimumSize, area.Max(MinimumSize));

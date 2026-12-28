@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 
 namespace ArpgBase.Interface;
@@ -51,7 +52,9 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
             + DescribeClass(definition)
             + DescribeWeapon(definition)
             + $"\n[color=#{LossColorHex}]{Localize("Não identificado")}[/color]\n[color=#{MutedColorHex}]"
-            + Localize("Os atributos só aparecem ao identificar.\nNa mochila: botão direito identifica.")
+            + (MobilePlatform.IsActive
+                ? Localize("Os atributos só aparecem ao identificar.\nNa mochila: toque de novo para identificar.")
+                : Localize("Os atributos só aparecem ao identificar.\nNa mochila: botão direito identifica."))
             + "[/color]";
     }
 
