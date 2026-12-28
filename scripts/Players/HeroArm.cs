@@ -34,10 +34,18 @@ public partial class HeroArm : Node2D
 
     public Sprite2D Shield { get; } = new() { Visible = false };
 
+    public HeroArmBend CurrentBend { get; private set; }
+
     public void ShowOnlyShoulder()
     {
         _forearm.Visible = false;
         _hand.Visible = false;
+    }
+
+    public void CopyShoulder(HeroArm arm)
+    {
+        _upper.Frame = arm._upper.Frame;
+        Bend(arm.CurrentBend, 0f);
     }
 
     public void HideShoulder(bool isHidden)
@@ -54,6 +62,7 @@ public partial class HeroArm : Node2D
 
     public void Bend(HeroArmBend bend, float handAngle)
     {
+        CurrentBend = bend;
         PlaceLimb(_upper, bend.Shoulder, bend.Elbow);
         PlaceLimb(_forearm, bend.Elbow, bend.Hand);
         _hand.Position = bend.Hand;

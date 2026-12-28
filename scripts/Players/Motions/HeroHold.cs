@@ -34,22 +34,21 @@ public sealed record HeroHold(
     private const float ChestRatio = 0.15f;
     private const float TwoHandedChestRatio = 0.55f;
 
-    private float Outward => IsOffHanded ? -1f : 1f;
-
     public Vector2 FindShoulder(HeroShoulders shoulders) => IsOffHanded ? shoulders.Off : shoulders.Main;
 
     public HeroHandPose Rest(HeroShoulders shoulders, HeroView view, float swing)
     {
-        var across = IsOffHanded ? 0f : Mathf.Max(0f, view.Front) * view.Side * 2f;
+        var outward = FindOutward(view);
+        var across = IsOffHanded ? 0f : Mathf.Max(0f, view.Front * outward) * view.Side * 2f;
         var drop = IsTwoHanded ? Mathf.Min(0f, view.Front) : view.Front;
-        var forward = HandForward * (1f - 0.9f * across) - swing * HandSway * Outward;
+        var forward = HandForward * (1f - 0.9f * across) - swing * HandSway * outward;
         var hand = FindShoulder(shoulders) + new Vector2(
-            view.Side * forward - view.Front * Outward * OutwardShift,
+            view.Side * forward - FindRestSpread(view) * OutwardShift,
             view.Front * DepthRatio * forward + HandDown - Mathf.Abs(swing) * HandLift);
         var rise = Mathf.DegToRad(Angle + swing * WeaponSway);
         var flat = Mathf.Cos(rise);
         var direction = new Vector2(
-            flat * view.Side - view.Front * Outward * (0.1f + 0.3f * flat) - across * flat * 1.2f,
+            flat * view.Side - view.Front * outward * (0.1f + 0.3f * flat) - across * flat * 1.2f,
             Mathf.Sin(rise) + flat * drop * 0.4f);
         return new HeroHandPose(hand, direction.Angle());
     }
@@ -74,7 +73,7 @@ public sealed record HeroHold(
         var up = Vector2.Up.Angle();
         var swing = aim.Offset - Mathf.AngleDifference(aim.Angle, up) * aim.Rise;
         var lean = new Vector2(
-            Mathf.Cos(aim.Angle) * UprightLean - Mathf.Pow(view.Front, 3f) * UprightOutward,
+            Mathf.Cos(aim.Angle) * UprightLean - Mathf.Pow(view.Front, 3f) * FindOutward(view) * UprightOutward,
             Mathf.Sin(aim.Angle) * UprightDrop - UprightHeight).Angle();
         var share = UprightSwing * (1f - UprightSwingLoss * Mathf.Abs(view.Front));
         return Mathf.LerpAngle(lean, up, aim.Rise) + swing * share;
@@ -82,8 +81,17 @@ public sealed record HeroHold(
 
     private float FindOutwardShift(HeroView view, HeroAim aim)
     {
-        return IsTwoHanded ? 0f : view.Front * OutwardShift + (view.Front - view.Side) * RaisedShift * aim.Rise;
+        var outwardFront = view.Front * FindOutward(view);
+        return IsTwoHanded ? 0f : outwardFront * OutwardShift + (outwardFront - view.Side) * RaisedShift * aim.Rise;
     }
+
+    private float FindRestSpread(HeroView view)
+    {
+        var spread = view.Front * FindOutward(view);
+        return view.IsMirrored && !IsOffHanded ? Mathf.Max(0f, spread) : spread;
+    }
+
+    private float FindOutward(HeroView view) => IsOffHanded ? -view.MainSide : view.MainSide;
 
     private float FindStretch(HeroAim aim)
     {

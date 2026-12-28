@@ -11,7 +11,7 @@ O herói é montado em camadas: o **corpo** (folha de quadros sem braços), os *
 
 1. **O corpo inteiro gira junto.** Cabeça, tronco, cinto, capa, pernas e pés usam o mesmo ângulo (`Turn`). Nunca troque só a cabeça nem espelhe só uma parte.
 2. **A arma nasce na mão.** O punho fica sobre o cabo, e o cabo passa pelo ponto de pegada. Nunca desenhe punho na textura da arma nem posicione a arma a uma distância fixa do corpo.
-3. **O escudo fica no antebraço de trás** e só aparece se o personagem tiver um equipado. Nunca desenhe escudo no corpo.
+3. **O herói é destro nas 8 direções.** A arma fica sempre na mão direita dele, e o escudo ou o arco na esquerda. Virado para a direita, a mão direita é a de perto; virado para a esquerda, é a de longe, e o escudo passa para a frente do corpo. O corpo é espelhado, as mãos não: `HeroView.IsMirrored` troca os ombros. Dando a volta inteira, a arma só muda de lado da tela duas vezes, ao passar pelo perfil. O escudo só aparece se o personagem tiver um equipado. Nunca desenhe escudo no corpo.
 4. **O que está longe fica atrás.** Nas diagonais, o ombro, a orelha e o chifre do lado de lá passam por trás do corpo ou da cabeça; os do lado de cá, pela frente. O lado de perto é o ângulo -90 (`facing(-90) > 0`). Enfeite da testa some atrás do elmo quando o herói está de costas, e só a ponta aparece.
 5. **No golpe, o punho gira mais que o braço.** A mão faz um arco curto na frente do corpo, o cotovelo aponta para baixo e a arma completa o giro. Em arma pesada as duas mãos ficam no cabo. De costas, a arma passa por trás do corpo quando o golpe vai para o fundo.
 6. **Cada arma tem o seu gesto.** Cajado e varinha ficam sempre erguidos e se inclinam para o alvo, nunca apontam para o chão. No arco, a mão mais distante segura e a mais próxima puxa a corda até o rosto, com a flecha encaixada, e solta. O cotovelo que puxa vai para trás, na linha do ombro ou abaixo dela, nunca para cima, e o corpo fica parado: nada de balançar o tronco no tiro. A corda em repouso fica perto do arco, senão não sobra espaço para puxar. A corda nunca vai desenhada na textura. O arco fica perpendicular à flecha. De frente e de costas ele é uma linha vertical, com textura própria. Na diagonal a flecha desce ou sobe perto de 30 graus, não 45: mais que isso deita o arco na barriga. Cada vista tem a sua pose fixa em `bowStances`, e a mira só inclina um pouco essa pose. De costas, o arco aparece ao lado do corpo e o cotovelo que puxa abre para fora.
@@ -31,7 +31,7 @@ O herói é montado em camadas: o **corpo** (folha de quadros sem braços), os *
 | 3 | 135 | diagonal para cima e direita |
 | 4 | 180 | cima, de costas |
 
-As três direções da esquerda são o espelho das linhas 1, 2 e 3. `body.png` tem 12 colunas e 10 linhas de 256 px: as 5 vistas paradas (8 quadros) e as 5 andando (12 quadros). O centro do corpo é x = 128 e o chão é y = 250.
+As três direções da esquerda são o corpo das linhas 1, 2 e 3 espelhado, com a arma na outra mão do desenho (regra 3). A prévia em Python mostra só as cinco vistas da tabela: confira as da esquerda no jogo. `body.png` tem 12 colunas e 10 linhas de 256 px: as 5 vistas paradas (8 quadros) e as 5 andando (12 quadros). O centro do corpo é x = 128 e o chão é y = 250.
 
 ## Arquivos
 
@@ -81,6 +81,7 @@ Os geradores precisam de Python 3 com Pillow. Textura nova precisa do `.import` 
 - [ ] Nas cinco vistas dá para dizer para onde o herói olha só pela silhueta.
 - [ ] A cabeça e os pés apontam para o mesmo lado.
 - [ ] Punho fechado sobre o cabo em todos os quadros, sem vão entre braço e ombro.
+- [ ] Dando a volta nas 8 direções, a arma continua na mão direita do herói, e o escudo ou o arco na esquerda.
 - [ ] Nas armas de duas mãos, as duas mãos ficam no cabo.
 - [ ] Nas diagonais aparece só um ombro inteiro na frente do peito.
 - [ ] Nenhuma orelha, chifre ou enfeite nasce no meio da testa ou da nuca.

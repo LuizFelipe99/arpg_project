@@ -9,7 +9,7 @@ public sealed class HeroFacing
 
     public HeroView View { get; private set; }
 
-    public bool IsFlipped { get; private set; }
+    public bool IsFlipped => View.IsMirrored;
 
     public Vector2 Direction => Vector2.FromAngle(Mathf.Pi / 2f - Yaw);
 
@@ -28,7 +28,7 @@ public sealed class HeroFacing
             return;
         }
 
-        View = new HeroView(Mathf.RoundToInt(Mathf.Abs(yaw) / ViewAngle));
-        IsFlipped = yaw < 0f && View.Index is > 0 and < HeroView.Count - 1;
+        var viewIndex = Mathf.RoundToInt(Mathf.Abs(yaw) / ViewAngle);
+        View = new HeroView(viewIndex, yaw < 0f && viewIndex is > 0 and < HeroView.Count - 1);
     }
 }

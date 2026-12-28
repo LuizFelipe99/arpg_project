@@ -14,6 +14,8 @@ public sealed record HeroRig(
     {
         var frames = (isWalking ? Walk : Idle)[view.Index];
         var points = frames[frameIndex % frames.Count];
-        return new HeroShoulders(new Vector2(points[0], points[1]), new Vector2(points[2], points[3]));
+        var near = new Vector2(points[0], points[1]);
+        var far = new Vector2(points[2], points[3]);
+        return view.IsMirrored ? new HeroShoulders(far, near) : new HeroShoulders(near, far);
     }
 }
