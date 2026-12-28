@@ -2398,6 +2398,8 @@
   "[color=#{0}]Afinidade {1}[/color]\n": "[color=#{0}]{1} affinity[/color]\n",
   "Muitas tentativas. Espere um minuto e tente de novo.": "Too many attempts. Wait a minute and try again.",
   "Global": "Global",
+  "[item indisponível]": "[item unavailable]",
+  "O servidor precisa ser atualizado para mostrar itens no chat.": "The server must be updated to show items in chat.",
   "A mensagem está vazia.": "The message is empty.",
   "Local": "Local",
   "Tudo": "All",
