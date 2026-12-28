@@ -87,6 +87,7 @@ public sealed class ChatTests(ApiFixture fixture) : IClassFixture<ApiFixture>
         var announcements = (await ReadAsync(listener, start.LastMessageId)).Messages;
         Assert.NotEmpty(expectedIds);
         Assert.All(announcements, message => Assert.True(message.IsDrop));
+        Assert.All(announcements, message => Assert.StartsWith("Dona (m_", message.Sender));
         Assert.Equal(
             expectedIds,
             announcements.Select(message => OnlineItems.Read(message.Item!.Value, new GameCatalog())!.Id));

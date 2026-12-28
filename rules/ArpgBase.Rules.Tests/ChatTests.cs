@@ -74,6 +74,16 @@ public sealed class ChatTests
         Assert.Equal([uniqueItem, otherItems["profane"]], announcedItems);
     }
 
+    [Theory]
+    [InlineData("Thorin", "Thorin (luiz)")]
+    [InlineData("Tho\uFFFCrin", "Thorin (luiz)")]
+    [InlineData("\u200B", "luiz")]
+    [InlineData(null, "luiz")]
+    public void TheFinderIsTheHeroWithTheAccountName(string? characterName, string expected)
+    {
+        Assert.Equal(expected, DropHerald.DescribeFinder(characterName, "luiz"));
+    }
+
     [Fact]
     public void AFloodIsStoppedAndThePaceComesBack()
     {

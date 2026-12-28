@@ -82,19 +82,22 @@ public sealed class SaveService(
         save.LastReply = SaveDocuments.Write(reply);
         save.UpdatedAt = clock.GetUtcNow();
         var announcedItems = herald.FindAnnouncedItems(result?.Outcome);
-        var finder = announcedItems.Count == 0 ? string.Empty : await FindNameAsync(accountId, cancellationToken);
+        var finder = announcedItems.Count == 0 ? string.Empty : await DescribeFinderAsync(result!.State, request.CharacterId, cancellationToken);
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         Announce(finder, announcedItems);
         return SaveResult.Succeed(reply);
     }
 
-    private Task<string> FindNameAsync(Guid accountId, CancellationToken cancellationToken)
+    private async Task<string> DescribeFinderAsync(
+        AccountState state, Guid? characterId, CancellationToken cancellationToken)
     {
-        return database.Accounts
-            .Where(account => account.Id == accountId)
+        var accountName = await database.Accounts
+            .Where(account => account.Id == state.AccountId)
             .Select(account => account.Name)
             .FirstAsync(cancellationToken);
+        var character = state.Characters.GetValueOrDefault(characterId ?? Guid.Empty);
+        return DropHerald.DescribeFinder(character?.Name, accountName);
     }
 
     private void Announce(string finder, IReadOnlyList<ItemInstance> items)
