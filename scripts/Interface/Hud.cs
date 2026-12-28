@@ -95,6 +95,7 @@ public partial class Hud : CanvasLayer
         _roomPanel.Initialize(services.Room, catalog, _itemTooltip);
         _roomPanel.VisibilityChanged += ArrangeRoom;
         services.Room.Notified += AnnounceRoomMessage;
+        CreateGroupFrames(services.Room, catalog);
         CreateChat(player.Character, catalog, services);
         _inventoryPanel.Initialize(
             player.Character,
@@ -321,6 +322,14 @@ public partial class Hud : CanvasLayer
             ])
             .Where(window => window.Visible)
             .ToList();
+    }
+
+    private void CreateGroupFrames(GameRoom room, GameCatalog catalog)
+    {
+        var groupFrameList = new GroupFrameList();
+        AddChild(groupFrameList);
+        groupFrameList.Initialize(room, catalog.GroupMemberFrame);
+        MoveChild(groupFrameList, _playerFrame.GetIndex() + 1);
     }
 
     private void CreateChat(Character character, GameCatalog catalog, HudServices services)

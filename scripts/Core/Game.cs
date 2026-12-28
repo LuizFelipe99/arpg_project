@@ -281,6 +281,7 @@ public partial class Game : Node2D, ILiveAccount
     {
         _room.Initialize(_player.Character);
         _room.Presence.Initialize(_room, _player, _catalog);
+        _room.Vitals.Initialize(_room, _player);
         _room.Horde.Initialize(_room, _horde, _navigator, _catalog, _player);
         _room.HordeSnapshots.Initialize(_room, _horde);
         _room.AllyStrikes.Initialize(_room, _horde, _player);

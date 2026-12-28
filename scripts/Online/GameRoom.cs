@@ -7,7 +7,7 @@ namespace ArpgBase.Online;
 public partial class GameRoom : Node
 {
     private const int Port = 24545;
-    private const int ProtocolVersion = 29;
+    private const int ProtocolVersion = 30;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
 
@@ -38,6 +38,7 @@ public partial class GameRoom : Node
     public MapMechanicChannel Mechanics { get; private set; } = null!;
     public HordeSnapshotChannel HordeSnapshots { get; private set; } = null!;
     public AllyStrikeChannel AllyStrikes { get; private set; } = null!;
+    public MemberVitalsChannel Vitals { get; private set; } = null!;
     public RoomChatChannel Chat { get; private set; } = null!;
 
     public void Initialize(Character character)
@@ -52,6 +53,8 @@ public partial class GameRoom : Node
         AddChild(HordeSnapshots);
         AllyStrikes = new AllyStrikeChannel { Name = "AllyStrikeChannel" };
         AddChild(AllyStrikes);
+        Vitals = new MemberVitalsChannel { Name = "MemberVitalsChannel" };
+        AddChild(Vitals);
         Chat = new RoomChatChannel { Name = "RoomChatChannel" };
         AddChild(Chat);
         Chat.Initialize(this);
