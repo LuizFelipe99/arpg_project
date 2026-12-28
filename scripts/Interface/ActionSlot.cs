@@ -11,9 +11,11 @@ public partial class ActionSlot : Control
 
     private Func<ActionSlotState> _readState = null!;
     private bool _isPointerInside;
+    private bool _isClickable;
 
     public event Action? PointerEntered;
     public event Action? PointerLeft;
+    public event Action? Clicked;
 
     public string KeyName { get; private set; } = string.Empty;
     public ActionSlotState State { get; private set; }
@@ -27,6 +29,11 @@ public partial class ActionSlot : Control
         State = readState();
         CustomMinimumSize = new Vector2(SlotSize, SlotSize + KeyFontSize + 6f);
         MouseFilter = MouseFilterEnum.Ignore;
+    }
+
+    public void EnableClicks()
+    {
+        _isClickable = true;
     }
 
     public bool RefreshState()
@@ -44,12 +51,35 @@ public partial class ActionSlot : Control
     public override void _Process(double delta)
     {
         TrackPointer();
+        LetHeldMousePassThrough();
+    }
+
+    public override void _GuiInput(InputEvent inputEvent)
+    {
+        if (inputEvent is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+        {
+            return;
+        }
+
+        AcceptEvent();
+        Clicked?.Invoke();
+    }
+
+    private void LetHeldMousePassThrough()
+    {
+        if (!_isClickable || _isPointerInside)
+        {
+            return;
+        }
+
+        MouseFilter = Input.GetMouseButtonMask() == 0 ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
     }
 
     private void TrackPointer()
     {
         var isPointerInside = GetGlobalRect().HasPoint(GetGlobalMousePosition())
-            && GetViewport().GuiGetHoveredControl() is null;
+            && GetViewport().GuiGetHoveredControl() is var hoveredControl
+            && (hoveredControl is null || hoveredControl == this);
         if (isPointerInside == _isPointerInside)
         {
             return;

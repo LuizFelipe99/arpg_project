@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -11,6 +12,7 @@ public partial class ActionBar : HBoxContainer
     private const string UnarmedIconPath = "res://assets/sprites/talent_effect.png";
     private const string EmptySkillIconPath = "res://assets/sprites/talent_keystone.png";
     private const string DashIconPath = "res://assets/sprites/dash.png";
+    private const string WalkIconPath = "res://assets/sprites/footprints.svg";
     private const string PortalIconPath = "res://assets/sprites/portal.png";
     private static string EmptySlotDescription =>
         Localize("Espaço vazio\n[color=#8c879c]Na árvore de magias (K), passe o mouse em uma magia aprendida e aperte a tecla.[/color]");
@@ -22,7 +24,11 @@ public partial class ActionBar : HBoxContainer
     private readonly List<ActionSlot> _slots = [];
     private readonly ActionBarLayer _smoothIconLayer = new() { TextureFilter = TextureFilterEnum.LinearWithMipmaps };
     private readonly ActionBarLayer _overlayLayer = new();
+    private readonly LeftClickMenu _leftClickMenu = new();
     private ActionBarPainter _painter = null!;
+
+    private static bool WalksWithLeftClick =>
+        !MobilePlatform.IsActive && GameSettings.LeftClickAction == LeftClickAction.Move;
 
     public ActionSlot AttackSlot => _slots[0];
     public IReadOnlyList<ActionSlot> SkillSlots => _slots.GetRange(1, SkillLoadout.SlotCount);
@@ -35,7 +41,7 @@ public partial class ActionBar : HBoxContainer
         _catalog = catalog;
         _tooltip = tooltip;
         _describer = new SkillDescriber(catalog, player.Character);
-        AddSlot(Localize("Esq."), ReadAttackState, _describer.DescribeAttack);
+        AddLeftClickSlot();
         for (var slotIndex = 0; slotIndex < SkillLoadout.SlotCount; slotIndex++)
         {
             AddSkillSlot(slotIndex);
@@ -81,6 +87,30 @@ public partial class ActionBar : HBoxContainer
         QueueRedraw();
         _smoothIconLayer.QueueRedraw();
         _overlayLayer.QueueRedraw();
+    }
+
+    private void AddLeftClickSlot()
+    {
+        AddSlot(Localize("Esq."), ReadLeftClickState, DescribeLeftClick, usesSmoothIcon: true);
+        var slot = _slots[^1];
+        slot.EnableClicks();
+        slot.Clicked += () => ToggleLeftClickMenu(slot);
+        _leftClickMenu.Initialize(slot);
+        AddChild(_leftClickMenu);
+    }
+
+    private void ToggleLeftClickMenu(ActionSlot slot)
+    {
+        _leftClickMenu.Toggle(GD.Load<Texture2D>(FindAttackIconPath()), GD.Load<Texture2D>(WalkIconPath));
+        _tooltip.Release(slot);
+    }
+
+    private string DescribeLeftClick()
+    {
+        var description = WalksWithLeftClick
+            ? Localize("Andar\nSegure para andar na direção do mouse. Shift + botão esquerdo ataca parado.")
+            : _describer.DescribeAttack();
+        return description + Localize("\n[color=#8c879c]Clique: escolher entre atacar e andar.[/color]");
     }
 
     private void AddSkillSlot(int slotIndex)
@@ -168,11 +198,13 @@ public partial class ActionBar : HBoxContainer
             : EmptySlotDescription;
     }
 
-    private ActionSlotState ReadAttackState()
+    private ActionSlotState ReadLeftClickState()
     {
-        var iconPath = _player.Character.EquippedWeapon?.IconPath ?? UnarmedIconPath;
+        var iconPath = WalksWithLeftClick ? WalkIconPath : FindAttackIconPath();
         return new ActionSlotState(iconPath, 0f, true, "");
     }
+
+    private string FindAttackIconPath() => _player.Character.EquippedWeapon?.IconPath ?? UnarmedIconPath;
 
     private ActionSlotState ReadSkillState(int slotIndex)
     {
