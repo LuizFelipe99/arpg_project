@@ -87,8 +87,8 @@ public partial class PlayerFrame : Control
         var stats = character.Stats;
         ShowPortrait(character.Skin);
         ShowName(character);
-        _healthLabel.Text = DescribeResource(_player.Vitals.Health, stats.MaximumHealth);
-        _manaLabel.Text = DescribeResource(_player.Vitals.Mana, stats.MaximumMana);
+        _healthLabel.Text = FrameLabel.DescribeResource(_player.Vitals.Health, stats.MaximumHealth);
+        _manaLabel.Text = FrameLabel.DescribeResource(_player.Vitals.Mana, stats.MaximumMana);
         _levelLabel.Text = character.Level.ToString();
         var showsParagon = _layout.ShowsParagon && character.IsAtMaximumLevel;
         _paragonLabel.Visible = showsParagon;
@@ -159,24 +159,8 @@ public partial class PlayerFrame : Control
 
     private Label CreateLabel(Rect2 area, int fontSize, Color color)
     {
-        var label = new Label
-        {
-            Position = area.Position,
-            Size = area.Size,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        label.AddThemeFontSizeOverride("font_size", fontSize);
-        label.AddThemeColorOverride("font_color", color);
-        label.AddThemeColorOverride("font_outline_color", Colors.Black);
-        label.AddThemeConstantOverride("outline_size", 4);
+        var label = FrameLabel.Create(area, fontSize, color);
         AddChild(label);
         return label;
-    }
-
-    private static string DescribeResource(float currentValue, float maximumValue)
-    {
-        return $"{Mathf.CeilToInt(currentValue)} / {Mathf.CeilToInt(maximumValue)}";
     }
 }

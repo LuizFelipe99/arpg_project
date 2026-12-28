@@ -26,6 +26,7 @@ public partial class TownPresence : Node
     public event Action? OwnPlaceChanged;
 
     public IReadOnlyDictionary<int, RemotePlayer> NearbyPlayers => _remotePlayers;
+    public IReadOnlyDictionary<int, CharacterSummary> MemberSummaries => _memberSummaries;
     public string OwnPlaceKey => _ownSummary.PlaceKey;
 
     public IEnumerable<int> FindMembersAt(string placeKey)

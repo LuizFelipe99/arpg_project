@@ -120,6 +120,7 @@ public sealed class GameCatalog
     public IReadOnlyList<SkillTagBalance> SkillTagBalances { get; } = LoadTable<SkillTagBalance>("skill_tag_balance");
     public IReadOnlyList<BossDefinition> Bosses { get; } = LoadTable<BossDefinition>("bosses");
     public Interface.PlayerFrameLayout PlayerFrame { get; } = Load<Interface.PlayerFrameLayout>("hud_frame");
+    public Interface.PlayerFrameLayout GroupMemberFrame { get; } = Load<Interface.PlayerFrameLayout>("hud_group_frame");
     public IReadOnlyList<DifficultyDefinition> Difficulties { get; } =
         LoadTable<DifficultyDefinition>("difficulties");
 
