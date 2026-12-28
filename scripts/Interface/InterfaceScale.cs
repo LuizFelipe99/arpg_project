@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -47,6 +48,11 @@ public static class InterfaceScale
 
     private static float ChooseFactor(Vector2 windowSize, float chosenSize)
     {
+        if (MobilePlatform.IsActive)
+        {
+            return Large;
+        }
+
         var stretch = Mathf.Min(windowSize.X / MinimumArea.X, windowSize.Y / MinimumArea.Y);
         return stretch <= 1f ? 1f : Mathf.Clamp(chosenSize, 1f / stretch, 1f);
     }

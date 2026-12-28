@@ -24,6 +24,11 @@ public partial class ActionBar : HBoxContainer
     private readonly ActionBarLayer _overlayLayer = new();
     private ActionBarPainter _painter = null!;
 
+    public ActionSlot AttackSlot => _slots[0];
+    public IReadOnlyList<ActionSlot> SkillSlots => _slots.GetRange(1, SkillLoadout.SlotCount);
+    public IReadOnlyList<ActionSlot> PotionSlots => _slots.GetRange(1 + SkillLoadout.SlotCount, PotionBelt.SlotCount);
+    public ActionSlot DashSlot => _slots[1 + SkillLoadout.SlotCount + PotionBelt.SlotCount];
+
     public void Initialize(Player player, GameCatalog catalog, SkillTooltip tooltip)
     {
         _player = player;

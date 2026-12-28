@@ -2,6 +2,7 @@ using ArpgBase.Accounts;
 using ArpgBase.Chat;
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Online;
 using Godot;
 
@@ -17,6 +18,7 @@ public partial class ChatPanel : PanelContainer
     private const string UnreadMark = " •";
 
     private static readonly ChatScope[] TabScopes = [ChatScope.Local, ChatScope.Global, ChatScope.Trade];
+    private static readonly Vector2 MobilePosition = new(312f, 8f);
     private static readonly Color BackgroundColor = new(0.04f, 0.03f, 0.07f, 0.82f);
 
     private readonly StyleBoxFlat _background = new()
@@ -190,7 +192,12 @@ public partial class ChatPanel : PanelContainer
     private void Place()
     {
         var area = GetViewportRect().Size;
-        Occupy(GameSettings.ChatPlacement?.Place(area) ?? ChatPlacement.PlaceDefault(area));
+        Occupy(GameSettings.ChatPlacement?.Place(area) ?? PlaceDefault(area));
+    }
+
+    private static Rect2 PlaceDefault(Vector2 area)
+    {
+        return MobilePlatform.IsActive ? ChatPlacement.PlaceAtTop(MobilePosition) : ChatPlacement.PlaceDefault(area);
     }
 
     private void Occupy(Rect2 panel)

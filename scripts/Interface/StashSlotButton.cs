@@ -1,4 +1,5 @@
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Persistence;
 using Godot;
 
@@ -20,12 +21,23 @@ public partial class StashSlotButton : ItemSlotButton
     {
         Initialize(size);
         SlotPosition = slotPosition;
-        GuiInput += HandleRelease;
+        if (!MobilePlatform.IsActive)
+        {
+            GuiInput += HandleRelease;
+        }
+    }
+
+    public override void Activate()
+    {
+        if (Item is not null)
+        {
+            WithdrawRequested?.Invoke(Item, false);
+        }
     }
 
     public override Variant _GetDragData(Vector2 atPosition)
     {
-        if (Item is null || ItemIcon is null)
+        if (MobilePlatform.IsActive || Item is null || ItemIcon is null)
         {
             return default;
         }

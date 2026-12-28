@@ -191,6 +191,31 @@ O controle **Brilho das magias**, de 0% a 100% (padrão 100%), é o meio-termo: 
 
 **Dano abreviado.** **Abreviar o dano na tela**, em Configurações, vem ligado: a partir de 10.000, os números que sobem dos monstros aparecem como 10k, 12,5k, 250k, 1M e 2,5M (`DamageText`), arredondados para baixo. Muda só o texto, nunca o dano. O DPS da ficha, a descrição das magias e o boneco de treino continuam com o valor completo.
 
+## Celular
+
+O jogo do celular é o mesmo projeto do PC, com o mesmo save, as mesmas regras e a mesma `main`. O que é só do celular fica em `scripts/Mobile` e só é criado quando `MobilePlatform.IsActive` é verdadeiro. No PC nada disso é carregado, e no celular a barra de ações e as dicas de tecla do PC não aparecem. Mudança de celular em outra pasta passa por essa mesma pergunta.
+
+Para ver a versão de celular no PC, com o mouse no lugar do dedo:
+
+```powershell
+godot --path . -- --celular
+```
+
+| Toque | Ação |
+|---|---|
+| Arrastar no lado esquerdo | Mover. O analógico nasce onde o dedo encosta |
+| Botão da arma | Ataque básico (segurar) |
+| Botões 1 a 5 | Magias (segurar). Sem arrastar, a mira vai no inimigo mais perto; arrastando o dedo, a mira segue o dedo. Vale também para o ataque |
+| Poções, esquiva e **Usar** | Um toque. **Usar** faz o papel da tecla F. Tocar no vendedor, no portal ou no item do chão também funciona |
+| **Bolsa** e **Menu** | Inventário e as outras janelas: personagem, diário, mapas, sala, chat, portal, trocar armas e opções |
+| Item | O primeiro toque mostra a descrição, o segundo equipa ou usa, e segurar abre as opções (travar, jogar no chão, mostrar no chat) |
+| Magia, Paragon e aprimoramento | O primeiro toque mostra a descrição, o segundo investe. Para pôr uma magia em um botão, toque nela e escolha o número embaixo da árvore |
+| Voltar do Android | O mesmo que Esc |
+
+O jogo fica deitado, limitado a 60 FPS, com a interface no tamanho grande e o clima desligado por padrão. Ao sair do aplicativo, o personagem é salvo. Os botões ficam em `TouchControls`, que escreve em `TouchIntent`; `TouchCommandSource` transforma isso no mesmo `PlayerCommand` do teclado, então o herói não sabe de onde veio o comando.
+
+Ainda falta: gerar o APK, testar em um aparelho de verdade, afastar os botões do recorte da câmera e aumentar os espaços de item das janelas.
+
 ## Progressão
 
 A cidade leva, pelo waypoint, a qualquer área já desbloqueada. Para desbloquear a próxima, encontre a saída do mapa atual e chegue ao waypoint do mapa seguinte. Cada ato tem quatro mapas de caça, e a saída do quarto é uma caverna com o chefe do ato. Derrotá-lo libera na hora o waypoint da cidade do próximo ato, já salvo, e abre o portal que leva até ao lado dele. Saves antigos de quem chegou à cidade sem tocar no waypoint voltam a tê-la liberada ao abrir.
@@ -771,6 +796,7 @@ O segundo comando gera só os sons e músicas com esses nomes.
 | `scripts/Accounts` | Login, pedidos ao servidor e aviso de conexão |
 | `scripts/Actions` | Ações que mudam itens, ouro e XP, e o sorteio de loot. O offline roda aqui, e o online roda as mesmas classes no servidor |
 | `scripts/Interface` | HUD, barra de ações e janelas |
+| `scripts/Mobile` | Controles de toque e tudo que só existe no celular |
 | `scripts/Audio` | Barramentos de volume, efeitos, música e ligação com os eventos do jogo |
 | `tools/audio` | Gerador dos sons e das músicas |
 

@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using ArpgBase.Quests;
 using Godot;
 
@@ -102,7 +103,7 @@ public partial class Villager : Interactable
     {
         var promptLabel = WorldLabel.Create(SpeechSize);
         promptLabel.Name = "PromptLabel";
-        promptLabel.Text = $"[F] {_definition.Name}";
+        promptLabel.Text = MobilePlatform.HideKeys($"[F] {_definition.Name}");
         promptLabel.Position = new Vector2(-SpeechSize.X / 2f, 12f);
         AddChild(promptLabel);
         _speechLabel.Position = new Vector2(-SpeechSize.X / 2f, -MarkHeight - SpeechSize.Y);

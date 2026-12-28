@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using Godot;
 
@@ -64,7 +65,7 @@ public partial class ItemTooltip : HBoxContainer
             return;
         }
 
-        if (_trackedSlot is not { Item: { } item } slot || !slot.IsVisibleInTree() || !slot.IsHovered())
+        if (_trackedSlot is not { Item: { } item } slot || !slot.IsVisibleInTree() || !IsPointedAt(slot, item))
         {
             Visible = false;
             _displayedItem = null;
@@ -72,6 +73,11 @@ public partial class ItemTooltip : HBoxContainer
         }
 
         Present(item, () => PlaceBeside(slot));
+    }
+
+    private static bool IsPointedAt(ItemSlotButton slot, ItemInstance item)
+    {
+        return MobilePlatform.IsActive ? TouchInspection.IsInspecting(item.Id) : slot.IsHovered();
     }
 
     private void Present(ItemInstance item, Action place)

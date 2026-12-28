@@ -1,3 +1,4 @@
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -22,12 +23,25 @@ public partial class SkillTooltip : TooltipCard
 
     public void Release(Control anchor)
     {
-        if (_anchor != anchor)
+        if (_anchor != anchor || MobilePlatform.IsActive)
         {
             return;
         }
 
         _anchor = null;
+    }
+
+    public override void _Input(InputEvent inputEvent)
+    {
+        if (!MobilePlatform.IsActive || _anchor is null || inputEvent is not InputEventMouseButton { Pressed: true } press)
+        {
+            return;
+        }
+
+        if (!_anchor.GetGlobalRect().HasPoint(press.Position))
+        {
+            _anchor = null;
+        }
     }
 
     public override void _Process(double delta)

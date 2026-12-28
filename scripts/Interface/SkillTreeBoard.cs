@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -40,6 +41,12 @@ public partial class SkillTreeBoard : VBoxContainer
             AddTree(tree, catalog, describer, tooltip);
         }
 
+        if (MobilePlatform.IsActive)
+        {
+            AddShortcutRow();
+            return;
+        }
+
         var usageLabel = new Label
         {
             Text = UsageText,
@@ -52,10 +59,7 @@ public partial class SkillTreeBoard : VBoxContainer
 
     public override void _Input(InputEvent inputEvent)
     {
-        var hoveredSkill = _treeViews
-            .Select(treeView => treeView.HoveredSkill)
-            .FirstOrDefault(skill => skill is not null);
-        if (hoveredSkill is null || !IsVisibleInTree())
+        if (FindHoveredSkill() is not { } hoveredSkill || !IsVisibleInTree())
         {
             return;
         }
@@ -69,6 +73,24 @@ public partial class SkillTreeBoard : VBoxContainer
                 return;
             }
         }
+    }
+
+    private SkillDefinition? FindHoveredSkill()
+    {
+        return _treeViews.Select(treeView => treeView.HoveredSkill).FirstOrDefault(skill => skill is not null);
+    }
+
+    private void AddShortcutRow()
+    {
+        var shortcutRow = new SkillShortcutRow();
+        shortcutRow.Initialize(slotIndex =>
+        {
+            if (FindHoveredSkill() is { } skill)
+            {
+                _character.Skills.Assign(slotIndex, skill);
+            }
+        });
+        AddChild(shortcutRow);
     }
 
     public void Refresh()

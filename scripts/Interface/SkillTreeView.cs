@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -20,13 +21,16 @@ public partial class SkillTreeView : Control
 
     private SkillTreeDefinition _tree = null!;
     private Character _character = null!;
+    private SkillDefinition? _hoveredSkill;
     private GameCatalog _catalog = null!;
     private SkillDescriber _describer = null!;
     private SkillTooltip _tooltip = null!;
 
     public event Action<SkillDefinition>? AugmentsRequested;
 
-    public SkillDefinition? HoveredSkill { get; private set; }
+    public SkillDefinition? HoveredSkill => MobilePlatform.IsActive
+        ? _buttonsByNode.Keys.Where(TouchInspection.IsInspecting).Select(node => _catalog.FindSkill(node.Id)).FirstOrDefault()
+        : _hoveredSkill;
 
     public void Initialize(
         SkillTreeDefinition tree,
@@ -118,7 +122,13 @@ public partial class SkillTreeView : Control
         var skill = _catalog.FindSkill(node.Id);
         var button = new RankButton { Position = GetPosition(node) };
         button.Initialize(NodeSize, false);
-        button.Pressed += () => Invest(node);
+        button.Pressed += () =>
+        {
+            if (TouchInspection.Confirms(node))
+            {
+                Invest(node);
+            }
+        };
         button.MouseEntered += () => Hover(button, node, skill);
         button.MouseExited += () => Leave(button);
         _buttonsByNode[node] = button;
@@ -154,13 +164,13 @@ public partial class SkillTreeView : Control
 
     private void Hover(Control button, SkillTreeNode node, SkillDefinition? skill)
     {
-        HoveredSkill = skill;
+        _hoveredSkill = skill;
         _tooltip.Track(button, () => DescribeNode(node, skill));
     }
 
     private void Leave(Control button)
     {
-        HoveredSkill = null;
+        _hoveredSkill = null;
         _tooltip.Release(button);
     }
 

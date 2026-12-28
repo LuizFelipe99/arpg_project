@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -74,7 +75,15 @@ public partial class ItemSlotButton : Button
         Size = size;
         FocusMode = FocusModeEnum.None;
         MouseEntered += () => Hovered?.Invoke(this);
-        GuiInput += HandleGuiInput;
+        if (MobilePlatform.IsActive)
+        {
+            new ItemTouchGestures().Initialize(this);
+        }
+        else
+        {
+            GuiInput += HandleGuiInput;
+        }
+
         ApplyTint(EmptyTint);
     }
 
@@ -132,6 +141,34 @@ public partial class ItemSlotButton : Button
     public void DisplayExpectedRarity(RarityDefinition? rarity)
     {
         ApplyTint(rarity is null ? EmptyTint : Color.FromHtml(rarity.ColorHex).Darkened(0.35f));
+    }
+
+    public virtual void Activate()
+    {
+        if (Item is not null)
+        {
+            PrimaryClicked?.Invoke(Item);
+        }
+    }
+
+    public List<TouchChoice> ListTouchChoices()
+    {
+        if (Item is not { } item)
+        {
+            return [];
+        }
+
+        (string Title, Action<ItemInstance>? Handler)[] choices =
+        [
+            (Localize("Equipar ou identificar"), SecondaryClicked),
+            (Localize("Mostrar no chat"), LinkClicked),
+            (Localize("Travar ou destravar"), LockToggleClicked),
+            (Localize("Jogar no chão"), DiscardClicked)
+        ];
+        return choices
+            .Where(choice => choice.Handler is not null)
+            .Select(choice => new TouchChoice(choice.Title, () => choice.Handler!(item)))
+            .ToList();
     }
 
     public Rect2 GetGlobalIconRect()

@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Quests;
 using ArpgBase.World;
@@ -112,7 +113,7 @@ public partial class QuestTrackerView : PanelContainer
         _goalLabel.Text = _quests.Guide.DescribeGoal(quest);
         _progressBar.MaxValue = quest.Amount;
         _progressBar.Value = _quests.GetProgress(quest);
-        _adviceLabel.Text = $"{(isComplete ? "✓" : "»")} {Advice!.Text}";
+        _adviceLabel.Text = MobilePlatform.HideKeys($"{(isComplete ? "✓" : "»")} {Advice!.Text}");
         _adviceLabel.Modulate = isComplete ? DoneColor : AdviceColor;
     }
 
@@ -126,14 +127,14 @@ public partial class QuestTrackerView : PanelContainer
         _othersLabel.Text = Localize("Outras ativas:\n")
             + string.Join('\n', pendingQuests.Take(MaximumOtherQuests).Select(DescribeOther));
         _summaryLabel.Visible = !_isDetailed && pendingQuests.Count > 0;
-        _summaryLabel.Text = pendingQuests.Count == 1
+        _summaryLabel.Text = MobilePlatform.HideKeys(pendingQuests.Count == 1
             ? Localize("+1 missão ativa  •  detalhes [Tab]")
-            : Localize($"+{pendingQuests.Count} missões ativas  •  detalhes [Tab]");
+            : Localize($"+{pendingQuests.Count} missões ativas  •  detalhes [Tab]"));
         var claimableCount = others.Count(_quests.CanClaim);
         _rewardLabel.Visible = claimableCount > 0;
-        _rewardLabel.Text = claimableCount == 1
+        _rewardLabel.Text = MobilePlatform.HideKeys(claimableCount == 1
             ? Localize("✓ 1 recompensa para receber [J]")
-            : Localize($"✓ {claimableCount} recompensas para receber [J]");
+            : Localize($"✓ {claimableCount} recompensas para receber [J]"));
     }
 
     private string DescribeOther(QuestDefinition quest)
