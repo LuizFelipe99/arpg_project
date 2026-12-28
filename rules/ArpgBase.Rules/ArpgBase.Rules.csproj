@@ -46,6 +46,8 @@
     <Compile Include="$(Scripts)Enemies/BossDefinition.cs" LinkBase="Enemies" />
     <Compile Include="$(Scripts)Enemies/EnemyAnimation.cs" LinkBase="Enemies" />
     <Compile Include="$(Scripts)Enemies/EnemyDefinition.cs" LinkBase="Enemies" />
+    <Compile Include="$(Scripts)Interface/ChatPlacement.cs" LinkBase="Interface" />
+    <Compile Include="$(Scripts)Interface/PanelGrip.cs" LinkBase="Interface" />
     <Compile Include="$(Scripts)Interface/PlayerFrameLayout.cs" LinkBase="Interface" />
     <Compile Include="$(Scripts)Items/TreasureDrop.cs" LinkBase="Items" />
     <Compile Include="$(Scripts)Online/GroupDefinition.cs" LinkBase="Online" />

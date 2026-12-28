@@ -773,10 +773,11 @@ O segundo comando gera só os sons e músicas com esses nomes.
 
 ## Chat
 
-O chat fica no canto de baixo à esquerda (`ChatPanel`). **Enter** abre o campo, Enter de novo envia e fecha, e Esc ou um clique fora fecha sem enviar. Enquanto se escreve, o herói não anda nem ataca, mas o jogo não para. As mensagens somem depois de 10 segundos e voltam ao abrir o chat ou quando chega outra.
+O chat começa no canto de baixo à esquerda (`ChatPanel`). **Enter** abre o campo, Enter de novo envia e fecha, e Esc ou um clique fora fecha sem enviar. Enquanto se escreve, o herói não anda nem ataca, mas o jogo não para. As mensagens somem depois de 10 segundos e voltam ao abrir o chat ou quando chega outra.
 
 - **Sala** (azul): só quem está na mesma sala de amigos vê. Vai direto entre os jogadores (`RoomChatChannel`), com o nome do personagem, e funciona também no offline.
 - **Global** (amarelo): todos que estão com um personagem aberto no modo online veem. Passa pelo servidor da conta (`GlobalChat` e `ChatHub`), com o nome da conta, conferido pelo servidor, para ninguém falar no nome de outro. Quem entra vê as últimas 50 mensagens ao abrir o chat.
+- **Lugar e tamanho:** com o chat aberto, arraste pela faixa **Chat**, no topo, e puxe as bordas ou os cantos para mudar o tamanho (`PanelReshaper`). Dois cliques na faixa voltam ao padrão. Fica salvo em `user://settings.json` para todos os personagens, e em outra resolução o chat continua do mesmo lado (`ChatPlacement`). Fechado, ele não recebe o mouse, para não atrapalhar os ataques.
 - **Limites:** 200 letras por mensagem e 5 mensagens a cada 6 segundos por pessoa (`ChatPace`). O texto é limpo por `ChatText` e aparece sempre como texto puro, sem formatação.
 - **Nada é gravado:** o servidor guarda as últimas mensagens só na memória, e elas se perdem quando ele reinicia. O jogo deixa um pedido aberto por até 7 segundos, respondido assim que alguém fala, então a mensagem chega na hora sem o jogo ficar perguntando.
 

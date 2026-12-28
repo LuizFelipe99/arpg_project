@@ -1,5 +1,6 @@
 using ArpgBase.Accounts;
 using ArpgBase.Chat;
+using ArpgBase.Core;
 using ArpgBase.Online;
 using Godot;
 
@@ -12,10 +13,6 @@ public partial class ChatPanel : PanelContainer
     private const double FadeSeconds = 0.8d;
     private const int MaximumEntries = 100;
     private const int FontSize = 13;
-    private const float PanelWidth = 304f;
-    private const float PanelHeight = 190f;
-    private const float LeftMargin = 12f;
-    private const float BottomMargin = 78f;
 
     private static readonly Color RoomColor = new(0.6f, 0.85f, 1f);
     private static readonly Color GlobalColor = new(1f, 0.82f, 0.45f);
@@ -24,10 +21,17 @@ public partial class ChatPanel : PanelContainer
 
     private readonly StyleBoxFlat _background = new()
     {
-        ContentMarginLeft = 8f,
-        ContentMarginTop = 6f,
-        ContentMarginRight = 8f,
-        ContentMarginBottom = 6f
+        ContentMarginLeft = PanelReshaper.EdgeWidth,
+        ContentMarginTop = PanelReshaper.EdgeWidth,
+        ContentMarginRight = PanelReshaper.EdgeWidth,
+        ContentMarginBottom = PanelReshaper.EdgeWidth
+    };
+
+    private readonly Label _header = new()
+    {
+        HorizontalAlignment = HorizontalAlignment.Center,
+        MouseFilter = MouseFilterEnum.Stop,
+        MouseDefaultCursorShape = CursorShape.Move
     };
 
     private readonly RichTextLabel _feed = new()
@@ -54,6 +58,10 @@ public partial class ChatPanel : PanelContainer
     private Func<bool> _isBlocked = null!;
     private Tween? _fadeTween;
     private bool _prefersGlobal;
+    private PanelGrip _heldGrip;
+    private Vector2 _grabPoint;
+    private Rect2 _grabbedPanel;
+    private int _restingIndex;
 
     private bool IsOpen => _inputRow.Visible;
     private bool IsWritingToGlobal => _global is not null && (_prefersGlobal || !_room.IsOpen);
@@ -65,6 +73,8 @@ public partial class ChatPanel : PanelContainer
         _characterName = characterName;
         _isBlocked = isBlocked;
         BuildContent();
+        Place();
+        GetViewport().SizeChanged += Place;
         room.Chat.MessageReceived += ShowRoomMessage;
         room.Changed += RefreshScope;
         if (global is null)
@@ -79,6 +89,7 @@ public partial class ChatPanel : PanelContainer
     public override void _ExitTree()
     {
         _listening.Cancel();
+        GetViewport().SizeChanged -= Place;
         _room.Chat.MessageReceived -= ShowRoomMessage;
         _room.Changed -= RefreshScope;
         if (_global is not null)
@@ -91,6 +102,12 @@ public partial class ChatPanel : PanelContainer
     {
         if (!IsOpen)
         {
+            return;
+        }
+
+        if (TryReshape(inputEvent))
+        {
+            GetViewport().SetInputAsHandled();
             return;
         }
 
@@ -127,11 +144,6 @@ public partial class ChatPanel : PanelContainer
 
     private void BuildContent()
     {
-        AnchorTop = AnchorBottom = 1f;
-        OffsetLeft = LeftMargin;
-        OffsetRight = LeftMargin + PanelWidth;
-        OffsetTop = -BottomMargin - PanelHeight;
-        OffsetBottom = -BottomMargin;
         Modulate = Colors.Transparent;
         AddThemeStyleboxOverride("panel", _background);
         _feed.AddThemeFontSizeOverride("normal_font_size", FontSize);
@@ -139,16 +151,112 @@ public partial class ChatPanel : PanelContainer
         _feed.AddThemeConstantOverride("outline_size", 4);
         _input.AddThemeFontSizeOverride("font_size", FontSize);
         _scopeButton.AddThemeFontSizeOverride("font_size", FontSize);
+        _header.Text = Localize("Chat");
+        _header.TooltipText = Localize(
+            "Arraste para mover. Puxe as bordas para mudar o tamanho. Dois cliques voltam ao padrão.");
+        _header.AddThemeFontSizeOverride("font_size", FontSize);
+        _header.AddThemeColorOverride("font_color", NoticeColor);
         _scopeButton.Pressed += SwitchScope;
         _input.TextSubmitted += Submit;
         _inputRow.AddChild(_scopeButton);
         _inputRow.AddChild(_input);
         var content = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+        content.AddChild(_header);
         content.AddChild(_feed);
         content.AddChild(_inputRow);
         AddChild(content);
         ApplyOpenState(false);
         RefreshScope();
+    }
+
+    private void Place()
+    {
+        var area = GetViewportRect().Size;
+        Occupy(GameSettings.ChatPlacement?.Place(area) ?? ChatPlacement.PlaceDefault(area));
+    }
+
+    private void Occupy(Rect2 panel)
+    {
+        Position = panel.Position;
+        Size = panel.Size;
+    }
+
+    private bool TryReshape(InputEvent inputEvent)
+    {
+        return inputEvent switch
+        {
+            InputEventMouseMotion => TryDrag(),
+            InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } press => TryGrab(press.DoubleClick),
+            InputEventMouseButton { ButtonIndex: MouseButton.Left } => TryRelease(),
+            _ => false
+        };
+    }
+
+    private bool TryGrab(bool isDoubleClick)
+    {
+        var grip = FindGripUnderPointer();
+        if (grip == PanelGrip.None)
+        {
+            return false;
+        }
+
+        if (grip == PanelGrip.Move && isDoubleClick)
+        {
+            GameSettings.ChangeChatPlacement(null);
+            Place();
+            return true;
+        }
+
+        _heldGrip = grip;
+        _grabPoint = GetGlobalMousePosition();
+        _grabbedPanel = GetRect();
+        return true;
+    }
+
+    private bool TryDrag()
+    {
+        if (_heldGrip == PanelGrip.None)
+        {
+            MouseDefaultCursorShape = ChooseCursor(FindGripUnderPointer());
+            return false;
+        }
+
+        Occupy(PanelReshaper.Reshape(
+            _grabbedPanel,
+            GetGlobalMousePosition() - _grabPoint,
+            _heldGrip,
+            ChatPlacement.MinimumSize,
+            GetViewportRect().Size));
+        return true;
+    }
+
+    private bool TryRelease()
+    {
+        if (_heldGrip == PanelGrip.None)
+        {
+            return false;
+        }
+
+        _heldGrip = PanelGrip.None;
+        GameSettings.ChangeChatPlacement(ChatPlacement.Create(GetRect(), GetViewportRect().Size));
+        return true;
+    }
+
+    private PanelGrip FindGripUnderPointer()
+    {
+        return PanelReshaper.FindGrip(GetRect(), GetGlobalMousePosition(), _header.Size.Y);
+    }
+
+    private static CursorShape ChooseCursor(PanelGrip grip)
+    {
+        return grip switch
+        {
+            PanelGrip.Left or PanelGrip.Right => CursorShape.Hsize,
+            PanelGrip.Top or PanelGrip.Bottom => CursorShape.Vsize,
+            PanelGrip.Left | PanelGrip.Top or PanelGrip.Right | PanelGrip.Bottom => CursorShape.Fdiagsize,
+            PanelGrip.Right | PanelGrip.Top or PanelGrip.Left | PanelGrip.Bottom => CursorShape.Bdiagsize,
+            _ => CursorShape.Arrow
+        };
     }
 
     private void Open()
@@ -159,6 +267,8 @@ public partial class ChatPanel : PanelContainer
             return;
         }
 
+        _restingIndex = GetIndex();
+        MoveToFront();
         ApplyOpenState(true);
         RefreshScope();
         Reveal();
@@ -170,12 +280,15 @@ public partial class ChatPanel : PanelContainer
     {
         _input.Clear();
         _input.ReleaseFocus();
+        GetParent().MoveChild(this, _restingIndex);
         ApplyOpenState(false);
         Reveal();
     }
 
     private void ApplyOpenState(bool isOpen)
     {
+        _heldGrip = PanelGrip.None;
+        _header.Visible = isOpen;
         _inputRow.Visible = isOpen;
         _background.BgColor = isOpen ? BackgroundColor : Colors.Transparent;
         MouseFilter = isOpen ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;

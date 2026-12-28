@@ -2396,6 +2396,8 @@
   "[color=#{0}]Afinidade {1}[/color]\n": "[color=#{0}]{1} affinity[/color]\n",
   "Muitas tentativas. Espere um minuto e tente de novo.": "Too many attempts. Wait a minute and try again.",
   "Global": "Global",
+  "Chat": "Chat",
+  "Arraste para mover. Puxe as bordas para mudar o tamanho. Dois cliques voltam ao padrão.": "Drag to move. Pull the edges to resize. Double-click to reset.",
   "Sala": "Room",
   "Tab: trocar entre Sala e Global": "Tab: switch between Room and Global",
   "Falar com todos que estão online": "Talk to everyone online",
