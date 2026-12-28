@@ -474,12 +474,21 @@ public partial class ChatPanel : PanelContainer
     private async Task SendToEveryoneAsync(string text, ItemInstance? item)
     {
         var result = await _global!.SendAsync(text, item?.Id);
-        if (_listening.IsCancellationRequested || result.Failure is not { } failure)
+        if (_listening.IsCancellationRequested)
         {
             return;
         }
 
-        ShowNotice(failure.Message);
+        if (result.Failure is { } failure)
+        {
+            ShowNotice(failure.Message);
+            return;
+        }
+
+        if (item is not null && result.Content?.Item is null)
+        {
+            ShowNotice(Localize("O servidor precisa ser atualizado para mostrar itens no chat."));
+        }
     }
 
     private void ShowRoomMessage(RoomMessage message)

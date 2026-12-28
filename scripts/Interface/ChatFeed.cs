@@ -108,7 +108,7 @@ public partial class ChatFeed : RichTextLabel
         var markIndex = entry.Text.IndexOf(ChatItemMark.Mark);
         if (entry.Item is not { } item || markIndex < 0)
         {
-            WriteColored(entry.Text.Replace(ChatItemMark.Mark.ToString(), string.Empty), Colors.White);
+            WriteColored(entry.Text.Replace(ChatItemMark.Mark.ToString(), Localize("[item indisponível]")), Colors.White);
             return;
         }
 
