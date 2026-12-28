@@ -143,6 +143,16 @@ godot --headless --export-release "Windows Desktop" "build/windows/ARPG Base.exe
 
 Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pasta `data_ArpgBase_windows_x86_64`). Não precisa instalar Godot nem .NET. O executável usa a mesma pasta de saves do editor, `%APPDATA%\Godot\app_userdata\ARPG Base`.
 
+## Gerar o APK para Android
+
+A cada merge que publica versão, `.github/workflows/release.yml` também gera o APK e põe na mesma Release. O link é sempre o mesmo: <https://github.com/LuizFelipe99/arpg_project/releases/latest/download/ARPG-Base.apk>. No celular, é preciso permitir a instalação de fonte desconhecida. Não há atualização automática: para atualizar, baixe e instale por cima, e o save continua. Só roda em aparelhos de 64 bits (`arm64-v8a`).
+
+**Chave.** O Android só instala uma versão por cima da outra se as duas tiverem a mesma chave. Ela fica nos segredos do repositório, `ANDROID_KEYSTORE_BASE64` e `ANDROID_KEYSTORE_PASSWORD`, com o alias `arpg`, e nunca vai para o Git. Guarde uma cópia: sem ela, todos precisam desinstalar o jogo e perdem o save offline. Sem os segredos, e em Pull Requests, o APK sai com uma chave de teste, fica só nos arquivos da execução e não é publicado.
+
+**Conferência.** Pull Request que mexe no projeto, na exportação ou em `scripts/Mobile` abre o APK em um emulador (`.github/workflows/android.yml`) e falha se o jogo fechar ou mostrar erro de script. A tela e o registro ficam nos arquivos da execução.
+
+**No computador.** O preset **Android** já está em `export_presets.cfg`. Precisa do OpenJDK 17, do Android SDK (platform-tools, build-tools 35.0.1 e platform 35), dos modelos de exportação da 4.7.2 .NET e dos dois caminhos em **Editor > Configurações do Editor > Exportar > Android**. No Android o projeto compila para .NET 9, porque é o que o modelo do Godot aceita; no PC continua .NET 10 (`ArpgBase.csproj`).
+
 ## Controles
 
 | Tecla | Ação |
@@ -214,7 +224,7 @@ godot --path . -- --celular
 
 O jogo fica deitado, limitado a 60 FPS, com a interface no tamanho grande e o clima desligado por padrão. Ao sair do aplicativo, o personagem é salvo. Os botões ficam em `TouchControls`, que escreve em `TouchIntent`; `TouchCommandSource` transforma isso no mesmo `PlayerCommand` do teclado, então o herói não sabe de onde veio o comando.
 
-Ainda falta: gerar o APK, testar em um aparelho de verdade, afastar os botões do recorte da câmera e aumentar os espaços de item das janelas.
+Ainda falta: testar em um aparelho de verdade, afastar os botões do recorte da câmera e aumentar os espaços de item das janelas.
 
 ## Progressão
 
