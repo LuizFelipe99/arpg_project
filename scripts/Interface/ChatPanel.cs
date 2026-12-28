@@ -1,6 +1,7 @@
 using ArpgBase.Accounts;
 using ArpgBase.Chat;
 using ArpgBase.Core;
+using ArpgBase.Items;
 using ArpgBase.Online;
 using Godot;
 
@@ -11,12 +12,11 @@ public partial class ChatPanel : PanelContainer
     private const string OpenAction = "open_chat";
     private const double VisibleSeconds = 10d;
     private const double FadeSeconds = 0.8d;
-    private const int MaximumEntries = 100;
     private const int FontSize = 13;
 
-    private static readonly Color RoomColor = new(0.6f, 0.85f, 1f);
-    private static readonly Color GlobalColor = new(1f, 0.82f, 0.45f);
-    private static readonly Color NoticeColor = new(0.75f, 0.75f, 0.78f);
+    private const string UnreadMark = " •";
+
+    private static readonly ChatScope?[] TabScopes = [ChatScope.Local, ChatScope.Global, null];
     private static readonly Color BackgroundColor = new(0.04f, 0.03f, 0.07f, 0.82f);
 
     private readonly StyleBoxFlat _background = new()
@@ -27,22 +27,19 @@ public partial class ChatPanel : PanelContainer
         ContentMarginBottom = PanelReshaper.EdgeWidth
     };
 
-    private readonly Label _header = new()
+    private readonly HBoxContainer _header = new() { MouseFilter = MouseFilterEnum.Ignore };
+    private readonly PanelTabs _tabs = new();
+    private readonly Label _dragHandle = new()
     {
-        HorizontalAlignment = HorizontalAlignment.Center,
+        HorizontalAlignment = HorizontalAlignment.Right,
+        SizeFlagsHorizontal = SizeFlags.ExpandFill,
         MouseFilter = MouseFilterEnum.Stop,
         MouseDefaultCursorShape = CursorShape.Move
     };
 
-    private readonly RichTextLabel _feed = new()
-    {
-        ScrollFollowing = true,
-        SizeFlagsVertical = SizeFlags.ExpandFill,
-        VerticalAlignment = VerticalAlignment.Bottom
-    };
-
+    private readonly ChatFeed _feed = new();
     private readonly HBoxContainer _inputRow = new() { Visible = false };
-    private readonly Button _scopeButton = new() { FocusMode = FocusModeEnum.None };
+    private readonly Label _scopeLabel = new();
     private readonly LineEdit _input = new()
     {
         MaxLength = ChatText.MaximumLength,
@@ -57,20 +54,36 @@ public partial class ChatPanel : PanelContainer
     private string _characterName = string.Empty;
     private Func<bool> _isBlocked = null!;
     private Tween? _fadeTween;
-    private bool _prefersGlobal;
+    private int _tabIndex;
+    private bool _hasChosenTab;
+    private ChatScope _writingScope;
+    private GameCatalog _catalog = null!;
+    private ItemTooltip _tooltip = null!;
+    private TradeOfferSerializer _itemSerializer = null!;
+    private ItemInstance? _linkedItem;
     private PanelGrip _heldGrip;
     private Vector2 _grabPoint;
     private Rect2 _grabbedPanel;
     private int _restingIndex;
 
     private bool IsOpen => _inputRow.Visible;
-    private bool IsWritingToGlobal => _global is not null && (_prefersGlobal || !_room.IsOpen);
+    private ChatScope? VisibleScope => TabScopes[_tabIndex];
+    private string LinkedLabel => _linkedItem is { } item ? CreateLabel(item) : string.Empty;
 
-    public void Initialize(GameRoom room, GlobalChat? global, string characterName, Func<bool> isBlocked)
+    public void Initialize(
+        GameRoom room,
+        GlobalChat? global,
+        string characterName,
+        GameCatalog catalog,
+        ItemTooltip tooltip,
+        Func<bool> isBlocked)
     {
         _room = room;
         _global = global;
         _characterName = characterName;
+        _catalog = catalog;
+        _tooltip = tooltip;
+        _itemSerializer = new TradeOfferSerializer(catalog);
         _isBlocked = isBlocked;
         BuildContent();
         Place();
@@ -111,7 +124,8 @@ public partial class ChatPanel : PanelContainer
             return;
         }
 
-        if (inputEvent is InputEventMouseButton { Pressed: true } && !GetGlobalRect().HasPoint(GetGlobalMousePosition()))
+        if (inputEvent is InputEventMouseButton { Pressed: true, ShiftPressed: false }
+            && !GetGlobalRect().HasPoint(GetGlobalMousePosition()))
         {
             Close();
             return;
@@ -126,7 +140,7 @@ public partial class ChatPanel : PanelContainer
 
         if (inputEvent is InputEventKey { Pressed: true, PhysicalKeycode: Key.Tab })
         {
-            SwitchScope();
+            ChooseTab((_tabIndex + 1) % TabScopes.Length);
             GetViewport().SetInputAsHandled();
         }
     }
@@ -146,19 +160,22 @@ public partial class ChatPanel : PanelContainer
     {
         Modulate = Colors.Transparent;
         AddThemeStyleboxOverride("panel", _background);
-        _feed.AddThemeFontSizeOverride("normal_font_size", FontSize);
-        _feed.AddThemeColorOverride("font_outline_color", Colors.Black);
-        _feed.AddThemeConstantOverride("outline_size", 4);
+        _feed.Initialize(_catalog, FontSize);
+        _feed.ItemHovered += item => _tooltip.TrackLink(item, this);
         _input.AddThemeFontSizeOverride("font_size", FontSize);
-        _scopeButton.AddThemeFontSizeOverride("font_size", FontSize);
-        _header.Text = Localize("Chat");
-        _header.TooltipText = Localize(
+        _scopeLabel.AddThemeFontSizeOverride("font_size", FontSize);
+        _dragHandle.Text = Localize("Chat");
+        _dragHandle.TooltipText = Localize(
             "Arraste para mover. Puxe as bordas para mudar o tamanho. Dois cliques voltam ao padrão.");
-        _header.AddThemeFontSizeOverride("font_size", FontSize);
-        _header.AddThemeColorOverride("font_color", NoticeColor);
-        _scopeButton.Pressed += SwitchScope;
+        _dragHandle.AddThemeFontSizeOverride("font_size", FontSize);
+        _dragHandle.AddThemeColorOverride("font_color", ChatFeed.GetColor(ChatScope.Notice));
+        _tabs.Initialize(TabScopes.Select(DescribeTab).ToList(), _tabIndex, FontSize);
+        _tabs.TabSelected += ChooseTab;
+        _tabs.TooltipText = Localize("Tab: trocar de aba");
+        _header.AddChild(_tabs);
+        _header.AddChild(_dragHandle);
         _input.TextSubmitted += Submit;
-        _inputRow.AddChild(_scopeButton);
+        _inputRow.AddChild(_scopeLabel);
         _inputRow.AddChild(_input);
         var content = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         content.AddChild(_header);
@@ -244,7 +261,10 @@ public partial class ChatPanel : PanelContainer
 
     private PanelGrip FindGripUnderPointer()
     {
-        return PanelReshaper.FindGrip(GetRect(), GetGlobalMousePosition(), _header.Size.Y);
+        var pointer = GetGlobalMousePosition();
+        return _tabs.GetGlobalRect().HasPoint(pointer)
+            ? PanelGrip.None
+            : PanelReshaper.FindGrip(GetRect(), pointer, _header.Size.Y);
     }
 
     private static CursorShape ChooseCursor(PanelGrip grip)
@@ -269,7 +289,9 @@ public partial class ChatPanel : PanelContainer
 
         _restingIndex = GetIndex();
         MoveToFront();
+        ChooseStartingTab();
         ApplyOpenState(true);
+        ShowTab(_tabIndex);
         RefreshScope();
         Reveal();
         _input.GrabFocus();
@@ -278,8 +300,12 @@ public partial class ChatPanel : PanelContainer
 
     private void Close()
     {
+        _linkedItem = null;
         _input.Clear();
         _input.ReleaseFocus();
+        _feed.ShowOnly(null);
+        ClearUnreadMarks(includesEveryTab: true);
+        _tooltip.TrackLink(null, this);
         GetParent().MoveChild(this, _restingIndex);
         ApplyOpenState(false);
         Reveal();
@@ -297,15 +323,89 @@ public partial class ChatPanel : PanelContainer
         _feed.ScrollToLine(Math.Max(0, _feed.GetLineCount() - 1));
     }
 
-    private void SwitchScope()
+    public void LinkItem(ItemInstance item)
     {
-        if (_global is null || !_room.IsOpen)
+        if (!IsOpen)
+        {
+            Open();
+        }
+
+        if (!IsOpen)
         {
             return;
         }
 
-        _prefersGlobal = !_prefersGlobal;
+        var draft = _input.Text;
+        if (_linkedItem is not null)
+        {
+            draft = draft.Replace(LinkedLabel, string.Empty).TrimEnd();
+        }
+
+        var separator = draft.Length == 0 || draft.EndsWith(' ') ? string.Empty : " ";
+        var linkedDraft = $"{draft}{separator}{CreateLabel(item)} ";
+        if (linkedDraft.Length > ChatText.MaximumLength)
+        {
+            ShowNotice(Localize("A mensagem ficou grande demais para o item."));
+            return;
+        }
+
+        _linkedItem = item;
+        _input.Text = linkedDraft;
+        _input.CaretColumn = linkedDraft.Length;
+    }
+
+    private void ChooseStartingTab()
+    {
+        if (_hasChosenTab)
+        {
+            return;
+        }
+
+        var startingScope = _room.IsOpen || _global is null ? ChatScope.Local : ChatScope.Global;
+        _writingScope = startingScope;
+        _tabIndex = Array.IndexOf(TabScopes, startingScope);
+    }
+
+    private void ChooseTab(int tabIndex)
+    {
+        _hasChosenTab = true;
+        ShowTab(tabIndex);
+    }
+
+    private void ShowTab(int tabIndex)
+    {
+        _tabIndex = tabIndex;
+        _writingScope = VisibleScope ?? _writingScope;
+        _tabs.Select(tabIndex);
+        _feed.ShowOnly(VisibleScope);
+        ClearUnreadMarks(includesEveryTab: VisibleScope is null);
         RefreshScope();
+    }
+
+    private void ClearUnreadMarks(bool includesEveryTab)
+    {
+        for (var tabIndex = 0; tabIndex < TabScopes.Length; tabIndex++)
+        {
+            if (includesEveryTab || tabIndex == _tabIndex)
+            {
+                _tabs.Rename(tabIndex, DescribeTab(TabScopes[tabIndex]));
+            }
+        }
+    }
+
+    private static string DescribeTab(ChatScope? scope) =>
+        scope is { } knownScope ? ChatFeed.GetName(knownScope) : Localize("Tudo");
+
+    private string CreateLabel(ItemInstance item) =>
+        ChatItemMark.CreateLabel(_catalog.GetItem(item.DefinitionId).Name);
+
+    private bool IsAvailable(ChatScope scope) => scope == ChatScope.Local ? _room.IsOpen : _global is not null;
+
+    private static string DescribeUnavailability(ChatScope scope)
+    {
+        return scope == ChatScope.Local
+            ? Localize("Entre em uma sala (P) para falar no Local")
+            : Localize("O Global só funciona no modo online");
     }
 
     private void RefreshScope()
@@ -316,35 +416,51 @@ public partial class ChatPanel : PanelContainer
             return;
         }
 
-        var color = IsWritingToGlobal ? GlobalColor : RoomColor;
-        _scopeButton.Text = IsWritingToGlobal ? Localize("Global") : Localize("Sala");
-        _scopeButton.AddThemeColorOverride("font_color", color);
-        _scopeButton.TooltipText = Localize("Tab: trocar entre Sala e Global");
-        _input.PlaceholderText = IsWritingToGlobal
+        _scopeLabel.Text = $"{ChatFeed.GetName(_writingScope)}:";
+        _scopeLabel.AddThemeColorOverride("font_color", ChatFeed.GetColor(_writingScope));
+        _input.PlaceholderText = DescribeInput();
+    }
+
+    private string DescribeInput()
+    {
+        if (!IsAvailable(_writingScope))
+        {
+            return DescribeUnavailability(_writingScope);
+        }
+
+        return _writingScope == ChatScope.Global
             ? Localize("Falar com todos que estão online")
             : Localize("Falar com a sala");
     }
 
     private void Submit(string draft)
     {
-        var isWritingToGlobal = IsWritingToGlobal;
-        var text = ChatText.Clean(draft);
+        var item = _linkedItem;
+        var markedDraft = item is null ? null : ChatItemMark.Attach(draft, LinkedLabel);
+        var sentItem = markedDraft is null ? null : item;
+        var text = ChatItemMark.Clean(markedDraft ?? draft, sentItem is not null);
         Close();
         if (text is null)
         {
             return;
         }
 
-        if (isWritingToGlobal)
+        if (!IsAvailable(_writingScope))
         {
-            _ = SendToEveryoneAsync(text);
+            ShowNotice(DescribeUnavailability(_writingScope));
             return;
         }
 
-        SendToRoom(text);
+        if (_writingScope == ChatScope.Global)
+        {
+            _ = SendToEveryoneAsync(text, sentItem);
+            return;
+        }
+
+        SendToRoom(text, sentItem);
     }
 
-    private void SendToRoom(string text)
+    private void SendToRoom(string text, ItemInstance? item)
     {
         if (!_roomPace.TrySend(DateTimeOffset.UtcNow))
         {
@@ -352,12 +468,12 @@ public partial class ChatPanel : PanelContainer
             return;
         }
 
-        _room.Chat.Send(_characterName, text);
+        _room.Chat.Send(_characterName, text, item is null ? string.Empty : _itemSerializer.Serialize([item]));
     }
 
-    private async Task SendToEveryoneAsync(string text)
+    private async Task SendToEveryoneAsync(string text, ItemInstance? item)
     {
-        var result = await _global!.SendAsync(text);
+        var result = await _global!.SendAsync(text, item?.Id);
         if (_listening.IsCancellationRequested || result.Failure is not { } failure)
         {
             return;
@@ -366,15 +482,19 @@ public partial class ChatPanel : PanelContainer
         ShowNotice(failure.Message);
     }
 
-    private void ShowRoomMessage(string sender, string text)
+    private void ShowRoomMessage(RoomMessage message)
     {
-        AddMessage(Localize("Sala"), RoomColor, sender, text);
+        var item = message.SerializedItem.Length == 0
+            ? null
+            : _itemSerializer.Deserialize(message.SerializedItem).FirstOrDefault();
+        Show(new ChatEntry(ChatScope.Local, message.Sender, message.Text, item));
         Reveal();
     }
 
     private void ShowGlobalMessage(ChatMessageDocument message, bool isHistory)
     {
-        AddMessage(Localize("Global"), GlobalColor, message.Sender, message.Text);
+        var item = message.Item is { } content ? OnlineItems.Read(content, _catalog) : null;
+        Show(new ChatEntry(ChatScope.Global, message.Sender, message.Text, item));
         if (!isHistory)
         {
             Reveal();
@@ -383,36 +503,19 @@ public partial class ChatPanel : PanelContainer
 
     private void ShowNotice(string text)
     {
-        StartEntry();
-        AddColoredText(text, NoticeColor);
+        Show(new ChatEntry(ChatScope.Notice, string.Empty, text));
         Reveal();
     }
 
-    private void AddMessage(string scopeName, Color scopeColor, string sender, string text)
+    private void Show(ChatEntry entry)
     {
-        StartEntry();
-        AddColoredText($"[{scopeName}] {sender}: ", scopeColor);
-        AddColoredText(text, Colors.White);
-    }
-
-    private void StartEntry()
-    {
-        if (_feed.GetTotalCharacterCount() > 0)
+        _feed.Add(entry);
+        if (!IsOpen || entry.IsVisibleIn(VisibleScope))
         {
-            _feed.Newline();
+            return;
         }
 
-        while (_feed.GetParagraphCount() > MaximumEntries)
-        {
-            _feed.RemoveParagraph(0);
-        }
-    }
-
-    private void AddColoredText(string text, Color color)
-    {
-        _feed.PushColor(color);
-        _feed.AddText(text);
-        _feed.Pop();
+        _tabs.Rename(Array.IndexOf(TabScopes, entry.Scope), ChatFeed.GetName(entry.Scope) + UnreadMark);
     }
 
     private void Reveal()

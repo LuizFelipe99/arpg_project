@@ -54,6 +54,7 @@ public partial class ItemSlotButton : Button
     public event Action<ItemInstance>? QuickMoveClicked;
     public event Action<ItemInstance>? DiscardClicked;
     public event Action<ItemInstance>? LockToggleClicked;
+    public event Action<ItemInstance>? LinkClicked;
     public event Action<ItemSlotButton>? Hovered;
 
     public ItemInstance? Item { get; private set; }
@@ -349,12 +350,22 @@ public partial class ItemSlotButton : Button
         switch (mouseButton.ButtonIndex)
         {
             case MouseButton.Left:
-                RaiseClick(mouseButton.CtrlPressed ? QuickMoveClicked : null, PrimaryClicked, Item);
+                RaiseClick(SelectModifiedLeftClick(mouseButton), PrimaryClicked, Item);
                 return;
             case MouseButton.Right:
                 RaiseClick(SelectModifiedRightClick(mouseButton), SecondaryClicked, Item);
                 return;
         }
+    }
+
+    private Action<ItemInstance>? SelectModifiedLeftClick(InputEventMouseButton mouseButton)
+    {
+        if (mouseButton.CtrlPressed)
+        {
+            return QuickMoveClicked;
+        }
+
+        return mouseButton.ShiftPressed ? LinkClicked : null;
     }
 
     private Action<ItemInstance>? SelectModifiedRightClick(InputEventMouseButton mouseButton)

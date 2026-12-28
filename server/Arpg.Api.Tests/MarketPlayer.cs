@@ -48,6 +48,11 @@ public sealed class MarketPlayer
         return player;
     }
 
+    public Task<ApiResult<ChatMessageDocument>> ShowInChatAsync(string text, Guid itemId)
+    {
+        return _api.SendChatAsync(new ChatDraft(text, _characterId, itemId));
+    }
+
     public async Task ReloadAsync()
     {
         _saves = new OnlineSaveStore((await _api.LoadSavesAsync()).Content!);

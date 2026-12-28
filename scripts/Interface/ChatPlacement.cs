@@ -7,7 +7,7 @@ public sealed record ChatPlacement(float HorizontalRatio, float VerticalRatio, f
     private const float LeftMargin = 12f;
     private const float BottomMargin = 78f;
 
-    public static readonly Vector2 MinimumSize = new(230f, 120f);
+    public static readonly Vector2 MinimumSize = new(290f, 120f);
 
     private static readonly Vector2 DefaultSize = new(304f, 190f);
 

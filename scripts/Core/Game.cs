@@ -305,7 +305,7 @@ public partial class Game : Node2D, ILiveAccount
             new HunterShop(_catalog, _player.Character, _wallet, lootGenerator),
             _actions,
             GameSession.Link?.OpenMarket(_catalog),
-            GameSession.Link?.OpenChat());
+            GameSession.Link?.OpenChat(Guid.Parse(GameSession.SlotName)));
     }
 
     private AccountCurrencyStash CreateCurrencyStash()

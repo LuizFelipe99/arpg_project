@@ -1,6 +1,6 @@
 namespace ArpgBase.Accounts;
 
-public sealed class GlobalChat(AccountApi api)
+public sealed class GlobalChat(AccountApi api, Guid characterId)
 {
     private const ConfigureAwaitOptions QuietWait =
         ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing;
@@ -10,7 +10,10 @@ public sealed class GlobalChat(AccountApi api)
 
     public event Action<ChatMessageDocument, bool>? MessageReceived;
 
-    public Task<ApiResult<ChatMessageDocument>> SendAsync(string text) => api.SendChatAsync(new ChatDraft(text));
+    public Task<ApiResult<ChatMessageDocument>> SendAsync(string text, Guid? itemId)
+    {
+        return api.SendChatAsync(new ChatDraft(text, itemId is null ? null : characterId, itemId));
+    }
 
     public async Task ListenAsync(CancellationToken cancellationToken)
     {

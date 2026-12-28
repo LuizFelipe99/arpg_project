@@ -40,8 +40,8 @@ public sealed record OwnListingDocument(
 
 public sealed record OwnMarketDocument(IReadOnlyList<OwnListingDocument> Listings);
 
-public sealed record ChatDraft(string Text);
+public sealed record ChatDraft(string Text, Guid? CharacterId = null, Guid? ItemId = null);
 
-public sealed record ChatMessageDocument(long Id, string Sender, string Text);
+public sealed record ChatMessageDocument(long Id, string Sender, string Text, JsonElement? Item = null);
 
 public sealed record ChatPageDocument(IReadOnlyList<ChatMessageDocument> Messages, long LastMessageId);

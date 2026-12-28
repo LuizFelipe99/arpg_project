@@ -10,6 +10,7 @@ public partial class ItemTooltip : HBoxContainer
     private const int MaximumCardCount = 3;
     private const float WindowDistance = 10f;
     private const float ScreenMargin = 8f;
+    private const int LayerAboveWindows = 5;
     private const string PriceColorHex = "ffd466";
 
     private readonly List<TooltipCard> _cards = [];
@@ -19,6 +20,9 @@ public partial class ItemTooltip : HBoxContainer
     private ItemDescriber _describer = null!;
     private ItemSlotButton? _trackedSlot;
     private ItemInstance? _displayedItem;
+    private ItemInstance? _linkedItem;
+    private Control? _linkWindow;
+    private Vector2 _linkPosition;
     private bool _showsRanges;
 
     public bool IsComparisonEnabled { get; set; } = true;
@@ -29,6 +33,7 @@ public partial class ItemTooltip : HBoxContainer
         _character = character;
         _catalog = catalog;
         _describer = new ItemDescriber(catalog, character);
+        ZIndex = LayerAboveWindows;
         for (var cardIndex = 0; cardIndex < MaximumCardCount; cardIndex++)
         {
             var card = new TooltipCard();
@@ -43,8 +48,22 @@ public partial class ItemTooltip : HBoxContainer
         _displayedItem = null;
     }
 
+    public void TrackLink(ItemInstance? item, Control window)
+    {
+        _linkedItem = item;
+        _linkWindow = window;
+        _linkPosition = GetGlobalMousePosition();
+        _displayedItem = null;
+    }
+
     public override void _Process(double delta)
     {
+        if (_linkedItem is { } linkedItem && _linkWindow is { } linkWindow)
+        {
+            Present(linkedItem, () => PlaceAbove(linkWindow));
+            return;
+        }
+
         if (_trackedSlot is not { Item: { } item } slot || !slot.IsVisibleInTree() || !slot.IsHovered())
         {
             Visible = false;
@@ -52,6 +71,11 @@ public partial class ItemTooltip : HBoxContainer
             return;
         }
 
+        Present(item, () => PlaceBeside(slot));
+    }
+
+    private void Present(ItemInstance item, Action place)
+    {
         var showsRanges = Input.IsKeyPressed(Key.Alt);
         if (item != _displayedItem)
         {
@@ -64,7 +88,7 @@ public partial class ItemTooltip : HBoxContainer
             FillCards(item, showsRanges);
         }
 
-        PlaceBeside(slot);
+        place();
     }
 
     private void DisplayItem(ItemInstance item, bool showsRanges)
@@ -97,7 +121,7 @@ public partial class ItemTooltip : HBoxContainer
 
     private string DescribeMarkedPrice(ItemInstance item)
     {
-        var isPriced = DescribePrice is not null && !_character.Equipment.Values.Contains(item);
+        var isPriced = DescribePrice is not null && _linkedItem is null && !_character.Equipment.Values.Contains(item);
         return isPriced ? $"\n\n[color=#{PriceColorHex}]{DescribePrice!(item)}[/color]" : string.Empty;
     }
 
@@ -126,6 +150,22 @@ public partial class ItemTooltip : HBoxContainer
         }
 
         return ancestor ?? slot;
+    }
+
+    private void PlaceAbove(Control window)
+    {
+        ResetSize();
+        var windowArea = window.GetGlobalRect();
+        var screenSize = GetViewportRect().Size;
+        var farthestLeft = Mathf.Max(ScreenMargin, screenSize.X - Size.X - ScreenMargin);
+        var positionAbove = windowArea.Position.Y - Size.Y - WindowDistance;
+        var lowestPosition = Mathf.Max(ScreenMargin, screenSize.Y - Size.Y - ScreenMargin);
+        GlobalPosition = new Vector2(
+            Mathf.Clamp(_linkPosition.X, ScreenMargin, farthestLeft),
+            positionAbove >= ScreenMargin
+                ? positionAbove
+                : Mathf.Clamp(windowArea.End.Y + WindowDistance, ScreenMargin, lowestPosition));
+        Modulate = Colors.White;
     }
 
     private void PlaceBeside(ItemSlotButton slot)

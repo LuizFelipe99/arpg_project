@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text.Json;
 using ArpgBase.Chat;
 
 namespace Arpg.Api.Chat;
@@ -24,7 +25,7 @@ public sealed class ChatHub
         _lastMessageId = clock.GetUtcNow().ToUnixTimeMilliseconds();
     }
 
-    public ChatMessage? TrySend(Guid accountId, string sender, string text)
+    public ChatMessage? TrySend(Guid accountId, string sender, string text, JsonElement? item = null)
     {
         if (!_paceByAccount.GetOrAdd(accountId, _ => new ChatPace()).TrySend(_clock.GetUtcNow()))
         {
@@ -33,7 +34,7 @@ public sealed class ChatHub
 
         lock (_gate)
         {
-            var message = new ChatMessage(++_lastMessageId, sender, text);
+            var message = new ChatMessage(++_lastMessageId, sender, text, item);
             _history.Enqueue(message);
             if (_history.Count > HistorySize)
             {
