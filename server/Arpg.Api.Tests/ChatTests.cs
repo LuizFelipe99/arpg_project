@@ -56,6 +56,22 @@ public sealed class ChatTests(ApiFixture fixture) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task TradeHasItsOwnChannelAndALongerWait()
+    {
+        var (speaker, _) = await EnterAsync();
+
+        var message = (await speaker.SendChatAsync(new ChatDraft("vendo machado", IsTrade: true))).Content!;
+        var failure = (await speaker.SendChatAsync(new ChatDraft("vendo elmo", IsTrade: true))).Failure!;
+        var globalMessage = (await speaker.SendChatAsync(new ChatDraft("oi"))).Content!;
+
+        Assert.True(message.IsTrade);
+        Assert.InRange(failure.WaitSeconds, 1, (int)ChatPace.TradeInterval.TotalSeconds);
+        Assert.False(globalMessage.IsTrade);
+        var history = (await ReadAsync(speaker, null)).Messages;
+        Assert.Contains(history, old => old.Id == message.Id && old.IsTrade);
+    }
+
+    [Fact]
     public async Task OnlyAnItemThatThePlayerCarriesCanBeShown()
     {
         var owner = await MarketPlayer.EnterAsync(fixture, "Dona", 0);

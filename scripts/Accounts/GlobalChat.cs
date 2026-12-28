@@ -10,9 +10,9 @@ public sealed class GlobalChat(AccountApi api, Guid characterId)
 
     public event Action<ChatMessageDocument, bool>? MessageReceived;
 
-    public Task<ApiResult<ChatMessageDocument>> SendAsync(string text, Guid? itemId)
+    public Task<ApiResult<ChatMessageDocument>> SendAsync(string text, Guid? itemId, bool isTrade)
     {
-        return api.SendChatAsync(new ChatDraft(text, itemId is null ? null : characterId, itemId));
+        return api.SendChatAsync(new ChatDraft(text, itemId is null ? null : characterId, itemId, isTrade));
     }
 
     public async Task ListenAsync(CancellationToken cancellationToken)

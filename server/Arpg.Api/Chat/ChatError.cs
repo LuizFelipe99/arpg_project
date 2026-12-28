@@ -9,13 +9,17 @@ public enum ChatError
 
 public static class ChatErrors
 {
-    public static IResult ToProblem(this ChatError error)
+    public static IResult ToProblem(this ChatError error, int waitSeconds = 0)
     {
         var (statusCode, message) = Describe(error);
         return Results.Problem(
             message,
             statusCode: statusCode,
-            extensions: new Dictionary<string, object?> { ["code"] = error.ToString() });
+            extensions: new Dictionary<string, object?>
+            {
+                ["code"] = error.ToString(),
+                ["waitSeconds"] = waitSeconds
+            });
     }
 
     private static (int StatusCode, string Message) Describe(ChatError error)

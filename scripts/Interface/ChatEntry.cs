@@ -6,6 +6,7 @@ public enum ChatScope
 {
     Local,
     Global,
+    Trade,
     Notice
 }
 

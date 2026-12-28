@@ -145,7 +145,8 @@ public sealed class AccountApi(HttpClient client)
         {
             return new ApiFailure(
                 ApiFailureKind.Unreachable,
-                LocalizeMessage(problem?.Detail ?? Localizable("Muitas tentativas. Espere um minuto e tente de novo.")));
+                LocalizeMessage(problem?.Detail ?? Localizable("Muitas tentativas. Espere um minuto e tente de novo.")),
+                problem?.WaitSeconds ?? 0);
         }
 
         if (response.StatusCode == HttpStatusCode.Unauthorized && problem?.Code is null)
@@ -169,5 +170,5 @@ public sealed class AccountApi(HttpClient client)
         }
     }
 
-    private sealed record ApiProblem(string? Detail, string? Code);
+    private sealed record ApiProblem(string? Detail, string? Code, int WaitSeconds = 0);
 }
