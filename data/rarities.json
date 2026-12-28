@@ -63,6 +63,7 @@
     "stockWeight": 0,
     "isSoldInBulk": false,
     "isAlwaysShownOnGround": true,
+    "isAnnouncedToEveryone": true,
     "maximumSockets": 3,
     "minimumRoll": 0.85,
     "description": "5 bônus, todos entre 85% e 100% do máximo",
@@ -80,6 +81,7 @@
     "stockWeight": 0,
     "isSoldInBulk": false,
     "isAlwaysShownOnGround": true,
+    "isAnnouncedToEveryone": true,
     "maximumSockets": 2,
     "isUnique": true
   }

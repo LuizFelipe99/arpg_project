@@ -1,4 +1,8 @@
+using ArpgBase.Actions;
+using ArpgBase.Authority;
 using ArpgBase.Chat;
+using ArpgBase.Core;
+using ArpgBase.Items;
 using Xunit;
 
 namespace ArpgBase.Rules.Tests;
@@ -51,6 +55,23 @@ public sealed class ChatTests
     public void OnlyOneItemMarkIsKept(string text, bool hasItem, string? expected)
     {
         Assert.Equal(expected, ChatItemMark.Clean(text, hasItem));
+    }
+
+    [Fact]
+    public void OnlyUniqueAndProfaneDropsAreAnnounced()
+    {
+        var catalog = new GameCatalog();
+        var lootGenerator = new LootGenerator(catalog, new Random(1));
+        var baseItem = catalog.Items.First(item => !item.IsExclusive);
+        var uniqueItem = lootGenerator.Create(catalog.Items.First(item => item.IsUnique), catalog.UniqueRarity, 40);
+        var otherItems = catalog.Rarities
+            .Where(rarity => !rarity.IsUnique)
+            .ToDictionary(rarity => rarity.Id, rarity => lootGenerator.Create(baseItem, rarity, 40));
+        var bundle = new LootBundle { Items = [new LootItem(uniqueItem), .. otherItems.Values.Select(item => new LootItem(item))] };
+
+        var announcedItems = new DropHerald(catalog).FindAnnouncedItems(ActionOutcome.Complete() with { Loot = [bundle] });
+
+        Assert.Equal([uniqueItem, otherItems["profane"]], announcedItems);
     }
 
     [Fact]

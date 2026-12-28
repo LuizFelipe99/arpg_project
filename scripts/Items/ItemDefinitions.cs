@@ -120,7 +120,8 @@ public sealed record RarityDefinition(
     string? Description = null,
     string? AscendsToId = null,
     int MinimumItemLevel = 0,
-    int FullWeightLevel = 0)
+    int FullWeightLevel = 0,
+    bool IsAnnouncedToEveryone = false)
 {
     public float CalculateLevelWeight(int itemLevel)
     {
