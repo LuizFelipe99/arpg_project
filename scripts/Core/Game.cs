@@ -114,9 +114,23 @@ public partial class Game : Node2D, ILiveAccount
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
     }
 
+    public override void _EnterTree()
+    {
+        GetTree().AutoAcceptQuit = false;
+    }
+
     public override void _ExitTree()
     {
         GameSession.Link?.Detach(this);
+        GetTree().AutoAcceptQuit = !GameSession.IsOnline;
+    }
+
+    public override void _Notification(int what)
+    {
+        if (what == NotificationWMCloseRequest)
+        {
+            ConfirmWindowClose();
+        }
     }
 
     Guid ILiveAccount.CharacterId => Guid.Parse(GameSession.SlotName);
@@ -128,6 +142,35 @@ public partial class Game : Node2D, ILiveAccount
         change.ApplyTo(_player.Character, _wallet, _stash);
         _autosave.SavePendingChanges();
     }
+
+    private void ConfirmWindowClose()
+    {
+        if (GameSession.Link?.WouldLoseChanges == true)
+        {
+            GameSession.Quit(GetTree());
+            return;
+        }
+
+        _hud.ConfirmQuit(DescribeQuit(), () => GameSession.Quit(GetTree()));
+    }
+
+    private string DescribeQuit()
+    {
+        var consequences = new List<string> { Localize("Seu progresso é salvo ao fechar.") };
+        if (IsInsideRift(_navigator.CurrentZone.Definition) || IsInsideRift(_navigator.SuspendedDefinition))
+        {
+            consequences.Add(Localize("O progresso e o tempo desta Fenda se perdem."));
+        }
+
+        if (_room.IsHost)
+        {
+            consequences.Add(Localize("A sala fecha para os seus amigos."));
+        }
+
+        return string.Join('\n', consequences);
+    }
+
+    private static bool IsInsideRift(ZoneDefinition? zone) => zone is not null && RiftZones.IsRift(zone);
 
     private void InitializeActions(LootGenerator lootGenerator)
     {
