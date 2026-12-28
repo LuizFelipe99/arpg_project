@@ -2468,5 +2468,11 @@
   "Arqueiros Sepulcrais": "Grave Archers",
   "Erguer Esqueletos também ergue arqueiros, que atiram de longe. Um a mais por ponto.": "Raise Skeletons also raises archers that shoot from afar. One more per point.",
   "Magos da Cripta": "Crypt Mages",
-  "Erguer Esqueletos também ergue magos, que explodem veneno no grupo. Um a mais por ponto.": "Raise Skeletons also raises mages that burst poison on the group. One more per point."
+  "Erguer Esqueletos também ergue magos, que explodem veneno no grupo. Um a mais por ponto.": "Raise Skeletons also raises mages that burst poison on the group. One more per point.",
+  "Pacto Eterno": "Eternal Pact",
+  "Suas invocações ficam até morrer e acompanham você de um mapa para o outro. Cada ponto dá mais vida a elas.": "Your summons stay until they die and follow you from one map to another. Each point gives them more life.",
+  "Invocações sem limite de tempo": "Summons with no time limit",
+  "Dura até morrer": "Lasts until death",
+  "Vida: {0:0} (-{1:P0} de dano recebido)": "Life: {0:0} (-{1:P0} damage taken)",
+  "O dano cresce com: Dano, Veneno, Dano de habilidade, crítico e Dano das invocações.": "Damage grows with: Damage, Poison, Skill damage, critical and Summon damage."
 }

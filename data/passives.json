@@ -747,5 +747,27 @@
         "stat": "MinionMages"
       }
     ]
+  },
+  {
+    "id": "eternal_pact",
+    "name": "Pacto Eterno",
+    "description": "Suas invocações ficam até morrer e acompanham você de um mapa para o outro. Cada ponto dá mais vida a elas.",
+    "iconPath": "res://assets/skills/eternal_pact.png",
+    "maximumRank": 5,
+    "effects": [
+      {
+        "kind": "EternalMinions",
+        "valuePerRank": 0,
+        "baseValue": 1,
+        "element": null,
+        "stat": null
+      },
+      {
+        "kind": "Stat",
+        "valuePerRank": 0.1,
+        "element": null,
+        "stat": "MinionHealth"
+      }
+    ]
   }
 ]

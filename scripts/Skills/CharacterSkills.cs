@@ -34,7 +34,8 @@ public sealed class CharacterSkills
         _readSkillHaste = readSkillHaste;
         _readSkillLevelBonus = readSkillLevelBonus;
         _findEquipmentEffects = findEquipmentEffects;
-        _squadPlanner = new MinionSquadPlanner(catalog.Minions, readStatBonus);
+        _squadPlanner = new MinionSquadPlanner(
+            catalog.Minions, readStatBonus, () => Book!.GetPassiveBonus(PassiveEffectKind.EternalMinions) > 0f);
         Trees = catalog.FindTrees(characterClass);
         Book = new SkillBook(Trees, catalog.Passives, save.SkillRanks, save.Level);
         Access = new SkillTreeAccess(Trees, characterClass.Id, catalog.TreeUnlockRules, Book, readLevel, hasReachedZone);

@@ -12,6 +12,7 @@ public partial class CombatEchoChannel : Node
 
     private readonly Dictionary<int, CharacterSave> _loadouts = [];
     private readonly Dictionary<int, Player> _echoes = [];
+    private readonly MinionChannel _minionChannel = new() { Name = nameof(MinionChannel) };
 
     [Export] private PackedScene _playerScene = null!;
     [Export] private Node2D _actors = null!;
@@ -35,6 +36,8 @@ public partial class CombatEchoChannel : Node
         _catalog = catalog;
         _combatDirector = combatDirector;
         _loadoutSerializer = new LoadoutSerializer(catalog);
+        _minionChannel.Initialize(room, player, catalog, combatDirector, memberId => _echoes.GetValueOrDefault(memberId));
+        AddChild(_minionChannel);
         player.ShotRequested += ShareShot;
         player.SkillCast += ShareCast;
         player.Character.Changed += () => _isLoadoutOutdated = true;
@@ -205,6 +208,7 @@ public partial class CombatEchoChannel : Node
         _actors.AddChild(echo);
         echo.Shadow(Presence.NearbyPlayers[memberId].GlobalPosition);
         _echoes[memberId] = echo;
+        _minionChannel.Watch(memberId, echo);
     }
 
     private void RemoveEcho(int memberId)

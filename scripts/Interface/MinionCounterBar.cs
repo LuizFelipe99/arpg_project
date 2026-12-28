@@ -64,16 +64,21 @@ public partial class MinionCounterBar : HBoxContainer
 
     private string Describe(MinionDefinition definition)
     {
-        var limit = _player.Character.Skills.FindSquads()
-            .Where(squad => squad.Definition == definition)
-            .Sum(squad => squad.Count);
+        if (_player.Character.Skills.FindSquads().FirstOrDefault(squad => squad.Definition == definition) is not { } squad)
+        {
+            return definition.Name;
+        }
+
+        var stats = _player.Character.Stats;
         var lines = new List<string>
         {
             $"[color=#{TitleColorHex}]{definition.Name}[/color]",
             definition.Description,
-            Localize($"De pé: {CountStanding(definition)} de {limit}")
+            Localize($"De pé: {CountStanding(definition)} de {squad.Count}"),
+            Localize($"Vida: {stats.MaximumHealth * squad.HealthRatio:0} (-{stats.DamageReduction:P0} de dano recebido)")
         };
         lines.AddRange(DescribeBonuses(definition));
+        lines.Add($"[color=#{MutedColorHex}]{Localize("O dano cresce com: Dano, Veneno, Dano de habilidade, crítico e Dano das invocações.")}[/color]");
         return string.Join("\n", lines);
     }
 

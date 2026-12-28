@@ -241,12 +241,24 @@ def generate_mage_icon():
     save_icon(canvas, mask, "bone_mages")
 
 
+def generate_pact_icon():
+    canvas, mask = create_icon_base()
+    draw = ImageDraw.Draw(canvas)
+    draw_skull(draw, (64, 40), 25)
+    loop = [(64 + 42 * math.cos(angle) / (1 + math.sin(angle) ** 2),
+             96 + 46 * math.sin(angle) * math.cos(angle) / (1 + math.sin(angle) ** 2))
+            for angle in (math.radians(value) for value in range(0, 366, 6))]
+    draw_stroke(draw, loop, GLOW, 7)
+    save_icon(canvas, mask, "eternal_pact")
+
+
 def main():
     MINION_DIRECTORY.mkdir(exist_ok=True)
     generate_archer()
     generate_mage()
     generate_archer_icon()
     generate_mage_icon()
+    generate_pact_icon()
 
 
 if __name__ == "__main__":

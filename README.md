@@ -582,6 +582,12 @@ O Necromante ergue esqueletos com **Erguer Esqueletos** (`kind` `Summon`, em `Mi
 
 Os aprimoramentos da magia (Fúria Óssea, Ossos Explosivos, Garras Malditas) valem para todos os tipos, e todos contam para o estilo Legião. `MinionSquadPlanner` soma a magia, a árvore e os itens e monta os grupos (`SkillProfile.Squads`), que o combate, o DPS e a tela usam. A folha de quadros do arqueiro e a do mago saem de `tools/art/generate_minions.py`, a partir do Pixel Crawler - Free Pack.
 
+**Pacto Eterno.** Passiva da árvore (nível 18, depois de Arqueiros Sepulcrais, até 5 pontos). Com 1 ponto, as invocações ficam até morrer e seguem o herói de um mapa para o outro com a vida que tinham; cada ponto dá +10% de vida a elas. Ela não aumenta o dano. As invocações acompanham o personagem na hora (`MinionSpell.FollowCharacterChanges`): trocar de item muda a força, tirar o item de +1 dispensa a que sobrou, e redistribuir os pontos da magia dispensa todas. Usar a magia de novo troca todas por novas, com a vida cheia.
+
+**O que aumenta o dano das invocações.** A conta é a mesma das outras magias (`DamageFormula`): Dano do personagem x multiplicador da magia x bônus de Veneno x Dano de habilidade x **Dano das invocações**, mais o crítico do personagem. O Veneno vale para o herói e para as invocações; o Dano das invocações vale só para elas e multiplica à parte. A velocidade de ataque das invocações aumenta os golpes por segundo. A vida é uma parte da vida do herói, com a mesma redução de dano da armadura dele.
+
+**Invocações na sala.** `MinionChannel` manda, a cada meio segundo, quais invocações de cada jogador estão de pé, e quem controla os monstros avisa o dono quando uma morre (`MinionKey`, `MinionRoster`).
+
 **Atributos de invocação nos itens.** Saem nas armas de Mago e, com chance menor, nas peças que todas as classes usam: +1 esqueleto (arma, elmo e amuleto, a partir de Raro e nível 12), +1 arqueiro e +1 mago (arma e elmo, a partir de Raro e níveis 20 e 30), dano (arma e amuleto), velocidade de ataque (arma e anel) e vida das invocações (elmo e peito). O conjunto da Cripta dá preferência a eles. Só a classe com `commandsMinions` em `classes.json` os aproveita, então eles não entram nos conjuntos das outras, e aparecem na aba Ofensivo do Necromante.
 
 **Contador de invocações.** Embaixo da barra de experiência, ao lado do nível, há um quadradinho por tipo, com quantos estão de pé e o limite (`4/5`). Ele aparece assim que a magia é aprendida e fica apagado sem nenhum de pé. Passar o mouse, ou tocar no celular, mostra os bônus (`MinionCounterBar`).
@@ -612,7 +618,7 @@ Os números ficam em `data/combat_styles.json` e as regras em `scripts/Players/S
 
 **Provocar.** Magias com `tauntSeconds` (Escudo Arremessado, Investida do Escudo e Muralha de Escudos) fazem o inimigo atacar o Guardião por alguns segundos, e os atiradores vêm para perto dele. Chefes e inimigos fixos ignoram. Na sala, quem abriu decide os alvos, então a provocação do convidado também vale.
 
-**Esqueletos como escudo.** O inimigo que tiver um esqueleto mais perto do que o herói (até 220 de distância) ataca o esqueleto. A vida dele é uma parte da vida do Necromante (`minionHealthRatio`), com a mesma redução de dano. Chefes ignoram os esqueletos, e projéteis passam por eles. Na sala, os esqueletos do convidado só perdem vida no computador de quem abriu: na tela do convidado eles duram o tempo todo.
+**Esqueletos como escudo.** O inimigo que tiver um esqueleto mais perto do que o herói (até 220 de distância) ataca o esqueleto. A vida dele é uma parte da vida do Necromante (`minionHealthRatio`), com a mesma redução de dano. Chefes ignoram os esqueletos, e projéteis passam por eles. Na sala, os esqueletos do convidado perdem vida no computador de quem controla os monstros, que avisa o convidado quando um deles morre.
 
 **Pressão contra quem luta de longe.** Inimigos corpo a corpo correm (`chaseSpeed` em `enemies.json`) quando o alvo está a mais de 230 (`chaseDistance`), sem passar de 245. Os atiradores atiram de mais longe, mais rápido e mais forte, e o Xamã das Brasas, no Ato 1, agora atira.
 

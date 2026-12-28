@@ -356,7 +356,9 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
         var details = new List<string> { DescribeSpending(profile), Localize($"Recarga {profile.Cooldown:0.0#} s") };
         if (profile.Duration > 0f)
         {
-            details.Add(Localize($"Dura {profile.Duration:0.#} s"));
+            details.Add(profile.HasEternalMinions
+                ? Localize("Dura até morrer")
+                : Localize($"Dura {profile.Duration:0.#} s"));
         }
 
         if (profile.Skill.WardFraction > 0f)
@@ -381,6 +383,7 @@ public sealed class SkillDescriber(GameCatalog catalog, Character character)
             PassiveEffectKind.EffectPower => Localize($"+{value:P0} de {catalog.GetElement(effect.Element!.Value).EffectName}"),
             PassiveEffectKind.Combustion => Localize($"Explosão com {value:P0} do seu dano"),
             PassiveEffectKind.CombustionChance => Localize($"{value:P0} de chance de explodir"),
+            PassiveEffectKind.EternalMinions => Localize("Invocações sem limite de tempo"),
             PassiveEffectKind.Shatter => Localize($"+{value:P0} de dano contra eles"),
             _ => StatFormatter.Describe(new StatRoll(effect.Stat!.Value, value))
         };

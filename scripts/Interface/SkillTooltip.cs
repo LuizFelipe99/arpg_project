@@ -33,6 +33,7 @@ public partial class SkillTooltip : TooltipCard
 
     public override void _Input(InputEvent inputEvent)
     {
+        ForgetRemovedAnchor();
         if (!MobilePlatform.IsActive || _anchor is null || inputEvent is not InputEventMouseButton { Pressed: true } press)
         {
             return;
@@ -46,6 +47,7 @@ public partial class SkillTooltip : TooltipCard
 
     public override void _Process(double delta)
     {
+        ForgetRemovedAnchor();
         Visible = _anchor is not null && _anchor.IsVisibleInTree();
         if (!Visible)
         {
@@ -61,6 +63,16 @@ public partial class SkillTooltip : TooltipCard
 
         ResetSize();
         PlaceBeside(_anchor!.GetGlobalRect());
+    }
+
+    private void ForgetRemovedAnchor()
+    {
+        if (_anchor is null || (IsInstanceValid(_anchor) && _anchor.IsInsideTree()))
+        {
+            return;
+        }
+
+        _anchor = null;
     }
 
     private void PlaceBeside(Rect2 anchorArea)

@@ -10,7 +10,8 @@ public enum PassiveEffectKind
     Combustion,
     Shatter,
     Stat,
-    CombustionChance
+    CombustionChance,
+    EternalMinions
 }
 
 public sealed record PassiveEffect(
