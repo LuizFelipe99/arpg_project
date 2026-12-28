@@ -113,7 +113,7 @@ public sealed class LootRoller(GameCatalog catalog, LootGenerator lootGenerator,
 
         var definition = bossUniques[random.Next(bossUniques.Count)];
         bundle.Items.Add(new LootItem(
-            lootGenerator.Create(definition, catalog.UniqueRarity, site.Level), LootHighlight.Unique));
+            LootGenerator.CreateUnidentified(definition, catalog.UniqueRarity, site.Level), LootHighlight.Unique));
     }
 
     private float FindUniqueChanceBonus(LootPlace place)

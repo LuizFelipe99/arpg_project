@@ -13,6 +13,7 @@ public sealed class ActionExecutor
     public const int GemUpgradeRequiredCount = 3;
 
     private readonly GameCatalog _catalog;
+    private readonly LootGenerator _lootGenerator;
     private readonly Character _character;
     private readonly AccountWallet _wallet;
     private readonly AccountStash _stash;
@@ -36,6 +37,7 @@ public sealed class ActionExecutor
     {
         var lootGenerator = new LootGenerator(catalog, random);
         _catalog = catalog;
+        _lootGenerator = lootGenerator;
         _character = character;
         _wallet = wallet;
         _stash = stash;
@@ -55,6 +57,7 @@ public sealed class ActionExecutor
         return action switch
         {
             UseCurrency use => Use(use),
+            IdentifyItem identification => Identify(identification),
             ForgeItems forge => Forge(forge),
             UpgradeGem upgrade => Upgrade(upgrade),
             ClaimQuest claim => RewardQuest(claim),
@@ -85,6 +88,24 @@ public sealed class ActionExecutor
         return result.ModifiedItem is { } modifiedItem
             ? ActionOutcome.Complete(modifiedItem)
             : ActionOutcome.Fail(result.FailureReason);
+    }
+
+    private ActionOutcome Identify(IdentifyItem identification)
+    {
+        if (FindCarried(identification.ItemId) is not { } item)
+        {
+            return ActionOutcome.Fail(Localize("O item não está mais na mochila."));
+        }
+
+        if (!item.IsUnidentified)
+        {
+            return ActionOutcome.Fail(Localize("Este item já foi identificado."));
+        }
+
+        var identifiedItem = _lootGenerator.Identify(item);
+        _character.RevealCarried(identifiedItem);
+        _saveCharacter();
+        return ActionOutcome.Complete(identifiedItem);
     }
 
     private ActionOutcome Forge(ForgeItems forge)

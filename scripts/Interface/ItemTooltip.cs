@@ -104,7 +104,7 @@ public partial class ItemTooltip : HBoxContainer
     {
         _showsRanges = showsRanges;
         var isEquipped = _character.Equipment.Values.Contains(item);
-        var isComparable = IsComparisonEnabled && !isEquipped && _character.CanUse(item);
+        var isComparable = IsComparisonEnabled && !isEquipped && !item.IsUnidentified && _character.CanUse(item);
         var replacedItems = isComparable ? _character.FindReplacedItems(item) : [];
         var difference = replacedItems.Count > 0
             ? _describer.DescribeDifference(item, replacedItems, _character.Class)

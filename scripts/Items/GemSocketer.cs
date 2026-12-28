@@ -12,6 +12,11 @@ public sealed class GemSocketer(GameCatalog catalog)
 
     public string? FindSocketRejection(ItemInstance item)
     {
+        if (item.IsUnidentified)
+        {
+            return ItemInstance.UnidentifiedRejection;
+        }
+
         if (item.SocketCount == 0)
         {
             return Localize("Este item não tem encaixes. A Essência da Abertura cria um.");
