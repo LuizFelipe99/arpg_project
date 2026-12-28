@@ -91,6 +91,38 @@ public sealed class MinionTests
         Assert.All(minionStats, stat => Assert.Contains(Catalog.Affixes, affix => affix.Range.Stat == stat));
     }
 
+    [Fact]
+    public void ThePactMakesMinionsEternalAndTougher()
+    {
+        var mortal = CreateNecromancer([]);
+        var pact = CreateNecromancer(new() { ["eternal_pact"] = 1 });
+
+        Assert.False(CreateProfile(mortal).HasEternalMinions);
+        Assert.True(CreateProfile(pact).HasEternalMinions);
+        Assert.True(CreateProfile(pact).Squads[0].HealthRatio > CreateProfile(mortal).Squads[0].HealthRatio);
+    }
+
+    [Fact]
+    public void ThePactDoesNotChangeTheShownDamage()
+    {
+        Assert.Equal(
+            EstimateDamage(CreateNecromancer([])),
+            EstimateDamage(CreateNecromancer(new() { ["eternal_pact"] = 5 })),
+            Tolerance);
+    }
+
+    [Fact]
+    public void PoisonAndMinionDamageMultiplyEachOther()
+    {
+        var poison = new StatRoll(StatType.PoisonDamage, 0.2f);
+        var minion = new StatRoll(StatType.MinionDamage, 0.2f);
+        var plainDamage = EstimateDamage(CreateNecromancer([]));
+
+        Assert.Equal(1.2f, EstimateDamage(CreateNecromancer([], poison)) / plainDamage, Tolerance);
+        Assert.Equal(1.2f, EstimateDamage(CreateNecromancer([], minion)) / plainDamage, Tolerance);
+        Assert.Equal(1.44f, EstimateDamage(CreateNecromancer([], poison, minion)) / plainDamage, Tolerance);
+    }
+
     private static int CountMinions(Character character, string definitionId)
     {
         return character.Skills.FindSquads().Where(squad => squad.Definition.Id == definitionId).Sum(squad => squad.Count);
@@ -98,8 +130,12 @@ public sealed class MinionTests
 
     private static float EstimateDamage(Character character)
     {
-        var profile = character.Skills.CreateProfile(Catalog.GetSkill("raise_skeletons"));
-        return new DamageEstimator(Catalog, character).EstimateSkill(profile).DamagePerSecond;
+        return new DamageEstimator(Catalog, character).EstimateSkill(CreateProfile(character)).DamagePerSecond;
+    }
+
+    private static SkillProfile CreateProfile(Character character)
+    {
+        return character.Skills.CreateProfile(Catalog.GetSkill("raise_skeletons"));
     }
 
     private static Character CreateNecromancer(Dictionary<string, int> passiveRanks, params StatRoll[] bonuses)

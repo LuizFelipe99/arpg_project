@@ -449,6 +449,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     {
         _portalChannel.Cancel();
         GlobalPosition = position;
+        Minions.Regroup();
         _sustainedSkills.Clear();
         _walkOrder.Cancel();
         Velocity = Vector2.Zero;

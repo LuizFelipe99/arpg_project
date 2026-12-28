@@ -25,37 +25,55 @@ public partial class Minion : Node2D, IDecoy
 
     private readonly Sprite2D _sprite = new();
 
-    private SkillCast _cast;
+    private MinionOrders _orders = null!;
     private SpellToolkit _toolkit = null!;
-    private MinionSquad _squad = null!;
-    private IMinionAttack _attack = null!;
     private Enemy? _aimedEnemy;
     private Vector2 _slotOffset;
     private float _lifeLeft;
-    private float _health;
+    private float _healthRatio = 1f;
+    private bool _isLeaving;
     private float _attackCooldown;
     private float _windupLeft;
     private float _frameClock;
     private AnimationRow _row = Idle;
 
-    public Player Summoner => _cast.Caster;
+    private SkillCast Cast => _orders.Cast;
+    private bool IsEternal => Cast.Profile.HasEternalMinions;
+
+    public Player Summoner => Cast.Caster;
     public bool CanBeTargeted => !IsExpired;
-    public string DefinitionId => _squad.Definition.Id;
+    public MinionKey Key { get; private set; }
+    public bool FollowsAcrossZones => IsEternal && IsStanding && !Summoner.IsEcho;
     public bool IsStanding => _lifeLeft > FadeSeconds;
     public bool IsExpired => _lifeLeft <= 0f || !IsInstanceValid(this);
 
-    public void Initialize(
-        SkillCast cast, MinionSquad squad, IMinionAttack attack, SpellToolkit toolkit, Vector2 slotOffset)
+    public void Initialize(MinionOrders orders, int index, SpellToolkit toolkit)
     {
-        _cast = cast;
         _toolkit = toolkit;
-        _squad = squad;
-        _attack = attack;
-        _slotOffset = slotOffset;
-        _lifeLeft = cast.Profile.Duration;
-        _health = cast.Caster.Character.Stats.MaximumHealth * squad.HealthRatio;
-        GlobalPosition = cast.Caster.GlobalPosition + slotOffset;
-        DressSprite(squad.Definition);
+        _lifeLeft = orders.Cast.Profile.Duration;
+        Key = new MinionKey(orders.Squad.Definition.Id, index);
+        Follow(orders);
+        GlobalPosition = Summoner.GlobalPosition + _slotOffset;
+        DressSprite(orders.Squad.Definition);
+    }
+
+    public void Follow(MinionOrders orders)
+    {
+        _orders = orders;
+        _slotOffset = CreateSlotOffset(orders.Squad, Key.Index);
+    }
+
+    public void Regroup()
+    {
+        _aimedEnemy = null;
+        GlobalPosition = Summoner.GlobalPosition + _slotOffset;
+        ResetPhysicsInterpolation();
+    }
+
+    private static Vector2 CreateSlotOffset(MinionSquad squad, int index)
+    {
+        var angle = Mathf.Tau * index / squad.Count + Mathf.DegToRad(squad.Definition.FormationDegrees);
+        return Vector2.FromAngle(angle) * squad.Definition.FormationRadius;
     }
 
     private void DressSprite(MinionDefinition definition)
@@ -83,26 +101,35 @@ public partial class Minion : Node2D, IDecoy
 
     public void TakeDamage(float amount, float slow = 0f)
     {
-        _health -= amount * (1f - Summoner.Character.Stats.DamageReduction);
-        if (_health > 0f)
+        if (!IsStanding)
+        {
+            return;
+        }
+
+        var stats = Summoner.Character.Stats;
+        _healthRatio -= amount * (1f - stats.DamageReduction) / (stats.MaximumHealth * _orders.Squad.HealthRatio);
+        if (_healthRatio > 0f)
         {
             return;
         }
 
         Dismiss();
+        Summoner.Minions.MarkFallen(Key);
+        Summoner.Minions.ReportSlain(Key);
     }
 
     public void Dismiss()
     {
+        _isLeaving = true;
         _lifeLeft = Math.Min(_lifeLeft, FadeSeconds);
     }
 
     public override void _Process(double delta)
     {
         var seconds = (float)delta;
-        _lifeLeft -= seconds;
+        AgeBy(seconds);
         _attackCooldown -= seconds;
-        if (!IsInstanceValid(_cast.Caster))
+        if (!IsInstanceValid(Summoner))
         {
             QueueFree();
             return;
@@ -119,15 +146,30 @@ public partial class Minion : Node2D, IDecoy
         Animate(seconds);
     }
 
+    private void AgeBy(float seconds)
+    {
+        if (IsEternal && !_isLeaving)
+        {
+            return;
+        }
+
+        _lifeLeft -= seconds;
+    }
+
     private void Expire()
     {
-        if (_cast.Profile.Has(SkillTransformation.Exploding))
+        if (!_isLeaving)
+        {
+            Summoner.Minions.MarkFallen(Key);
+        }
+
+        if (Cast.Profile.Has(SkillTransformation.Exploding))
         {
             _toolkit.Explode(
                 GlobalPosition,
                 BurstRadius,
-                _cast,
-                SpellToolkit.CreateSecondaryPower(_cast.FocusOn(SkillTransformation.Exploding)));
+                Cast,
+                SpellToolkit.CreateSecondaryPower(Cast.FocusOn(SkillTransformation.Exploding)));
         }
 
         QueueFree();
@@ -135,7 +177,7 @@ public partial class Minion : Node2D, IDecoy
 
     private void Act(float seconds)
     {
-        var caster = _cast.Caster;
+        var caster = Summoner;
         if (GlobalPosition.DistanceTo(caster.GlobalPosition) > RecallDistance)
         {
             GlobalPosition = caster.GlobalPosition + _slotOffset;
@@ -171,7 +213,7 @@ public partial class Minion : Node2D, IDecoy
 
     private void Engage(Enemy target, float seconds)
     {
-        if (GlobalPosition.DistanceTo(target.Center) > _attack.Reach)
+        if (GlobalPosition.DistanceTo(target.Center) > _orders.Attack.Reach)
         {
             MoveToward(target.Center, seconds);
             return;
@@ -183,14 +225,14 @@ public partial class Minion : Node2D, IDecoy
             return;
         }
 
-        if (!_attack.CanReach(GlobalPosition, target))
+        if (!_orders.Attack.CanReach(GlobalPosition, target))
         {
             MoveToward(target.Center, seconds);
             return;
         }
 
-        _attackCooldown = _cast.Profile.Skill.PulseInterval / _squad.Pace;
-        _windupLeft = _squad.Definition.WindupSeconds;
+        _attackCooldown = Cast.Profile.Skill.PulseInterval / _orders.Squad.Pace;
+        _windupLeft = _orders.Squad.Definition.WindupSeconds;
         _aimedEnemy = target;
         Play(Strike, true);
         FinishAttack(0f);
@@ -206,7 +248,7 @@ public partial class Minion : Node2D, IDecoy
 
         if (IsInstanceValid(_aimedEnemy) && _aimedEnemy!.IsAlive)
         {
-            _attack.Strike(GlobalPosition, _aimedEnemy);
+            _orders.Attack.Strike(GlobalPosition, _aimedEnemy);
         }
 
         _aimedEnemy = null;

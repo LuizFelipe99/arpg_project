@@ -28,6 +28,8 @@ public sealed record SkillProfile(
 
     public IReadOnlyList<MinionSquad> Squads { get; init; } = [];
 
+    public bool HasEternalMinions { get; init; }
+
     public float WardFraction => Skill.WardFraction + FindPower(SkillTransformation.Ward);
 
     public bool IsSustained => Has(SkillTransformation.Perpetual);

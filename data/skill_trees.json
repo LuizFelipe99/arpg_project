@@ -207,9 +207,16 @@
         "requiredNodeId": "raise_skeletons"
       },
       {
-        "id": "plague_cloud",
+        "id": "eternal_pact",
         "column": 0,
         "row": 3,
+        "requiredLevel": 18,
+        "requiredNodeId": "bone_archers"
+      },
+      {
+        "id": "plague_cloud",
+        "column": 0,
+        "row": 4,
         "requiredLevel": 10,
         "requiredNodeId": "plague"
       },

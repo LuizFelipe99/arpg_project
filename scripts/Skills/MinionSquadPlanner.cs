@@ -2,7 +2,10 @@ using ArpgBase.Items;
 
 namespace ArpgBase.Skills;
 
-public sealed class MinionSquadPlanner(IReadOnlyList<MinionDefinition> definitions, Func<StatType, float> readStatBonus)
+public sealed class MinionSquadPlanner(
+    IReadOnlyList<MinionDefinition> definitions,
+    Func<StatType, float> readStatBonus,
+    Func<bool> hasEternalMinions)
 {
     public SkillProfile Arrange(SkillProfile profile)
     {
@@ -14,6 +17,7 @@ public sealed class MinionSquadPlanner(IReadOnlyList<MinionDefinition> definitio
         return profile with
         {
             DamageMultiplier = profile.DamageMultiplier * (1f + readStatBonus(StatType.MinionDamage)),
+            HasEternalMinions = hasEternalMinions(),
             Squads = definitions
                 .Select(definition => CreateSquad(profile, definition))
                 .Where(squad => squad.Count > 0)

@@ -13,6 +13,7 @@ public sealed class SpellCaster
         var projectileSpell = new ProjectileSpell(toolkit, secondaryStrikes, impactEffects);
         var novaSpell = new NovaSpell(toolkit, impactEffects);
         var areaSpell = new AreaSpell(toolkit, impactEffects);
+        Minions = new MinionSpell(toolkit, impactEffects);
         _spellsByKind = new Dictionary<SkillKind, ISpell>
         {
             [SkillKind.ExplosiveProjectile] = projectileSpell,
@@ -28,9 +29,11 @@ public sealed class SpellCaster
             [SkillKind.Ground] = areaSpell,
             [SkillKind.Aura] = areaSpell,
             [SkillKind.Orb] = areaSpell,
-            [SkillKind.Summon] = new MinionSpell(toolkit, impactEffects)
+            [SkillKind.Summon] = Minions
         };
     }
+
+    public MinionSpell Minions { get; }
 
     public void Cast(SkillCast cast)
     {

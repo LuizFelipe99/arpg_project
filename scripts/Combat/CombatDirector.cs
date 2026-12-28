@@ -5,6 +5,7 @@ using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Players.Styles;
+using ArpgBase.Skills;
 using Godot;
 
 namespace ArpgBase.Combat;
@@ -62,6 +63,7 @@ public partial class CombatDirector : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
+        _spellCaster.Minions.FollowCharacterChanges();
         foreach (var player in _players)
         {
             player.Style.Observe(new StyleSurroundings(
@@ -90,13 +92,19 @@ public partial class CombatDirector : Node2D
         CastSpell(cast);
     }
 
+    public void ReconcileMinions(
+        Player summoner, SkillDefinition skill, int generation, IReadOnlySet<MinionKey> standingKeys)
+    {
+        _spellCaster.Minions.Reconcile(summoner, skill, generation, standingKeys);
+    }
+
     public void Clear()
     {
         _damageNumbers.Clear();
         _spellEffects.Clear();
-        foreach (var projectile in GetChildren())
+        foreach (var node in GetChildren().Where(node => node is not Minion { FollowsAcrossZones: true }))
         {
-            projectile.QueueFree();
+            node.QueueFree();
         }
     }
 
