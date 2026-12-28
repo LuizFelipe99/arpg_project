@@ -97,7 +97,7 @@ O `.env` guarda a senha do banco e nunca vai para o Git. Troque a senha antes da
 | `POST /actions` | Envia as arrumações feitas no jogo e, se houver, uma ação (craft, compra, loot, troca). Vale tudo ou nada. Um pedido repetido devolve a mesma resposta sem cobrar de novo |
 | `GET /market` | Anúncios à venda, em páginas. Filtros: `text`, `slot`, `rarityId`, `order` e `page` |
 | `GET /chat` | Mensagens do chat global depois de `after`. Sem mensagem nova, espera até 7 s. Sem `after`, devolve as últimas 50 |
-| `POST /chat` | Fala no chat global. Corpo: `text` e, para mostrar um item, `characterId` e `itemId` |
+| `POST /chat` | Fala no chat global. Corpo: `text` e, para mostrar um item, `characterId` e `itemId`. Com `isTrade`, vai para o Trade. Se recusar pelo ritmo, devolve `waitSeconds` |
 | `GET /market/own` | Anúncios da própria conta, com os vendidos que ainda não foram recebidos |
 
 - **Erros** vêm com `code` (`NameTaken`, `WrongCredentials`...) para o jogo decidir a mensagem.
@@ -162,7 +162,7 @@ Para os amigos, mande a pasta `build/windows` inteira (o `.exe`, o `.pck` e a pa
 | B | Bestiário: monstros já derrotados, história e fraquezas |
 | Tab | Mapa da área atual, semitransparente (opacidade em Configurações). A roda do mouse aproxima ou afasta o mapa aberto, e sobre o minimapa do canto faz o mesmo com ele; o zoom fica salvo |
 | P | Sala de amigos e troca de itens |
-| Enter | Chat: abre o campo para escrever, e Enter de novo envia. Tab troca entre as abas **Local**, **Global** e **Tudo** |
+| Enter | Chat: abre o campo para escrever, e Enter de novo envia. Tab troca entre as abas **Local**, **Global** e **Trade** |
 | Shift + clique em um item | Mostra no chat um item da mochila ou equipado |
 | J | Diário: a história e as missões de cada ato |
 | Roda do mouse | Zoom da câmera: para trás afasta, para frente aproxima |
@@ -778,13 +778,14 @@ O segundo comando gera só os sons e músicas com esses nomes.
 
 O chat começa no canto de baixo à esquerda (`ChatPanel`). **Enter** abre o campo, Enter de novo envia e fecha, e Esc ou um clique fora fecha sem enviar. Enquanto se escreve, o herói não anda nem ataca, mas o jogo não para. As mensagens somem depois de 10 segundos e voltam ao abrir o chat ou quando chega outra.
 
-- **Abas:** **Local**, **Global** e **Tudo**, lado a lado no topo. A aba aberta escolhe o que aparece e para onde a mensagem vai; em Tudo, ela vai para o último canal usado. Clique ou Tab troca de aba, e um ponto marca a aba com mensagem nova. Com o chat fechado aparecem as mensagens dos dois canais.
+- **Abas:** **Local**, **Global** e **Trade**, lado a lado no topo. A aba aberta escolhe o que aparece e para onde a mensagem vai. Clique ou Tab troca de aba, e um ponto marca a aba com mensagem nova. Com o chat fechado aparecem as mensagens dos três canais.
 - **Local** (azul): só quem está na mesma sala de amigos vê. Vai direto entre os jogadores (`RoomChatChannel`), com o nome do personagem, e funciona também no offline.
 - **Global** (amarelo): todos que estão com um personagem aberto no modo online veem. Passa pelo servidor da conta (`GlobalChat` e `ChatHub`), com o nome da conta, conferido pelo servidor, para ninguém falar no nome de outro. Quem entra vê as últimas 50 mensagens ao abrir o chat.
-- **Mostrar um item:** Shift + clique em um item da mochila ou equipado põe o nome dele na mensagem, um item por mensagem. Com o chat aberto, quem passa o mouse no nome vê a descrição completa, comparada com o que está usando. No Global, o jogo manda só o identificador, e o servidor busca o item no personagem salvo (`ChatItemFinder`), então ninguém mostra um item que não tem. No Local, o item vai direto entre os jogadores e só é conferido com as tabelas do jogo. Itens do baú não podem ser mostrados, porque o baú é privado. Se o servidor for de uma versão sem este recurso, aparece **[item indisponível]** e um aviso para quem enviou.
+- **Trade** (verde): anúncios de compra e venda para todos que estão online, pelo mesmo caminho do Global e com as próprias últimas 50 mensagens. Cada conta manda uma mensagem a cada 30 segundos (`ChatPace.TradeInterval`), regra conferida pelo servidor. Quem tenta antes vê quantos segundos faltam, e o texto escrito não se perde.
+- **Mostrar um item:** Shift + clique em um item da mochila ou equipado põe o nome dele na mensagem, um item por mensagem. Com o chat aberto, quem passa o mouse no nome vê a descrição completa, comparada com o que está usando. No Global e no Trade, o jogo manda só o identificador, e o servidor busca o item no personagem salvo (`ChatItemFinder`), então ninguém mostra um item que não tem. No Local, o item vai direto entre os jogadores e só é conferido com as tabelas do jogo. Itens do baú não podem ser mostrados, porque o baú é privado. Se o servidor for de uma versão sem este recurso, aparece **[item indisponível]** e um aviso para quem enviou.
 - **Item raro:** quando cai um item **Único** ou **Profano** no modo online, todos veem no Global quem encontrou (nome do personagem e, entre parênteses, o da conta), com o item para passar o mouse. No Único aparece também o chefe. O anúncio sai do servidor, que é quem sorteia o item (`DropHerald`), então não dá para inventar. As raridades anunciadas são as que têm `isAnnouncedToEveryone` em `data/rarities.json`. Únicos trocados com a mercadora não são anunciados.
 - **Lugar e tamanho:** com o chat aberto, arraste pela palavra **Chat**, no topo, à direita das abas, e puxe as bordas ou os cantos para mudar o tamanho (`PanelReshaper`). Dois cliques nela voltam ao padrão. Fica salvo em `user://settings.json` para todos os personagens, e em outra resolução o chat continua do mesmo lado (`ChatPlacement`). Fechado, ele não recebe o mouse, para não atrapalhar os ataques.
-- **Limites:** 200 letras por mensagem e 5 mensagens a cada 6 segundos por pessoa (`ChatPace`). O texto é limpo por `ChatText` e aparece sempre como texto puro, sem formatação.
+- **Limites:** 200 letras por mensagem e 5 mensagens a cada 6 segundos por pessoa no Local e no Global (`ChatPace`). O texto é limpo por `ChatText` e aparece sempre como texto puro, sem formatação.
 - **Nada é gravado:** o servidor guarda as últimas mensagens só na memória, e elas se perdem quando ele reinicia. O jogo deixa um pedido aberto por até 7 segundos, respondido assim que alguém fala, então a mensagem chega na hora sem o jogo ficar perguntando.
 
 ## Rede do co-op

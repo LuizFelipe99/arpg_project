@@ -16,7 +16,7 @@ public partial class ChatPanel : PanelContainer
 
     private const string UnreadMark = " •";
 
-    private static readonly ChatScope?[] TabScopes = [ChatScope.Local, ChatScope.Global, null];
+    private static readonly ChatScope[] TabScopes = [ChatScope.Local, ChatScope.Global, ChatScope.Trade];
     private static readonly Color BackgroundColor = new(0.04f, 0.03f, 0.07f, 0.82f);
 
     private readonly StyleBoxFlat _background = new()
@@ -43,6 +43,7 @@ public partial class ChatPanel : PanelContainer
     private readonly LineEdit _input = new()
     {
         MaxLength = ChatText.MaximumLength,
+        KeepEditingOnTextSubmit = true,
         SizeFlagsHorizontal = SizeFlags.ExpandFill
     };
 
@@ -56,7 +57,7 @@ public partial class ChatPanel : PanelContainer
     private Tween? _fadeTween;
     private int _tabIndex;
     private bool _hasChosenTab;
-    private ChatScope _writingScope;
+    private DateTimeOffset _tradeReadyTime;
     private GameCatalog _catalog = null!;
     private ItemTooltip _tooltip = null!;
     private TradeOfferSerializer _itemSerializer = null!;
@@ -67,7 +68,7 @@ public partial class ChatPanel : PanelContainer
     private int _restingIndex;
 
     private bool IsOpen => _inputRow.Visible;
-    private ChatScope? VisibleScope => TabScopes[_tabIndex];
+    private ChatScope SelectedScope => TabScopes[_tabIndex];
     private string LinkedLabel => _linkedItem is { } item ? CreateLabel(item) : string.Empty;
 
     public void Initialize(
@@ -169,7 +170,7 @@ public partial class ChatPanel : PanelContainer
             "Arraste para mover. Puxe as bordas para mudar o tamanho. Dois cliques voltam ao padrão.");
         _dragHandle.AddThemeFontSizeOverride("font_size", FontSize);
         _dragHandle.AddThemeColorOverride("font_color", ChatFeed.GetColor(ChatScope.Notice));
-        _tabs.Initialize(TabScopes.Select(DescribeTab).ToList(), _tabIndex, FontSize);
+        _tabs.Initialize(TabScopes.Select(ChatFeed.GetName).ToList(), _tabIndex, FontSize);
         _tabs.TabSelected += ChooseTab;
         _tabs.TooltipText = Localize("Tab: trocar de aba");
         _header.AddChild(_tabs);
@@ -304,7 +305,7 @@ public partial class ChatPanel : PanelContainer
         _input.Clear();
         _input.ReleaseFocus();
         _feed.ShowOnly(null);
-        ClearUnreadMarks(includesEveryTab: true);
+        ClearEveryUnreadMark();
         _tooltip.TrackLink(null, this);
         GetParent().MoveChild(this, _restingIndex);
         ApplyOpenState(false);
@@ -362,7 +363,6 @@ public partial class ChatPanel : PanelContainer
         }
 
         var startingScope = _room.IsOpen || _global is null ? ChatScope.Local : ChatScope.Global;
-        _writingScope = startingScope;
         _tabIndex = Array.IndexOf(TabScopes, startingScope);
     }
 
@@ -375,26 +375,21 @@ public partial class ChatPanel : PanelContainer
     private void ShowTab(int tabIndex)
     {
         _tabIndex = tabIndex;
-        _writingScope = VisibleScope ?? _writingScope;
         _tabs.Select(tabIndex);
-        _feed.ShowOnly(VisibleScope);
-        ClearUnreadMarks(includesEveryTab: VisibleScope is null);
+        _feed.ShowOnly(SelectedScope);
+        ClearUnreadMark(tabIndex);
         RefreshScope();
     }
 
-    private void ClearUnreadMarks(bool includesEveryTab)
+    private void ClearEveryUnreadMark()
     {
         for (var tabIndex = 0; tabIndex < TabScopes.Length; tabIndex++)
         {
-            if (includesEveryTab || tabIndex == _tabIndex)
-            {
-                _tabs.Rename(tabIndex, DescribeTab(TabScopes[tabIndex]));
-            }
+            ClearUnreadMark(tabIndex);
         }
     }
 
-    private static string DescribeTab(ChatScope? scope) =>
-        scope is { } knownScope ? ChatFeed.GetName(knownScope) : Localize("Tudo");
+    private void ClearUnreadMark(int tabIndex) => _tabs.Rename(tabIndex, ChatFeed.GetName(TabScopes[tabIndex]));
 
     private string CreateLabel(ItemInstance item) =>
         ChatItemMark.CreateLabel(_catalog.GetItem(item.DefinitionId).Name);
@@ -403,9 +398,12 @@ public partial class ChatPanel : PanelContainer
 
     private static string DescribeUnavailability(ChatScope scope)
     {
-        return scope == ChatScope.Local
-            ? Localize("Entre em uma sala (P) para falar no Local")
-            : Localize("O Global só funciona no modo online");
+        return scope switch
+        {
+            ChatScope.Local => Localize("Entre em uma sala (P) para falar no Local"),
+            ChatScope.Trade => Localize("O Trade só funciona no modo online"),
+            _ => Localize("O Global só funciona no modo online")
+        };
     }
 
     private void RefreshScope()
@@ -416,21 +414,24 @@ public partial class ChatPanel : PanelContainer
             return;
         }
 
-        _scopeLabel.Text = $"{ChatFeed.GetName(_writingScope)}:";
-        _scopeLabel.AddThemeColorOverride("font_color", ChatFeed.GetColor(_writingScope));
+        _scopeLabel.Text = $"{ChatFeed.GetName(SelectedScope)}:";
+        _scopeLabel.AddThemeColorOverride("font_color", ChatFeed.GetColor(SelectedScope));
         _input.PlaceholderText = DescribeInput();
     }
 
     private string DescribeInput()
     {
-        if (!IsAvailable(_writingScope))
+        if (!IsAvailable(SelectedScope))
         {
-            return DescribeUnavailability(_writingScope);
+            return DescribeUnavailability(SelectedScope);
         }
 
-        return _writingScope == ChatScope.Global
-            ? Localize("Falar com todos que estão online")
-            : Localize("Falar com a sala");
+        return SelectedScope switch
+        {
+            ChatScope.Local => Localize("Falar com a sala"),
+            ChatScope.Trade => Localize("Anunciar compra ou venda"),
+            _ => Localize("Falar com todos que estão online")
+        };
     }
 
     private void Submit(string draft)
@@ -439,56 +440,98 @@ public partial class ChatPanel : PanelContainer
         var markedDraft = item is null ? null : ChatItemMark.Attach(draft, LinkedLabel);
         var sentItem = markedDraft is null ? null : item;
         var text = ChatItemMark.Clean(markedDraft ?? draft, sentItem is not null);
+        var waitSeconds = CountWaitSeconds();
+        if (text is not null && waitSeconds > 0)
+        {
+            ShowNotice(DescribeWait(waitSeconds));
+            return;
+        }
+
         Close();
         if (text is null)
         {
             return;
         }
 
-        if (!IsAvailable(_writingScope))
+        if (!IsAvailable(SelectedScope))
         {
-            ShowNotice(DescribeUnavailability(_writingScope));
+            ShowNotice(DescribeUnavailability(SelectedScope));
             return;
         }
 
-        if (_writingScope == ChatScope.Global)
+        if (SelectedScope == ChatScope.Local)
         {
-            _ = SendToEveryoneAsync(text, sentItem);
+            SendToRoom(text, sentItem);
             return;
         }
 
-        SendToRoom(text, sentItem);
+        _ = SendToEveryoneAsync(text, sentItem, SelectedScope == ChatScope.Trade);
+    }
+
+    private int CountWaitSeconds()
+    {
+        var now = DateTimeOffset.UtcNow;
+        return SelectedScope switch
+        {
+            ChatScope.Local => ChatPace.CountSeconds(_roomPace.FindWait(now)),
+            ChatScope.Trade => ChatPace.CountSeconds(_tradeReadyTime - now),
+            _ => 0
+        };
+    }
+
+    private static string DescribeWait(int seconds)
+    {
+        return seconds == 1
+            ? Localize("Você só pode mandar outra mensagem daqui a 1 segundo.")
+            : Localize($"Você só pode mandar outra mensagem daqui a {seconds} segundos.");
     }
 
     private void SendToRoom(string text, ItemInstance? item)
     {
         if (!_roomPace.TrySend(DateTimeOffset.UtcNow))
         {
-            ShowNotice(Localize("Espere um pouco antes de mandar outra mensagem."));
             return;
         }
 
         _room.Chat.Send(_characterName, text, item is null ? string.Empty : _itemSerializer.Serialize([item]));
     }
 
-    private async Task SendToEveryoneAsync(string text, ItemInstance? item)
+    private async Task SendToEveryoneAsync(string text, ItemInstance? item, bool isTrade)
     {
-        var result = await _global!.SendAsync(text, item?.Id);
+        var result = await _global!.SendAsync(text, item?.Id, isTrade);
         if (_listening.IsCancellationRequested)
         {
             return;
         }
 
+        if (isTrade)
+        {
+            HoldTrade(result);
+        }
+
         if (result.Failure is { } failure)
         {
-            ShowNotice(failure.Message);
+            ShowNotice(failure.WaitSeconds > 0 ? DescribeWait(failure.WaitSeconds) : failure.Message);
             return;
+        }
+
+        if (isTrade && result.Content is { IsTrade: false })
+        {
+            ShowNotice(Localize("O servidor precisa ser atualizado para usar o Trade. A mensagem foi para o Global."));
         }
 
         if (item is not null && result.Content?.Item is null)
         {
             ShowNotice(Localize("O servidor precisa ser atualizado para mostrar itens no chat."));
         }
+    }
+
+    private void HoldTrade(ApiResult<ChatMessageDocument> result)
+    {
+        var wait = result.Failure is { } failure
+            ? TimeSpan.FromSeconds(failure.WaitSeconds)
+            : ChatPace.TradeInterval;
+        _tradeReadyTime = DateTimeOffset.UtcNow + wait;
     }
 
     private void ShowRoomMessage(RoomMessage message)
@@ -505,7 +548,8 @@ public partial class ChatPanel : PanelContainer
         var item = message.Item is { } content ? OnlineItems.Read(content, _catalog) : null;
         Show(message.IsDrop && item is not null
             ? new ChatEntry(ChatScope.Global, string.Empty, DescribeDrop(message.Sender, item), item)
-            : new ChatEntry(ChatScope.Global, message.Sender, message.Text, item));
+            : new ChatEntry(
+                message.IsTrade ? ChatScope.Trade : ChatScope.Global, message.Sender, message.Text, item));
         if (!isHistory)
         {
             Reveal();
@@ -532,7 +576,7 @@ public partial class ChatPanel : PanelContainer
     private void Show(ChatEntry entry)
     {
         _feed.Add(entry);
-        if (!IsOpen || entry.IsVisibleIn(VisibleScope))
+        if (!IsOpen || entry.IsVisibleIn(SelectedScope))
         {
             return;
         }

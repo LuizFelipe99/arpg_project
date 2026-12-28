@@ -11,6 +11,7 @@ public partial class ChatFeed : RichTextLabel
 
     private static readonly Color LocalColor = new(0.6f, 0.85f, 1f);
     private static readonly Color GlobalColor = new(1f, 0.82f, 0.45f);
+    private static readonly Color TradeColor = new(0.56f, 0.93f, 0.6f);
     private static readonly Color NoticeColor = new(0.75f, 0.75f, 0.78f);
 
     private readonly List<ChatEntry> _entries = [];
@@ -39,12 +40,20 @@ public partial class ChatFeed : RichTextLabel
         {
             ChatScope.Local => LocalColor,
             ChatScope.Global => GlobalColor,
+            ChatScope.Trade => TradeColor,
             _ => NoticeColor
         };
     }
 
-    public static string GetName(ChatScope scope) =>
-        scope == ChatScope.Local ? Localize("Local") : Localize("Global");
+    public static string GetName(ChatScope scope)
+    {
+        return scope switch
+        {
+            ChatScope.Local => Localize("Local"),
+            ChatScope.Trade => Localize("Trade"),
+            _ => Localize("Global")
+        };
+    }
 
     public void Add(ChatEntry entry)
     {

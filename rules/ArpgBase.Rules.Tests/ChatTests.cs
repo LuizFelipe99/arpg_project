@@ -96,4 +96,17 @@ public sealed class ChatTests
         Assert.False(pace.TrySend(Start.AddSeconds(1)));
         Assert.True(pace.TrySend(Start + ChatPace.Window));
     }
+
+    [Fact]
+    public void TradeTakesOneMessageAndTellsTheWait()
+    {
+        var pace = ChatPace.CreateForTrade();
+        Assert.Equal(TimeSpan.Zero, pace.FindWait(Start));
+        Assert.True(pace.TrySend(Start));
+
+        Assert.False(pace.TrySend(Start.AddSeconds(29)));
+        Assert.Equal(18, ChatPace.CountSeconds(pace.FindWait(Start.AddSeconds(12.5))));
+        Assert.Equal(TimeSpan.Zero, pace.FindWait(Start + ChatPace.TradeInterval));
+        Assert.True(pace.TrySend(Start + ChatPace.TradeInterval));
+    }
 }

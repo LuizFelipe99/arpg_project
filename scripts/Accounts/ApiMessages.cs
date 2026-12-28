@@ -40,8 +40,9 @@ public sealed record OwnListingDocument(
 
 public sealed record OwnMarketDocument(IReadOnlyList<OwnListingDocument> Listings);
 
-public sealed record ChatDraft(string Text, Guid? CharacterId = null, Guid? ItemId = null);
+public sealed record ChatDraft(string Text, Guid? CharacterId = null, Guid? ItemId = null, bool IsTrade = false);
 
-public sealed record ChatMessageDocument(long Id, string Sender, string Text, JsonElement? Item = null, bool IsDrop = false);
+public sealed record ChatMessageDocument(
+    long Id, string Sender, string Text, JsonElement? Item = null, bool IsDrop = false, bool IsTrade = false);
 
 public sealed record ChatPageDocument(IReadOnlyList<ChatMessageDocument> Messages, long LastMessageId);

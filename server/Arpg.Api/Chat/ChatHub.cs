@@ -13,7 +13,9 @@ public sealed class ChatHub
     private readonly TimeProvider _clock;
     private readonly Lock _gate = new();
     private readonly Queue<ChatMessage> _history = [];
+    private readonly Queue<ChatMessage> _tradeHistory = [];
     private readonly ConcurrentDictionary<Guid, ChatPace> _paceByAccount = [];
+    private readonly ConcurrentDictionary<Guid, ChatPace> _tradePaceByAccount = [];
     private readonly ConcurrentDictionary<Guid, bool> _waitingAccounts = [];
 
     private TaskCompletionSource _arrival = CreateArrival();
@@ -25,30 +27,44 @@ public sealed class ChatHub
         _lastMessageId = clock.GetUtcNow().ToUnixTimeMilliseconds();
     }
 
-    public ChatMessage? TrySend(Guid accountId, string sender, string text, JsonElement? item = null)
+    public ChatMessage? TrySend(
+        Guid accountId, string sender, string text, JsonElement? item = null, bool isTrade = false)
     {
-        if (!_paceByAccount.GetOrAdd(accountId, _ => new ChatPace()).TrySend(_clock.GetUtcNow()))
+        if (!FindPace(accountId, isTrade).TrySend(_clock.GetUtcNow()))
         {
             return null;
         }
 
-        return Publish(sender, text, item, isDrop: false);
+        return Publish(id => new ChatMessage(id, sender, text, item, IsTrade: isTrade));
+    }
+
+    public int CountWaitSeconds(Guid accountId, bool isTrade)
+    {
+        return ChatPace.CountSeconds(FindPace(accountId, isTrade).FindWait(_clock.GetUtcNow()));
     }
 
     public void AnnounceDrop(string finder, JsonElement item)
     {
-        Publish(finder, ChatItemMark.Mark.ToString(), item, isDrop: true);
+        Publish(id => new ChatMessage(id, finder, ChatItemMark.Mark.ToString(), item, IsDrop: true));
     }
 
-    private ChatMessage Publish(string sender, string text, JsonElement? item, bool isDrop)
+    private ChatPace FindPace(Guid accountId, bool isTrade)
+    {
+        return isTrade
+            ? _tradePaceByAccount.GetOrAdd(accountId, _ => ChatPace.CreateForTrade())
+            : _paceByAccount.GetOrAdd(accountId, _ => new ChatPace());
+    }
+
+    private ChatMessage Publish(Func<long, ChatMessage> createMessage)
     {
         lock (_gate)
         {
-            var message = new ChatMessage(++_lastMessageId, sender, text, item, isDrop);
-            _history.Enqueue(message);
-            if (_history.Count > HistorySize)
+            var message = createMessage(++_lastMessageId);
+            var history = message.IsTrade ? _tradeHistory : _history;
+            history.Enqueue(message);
+            if (history.Count > HistorySize)
             {
-                _history.Dequeue();
+                history.Dequeue();
             }
 
             _arrival.SetResult();
@@ -84,7 +100,11 @@ public sealed class ChatHub
     {
         lock (_gate)
         {
-            var messages = _history.Where(message => message.Id > (afterMessageId ?? 0L)).ToList();
+            var messages = _history
+                .Concat(_tradeHistory)
+                .Where(message => message.Id > (afterMessageId ?? 0L))
+                .OrderBy(message => message.Id)
+                .ToList();
             return (new ChatPage(messages, _lastMessageId), _arrival.Task);
         }
     }

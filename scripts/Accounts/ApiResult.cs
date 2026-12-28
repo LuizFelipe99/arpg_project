@@ -7,7 +7,7 @@ public enum ApiFailureKind
     Rejected
 }
 
-public sealed record ApiFailure(ApiFailureKind Kind, string Message);
+public sealed record ApiFailure(ApiFailureKind Kind, string Message, int WaitSeconds = 0);
 
 public sealed record ApiResult<TContent>(TContent? Content, ApiFailure? Failure)
     where TContent : class

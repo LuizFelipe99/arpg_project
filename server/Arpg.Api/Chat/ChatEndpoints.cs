@@ -51,8 +51,8 @@ public static class ChatEndpoints
             return ChatError.EmptyMessage.ToProblem();
         }
 
-        return hub.TrySend(user.GetAccountId(), user.GetAccountName(), text, item) is { } message
+        return hub.TrySend(user.GetAccountId(), user.GetAccountName(), text, item, draft.IsTrade) is { } message
             ? Results.Ok(message)
-            : ChatError.TooManyMessages.ToProblem();
+            : ChatError.TooManyMessages.ToProblem(hub.CountWaitSeconds(user.GetAccountId(), draft.IsTrade));
     }
 }
