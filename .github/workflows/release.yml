@@ -85,11 +85,6 @@ jobs:
           "$godot" --headless --path . --import
           "$godot" --headless --path . --export-release "Windows Desktop" "build/windows/ARPG Base.exe"
           test -f "build/windows/ARPG Base.pck"
-          python3 -c "
-          from pathlib import Path
-          exe=Path('build/windows/ARPG Base.exe').read_bytes();ico=Path('assets/brand/icon.ico').read_bytes()
-          n=int.from_bytes(ico[4:6],'little');e=[ico[6+16*i:22+16*i] for i in range(n)]
-          print('ICONE NO EXE',[(x[0],ico[int.from_bytes(x[12:16],'little'):][:int.from_bytes(x[8:12],'little')] in exe) for x in e])"
       - uses: actions/upload-artifact@v5
         with:
           name: game
