@@ -343,7 +343,7 @@ Cada monstro e chefe pode resistir ou ser fraco a elementos, inclusive Físico (
 - **Bônus de itens:** 4% a 10% de um elemento em escudo, elmo, peito, calça, botas e cinto; 2% a 4% de todas em escudo, peito, amuleto e anel, a partir de Raro e nível 20. Valem os tiers e a força pelo nível do item.
 - **Gemas defensivas** (veja Gemas).
 
-A ficha mostra as cinco na aba Defensivo; o Bestiário e a barra do chefe dizem com o que cada um ataca. Sem procurar, um herói fica entre 2% e 15%. Focando em um elemento, chega ao teto com itens Raros de nível 30.
+A ficha mostra as cinco na aba Defensivo; o Bestiário e a barra do chefe dizem com o que cada um ataca. Sem procurar, um herói fica entre 2% e 15%. Focando em um elemento, com bônus e gemas Perfeitas, chega a cerca de 57% no nível 10 e ao teto a partir do nível 60.
 
 Elites (os monstros maiores, com o anel dourado) andam 25% mais rápido que o monstro comum, para correrem atrás do herói, mas nunca passam de 235 de velocidade antes da dificuldade e das regras da Fenda, abaixo dos 250 do herói mais lento. Monstros parados continuam parados. Elites também ganham uma habilidade, escrita acima deles antes de atacarem: **Veloz** (mais 35% de velocidade, somado ao bônus de elite e com o mesmo limite), **Blindado** (+15% de resistência a tudo) ou **Explosivo** (explode ao morrer, com o aviso no chão). A habilidade sai da posição em que o elite nasceu, então é a mesma para todos no co-op.
 
