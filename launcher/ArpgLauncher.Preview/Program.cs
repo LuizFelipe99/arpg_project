@@ -28,6 +28,8 @@ public static class Program
     private static void Capture(bool isDownloading, string outputPath)
     {
         var window = new MainWindow(CreateViewModel(isDownloading));
+        window.MinWidth = window.Width;
+        window.MinHeight = window.Height;
         window.Show();
         WaitForLoading();
         var content = (FrameworkElement)window.Content;
