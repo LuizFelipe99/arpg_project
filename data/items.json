@@ -685,5 +685,582 @@
     "element": "Poison",
     "isTwoHanded": true,
     "classId": "volley"
+  },
+  {
+    "id": "berserker_helmet",
+    "name": "Elmo do Berserker",
+    "slot": "Helmet",
+    "iconPath": "res://assets/items/berserker_helmet.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 9,
+      "maximum": 16,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "Strength",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: vida e força"
+  },
+  {
+    "id": "jarl_breastplate",
+    "name": "Peitoral do Jarl",
+    "slot": "Armor",
+    "iconPath": "res://assets/items/jarl_breastplate.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "BlockChance",
+      "minimum": 0.02,
+      "maximum": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: armadura e bloqueio"
+  },
+  {
+    "id": "war_greaves",
+    "name": "Grevas de Guerra",
+    "slot": "Pants",
+    "iconPath": "res://assets/items/war_greaves.png",
+    "baseStat": {
+      "stat": "Armor",
+      "minimum": 4,
+      "maximum": 7,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.011,
+      "maximum": 0.028,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: armadura e dano físico"
+  },
+  {
+    "id": "marching_boots",
+    "name": "Botas de Marcha",
+    "slot": "Boots",
+    "iconPath": "res://assets/items/marching_boots.png",
+    "baseStat": {
+      "stat": "MoveSpeed",
+      "minimum": 0.02,
+      "maximum": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "AttackSpeed",
+      "minimum": 0.011,
+      "maximum": 0.022,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: movimento e velocidade de ataque"
+  },
+  {
+    "id": "battle_belt",
+    "name": "Cinturão de Batalha",
+    "slot": "Belt",
+    "iconPath": "res://assets/items/battle_belt.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 7,
+      "maximum": 12,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "LifeOnKill",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: vida e vida por abate"
+  },
+  {
+    "id": "bear_tooth",
+    "name": "Dente de Urso",
+    "slot": "Amulet",
+    "iconPath": "res://assets/items/bear_tooth.png",
+    "baseStat": {
+      "stat": "PhysicalDamage",
+      "minimum": 0.022,
+      "maximum": 0.044,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "Strength",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: dano físico e força"
+  },
+  {
+    "id": "blood_ring",
+    "name": "Anel de Sangue",
+    "slot": "Ring",
+    "iconPath": "res://assets/items/blood_ring.png",
+    "baseStat": {
+      "stat": "AttackSpeed",
+      "minimum": 0.017,
+      "maximum": 0.033,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "Vitality",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: velocidade de ataque e vitalidade"
+  },
+  {
+    "id": "oath_shield",
+    "name": "Escudo do Juramento",
+    "slot": "Shield",
+    "iconPath": "res://assets/items/oath_shield.png",
+    "baseStat": {
+      "stat": "BlockChance",
+      "minimum": 0.06,
+      "maximum": 0.11,
+      "scalesWithLevel": false
+    },
+    "secondBaseStat": {
+      "stat": "LifeOnKill",
+      "minimum": 1,
+      "maximum": 2,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "viking",
+    "familyId": "warrior",
+    "focus": "Base de Guerreiro: bloqueio e vida por abate"
+  },
+  {
+    "id": "arcane_hood",
+    "name": "Diadema Arcano",
+    "slot": "Helmet",
+    "iconPath": "res://assets/items/arcane_hood.png",
+    "baseStat": {
+      "stat": "SkillDamage",
+      "minimum": 0.017,
+      "maximum": 0.039,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "MaximumMana",
+      "minimum": 5,
+      "maximum": 9,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: dano de habilidade e mana"
+  },
+  {
+    "id": "star_mantle",
+    "name": "Manto Estelar",
+    "slot": "Armor",
+    "iconPath": "res://assets/items/star_mantle.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 8,
+      "maximum": 15,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "SkillDamage",
+      "minimum": 0.011,
+      "maximum": 0.028,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: mana e dano de habilidade"
+  },
+  {
+    "id": "ritual_pants",
+    "name": "Calça Ritual",
+    "slot": "Pants",
+    "iconPath": "res://assets/items/ritual_pants.png",
+    "baseStat": {
+      "stat": "Intelligence",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "ManaRegeneration",
+      "minimum": 0.3,
+      "maximum": 0.7,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: inteligência e regeneração de mana"
+  },
+  {
+    "id": "ether_boots",
+    "name": "Botas Etéreas",
+    "slot": "Boots",
+    "iconPath": "res://assets/items/ether_boots.png",
+    "baseStat": {
+      "stat": "MoveSpeed",
+      "minimum": 0.02,
+      "maximum": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "CastSpeed",
+      "minimum": 0.011,
+      "maximum": 0.022,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: movimento e velocidade de conjuração"
+  },
+  {
+    "id": "rune_belt",
+    "name": "Cinto de Runas",
+    "slot": "Belt",
+    "iconPath": "res://assets/items/rune_belt.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "CooldownReduction",
+      "minimum": 0.01,
+      "maximum": 0.03,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: mana e recarga"
+  },
+  {
+    "id": "arcane_eye",
+    "name": "Olho Arcano",
+    "slot": "Amulet",
+    "iconPath": "res://assets/items/arcane_eye.png",
+    "baseStat": {
+      "stat": "SkillDamage",
+      "minimum": 0.022,
+      "maximum": 0.044,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "Intelligence",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: dano de habilidade e inteligência"
+  },
+  {
+    "id": "conjurer_ring",
+    "name": "Anel do Conjurador",
+    "slot": "Ring",
+    "iconPath": "res://assets/items/conjurer_ring.png",
+    "baseStat": {
+      "stat": "CastSpeed",
+      "minimum": 0.017,
+      "maximum": 0.033,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "SkillDamage",
+      "minimum": 0.011,
+      "maximum": 0.022,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: velocidade de conjuração e dano de habilidade"
+  },
+  {
+    "id": "arcane_aegis",
+    "name": "Égide Arcana",
+    "slot": "Shield",
+    "iconPath": "res://assets/items/arcane_aegis.png",
+    "baseStat": {
+      "stat": "MaximumMana",
+      "minimum": 6,
+      "maximum": 10,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "CooldownReduction",
+      "minimum": 0.01,
+      "maximum": 0.03,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "arcanist",
+    "familyId": "mage",
+    "focus": "Base de Mago: mana e recarga"
+  },
+  {
+    "id": "hunter_helmet",
+    "name": "Elmo do Caçador",
+    "slot": "Helmet",
+    "iconPath": "res://assets/items/hunter_helmet.png",
+    "baseStat": {
+      "stat": "Dexterity",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "CriticalChance",
+      "minimum": 0.006,
+      "maximum": 0.017,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: destreza e chance crítica"
+  },
+  {
+    "id": "ranger_jerkin",
+    "name": "Gibão do Patrulheiro",
+    "slot": "Armor",
+    "iconPath": "res://assets/items/ranger_jerkin.png",
+    "baseStat": {
+      "stat": "MaximumHealth",
+      "minimum": 9,
+      "maximum": 17,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "AttackSpeed",
+      "minimum": 0.011,
+      "maximum": 0.022,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: vida e velocidade de ataque"
+  },
+  {
+    "id": "scout_pants",
+    "name": "Calça do Batedor",
+    "slot": "Pants",
+    "iconPath": "res://assets/items/scout_pants.png",
+    "baseStat": {
+      "stat": "Dexterity",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "CriticalDamage",
+      "minimum": 0.022,
+      "maximum": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: destreza e dano crítico"
+  },
+  {
+    "id": "silent_boots",
+    "name": "Botas Silenciosas",
+    "slot": "Boots",
+    "iconPath": "res://assets/items/silent_boots.png",
+    "baseStat": {
+      "stat": "MoveSpeed",
+      "minimum": 0.03,
+      "maximum": 0.06,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "CriticalChance",
+      "minimum": 0.006,
+      "maximum": 0.011,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: movimento e chance crítica"
+  },
+  {
+    "id": "quiver_belt",
+    "name": "Cinto da Aljava",
+    "slot": "Belt",
+    "iconPath": "res://assets/items/quiver_belt.png",
+    "baseStat": {
+      "stat": "Dexterity",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "secondBaseStat": {
+      "stat": "AttackSpeed",
+      "minimum": 0.011,
+      "maximum": 0.022,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: destreza e velocidade de ataque"
+  },
+  {
+    "id": "falcon_eye",
+    "name": "Olho de Falcão",
+    "slot": "Amulet",
+    "iconPath": "res://assets/items/falcon_eye.png",
+    "baseStat": {
+      "stat": "CriticalDamage",
+      "minimum": 0.039,
+      "maximum": 0.077,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "Dexterity",
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "scalesWithLevel": true
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: dano crítico e destreza"
+  },
+  {
+    "id": "aim_ring",
+    "name": "Anel da Mira",
+    "slot": "Ring",
+    "iconPath": "res://assets/items/aim_ring.png",
+    "baseStat": {
+      "stat": "CriticalChance",
+      "minimum": 0.008,
+      "maximum": 0.019,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "secondBaseStat": {
+      "stat": "AttackSpeed",
+      "minimum": 0.011,
+      "maximum": 0.022,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "element": null,
+    "isTwoHanded": false,
+    "classId": null,
+    "affixClassId": "volley",
+    "familyId": "archer",
+    "focus": "Base de Arqueiro: chance crítica e velocidade de ataque"
   }
 ]

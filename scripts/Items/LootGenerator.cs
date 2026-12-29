@@ -58,8 +58,19 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
             return baseItem;
         }
 
-        var buildVersions = catalog.BuildItems.Where(item => item.Build!.IsMadeFrom(item, baseItem)).ToList();
+        var buildVersions = ListBuildVersions(baseItem);
         return buildVersions.Count == 0 ? baseItem : buildVersions[random.Next(buildVersions.Count)];
+    }
+
+    private List<ItemDefinition> ListBuildVersions(ItemDefinition baseItem)
+    {
+        if (baseItem.FamilyId is not { } familyId)
+        {
+            return catalog.BuildItems.Where(item => item.Build!.IsMadeFrom(item, baseItem)).ToList();
+        }
+
+        var classIds = catalog.ListFamilyClasses(familyId).Select(characterClass => characterClass.Id).ToHashSet();
+        return catalog.BuildItems.Where(item => item.Slot == baseItem.Slot && classIds.Contains(item.Build!.ClassId)).ToList();
     }
 
     private ItemDefinition PickBaseItem(LootSpecialty? specialty)
@@ -103,7 +114,7 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
 
     public ItemInstance Create(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
-        var statRolls = new List<StatRoll> { RollBaseStat(definition.BaseStat, rarity, itemLevel) };
+        var statRolls = definition.ImplicitStats.Select(range => RollBaseStat(range, rarity, itemLevel)).ToList();
         statRolls.AddRange(RollAffixes(definition, rarity, itemLevel, rarity.AffixCount, NoStats, catalog.SlotAffinities.Guarantees(rarity)));
         var socketCount = random.Next(rarity.MaximumSockets + 1);
         return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls, socketCount);
@@ -174,11 +185,11 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     public List<AffixDefinition> ListAvailableAffixes(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
         return catalog.Affixes
-            .Where(affix => affix.CanRollOn(definition) && affix.Range.Stat != definition.BaseStat.Stat)
+            .Where(affix => affix.CanRollOn(definition) && !definition.HasImplicit(affix.Range.Stat))
             .Where(affix => ReachesMinimumRarity(affix, rarity))
             .Where(affix => itemLevel >= affix.MinimumItemLevel)
             .Where(affix => MatchesFocusElement(affix, definition))
-            .Where(affix => SuitsBuild(affix, definition))
+            .Where(affix => SuitsBuild(affix, definition) && SuitsFamily(affix, definition))
             .ToList();
     }
 
@@ -197,6 +208,12 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     {
         return definition.Build is not { } build
             || catalog.GetClassOrDefault(build.ClassId).BenefitsFrom(affix.Range.Stat);
+    }
+
+    private bool SuitsFamily(AffixDefinition affix, ItemDefinition definition)
+    {
+        return definition.FamilyId is not { } familyId
+            || catalog.ListFamilyClasses(familyId).Any(characterClass => characterClass.BenefitsFrom(affix.Range.Stat));
     }
 
     private bool ReachesMinimumRarity(AffixDefinition affix, RarityDefinition rarity)

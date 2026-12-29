@@ -26,6 +26,8 @@ public partial class ItemTooltip : HBoxContainer
     private Vector2 _linkPosition;
     private bool _showsRanges;
 
+    private Vector2 FittedSize => Size * Scale;
+
     public bool IsComparisonEnabled { get; set; } = true;
     public Func<ItemInstance, string>? DescribePrice { get; set; }
 
@@ -158,18 +160,25 @@ public partial class ItemTooltip : HBoxContainer
         return ancestor ?? slot;
     }
 
-    private void PlaceNearLink(Control window)
+    private void FitScreen()
     {
         ResetSize();
+        var availableHeight = GetViewportRect().Size.Y - ScreenMargin * 2f;
+        Scale = Vector2.One * Mathf.Min(1f, availableHeight / Mathf.Max(1f, Size.Y));
+    }
+
+    private void PlaceNearLink(Control window)
+    {
+        FitScreen();
         GlobalPosition = FindLinkPosition(window.GetGlobalRect(), GetViewportRect().Size);
         Modulate = Colors.White;
     }
 
     private Vector2 FindLinkPosition(Rect2 windowArea, Vector2 screenSize)
     {
-        var farthestPosition = (screenSize - Size - Vector2.One * ScreenMargin).Max(Vector2.One * ScreenMargin);
+        var farthestPosition = (screenSize - FittedSize - Vector2.One * ScreenMargin).Max(Vector2.One * ScreenMargin);
         var alignedLeft = Mathf.Clamp(_linkPosition.X, ScreenMargin, farthestPosition.X);
-        var positionAbove = windowArea.Position.Y - Size.Y - WindowDistance;
+        var positionAbove = windowArea.Position.Y - FittedSize.Y - WindowDistance;
         if (positionAbove >= ScreenMargin)
         {
             return new Vector2(alignedLeft, positionAbove);
@@ -184,21 +193,21 @@ public partial class ItemTooltip : HBoxContainer
         var positionRight = windowArea.End.X + WindowDistance;
         var horizontalPosition = positionRight <= farthestPosition.X
             ? positionRight
-            : Mathf.Max(ScreenMargin, windowArea.Position.X - Size.X - WindowDistance);
+            : Mathf.Max(ScreenMargin, windowArea.Position.X - FittedSize.X - WindowDistance);
         return new Vector2(horizontalPosition, Mathf.Clamp(_linkPosition.Y, ScreenMargin, farthestPosition.Y));
     }
 
     private void PlaceBeside(ItemSlotButton slot)
     {
-        ResetSize();
+        FitScreen();
         var slotArea = slot.GetGlobalRect();
         var windowArea = FindWindow(slot).GetGlobalRect();
         var screenSize = GetViewportRect().Size;
-        var leftPosition = windowArea.Position.X - Size.X - WindowDistance;
+        var leftPosition = windowArea.Position.X - FittedSize.X - WindowDistance;
         var horizontalPosition = leftPosition >= ScreenMargin ? leftPosition : windowArea.End.X + WindowDistance;
-        var lowestPosition = Mathf.Max(ScreenMargin, screenSize.Y - Size.Y - ScreenMargin);
+        var lowestPosition = Mathf.Max(ScreenMargin, screenSize.Y - FittedSize.Y - ScreenMargin);
         GlobalPosition = new Vector2(
-            Mathf.Min(horizontalPosition, screenSize.X - Size.X - ScreenMargin),
+            Mathf.Min(horizontalPosition, screenSize.X - FittedSize.X - ScreenMargin),
             Mathf.Clamp(slotArea.Position.Y, ScreenMargin, lowestPosition));
         Modulate = Colors.White;
     }

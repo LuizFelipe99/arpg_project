@@ -2,7 +2,7 @@ using ArpgBase.Core;
 
 namespace ArpgBase.Items;
 
-public sealed record MeasuredStat(StatRoll Roll, StatRange? Range, StatBounds? Bounds, AffixTier? Tier = null);
+public sealed record MeasuredStat(StatRoll Roll, StatRange? Range, StatBounds? Bounds, AffixTier? Tier = null, bool IsImplicit = false);
 
 public sealed class ItemStatMeasurer(GameCatalog catalog)
 {
@@ -15,13 +15,14 @@ public sealed class ItemStatMeasurer(GameCatalog catalog)
         for (var statIndex = 0; statIndex < item.Stats.Count; statIndex++)
         {
             var roll = item.Stats[statIndex];
-            var isBaseStat = statIndex == 0 && roll.Stat == definition.BaseStat.Stat;
-            var range = isBaseStat
-                ? definition.BaseStat
+            var implicitRange = definition.ImplicitStats.ElementAtOrDefault(statIndex);
+            var isImplicit = implicitRange?.Stat == roll.Stat;
+            var range = isImplicit
+                ? implicitRange
                 : TakeAffixRange(unusedAffixes, roll.Stat);
             var bounds = range is null ? null : StatScaling.CalculateBounds(range, rarity, item.ItemLevel);
             measuredStats.Add(new MeasuredStat(
-                roll, range, bounds, isBaseStat ? null : FindTier(bounds, roll, item.ItemLevel)));
+                roll, range, bounds, isImplicit ? null : FindTier(bounds, roll, item.ItemLevel), isImplicit));
         }
 
         return measuredStats;

@@ -5,8 +5,6 @@ namespace ArpgBase.Items;
 
 public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenerator, CharacterClass characterClass)
 {
-    private const int BaseStatIndex = 0;
-
     private readonly ItemStatMeasurer _measurer = new(catalog);
 
     public string? FindRejection(ItemInstance item, EssenceDefinition essence)
@@ -38,7 +36,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
 
     public IReadOnlyList<StatRoll> ListChoosableAffixes(ItemInstance item, EssenceDefinition essence)
     {
-        var affixes = item.Stats.Skip(BaseStatIndex + 1);
+        var affixes = ListAffixes(item);
         return essence.Effect switch
         {
             EssenceEffect.AnchorAffix => affixes.ToList(),
@@ -68,7 +66,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
 
     public IReadOnlyList<MeasuredStat> MeasureAffixes(ItemInstance item)
     {
-        return _measurer.Measure(item).Skip(BaseStatIndex + 1).ToList();
+        return _measurer.Measure(item).Skip(CountImplicits(item)).ToList();
     }
 
     public IReadOnlyList<StatRangePreview> ListPossibleAffixes(ItemInstance item)
@@ -127,14 +125,18 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         return chosenStat is { } stat && ListChoosableAffixes(item, essence).Any(roll => roll.Stat == stat);
     }
 
-    private static List<StatRoll> ListMutableAffixes(ItemInstance item)
+    public IEnumerable<StatRoll> ListAffixes(ItemInstance item) => item.Stats.Skip(CountImplicits(item));
+
+    private int CountImplicits(ItemInstance item) => catalog.GetItem(item.DefinitionId).ImplicitCount;
+
+    private List<StatRoll> ListMutableAffixes(ItemInstance item)
     {
-        return item.Stats.Skip(BaseStatIndex + 1).Where(roll => roll.Stat != item.AnchoredStat).ToList();
+        return ListAffixes(item).Where(roll => roll.Stat != item.AnchoredStat).ToList();
     }
 
-    private static int CountCurrentAffixes(ItemInstance item)
+    private int CountCurrentAffixes(ItemInstance item)
     {
-        return item.Stats.Count - (BaseStatIndex + 1);
+        return item.Stats.Count - CountImplicits(item);
     }
 
     private static HashSet<StatType> CollectPresentStats(ItemInstance item)
@@ -306,7 +308,7 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
         var definition = catalog.GetItem(item.DefinitionId);
         var rarity = catalog.GetRarity(item.RarityId);
         var affixCount = rarity.AffixCount + (item.IsSealed ? 1 : 0);
-        var anchoredRolls = item.Stats.Skip(BaseStatIndex + 1).Where(roll => roll.Stat == item.AnchoredStat).ToList();
+        var anchoredRolls = ListAffixes(item).Where(roll => roll.Stat == item.AnchoredStat).ToList();
         var excludedStats = anchoredRolls.Select(roll => roll.Stat).ToHashSet();
         var rolledAffixes = lootGenerator.RollAffixes(
             definition,
@@ -315,15 +317,16 @@ public sealed class EssenceCrafter(GameCatalog catalog, LootGenerator lootGenera
             affixCount - anchoredRolls.Count,
             excludedStats,
             catalog.SlotAffinities.Guarantees(rarity));
-        List<StatRoll> rerolledStats = [item.Stats[BaseStatIndex], .. anchoredRolls, .. rolledAffixes];
+        List<StatRoll> rerolledStats = [.. item.Stats.Take(CountImplicits(item)), .. anchoredRolls, .. rolledAffixes];
         return item with { Stats = rerolledStats, AnchoredStat = null };
     }
 
     private ItemInstance RerollValues(ItemInstance item)
     {
+        var implicitCount = CountImplicits(item);
         var rarity = catalog.GetRarity(item.RarityId);
         var rerolledStats = _measurer.Measure(item)
-            .Select((measured, statIndex) => statIndex == BaseStatIndex || measured.Range is null
+            .Select((measured, statIndex) => statIndex < implicitCount || measured.Range is null
                 ? measured.Roll
                 : lootGenerator.RollStat(measured.Range, rarity, item.ItemLevel))
             .ToList();

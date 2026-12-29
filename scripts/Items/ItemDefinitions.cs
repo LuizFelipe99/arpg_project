@@ -94,7 +94,9 @@ public sealed record ItemDefinition(
     string? Focus = null,
     BuildDefinition? Build = null,
     string? AffixClassId = null,
-    string? BaseItemId = null)
+    string? BaseItemId = null,
+    StatRange? SecondBaseStat = null,
+    string? FamilyId = null)
 {
     public bool IsUnique => Unique is not null;
 
@@ -102,9 +104,15 @@ public sealed record ItemDefinition(
 
     public string OriginalItemId => BaseItemId ?? Id;
 
+    public IReadOnlyList<StatRange> ImplicitStats => SecondBaseStat is null ? [BaseStat] : [BaseStat, SecondBaseStat];
+
+    public int ImplicitCount => SecondBaseStat is null ? 1 : 2;
+
     public string? AffixSourceClassId => AffixClassId ?? ClassId;
 
     public Element? FocusElement => Build?.Element ?? (Slot == EquipmentSlot.Weapon ? Element : null);
+
+    public bool HasImplicit(StatType stat) => ImplicitStats.Any(range => range.Stat == stat);
 
     public bool IsSameTypeAs(ItemDefinition other) => Slot == other.Slot && IsTwoHanded == other.IsTwoHanded;
 }
