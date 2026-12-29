@@ -592,6 +592,6 @@ public partial class Enemy : CharacterBody2D
             return;
         }
 
-        target.TakeDamage(_damage, Definition.SlowOnHit);
+        target.TakeDamage(_damage, Definition.AttackElement, Definition.SlowOnHit);
     }
 }

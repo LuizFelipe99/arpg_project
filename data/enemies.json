@@ -1,6 +1,7 @@
 [
   {
     "id": "crawler",
+    "attackElement": "Poison",
     "name": "Rastejante",
     "texturePath": "res://assets/sprites/crawler.png",
     "bloodColor": "7bd34f",
@@ -61,6 +62,7 @@
   },
   {
     "id": "ember_devourer",
+    "attackElement": "Fire",
     "name": "Ignaroth, o Devorador de Brasas",
     "texturePath": "res://assets/sprites/ember_devourer.png",
     "bloodColor": "ff7a2f",
@@ -80,6 +82,7 @@
   },
   {
     "id": "ember_crystal",
+    "attackElement": "Fire",
     "name": "Cristal de Brasa",
     "texturePath": "res://assets/sprites/ember_crystal.png",
     "bloodColor": "ffb04a",
@@ -98,6 +101,7 @@
   },
   {
     "id": "drowned",
+    "attackElement": "Ice",
     "name": "Afogado",
     "texturePath": "res://assets/pixel_crawler/undead/drowned.png",
     "bloodColor": "86b0a4",
@@ -200,6 +204,7 @@
   },
   {
     "id": "bog_spitter",
+    "attackElement": "Poison",
     "name": "Cuspidor do Lodo",
     "texturePath": "res://assets/pixel_crawler/undead/bog_spitter.png",
     "bloodColor": "9ac050",
@@ -257,6 +262,7 @@
   },
   {
     "id": "frost_wolf",
+    "attackElement": "Ice",
     "name": "Lobo da Geada",
     "texturePath": "res://assets/pixel_crawler/beasts/frost_wolf.png",
     "bloodColor": "c8e0f4",
@@ -314,6 +320,7 @@
   },
   {
     "id": "ice_wraith",
+    "attackElement": "Ice",
     "name": "Espectro Gélido",
     "texturePath": "res://assets/pixel_crawler/undead/ice_wraith.png",
     "bloodColor": "8fc0ff",
@@ -372,6 +379,7 @@
   },
   {
     "id": "ice_golem",
+    "attackElement": "Ice",
     "name": "Golem de Gelo",
     "texturePath": "res://assets/pixel_crawler/beasts/ice_golem.png",
     "bloodColor": "a8e4ff",
@@ -430,6 +438,7 @@
   },
   {
     "id": "tide_mother",
+    "attackElement": "Ice",
     "name": "Morvanna, a Mãe das Marés",
     "texturePath": "res://assets/sprites/tide_mother.png",
     "bloodColor": "4ad8c8",
@@ -449,6 +458,7 @@
   },
   {
     "id": "tide_tentacle",
+    "attackElement": "Ice",
     "name": "Tentáculo",
     "texturePath": "res://assets/sprites/tide_tentacle.png",
     "bloodColor": "b070d0",
@@ -469,6 +479,7 @@
   },
   {
     "id": "winter_queen",
+    "attackElement": "Ice",
     "name": "Eiravel, a Rainha do Inverno",
     "texturePath": "res://assets/sprites/winter_queen.png",
     "bloodColor": "c8f4ff",
@@ -489,6 +500,7 @@
   },
   {
     "id": "ice_mirror",
+    "attackElement": "Ice",
     "name": "Reflexo de Gelo",
     "texturePath": "res://assets/sprites/ice_mirror.png",
     "bloodColor": "d8f6ff",
@@ -510,6 +522,7 @@
   },
   {
     "id": "ember_crawler",
+    "attackElement": "Fire",
     "name": "Esqueleto em Brasa",
     "texturePath": "res://assets/pixel_crawler/undead/ember_crawler.png",
     "bloodColor": "ffa050",
@@ -566,6 +579,7 @@
   },
   {
     "id": "cinder_hound",
+    "attackElement": "Fire",
     "name": "Cão de Cinzas",
     "texturePath": "res://assets/pixel_crawler/beasts/cinder_hound.png",
     "bloodColor": "ffb060",
@@ -623,6 +637,7 @@
   },
   {
     "id": "ash_wraith",
+    "attackElement": "Fire",
     "name": "Espectro de Cinzas",
     "texturePath": "res://assets/pixel_crawler/undead/ash_wraith.png",
     "bloodColor": "ff8a4a",
@@ -682,6 +697,7 @@
   },
   {
     "id": "magma_golem",
+    "attackElement": "Fire",
     "name": "Golem de Magma",
     "texturePath": "res://assets/pixel_crawler/beasts/magma_golem.png",
     "bloodColor": "ff7030",
@@ -740,6 +756,7 @@
   },
   {
     "id": "forge_heart",
+    "attackElement": "Fire",
     "name": "Vulkhar, o Coração da Forja",
     "texturePath": "res://assets/sprites/forge_heart.png",
     "bloodColor": "ff5a2a",
@@ -780,6 +797,7 @@
   },
   {
     "id": "vexara",
+    "attackElement": "Death",
     "name": "Vexara, a Tecelã do Vazio",
     "texturePath": "res://assets/sprites/vexara.png",
     "bloodColor": "9a5ae0",
@@ -800,6 +818,7 @@
   },
   {
     "id": "morvhal",
+    "attackElement": "Poison",
     "name": "Morvhal, o Arauto da Peste",
     "texturePath": "res://assets/sprites/morvhal.png",
     "bloodColor": "86e04a",
@@ -820,6 +839,7 @@
   },
   {
     "id": "plague_spore",
+    "attackElement": "Poison",
     "name": "Esporo da Peste",
     "texturePath": "res://assets/sprites/plague_spore.png",
     "bloodColor": "86e04a",
@@ -838,6 +858,7 @@
   },
   {
     "id": "kaelthar",
+    "attackElement": "Lightning",
     "name": "Kael'thar, o Relojoeiro Partido",
     "texturePath": "res://assets/sprites/kaelthar.png",
     "bloodColor": "f0c860",
@@ -858,6 +879,7 @@
   },
   {
     "id": "magma_core",
+    "attackElement": "Fire",
     "name": "Núcleo de Magma",
     "texturePath": "res://assets/sprites/magma_core.png",
     "bloodColor": "ff6a30",
@@ -947,6 +969,7 @@
   },
   {
     "id": "orc_stalker",
+    "attackElement": "Lightning",
     "name": "Orc Espreitador",
     "texturePath": "res://assets/pixel_crawler/orcs/stalker.png",
     "bloodColor": "a5323a",
@@ -1171,6 +1194,7 @@
   },
   {
     "id": "ember_shaman",
+    "attackElement": "Fire",
     "name": "Xamã das Brasas",
     "texturePath": "res://assets/pixel_crawler/ember_orcs/shaman.png",
     "bloodColor": "a5323a",
@@ -1228,6 +1252,7 @@
   },
   {
     "id": "ember_cutthroat",
+    "attackElement": "Fire",
     "name": "Degolador das Brasas",
     "texturePath": "res://assets/pixel_crawler/ember_orcs/cutthroat.png",
     "bloodColor": "a5323a",
@@ -1284,6 +1309,7 @@
   },
   {
     "id": "ember_brute",
+    "attackElement": "Fire",
     "name": "Bruto das Brasas",
     "texturePath": "res://assets/pixel_crawler/ember_orcs/brute.png",
     "bloodColor": "a5323a",
@@ -1341,6 +1367,7 @@
   },
   {
     "id": "nyxhar",
+    "attackElement": "Death",
     "name": "Nyxhar, o Coração da Fenda",
     "texturePath": "res://assets/sprites/nyxhar.png",
     "bloodColor": "e04a7a",
@@ -1363,6 +1390,7 @@
   },
   {
     "id": "shade_stalker",
+    "attackElement": "Death",
     "name": "Sombra Rastejante",
     "texturePath": "res://assets/pixel_crawler/umbral/shade_stalker.png",
     "bloodColor": "b07aff",
@@ -1419,6 +1447,7 @@
   },
   {
     "id": "night_hound",
+    "attackElement": "Death",
     "name": "Cão da Noite",
     "texturePath": "res://assets/pixel_crawler/umbral/night_hound.png",
     "bloodColor": "9a5cff",
@@ -1476,6 +1505,7 @@
   },
   {
     "id": "hollow_acolyte",
+    "attackElement": "Death",
     "name": "Acólito do Vazio",
     "texturePath": "res://assets/pixel_crawler/umbral/hollow_acolyte.png",
     "bloodColor": "c08aff",
@@ -1535,6 +1565,7 @@
   },
   {
     "id": "umbral_colossus",
+    "attackElement": "Death",
     "name": "Colosso Umbral",
     "texturePath": "res://assets/pixel_crawler/umbral/umbral_colossus.png",
     "bloodColor": "a45cff",
@@ -1593,6 +1624,7 @@
   },
   {
     "id": "umbrael",
+    "attackElement": "Death",
     "name": "Umbrael, o Eclipse Eterno",
     "texturePath": "res://assets/sprites/umbrael.png",
     "bloodColor": "b070ff",
@@ -1614,6 +1646,7 @@
   },
   {
     "id": "shadow_lantern",
+    "attackElement": "Death",
     "name": "Lanterna Sombria",
     "texturePath": "res://assets/sprites/shadow_lantern.png",
     "bloodColor": "b070ff",

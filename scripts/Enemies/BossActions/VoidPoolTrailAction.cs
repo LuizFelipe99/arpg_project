@@ -27,7 +27,7 @@ public sealed class VoidPoolTrailAction(int poolCount) : IBossAction
         _remainingPools--;
         _secondsUntilPool = PoolIntervalSeconds;
         var traits = boss.Traits;
-        boss.Hazards.Add(new VoidPoolHazard(target.GlobalPosition, traits.PoolRadius, WarningSeconds, LifetimeSeconds, traits.PoolDamage));
+        boss.Unleash(new VoidPoolHazard(target.GlobalPosition, traits.PoolRadius, WarningSeconds, LifetimeSeconds, traits.PoolDamage));
         return false;
     }
 }

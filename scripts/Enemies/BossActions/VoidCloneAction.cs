@@ -41,7 +41,7 @@ public sealed class VoidCloneAction(float explosionDelay) : IBossAction
         boss.GlobalPosition = spots[0];
         boss.Hazards.Effects.EmitBurst(boss.GlobalPosition, VoidPoolHazard.VoidColor, 20, 260f);
         var traits = boss.Traits;
-        boss.Hazards.Add(new VoidCloneHazard(spots.Skip(1).ToList(), explosionDelay, traits.BlastRadius, traits.BlastDamage, SpriteScale));
+        boss.Unleash(new VoidCloneHazard(spots.Skip(1).ToList(), explosionDelay, traits.BlastRadius, traits.BlastDamage, SpriteScale));
         boss.Announce(Localize("Cópias do Vazio! Só a verdadeira faz sombra no chão."));
     }
 }

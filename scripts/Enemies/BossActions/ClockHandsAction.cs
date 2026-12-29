@@ -17,7 +17,7 @@ public sealed class ClockHandsAction(float hourSpeed, float minuteSpeed, float d
             _hasStarted = true;
             var startAngle = boss.GlobalPosition.AngleToPoint(target.GlobalPosition) + Mathf.Pi / 2f;
             var direction = boss.Random.Next(2) == 0 ? 1f : -1f;
-            boss.Hazards.Add(new ClockHandsHazard(
+            boss.Unleash(new ClockHandsHazard(
                 boss.GlobalPosition, startAngle, hourSpeed * direction, minuteSpeed * direction, durationSeconds, boss.Traits.HandDamage));
         }
 

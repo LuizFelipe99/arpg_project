@@ -31,7 +31,7 @@ public sealed class PlagueCloudAction(int cloudCount) : IBossAction
         for (var cloudIndex = 0; cloudIndex < cloudCount; cloudIndex++)
         {
             var offset = Vector2.FromAngle(Mathf.Tau * cloudIndex / cloudCount + boss.Random.NextSingle()) * SpawnDistance;
-            boss.Hazards.Add(new PlagueCloudHazard(boss.GlobalPosition + offset, CloudRadius, CloudSpeed, CloudSeconds, boss.Traits.CloudDamage));
+            boss.Unleash(new PlagueCloudHazard(boss.GlobalPosition + offset, CloudRadius, CloudSpeed, CloudSeconds, boss.Traits.CloudDamage));
         }
     }
 }

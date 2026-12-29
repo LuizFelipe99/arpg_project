@@ -14,15 +14,16 @@ public partial class HazardField : Node2D
     private const int MaximumRocks = 8;
 
     private readonly List<Player> _players = [];
-    private readonly List<IHazard> _hazards = [];
-    private readonly List<IHazard> _advancingHazards = [];
+    private readonly List<ActiveHazard> _hazards = [];
+    private readonly List<ActiveHazard> _advancingHazards = [];
     private readonly List<HazardRock> _rocks = [];
 
     [Export] private CombatEffects _effects = null!;
 
-    public event Action<IHazard>? Added;
+    public event Action<IHazard, Element>? Added;
 
     public CombatEffects Effects => _effects;
+    public Element StrikingElement { get; private set; } = Element.Physical;
     public ZoneLayout Layout { get; private set; } = null!;
     public IReadOnlyList<HazardRock> Rocks => _rocks;
 
@@ -44,10 +45,10 @@ public partial class HazardField : Node2D
         QueueRedraw();
     }
 
-    public void Add(IHazard hazard)
+    public void Add(IHazard hazard, Element element)
     {
-        _hazards.Add(hazard);
-        Added?.Invoke(hazard);
+        _hazards.Add(new ActiveHazard(hazard, element));
+        Added?.Invoke(hazard, element);
     }
 
     public bool HitPlayersWithin(Vector2 position, float reach, float damage, float slow)
@@ -60,7 +61,7 @@ public partial class HazardField : Node2D
                 continue;
             }
 
-            player.TakeDamage(damage, slow);
+            player.TakeDamage(damage, StrikingElement, slow);
             hasHit = true;
         }
 
@@ -77,7 +78,7 @@ public partial class HazardField : Node2D
                 continue;
             }
 
-            player.TakeDamage(damage, slow);
+            player.TakeDamage(damage, StrikingElement, slow);
             hasHit = true;
         }
 
@@ -88,7 +89,7 @@ public partial class HazardField : Node2D
     {
         foreach (var player in _players.Where(player => player.IsAlive && isHit(player)).ToList())
         {
-            player.StrikeAndParalyze(damage, paralysisSeconds);
+            player.StrikeAndParalyze(damage, StrikingElement, paralysisSeconds);
         }
     }
 
@@ -138,11 +139,12 @@ public partial class HazardField : Node2D
 
         _advancingHazards.Clear();
         _advancingHazards.AddRange(_hazards);
-        foreach (var hazard in _advancingHazards)
+        foreach (var activeHazard in _advancingHazards)
         {
-            if (hazard.Advance(this, (float)delta))
+            StrikingElement = activeHazard.Element;
+            if (activeHazard.Hazard.Advance(this, (float)delta))
             {
-                _hazards.Remove(hazard);
+                _hazards.Remove(activeHazard);
             }
         }
 
@@ -151,9 +153,11 @@ public partial class HazardField : Node2D
 
     public override void _Draw()
     {
-        foreach (var hazard in _hazards)
+        foreach (var activeHazard in _hazards)
         {
-            hazard.Draw(this);
+            activeHazard.Hazard.Draw(this);
         }
     }
+
+    private readonly record struct ActiveHazard(IHazard Hazard, Element Element);
 }

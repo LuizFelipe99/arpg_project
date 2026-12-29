@@ -26,7 +26,8 @@ public sealed record EnemyDefinition(
     string? TintHex = null,
     IReadOnlyDictionary<Element, float>? Resistances = null,
     float ChaseSpeed = 0f,
-    float ChaseDistance = 230f)
+    float ChaseDistance = 230f,
+    Element AttackElement = Element.Physical)
 {
     public bool IsRanged => ProjectileSpeed > 0f;
 

@@ -64,7 +64,13 @@ public enum StatType
     MinionMages,
     MinionDamage,
     MinionAttackSpeed,
-    MinionHealth
+    MinionHealth,
+    FireResistance,
+    IceResistance,
+    LightningResistance,
+    DeathResistance,
+    PoisonResistance,
+    AllResistances
 }
 
 public enum LootQuality

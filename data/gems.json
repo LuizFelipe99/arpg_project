@@ -1,8 +1,8 @@
 {
   "stackLimit": 999,
-  "eliteDropChance": 0.1,
-  "bossDropChance": 0.6,
-  "normalDropChance": 0.004,
+  "eliteDropChance": 0.14,
+  "bossDropChance": 0.8,
+  "normalDropChance": 0.0056,
   "socketRemovalGoldCost": 40,
   "upgradeGoldCost": 20,
   "qualities": [
@@ -128,6 +128,76 @@
       "scalesWithLevel": false,
       "fullPowerLevel": 60,
       "colorHex": "3fcf6a"
+    },
+    {
+      "id": "fire_opal",
+      "name": "Opala de Fogo",
+      "isFeminine": true,
+      "stat": "FireResistance",
+      "perfectValue": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "ff6a3c"
+    },
+    {
+      "id": "moonstone",
+      "name": "Pedra da Lua",
+      "isFeminine": true,
+      "stat": "IceResistance",
+      "perfectValue": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "8fd0ff"
+    },
+    {
+      "id": "topaz",
+      "name": "Topázio",
+      "isFeminine": false,
+      "stat": "LightningResistance",
+      "perfectValue": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "ffc83c"
+    },
+    {
+      "id": "amethyst",
+      "name": "Ametista",
+      "isFeminine": true,
+      "stat": "DeathResistance",
+      "perfectValue": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "b06cff"
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "isFeminine": true,
+      "stat": "PoisonResistance",
+      "perfectValue": 0.05,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "5cc47a"
+    },
+    {
+      "id": "pearl",
+      "name": "Pérola",
+      "isFeminine": true,
+      "stat": "AllResistances",
+      "perfectValue": 0.02,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "f4e6ee"
+    },
+    {
+      "id": "hematite",
+      "name": "Hematita",
+      "isFeminine": true,
+      "stat": "BlockChance",
+      "perfectValue": 0.02,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60,
+      "colorHex": "70788c"
     }
   ]
 }

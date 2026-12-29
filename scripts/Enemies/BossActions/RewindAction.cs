@@ -17,7 +17,7 @@ public sealed class RewindAction : IBossAction
         if (!_hasMarked)
         {
             _hasMarked = true;
-            boss.Hazards.Add(new RewindHazard(RewindSeconds, BlastDelay, BlastRadius, boss.Traits.RewindDamage));
+            boss.Unleash(new RewindHazard(RewindSeconds, BlastDelay, BlastRadius, boss.Traits.RewindDamage));
             boss.Announce(Localize("Rebobinar! Em 4 s você volta para o relógio, e ele explode. Prepare o dash!"));
         }
 

@@ -459,7 +459,7 @@ public partial class EnemyHorde : Node2D
             enemy.GlobalPosition,
             enemy.DeathBlastRadius,
             DeathBlastDelay,
-            enemy.AttackDamage * DeathBlastDamageMultiplier));
+            enemy.AttackDamage * DeathBlastDamageMultiplier), enemy.Definition.AttackElement);
     }
 
     private void LaunchOrb(Enemy enemy, Vector2 direction)
@@ -475,7 +475,7 @@ public partial class EnemyHorde : Node2D
             direction * enemy.Definition.ProjectileSpeed,
             enemy.AttackDamage,
             enemy.Definition.SlowOnHit,
-            Color.FromHtml(enemy.Definition.ProjectileColor)));
+            Color.FromHtml(enemy.Definition.ProjectileColor)), enemy.Definition.AttackElement);
     }
 
     private void RefreshFlowField()

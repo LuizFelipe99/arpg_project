@@ -51,6 +51,12 @@ public static class StatFormatter
         [StatType.MinionDamage] = (Localizable("Dano das invocações"), true),
         [StatType.MinionAttackSpeed] = (Localizable("Velocidade de ataque das invocações"), true),
         [StatType.MinionHealth] = (Localizable("Vida das invocações"), true),
+        [StatType.FireResistance] = (Localizable("Resistência a Fogo"), true),
+        [StatType.IceResistance] = (Localizable("Resistência a Gelo"), true),
+        [StatType.LightningResistance] = (Localizable("Resistência a Raio"), true),
+        [StatType.DeathResistance] = (Localizable("Resistência a Morte"), true),
+        [StatType.PoisonResistance] = (Localizable("Resistência a Veneno"), true),
+        [StatType.AllResistances] = (Localizable("Todas as resistências"), true),
         [StatType.DamageBoost] = (Localizable("Dano total"), true)
     };
 

@@ -34,7 +34,7 @@ public sealed class CollapseAction(int stepCount, float stepSeconds) : IBossActi
             centers.Add(PickNextCenter(boss, centers[^1]));
         }
 
-        boss.Hazards.Add(new CollapseHazard(centers, SafeRadius, stepSeconds, boss.Traits.CollapseDamage));
+        boss.Unleash(new CollapseHazard(centers, SafeRadius, stepSeconds, boss.Traits.CollapseDamage));
         boss.Announce(Localize("COLAPSO! Fique dentro do círculo azul e siga o próximo!"));
     }
 

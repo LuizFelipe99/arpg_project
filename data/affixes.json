@@ -1148,5 +1148,119 @@
     ],
     "weight": 4,
     "classId": "arcanist"
+  },
+  {
+    "range": {
+      "stat": "FireResistance",
+      "minimum": 0.04,
+      "maximum": 0.1,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Shield",
+      "Helmet",
+      "Armor",
+      "Pants",
+      "Boots",
+      "Belt"
+    ],
+    "weight": 5,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "IceResistance",
+      "minimum": 0.04,
+      "maximum": 0.1,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Shield",
+      "Helmet",
+      "Armor",
+      "Pants",
+      "Boots",
+      "Belt"
+    ],
+    "weight": 5,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "LightningResistance",
+      "minimum": 0.04,
+      "maximum": 0.1,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Shield",
+      "Helmet",
+      "Armor",
+      "Pants",
+      "Boots",
+      "Belt"
+    ],
+    "weight": 5,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "DeathResistance",
+      "minimum": 0.04,
+      "maximum": 0.1,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Shield",
+      "Helmet",
+      "Armor",
+      "Pants",
+      "Boots",
+      "Belt"
+    ],
+    "weight": 5,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "PoisonResistance",
+      "minimum": 0.04,
+      "maximum": 0.1,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Shield",
+      "Helmet",
+      "Armor",
+      "Pants",
+      "Boots",
+      "Belt"
+    ],
+    "weight": 5,
+    "classId": null
+  },
+  {
+    "range": {
+      "stat": "AllResistances",
+      "minimum": 0.02,
+      "maximum": 0.04,
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
+    },
+    "slots": [
+      "Shield",
+      "Armor",
+      "Amulet",
+      "Ring"
+    ],
+    "weight": 4,
+    "classId": null,
+    "minimumRarityId": "rare",
+    "minimumItemLevel": 20
   }
 ]

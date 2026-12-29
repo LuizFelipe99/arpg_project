@@ -193,15 +193,15 @@ public partial class HordeChannel : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveStrike(float amount, float slow)
+    private void ReceiveStrike(float amount, int element, float slow)
     {
-        var isValid = float.IsFinite(amount) && amount >= 0f && float.IsFinite(slow);
+        var isValid = float.IsFinite(amount) && amount >= 0f && float.IsFinite(slow) && Enum.IsDefined((Element)element);
         if (!IsMirroring || !IsFromAuthority(SenderId) || !isValid)
         {
             return;
         }
 
-        _player.TakeDamage(amount, Mathf.Clamp(slow, 0f, 1f));
+        _player.TakeDamage(amount, (Element)element, Mathf.Clamp(slow, 0f, 1f));
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
@@ -436,7 +436,7 @@ public partial class HordeChannel : Node
 
     private void TrackRemotePlayer(int memberId, RemotePlayer remotePlayer)
     {
-        remotePlayer.Struck += (amount, slow) => RelayStrike(memberId, amount, slow);
+        remotePlayer.Struck += (amount, element, slow) => RelayStrike(memberId, amount, element, slow);
         if (!IsLeading)
         {
             return;
@@ -459,14 +459,14 @@ public partial class HordeChannel : Node
         }
     }
 
-    private void RelayStrike(int memberId, float amount, float slow)
+    private void RelayStrike(int memberId, float amount, Element element, float slow)
     {
         if (!IsLeading)
         {
             return;
         }
 
-        RpcId(memberId, MethodName.ReceiveStrike, amount, slow);
+        RpcId(memberId, MethodName.ReceiveStrike, amount, (int)element, slow);
     }
 
     private void ReportDeath(Enemy enemy, DamageHit hit)

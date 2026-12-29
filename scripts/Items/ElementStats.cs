@@ -24,6 +24,22 @@ public static class ElementStats
         [Element.Physical] = StatType.PhysicalSkillLevels
     };
 
+    private static readonly Dictionary<Element, StatType> ResistanceStats = new()
+    {
+        [Element.Fire] = StatType.FireResistance,
+        [Element.Ice] = StatType.IceResistance,
+        [Element.Lightning] = StatType.LightningResistance,
+        [Element.Death] = StatType.DeathResistance,
+        [Element.Poison] = StatType.PoisonResistance
+    };
+
+    public static IEnumerable<Element> ResistibleElements => ResistanceStats.Keys;
+
+    public static StatType? FindResistanceStat(Element element)
+    {
+        return ResistanceStats.TryGetValue(element, out var stat) ? stat : null;
+    }
+
     public static StatType? FindSkillLevelStat(Element element)
     {
         return SkillLevelStats.TryGetValue(element, out var stat) ? stat : null;

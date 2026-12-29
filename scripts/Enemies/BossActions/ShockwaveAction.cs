@@ -60,7 +60,7 @@ public sealed class ShockwaveAction : IBossAction
     {
         _hasStruck = true;
         var reach = boss.Layout.Bounds.Size.Length();
-        boss.Hazards.Add(new ShockwaveHazard(boss.GlobalPosition, WindupSeconds, boss.Traits.ShockwaveDamage, WaveSpeed, reach));
+        boss.Unleash(new ShockwaveHazard(boss.GlobalPosition, WindupSeconds, boss.Traits.ShockwaveDamage, WaveSpeed, reach));
         boss.Announce(Localize("ONDA DE CHOQUE! Esconda-se atrás de uma rocha!"));
         _waveSeconds = WindupSeconds + reach / WaveSpeed;
     }

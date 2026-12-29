@@ -73,6 +73,8 @@ public partial class CharacterStatSheet : VBoxContainer
             new(Localize("Redução de dano"), stats => $"{stats.DamageReduction * 100f:0}%", null),
             new(Localize("Chance de bloqueio"), stats => $"{stats.BlockChance * 100f:0.#}%", StatType.BlockChance)
         ]),
+        new(Localize($"Resistências (máximo {DamageFormula.MaximumResistance * 100f:0}%)"),
+            ElementStats.ResistibleElements.Select(CreateResistanceRow).ToArray()),
         new(Localize("Mana"),
         [
             new(Localize("Mana máxima"), stats => $"{stats.MaximumMana:0}", StatType.MaximumMana),
@@ -131,6 +133,15 @@ public partial class CharacterStatSheet : VBoxContainer
             label,
             stats => $"+{stats.GetElementBonus(element) * 100f:0.#}%",
             ElementStats.FindDamageStat(element));
+    }
+
+    private static StatRow CreateResistanceRow(Element element)
+    {
+        return new StatRow(
+            ElementNames.Describe(element),
+            stats => $"{stats.GetResistance(element) * 100f:0.#}%",
+            ElementStats.FindResistanceStat(element),
+            stats => stats.GetUncappedResistance(element));
     }
 
     private static StatRow CreateMinionCountRow(StatType stat)
@@ -202,11 +213,12 @@ public partial class CharacterStatSheet : VBoxContainer
 
     private string DescribeBonus(StatRow row)
     {
-        var bonus = row.BonusStat is { } bonusStat ? _character.Stats.GetBonus(bonusStat) : 0f;
+        var bonus = row.ReadBonus?.Invoke(_character.Stats)
+            ?? (row.BonusStat is { } bonusStat ? _character.Stats.GetBonus(bonusStat) : 0f);
         return bonus > 0f ? StatFormatter.DescribeBonus(row.BonusStat!.Value, MathF.Round(bonus, 3)) : NoBonus;
     }
 
-    private sealed record StatRow(string Label, Func<CharacterStats, string> FormatTotal, StatType? BonusStat);
+    private sealed record StatRow(string Label, Func<CharacterStats, string> FormatTotal, StatType? BonusStat, Func<CharacterStats, float>? ReadBonus = null);
 
     private sealed record StatSection(string Title, StatRow[] Rows);
 

@@ -14,7 +14,7 @@ public sealed class HourglassAction(int stepCount, float warningSeconds, float a
         if (!_hasStarted)
         {
             _hasStarted = true;
-            boss.Hazards.Add(new HourglassHazard(
+            boss.Unleash(new HourglassHazard(
                 boss.Layout.Bounds.GetCenter(), stepCount, warningSeconds, activeSeconds, boss.Traits.SandDamage));
             boss.Announce(Localize("Ampulheta! A areia troca de lado: fique nos quadrantes limpos."));
         }

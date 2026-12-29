@@ -34,7 +34,7 @@ public sealed class TidalWaveAction(int waveCount) : IBossAction
         var bounds = boss.Layout.Bounds;
         var gapCenter = bounds.GetCenter().Y + Mathf.Lerp(-GapRange, GapRange, boss.Random.NextSingle());
         var isMovingRight = _launchedWaves % 2 == 0 == _startsFromLeft;
-        boss.Hazards.Add(new TidalWaveHazard(bounds, isMovingRight, gapCenter, boss.Traits.SweepDamage));
+        boss.Unleash(new TidalWaveHazard(bounds, isMovingRight, gapCenter, boss.Traits.SweepDamage));
         _launchedWaves++;
         _timeUntilWave = _launchedWaves == waveCount ? FinalWaveSeconds : WaveInterval;
         return false;

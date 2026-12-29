@@ -39,6 +39,6 @@ public sealed class BlizzardAction : IBossAction
             .OrderBy(_ => boss.Random.Next())
             .Select(ZoneLayout.ToPosition)
             .ToList();
-        boss.Hazards.Add(new BlizzardHazard(route, ShelterRadius, boss.Traits.OrbDamage * StormDamageMultiplier));
+        boss.Unleash(new BlizzardHazard(route, ShelterRadius, boss.Traits.OrbDamage * StormDamageMultiplier));
     }
 }

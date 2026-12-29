@@ -21,6 +21,7 @@ public partial class BestiaryPanel : PanelContainer
     private static readonly Color LoreColor = new(0.82f, 0.79f, 0.74f);
     private static readonly Color DetailColor = new(0.7f, 0.68f, 0.78f);
     private static readonly Color ResistedColor = new(0.62f, 0.7f, 0.85f);
+    private static readonly Color AttackColor = new(0.95f, 0.66f, 0.5f);
     private static readonly Color WeakColor = new(0.55f, 0.85f, 0.5f);
 
     private readonly PanelTabs _tabs = new();
@@ -155,6 +156,8 @@ public partial class BestiaryPanel : PanelContainer
     {
         texts.AddChild(CreateText(entry.Lore, TextFontSize, LoreColor));
         texts.AddChild(CreateText(DescribeKills(entry), DetailFontSize, DetailColor));
+        texts.AddChild(CreateText(
+            Localize($"Ataca com: {ElementNames.Describe(enemy.AttackElement)}"), DetailFontSize, AttackColor));
         if (!_log.KnowsResistances(entry))
         {
             return;

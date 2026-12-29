@@ -47,9 +47,9 @@ public partial class BossFightChannel : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveHazard(int kind, float[] numbers, Vector2[] points, Color tint, bool flag)
+    private void ReceiveHazard(int element, int kind, float[] numbers, Vector2[] points, Color tint, bool flag)
     {
-        if (!IsFromAuthority || !Enum.IsDefined((HazardKind)kind) || _hazards.Layout is null)
+        if (!IsFromAuthority || !Enum.IsDefined((HazardKind)kind) || !Enum.IsDefined((Element)element) || _hazards.Layout is null)
         {
             return;
         }
@@ -60,7 +60,7 @@ public partial class BossFightChannel : Node
             return;
         }
 
-        _hazards.Add(hazard);
+        _hazards.Add(hazard, (Element)element);
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
@@ -85,7 +85,7 @@ public partial class BossFightChannel : Node
         boss.Announce(message);
     }
 
-    private void ShareHazard(IHazard hazard)
+    private void ShareHazard(IHazard hazard, Element element)
     {
         if (!Horde.IsLeading)
         {
@@ -98,6 +98,7 @@ public partial class BossFightChannel : Node
             RpcId(
                 memberId,
                 MethodName.ReceiveHazard,
+                (int)element,
                 (int)message.Kind,
                 message.Numbers,
                 message.Points,

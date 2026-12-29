@@ -61,14 +61,14 @@ public sealed class ChargeAction : IBossAction
             destination = nextPosition;
         }
 
-        boss.Hazards.Add(new ChargePathHazard(boss.GlobalPosition, destination, PathWidth, WindupSeconds));
+        boss.Unleash(new ChargePathHazard(boss.GlobalPosition, destination, PathWidth, WindupSeconds));
     }
 
     private void StrikeTargetsInReach(Boss boss)
     {
         foreach (var target in boss.FindTargetsNear(HitRadius).Where(_struckTargets.Add))
         {
-            target.TakeDamage(boss.Traits.LineDamage);
+            target.TakeDamage(boss.Traits.LineDamage, boss.Definition.AttackElement);
         }
     }
 

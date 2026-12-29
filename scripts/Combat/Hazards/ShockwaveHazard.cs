@@ -50,7 +50,7 @@ public sealed class ShockwaveHazard(Vector2 origin, float windupSeconds, float d
             return;
         }
 
-        player.TakeDamage(damage);
+        player.TakeDamage(damage, field.StrikingElement);
     }
 
     public void Draw(HazardField field)
