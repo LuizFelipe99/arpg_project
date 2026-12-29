@@ -189,7 +189,7 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
             .Where(affix => ReachesMinimumRarity(affix, rarity))
             .Where(affix => itemLevel >= affix.MinimumItemLevel)
             .Where(affix => MatchesFocusElement(affix, definition))
-            .Where(affix => SuitsBuild(affix, definition) && SuitsFamily(affix, definition))
+            .Where(affix => SuitsBuild(affix, definition))
             .ToList();
     }
 
@@ -208,12 +208,6 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
     {
         return definition.Build is not { } build
             || catalog.GetClassOrDefault(build.ClassId).BenefitsFrom(affix.Range.Stat);
-    }
-
-    private bool SuitsFamily(AffixDefinition affix, ItemDefinition definition)
-    {
-        return definition.FamilyId is not { } familyId
-            || catalog.ListFamilyClasses(familyId).Any(characterClass => characterClass.BenefitsFrom(affix.Range.Stat));
     }
 
     private bool ReachesMinimumRarity(AffixDefinition affix, RarityDefinition rarity)

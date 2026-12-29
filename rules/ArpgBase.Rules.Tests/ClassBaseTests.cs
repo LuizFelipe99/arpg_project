@@ -68,18 +68,34 @@ public sealed class ClassBaseTests
     }
 
     [Fact]
-    public void AClassBaseOnlyRollsWhatItsFamilyUses()
+    public void AClassBaseRollsTheSameBonusesAsACommonBase()
     {
         var lootGenerator = new LootGenerator(Catalog, new Random(8));
+        var rarity = Catalog.GetRarity("profane");
 
         foreach (var definition in ClassBases)
         {
-            var classes = Catalog.ListFamilyClasses(definition.FamilyId!).ToList();
-            var affixes = lootGenerator.ListAvailableAffixes(definition, Catalog.GetRarity("profane"), Level);
-            Assert.True(affixes.Select(affix => affix.Range.Stat).Distinct().Count() >= MinimumStatVariety, definition.Id);
-            Assert.All(affixes, affix => Assert.True(
-                classes.Any(characterClass => characterClass.BenefitsFrom(affix.Range.Stat)), $"{definition.Id} {affix.Range.Stat}"));
+            var commonBase = Catalog.Items.First(item => item.Slot == definition.Slot && item.FamilyId is null && !item.IsExclusive);
+            var expectedStats = ListStats(lootGenerator, commonBase with { BaseStat = definition.BaseStat, SecondBaseStat = definition.SecondBaseStat }, rarity);
+            var stats = ListStats(lootGenerator, definition, rarity);
+
+            Assert.Equal(expectedStats, stats);
+            Assert.True(stats.Count >= MinimumStatVariety, definition.Id);
         }
+    }
+
+    [Fact]
+    public void BossUniquesStayWithTheirClass()
+    {
+        var uniques = Catalog.Items.Where(item => item.IsUnique).ToList();
+
+        Assert.True(uniques.Count > 0);
+        Assert.All(uniques, unique => Assert.All(
+            Catalog.Classes,
+            characterClass => Assert.Equal(
+                Catalog.IsSameFamily(unique.ClassId, characterClass),
+                new Character(new() { ClassId = characterClass.Id }, Catalog).CanUse(unique))));
+        Assert.All(uniques, unique => Assert.True(unique.ClassId is not null, unique.Id));
     }
 
     [Fact]
@@ -94,7 +110,7 @@ public sealed class ClassBaseTests
     }
 
     [Fact]
-    public void EveryClassCanWearAnyClassBaseButShopsOfferItsOwn()
+    public void EveryClassCanWearAnyClassBaseButRewardsFavorItsOwn()
     {
         foreach (var characterClass in Catalog.Classes)
         {
@@ -102,5 +118,10 @@ public sealed class ClassBaseTests
             Assert.All(ClassBases, definition => Assert.True(character.CanUse(definition), definition.Id));
             Assert.All(ClassBases.Where(character.Suits), definition => Assert.Equal(characterClass.FamilyId, definition.FamilyId));
         }
+    }
+
+    private static List<StatType> ListStats(LootGenerator lootGenerator, ItemDefinition definition, RarityDefinition rarity)
+    {
+        return lootGenerator.ListAvailableAffixes(definition, rarity, Level).Select(affix => affix.Range.Stat).Distinct().ToList();
     }
 }
