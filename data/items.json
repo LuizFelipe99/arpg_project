@@ -706,7 +706,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: vida e força"
   },
@@ -731,7 +730,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: armadura e bloqueio"
   },
@@ -756,7 +754,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: armadura e dano físico"
   },
@@ -782,7 +779,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: movimento e velocidade de ataque"
   },
@@ -806,7 +802,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: vida e vida por abate"
   },
@@ -831,7 +826,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: dano físico e força"
   },
@@ -856,7 +850,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: velocidade de ataque e vitalidade"
   },
@@ -880,7 +873,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "viking",
     "familyId": "warrior",
     "focus": "Base de Guerreiro: bloqueio e vida por abate"
   },
@@ -905,7 +897,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: dano de habilidade e mana"
   },
@@ -930,7 +921,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: mana e dano de habilidade"
   },
@@ -955,7 +945,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: inteligência e regeneração de mana"
   },
@@ -981,7 +970,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: movimento e velocidade de conjuração"
   },
@@ -1006,7 +994,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: mana e recarga"
   },
@@ -1031,7 +1018,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: dano de habilidade e inteligência"
   },
@@ -1057,7 +1043,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: velocidade de conjuração e dano de habilidade"
   },
@@ -1082,7 +1067,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "arcanist",
     "familyId": "mage",
     "focus": "Base de Mago: mana e recarga"
   },
@@ -1107,7 +1091,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: destreza e chance crítica"
   },
@@ -1132,7 +1115,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: vida e velocidade de ataque"
   },
@@ -1157,7 +1139,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: destreza e dano crítico"
   },
@@ -1183,7 +1164,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: movimento e chance crítica"
   },
@@ -1208,7 +1188,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: destreza e velocidade de ataque"
   },
@@ -1233,7 +1212,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: dano crítico e destreza"
   },
@@ -1259,7 +1237,6 @@
     "element": null,
     "isTwoHanded": false,
     "classId": null,
-    "affixClassId": "volley",
     "familyId": "archer",
     "focus": "Base de Arqueiro: chance crítica e velocidade de ataque"
   }
