@@ -14,6 +14,7 @@ public partial class GameRoom : Node
     private readonly Dictionary<int, string> _memberNames = [];
 
     private Character _character = null!;
+    private bool _isInitialized;
 
     public event Action? Changed;
     public event Action<string>? Notified;
@@ -58,6 +59,7 @@ public partial class GameRoom : Node
         Chat = new RoomChatChannel { Name = "RoomChatChannel" };
         AddChild(Chat);
         Chat.Initialize(this);
+        _isInitialized = true;
         Multiplayer.PeerConnected += GreetMember;
         Multiplayer.PeerDisconnected += ForgetMember;
         Multiplayer.ConnectedToServer += HandleConnection;
@@ -67,6 +69,11 @@ public partial class GameRoom : Node
 
     public override void _ExitTree()
     {
+        if (!_isInitialized)
+        {
+            return;
+        }
+
         Multiplayer.PeerConnected -= GreetMember;
         Multiplayer.PeerDisconnected -= ForgetMember;
         Multiplayer.ConnectedToServer -= HandleConnection;

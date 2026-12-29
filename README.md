@@ -47,7 +47,8 @@ Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_pr
 ```powershell
 python tools/art/brand/render_scene.py --scene icon --output build/icon.png --size 1400 --samples 200
 python tools/art/brand/render_scene.py --scene banner --output build/banner.png --size 1300
-python tools/art/brand/compose_brand.py --icon build/icon.png --banner build/banner.png
+python tools/art/brand/render_scene.py --scene panorama --output build/panorama.png --size 1080 --samples 90
+python tools/art/brand/compose_brand.py --icon build/icon.png --banner build/banner.png --panorama build/panorama.png
 ```
 
 - **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
@@ -194,6 +195,10 @@ A cada merge que publica versão, `.github/workflows/release.yml` também gera o
 A roda do mouse muda o zoom da câmera em passos de 10%, de 60% (mais afastado) a 120% (mais perto), com uma transição suave de 0,25 s. Ela não age com o ponteiro sobre janelas, e o zoom escolhido fica em `user://settings.json` para todos os personagens; configurações antigas começam em 100%. Com a câmera mais afastada, os saltos do Golpe Cintilante parecem menores na tela, e ele passa a mirar também os inimigos que só aparecem com o zoom afastado, sempre dentro do alcance de 280.
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. No co-op, a barra de vida também aparece sobre os amigos que estão no mesmo lugar, com a mesma opção; a mana deles não aparece. A vida vai junto com o movimento, 20 vezes por segundo (`TownPresence`), então `ProtocolVersion` subiu para 18.
+
+**Visual da interface.** Janelas, botões, campos e barras seguem o launcher: azul-escuro, bordas de aço com cantos cortados e brilho do portal. Quase tudo sai de `assets/ui/theme.tres`; `FacetedStyleBox` desenha as janelas e os botões, então ficam nítidos em qualquer resolução, e `SlotStyles` desenha os espaços de item na cor da raridade. As cores usadas em código ficam em `InterfacePalette` (`scripts/Interface/Theming`). Uma janela nova usa a variação `GameWindow`, o botão principal da tela usa `PrimaryButton` e o de fechar usa `CloseButton`. Amarelo fica para ouro, pontos livres e missões. O fundo da bolsa sai de `tools/art/ui/generate_equipment_background.py`.
+
+**Tela de carregamento.** Toda troca de tela passa por `GameSession.OpenScene`, que abre a `LoadingScreen`: o elmo no portal, com o anel acendendo conforme carrega e o nome da etapa embaixo. O arquivo da cena carrega em segundo plano, e `Game` se monta em etapas (`LoadInStages`), parado e escondido até terminar. Uma cena que demora para montar implementa `ILoadingScene`.
 
 **Tamanho da interface.** O jogo é desenhado sobre uma área lógica de 1280x720 e esticado até o monitor, então em 1920x1080 tudo cresceria 50%. A opção **Tamanho da interface**, em Configurações, reduz isso: **Compacta** (80%, padrão), **Média** (90%) e **Grande** (100%). Vale na hora, para o HUD e todas as janelas, com o texto redesenhado no tamanho certo. O mundo não muda de tamanho: a `PlayerCamera` compensa a escala no zoom. Em janelas de 1280x720 não há o que reduzir, e a interface nunca fica menor que esse desenho original. A conta fica em `InterfaceScale`.
 

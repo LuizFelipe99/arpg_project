@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Mobile;
@@ -11,9 +12,9 @@ public partial class MoveStick : Control
     private const float ZoneHeightRatio = 0.68f;
 
     private static readonly Vector2 RestOffset = new(150f, -150f);
-    private static readonly Color BaseColor = new(0.06f, 0.05f, 0.1f, 0.4f);
-    private static readonly Color RimColor = new(0.85f, 0.68f, 0.38f, 0.5f);
-    private static readonly Color KnobColor = new(0.85f, 0.75f, 0.55f, 0.6f);
+    private static readonly Color BaseColor = InterfacePalette.Night with { A = 0.4f };
+    private static readonly Color RimColor = InterfacePalette.Portal with { A = 0.5f };
+    private static readonly Color KnobColor = InterfacePalette.Muted with { A = 0.6f };
 
     private int? _touchIndex;
     private Vector2 _center;

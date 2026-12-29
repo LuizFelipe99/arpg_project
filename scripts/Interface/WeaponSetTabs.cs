@@ -10,7 +10,7 @@ public partial class WeaponSetTabs : HBoxContainer
     private static string EmptySetText => Localize("vazio");
 
     private static readonly Vector2 TabSize = new(44f, 22f);
-    private static readonly Color ActiveColor = new(1f, 0.85f, 0.4f);
+    private static readonly Color ActiveColor = new(1.4f, 1.4f, 1.4f);
     private static readonly Color InactiveColor = new(1f, 1f, 1f, 0.55f);
 
     private readonly List<Button> _tabButtons = [];

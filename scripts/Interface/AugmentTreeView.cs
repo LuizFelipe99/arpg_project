@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -34,9 +35,9 @@ public partial class AugmentTreeView : Control
         new(new Vector2(464f, 344f), new Vector2(550f, 216f), [new Vector2(500f, 84f), new Vector2(600f, 84f)])
     ];
 
-    private static readonly Color InactiveNameColor = new(0.72f, 0.69f, 0.8f);
-    private static readonly Color InactiveLinkColor = new(0.25f, 0.22f, 0.3f);
-    private static readonly Color RootBackgroundColor = new(0.06f, 0.05f, 0.09f);
+    private static readonly Color InactiveNameColor = InterfacePalette.Muted;
+    private static readonly Color InactiveLinkColor = InterfacePalette.Groove;
+    private static readonly Color RootBackgroundColor = InterfacePalette.Night;
 
     private readonly Dictionary<AugmentDefinition, RankButton> _buttonsByAugment = [];
 

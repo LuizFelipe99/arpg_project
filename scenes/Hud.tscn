@@ -21,12 +21,11 @@
 [ext_resource type="Script" path="res://scripts/Interface/MinimapView.cs" id="7"]
 [ext_resource type="Script" path="res://scripts/Interface/BossBar.cs" id="8"]
 [ext_resource type="Script" path="res://scripts/Interface/ItemTooltip.cs" id="15"]
-[ext_resource type="Texture2D" path="res://assets/ui/window.png" id="16"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="19"]
 [ext_resource type="Texture2D" path="res://assets/ui/equipment_background.png" id="17"]
 
 [sub_resource type="StyleBoxFlat" id="bar_background"]
-bg_color = Color(0.05, 0.045, 0.07, 0.85)
+bg_color = Color(0.02, 0.043, 0.075, 0.85)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -38,17 +37,6 @@ corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxTexture" id="panel"]
-content_margin_left = 20.0
-content_margin_top = 16.0
-content_margin_right = 20.0
-content_margin_bottom = 16.0
-texture = ExtResource("16")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
 
 [node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_controlsLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
@@ -225,7 +213,7 @@ offset_top = -330.0
 offset_right = 794.0
 offset_bottom = 310.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("4")
 
 [node name="AugmentPanel" type="PanelContainer" parent="." node_paths=PackedStringArray("_titleLabel", "_pointsLabel", "_treeView", "_summaryLabel", "_resetButton", "_backButton")]
@@ -239,7 +227,7 @@ offset_top = -320.0
 offset_right = 500.0
 offset_bottom = 260.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("20")
 _titleLabel = NodePath("Content/TitleLabel")
 _pointsLabel = NodePath("Content/PointsLabel")
@@ -307,7 +295,7 @@ offset_top = -332.0
 offset_right = 498.0
 offset_bottom = 332.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("5")
 _mapView = NodePath("Content/MapView")
 _actRow = NodePath("Content/Header/ActRow")
@@ -363,7 +351,7 @@ offset_top = 6.0
 offset_right = -4.0
 offset_bottom = 714.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("2")
 _equipmentArea = NodePath("Content/EquipmentArea")
 _inventoryGrid = NodePath("Content/InventoryScroll/InventoryGrid")
@@ -392,12 +380,13 @@ horizontal_alignment = 1
 [node name="CloseButton" type="Button" parent="InventoryPanel/Content/Header"]
 custom_minimum_size = Vector2(34, 30)
 focus_mode = 0
-text = "X"
+theme_type_variation = &"CloseButton"
 
 [node name="EquipmentArea" type="TextureRect" parent="InventoryPanel/Content"]
 custom_minimum_size = Vector2(428, 280)
 mouse_filter = 1
 texture = ExtResource("17")
+expand_mode = 1
 
 [node name="AttackLabel" type="Label" parent="InventoryPanel/Content/EquipmentArea"]
 offset_left = 14.0
@@ -451,7 +440,7 @@ offset_top = 60.0
 offset_right = 630.0
 offset_bottom = 670.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("40")
 
 [node name="MerchantPanel" type="PanelContainer" parent="."]
@@ -462,7 +451,7 @@ offset_top = 80.0
 offset_right = 484.0
 offset_bottom = 480.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("42")
 
 [node name="RoomPanel" type="PanelContainer" parent="."]
@@ -473,7 +462,7 @@ offset_top = 130.0
 offset_right = 484.0
 offset_bottom = 330.0
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 script = ExtResource("41")
 
 [node name="ItemTooltip" type="HBoxContainer" parent="."]
@@ -502,7 +491,7 @@ _panel = NodePath("Center/Panel")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.02, 0.02, 0.03, 0.6)
+color = Color(0.015, 0.035, 0.06, 0.6)
 
 [node name="Center" type="CenterContainer" parent="GameMenu"]
 anchors_preset = 15
@@ -512,7 +501,7 @@ mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="GameMenu/Center"]
 theme = ExtResource("19")
-theme_override_styles/panel = SubResource("panel")
+theme_type_variation = &"GameWindow"
 
 [node name="TransitionCover" type="ColorRect" parent="."]
 modulate = Color(1, 1, 1, 0)
@@ -520,4 +509,4 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.02, 0.02, 0.03, 1)
+color = Color(0.015, 0.035, 0.06, 1)

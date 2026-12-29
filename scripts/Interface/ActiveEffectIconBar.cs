@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using Godot;
@@ -7,8 +8,8 @@ namespace ArpgBase.Interface;
 public partial class ActiveEffectIconBar : HBoxContainer
 {
     private const int IconSpacing = 6;
-    private const string TitleColorHex = "f2e6c8";
-    private const string MutedColorHex = "a8a3b8";
+    private const string TitleColorHex = InterfacePalette.TitleHex;
+    private const string MutedColorHex = InterfacePalette.MutedHex;
     private static string BoonTitle => Localize("Bônus");
     private static string BaneTitle => Localize("Risco");
 

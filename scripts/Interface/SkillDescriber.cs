@@ -1,6 +1,7 @@
 using System.Text;
 using ArpgBase.Combat;
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -9,7 +10,7 @@ namespace ArpgBase.Interface;
 
 public sealed class SkillDescriber(GameCatalog catalog, Character character)
 {
-    private const string MutedColor = "8c879c";
+    private const string MutedColor = InterfacePalette.MutedHex;
     private const string HighlightColor = "ffd966";
     private const string WarningColor = "ff7a6b";
     private const string NextRankColor = "86d98f";

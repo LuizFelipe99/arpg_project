@@ -1,6 +1,7 @@
 using ArpgBase.Accounts;
 using ArpgBase.Chat;
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Mobile;
 using ArpgBase.Online;
@@ -19,7 +20,7 @@ public partial class ChatPanel : PanelContainer
 
     private static readonly ChatScope[] TabScopes = [ChatScope.Local, ChatScope.Global, ChatScope.Trade];
     private static readonly Vector2 MobilePosition = new(312f, 8f);
-    private static readonly Color BackgroundColor = new(0.04f, 0.03f, 0.07f, 0.82f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.82f };
 
     private readonly StyleBoxFlat _background = new()
     {

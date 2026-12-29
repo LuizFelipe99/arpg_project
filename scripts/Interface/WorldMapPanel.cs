@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.World;
@@ -13,7 +14,7 @@ public partial class WorldMapPanel : PanelContainer
     private static string ZoneTravelHint => Localize("Clique para viajar.");
     private static string ZoneViewOnlyHint => Localize("Vá a um waypoint para viajar.");
 
-    private static readonly Color LockedDifficultyColor = new(0.45f, 0.43f, 0.5f);
+    private static readonly Color LockedDifficultyColor = InterfacePalette.Muted;
 
     [Export] private WorldMapView _mapView = null!;
     [Export] private Label _detailsLabel = null!;

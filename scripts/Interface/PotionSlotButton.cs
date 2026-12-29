@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -9,7 +10,7 @@ public partial class PotionSlotButton : Button
     private const int CountFontSize = 12;
     private const int OutlineSize = 4;
 
-    private static readonly Color KeyColor = new(1f, 0.85f, 0.45f);
+    private static readonly Color KeyColor = InterfacePalette.Portal;
     private static readonly Color CountColor = new(1f, 0.95f, 0.8f);
     private static readonly Color OutlineColor = new(0f, 0f, 0f, 0.9f);
     private static readonly Color EmptyTint = new(1f, 1f, 1f, 0.3f);

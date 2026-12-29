@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using Godot;
@@ -11,9 +12,9 @@ public partial class CharacterStatSheet : VBoxContainer
     private const int FontSize = 14;
 
     private static string[] TabTitles => [Localize("Base"), Localize("Ofensivo"), Localize("Defensivo")];
-    private static readonly Color HeadingColor = new(0.93f, 0.72f, 0.28f);
+    private static readonly Color HeadingColor = InterfacePalette.Portal;
     private static readonly Color BonusColor = new(0.5f, 0.85f, 0.55f);
-    private static readonly Color MutedColor = new(0.55f, 0.53f, 0.61f);
+    private static readonly Color MutedColor = InterfacePalette.Muted;
 
     private static StatSection[] BaseSections =>
     [

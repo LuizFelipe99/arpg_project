@@ -10,7 +10,7 @@ public partial class GroupMemberFrame : Control
 
     private static readonly Color NameColor = new("9fd8ff");
     private static readonly Color ValueColor = new("f4ece0");
-    private static readonly Color LevelColor = new("f2d48a");
+    private static readonly Color LevelColor = new("e4f1fa");
     private static readonly Color DistantColor = new("c3bdd0");
     private static readonly Color DownColor = new("ff8a80");
     private static readonly Color NearbyTint = Colors.White;

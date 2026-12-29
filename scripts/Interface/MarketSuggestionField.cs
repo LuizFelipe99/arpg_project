@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -89,8 +90,8 @@ public partial class MarketSuggestionField : LineEdit
     {
         var style = new StyleBoxFlat
         {
-            BgColor = new Color(0.07f, 0.06f, 0.11f, 0.98f),
-            BorderColor = new Color(0.93f, 0.72f, 0.28f),
+            BgColor = InterfacePalette.Night with { A = 0.98f },
+            BorderColor = InterfacePalette.Portal,
             ContentMarginLeft = 6f,
             ContentMarginRight = 6f,
             ContentMarginTop = 4f,

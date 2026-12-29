@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -15,7 +16,7 @@ public partial class SkillTreeBoard : VBoxContainer
     private const float StyleTextWidth = 700f;
     private const float StyleTextLightening = 0.35f;
 
-    private static readonly Color DescriptionColor = new(0.68f, 0.65f, 0.75f);
+    private static readonly Color DescriptionColor = InterfacePalette.Muted;
     private static readonly Color LockColor = new(0.85f, 0.55f, 0.45f);
     private static readonly Color ChoiceColor = new(0.55f, 0.85f, 0.6f);
 

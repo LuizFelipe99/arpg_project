@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -8,7 +9,7 @@ public static class StatLineDescriber
     private const float WeakQualityLimit = 0.34f;
     private const float NearMaximumQualityLimit = 0.85f;
     private const string QualityMark = "•";
-    private const string RangeColorHex = "9c95a8";
+    private const string RangeColorHex = InterfacePalette.MutedHex;
     private const string WeakColorHex = "a8665d";
     private const string GoodColorHex = "8fb879";
     private const string NearMaximumColorHex = "6cc4e8";

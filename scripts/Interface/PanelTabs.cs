@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -6,7 +7,7 @@ public partial class PanelTabs : HBoxContainer
 {
     private const int DefaultFontSize = 14;
 
-    private static readonly Color ActiveTitleColor = new(1f, 0.85f, 0.45f);
+    private static readonly Color ActiveTitleColor = InterfacePalette.Portal;
     private static readonly StyleBoxFlat ActiveStyle = CreateActiveStyle();
 
     private readonly List<Button> _tabButtons = [];
@@ -40,14 +41,16 @@ public partial class PanelTabs : HBoxContainer
     {
         var style = new StyleBoxFlat
         {
-            BgColor = new Color(0.32f, 0.24f, 0.1f),
-            BorderColor = new Color(0.93f, 0.72f, 0.28f),
+            BgColor = InterfacePalette.Chosen,
+            BorderColor = InterfacePalette.Portal,
             ContentMarginLeft = 12f,
             ContentMarginRight = 12f,
             ContentMarginTop = 4f,
             ContentMarginBottom = 4f
         };
-        style.SetBorderWidthAll(2);
+        style.SetBorderWidthAll(1);
+        style.SetCornerRadiusAll(7);
+        style.CornerDetail = 1;
         return style;
     }
 

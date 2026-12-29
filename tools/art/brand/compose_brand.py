@@ -198,7 +198,7 @@ def create_swirl(width, height):
     return strength, halo
 
 
-def save_banner(render):
+def save_portal(render, output_path):
     width, height = render.size
     clouds = value_noise(width, height, width // 5, 31)[..., None]
     y = (np.arange(height) / height)[:, None, None]
@@ -213,20 +213,23 @@ def save_banner(render):
     mist.putalpha(Image.fromarray((np.clip(fog, 0, 1) * 150).astype(np.uint8)))
     picture.alpha_composite(mist)
     add_snow(picture, 12)
-    shade = 0.3 + 0.7 * np.clip(radial(width, height, 0.5, 0.44, 0.72, 0.95) * 1.9, 0, 1)
+    shade = 0.3 + 0.7 * np.clip(radial(width, height, 0.5, 0.44, 1.215 * height / width, 0.95) * 1.9, 0, 1)
     picture = to_image(np.asarray(picture.convert("RGB"), dtype=float) * shade[..., None])
-    picture.convert("RGB").save(LAUNCHER_ASSETS / "background.jpg", quality=88, optimize=True, progressive=True)
+    picture.convert("RGB").save(output_path, quality=88, optimize=True, progressive=True)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--icon", type=Path)
     parser.add_argument("--banner", type=Path)
+    parser.add_argument("--panorama", type=Path)
     arguments = parser.parse_args()
     if arguments.icon:
         save_icons(Image.open(arguments.icon).convert("RGBA"))
     if arguments.banner:
-        save_banner(Image.open(arguments.banner).convert("RGBA"))
+        save_portal(Image.open(arguments.banner).convert("RGBA"), LAUNCHER_ASSETS / "background.jpg")
+    if arguments.panorama:
+        save_portal(Image.open(arguments.panorama).convert("RGBA"), GAME_ICONS / "portal.jpg")
 
 
 if __name__ == "__main__":

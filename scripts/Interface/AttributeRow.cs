@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using Godot;
 
@@ -9,7 +10,7 @@ public partial class AttributeRow : HBoxContainer
     private const int NameFontSize = 15;
     private const int ValueFontSize = 16;
 
-    private static readonly Color PrimaryColor = new(0.94f, 0.81f, 0.53f);
+    private static readonly Color PrimaryColor = InterfacePalette.Portal;
     private static readonly Color ImprovedColor = new(0.5f, 0.85f, 0.55f);
 
     private readonly Button _investButton = new();

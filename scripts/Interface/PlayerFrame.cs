@@ -9,7 +9,7 @@ public partial class PlayerFrame : Control
 
     private static readonly Color NameColor = new("e0393e");
     private static readonly Color ValueColor = new("f4ece0");
-    private static readonly Color LevelColor = new("f2d48a");
+    private static readonly Color LevelColor = new("e4f1fa");
     private static readonly Color ParagonColor = new("d6c2ff");
 
     private readonly PlayerFrameArt _art = new();

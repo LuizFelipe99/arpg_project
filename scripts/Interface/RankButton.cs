@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -15,9 +16,9 @@ public partial class RankButton : Button
 {
     private const int LabelFontSize = 12;
 
-    private static readonly Color LockedColor = new(0.27f, 0.25f, 0.33f);
+    private static readonly Color LockedColor = InterfacePalette.Groove;
     private static readonly Color LockedTint = new(0.3f, 0.3f, 0.34f);
-    private static readonly Color BackgroundColor = new(0.09f, 0.08f, 0.12f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night;
     private static readonly Color BadgeColor = new(1f, 0.85f, 0.4f);
     private static readonly Color BonusRankColor = new(0.5f, 0.95f, 0.55f);
 

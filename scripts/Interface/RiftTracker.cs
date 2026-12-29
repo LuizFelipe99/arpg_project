@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Rifts;
 using Godot;
 
@@ -6,7 +7,7 @@ namespace ArpgBase.Interface;
 public partial class RiftTracker : VBoxContainer
 {
     private static readonly Color OverTimeColor = new(1f, 0.45f, 0.4f);
-    private static readonly Color StatusColor = new(0.92f, 0.9f, 0.96f);
+    private static readonly Color StatusColor = InterfacePalette.Frost;
     private static readonly Color RulesColor = new(1f, 0.78f, 0.55f);
     private static readonly Color RemainingColor = new(0.85f, 0.8f, 1f);
 
@@ -32,7 +33,7 @@ public partial class RiftTracker : VBoxContainer
         _titleLabel.Modulate = riftColor;
         _rulesLabel.Modulate = RulesColor;
         _remainingLabel.Modulate = RemainingColor;
-        _progressBar.AddThemeStyleboxOverride("background", CreateBox(new Color(0.08f, 0.06f, 0.1f, 0.85f)));
+        _progressBar.AddThemeStyleboxOverride("background", CreateBox(InterfacePalette.Night with { A = 0.85f }));
         _progressBar.AddThemeStyleboxOverride("fill", CreateBox(riftColor.Darkened(0.15f)));
         AddChild(_titleLabel);
         AddChild(_progressBar);

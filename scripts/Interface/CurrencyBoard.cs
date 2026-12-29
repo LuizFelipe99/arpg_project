@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -10,8 +11,8 @@ public partial class CurrencyBoard : VBoxContainer
     private const int TitleFontSize = 13;
     private const int WideGroupColumns = 8;
 
-    private static readonly Color GroupTitleColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly Color EmptyCellColor = new(0.1f, 0.09f, 0.13f, 0.7f);
+    private static readonly Color GroupTitleColor = InterfacePalette.Portal;
+    private static readonly Color EmptyCellColor = InterfacePalette.Night with { A = 0.7f };
 
     private readonly List<CurrencySlotButton> _slotButtons = [];
 

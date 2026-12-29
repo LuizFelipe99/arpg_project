@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Mobile;
 using ArpgBase.Players;
@@ -7,7 +8,7 @@ namespace ArpgBase.Interface;
 
 public sealed class ItemDescriber(GameCatalog catalog, Character character)
 {
-    private const string MutedColorHex = "9c95a8";
+    private const string MutedColorHex = InterfacePalette.MutedHex;
     private const string GainColorHex = "7fe08a";
     private const string LossColorHex = "ff7a6b";
     private const string AnchorColorHex = "7fa8e0";

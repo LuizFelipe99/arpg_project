@@ -1,4 +1,5 @@
 using ArpgBase.Contracts;
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -8,8 +9,8 @@ public partial class ContractTrackerView : VBoxContainer
     private const int TitleFontSize = 12;
     private const int LineFontSize = 12;
 
-    private static readonly Color TitleColor = new(0.95f, 0.8f, 0.45f);
-    private static readonly Color PendingColor = new(0.9f, 0.88f, 0.94f);
+    private static readonly Color TitleColor = InterfacePalette.Portal;
+    private static readonly Color PendingColor = InterfacePalette.Frost;
     private static readonly Color DoneColor = new(0.55f, 0.85f, 0.5f);
 
     private readonly Label _titleLabel = CreateLabel(TitleFontSize);
