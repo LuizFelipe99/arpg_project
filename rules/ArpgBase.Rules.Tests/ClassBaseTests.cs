@@ -63,7 +63,8 @@ public sealed class ClassBaseTests
             var crafted = crafter.Apply(item, essence, chosenStat)!;
 
             Assert.Equal(item.Stats.Take(2).ToList(), crafted.Stats.Take(2).ToList());
-            Assert.False(crafter.ListChoosableAffixes(item, Catalog.GetEssence("anchor")).Any(roll => definition.HasImplicit(roll.Stat)));
+            Assert.DoesNotContain(
+                crafter.ListChoosableAffixes(item, Catalog.GetEssence("anchor")), roll => definition.HasImplicit(roll.Stat));
         }
     }
 
