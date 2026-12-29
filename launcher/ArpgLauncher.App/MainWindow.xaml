@@ -103,8 +103,12 @@
 
         <Border BorderBrush="{StaticResource GoldEdge}" BorderThickness="1.5" IsHitTestVisible="False" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,8,0">
-            <Button Style="{StaticResource WindowButton}" Tag="M 0,0 L 12,0" ToolTip="Minimizar" AutomationProperties.Name="Minimizar" Click="HandleMinimizeClick" />
-            <Button Style="{StaticResource WindowButton}" Tag="M 0,0 L 11,11 M 11,0 L 0,11" ToolTip="Fechar" AutomationProperties.Name="Fechar" Click="HandleCloseClick" />
+            <Button Style="{StaticResource WindowButton}" ToolTip="Minimizar" AutomationProperties.Name="Minimizar" Click="HandleMinimizeClick">
+                <Path Style="{StaticResource WindowButtonSymbol}" Data="M 0,1 L 12,1" />
+            </Button>
+            <Button Style="{StaticResource WindowButton}" ToolTip="Fechar" AutomationProperties.Name="Fechar" Click="HandleCloseClick">
+                <Path Style="{StaticResource WindowButtonSymbol}" Data="M 0,0 L 11,11 M 11,0 L 0,11" />
+            </Button>
         </StackPanel>
     </Grid>
 </Window>
