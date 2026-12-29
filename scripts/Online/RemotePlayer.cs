@@ -1,3 +1,4 @@
+using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Players;
@@ -20,7 +21,7 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
     private float _secondsSinceAttack;
     private float _healthRatio = 1f;
 
-    public event Action<float, float>? Struck;
+    public event Action<float, Element, float>? Struck;
 
     public bool CanBeTargeted => _playback.HasStarted;
 
@@ -45,9 +46,9 @@ public partial class RemotePlayer : Node2D, IEnemyTarget
         GetNode<Label>("NameLabel").Text = DescribeMember(look);
     }
 
-    public void TakeDamage(float amount, float slow = 0f)
+    public void TakeDamage(float amount, Element element, float slow = 0f)
     {
-        Struck?.Invoke(amount, slow);
+        Struck?.Invoke(amount, element, slow);
     }
 
     public void Follow(double sentSeconds, PlayerMotion motion)

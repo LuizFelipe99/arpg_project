@@ -48,7 +48,7 @@ public sealed class SporeAction(float fuseSeconds) : IBossAction
         }
 
         var traits = boss.Traits;
-        boss.Hazards.Add(new SporeBurstHazard(
+        boss.Unleash(new SporeBurstHazard(
             survivors.Select(spore => spore.GlobalPosition).ToList(), BurstRadius, BurstWarningSeconds, traits.SporeBurstDamage));
         if (target is not Player player)
         {

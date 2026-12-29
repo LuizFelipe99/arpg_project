@@ -36,7 +36,7 @@
     },
     {
       "slot": "Armor",
-      "name": "Resistência",
+      "name": "Robustez",
       "description": "vida, armadura e regeneração; nunca dano ou velocidade",
       "signatureStats": [
         "MaximumHealth",

@@ -74,7 +74,7 @@ public partial class MiniBossLair : MapMechanicSite
             _miniBoss.GlobalPosition,
             _rules.SlamRadius,
             _rules.SlamDelaySeconds,
-            _miniBoss.AttackDamage * _rules.SlamDamageMultiplier));
+            _miniBoss.AttackDamage * _rules.SlamDamageMultiplier), _miniBoss.Definition.AttackElement);
     }
 
     private void Defeat()

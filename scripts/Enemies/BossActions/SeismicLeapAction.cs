@@ -46,7 +46,7 @@ public sealed class SeismicLeapAction(int leapCount) : IBossAction
         _start = boss.GlobalPosition;
         _landing = FindLanding(boss, target.GlobalPosition);
         var traits = boss.Traits;
-        boss.Hazards.Add(new SeismicLeapHazard(
+        boss.Unleash(new SeismicLeapHazard(
             _landing, traits.LeapRadius, traits.QuakeRadius, FlightSeconds, traits.LeapDamage, traits.ParalysisSeconds));
         EnterStage(LeapStage.Flying);
         return false;

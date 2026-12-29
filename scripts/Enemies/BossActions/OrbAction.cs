@@ -36,7 +36,7 @@ public sealed class OrbAction(int phase) : IBossAction
         for (var orbIndex = 0; orbIndex < orbCount; orbIndex++)
         {
             var direction = Vector2.FromAngle(Mathf.Tau * (orbIndex + offsetInOrbs) / orbCount);
-            boss.Hazards.Add(new OrbHazard(
+            boss.Unleash(new OrbHazard(
                 boss.GlobalPosition, direction * OrbSpeed, boss.Traits.OrbDamage, 0f, boss.SignatureColor));
         }
     }

@@ -99,7 +99,7 @@ public partial class Minion : Node2D, IDecoy
         Summoner.Minions.Remove(this);
     }
 
-    public void TakeDamage(float amount, float slow = 0f)
+    public void TakeDamage(float amount, Element element, float slow = 0f)
     {
         if (!IsStanding)
         {
@@ -107,7 +107,7 @@ public partial class Minion : Node2D, IDecoy
         }
 
         var stats = Summoner.Character.Stats;
-        _healthRatio -= amount * (1f - stats.DamageReduction) / (stats.MaximumHealth * _orders.Squad.HealthRatio);
+        _healthRatio -= stats.CalculateDamageTaken(amount, element) / (stats.MaximumHealth * _orders.Squad.HealthRatio);
         if (_healthRatio > 0f)
         {
             return;

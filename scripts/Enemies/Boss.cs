@@ -1,4 +1,5 @@
 using ArpgBase.Combat;
+using ArpgBase.Combat.Hazards;
 using ArpgBase.Enemies.BossActions;
 using ArpgBase.Enemies.BossPatterns;
 using ArpgBase.Players;
@@ -71,6 +72,11 @@ public partial class Boss : Enemy
         Layout = layout;
         Random = random;
         _spawnMinion = spawnMinion;
+    }
+
+    public void Unleash(IHazard hazard)
+    {
+        Hazards.Add(hazard, Definition.AttackElement);
     }
 
     public override void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)

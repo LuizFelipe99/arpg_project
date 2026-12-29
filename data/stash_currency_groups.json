@@ -12,6 +12,12 @@
     "rows": 4
   },
   {
+    "id": "defensive_gems",
+    "name": "Gemas defensivas",
+    "columns": 7,
+    "rows": 4
+  },
+  {
     "id": "others",
     "name": "Fragmentos e outros",
     "columns": 6,

@@ -41,7 +41,7 @@ public sealed class TentacleSlamAction(int phase) : IBossAction
         {
             var origin = isVertical ? new Vector2(offset, 0f) : new Vector2(0f, offset);
             var destination = isVertical ? new Vector2(offset, bounds.End.Y) : new Vector2(bounds.End.X, offset);
-            boss.Hazards.Add(new LineBlastHazard(
+            boss.Unleash(new LineBlastHazard(
                 origin, destination, StripeWidth * 0.94f, WarningSeconds, boss.Traits.LineDamage, boss.SignatureColor));
         }
     }

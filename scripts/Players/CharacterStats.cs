@@ -107,6 +107,23 @@ public sealed class CharacterStats
     public float DamageReduction => 1f - (1f - _baseDamageReduction) * (1f - ArmorDamageReduction);
     public float BlockChance => Math.Min(MaximumBlockChance, GetBonus(StatType.BlockChance));
 
+    public float GetUncappedResistance(Element element)
+    {
+        return ElementStats.FindResistanceStat(element) is { } stat
+            ? GetBonus(stat) + GetBonus(StatType.AllResistances)
+            : 0f;
+    }
+
+    public float GetResistance(Element element)
+    {
+        return Math.Min(DamageFormula.MaximumResistance, GetUncappedResistance(element));
+    }
+
+    public float CalculateDamageTaken(float amount, Element element)
+    {
+        return DamageFormula.ApplyResistance(amount * (1f - DamageReduction), GetResistance(element), 0f);
+    }
+
     public int GetAttributeValue(CharacterAttribute attribute) => _attributeValues[attribute];
 
     public float GetItemBonus(StatType stat) => _itemBonuses.GetValueOrDefault(stat);

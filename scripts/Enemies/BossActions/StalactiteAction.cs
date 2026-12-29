@@ -37,7 +37,7 @@ public sealed class StalactiteAction(int stoneCount) : IBossAction
         var traits = boss.Traits;
         foreach (var position in PickPositions(boss, target.GlobalPosition))
         {
-            boss.Hazards.Add(new StalactiteHazard(position, traits.BlastRadius, ImpactDelay, traits.BlastDamage, RockRadius));
+            boss.Unleash(new StalactiteHazard(position, traits.BlastRadius, ImpactDelay, traits.BlastDamage, RockRadius));
         }
     }
 

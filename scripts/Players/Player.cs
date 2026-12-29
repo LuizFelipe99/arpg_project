@@ -223,14 +223,14 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         return command.MoveDirection != Vector2.Zero || !_dashDuration.IsReady || !_leapDuration.IsReady;
     }
 
-    public bool StrikeAndParalyze(float damage, float paralysisSeconds)
+    public bool StrikeAndParalyze(float damage, Element element, float paralysisSeconds)
     {
         if (!IsAlive || IsTraveling || !_damageImmunity.IsReady)
         {
             return false;
         }
 
-        TakeDamage(damage);
+        TakeDamage(damage, element);
         Paralyze(paralysisSeconds);
         return true;
     }
@@ -310,7 +310,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         RaiseMessage(Localize("Abrindo portal... fique parado"));
     }
 
-    public void TakeDamage(float amount, float slow = 0f)
+    public void TakeDamage(float amount, Element element, float slow = 0f)
     {
         if (!IsAlive || IsTraveling || !_damageImmunity.IsReady)
         {
@@ -328,7 +328,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         var wardMultiplier = _wardDuration.IsReady ? 1f : 1f - _wardFraction;
         Vitals.LoseHealth(
-            amount * (1f - Character.Stats.DamageReduction) * wardMultiplier * Style.DamageTakenMultiplier);
+            Character.Stats.CalculateDamageTaken(amount, element) * wardMultiplier * Style.DamageTakenMultiplier);
         if (slow > 0f)
         {
             _slow = slow;

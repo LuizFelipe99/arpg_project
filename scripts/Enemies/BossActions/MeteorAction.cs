@@ -35,7 +35,7 @@ public sealed class MeteorAction(int phase) : IBossAction
     private static void LaunchVolley(Boss boss, IEnemyTarget target)
     {
         var traits = boss.Traits;
-        boss.Hazards.Add(new BlastHazard(
+        boss.Unleash(new BlastHazard(
             target.GlobalPosition, traits.BlastRadius, ImpactDelay, traits.BlastDamage));
         for (var meteorIndex = 1; meteorIndex < traits.BlastCount; meteorIndex++)
         {
@@ -47,7 +47,7 @@ public sealed class MeteorAction(int phase) : IBossAction
                 continue;
             }
 
-            boss.Hazards.Add(new BlastHazard(position, traits.BlastRadius, ImpactDelay, traits.BlastDamage));
+            boss.Unleash(new BlastHazard(position, traits.BlastRadius, ImpactDelay, traits.BlastDamage));
         }
     }
 }

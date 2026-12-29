@@ -334,5 +334,201 @@
     "groupId": "gems",
     "row": 3,
     "column": 9
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_fire_opal_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 0
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_fire_opal_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 0
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_fire_opal_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 0
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_fire_opal_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 0
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_moonstone_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 1
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_moonstone_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_moonstone_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_moonstone_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 1
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_topaz_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 2
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_topaz_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_topaz_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_topaz_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 2
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_amethyst_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 3
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_amethyst_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_amethyst_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 3
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_amethyst_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 3
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_jade_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 4
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_jade_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 4
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_jade_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 4
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_jade_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 4
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_pearl_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 5
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_pearl_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 5
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_pearl_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 5
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_pearl_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 5
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_hematite_1",
+    "groupId": "defensive_gems",
+    "row": 0,
+    "column": 6
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_hematite_2",
+    "groupId": "defensive_gems",
+    "row": 1,
+    "column": 6
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_hematite_3",
+    "groupId": "defensive_gems",
+    "row": 2,
+    "column": 6
+  },
+  {
+    "kind": "Gem",
+    "currencyId": "gem_hematite_4",
+    "groupId": "defensive_gems",
+    "row": 3,
+    "column": 6
   }
 ]

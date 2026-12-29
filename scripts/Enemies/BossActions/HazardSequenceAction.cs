@@ -20,7 +20,7 @@ public abstract class HazardSequenceAction : IBossAction
         _elapsedSeconds += elapsedSeconds;
         while (_nextStepIndex < _steps.Count && _steps[_nextStepIndex].Seconds <= _elapsedSeconds)
         {
-            boss.Hazards.Add(_steps[_nextStepIndex].Hazard);
+            boss.Unleash(_steps[_nextStepIndex].Hazard);
             _nextStepIndex++;
         }
 

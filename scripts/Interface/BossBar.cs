@@ -25,8 +25,13 @@ public partial class BossBar : VBoxContainer
             return;
         }
 
-        _nameLabel.Text = $"{DescribeBoss(boss)}{DescribeResistances(boss)}";
+        _nameLabel.Text = $"{DescribeBoss(boss)}\n{DescribeAttack(boss)}{DescribeResistances(boss)}";
         _healthBar.Value = boss.HealthRatio;
+    }
+
+    private static string DescribeAttack(Boss boss)
+    {
+        return Localize($"Ataca com: {ElementNames.Describe(boss.Definition.AttackElement)}");
     }
 
     private static string DescribeResistances(Boss boss)

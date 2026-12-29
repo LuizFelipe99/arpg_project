@@ -28,7 +28,7 @@ public sealed class IceLanceAction(int phase) : IBossAction
         }
 
         var direction = Vector2.FromAngle(boss.Random.NextSingle() * Mathf.Pi);
-        boss.Hazards.Add(new LineBlastHazard(
+        boss.Unleash(new LineBlastHazard(
             target.GlobalPosition - direction * LanceReach,
             target.GlobalPosition + direction * LanceReach,
             LanceWidth,
