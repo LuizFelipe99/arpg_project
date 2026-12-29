@@ -1,17 +1,16 @@
-using System.IO.Compression;
-using System.Security.Cryptography;
-using System.Text;
-
 namespace ArpgLauncher.Core;
 
 public sealed class GameUpdater(ReleaseClient releaseClient, GameInstallation installation)
 {
+    private readonly StagingArea _staging = new(installation.StagingDirectory);
+    private readonly BlockPatchPlanner _patchPlanner = new(releaseClient, installation);
+
     public async Task UpdateAsync(
         ReleaseManifest manifest, IProgress<UpdateProgress> progress, CancellationToken cancellationToken)
     {
         progress.Report(new UpdateProgress("Conferindo os arquivos..."));
-        var outdatedPackages = await installation.FindOutdatedPackagesAsync(manifest, cancellationToken);
-        if (outdatedPackages.Count == 0)
+        var updates = await PlanUpdatesAsync(manifest, cancellationToken);
+        if (updates.Count == 0)
         {
             installation.Commit(manifest);
             return;
@@ -22,68 +21,50 @@ public sealed class GameUpdater(ReleaseClient releaseClient, GameInstallation in
             throw new UpdateException("Feche o jogo para instalar a versão nova.");
         }
 
-        PrepareStagingDirectory();
-        await DownloadPackagesAsync(manifest, outdatedPackages, progress, cancellationToken);
+        _staging.Prepare();
+        await StageAsync(manifest, updates, progress, cancellationToken);
         progress.Report(new UpdateProgress("Instalando..."));
-        foreach (var package in outdatedPackages)
-        {
-            await ExtractAsync(package, cancellationToken);
-        }
-
         installation.MarkAsIncomplete();
-        foreach (var file in outdatedPackages.SelectMany(package => package.Files))
+        foreach (var file in updates.SelectMany(update => update.OutdatedFiles))
         {
             Install(file);
         }
 
         installation.Commit(manifest);
-        Directory.Delete(installation.StagingDirectory, true);
+        _staging.Clear();
     }
 
-    private void PrepareStagingDirectory()
+    private async Task<IReadOnlyList<PackageUpdate>> PlanUpdatesAsync(
+        ReleaseManifest manifest, CancellationToken cancellationToken)
     {
-        if (Directory.Exists(installation.StagingDirectory))
+        var updates = new List<PackageUpdate>();
+        foreach (var package in manifest.Packages)
         {
-            Directory.Delete(installation.StagingDirectory, true);
+            var outdatedFiles = await installation.FindOutdatedFilesAsync(package, cancellationToken);
+            if (outdatedFiles.Count == 0)
+            {
+                continue;
+            }
+
+            var patch = await _patchPlanner.TryPlanAsync(package.Blocks, outdatedFiles, cancellationToken);
+            updates.Add(new PackageUpdate(package, outdatedFiles, patch));
         }
 
-        Directory.CreateDirectory(installation.StagingDirectory);
+        return updates;
     }
 
-    private async Task DownloadPackagesAsync(
+    private async Task StageAsync(
         ReleaseManifest manifest,
-        IReadOnlyList<ReleasePackage> packages,
+        IReadOnlyList<PackageUpdate> updates,
         IProgress<UpdateProgress> progress,
         CancellationToken cancellationToken)
     {
-        var totalBytes = packages.Sum(package => package.Size);
-        var receivedBytes = 0L;
-        foreach (var package in packages)
+        var stager = new PackageStager(releaseClient, _staging);
+        var tracker = new DownloadTracker($"Baixando a versão {manifest.Version}...", progress);
+        tracker.Expect(updates.Sum(update => update.DownloadSize));
+        foreach (var update in updates)
         {
-            await releaseClient.DownloadAsync(
-                package.Url, FindArchivePath(package), package.Size, package.Sha256, ReportBytes, cancellationToken);
-        }
-
-        void ReportBytes(long byteCount)
-        {
-            receivedBytes += byteCount;
-            progress.Report(new UpdateProgress($"Baixando a versão {manifest.Version}...", receivedBytes, totalBytes));
-        }
-    }
-
-    private async Task ExtractAsync(ReleasePackage package, CancellationToken cancellationToken)
-    {
-        using var archive = ZipFile.OpenRead(FindArchivePath(package));
-        foreach (var file in package.Files)
-        {
-            var stagedPath = FindStagedPath(file);
-            var entry = archive.GetEntry(file.Path)
-                ?? throw new UpdateException($"O pacote não tem o arquivo {file.Path}.");
-            entry.ExtractToFile(stagedPath);
-            if (!await FileHasher.MatchesAsync(stagedPath, file.Size, file.Sha256, cancellationToken))
-            {
-                throw new UpdateException($"O arquivo {file.Path} está corrompido no pacote.");
-            }
+            await stager.StageAsync(update, tracker, cancellationToken);
         }
     }
 
@@ -91,17 +72,6 @@ public sealed class GameUpdater(ReleaseClient releaseClient, GameInstallation in
     {
         var installedPath = installation.ResolveFile(file.Path);
         Directory.CreateDirectory(Path.GetDirectoryName(installedPath)!);
-        File.Move(FindStagedPath(file), installedPath, true);
-    }
-
-    private string FindArchivePath(ReleasePackage package)
-    {
-        return Path.Combine(installation.StagingDirectory, $"{package.Sha256}.zip");
-    }
-
-    private string FindStagedPath(ReleaseFile file)
-    {
-        var stagedName = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(file.Path)));
-        return Path.Combine(installation.StagingDirectory, stagedName);
+        File.Move(_staging.FindFilePath(file.Path), installedPath, true);
     }
 }

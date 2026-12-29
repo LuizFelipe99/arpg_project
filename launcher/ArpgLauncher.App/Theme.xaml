@@ -1,0 +1,171 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:app="clr-namespace:ArpgLauncher.App"
+                    xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework">
+    <FontFamily x:Key="TitleFont">/ArpgLauncher;component/Assets/#Cinzel</FontFamily>
+    <SolidColorBrush x:Key="Frost" Color="#E4F1FA" />
+    <SolidColorBrush x:Key="Mist" Color="#93AEC4" />
+    <SolidColorBrush x:Key="Portal" Color="#7FDCFF" />
+    <LinearGradientBrush x:Key="SteelText" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0.15" Color="#FFFFFF" />
+        <GradientStop Offset="0.55" Color="#B7CBDB" />
+        <GradientStop Offset="0.9" Color="#5E7C95" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="FadingLine" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#8C7FDCFF" />
+        <GradientStop Offset="1" Color="#007FDCFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonFace" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#F0246C96" />
+        <GradientStop Offset="0.5" Color="#F0123F60" />
+        <GradientStop Offset="1" Color="#F00A2238" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonFaceHover" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FF3A93C4" />
+        <GradientStop Offset="0.5" Color="#FF1C5B86" />
+        <GradientStop Offset="1" Color="#FF10334F" />
+    </LinearGradientBrush>
+
+    <Style x:Key="WindowButtonSymbol" TargetType="Path">
+        <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+        <Setter Property="StrokeThickness" Value="1.6" />
+    </Style>
+
+    <Style x:Key="WindowButton" TargetType="Button">
+        <Setter Property="Width" Value="42" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{StaticResource Mist}" />
+        <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Face" Background="Transparent">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="#407FDCFF" />
+                            <Setter Property="Foreground" Value="{StaticResource Frost}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PlayButton" TargetType="Button">
+        <Setter Property="Foreground" Value="#F4FBFF" />
+        <Setter Property="FontFamily" Value="{StaticResource TitleFont}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Path x:Name="Face" Data="M 26,1 L 274,1 L 299,28 L 274,55 L 26,55 L 1,28 Z" Fill="{StaticResource ButtonFace}" Stroke="{StaticResource Portal}" StrokeThickness="1.5">
+                            <Path.Effect>
+                                <DropShadowEffect Color="#38B6FF" BlurRadius="24" ShadowDepth="0" Opacity="0.65" />
+                            </Path.Effect>
+                        </Path>
+                        <Path x:Name="Inlay" Data="M 29,6 L 271,6 L 291,28 L 271,50 L 29,50 L 9,28 Z" Stroke="#40BFEFFF" StrokeThickness="1" />
+                        <Viewbox StretchDirection="DownOnly" Margin="34,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Viewbox>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Fill" Value="{StaticResource ButtonFaceHover}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Inlay" Property="Stroke" Value="#BFEFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Face" Property="Fill" Value="#FF0C2C45" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Face" Property="Fill" Value="#D9081420" />
+                            <Setter TargetName="Face" Property="Stroke" Value="#48637A" />
+                            <Setter TargetName="Face" Property="Effect" Value="{x:Null}" />
+                            <Setter Property="Foreground" Value="#7F98AC" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PortalProgress" TargetType="ProgressBar">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid>
+                        <app:ProgressArc x:Name="Arc" Percentage="{TemplateBinding Value}" Thickness="7" Fill="#B9F1FF" Track="#33749BB8">
+                            <app:ProgressArc.Effect>
+                                <DropShadowEffect Color="#2FB4FF" BlurRadius="20" ShadowDepth="0" Opacity="1" />
+                            </app:ProgressArc.Effect>
+                        </app:ProgressArc>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsIndeterminate" Value="True">
+                            <Setter TargetName="Arc" Property="Percentage" Value="100" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="Waiting">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Arc" Storyboard.TargetProperty="Opacity" From="0.2" To="0.6" Duration="0:0:1.6" AutoReverse="True" RepeatBehavior="Forever" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="Waiting" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ScrollFiller" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="4" />
+        <Setter Property="MinWidth" Value="4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Border Background="#307FDCFF" CornerRadius="2">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Style="{StaticResource ScrollFiller}" Command="ScrollBar.PageUpCommand" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Style="{StaticResource ScrollFiller}" Command="ScrollBar.PageDownCommand" />
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="{StaticResource Portal}" CornerRadius="2" />
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

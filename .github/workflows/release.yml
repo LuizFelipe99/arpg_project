@@ -31,6 +31,12 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
+      - run: dotnet test launcher/ArpgLauncher.Tests
+      - run: dotnet run --project launcher/ArpgLauncher.Preview -- build/preview
+      - uses: actions/upload-artifact@v5
+        with:
+          name: launcher-preview
+          path: build/preview
       - run: >
           dotnet publish launcher/ArpgLauncher.App -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true

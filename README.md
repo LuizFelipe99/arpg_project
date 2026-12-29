@@ -36,10 +36,20 @@ Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_pr
 
 **Publicar é fazer o merge.** A cada merge na `main` (menos os que só mudam `.md` ou `docs/`), `.github/workflows/release.yml` exporta o jogo, compila o launcher e publica a versão `0.1.N` nas Releases do GitHub, em poucos minutos. A versão aparece no launcher e no canto da tela de personagens; pelo editor, aparece "Versão de desenvolvimento".
 
-- **O que é baixado:** `tools/release/create_release.py` separa o jogo em `game.zip` (`.pck` e `ArpgBase.dll`, cerca de 11 MB, muda sempre) e `runtime.zip` (motor e .NET, cerca de 75 MB, muda raramente). O `manifest.json` lista o hash de cada arquivo, e o launcher baixa só o pacote com arquivo diferente ou ausente. Isso também repara instalação quebrada. Não mude `file_version` e `product_version` em `export_presets.cfg`: eles ficam gravados no `.exe`, e um valor novo faz todos baixarem o motor de novo.
+- **O que é baixado:** só o que mudou, em geral de 1 a 3 MB. `tools/release/create_release.py` separa o jogo em dois pacotes, `game` (`.pck` e `ArpgBase.dll`, cerca de 92 MB) e `runtime` (motor e .NET, cerca de 75 MB), e publica cada um inteiro (`.zip`) e em blocos (`.blocks`, com a lista em `.index.json`). O `manifest.json` lista o hash de cada arquivo. Se algum for diferente ou faltar, o launcher divide o arquivo instalado nos mesmos blocos, reaproveita os iguais, baixa só os outros e confere o resultado. Vale a partir de qualquer versão instalada e também repara instalação quebrada. Se os blocos não servirem, ele baixa o pacote inteiro.
+- **Corte dos blocos:** a conta está em `tools/release/content_blocks.py` e em `launcher/ArpgLauncher.Core/ContentSplitter.cs` e precisa ser igual nos dois; `launcher/ArpgLauncher.Tests` confere. Se ela mudar, os launchers antigos baixam mais até se atualizarem.
 - **Pastas:** o jogo fica em `%LOCALAPPDATA%\ARPG Base\game`. Os saves continuam em `%APPDATA%\Godot\app_userdata\ARPG Base` e o launcher não mexe neles.
 - **Falhas:** o download é conferido antes de trocar qualquer arquivo. Com o jogo aberto, o launcher pede para fechar. Sem internet, deixa jogar na versão instalada e avisa que ela pode ser antiga.
-- **Mudou algo em `launcher/`?** Aumente `Version` em `launcher/Directory.Build.props`; sem isso, os launchers já instalados não se atualizam.
+- **Mudou algo em `launcher/`?** Aumente `Version` em `launcher/Directory.Build.props`; sem isso, os launchers já instalados não se atualizam. Cada aumento faz todos baixarem o launcher de novo (cerca de 60 MB), então só aumente quando mudar algo nele.
+- **Visual do launcher:** `MainWindow.xaml` e `Theme.xaml`. Cada Pull Request que mexe em `launcher/` gera fotos da janela no arquivo `launcher-preview`, na página do GitHub Actions.
+- **Ícone e fundo:** cena 3D própria, feita por código no Blender, em `tools/art/brand`. Para gerar de novo, com `pip install bpy pillow` (a versão do Python precisa ser a que o `bpy` pede):
+
+```powershell
+python tools/art/brand/render_scene.py --scene icon --output build/icon.png --size 1400 --samples 200
+python tools/art/brand/render_scene.py --scene banner --output build/banner.png --size 1300
+python tools/art/brand/compose_brand.py --icon build/icon.png --banner build/banner.png
+```
+
 - **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
 - O repositório precisa continuar público: o launcher baixa sem login.
 

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace ArpgLauncher.Core;
@@ -25,6 +26,35 @@ public sealed class ReleaseClient(HttpClient httpClient, Uri manifestUrl)
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<ReleaseManifest>(JsonSerializerOptions.Web, timeout.Token)
             ?? throw new UpdateException("A lista de arquivos da versão está vazia.");
+    }
+
+    public async Task<BlockIndex> FetchBlockIndexAsync(ReleaseAsset asset, CancellationToken cancellationToken)
+    {
+        var content = await httpClient.GetByteArrayAsync(asset.Url, cancellationToken);
+        if (!Convert.ToHexString(SHA256.HashData(content)).Equals(asset.Sha256, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new UpdateException("A lista de blocos chegou incompleta. Tente de novo.");
+        }
+
+        return JsonSerializer.Deserialize<BlockIndex>(content, JsonSerializerOptions.Web)
+            ?? throw new UpdateException("A lista de blocos da versão está vazia.");
+    }
+
+    public async Task DownloadRangeAsync(
+        Uri url, DownloadRange range, Stream destination, Action<long> reportBytes, CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Range = new RangeHeaderValue(range.Offset, range.End - 1);
+        using var response = await httpClient.SendAsync(
+            request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        if (response.StatusCode != HttpStatusCode.PartialContent)
+        {
+            throw new UpdateException("O servidor não aceita baixar só uma parte do arquivo.");
+        }
+
+        await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
+        await CopyAsync(source, destination, reportBytes, cancellationToken);
     }
 
     public async Task DownloadAsync(

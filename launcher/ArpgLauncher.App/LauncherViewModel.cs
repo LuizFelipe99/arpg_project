@@ -112,7 +112,7 @@ public sealed class LauncherViewModel(
         IsIndeterminate = !progress.HasTotal;
         Percentage = progress.Percentage;
         DownloadDetails = progress.HasTotal
-            ? $"{progress.ReceivedBytes / BytesPerMegabyte:0} de {progress.TotalBytes / BytesPerMegabyte:0} MB"
+            ? $"{progress.ReceivedBytes / BytesPerMegabyte:0.0} de {progress.TotalBytes / BytesPerMegabyte:0.0} MB"
             : string.Empty;
     }
 
