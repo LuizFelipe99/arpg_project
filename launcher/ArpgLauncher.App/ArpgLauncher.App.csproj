@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ArpgLauncher.Core\ArpgLauncher.Core.csproj" />
     <Resource Include="Assets\launcher.ico" />
-    <Resource Include="Assets\hero.png" />
+    <Resource Include="Assets\background.jpg" />
+    <Resource Include="Assets\Cinzel-Bold.ttf" />
   </ItemGroup>
 </Project>

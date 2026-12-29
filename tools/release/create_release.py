@@ -4,6 +4,8 @@ import json
 import zipfile
 from pathlib import Path
 
+from content_blocks import pack_files
+
 GAME_PACKAGE = "game"
 RUNTIME_PACKAGE = "runtime"
 GAME_ASSEMBLY_PREFIX = "ArpgBase."
@@ -38,10 +40,14 @@ def create_package(name, files, game_directory, output_directory, base_url):
         for path, entry_name in entries:
             archive.write(path, entry_name)
 
+    data_path = output_directory / f"{name}.blocks"
+    index_path = output_directory / f"{name}.index.json"
+    pack_files(entries, data_path, index_path)
+    blocks = {"index": describe_asset(index_path, base_url), "data": describe_asset(data_path, base_url)}
     described_files = [describe_file(path, entry_name) for path, entry_name in entries]
     content_hash = hashlib.sha256("".join(file["sha256"] for file in described_files).encode()).hexdigest()
     print(f"{name}: {archive_path.stat().st_size} bytes, conteúdo {content_hash}")
-    return {"name": name, **describe_asset(archive_path, base_url), "files": described_files}
+    return {"name": name, **describe_asset(archive_path, base_url), "files": described_files, "blocks": blocks}
 
 
 def require_complete_export(game_directory):

@@ -47,19 +47,19 @@ public sealed class GameInstallation(string rootDirectory)
             : throw new UpdateException("A versão publicada tem um caminho de arquivo inválido.");
     }
 
-    public async Task<IReadOnlyList<ReleasePackage>> FindOutdatedPackagesAsync(
-        ReleaseManifest manifest, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<ReleaseFile>> FindOutdatedFilesAsync(
+        ReleasePackage package, CancellationToken cancellationToken)
     {
-        var outdatedPackages = new List<ReleasePackage>();
-        foreach (var package in manifest.Packages)
+        var outdatedFiles = new List<ReleaseFile>();
+        foreach (var file in package.Files)
         {
-            if (!await IsInstalledAsync(package, cancellationToken))
+            if (!await FileHasher.MatchesAsync(ResolveFile(file.Path), file.Size, file.Sha256, cancellationToken))
             {
-                outdatedPackages.Add(package);
+                outdatedFiles.Add(file);
             }
         }
 
-        return outdatedPackages;
+        return outdatedFiles;
     }
 
     public void MarkAsIncomplete()
@@ -84,18 +84,5 @@ public sealed class GameInstallation(string rootDirectory)
     public void StartGame()
     {
         using var process = Process.Start(new ProcessStartInfo(ExecutablePath) { WorkingDirectory = GameDirectory });
-    }
-
-    private async Task<bool> IsInstalledAsync(ReleasePackage package, CancellationToken cancellationToken)
-    {
-        foreach (var file in package.Files)
-        {
-            if (!await FileHasher.MatchesAsync(ResolveFile(file.Path), file.Size, file.Sha256, cancellationToken))
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

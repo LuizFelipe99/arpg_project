@@ -23,6 +23,16 @@ public partial class MainWindow : Window
         Follow(await _viewModel.PlayAsync());
     }
 
+    private void HandleMinimizeClick(object sender, RoutedEventArgs arguments)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void HandleCloseClick(object sender, RoutedEventArgs arguments)
+    {
+        Close();
+    }
+
     private void Follow(LauncherOutcome outcome)
     {
         if (outcome == LauncherOutcome.StayOpen)
