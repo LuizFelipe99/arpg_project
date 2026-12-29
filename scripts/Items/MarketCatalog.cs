@@ -8,7 +8,7 @@ public sealed class MarketCatalog(GameCatalog catalog)
 {
     private readonly IReadOnlyList<StatType> _stats = catalog.Affixes
         .Select(affix => affix.Range.Stat)
-        .Concat(catalog.Items.Select(item => item.BaseStat.Stat))
+        .Concat(catalog.Items.SelectMany(item => item.ImplicitStats).Select(range => range.Stat))
         .Distinct()
         .ToList();
 

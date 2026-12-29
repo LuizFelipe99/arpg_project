@@ -57,7 +57,7 @@
     "name": "Profano",
     "colorHex": "ff2438",
     "weight": 0.12,
-    "affixCount": 5,
+    "affixCount": 6,
     "powerMultiplier": 2.1,
     "saleValue": 900,
     "stockWeight": 0,
@@ -66,7 +66,7 @@
     "isAnnouncedToEveryone": true,
     "maximumSockets": 3,
     "minimumRoll": 0.85,
-    "description": "5 bônus, todos entre 85% e 100% do máximo",
+    "description": "6 bônus, todos entre 85% e 100% do máximo",
     "minimumItemLevel": 30,
     "fullWeightLevel": 70
   },

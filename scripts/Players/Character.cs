@@ -364,6 +364,11 @@ public sealed class Character
 
     public bool CanUse(ItemInstance item) => CanUse(_catalog.GetItem(item.DefinitionId));
 
+    public bool Suits(ItemDefinition definition)
+    {
+        return CanUse(definition) && (definition.FamilyId is null || definition.FamilyId == Class.FamilyId);
+    }
+
     public bool CanUse(ItemDefinition definition)
     {
         return _catalog.IsSameFamily(definition.ClassId, Class);

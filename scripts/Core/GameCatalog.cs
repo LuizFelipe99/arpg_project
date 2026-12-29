@@ -102,6 +102,12 @@ public sealed class GameCatalog
     public IReadOnlyList<StashCurrencyGroup> StashCurrencyGroups { get; } =
         LoadTable<StashCurrencyGroup>("stash_currency_groups");
     public IReadOnlyList<SkillDefinition> Skills { get; } = LoadTable<SkillDefinition>("skills");
+    public AffixTierTable AffixTiers { get; } = new(LoadTable<AffixTier>("affix_tiers"));
+    public IEnumerable<CharacterClass> ListFamilyClasses(string familyId)
+    {
+        return Classes.Where(characterClass => characterClass.FamilyId == familyId);
+    }
+
     public IReadOnlyList<MinionDefinition> Minions { get; } = LoadTable<MinionDefinition>("minions");
     public IReadOnlyList<ElementDefinition> Elements { get; } = LoadTable<ElementDefinition>("elements");
     public IReadOnlyList<PassiveDefinition> Passives { get; } = LoadTable<PassiveDefinition>("passives");

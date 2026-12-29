@@ -55,7 +55,7 @@ public static class StatScaling
     {
         if (!range.ScalesWithLevel)
         {
-            return MathF.Round(baseValue, 3);
+            return MathF.Round(baseValue * CalculatePercentagePower(range, itemLevel), 3);
         }
 
         return MathF.Max(1f, MathF.Round(baseValue * (1f + PowerGrowthPerLevel * (itemLevel - 1))));

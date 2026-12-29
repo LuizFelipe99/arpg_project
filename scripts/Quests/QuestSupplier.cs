@@ -28,7 +28,7 @@ public sealed class QuestSupplier(GameCatalog catalog, Character character, Loot
 
     private bool SuitsCharacter(ItemDefinition definition)
     {
-        if (!character.CanUse(definition))
+        if (!character.Suits(definition))
         {
             return false;
         }

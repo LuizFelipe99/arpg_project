@@ -28,7 +28,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         ItemInstance previousItem, ItemInstance item, EssenceDefinition? essence, StatType? chosenStat)
     {
         return ListAffixes(item, essence, chosenStat)
-            .Zip(item.Stats.Skip(1), (row, roll) => (Row: row, Roll: roll, PreviousRoll: FindAffix(previousItem, roll.Stat)))
+            .Zip(crafter.ListAffixes(item), (row, roll) => (Row: row, Roll: roll, PreviousRoll: FindAffix(previousItem, roll.Stat)))
             .OrderBy(result => result.PreviousRoll is not null)
             .Select(result => MarkResult(result.Row, result.Roll, result.PreviousRoll))
             .ToList();
@@ -36,7 +36,7 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
     public IReadOnlyList<string> ListLostAffixes(ItemInstance previousItem, ItemInstance item)
     {
-        return previousItem.Stats.Skip(1)
+        return crafter.ListAffixes(previousItem)
             .Where(roll => FindAffix(item, roll.Stat) is null)
             .Select(StatFormatter.Describe)
             .ToList();
@@ -149,10 +149,12 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
         return row with
         {
-            Caption = Localize($"faixa {StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}"),
+            Caption = DescribeTier(measured.Tier) + Localize($"faixa {StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}"),
             Quality = bounds.MeasureQuality(measured.Roll.Value)
         };
     }
+
+    private static string DescribeTier(AffixTier? tier) => tier is null ? string.Empty : $"{tier.Label}  •  ";
 
     private static (string Tag, Color Color) DescribeFate(
         ItemInstance item, MeasuredStat measured, EssenceDefinition? essence, StatType? chosenStat)
@@ -191,9 +193,9 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
         };
     }
 
-    private static StatRoll? FindAffix(ItemInstance item, StatType stat)
+    private StatRoll? FindAffix(ItemInstance item, StatType stat)
     {
-        return item.Stats.Skip(1).FirstOrDefault(roll => roll.Stat == stat);
+        return crafter.ListAffixes(item).FirstOrDefault(roll => roll.Stat == stat);
     }
 
     private CraftRowContent CreateGemRow(SocketedGem socketedGem)

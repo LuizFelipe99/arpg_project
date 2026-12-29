@@ -27,7 +27,9 @@ public static class StatLineDescriber
             ? $" [color=#{RangeColorHex}]{StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}[/color]"
             : string.Empty;
         var colorHex = SelectColorHex(bounds, value);
-        var mark = $" [color=#{colorHex}]{QualityMark}[/color]";
+        var mark = measured.Tier is { } tier
+            ? $" [color=#{tier.ColorHex}]{tier.Label}[/color]"
+            : $" [color=#{colorHex}]{QualityMark}[/color]";
         return bounds.IsMaximum(value)
             ? $"[color=#{MaximumColorHex}]{text}[/color]{range}{mark}"
             : $"{text}{range}{mark}";

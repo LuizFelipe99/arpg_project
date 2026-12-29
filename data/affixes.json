@@ -84,7 +84,8 @@
       "stat": "MoveSpeed",
       "minimum": 0.05,
       "maximum": 0.1,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Boots"
@@ -97,7 +98,8 @@
       "stat": "MoveSpeed",
       "minimum": 0.02,
       "maximum": 0.05,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Pants"
@@ -198,7 +200,8 @@
       "stat": "ManaRegeneration",
       "minimum": 0.4,
       "maximum": 1.0,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Helmet",
@@ -558,7 +561,8 @@
       "stat": "HealthPotionHealing",
       "minimum": 0.1,
       "maximum": 0.25,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Belt"
@@ -571,7 +575,8 @@
       "stat": "ManaPotionHealing",
       "minimum": 0.1,
       "maximum": 0.25,
-      "scalesWithLevel": false
+      "scalesWithLevel": false,
+      "fullPowerLevel": 60
     },
     "slots": [
       "Belt"

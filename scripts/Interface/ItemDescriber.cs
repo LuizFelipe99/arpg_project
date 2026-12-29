@@ -12,6 +12,7 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
     private const string LossColorHex = "ff7a6b";
     private const string AnchorColorHex = "7fa8e0";
     private const string LoreColorHex = "c9ad7f";
+    private const string ImplicitDivider = "────────";
     private const string SetColorHex = "4fd1b5";
 
     private readonly ItemStatMeasurer _measurer = new(catalog);
@@ -26,18 +27,30 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
         }
 
         var measuredStats = _measurer.Measure(item);
-        var statLines = measuredStats.Select(measured => StatLineDescriber.Describe(measured, showsRanges));
         return DescribeTitle(item, definition, rarity)
             + DescribeRarity(rarity)
             + DescribeFocus(definition)
             + DescribeAffinity(definition, showsRanges)
             + DescribeBuild(definition)
-            + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
-            + string.Join("\n", statLines)
+            + $"{DescribeQuality(measuredStats)}{DescribeHighestTier(item, measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
+            + DescribeStats(measuredStats, showsRanges)
             + DescribeUniqueEffect(definition)
             + DescribeSet(definition)
             + DescribeSockets(item)
             + DescribeAnchor(item);
+    }
+
+    private static string DescribeStats(IReadOnlyList<MeasuredStat> measuredStats, bool showsRanges)
+    {
+        var implicitLines = DescribeLines(measuredStats.Where(measured => measured.IsImplicit), showsRanges);
+        var affixLines = DescribeLines(measuredStats.Where(measured => !measured.IsImplicit), showsRanges);
+        var hasBoth = implicitLines.Length > 0 && affixLines.Length > 0;
+        return implicitLines + (hasBoth ? $"\n[color=#{MutedColorHex}]{ImplicitDivider}[/color]\n" : string.Empty) + affixLines;
+    }
+
+    private static string DescribeLines(IEnumerable<MeasuredStat> measuredStats, bool showsRanges)
+    {
+        return string.Join("\n", measuredStats.Select(measured => StatLineDescriber.Describe(measured, showsRanges)));
     }
 
     private static string DescribeTitle(ItemInstance item, ItemDefinition definition, RarityDefinition rarity)
@@ -138,6 +151,17 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
         return ItemStatMeasurer.CalculateItemQuality(measuredStats) is { } quality
             ? Localize($"[color=#{MutedColorHex}]Qualidade {MathF.Round(quality * 100f):0}%[/color]\n")
             : string.Empty;
+    }
+
+    private string DescribeHighestTier(ItemInstance item, IReadOnlyList<MeasuredStat> measuredStats)
+    {
+        if (measuredStats.All(measured => measured.Tier is null))
+        {
+            return string.Empty;
+        }
+
+        var highestTier = catalog.AffixTiers.FindHighest(item.ItemLevel);
+        return Localize($"[color=#{MutedColorHex}]Tier máximo neste nível:[/color] [color=#{highestTier.ColorHex}]{highestTier.Label}[/color]\n");
     }
 
     private static string DescribeChange(StatRoll roll)

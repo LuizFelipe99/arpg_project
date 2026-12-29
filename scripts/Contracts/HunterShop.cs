@@ -69,7 +69,7 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
     private ItemInstance DeliverCrate(EquipmentSlot slot)
     {
         var item = lootGenerator.GenerateForSlot(
-            character.Level, LootQuality.Boss, CrateRarityBonus, slot, character.CanUse);
+            character.Level, LootQuality.Boss, CrateRarityBonus, slot, character.Suits);
         character.TryCollect(item);
         return item;
     }
