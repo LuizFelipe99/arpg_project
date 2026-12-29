@@ -69,8 +69,8 @@ def add_glow(picture, radius, strength):
 def create_backdrop(size):
     smoke = value_noise(size, size, size // 4, 5)
     heat = radial(size, size, 0.5, 0.6, 0.62, 0.62) ** 1.3 * (0.45 + 0.8 * smoke)
-    base = np.array((13, 10, 15)) + 14 * smoke[..., None]
-    colors = base + heat[..., None] * np.array((196, 54, 14)) + (heat ** 3)[..., None] * np.array((120, 90, 30))
+    base = np.array((6, 10, 18)) + 14 * smoke[..., None]
+    colors = base + heat[..., None] * np.array((24, 104, 178)) + (heat ** 3)[..., None] * np.array((90, 130, 90))
     return to_image(colors)
 
 
@@ -103,7 +103,7 @@ def create_frame(size):
     slope_y, slope_x = np.gradient(height)
     light = np.clip(0.45 - 0.42 * slope_x - 0.62 * slope_y, 0.04, 1.5)[..., None]
     grain = value_noise(size, size, 64, 9)[..., None]
-    colors = np.array((214, 142, 62)) * light * (0.62 + 0.6 * grain)
+    colors = np.array((120, 172, 206)) * light * (0.62 + 0.6 * grain)
     ring_mask = np.asarray(rounded_mask(size, outer, corner), dtype=float) - np.asarray(
         rounded_mask(size, outer + thickness, corner - thickness), dtype=float)
     frame = to_image(colors)
