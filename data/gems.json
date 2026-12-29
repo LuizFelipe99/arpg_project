@@ -66,6 +66,7 @@
       "stat": "CriticalChance",
       "perfectValue": 0.04,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "e6f4ff"
     },
     {
@@ -75,6 +76,7 @@
       "stat": "PhysicalDamage",
       "perfectValue": 0.08,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "b5552e"
     },
     {
@@ -84,6 +86,7 @@
       "stat": "FireDamage",
       "perfectValue": 0.08,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "ff8a2a"
     },
     {
@@ -93,6 +96,7 @@
       "stat": "IceDamage",
       "perfectValue": 0.08,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "6fe0f0"
     },
     {
@@ -102,6 +106,7 @@
       "stat": "LightningDamage",
       "perfectValue": 0.08,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "ffe14a"
     },
     {
@@ -111,6 +116,7 @@
       "stat": "DeathDamage",
       "perfectValue": 0.08,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "7a4ab0"
     },
     {
@@ -120,6 +126,7 @@
       "stat": "PoisonDamage",
       "perfectValue": 0.08,
       "scalesWithLevel": false,
+      "fullPowerLevel": 60,
       "colorHex": "3fcf6a"
     }
   ]

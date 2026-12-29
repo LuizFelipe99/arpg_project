@@ -149,10 +149,12 @@ public sealed class CraftForecast(GameCatalog catalog, EssenceCrafter crafter, G
 
         return row with
         {
-            Caption = Localize($"faixa {StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}"),
+            Caption = DescribeTier(measured.Tier) + Localize($"faixa {StatFormatter.DescribeRange(measured.Roll.Stat, bounds)}"),
             Quality = bounds.MeasureQuality(measured.Roll.Value)
         };
     }
+
+    private static string DescribeTier(AffixTier? tier) => tier is null ? string.Empty : $"{tier.Label}  •  ";
 
     private static (string Tag, Color Color) DescribeFate(
         ItemInstance item, MeasuredStat measured, EssenceDefinition? essence, StatType? chosenStat)

@@ -32,7 +32,7 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
             + DescribeFocus(definition)
             + DescribeAffinity(definition, showsRanges)
             + DescribeBuild(definition)
-            + $"{DescribeQuality(measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
+            + $"{DescribeQuality(measuredStats)}{DescribeHighestTier(item, measuredStats)}{DescribeClass(definition)}{DescribeWeapon(definition)}\n"
             + string.Join("\n", statLines)
             + DescribeUniqueEffect(definition)
             + DescribeSet(definition)
@@ -138,6 +138,17 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
         return ItemStatMeasurer.CalculateItemQuality(measuredStats) is { } quality
             ? Localize($"[color=#{MutedColorHex}]Qualidade {MathF.Round(quality * 100f):0}%[/color]\n")
             : string.Empty;
+    }
+
+    private string DescribeHighestTier(ItemInstance item, IReadOnlyList<MeasuredStat> measuredStats)
+    {
+        if (measuredStats.All(measured => measured.Tier is null))
+        {
+            return string.Empty;
+        }
+
+        var highestTier = catalog.AffixTiers.FindHighest(item.ItemLevel);
+        return Localize($"[color=#{MutedColorHex}]Tier máximo neste nível:[/color] [color=#{highestTier.ColorHex}]{highestTier.Label}[/color]\n");
     }
 
     private static string DescribeChange(StatRoll roll)

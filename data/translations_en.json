@@ -2474,5 +2474,6 @@
   "Invocações sem limite de tempo": "Summons with no time limit",
   "Dura até morrer": "Lasts until death",
   "Vida: {0:0} (-{1:P0} de dano recebido)": "Life: {0:0} (-{1:P0} damage taken)",
-  "O dano cresce com: Dano, Veneno, Dano de habilidade, crítico e Dano das invocações.": "Damage grows with: Damage, Poison, Skill damage, critical and Summon damage."
+  "O dano cresce com: Dano, Veneno, Dano de habilidade, crítico e Dano das invocações.": "Damage grows with: Damage, Poison, Skill damage, critical and Summon damage.",
+  "[color=#{0}]Tier máximo neste nível:[/color] [color=#{1}]{2}[/color]\n": "[color=#{0}]Highest tier at this level:[/color] [color=#{1}]{2}[/color]\n"
 }

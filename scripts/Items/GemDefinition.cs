@@ -9,7 +9,8 @@ public sealed record GemType(
     StatType Stat,
     float PerfectValue,
     bool ScalesWithLevel,
-    string ColorHex);
+    string ColorHex,
+    int FullPowerLevel = 0);
 
 public sealed record GemRules(
     int StackLimit,
@@ -40,7 +41,12 @@ public sealed record GemDefinition(GemType Type, int QualityIndex, GemQuality Qu
     public string ColorHex => Type.ColorHex;
     public bool CanUpgrade => QualityIndex < MaximumQualityIndex;
 
-    public StatRange Range => new(Type.Stat, Type.PerfectValue * Quality.Power, Type.PerfectValue * Quality.Power, Type.ScalesWithLevel);
+    public StatRange Range => new(
+        Type.Stat,
+        Type.PerfectValue * Quality.Power,
+        Type.PerfectValue * Quality.Power,
+        Type.ScalesWithLevel,
+        Type.FullPowerLevel);
 
     private string QualityName => Type.IsFeminine ? Quality.FeminineName : Quality.Name;
 

@@ -1,0 +1,32 @@
+[
+  {
+    "number": 1,
+    "minimumItemLevel": 1,
+    "weight": 30,
+    "colorHex": "9c95a8"
+  },
+  {
+    "number": 2,
+    "minimumItemLevel": 15,
+    "weight": 25,
+    "colorHex": "8fb879"
+  },
+  {
+    "number": 3,
+    "minimumItemLevel": 30,
+    "weight": 20,
+    "colorHex": "6cc4e8"
+  },
+  {
+    "number": 4,
+    "minimumItemLevel": 45,
+    "weight": 15,
+    "colorHex": "c58bff"
+  },
+  {
+    "number": 5,
+    "minimumItemLevel": 60,
+    "weight": 10,
+    "colorHex": "ffb347"
+  }
+]

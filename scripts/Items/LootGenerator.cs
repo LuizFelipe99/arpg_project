@@ -103,7 +103,7 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
 
     public ItemInstance Create(ItemDefinition definition, RarityDefinition rarity, int itemLevel)
     {
-        var statRolls = new List<StatRoll> { RollStat(definition.BaseStat, rarity, itemLevel) };
+        var statRolls = new List<StatRoll> { RollBaseStat(definition.BaseStat, rarity, itemLevel) };
         statRolls.AddRange(RollAffixes(definition, rarity, itemLevel, rarity.AffixCount, NoStats, catalog.SlotAffinities.Guarantees(rarity)));
         var socketCount = random.Next(rarity.MaximumSockets + 1);
         return new ItemInstance(Guid.NewGuid(), definition.Id, rarity.Id, itemLevel, statRolls, socketCount);
@@ -212,7 +212,17 @@ public sealed class LootGenerator(GameCatalog catalog, Random random)
 
     public StatRoll RollStat(StatRange range, RarityDefinition rarity, int itemLevel)
     {
-        var rollRatio = rarity.MinimumRoll + (1f - rarity.MinimumRoll) * random.NextSingle();
+        return CreateRoll(range, rarity, itemLevel, catalog.AffixTiers.RollQuality(itemLevel, rarity.MinimumRoll, random));
+    }
+
+    private StatRoll RollBaseStat(StatRange range, RarityDefinition rarity, int itemLevel)
+    {
+        return CreateRoll(
+            range, rarity, itemLevel, rarity.MinimumRoll + (1f - rarity.MinimumRoll) * random.NextSingle());
+    }
+
+    private static StatRoll CreateRoll(StatRange range, RarityDefinition rarity, int itemLevel, float rollRatio)
+    {
         var rolledValue = range.Minimum + (range.Maximum - range.Minimum) * rollRatio;
         return new StatRoll(range.Stat, StatScaling.Scale(range, rarity, itemLevel, rolledValue));
     }

@@ -2,7 +2,7 @@ using ArpgBase.Core;
 
 namespace ArpgBase.Items;
 
-public sealed record MeasuredStat(StatRoll Roll, StatRange? Range, StatBounds? Bounds);
+public sealed record MeasuredStat(StatRoll Roll, StatRange? Range, StatBounds? Bounds, AffixTier? Tier = null);
 
 public sealed class ItemStatMeasurer(GameCatalog catalog)
 {
@@ -15,11 +15,13 @@ public sealed class ItemStatMeasurer(GameCatalog catalog)
         for (var statIndex = 0; statIndex < item.Stats.Count; statIndex++)
         {
             var roll = item.Stats[statIndex];
-            var range = statIndex == 0 && roll.Stat == definition.BaseStat.Stat
+            var isBaseStat = statIndex == 0 && roll.Stat == definition.BaseStat.Stat;
+            var range = isBaseStat
                 ? definition.BaseStat
                 : TakeAffixRange(unusedAffixes, roll.Stat);
             var bounds = range is null ? null : StatScaling.CalculateBounds(range, rarity, item.ItemLevel);
-            measuredStats.Add(new MeasuredStat(roll, range, bounds));
+            measuredStats.Add(new MeasuredStat(
+                roll, range, bounds, isBaseStat ? null : FindTier(bounds, roll, item.ItemLevel)));
         }
 
         return measuredStats;
@@ -32,6 +34,13 @@ public sealed class ItemStatMeasurer(GameCatalog catalog)
             .Select(measured => measured.Bounds!.MeasureQuality(measured.Roll.Value))
             .ToList();
         return qualities.Count == 0 ? null : qualities.Average();
+    }
+
+    private AffixTier? FindTier(StatBounds? bounds, StatRoll roll, int itemLevel)
+    {
+        return bounds is { HasSpread: true }
+            ? catalog.AffixTiers.Find(itemLevel, bounds.MeasureQuality(roll.Value))
+            : null;
     }
 
     private static StatRange? TakeAffixRange(List<AffixDefinition> unusedAffixes, StatType stat)
