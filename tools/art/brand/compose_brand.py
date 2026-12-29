@@ -9,6 +9,8 @@ GAME_ICONS = PROJECT / "assets" / "brand"
 LAUNCHER_ASSETS = PROJECT / "launcher" / "ArpgLauncher.App" / "Assets"
 WINDOWS_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 TILE_SIZE = 1024
+PORTAL_CENTER_Y = 0.43
+PORTAL_RADIUS = 0.302
 EMBER = (255, 92, 16)
 EYE_CORE = (255, 214, 110)
 SIMPLE_ICON_LIMIT = 40
@@ -168,58 +170,63 @@ def save_icons(helmet_render):
         layers[-1].save(path, sizes=[(size, size) for size in WINDOWS_SIZES], append_images=layers[:-1])
 
 
-def add_mountains(colors, width, height, base, rise, tone, seed):
-    ridge = value_noise(width, 64, width // 5, seed)[8]
-    crest = (base - rise * (ridge - 0.3)) * height
-    y = np.arange(height)[:, None]
-    mask = np.clip((y - crest[None, :]) / 2.5, 0, 1)[..., None]
-    fade = np.clip((y - crest[None, :]) / (height * 0.28), 0, 1)[..., None]
-    return colors * (1 - mask) + mask * (np.array(tone) * (1 - fade) + np.array((92, 34, 18)) * fade * 0.75)
-
-
-def add_embers(picture, seed):
+def add_snow(picture, seed):
     generator = np.random.default_rng(seed)
-    sparks = Image.new("RGBA", picture.size)
-    brush = ImageDraw.Draw(sparks)
-    for _ in range(85):
-        x = generator.random() ** 0.7 * picture.width
-        y = picture.height * (1 - generator.random() ** 1.6)
-        size = picture.height * (0.0007 + 0.0022 * generator.random() ** 3)
-        color = (255, int(110 + 90 * generator.random()), 40, int(70 + 170 * generator.random()))
-        brush.ellipse((x - size, y - size * 1.5, x + size, y + size * 1.5), fill=color)
-    picture.alpha_composite(sparks.filter(ImageFilter.GaussianBlur(picture.height / 180)))
-    picture.alpha_composite(sparks)
+    flakes = Image.new("RGBA", picture.size)
+    brush = ImageDraw.Draw(flakes)
+    for _ in range(170):
+        x, y = generator.random() * picture.width, generator.random() * picture.height
+        size = picture.height * (0.0006 + 0.0018 * generator.random() ** 3)
+        brush.ellipse((x - size, y - size, x + size, y + size), fill=(190, 220, 255, int(30 + 110 * generator.random())))
+    picture.alpha_composite(flakes.filter(ImageFilter.GaussianBlur(picture.height / 1100)))
+
+
+def create_swirl(width, height):
+    x, y = np.meshgrid(np.arange(width), np.arange(height))
+    offset_x, offset_y = (x - width / 2) / height, y / height - PORTAL_CENTER_Y
+    distance = np.hypot(offset_x, offset_y) / PORTAL_RADIUS
+    turn = np.arctan2(offset_y, offset_x) + 2.6 * np.log(distance + 0.12)
+    grain = value_noise(1024, 1024, 256, 61)
+    column = (turn / (2 * np.pi) % 1 * 1023).astype(int)
+    row = np.clip(distance * 420, 0, 1023).astype(int)
+    seam = np.abs((turn / (2 * np.pi) % 1) * 2 - 1)
+    streaks = grain[row, column] * (1 - seam ** 6) + grain[row, 512] * seam ** 6
+    waves = 0.5 + 0.5 * np.sin(turn * 3 + streaks * 7)
+    inside = np.clip((1.04 - distance) / 0.04, 0, 1)
+    strength = inside * (0.16 + 0.5 * waves * streaks + 0.75 * np.clip(distance, 0, 1) ** 5)
+    halo = np.clip(1 - (distance - 1) / 1.9, 0, 1) ** 2.4 * (distance > 1) * 0.55
+    return strength, halo
 
 
 def save_banner(render):
     width, height = render.size
     clouds = value_noise(width, height, width // 5, 31)[..., None]
     y = (np.arange(height) / height)[:, None, None]
-    horizon = np.exp(-((y - 0.68) / 0.24) ** 2)
-    sun = (radial(width, height, 0.7, 0.62, 0.55, 0.62) ** 1.6)[..., None]
-    colors = np.array((9, 10, 17)) + clouds * np.array((26, 26, 36)) * (1 - 0.4 * y)
-    colors = colors + horizon * np.array((74, 26, 12)) * (0.3 + clouds) + sun * np.array((190, 66, 20)) * (0.3 + clouds)
-    colors = add_mountains(colors, width, height, 0.62, 0.42, (24, 18, 26), 3)
-    colors = add_mountains(colors, width, height, 0.72, 0.3, (13, 10, 15), 8)
+    strength, halo = create_swirl(width, height)
+    colors = np.array((5, 8, 16)) + clouds ** 2 * np.array((20, 38, 62)) * (1.1 - 0.5 * y)
+    colors = colors + (halo * (0.35 + clouds[..., 0]))[..., None] * np.array((20, 82, 140))
+    colors = colors + strength[..., None] * np.array((38, 128, 205)) + (strength ** 3)[..., None] * np.array((190, 200, 120))
     picture = to_image(colors)
-    picture.alpha_composite(add_glow(render, height / 60, 0.8))
-    fog = value_noise(width, height, width // 7, 44) * np.exp(-((y[..., 0] - 0.86) / 0.13) ** 2)
-    mist = Image.new("RGBA", render.size, (96, 46, 30, 0))
-    mist.putalpha(Image.fromarray((np.clip(fog, 0, 1) * 105).astype(np.uint8)))
+    picture.alpha_composite(add_glow(render, height / 60, 0.7))
+    fog = value_noise(width, height, width // 7, 44) * np.exp(-((y[..., 0] - 0.92) / 0.17) ** 2)
+    mist = Image.new("RGBA", render.size, (58, 104, 150, 0))
+    mist.putalpha(Image.fromarray((np.clip(fog, 0, 1) * 150).astype(np.uint8)))
     picture.alpha_composite(mist)
-    add_embers(picture, 12)
-    shade = 1 - 0.55 * np.clip(1 - radial(width, height, 0.62, 0.48, 0.95, 0.95) * 1.7, 0, 1)
+    add_snow(picture, 12)
+    shade = 0.3 + 0.7 * np.clip(radial(width, height, 0.5, 0.44, 0.72, 0.95) * 1.9, 0, 1)
     picture = to_image(np.asarray(picture.convert("RGB"), dtype=float) * shade[..., None])
     picture.convert("RGB").save(LAUNCHER_ASSETS / "background.jpg", quality=88, optimize=True, progressive=True)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--icon", type=Path, required=True)
-    parser.add_argument("--banner", type=Path, required=True)
+    parser.add_argument("--icon", type=Path)
+    parser.add_argument("--banner", type=Path)
     arguments = parser.parse_args()
-    save_icons(Image.open(arguments.icon).convert("RGBA"))
-    save_banner(Image.open(arguments.banner).convert("RGBA"))
+    if arguments.icon:
+        save_icons(Image.open(arguments.icon).convert("RGBA"))
+    if arguments.banner:
+        save_banner(Image.open(arguments.banner).convert("RGBA"))
 
 
 if __name__ == "__main__":

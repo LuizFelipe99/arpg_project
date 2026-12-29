@@ -8,7 +8,7 @@
         WindowStyle="None"
         ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen"
-        Background="#0D0A0C"
+        Background="#050A12"
         FontFamily="Segoe UI"
         FontSize="14"
         UseLayoutRounding="True"
@@ -19,96 +19,53 @@
     <Window.Resources>
         <ResourceDictionary Source="/ArpgLauncher;component/Theme.xaml" />
     </Window.Resources>
-    <Grid TextElement.Foreground="{StaticResource Parchment}">
-        <Image Source="/ArpgLauncher;component/Assets/background.jpg" Stretch="UniformToFill" HorizontalAlignment="Right" RenderOptions.BitmapScalingMode="HighQuality" />
-        <Rectangle>
-            <Rectangle.Fill>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Offset="0" Color="#D90B090C" />
-                    <GradientStop Offset="0.42" Color="#8C0B090C" />
-                    <GradientStop Offset="0.62" Color="#000B090C" />
-                </LinearGradientBrush>
-            </Rectangle.Fill>
-        </Rectangle>
+    <Viewbox>
+        <Grid Width="1080" Height="640" TextElement.Foreground="{StaticResource Frost}">
+            <Image Source="/ArpgLauncher;component/Assets/background.jpg" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" />
+            <ProgressBar Style="{StaticResource PortalProgress}" Width="428" Height="428" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,61,0,0" Maximum="100" Value="{Binding Percentage, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}" IsHitTestVisible="False" AutomationProperties.Name="Progresso da atualização" />
 
-        <Grid Margin="44,34,44,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="132" />
-            </Grid.RowDefinitions>
-
-            <StackPanel HorizontalAlignment="Left">
-                <TextBlock Text="ARPG BASE" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="56" Foreground="{StaticResource GoldText}">
+            <StackPanel Width="220" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="46,40,0,0">
+                <TextBlock FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="58" LineHeight="58" LineStackingStrategy="BlockLineHeight" Foreground="{StaticResource SteelText}">
+                    <Run Text="ARPG" /><LineBreak /><Run Text="BASE" />
                     <TextBlock.Effect>
-                        <DropShadowEffect Color="#000000" BlurRadius="14" ShadowDepth="3" Opacity="0.9" />
+                        <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="2" Opacity="0.9" />
                     </TextBlock.Effect>
                 </TextBlock>
-                <TextBlock Text="{Binding InstalledVersion}" FontSize="15" Foreground="{StaticResource Muted}" Margin="3,0,0,0" />
+                <Rectangle Height="1" Fill="{StaticResource FadingLine}" Margin="2,16,0,12" />
+                <TextBlock Text="{Binding InstalledVersion}" Foreground="{StaticResource Mist}" Margin="2,0,0,0" />
             </StackPanel>
 
-            <Grid Grid.Row="1" Width="470" HorizontalAlignment="Left" Margin="0,24,0,28">
-                <Border Background="#B80C0A0D" BorderBrush="{StaticResource GoldEdge}" BorderThickness="1.5" Padding="22,18,14,16">
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Text="Últimas mudanças" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="18" Foreground="{StaticResource Gold}" />
-                        <Rectangle DockPanel.Dock="Top" Height="1" Margin="0,10,8,10">
-                            <Rectangle.Fill>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset="0" Color="#D9A650" />
-                                    <GradientStop Offset="1" Color="#00D9A650" />
-                                </LinearGradientBrush>
-                            </Rectangle.Fill>
-                        </Rectangle>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-                            <ItemsControl ItemsSource="{Binding Notes}" Focusable="False">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <DockPanel Margin="0,4,12,4">
-                                            <Rectangle DockPanel.Dock="Left" Width="6" Height="6" Fill="#E0621C" Margin="4,8,12,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
-                                                <Rectangle.RenderTransform>
-                                                    <RotateTransform Angle="45" />
-                                                </Rectangle.RenderTransform>
-                                            </Rectangle>
-                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="21" />
-                                        </DockPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </DockPanel>
-                </Border>
-                <Rectangle Style="{StaticResource CornerDiamond}" HorizontalAlignment="Left" VerticalAlignment="Top" />
-                <Rectangle Style="{StaticResource CornerDiamond}" HorizontalAlignment="Right" VerticalAlignment="Top" />
-                <Rectangle Style="{StaticResource CornerDiamond}" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
-                <Rectangle Style="{StaticResource CornerDiamond}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-            </Grid>
+            <DockPanel Width="224" Height="420" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,60,30,0">
+                <TextBlock DockPanel.Dock="Top" Text="Novidades" FontFamily="{StaticResource TitleFont}" FontWeight="Bold" FontSize="19" />
+                <Rectangle DockPanel.Dock="Top" Height="1" Fill="{StaticResource FadingLine}" Margin="0,10,0,6" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <ItemsControl ItemsSource="{Binding Notes}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" FontSize="13" LineHeight="19" TextWrapping="Wrap" Foreground="#C9DBE8" Margin="0,6,12,8" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
 
-            <Border Grid.Row="2" Margin="-44,0" Padding="44,0" BorderThickness="0,1.5,0,0" BorderBrush="{StaticResource GoldEdge}" Background="#D90C090B">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center" Margin="0,0,40,0">
-                        <DockPanel Margin="1,0,1,10">
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding DownloadDetails}" Foreground="{StaticResource Gold}" Margin="16,0,0,0" />
-                            <TextBlock Text="{Binding Status}" FontSize="15" TextWrapping="Wrap" />
-                        </DockPanel>
-                        <ProgressBar Style="{StaticResource EmberProgress}" Height="14" Maximum="100" Value="{Binding Percentage, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}" />
-                    </StackPanel>
-                    <Button Grid.Column="1" Style="{StaticResource PlayButton}" Width="250" Height="66" Content="{Binding ActionText}" IsEnabled="{Binding IsReady}" IsDefault="True" Click="HandlePlayClick" />
-                </Grid>
-            </Border>
+            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <Button Style="{StaticResource PlayButton}" Width="300" Height="56" Content="{Binding ActionText}" IsEnabled="{Binding IsReady}" IsDefault="True" Click="HandlePlayClick" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+                    <TextBlock Text="{Binding Status}" MaxWidth="700" TextWrapping="Wrap" TextAlignment="Center" />
+                    <TextBlock Text="{Binding DownloadDetails}" Foreground="{StaticResource Portal}" Margin="8,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <Border BorderBrush="#5038617F" BorderThickness="1" IsHitTestVisible="False" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,8,0">
+                <Button Style="{StaticResource WindowButton}" ToolTip="Minimizar" AutomationProperties.Name="Minimizar" Click="HandleMinimizeClick">
+                    <Path Style="{StaticResource WindowButtonSymbol}" Data="M 0,1 L 12,1" />
+                </Button>
+                <Button Style="{StaticResource WindowButton}" ToolTip="Fechar" AutomationProperties.Name="Fechar" Click="HandleCloseClick">
+                    <Path Style="{StaticResource WindowButtonSymbol}" Data="M 0,0 L 11,11 M 11,0 L 0,11" />
+                </Button>
+            </StackPanel>
         </Grid>
-
-        <Border BorderBrush="{StaticResource GoldEdge}" BorderThickness="1.5" IsHitTestVisible="False" />
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,8,0">
-            <Button Style="{StaticResource WindowButton}" ToolTip="Minimizar" AutomationProperties.Name="Minimizar" Click="HandleMinimizeClick">
-                <Path Style="{StaticResource WindowButtonSymbol}" Data="M 0,1 L 12,1" />
-            </Button>
-            <Button Style="{StaticResource WindowButton}" ToolTip="Fechar" AutomationProperties.Name="Fechar" Click="HandleCloseClick">
-                <Path Style="{StaticResource WindowButtonSymbol}" Data="M 0,0 L 11,11 M 11,0 L 0,11" />
-            </Button>
-        </StackPanel>
-    </Grid>
+    </Viewbox>
 </Window>

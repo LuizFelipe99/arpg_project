@@ -97,12 +97,12 @@ def create_horn():
     return material
 
 
-def create_ember():
-    material, nodes, links = create_material("Ember")
+def create_light(name, color, strength):
+    material, nodes, links = create_material(name)
     nodes.clear()
     emission = nodes.new("ShaderNodeEmission")
-    emission.inputs["Color"].default_value = (1.0, 0.17, 0.012, 1)
-    emission.inputs["Strength"].default_value = 2.6
+    emission.inputs["Color"].default_value = (*color, 1)
+    emission.inputs["Strength"].default_value = strength
     output = nodes.new("ShaderNodeOutputMaterial")
     links.new(emission.outputs[0], output.inputs["Surface"])
     return material
@@ -137,7 +137,8 @@ def create_materials():
         "steel": create_metal("Steel", (0.085, 0.088, 0.1), (0.25, 0.255, 0.28), (0.62, 0.62, 0.65), (0.24, 0.5), 0.32),
         "gold": create_metal("Gold", (0.24, 0.115, 0.03), (0.66, 0.38, 0.12), (1.0, 0.72, 0.32), (0.2, 0.42), 0.2),
         "horn": create_horn(),
-        "ember": create_ember(),
+        "ember": create_light("Ember", (1.0, 0.17, 0.012), 2.6),
+        "rune": create_light("Rune", (0.05, 0.42, 1.0), 2.2),
         "void": create_void(),
         "rock": create_rock(),
     }

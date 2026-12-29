@@ -1,5 +1,6 @@
 import argparse
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -11,9 +12,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 from helmet import add_helmet, add_mesh, add_tube
 from materials import create_materials
 
-BOULDERS = [
-    (1.3, -0.75, -1.35, 0.55, 1.0), (4.35, -0.7, -1.35, 0.62, 4.0), (5.6, 0.9, -1.2, 1.0, 7.0),
-    (-0.6, 0.9, -1.7, 0.6, 11.0), (-4.4, 1.6, -1.65, 0.8, 15.0), (-2.6, -1.3, -1.95, 0.42, 21.0),
+RING_CENTER = Vector((0, 1.3, 0))
+RING_BLOCKS = 20
+RING_INNER, RING_OUTER, RING_DEPTH = 2.32, 3.06, 0.62
+RUNE_RADIUS = 2.84
+COLUMNS = [
+    (-4.5, 2.6, 0.46, 5.2, 1.0), (4.6, 2.9, 0.46, 4.1, 5.0), (-6.9, 5.4, 0.55, 3.4, 9.0),
+    (6.8, 5.0, 0.55, 6.0, 13.0), (-9.4, 8.5, 0.6, 6.4, 17.0), (9.8, 9.0, 0.6, 5.0, 21.0),
 ]
 
 
@@ -53,6 +58,7 @@ def add_light(position, target, size, energy, color):
     light.color = color
     lamp = bpy.data.objects.new("Light", light)
     lamp.location = position
+    lamp.visible_camera = False
     bpy.context.collection.objects.link(lamp)
     aim(lamp, target)
 
@@ -81,71 +87,136 @@ def build_icon():
     add_camera((0, -9.2, -0.35), (0, 0, 0.3), 88)
 
 
+def roughen(stone, seed, strength, scale):
+    for vertex in stone.data.vertices:
+        position = vertex.co * scale + Vector((seed, seed * 0.37, 0))
+        vertex.co += noise.noise_vector(position) * strength
+        vertex.co += noise.noise_vector(position * 4.3) * strength * 0.35
+
+
 def add_ground(rock):
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=260, y_subdivisions=200, size=1, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=300, y_subdivisions=220, size=1)
     ground = bpy.context.object
     for vertex in ground.data.vertices:
-        x, y = vertex.co.x * 26, vertex.co.y * 16 + 2.5
-        rough = noise.fractal(Vector((x * 0.55, y * 0.55, 3.1)), 0.9, 2.1, 7)
-        mound = 1.15 * math.exp(-((x - 2.6) / 2.3) ** 2 - (y / 2.0) ** 2)
-        vertex.co = Vector((x, y, -1.95 + 0.34 * rough + mound))
+        x, y = vertex.co.x * 34, vertex.co.y * 22 + 5
+        rough = noise.fractal(Vector((x * 0.5, y * 0.5, 3.1)), 0.9, 2.1, 7)
+        vertex.co = Vector((x, y, -3.05 + 0.2 * rough))
     ground.data.materials.append(rock)
     bpy.ops.object.shade_smooth()
 
 
-def add_boulders(rock):
-    for x, y, z, size, seed in BOULDERS:
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=size, location=(x, y, z))
-        boulder = bpy.context.object
-        for vertex in boulder.data.vertices:
-            swell = noise.fractal(vertex.co / size * 0.9 + Vector((seed, 0, 0)), 1.0, 2.0, 6)
-            crack = noise.cell(vertex.co / size * 1.3 + Vector((seed, 1, 2)))
-            vertex.co *= 1 + 0.3 * swell + 0.09 * crack
-        boulder.data.materials.append(rock)
+def add_slab(rock, radius, bottom, top, center_y, seed):
+    bpy.ops.mesh.primitive_cylinder_add(
+        vertices=12, radius=radius, depth=top - bottom, location=(0, center_y, (top + bottom) / 2))
+    slab = bpy.context.object
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.subdivide(number_cuts=10)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    roughen(slab, seed, 0.045, 1.6)
+    slab.data.materials.append(rock)
 
 
-def add_sword(materials, position, tilt):
-    pieces = []
-    length, width, thickness = 3.3, 0.17, 0.045
-    vertices = []
-    for height, share in ((0, 1.0), (-length * 0.86, 0.82), (-length, 0.02)):
-        vertices += [(-width * share, 0, height), (0, -thickness * share, height),
-                     (width * share, 0, height), (0, thickness * share, height)]
-    faces = [(ring * 4 + side, ring * 4 + (side + 1) % 4, ring * 4 + 4 + (side + 1) % 4, ring * 4 + 4 + side)
-             for ring in range(2) for side in range(4)]
-    pieces.append(add_mesh("Blade", vertices, faces, materials["steel"], False))
-    guard = [(x, 0, 0.05 + 0.12 * abs(x) ** 2) for x in [step / 20 * 0.62 for step in range(-20, 21)]]
-    pieces.append(add_tube("Guard", guard, [0.06 + 0.035 * abs(point[0]) for point in guard], materials["gold"]))
-    grip = [(0, 0, 0.08 + step / 60 * 0.82) for step in range(61)]
-    pieces.append(add_tube("Grip", grip, [0.062 + 0.012 * abs(math.sin(step * 0.5)) for step in range(61)], materials["horn"]))
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=0.115, location=(0, 0, 0.98))
-    bpy.context.object.data.materials.append(materials["gold"])
-    bpy.ops.object.shade_smooth()
-    pieces.append(bpy.context.object)
-    pivot = bpy.data.objects.new("Sword", None)
-    bpy.context.collection.objects.link(pivot)
-    for piece in pieces:
-        piece.parent = pivot
-    pivot.location = position
-    pivot.rotation_euler = tilt
+def add_column(rock, x, y, radius, height, seed):
+    vertices, faces = [], []
+    sides, rings = 48, 70
+    for ring in range(rings + 1):
+        share = ring / rings
+        for side in range(sides):
+            turn = math.tau * side / sides
+            flute = 1 - 0.06 * abs(math.sin(turn * 6))
+            foot = 1 + 0.28 * max(0, 1 - share * height / 0.35)
+            broken = 0.55 * noise.noise(Vector((math.cos(turn) * 1.4, math.sin(turn) * 1.4, seed))) if ring == rings else 0
+            size = radius * flute * foot
+            vertices.append((x + size * math.cos(turn), y + size * math.sin(turn), -3.1 + share * height + broken))
+    for ring in range(rings):
+        for side in range(sides):
+            following = (side + 1) % sides
+            base, above = ring * sides, (ring + 1) * sides
+            faces.append((base + side, base + following, above + following, above + side))
+    faces.append(tuple(range(rings * sides, (rings + 1) * sides)))
+    column = add_mesh("Column", vertices, faces, rock, False)
+    roughen(column, seed, 0.05, 1.8)
+
+
+def ring_point(radius, angle, depth):
+    return Vector((
+        RING_CENTER.x + radius * math.sin(angle), RING_CENTER.y + depth, RING_CENTER.z + radius * math.cos(angle)))
+
+
+def add_ring_block(rock, index):
+    width = math.tau / RING_BLOCKS
+    start, end = (index - 0.5) * width + 0.012, (index + 0.5) * width - 0.012
+    steps = 14
+    vertices, faces = [], []
+    corner_index = {}
+    for along in range(steps + 1):
+        angle = start + (end - start) * along / steps
+        for across in range(steps + 1):
+            radius = RING_INNER + (RING_OUTER - RING_INNER) * across / steps
+            for side, depth in enumerate((-RING_DEPTH / 2, RING_DEPTH / 2)):
+                corner_index[along, across, side] = len(vertices)
+                vertices.append(ring_point(radius, angle, depth))
+    for along in range(steps):
+        for across in range(steps):
+            corners = [(along, across), (along + 1, across), (along + 1, across + 1), (along, across + 1)]
+            faces.append([corner_index[a, b, 0] for a, b in corners])
+            faces.append([corner_index[a, b, 1] for a, b in reversed(corners)])
+    for step in range(steps):
+        for across in (0, steps):
+            faces.append([corner_index[step, across, 0], corner_index[step + 1, across, 0],
+                          corner_index[step + 1, across, 1], corner_index[step, across, 1]])
+        for along in (0, steps):
+            faces.append([corner_index[along, step, 0], corner_index[along, step + 1, 0],
+                          corner_index[along, step + 1, 1], corner_index[along, step, 1]])
+    block = add_mesh("Block", vertices, faces, rock, False)
+    roughen(block, index * 3.7, 0.035, 2.2)
+    bevel = block.modifiers.new("Bevel", "BEVEL")
+    bevel.width = 0.02
+    bevel.limit_method = "ANGLE"
+
+
+def add_rune(material, index, generator):
+    center = index * math.tau / RING_BLOCKS
+    corners = [(across, along) for across in (-1, 0, 1) for along in (-1, 0, 1)]
+    strokes = [((-1, 0), (1, 0))] + [tuple(generator.sample(corners, 2)) for _ in range(3)]
+    for stroke in strokes:
+        path = [
+            ring_point(RUNE_RADIUS + across * 0.115, center + along * 0.032, -RING_DEPTH / 2 - 0.03)
+            for across, along in stroke]
+        add_tube("Rune", path, [0.014, 0.014], material, 8)
+
+
+def add_portal(materials):
+    generator = random.Random(29)
+    for index in range(RING_BLOCKS):
+        add_ring_block(materials["rock"], index)
+        add_rune(materials["rune"], index, generator)
+    groove = [ring_point(2.52, math.tau * step / 240, -RING_DEPTH / 2 - 0.005) for step in range(241)]
+    add_tube("Groove", groove, [0.045] * 241, materials["void"], 12)
 
 
 def build_banner():
     materials = create_materials()
     helmet = add_helmet(materials)
-    helmet.location = (2.45, 0, 0.12)
-    helmet.rotation_euler = (math.radians(-7), math.radians(5), math.radians(-16))
+    helmet.location = (0, -0.35, -0.1)
+    helmet.scale = (0.92, 0.92, 0.92)
+    helmet.rotation_euler = (math.radians(-3), 0, 0)
+    add_portal(materials)
     add_ground(materials["rock"])
-    add_boulders(materials["rock"])
-    add_sword(materials, (4.55, 0.9, 1.35), (math.radians(4), math.radians(11), math.radians(-24)))
-    add_light((0.6, -5.0, 4.6), (2.75, 0, 0.6), 2.4, 420, (1.0, 0.88, 0.78))
-    add_light((-2.6, 3.2, 3.6), (2.75, 0, 0.6), 3.0, 900, (0.35, 0.55, 1.0))
-    add_light((7.6, 2.6, 1.4), (2.75, 0, 0.4), 3.0, 1250, (1.0, 0.34, 0.09))
-    add_light((-5.0, 7.0, 1.6), (-2.0, 0, -1.6), 4.0, 260, (1.0, 0.32, 0.1))
-    add_camera((0, -12.6, 0.7), (0, 0, 0.42), 48)
+    add_slab(materials["rock"], 1.0, -2.0, -1.32, -0.35, 3.0)
+    add_slab(materials["rock"], 1.4, -2.45, -2.0, -0.25, 8.0)
+    add_slab(materials["rock"], 4.3, -3.2, -2.43, 0.9, 12.0)
+    for column in COLUMNS:
+        add_column(materials["rock"], *column)
+    add_light((0, 1.5, 0.1), (0, -6, 0.1), 3.6, 420, (0.22, 0.62, 1.0))
+    add_light((-3.4, -5.6, 4.4), (0, 0, 0.1), 2.6, 420, (0.72, 0.84, 1.0))
+    add_light((4.8, -3.6, 1.6), (0, 0, 0), 2.6, 260, (0.4, 0.55, 1.0))
+    add_light((0, 9.0, 7.0), (0, 2, -3), 9.0, 900, (0.25, 0.5, 1.0))
+    add_camera((0, -13.0, 0), (0, 0, 0), 39)
+    bpy.context.scene.camera.data.shift_y = -0.042
 
 
-SCENES = {"icon": (build_icon, 1, 1), "banner": (build_banner, 1.7, 1)}
+SCENES = {"icon": (build_icon, 1, 1), "banner": (build_banner, 1.6875, 1)}
 
 
 def parse_arguments():
