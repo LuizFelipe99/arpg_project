@@ -105,6 +105,7 @@ public partial class Enemy : CharacterBody2D
     protected virtual ProgressionStep ProgressionStep => Difficulty.FindProgressionStep(Level);
     protected virtual bool ShowsHealthBar => true;
 
+    protected virtual float BodyOpacity => 1f;
     protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
 
     private Color GetHitTint()
@@ -392,6 +393,7 @@ public partial class Enemy : CharacterBody2D
         var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
         _body.Position = _bodyRestPosition + Vector2.Up * (Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight + AirHeight);
         _body.Modulate = _flashTimeLeft > 0f ? GetHitTint() : _baseTint * GetStatusTint();
+        _body.SelfModulate = new Color(Colors.White, BodyOpacity);
         _body.FlipH = facesLeft;
         _animator?.UpdateMovement(Velocity, Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }

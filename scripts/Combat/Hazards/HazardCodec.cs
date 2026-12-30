@@ -62,6 +62,10 @@ public static class HazardCodec
                 new BurningGroundHazard(points, numbers[0], numbers[1], numbers[2], numbers[3]),
             HazardKind.FireBreath when Has(message, 1, 5) =>
                 new FireBreathHazard(points[0], numbers[0], numbers[1], numbers[2], Math.Max(0.1f, numbers[3]), numbers[4]),
+            HazardKind.RisingTide when Has(message, 2, 2) =>
+                new RisingTideHazard(points[0], points[1].Normalized(), Mathf.Clamp(numbers[0], 0f, 1f), numbers[1]),
+            HazardKind.TentacleGrab when Has(message, 1, 4) =>
+                new TentacleGrabHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
             _ => null
         };
     }

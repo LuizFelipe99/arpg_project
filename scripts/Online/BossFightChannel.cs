@@ -10,7 +10,7 @@ public partial class BossFightChannel : Node
     private GameRoom _room = null!;
     private HazardField _hazards = null!;
     private EnemyHorde _horde = null!;
-    private (int Phase, bool IsShielded, bool IsVulnerable) _sentFight;
+    private BossFightState _sentFight;
 
     private HordeChannel Horde => _room.Horde;
     private TownPresence Presence => _room.Presence;
@@ -33,7 +33,7 @@ public partial class BossFightChannel : Node
             return;
         }
 
-        var fight = (boss.Phase, boss.IsShielded, boss.IsVulnerable);
+        var fight = boss.DescribeFight();
         if (fight == _sentFight)
         {
             return;
@@ -42,7 +42,14 @@ public partial class BossFightChannel : Node
         _sentFight = fight;
         foreach (var memberId in Presence.NearbyPlayers.Keys)
         {
-            RpcId(memberId, MethodName.ReceiveFight, boss.NetworkId, fight.Phase, fight.IsShielded, fight.IsVulnerable);
+            RpcId(
+                memberId,
+                MethodName.ReceiveFight,
+                boss.NetworkId,
+                fight.Phase,
+                fight.IsShielded,
+                fight.IsVulnerable,
+                fight.IsSubmerged);
         }
     }
 
@@ -64,14 +71,14 @@ public partial class BossFightChannel : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
-    private void ReceiveFight(int networkId, int phase, bool isShielded, bool isVulnerable)
+    private void ReceiveFight(int networkId, int phase, bool isShielded, bool isVulnerable, bool isSubmerged)
     {
         if (!IsFromAuthority || _horde.FindByNetworkId(networkId) is not Boss boss)
         {
             return;
         }
 
-        boss.MirrorFight(phase, isShielded, isVulnerable);
+        boss.MirrorFight(new BossFightState(phase, isShielded, isVulnerable, isSubmerged));
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]

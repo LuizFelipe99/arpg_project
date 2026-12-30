@@ -15,6 +15,9 @@ public partial class Boss : Enemy
     private const float VulnerableDamageMultiplier = 1.5f;
     private const float FurySpeedBonus = 0.1f;
     private const int MaximumFury = 4;
+    private const float SubmergedOpacity = 0.1f;
+    private const int RippleCount = 3;
+    private const float RippleSeconds = 1.1f;
 
     private static readonly Dictionary<BossPatternKind, IBossPattern> Patterns = new()
     {
@@ -50,6 +53,7 @@ public partial class Boss : Enemy
     public int Phase { get; private set; } = 1;
     public bool IsShielded { get; set; }
     public bool IsVulnerable { get; set; }
+    public bool IsSubmerged { get; set; }
 
     public float FurySpeedMultiplier => 1f + _fury * FurySpeedBonus;
 
@@ -60,6 +64,7 @@ public partial class Boss : Enemy
     protected override float HealthGrowthPerLevel => 0.22f;
     protected override float HealthMultiplier => Difficulty.BossHealthMultiplier;
     protected override ProgressionStep ProgressionStep => DifficultyDefinition.InitialStep;
+    protected override float BodyOpacity => IsSubmerged ? SubmergedOpacity : 1f;
     protected override Color HitTint => new(1.35f, 1.3f, 1.3f);
 
     private float NextPhaseThreshold => Phase >= FinalPhase ? 0f : 1f - Phase / (float)FinalPhase;
@@ -164,17 +169,24 @@ public partial class Boss : Enemy
         _currentAction = null;
         IsShielded = false;
         IsVulnerable = false;
+        IsSubmerged = false;
         IsAwake = false;
         Lift(0f);
         Hazards.Clear();
         GlobalPosition = Layout.Bounds.GetCenter();
     }
 
-    public void MirrorFight(int phase, bool isShielded, bool isVulnerable)
+    public BossFightState DescribeFight()
     {
-        Phase = Math.Clamp(phase, 1, FinalPhase);
-        IsShielded = isShielded;
-        IsVulnerable = isVulnerable;
+        return new BossFightState(Phase, IsShielded, IsVulnerable, IsSubmerged);
+    }
+
+    public void MirrorFight(BossFightState fight)
+    {
+        Phase = Math.Clamp(fight.Phase, 1, FinalPhase);
+        IsShielded = fight.IsShielded;
+        IsVulnerable = fight.IsVulnerable;
+        IsSubmerged = fight.IsSubmerged;
         QueueRedraw();
     }
 
@@ -186,6 +198,11 @@ public partial class Boss : Enemy
     public override void _Draw()
     {
         base._Draw();
+        if (IsSubmerged)
+        {
+            DrawRipples();
+        }
+
         if (!IsShielded)
         {
             return;
@@ -194,6 +211,20 @@ public partial class Boss : Enemy
         var shieldCenter = Center - GlobalPosition;
         DrawCircle(shieldCenter, HurtRadius * 1.25f, new Color(SignatureColor, 0.22f));
         DrawArc(shieldCenter, HurtRadius * 1.25f, 0f, Mathf.Tau, 48, SignatureColor, 5f);
+    }
+
+    private void DrawRipples()
+    {
+        DrawSetTransform(Vector2.Zero, 0f, new Vector2(1f, 0.5f));
+        DrawCircle(Vector2.Zero, HurtRadius, new Color(0.02f, 0.12f, 0.2f, 0.55f));
+        for (var rippleIndex = 0; rippleIndex < RippleCount; rippleIndex++)
+        {
+            var progress = Mathf.PosMod(Time.GetTicksMsec() / 1000f / RippleSeconds + rippleIndex / (float)RippleCount, 1f);
+            var radius = HurtRadius * Mathf.Lerp(0.6f, 1.9f, progress);
+            DrawArc(Vector2.Zero, radius, 0f, Mathf.Tau, 40, new Color(0.8f, 0.97f, 1f, 0.8f * (1f - progress)), 5f);
+        }
+
+        DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
     }
 
     protected override float LimitDamage(float amount)

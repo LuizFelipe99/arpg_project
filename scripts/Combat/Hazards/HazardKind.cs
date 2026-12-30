@@ -25,5 +25,7 @@ public enum HazardKind
     Hourglass,
     Eclipse,
     BurningGround,
-    FireBreath
+    FireBreath,
+    RisingTide,
+    TentacleGrab
 }
