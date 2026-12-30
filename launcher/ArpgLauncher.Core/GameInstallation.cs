@@ -17,7 +17,7 @@ public sealed class GameInstallation(string rootDirectory)
 
     public bool IsPlayable => File.Exists(ExecutablePath) && InstalledManifest is not null;
 
-    public bool IsGameRunning => Process.GetProcessesByName(ExecutableName).Length > 0;
+    public bool IsGameRunning => RunningProgram.IsOpen(ExecutablePath);
 
     public ReleaseManifest? InstalledManifest { get; private set; }
 

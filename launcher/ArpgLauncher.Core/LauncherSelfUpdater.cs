@@ -6,15 +6,21 @@ public sealed class LauncherSelfUpdater(ReleaseClient releaseClient, Version cur
 
     private string ReplacedPath => $"{executablePath}.old";
 
-    public void TryRemoveReplacedExecutable()
+    public bool TryRemoveReplacedExecutable()
     {
+        if (!File.Exists(ReplacedPath))
+        {
+            return false;
+        }
+
         try
         {
             File.Delete(ReplacedPath);
+            return true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            return;
+            return false;
         }
     }
 
