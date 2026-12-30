@@ -19,6 +19,7 @@ public partial class CurrencyOption : OptionButton
     {
         FocusMode = FocusModeEnum.None;
         ClipText = true;
+        FitToLongestItem = false;
         ExpandIcon = true;
         AddThemeFontSizeOverride("font_size", FontSize);
         if (offersAny)

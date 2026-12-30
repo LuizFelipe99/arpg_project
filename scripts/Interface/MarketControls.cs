@@ -25,7 +25,8 @@ public static class MarketControls
         {
             FocusMode = Control.FocusModeEnum.None,
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-            ClipText = true
+            ClipText = true,
+            FitToLongestItem = false
         };
         option.AddThemeFontSizeOverride("font_size", FontSize);
         foreach (var name in names)

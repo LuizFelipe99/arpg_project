@@ -8,6 +8,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
 {
     private const int BuyTabIndex = 0;
     private const int SellTabIndex = 1;
+    private const float MinimumWidth = 620f;
     private static string OfflineText =>
         Localize("O mercado funciona no modo online.\nEntre com uma conta na tela de login para comprar e vender com outros jogadores.");
     private static string DefaultStatus => Localize("Clique em um item da mochila para anunciar.");
@@ -30,7 +31,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
 
     public void Initialize(MarketServices? services, ItemTooltip tooltip)
     {
-        CustomMinimumSize = new Vector2(620f, 0f);
+        CustomMinimumSize = new Vector2(MinimumWidth, 0f);
         var header = new PanelHeader();
         header.Initialize(Localize("Mercado dos jogadores"), Hide);
         var content = new VBoxContainer();

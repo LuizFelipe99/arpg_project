@@ -1,5 +1,6 @@
 using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
+using ArpgBase.Mobile;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -7,7 +8,8 @@ namespace ArpgBase.Interface;
 public partial class MarketSuggestionField : LineEdit
 {
     private const int MaximumSuggestionCount = 60;
-    private const int VisibleSuggestionCount = 9;
+    private const int VisibleSuggestionCount = 14;
+    private const int WheelRowCount = 3;
     private const int IconSize = 22;
     private const float RowHeight = 28f;
     private const float ListPadding = 12f;
@@ -27,6 +29,7 @@ public partial class MarketSuggestionField : LineEdit
     };
 
     private IReadOnlyList<MarketSuggestion> _suggestions = [];
+    private TouchListScroll _touchScroll = null!;
     private MarketCatalog _marketCatalog = null!;
 
     public event Action<MarketSuggestion>? SuggestionChosen;
@@ -39,7 +42,8 @@ public partial class MarketSuggestionField : LineEdit
         MaxLength = MarketRules.MaximumSearchLength;
         SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _list.AddThemeStyleboxOverride("panel", ListStyle);
-        _list.ItemClicked += (index, _, _) => Choose((int)index);
+        _list.GuiInput += HandleListInput;
+        _touchScroll = new TouchListScroll(_list);
         AddChild(_list);
         TextChanged += _ => Suggest();
         FocusEntered += Suggest;
@@ -84,6 +88,42 @@ public partial class MarketSuggestionField : LineEdit
         {
             ReleaseFocus();
         }
+    }
+
+    private void HandleListInput(InputEvent inputEvent)
+    {
+        if (inputEvent is InputEventMouseMotion motion)
+        {
+            _touchScroll.Follow(motion);
+            return;
+        }
+
+        if (inputEvent is not InputEventMouseButton button)
+        {
+            return;
+        }
+
+        _list.AcceptEvent();
+        switch (button.ButtonIndex)
+        {
+            case MouseButton.WheelUp when button.Pressed:
+                ScrollList(-WheelRowCount);
+                break;
+            case MouseButton.WheelDown when button.Pressed:
+                ScrollList(WheelRowCount);
+                break;
+            case MouseButton.Left when button.Pressed:
+                _touchScroll.Begin();
+                break;
+            case MouseButton.Left when !_touchScroll.IsDragging:
+                Choose(_list.GetItemAtPosition(button.Position, true));
+                break;
+        }
+    }
+
+    private void ScrollList(int rowCount)
+    {
+        _list.GetVScrollBar().Value += rowCount * RowHeight;
     }
 
     private static StyleBoxFlat CreateListStyle()
