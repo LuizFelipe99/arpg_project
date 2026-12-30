@@ -268,12 +268,7 @@ O **ato 5** é o ato das trevas: chão escuro, luz roxa e poças de sombra líqu
 | Abismo Violeta | 47 | Cristais e rios de sombra líquida | Arma |
 | Catedral sem Sol | 48 | Tijolos, túmulos e cristais | Anel e amuleto |
 
-Os monstros são a Sombra Rastejante, o Cão da Noite, o Acólito do Vazio (atira de longe) e o Colosso Umbral (explode ao morrer). Resistem a Morte e são fracos a Fogo ou Raio. A Catedral leva ao **Trono do Eclipse** (nível 50), arena de **Umbrael, o Eclipse Eterno** (`EclipsePattern`):
-
-- **Espiral de sombras:** quatro braços de círculos que nascem no chefe e giram para fora. Na fase final são duas seguidas, a segunda para o outro lado.
-- **Eclipse:** a arena escurece aos poucos e três círculos de luz aparecem. Quem estiver fora da luz quando o aviso termina leva um golpe muito forte. As luzes mudam de lugar a cada onda: duas ondas na fase 2 e três na fase 3. O primeiro aviso dura 3,4 segundos e os outros, 2,2.
-- **Lanternas Sombrias:** na metade da luta, quatro lanternas dão um escudo a ele até serem apagadas.
-- Investida e orbes, como os outros chefes.
+Os monstros são a Sombra Rastejante, o Cão da Noite, o Acólito do Vazio (atira de longe) e o Colosso Umbral (explode ao morrer). Resistem a Morte e são fracos a Fogo ou Raio. A Catedral leva ao **Trono do Eclipse** (nível 50), arena de **Umbrael, o Eclipse Eterno** (`EclipsePattern`), descrito em "Chefes dos atos".
 
 Umbrael é o último chefe: vencê-lo libera a próxima dificuldade, e a saída da arena volta para o Santuário. Saves que já tinham vencido uma dificuldade continuam com ela vencida e abrem com o Santuário liberado nela. O ato 5 não tem mecânica de mapa nova; as mecânicas já liberadas aparecem nele. O Eclipse é um perigo novo na rede, então `ProtocolVersion` subiu para 20.
 
@@ -866,7 +861,15 @@ Cada chefe dos atos tem uma ideia própria, que muda a cada terço da vida. Os n
 - **Corrente:** quem estiver na linha é puxado até ele, e logo depois vem uma explosão em volta.
 - **Fornalha aberta** (fases 2 e 3): o fogo sai em um anel, e o lugar seguro é colado nele. Na fase 3 alterna: colar, afastar e colar.
 
-Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e os lacaios Cristal de Brasa, Tentáculo, Reflexo de Gelo e Lanterna Sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
+**Umbrael, o Eclipse Eterno** (ato 5), o dono da sua sombra:
+
+- **Sombra viva:** a sombra de cada herói refaz o caminho dele com 1,5 s de atraso e fere ao encostar. Na fase 3 são duas. Cada jogador vê só a própria sombra.
+- **Lanternas:** duas lanternas acendem depois de 3 s e se revezam, 2,6 s acesas cada uma. Se a sombra passar por uma acesa, ela queima e Umbrael fica 5 s tomando 50% a mais de dano. Sem queimar em 13 s, a sombra some e não há abertura. No co-op basta uma sombra queimar.
+- **Passo sombrio:** ele some, aparece de um lado do herói e corta em linha até o outro lado. São 3, 4 ou 5 cortes conforme a fase.
+- **Espiral de sombras:** quatro braços de círculos nascem no chefe e giram para fora. Na fase 3 são duas seguidas, a segunda para o outro lado.
+- **Eclipse** (abre as fases 2 e 3): a arena escurece e três círculos de luz aparecem. Quem estiver fora da luz no fim do aviso leva um golpe muito forte. As luzes mudam de lugar a cada onda: duas na fase 2 e três na fase 3. O primeiro aviso dura 3,4 s e os outros, 2,2 s.
+
+Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e as peças das lutas: cristal da Brasa Viva, tentáculo, reflexo de gelo e lanterna sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 
 ## Sons e música
 

@@ -73,6 +73,8 @@ public static class HazardCodec
                 new ForgeChainHazard(points[0], points[1], numbers[0], numbers[1], numbers[2]),
             HazardKind.FurnaceRing when Has(message, 1, 4) =>
                 new FurnaceRingHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.ShadowEcho when Has(message, 1, 3) =>
+                new ShadowEchoHazard(points, Math.Clamp((int)numbers[0], 1, 3), numbers[1], numbers[2]),
             _ => null
         };
     }

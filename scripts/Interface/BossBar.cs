@@ -54,11 +54,6 @@ public partial class BossBar : VBoxContainer
 
     private static string DescribeBoss(Boss boss)
     {
-        if (boss.IsShielded)
-        {
-            return Localize($"{boss.Definition.Name}  •  PROTEGIDO");
-        }
-
         if (boss.IsVulnerable)
         {
             return Localize($"{boss.Definition.Name}  •  VULNERÁVEL (+50% de dano)");

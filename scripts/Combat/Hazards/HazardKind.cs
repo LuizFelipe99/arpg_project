@@ -30,5 +30,6 @@ public enum HazardKind
     Whiteout,
     CoolingTanks,
     ForgeChain,
-    FurnaceRing
+    FurnaceRing,
+    ShadowEcho
 }

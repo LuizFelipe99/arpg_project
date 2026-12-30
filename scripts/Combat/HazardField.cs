@@ -32,6 +32,8 @@ public partial class HazardField : Node2D
     public bool IsWhiteout { get; set; }
     public bool HasLivingBoss => _horde.Boss is { IsAlive: true };
 
+    public bool IsBossVulnerable => _horde.Boss is { IsAlive: true, IsVulnerable: true };
+
     public void Watch(EnemyHorde horde)
     {
         _horde = horde;

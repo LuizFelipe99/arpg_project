@@ -47,7 +47,6 @@ public partial class BossFightChannel : Node
                 MethodName.ReceiveFight,
                 boss.NetworkId,
                 fight.Phase,
-                fight.IsShielded,
                 fight.IsVulnerable,
                 fight.IsSubmerged,
                 fight.Heat);
@@ -73,14 +72,14 @@ public partial class BossFightChannel : Node
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveFight(
-        int networkId, int phase, bool isShielded, bool isVulnerable, bool isSubmerged, float heat)
+        int networkId, int phase, bool isVulnerable, bool isSubmerged, float heat)
     {
         if (!IsFromAuthority || !float.IsFinite(heat) || _horde.FindByNetworkId(networkId) is not Boss boss)
         {
             return;
         }
 
-        boss.MirrorFight(new BossFightState(phase, isShielded, isVulnerable, isSubmerged, Mathf.Clamp(heat, 0f, 1f)));
+        boss.MirrorFight(new BossFightState(phase, isVulnerable, isSubmerged, Mathf.Clamp(heat, 0f, 1f)));
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]

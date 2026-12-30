@@ -10,14 +10,11 @@ public sealed class EclipsePattern : IBossPattern
     {
         return phase switch
         {
-            1 => [new ShadowSpiralAction(1), new OrbAction(phase), new ChargeAction()],
-            2 => [new ShadowSpiralAction(1), new EclipseAction(2), new OrbAction(phase)],
-            _ => [new ShadowSpiralAction(2), new ChargeAction(), new EclipseAction(FinalPhaseWaves), new OrbAction(phase)]
+            1 => [new ShadowSpiralAction(1), new ShadowEchoAction(1), new ShadowStepAction(3)],
+            2 => [new EclipseAction(2), new ShadowEchoAction(1), new ShadowStepAction(4), new ShadowSpiralAction(1)],
+            _ => [new EclipseAction(FinalPhaseWaves), new ShadowEchoAction(2), new ShadowStepAction(5), new ShadowSpiralAction(2)]
         };
     }
 
-    public IBossAction CreatePhaseOpening(int phase)
-    {
-        return phase < Boss.FinalPhase ? new MinionShieldAction() : new EclipseAction(FinalPhaseWaves);
-    }
+    public IBossAction CreatePhaseOpening(int phase) => new EclipseAction(phase);
 }

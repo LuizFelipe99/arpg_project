@@ -62,7 +62,6 @@ public partial class Boss : Enemy
     public Random Random { get; private set; } = null!;
     public Color SignatureColor { get; private set; }
     public int Phase { get; private set; } = 1;
-    public bool IsShielded { get; set; }
     public bool IsVulnerable { get; set; }
     public bool IsSubmerged { get; set; }
     public float Heat { get; private set; }
@@ -239,7 +238,6 @@ public partial class Boss : Enemy
         CalmDown();
         _hasOpenedFight = false;
         _currentAction = null;
-        IsShielded = false;
         IsVulnerable = false;
         IsSubmerged = false;
         Heat = 0f;
@@ -251,13 +249,12 @@ public partial class Boss : Enemy
 
     public BossFightState DescribeFight()
     {
-        return new BossFightState(Phase, IsShielded, IsVulnerable, IsSubmerged, Mathf.Snapped(Heat, HeatPrecision));
+        return new BossFightState(Phase, IsVulnerable, IsSubmerged, Mathf.Snapped(Heat, HeatPrecision));
     }
 
     public void MirrorFight(BossFightState fight)
     {
         Phase = Math.Clamp(fight.Phase, 1, FinalPhase);
-        IsShielded = fight.IsShielded;
         IsVulnerable = fight.IsVulnerable;
         IsSubmerged = fight.IsSubmerged;
         Heat = fight.Heat;
@@ -276,15 +273,6 @@ public partial class Boss : Enemy
         {
             DrawRipples();
         }
-
-        if (!IsShielded)
-        {
-            return;
-        }
-
-        var shieldCenter = Center - GlobalPosition;
-        DrawCircle(shieldCenter, HurtRadius * 1.25f, new Color(SignatureColor, 0.22f));
-        DrawArc(shieldCenter, HurtRadius * 1.25f, 0f, Mathf.Tau, 48, SignatureColor, 5f);
     }
 
     private void DrawRipples()
@@ -303,11 +291,6 @@ public partial class Boss : Enemy
 
     protected override float LimitDamage(float amount)
     {
-        if (IsShielded)
-        {
-            return 0f;
-        }
-
         var damage = IsVulnerable ? amount * VulnerableDamageMultiplier : amount;
         var healthAboveThreshold = Health - MaximumHealth * NextPhaseThreshold;
         return Phase >= FinalPhase ? damage : Mathf.Clamp(damage, 0f, Mathf.Max(0f, healthAboveThreshold));

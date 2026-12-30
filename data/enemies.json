@@ -457,27 +457,6 @@
     }
   },
   {
-    "id": "tide_tentacle",
-    "attackElement": "Ice",
-    "name": "Tentáculo",
-    "texturePath": "res://assets/sprites/tide_tentacle.png",
-    "bloodColor": "b070d0",
-    "health": 420,
-    "damage": 9,
-    "speed": 0,
-    "attackRange": 600,
-    "attackInterval": 2.2,
-    "experience": 30,
-    "dropChance": 0,
-    "knockbackFactor": 0,
-    "scale": 4.5,
-    "projectileSpeed": 250,
-    "projectileColor": "d08af0",
-    "resistances": {
-      "Physical": 0.2
-    }
-  },
-  {
     "id": "winter_queen",
     "attackElement": "Ice",
     "name": "Eiravel, a Rainha do Inverno",
@@ -1624,25 +1603,6 @@
       "Physical": 0.1,
       "Fire": -0.2,
       "Lightning": -0.1
-    }
-  },
-  {
-    "id": "shadow_lantern",
-    "attackElement": "Death",
-    "name": "Lanterna Sombria",
-    "texturePath": "res://assets/sprites/shadow_lantern.png",
-    "bloodColor": "b070ff",
-    "health": 1000,
-    "damage": 0,
-    "speed": 0,
-    "attackRange": 0,
-    "attackInterval": 9,
-    "experience": 45,
-    "dropChance": 0,
-    "knockbackFactor": 0,
-    "scale": 3.5,
-    "resistances": {
-      "Death": 0.3
     }
   }
 ]
