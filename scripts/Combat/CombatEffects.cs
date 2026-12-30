@@ -12,17 +12,20 @@ public partial class CombatEffects : Node2D
     private const float FillOpacity = 0.5f;
     private const float ReducedFillOpacity = 0.3f;
     private const float ParticleDrag = 4f;
+    private const float SparkWidthRatio = 1.5f;
+    private const float SparkLengthRatio = 1.4f;
+    private const float SparkStretchSeconds = 0.05f;
     private const float TextRiseSpeed = 46f;
     private const int MaximumFloatingTexts = 80;
     private const int TextOutlineSize = 6;
-    private const float ExplosionSeconds = 0.32f;
+    private const float WarningSeconds = 0.32f;
+    private const float ExplosionSeconds = 0.5f;
+    private const float ExplosionReach = 1.08f;
     private const float SlashSeconds = 0.35f;
-    private const float SlashThickness = 0.42f;
+    private const float SlashThickness = 0.5f;
     private const int SlashSegments = 22;
-    private const float BoltSeconds = 0.26f;
+    private const float BoltSeconds = 0.32f;
     private const float ReducedBoltOpacity = 0.6f;
-    private const float BoltSegmentLength = 26f;
-    private const float BoltJitter = 11f;
     private const int MaximumImpacts = 30;
     private const float ImpactOpacity = 0.95f;
     private const float ReducedImpactOpacity = 0.5f;
@@ -46,6 +49,11 @@ public partial class CombatEffects : Node2D
     private int _impactCount;
 
     private int ActiveFlashCount => _explosions.Count + _slashes.Count;
+
+    public override void _Ready()
+    {
+        EffectSheets.Preload();
+    }
 
     public void EmitBurst(Vector2 position, Color color, int particleCount, float speed)
     {
@@ -79,15 +87,15 @@ public partial class CombatEffects : Node2D
         _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, width, lifetime, lifetime));
     }
 
-    public void PlayImpact(Vector2 position, float radius, string style)
+    public void PlayImpact(Vector2 position, float radius, EffectSheet sheet, ElementPalette palette)
     {
         if (_impactCount >= MaximumImpacts)
         {
             return;
         }
 
-        var impact = new ImpactSprite();
-        impact.Initialize(style, position, radius, GameSettings.ReducesFlashes ? ReducedImpactOpacity : ImpactOpacity);
+        var impact = new ImpactBurst();
+        impact.Initialize(sheet, palette, position, radius, GameSettings.ReducesFlashes ? ReducedImpactOpacity : ImpactOpacity);
         impact.TreeExited += () => _impactCount--;
         _impactCount++;
         AddChild(impact);
@@ -106,7 +114,8 @@ public partial class CombatEffects : Node2D
             return false;
         }
 
-        _explosions.Add(new Explosion(position, radius, palette, ExplosionSeconds, intensity));
+        var lifetime = isWarning ? WarningSeconds : ExplosionSeconds;
+        _explosions.Add(new Explosion(position, radius, palette, lifetime, lifetime, intensity, isWarning));
         return true;
     }
 
@@ -123,19 +132,7 @@ public partial class CombatEffects : Node2D
 
     public void ShowBolt(Vector2 origin, Vector2 destination, ElementPalette palette)
     {
-        var segmentCount = Math.Max(2, Mathf.CeilToInt(origin.DistanceTo(destination) / BoltSegmentLength));
-        var points = new Vector2[segmentCount + 1];
-        points[0] = origin;
-        points[segmentCount] = destination;
-        for (var pointIndex = 1; pointIndex < segmentCount; pointIndex++)
-        {
-            var jitter = new Vector2(
-                _random.RandfRange(-BoltJitter, BoltJitter),
-                _random.RandfRange(-BoltJitter, BoltJitter));
-            points[pointIndex] = origin.Lerp(destination, (float)pointIndex / segmentCount) + jitter;
-        }
-
-        _bolts.Add(new Bolt(points, palette, BoltSeconds));
+        _bolts.Add(new Bolt(LightningShape.Create(origin, destination, _random), palette, BoltSeconds));
     }
 
     public void ShowLink(Vector2 origin, Vector2 destination, ElementPalette palette, SkillVisual visual, Element element)
@@ -239,8 +236,19 @@ public partial class CombatEffects : Node2D
     {
         foreach (var explosion in _explosions)
         {
-            var remainingRatio = explosion.RemainingSeconds / ExplosionSeconds;
+            var remainingRatio = explosion.RemainingSeconds / explosion.LifetimeSeconds;
             var fade = remainingRatio * explosion.Intensity;
+            if (!explosion.IsWarning)
+            {
+                EffectSheets.Explosion.PaintOnce(
+                    this,
+                    EffectSheet.Around(explosion.Position, explosion.Radius * ExplosionReach),
+                    1f - remainingRatio,
+                    explosion.Palette,
+                    explosion.Intensity);
+                continue;
+            }
+
             var currentRadius = explosion.Radius * (1f - remainingRatio * remainingRatio * 0.6f);
             if (explosion.Intensity >= 1f)
             {
@@ -268,9 +276,9 @@ public partial class CombatEffects : Node2D
         var sweepRatio = Mathf.Min(1f, (1f - remainingRatio) * 2.2f);
         var palette = slash.Palette;
         var fade = remainingRatio * slash.Intensity;
-        DrawCrescent(slash.Shape, sweepRatio, 1f, new Color(palette.Edge, 0.6f * fade));
-        DrawCrescent(slash.Shape, sweepRatio, 0.65f, new Color(palette.Main, 0.85f * fade));
-        DrawCrescent(slash.Shape, sweepRatio, 0.25f, new Color(palette.Core, fade));
+        DrawCrescent(slash.Shape, sweepRatio, 1.25f, new Color(palette.Edge, 0.75f * fade));
+        DrawCrescent(slash.Shape, sweepRatio, 1f, new Color(palette.Main, fade));
+        DrawCrescent(slash.Shape, sweepRatio, 0.45f, new Color(palette.Core, fade));
     }
 
     private void DrawCrescent(ConeShape shape, float sweepRatio, float thicknessRatio, Color color)
@@ -280,7 +288,12 @@ public partial class CombatEffects : Node2D
         {
             var progress = (float)segmentIndex / SlashSegments;
             var (outer, inner) = FindCrescentEdge(shape, progress, sweepRatio, thicknessRatio);
-            DrawPrimitive([previousOuter, outer, inner, previousInner], [color, color, color, color], []);
+            var previousProgress = (float)(segmentIndex - 1) / SlashSegments;
+            DrawPrimitive(
+                [previousOuter, outer, inner, previousInner],
+                [color, color, color, color],
+                [new(previousProgress, 1f), new(progress, 1f), new(progress, 0f), new(previousProgress, 0f)],
+                EffectSheets.Blade.Texture);
             (previousOuter, previousInner) = (outer, inner);
         }
     }
@@ -301,9 +314,7 @@ public partial class CombatEffects : Node2D
         var strength = GameSettings.ReducesFlashes ? ReducedBoltOpacity : 1f;
         foreach (var bolt in _bolts)
         {
-            var opacity = bolt.RemainingSeconds / BoltSeconds * strength;
-            DrawPolyline(bolt.Points, new Color(bolt.Palette.Main, opacity * 0.5f), 9f);
-            DrawPolyline(bolt.Points, new Color(bolt.Palette.Core, opacity), 3f);
+            bolt.Shape.Draw(this, bolt.Palette, bolt.RemainingSeconds / BoltSeconds, strength);
         }
     }
 
@@ -312,9 +323,14 @@ public partial class CombatEffects : Node2D
         foreach (var particle in _particles)
         {
             var remainingRatio = particle.RemainingSeconds / particle.LifetimeSeconds;
-            var size = Vector2.One * particle.Size * remainingRatio;
-            DrawRect(new Rect2(particle.Position - size / 2f, size), particle.Color);
+            var width = particle.Size * Mathf.Sqrt(remainingRatio) * SparkWidthRatio;
+            var length = width * SparkLengthRatio + particle.Velocity.Length() * SparkStretchSeconds;
+            DrawSetTransform(particle.Position, particle.Velocity.Angle());
+            DrawTextureRect(
+                EffectSheets.Streak.Texture, new Rect2(-length, -width / 2f, length, width), false, particle.Color);
         }
+
+        DrawSetTransform(Vector2.Zero);
     }
 
     private void DrawFloatingTexts()
@@ -406,7 +422,7 @@ public partial class CombatEffects : Node2D
         float Intensity);
 
     private readonly record struct Bolt(
-        Vector2[] Points,
+        LightningShape Shape,
         ElementPalette Palette,
         float RemainingSeconds);
 
@@ -415,7 +431,9 @@ public partial class CombatEffects : Node2D
         float Radius,
         ElementPalette Palette,
         float RemainingSeconds,
-        float Intensity);
+        float LifetimeSeconds,
+        float Intensity,
+        bool IsWarning);
 
     private readonly record struct Particle(
         Vector2 Position,

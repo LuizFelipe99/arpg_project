@@ -11,7 +11,6 @@ public sealed class CrackPainter(bool isBurning) : IEffectPainter
     private const float EmberSpeed = 1.6f;
 
     private static readonly Color Earth = new(0.09f, 0.06f, 0.05f, 0.85f);
-    private static readonly Color Dust = new(0.72f, 0.64f, 0.52f);
 
     public void Paint(CanvasItem canvas, EffectMoment moment)
     {
@@ -27,7 +26,7 @@ public sealed class CrackPainter(bool isBurning) : IEffectPainter
 
         if (!isBurning)
         {
-            PaintDust(canvas, moment);
+            PuffPainter.PaintRing(canvas, moment.Radius, moment.Progress, DustCount, 0.7f);
         }
     }
 
@@ -55,21 +54,8 @@ public sealed class CrackPainter(bool isBurning) : IEffectPainter
 
     private static void PaintEmber(CanvasItem canvas, EffectMoment moment, int index, Vector2 position)
     {
-        var life = moment.Cycle(index, 0.9f);
-        var sway = Mathf.Sin(moment.ElapsedSeconds * 3f + index) * 0.14f;
-        var size = Mathf.Sin(life * Mathf.Pi) * (0.55f + 0.45f * EffectMoment.Vary(index));
-        FlamePainter.PaintFlame(canvas, new Flame(position + Vector2.Up * life * 8f, sway, size), ElementPalette.Ember);
-    }
-
-    private static void PaintDust(CanvasItem canvas, EffectMoment moment)
-    {
-        var spread = EffectMoment.EaseOut(moment.Progress);
-        for (var dustIndex = 0; dustIndex < DustCount; dustIndex++)
-        {
-            var angle = Mathf.Tau * dustIndex / DustCount + EffectMoment.Vary(dustIndex) * 0.4f;
-            var position = Vector2.FromAngle(angle) * moment.Radius * Mathf.Lerp(0.25f, 0.95f, spread);
-            SoftMeshes.DrawGlow(
-                canvas, position + Vector2.Up * 14f * spread, 16f + 20f * spread, new Color(Dust, 0.38f * (1f - spread * 0.6f)));
-        }
+        var life = moment.Cycle(index, 0.7f);
+        var size = Mathf.Sin(life * Mathf.Pi) * (0.4f + 0.35f * EffectMoment.Vary(index));
+        FlamePainter.PaintFlame(canvas, position, size, index, moment with { Palette = ElementPalette.Ember });
     }
 }

@@ -31,8 +31,12 @@ public static class SpellPainters
     private static readonly IEffectPainter SpinCut = new SpinCutPainter();
     private static readonly IEffectPainter LandingCuts = new CutsPainter(3);
     private static readonly IEffectPainter Dust = new DustPainter();
-    private static readonly IEffectPainter Blast = new BlastPainter(false);
-    private static readonly IEffectPainter FieryBlast = new BlastPainter(true);
+    private static readonly IEffectPainter Blast = new BurstPainter(EffectSheets.Explosion);
+    private static readonly IEffectPainter FieryBlast = new BurstPainter(EffectSheets.Explosion, ElementPalette.Ember);
+    private static readonly IEffectPainter IceBlast = new BurstPainter(EffectSheets.Shards);
+    private static readonly IEffectPainter StormBlast = new BurstPainter(EffectSheets.ElectricBurst);
+    private static readonly IEffectPainter SoulBlast = new BurstPainter(EffectSheets.GhostBurst);
+    private static readonly IEffectPainter VenomBlast = new BurstPainter(EffectSheets.Splash);
     private static readonly IEffectPainter Breath = new BreathPainter();
     private static readonly IEffectPainter Sweep = new SweepPainter();
     private static readonly IEffectPainter Stab = new StabPainter();
@@ -40,10 +44,10 @@ public static class SpellPainters
     private static readonly IEffectPainter HammerFall = new HammerFallPainter();
     private static readonly IEffectPainter TargetCuts = new CutsPainter(2);
     private static readonly IEffectPainter OrbMissile = new OrbMissilePainter();
-    private static readonly IEffectPainter FireMissile = new FireMissilePainter();
+    private static readonly IEffectPainter FireMissile = new CometPainter(EffectSheets.Fireball, 9f);
     private static readonly IEffectPainter IceMissile = new IceMissilePainter();
-    private static readonly IEffectPainter SoulMissile = new SoulMissilePainter();
-    private static readonly IEffectPainter VenomMissile = new VenomMissilePainter();
+    private static readonly IEffectPainter SoulMissile = new CometPainter(EffectSheets.Soul, 9f);
+    private static readonly IEffectPainter VenomMissile = new CometPainter(EffectSheets.Venom, 8f);
     private static readonly IEffectPainter ShieldMissile = new ShieldMissilePainter();
     private static readonly IEffectPainter BladeMissile = new BladeMissilePainter();
     private static readonly IEffectPainter AxeMissile = new AxeMissilePainter();
@@ -89,6 +93,7 @@ public static class SpellPainters
             (_, Element.Fire) => Blast,
             (_, Element.Poison) => Rot,
             (_, Element.Death) => CurseWave,
+            (_, Element.Lightning) => StormBlast,
             (SkillVisual.Axe, _) => Cracks,
             (SkillVisual.Blade, _) => isLeap ? LandingCuts : SpinCut,
             (SkillVisual.Default, _) when isLeap => Dust,
@@ -109,7 +114,18 @@ public static class SpellPainters
         };
     }
 
-    public static IEffectPainter ForBlast(Element element) => element == Element.Physical ? FieryBlast : Blast;
+    public static IEffectPainter ForBlast(Element element)
+    {
+        return element switch
+        {
+            Element.Physical => FieryBlast,
+            Element.Ice => IceBlast,
+            Element.Lightning => StormBlast,
+            Element.Death => SoulBlast,
+            Element.Poison => VenomBlast,
+            _ => Blast
+        };
+    }
 
     public static IEffectPainter ForArrow(bool isInfused) => isInfused ? InfusedArrow : SteelArrow;
 

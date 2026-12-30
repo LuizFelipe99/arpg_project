@@ -21,7 +21,7 @@ public sealed class FlickerSpell(SpellToolkit toolkit, ImpactEffects impactEffec
         if (FindNearestTarget(cast) is not { } target)
         {
             var origin = caster.GlobalPosition;
-            toolkit.Effects.PlayImpact(origin, cast.Profile.Radius, ImpactStyles.For(cast.Profile.Skill));
+            toolkit.Effects.PlayImpact(origin, cast.Profile.Radius, ImpactStyles.For(cast.Profile.Skill), SpellToolkit.GetPalette(cast));
             toolkit.StrikeReachable(origin, cast.Profile.Radius, cast, SpellToolkit.CreatePower(cast));
             Finish(cast);
             return;

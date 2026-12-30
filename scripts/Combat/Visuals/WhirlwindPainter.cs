@@ -31,8 +31,7 @@ public sealed class WhirlwindPainter : IEffectPainter
             var life = moment.Cycle(dustIndex, 0.9f);
             var angle = moment.ElapsedSeconds * 4.5f + dustIndex * 2.4f;
             var position = Vector2.FromAngle(angle) * moment.Radius * Mathf.Lerp(0.4f, 0.95f, life);
-            SoftMeshes.DrawGlow(
-                canvas, position, 10f + 12f * life, new Color(0.75f, 0.7f, 0.6f, 0.22f * Mathf.Sin(life * Mathf.Pi)));
+            PuffPainter.Paint(canvas, position, 9f + 12f * life, dustIndex, 0.45f * Mathf.Sin(life * Mathf.Pi));
         }
     }
 }
