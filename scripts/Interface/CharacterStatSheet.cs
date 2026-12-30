@@ -10,6 +10,9 @@ public partial class CharacterStatSheet : VBoxContainer
 {
     private const string NoBonus = "—";
     private const int FontSize = 14;
+    private const int ColumnSpacing = 10;
+    private const float MinimumTotalWidth = 40f;
+    private const float BonusColumnWidth = 56f;
 
     private static string[] TabTitles => [Localize("Base"), Localize("Ofensivo"), Localize("Defensivo")];
     private static readonly Color HeadingColor = InterfacePalette.Portal;
@@ -84,7 +87,7 @@ public partial class CharacterStatSheet : VBoxContainer
     ];
 
     private readonly List<(StatRow Row, Label Total, Label Bonus)> _rowLabels = [];
-    private readonly List<GridContainer> _tabGrids = [];
+    private readonly List<VBoxContainer> _tabPages = [];
     private readonly PanelTabs _tabs = new();
 
     private Character _character = null!;
@@ -106,7 +109,7 @@ public partial class CharacterStatSheet : VBoxContainer
             : OffensiveSections;
         foreach (var sections in new[] { BaseSections, offensiveSections, DefensiveSections })
         {
-            _tabGrids.Add(CreateGrid(sections));
+            _tabPages.Add(CreatePage(sections));
         }
 
         ShowTab(0);
@@ -158,31 +161,32 @@ public partial class CharacterStatSheet : VBoxContainer
     private void ShowTab(int tabIndex)
     {
         _tabs.Select(tabIndex);
-        for (var gridIndex = 0; gridIndex < _tabGrids.Count; gridIndex++)
+        for (var pageIndex = 0; pageIndex < _tabPages.Count; pageIndex++)
         {
-            _tabGrids[gridIndex].Visible = gridIndex == tabIndex;
+            _tabPages[pageIndex].Visible = pageIndex == tabIndex;
         }
     }
 
-    private GridContainer CreateGrid(StatSection[] sections)
+    private VBoxContainer CreatePage(StatSection[] sections)
     {
-        var grid = new GridContainer { Columns = 3, SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        grid.AddThemeConstantOverride("h_separation", 24);
-        grid.AddThemeConstantOverride("v_separation", 1);
-        AddRow(grid, new RowTexts("", Localize("Total"), Localize("Bônus")), MutedColor);
+        var page = new VBoxContainer();
+        page.AddThemeConstantOverride("separation", 1);
+        var (totalHeading, bonusHeading) = AddRow(page, string.Empty);
+        totalHeading.Text = Localize("Total");
+        bonusHeading.Text = Localize("Bônus");
         foreach (var section in sections)
         {
-            AddRow(grid, new RowTexts(section.Title, "", ""), HeadingColor);
+            page.AddChild(CreateLabel(section.Title, HeadingColor));
             foreach (var row in section.Rows)
             {
                 var classRow = ResolveClassRow(row);
-                var (totalLabel, bonusLabel) = AddRow(grid, new RowTexts(classRow.Label, "", ""), Colors.White);
+                var (totalLabel, bonusLabel) = AddRow(page, classRow.Label);
                 _rowLabels.Add((classRow, totalLabel, bonusLabel));
             }
         }
 
-        AddChild(grid);
-        return grid;
+        AddChild(page);
+        return page;
     }
 
     private StatRow ResolveClassRow(StatRow row)
@@ -196,19 +200,34 @@ public partial class CharacterStatSheet : VBoxContainer
         return row with { Label = SpeedTexts.DescribeRate(speedStat), BonusStat = speedStat };
     }
 
-    private static (Label Total, Label Bonus) AddRow(GridContainer grid, RowTexts texts, Color nameColor)
+    private static (Label Total, Label Bonus) AddRow(VBoxContainer page, string name)
     {
-        var nameLabel = AddLabel(grid, texts.Name, HorizontalAlignment.Left, nameColor);
+        var nameLabel = CreateLabel(name, Colors.White);
         nameLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        return (AddLabel(grid, texts.Total, HorizontalAlignment.Right, Colors.White),
-            AddLabel(grid, texts.Bonus, HorizontalAlignment.Right, MutedColor));
+        nameLabel.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+        var totalLabel = CreateValueLabel(MinimumTotalWidth, Colors.White);
+        var bonusLabel = CreateValueLabel(BonusColumnWidth, MutedColor);
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", ColumnSpacing);
+        row.AddChild(nameLabel);
+        row.AddChild(totalLabel);
+        row.AddChild(bonusLabel);
+        page.AddChild(row);
+        return (totalLabel, bonusLabel);
     }
 
-    private static Label AddLabel(GridContainer grid, string text, HorizontalAlignment alignment, Color color)
+    private static Label CreateValueLabel(float width, Color color)
     {
-        var label = new Label { Text = text, HorizontalAlignment = alignment, Modulate = color };
+        var label = CreateLabel(string.Empty, color);
+        label.HorizontalAlignment = HorizontalAlignment.Right;
+        label.CustomMinimumSize = new Vector2(width, 0f);
+        return label;
+    }
+
+    private static Label CreateLabel(string text, Color color)
+    {
+        var label = new Label { Text = text, Modulate = color };
         label.AddThemeFontSizeOverride("font_size", FontSize);
-        grid.AddChild(label);
         return label;
     }
 
@@ -222,6 +241,4 @@ public partial class CharacterStatSheet : VBoxContainer
     private sealed record StatRow(string Label, Func<CharacterStats, string> FormatTotal, StatType? BonusStat, Func<CharacterStats, float>? ReadBonus = null);
 
     private sealed record StatSection(string Title, StatRow[] Rows);
-
-    private readonly record struct RowTexts(string Name, string Total, string Bonus);
 }

@@ -8,7 +8,7 @@ namespace ArpgBase.Interface;
 
 public partial class CharacterWindow : PanelContainer
 {
-    private const float AttributeColumnWidth = 300f;
+    private const float AttributeColumnWidth = 306f;
     private const float ButtonHeight = 32f;
     private const int PageSpacing = 18;
     private const int ScrollBarGap = 14;
@@ -104,7 +104,8 @@ public partial class CharacterWindow : PanelContainer
         var statScroll = new ScrollContainer
         {
             SizeFlagsVertical = SizeFlags.ExpandFill,
-            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
+            VerticalScrollMode = ScrollContainer.ScrollMode.Reserve
         };
         var statMargin = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         statMargin.AddThemeConstantOverride("margin_right", ScrollBarGap);
