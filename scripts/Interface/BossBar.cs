@@ -54,13 +54,12 @@ public partial class BossBar : VBoxContainer
 
     private static string DescribeBoss(Boss boss)
     {
-        if (boss.IsShielded)
+        if (boss.IsVulnerable)
         {
-            return Localize($"{boss.Definition.Name}  •  PROTEGIDO");
+            return Localize($"{boss.Definition.Name}  •  VULNERÁVEL (+50% de dano)");
         }
 
-        return boss.IsVulnerable
-            ? Localize($"{boss.Definition.Name}  •  VULNERÁVEL (+50% de dano)")
-            : Localize($"{boss.Definition.Name}  •  Fase {boss.Phase}");
+        var heatPart = boss.IsHeating ? Localize($"  •  Calor {boss.Heat * 100f:0}%") : string.Empty;
+        return Localize($"{boss.Definition.Name}  •  Fase {boss.Phase}") + heatPart;
     }
 }

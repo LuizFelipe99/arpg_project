@@ -268,12 +268,7 @@ O **ato 5** é o ato das trevas: chão escuro, luz roxa e poças de sombra líqu
 | Abismo Violeta | 47 | Cristais e rios de sombra líquida | Arma |
 | Catedral sem Sol | 48 | Tijolos, túmulos e cristais | Anel e amuleto |
 
-Os monstros são a Sombra Rastejante, o Cão da Noite, o Acólito do Vazio (atira de longe) e o Colosso Umbral (explode ao morrer). Resistem a Morte e são fracos a Fogo ou Raio. A Catedral leva ao **Trono do Eclipse** (nível 50), arena de **Umbrael, o Eclipse Eterno** (`EclipsePattern`):
-
-- **Espiral de sombras:** quatro braços de círculos que nascem no chefe e giram para fora. Na fase final são duas seguidas, a segunda para o outro lado.
-- **Eclipse:** a arena escurece aos poucos e três círculos de luz aparecem. Quem estiver fora da luz quando o aviso termina leva um golpe muito forte. As luzes mudam de lugar a cada onda: duas ondas na fase 2 e três na fase 3. O primeiro aviso dura 3,4 segundos e os outros, 2,2.
-- **Lanternas Sombrias:** na metade da luta, quatro lanternas dão um escudo a ele até serem apagadas.
-- Investida e orbes, como os outros chefes.
+Os monstros são a Sombra Rastejante, o Cão da Noite, o Acólito do Vazio (atira de longe) e o Colosso Umbral (explode ao morrer). Resistem a Morte e são fracos a Fogo ou Raio. A Catedral leva ao **Trono do Eclipse** (nível 50), arena de **Umbrael, o Eclipse Eterno** (`EclipsePattern`), descrito em "Chefes dos atos".
 
 Umbrael é o último chefe: vencê-lo libera a próxima dificuldade, e a saída da arena volta para o Santuário. Saves que já tinham vencido uma dificuldade continuam com ela vencida e abrem com o Santuário liberado nela. O ato 5 não tem mecânica de mapa nova; as mecânicas já liberadas aparecem nele. O Eclipse é um perigo novo na rede, então `ProtocolVersion` subiu para 20.
 
@@ -834,7 +829,47 @@ São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra 
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
 
-Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo, Reflexo de Gelo e Lanterna Sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
+### Chefes dos atos
+
+Cada chefe dos atos tem uma ideia própria, que muda a cada terço da vida. Os números ficam em `data/bosses.json`.
+
+**Ignaroth, o Devorador de Brasas** (ato 1), a fera faminta:
+
+- **Investida:** marca o caminho no chão e corre. Se bater em um pilar, fica atordoado por 3,2 s, tomando 50% a mais de dano. Da fase 2 em diante faz duas ou três seguidas e deixa fogo por onde passa, por 6 s.
+- **Baforada:** varre um arco com fogo por 2,1 s. O pilar bloqueia o fogo. Na fase 3 varre duas vezes, indo e voltando.
+- **Fome:** vai para o centro e puxa de 3 a 5 Brasas Vivas (`ember_crystal`), junto com os heróis. Cada brasa que ele come cura 4% da vida, sem voltar de fase, e deixa a investida 10% mais rápida (até 40%). Se todas forem apagadas antes, ele perde esse bônus e fica 4,5 s exposto.
+
+**Morvanna, a Mãe das Marés** (ato 2), a caçadora da água:
+
+- **Mergulho:** some na água e nada até o herói. Só a mancha e as ondas mostram onde ela está. Sobe com uma explosão marcada 0,8 s antes, de uma a três vezes conforme a fase, e na última encalha: 3,2 s tomando 50% a mais de dano. Mergulhada, continua tomando dano normal.
+- **Tentáculos:** marcam o lugar de cada herói, várias vezes seguidas. Quem for pego fica preso por 1,1 s.
+- **Água subindo** (fases 2 e 3): a água entra por um lado e cobre 60% da arena, com o limite tracejado. Machuca e deixa lento. Na fase 3, depois sobe pelo lado oposto.
+- **Maré alta** (fases 1 e 3): paredes de água com uma abertura. **Redemoinho** (fase 2): puxa para o centro e explode.
+
+**Eiravel, a Rainha do Inverno** (ato 3), o frio que acumula:
+
+- **Frio:** a luta toda, um anel em volta do herói enche em 15 s longe do fogo. Cheio, congela por 1,8 s e machuca. Perto de uma das quatro fogueiras ele esvazia em 1,6 s.
+- **Prisão de Gelo** (`ice_mirror`): congela fogueiras, até uma, duas ou três conforme a fase. Quebrar o gelo acende de novo. Sempre sobra uma acesa.
+- **Nevasca:** por 6,5 s o frio sobe 2,6 vezes mais rápido. No fim ela se cansa e fica 3 s tomando 50% a mais de dano.
+- **Olhar Glacial:** só quem está atrás de um pilar escapa. Depois dele, ela fica exposta por 1,4 s. **Lanças de gelo:** linhas que cruzam a arena onde o herói está.
+
+**Vulkhar, o Coração da Forja** (ato 4), a máquina que superaquece:
+
+- **Calor:** enche em 22, 18 ou 14 s conforme a fase, aparece na barra do chefe e deixa Vulkhar até 50% mais rápido. Em 100% o chão derrete por onde ele passa.
+- **Tanques de água:** são quatro. Com 30% de calor ou mais, atrair Vulkhar para um tanque cheio zera o calor, interrompe o ataque e racha a armadura: 5 s tomando 50% a mais de dano. O tanque leva 18 s para encher de novo.
+- **Martelada:** abre rachaduras na direção do herói, que ficam pegando fogo por 4,5 s. Uma por golpe na fase 1, duas na 2 e três na 3. Mais quente, bate mais rápido.
+- **Corrente:** quem estiver na linha é puxado até ele, e logo depois vem uma explosão em volta.
+- **Fornalha aberta** (fases 2 e 3): o fogo sai em um anel, e o lugar seguro é colado nele. Na fase 3 alterna: colar, afastar e colar.
+
+**Umbrael, o Eclipse Eterno** (ato 5), o dono da sua sombra:
+
+- **Sombra viva:** a sombra de cada herói refaz o caminho dele com 1,5 s de atraso e fere ao encostar. Na fase 3 são duas. Cada jogador vê só a própria sombra.
+- **Lanternas:** duas lanternas acendem depois de 3 s e se revezam, 2,6 s acesas cada uma. Se a sombra passar por uma acesa, ela queima e Umbrael fica 5 s tomando 50% a mais de dano. Sem queimar em 13 s, a sombra some e não há abertura. No co-op basta uma sombra queimar.
+- **Passo sombrio:** ele some, aparece de um lado do herói e corta em linha até o outro lado. São 3, 4 ou 5 cortes conforme a fase.
+- **Espiral de sombras:** quatro braços de círculos nascem no chefe e giram para fora. Na fase 3 são duas seguidas, a segunda para o outro lado.
+- **Eclipse** (abre as fases 2 e 3): a arena escurece e três círculos de luz aparecem. Quem estiver fora da luz no fim do aviso leva um golpe muito forte. As luzes mudam de lugar a cada onda: duas na fase 2 e três na fase 3. O primeiro aviso dura 3,4 s e os outros, 2,2 s.
+
+Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e as peças das lutas: cristal da Brasa Viva, tentáculo, reflexo de gelo e lanterna sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 
 ## Sons e música
 

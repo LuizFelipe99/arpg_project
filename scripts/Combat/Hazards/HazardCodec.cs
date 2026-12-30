@@ -22,8 +22,6 @@ public static class HazardCodec
         return message.Kind switch
         {
             HazardKind.Blast when Has(message, 1, 3) => new BlastHazard(points[0], numbers[0], numbers[1], numbers[2]),
-            HazardKind.Blizzard when Has(message, 1, 2) => new BlizzardHazard(points, numbers[0], numbers[1]),
-            HazardKind.Cataclysm when Has(message, 0, 3) => new CataclysmHazard(points, numbers[0], numbers[1], numbers[2]),
             HazardKind.Eclipse when Has(message, 1, 3) => new EclipseHazard(points, numbers[0], numbers[1], numbers[2]),
             HazardKind.GlacialGaze when Has(message, 1, 2) => new GlacialGazeHazard(layout, points[0], numbers[0], numbers[1]),
             HazardKind.ChargePath when Has(message, 2, 2) => new ChargePathHazard(points[0], points[1], numbers[0], numbers[1]),
@@ -32,7 +30,8 @@ public static class HazardCodec
             HazardKind.Orb when Has(message, 2, 2) => new OrbHazard(points[0], points[1], numbers[0], numbers[1], message.Tint),
             HazardKind.TidalWave when Has(message, 2, 2) =>
                 new TidalWaveHazard(new Rect2(points[0], points[1]), message.Flag, numbers[0], numbers[1]),
-            HazardKind.Whirlpool when Has(message, 1, 2) => new WhirlpoolHazard(points[0], numbers[0], numbers[1]),
+            HazardKind.Whirlpool when Has(message, 1, 2) =>
+                new WhirlpoolHazard(points[0], numbers[0], numbers[1], message.Tint),
             HazardKind.SeismicLeap when Has(message, 1, 5) =>
                 new SeismicLeapHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
             HazardKind.Stalactite when Has(message, 1, 4) =>
@@ -57,6 +56,25 @@ public static class HazardCodec
                 new ClockHandsHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
             HazardKind.Hourglass when Has(message, 1, 4) =>
                 new HourglassHazard(points[0], Math.Clamp((int)numbers[0], 1, 12), numbers[1], numbers[2], numbers[3]),
+            HazardKind.BurningGround when Has(message, 1, 4) =>
+                new BurningGroundHazard(points, numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.FireBreath when Has(message, 1, 5) =>
+                new FireBreathHazard(points[0], numbers[0], numbers[1], numbers[2], Math.Max(0.1f, numbers[3]), numbers[4]),
+            HazardKind.RisingTide when Has(message, 2, 2) =>
+                new RisingTideHazard(points[0], points[1].Normalized(), Mathf.Clamp(numbers[0], 0f, 1f), numbers[1]),
+            HazardKind.TentacleGrab when Has(message, 1, 4) =>
+                new TentacleGrabHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.BitingCold when Has(message, 1, 4) =>
+                new BitingColdHazard(points, numbers[0], Math.Max(1f, numbers[1]), numbers[2], numbers[3]),
+            HazardKind.Whiteout when Has(message, 0, 1) => new WhiteoutHazard(numbers[0]),
+            HazardKind.CoolingTanks when Has(message, 1, 2) =>
+                new CoolingTanksHazard(points, numbers[0], Math.Max(1f, numbers[1])),
+            HazardKind.ForgeChain when Has(message, 2, 3) =>
+                new ForgeChainHazard(points[0], points[1], numbers[0], numbers[1], numbers[2]),
+            HazardKind.FurnaceRing when Has(message, 1, 4) =>
+                new FurnaceRingHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.ShadowEcho when Has(message, 1, 3) =>
+                new ShadowEchoHazard(points, Math.Clamp((int)numbers[0], 1, 3), numbers[1], numbers[2]),
             _ => null
         };
     }

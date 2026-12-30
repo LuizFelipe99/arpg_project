@@ -8,7 +8,7 @@ public static class TableLocalizer
     private static readonly HashSet<string> TextProperties =
     [
         "name", "shortName", "feminineName", "suffix", "description", "summary", "title", "text", "lore", "page",
-        "greeting", "farewell", "completion", "story", "giver", "effectName", "effectDescription", "shieldMessage",
+        "greeting", "farewell", "completion", "story", "giver", "effectName", "effectDescription",
         "requirement", "focus", "treeName", "arenaName", "prologue", "zoneLines", "awakening", "defeat"
     ];
 

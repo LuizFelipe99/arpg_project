@@ -83,15 +83,15 @@
   {
     "id": "ember_crystal",
     "attackElement": "Fire",
-    "name": "Cristal de Brasa",
+    "name": "Brasa Viva",
     "texturePath": "res://assets/sprites/ember_crystal.png",
     "bloodColor": "ffb04a",
-    "health": 420,
+    "health": 130,
     "damage": 0,
     "speed": 0,
     "attackRange": 0,
     "attackInterval": 9,
-    "experience": 20,
+    "experience": 0,
     "dropChance": 0,
     "knockbackFactor": 0,
     "scale": 3.5,
@@ -457,27 +457,6 @@
     }
   },
   {
-    "id": "tide_tentacle",
-    "attackElement": "Ice",
-    "name": "Tentáculo",
-    "texturePath": "res://assets/sprites/tide_tentacle.png",
-    "bloodColor": "b070d0",
-    "health": 420,
-    "damage": 9,
-    "speed": 0,
-    "attackRange": 600,
-    "attackInterval": 2.2,
-    "experience": 30,
-    "dropChance": 0,
-    "knockbackFactor": 0,
-    "scale": 4.5,
-    "projectileSpeed": 250,
-    "projectileColor": "d08af0",
-    "resistances": {
-      "Physical": 0.2
-    }
-  },
-  {
     "id": "winter_queen",
     "attackElement": "Ice",
     "name": "Eiravel, a Rainha do Inverno",
@@ -501,15 +480,15 @@
   {
     "id": "ice_mirror",
     "attackElement": "Ice",
-    "name": "Reflexo de Gelo",
+    "name": "Prisão de Gelo",
     "texturePath": "res://assets/sprites/ice_mirror.png",
     "bloodColor": "d8f6ff",
-    "health": 420,
-    "damage": 9,
+    "health": 260,
+    "damage": 0,
     "speed": 0,
-    "attackRange": 600,
+    "attackRange": 0,
     "attackInterval": 1.9,
-    "experience": 40,
+    "experience": 0,
     "dropChance": 0,
     "knockbackFactor": 0,
     "scale": 4,
@@ -762,7 +741,7 @@
     "bloodColor": "ff5a2a",
     "health": 42000,
     "damage": 22,
-    "speed": 100,
+    "speed": 145,
     "attackRange": 70,
     "attackInterval": 1.4,
     "experience": 3200,
@@ -877,25 +856,7 @@
       "Ice": -0.15
     }
   },
-  {
-    "id": "magma_core",
-    "attackElement": "Fire",
-    "name": "Núcleo de Magma",
-    "texturePath": "res://assets/sprites/magma_core.png",
-    "bloodColor": "ff6a30",
-    "health": 900,
-    "damage": 0,
-    "speed": 0,
-    "attackRange": 0,
-    "attackInterval": 9,
-    "experience": 40,
-    "dropChance": 0,
-    "knockbackFactor": 0,
-    "scale": 3.5,
-    "resistances": {
-      "Fire": 0.3
-    }
-  },
+
   {
     "id": "training_dummy",
     "name": "Boneco de treino",
@@ -1642,25 +1603,6 @@
       "Physical": 0.1,
       "Fire": -0.2,
       "Lightning": -0.1
-    }
-  },
-  {
-    "id": "shadow_lantern",
-    "attackElement": "Death",
-    "name": "Lanterna Sombria",
-    "texturePath": "res://assets/sprites/shadow_lantern.png",
-    "bloodColor": "b070ff",
-    "health": 1000,
-    "damage": 0,
-    "speed": 0,
-    "attackRange": 0,
-    "attackInterval": 9,
-    "experience": 45,
-    "dropChance": 0,
-    "knockbackFactor": 0,
-    "scale": 3.5,
-    "resistances": {
-      "Death": 0.3
     }
   }
 ]

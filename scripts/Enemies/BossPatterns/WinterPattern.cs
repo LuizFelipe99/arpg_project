@@ -6,12 +6,16 @@ public sealed class WinterPattern : IBossPattern
 {
     public IReadOnlyList<IBossAction> CreateAttacks(int phase)
     {
-        IReadOnlyList<IBossAction> attacks = [new IceLanceAction(phase), new OrbAction(phase), new GlacialGazeAction()];
-        return phase < Boss.FinalPhase ? attacks : [.. attacks, new BlizzardAction()];
+        return
+        [
+            new GlacialGazeAction(),
+            new SnuffFiresAction(phase),
+            new IceLanceAction(phase),
+            new WhiteoutAction()
+        ];
     }
 
-    public IBossAction CreatePhaseOpening(int phase)
-    {
-        return phase < Boss.FinalPhase ? new BlizzardAction() : new MinionShieldAction();
-    }
+    public IBossAction CreateFightOpening() => new BitingColdAction();
+
+    public IBossAction CreatePhaseOpening(int phase) => new SnuffFiresAction(phase);
 }

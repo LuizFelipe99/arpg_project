@@ -1,4 +1,5 @@
 using ArpgBase.Combat.Hazards;
+using ArpgBase.Enemies;
 using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
@@ -17,6 +18,7 @@ public partial class HazardField : Node2D
     private readonly List<ActiveHazard> _hazards = [];
     private readonly List<ActiveHazard> _advancingHazards = [];
     private readonly List<HazardRock> _rocks = [];
+    private EnemyHorde _horde = null!;
 
     [Export] private CombatEffects _effects = null!;
 
@@ -26,6 +28,29 @@ public partial class HazardField : Node2D
     public Element StrikingElement { get; private set; } = Element.Physical;
     public ZoneLayout Layout { get; private set; } = null!;
     public IReadOnlyList<HazardRock> Rocks => _rocks;
+    public Player LocalPlayer => _players[0];
+    public bool IsWhiteout { get; set; }
+    public bool HasLivingBoss => _horde.Boss is { IsAlive: true };
+
+    public bool IsBossVulnerable => _horde.Boss is { IsAlive: true, IsVulnerable: true };
+
+    public void Watch(EnemyHorde horde)
+    {
+        _horde = horde;
+    }
+
+    public bool HasMinionAt(Vector2 position, float reach)
+    {
+        return _horde.Enemies.Any(enemy =>
+            enemy is not Boss && enemy.IsAlive && enemy.GlobalPosition.DistanceTo(position) <= reach);
+    }
+
+    public bool TryCoolBossAt(Vector2 position, float reach)
+    {
+        return _horde.Boss is { IsAlive: true } boss
+            && boss.GlobalPosition.DistanceTo(position) <= reach
+            && boss.TryCoolDown();
+    }
 
     public void RegisterPlayer(Player player)
     {
@@ -42,6 +67,7 @@ public partial class HazardField : Node2D
     {
         _hazards.Clear();
         _rocks.Clear();
+        IsWhiteout = false;
         QueueRedraw();
     }
 

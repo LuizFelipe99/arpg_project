@@ -3,8 +3,6 @@ namespace ArpgBase.Combat.Hazards;
 public enum HazardKind
 {
     Blast,
-    Blizzard,
-    Cataclysm,
     GlacialGaze,
     ChargePath,
     LineBlast,
@@ -23,5 +21,15 @@ public enum HazardKind
     Rewind,
     ClockHands,
     Hourglass,
-    Eclipse
+    Eclipse,
+    BurningGround,
+    FireBreath,
+    RisingTide,
+    TentacleGrab,
+    BitingCold,
+    Whiteout,
+    CoolingTanks,
+    ForgeChain,
+    FurnaceRing,
+    ShadowEcho
 }
