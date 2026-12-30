@@ -4,37 +4,46 @@ namespace ArpgBase.Interface;
 
 public sealed class WindowLayout
 {
-    private const float ScreenMargin = 8f;
-    private const float InventoryGap = 8f;
-    private const float MaximumFillWidth = 980f;
+    private const float MaximumScale = InterfaceScale.LargestWindowScale;
+    private const ulong SettlingFrames = 6;
+    private const float MaximumMarketWidth = 980f;
+    private const float MaximumWideWidth = 1240f;
 
     private readonly Viewport _viewport;
-    private readonly Control _inventoryPanel;
+    private readonly WindowSpace _space;
     private readonly Dictionary<Control, WindowAlignment> _alignments = [];
+    private readonly Dictionary<Control, float> _scales = [];
+    private readonly Dictionary<Control, ulong> _settledFrames = [];
 
-    public WindowLayout(Viewport viewport, Control inventoryPanel)
+    public WindowLayout(Viewport viewport, WindowSpace space, Control inventoryPanel)
     {
         _viewport = viewport;
-        _inventoryPanel = inventoryPanel;
-        viewport.SizeChanged += RequestPlacementOfAll;
-        inventoryPanel.VisibilityChanged += RequestPlacementOfAll;
-        inventoryPanel.Resized += RequestPlacementOfAll;
+        _space = space;
+        viewport.SizeChanged += RearrangeAll;
+        inventoryPanel.VisibilityChanged += RearrangeAll;
+        inventoryPanel.Resized += RearrangeAll;
     }
 
     public void Add(Control window, WindowAlignment alignment)
     {
         _alignments[window] = alignment;
-        window.VisibilityChanged += () => RequestPlacement(window);
+        window.VisibilityChanged += () => Rearrange(window);
         window.Resized += () => RequestPlacement(window);
         window.MinimumSizeChanged += () => RequestPlacement(window);
     }
 
-    private void RequestPlacementOfAll()
+    private void RearrangeAll()
     {
         foreach (var window in _alignments.Keys)
         {
-            RequestPlacement(window);
+            Rearrange(window);
         }
+    }
+
+    private void Rearrange(Control window)
+    {
+        _settledFrames[window] = Engine.GetProcessFrames() + SettlingFrames;
+        RequestPlacement(window);
     }
 
     private void RequestPlacement(Control window)
@@ -49,31 +58,62 @@ public sealed class WindowLayout
 
     private void Place(Control window)
     {
-        var screenArea = _viewport.GetVisibleRect().Grow(-ScreenMargin);
-        var freeArea = FindFreeArea(screenArea);
-        if (_alignments[window] == WindowAlignment.Fill)
-        {
-            window.Size = new Vector2(Mathf.Min(freeArea.Size.X, MaximumFillWidth), screenArea.Size.Y);
-        }
-
-        ShrinkToContent(window, screenArea.Size);
-        var windowSize = window.Size;
-        if (!window.IsVisibleInTree() || windowSize.X <= 0f || windowSize.Y <= 0f)
+        if (!window.IsVisibleInTree())
         {
             return;
         }
 
-        var preferredX = AlignHorizontally(freeArea, windowSize.X, _alignments[window]);
-        var preferredY = screenArea.Position.Y + (screenArea.Size.Y - windowSize.Y) * 0.5f;
-        window.Scale = Vector2.One;
-        window.Position = new Vector2(
-            ClampInside(preferredX, screenArea.Position.X, screenArea.End.X, windowSize.X),
-            ClampInside(preferredY, screenArea.Position.Y, screenArea.End.Y, windowSize.Y));
+        var alignment = _alignments[window];
+        var neededSize = window.GetCombinedMinimumSize();
+        var area = ChooseArea(alignment, neededSize);
+        var scale = ChooseScale(window, area, neededSize);
+        window.Scale = Vector2.One * scale;
+        FitContent(window, alignment, area.Size / scale);
+        var shownSize = window.Size * scale;
+        var preferredPosition = area.Position + (area.Size - shownSize) * FindPivot(alignment);
+        window.Position = KeepOnScreen(preferredPosition, shownSize);
     }
 
-    private static void ShrinkToContent(Control window, Vector2 availableSize)
+    private Rect2 ChooseArea(WindowAlignment alignment, Vector2 neededSize)
     {
-        if (window.Size.X <= availableSize.X && window.Size.Y <= availableSize.Y)
+        var clearArea = _space.FindClearArea(alignment);
+        return FindScale(clearArea, neededSize) >= 1f ? clearArea : _space.FindScreen();
+    }
+
+    private float ChooseScale(Control window, Rect2 area, Vector2 neededSize)
+    {
+        var scale = Mathf.Clamp(FindScale(area, neededSize), 1f, MaximumScale);
+        var highestScale = IsSettling(window) ? MaximumScale : _scales.GetValueOrDefault(window, MaximumScale);
+        return _scales[window] = Mathf.Min(scale, highestScale);
+    }
+
+    private bool IsSettling(Control window) => Engine.GetProcessFrames() <= _settledFrames.GetValueOrDefault(window);
+
+    private static float FindScale(Rect2 area, Vector2 neededSize)
+    {
+        var ratio = area.Size / neededSize.Max(Vector2.One);
+        return Mathf.Min(ratio.X, ratio.Y);
+    }
+
+    private void FitContent(Control window, WindowAlignment alignment, Vector2 availableSize)
+    {
+        switch (alignment)
+        {
+            case WindowAlignment.Fill:
+                window.Size = new Vector2(Mathf.Min(availableSize.X, MaximumMarketWidth), availableSize.Y);
+                return;
+            case WindowAlignment.Wide:
+                window.Size = new Vector2(Mathf.Min(availableSize.X, MaximumWideWidth), 0f);
+                return;
+            default:
+                ShrinkToContent(window, availableSize);
+                return;
+        }
+    }
+
+    private void ShrinkToContent(Control window, Vector2 availableSize)
+    {
+        if (!IsSettling(window) && window.Size.X <= availableSize.X && window.Size.Y <= availableSize.Y)
         {
             return;
         }
@@ -81,26 +121,14 @@ public sealed class WindowLayout
         window.ResetSize();
     }
 
-    private static float ClampInside(float preferred, float start, float end, float length)
+    private static Vector2 FindPivot(WindowAlignment alignment)
     {
-        return Mathf.Max(start, Mathf.Min(preferred, end - length));
+        return alignment is WindowAlignment.Center or WindowAlignment.Wide ? Vector2.One * 0.5f : Vector2.Down * 0.5f;
     }
 
-    private Rect2 FindFreeArea(Rect2 screenArea)
+    private Vector2 KeepOnScreen(Vector2 position, Vector2 shownSize)
     {
-        if (!_inventoryPanel.Visible)
-        {
-            return screenArea;
-        }
-
-        var freeRight = Mathf.Min(screenArea.End.X, _inventoryPanel.GetGlobalRect().Position.X - InventoryGap);
-        return new Rect2(screenArea.Position, new Vector2(freeRight - screenArea.Position.X, screenArea.Size.Y));
-    }
-
-    private static float AlignHorizontally(Rect2 freeArea, float shownWidth, WindowAlignment alignment)
-    {
-        return alignment == WindowAlignment.Center
-            ? freeArea.Position.X + Mathf.Max(0f, freeArea.Size.X - shownWidth) * 0.5f
-            : freeArea.Position.X;
+        var screen = _viewport.GetVisibleRect();
+        return position.Clamp(screen.Position, (screen.End - shownSize).Max(screen.Position));
     }
 }

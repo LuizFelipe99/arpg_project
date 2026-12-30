@@ -294,7 +294,7 @@ public partial class WorldMapView : Control
 
     private void DrawCenteredText(string text, Vector2 position, int fontSize, Color color)
     {
-        var font = ThemeDB.FallbackFont;
+        var font = InterfaceFonts.Text;
         var textWidth = font.GetStringSize(text, fontSize: fontSize).X;
         var origin = position + Vector2.Left * textWidth / 2f;
         DrawStringOutline(font, origin, text, fontSize: fontSize, size: 7, modulate: OutlineColor);

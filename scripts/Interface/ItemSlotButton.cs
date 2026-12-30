@@ -173,7 +173,7 @@ public partial class ItemSlotButton : Button
     public Rect2 GetGlobalIconRect()
     {
         var iconRect = CalculateIconRect();
-        return iconRect with { Position = GlobalPosition + iconRect.Position };
+        return GetGlobalTransform() * iconRect;
     }
 
     public void Conceal(ItemInstance item)

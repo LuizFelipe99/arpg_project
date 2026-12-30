@@ -4,5 +4,6 @@ public enum WindowAlignment
 {
     Left,
     Center,
+    Wide,
     Fill
 }

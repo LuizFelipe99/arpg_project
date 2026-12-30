@@ -567,7 +567,8 @@ public partial class Hud : CanvasLayer
             _characterWindow, _augmentPanel, _worldMapPanel, _stashPanel,
             _merchantPanel, _marketPanel, _workbenchPanel, _roomPanel, _riftPanel, _hunterPanel, _journalPanel
         ];
-        var windowLayout = new WindowLayout(GetViewport(), _inventoryPanel);
+        var windowLayout = new WindowLayout(
+            GetViewport(), new WindowSpace(GetViewport(), _inventoryPanel, _playerFrame, _actionBar), _inventoryPanel);
         foreach (var window in leftWindows.Append(_cosmeticPanel))
         {
             _leftWindows.Add(window);
@@ -589,7 +590,12 @@ public partial class Hud : CanvasLayer
             return WindowAlignment.Fill;
         }
 
-        Control[] centeredWindows = [_characterWindow, _augmentPanel, _worldMapPanel, _cosmeticPanel];
+        if (window == _characterWindow || window == _worldMapPanel)
+        {
+            return WindowAlignment.Wide;
+        }
+
+        Control[] centeredWindows = [_augmentPanel, _cosmeticPanel];
         return centeredWindows.Contains(window) ? WindowAlignment.Center : WindowAlignment.Left;
     }
 

@@ -19,7 +19,7 @@ public partial class ParagonTreeView : Control
     private const string NextRankColor = "8be39a";
     private const string WarningColor = "ff7a6b";
 
-    private static readonly Vector2 Spacing = new(60f, 56f);
+    private static readonly Vector2 Spacing = new(64f, 49f);
     private static readonly Vector2 Margin = new(10f, 6f);
     private static readonly Color OriginColor = new("d6c2ff");
     private static readonly Color InactiveLinkColor = InterfacePalette.Groove;

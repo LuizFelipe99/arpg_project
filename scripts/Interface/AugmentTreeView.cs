@@ -143,7 +143,7 @@ public partial class AugmentTreeView : Control
         var nameWidth = PathNameWidth * BranchLayouts.Length / _layouts.Length;
         var position = new Vector2(GetNodePosition(augment).X - nameWidth / 2f, PathNameBaseline);
         DrawString(
-            ThemeDB.FallbackFont,
+            InterfaceFonts.Text,
             position,
             augment.Name,
             HorizontalAlignment.Center,
