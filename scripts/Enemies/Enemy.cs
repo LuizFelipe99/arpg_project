@@ -77,7 +77,7 @@ public partial class Enemy : CharacterBody2D
     public float DeathBlastRadius => EliteTrait == EliteTrait.Explosive
         ? Math.Max(Definition.DeathBlastRadius, EliteTraits.ExplosiveBlastRadius)
         : Definition.DeathBlastRadius;
-    private float MoveSpeed => CalculateBaseSpeed() * Difficulty.MonsterSpeedMultiplier;
+    private float MoveSpeed => CalculateBaseSpeed() * Difficulty.MonsterSpeedMultiplier * SpeedFactor;
     public bool IsAwake { get; set; }
     public float FleeSpeed { get; set; }
     public Player? Provoker => _provokedSecondsLeft > 0f && IsInstanceValid(_provoker) ? _provoker : null;
@@ -105,7 +105,8 @@ public partial class Enemy : CharacterBody2D
     protected virtual ProgressionStep ProgressionStep => Difficulty.FindProgressionStep(Level);
     protected virtual bool ShowsHealthBar => true;
 
-    protected virtual float BodyOpacity => 1f;
+    protected virtual Color BodyShade => Colors.White;
+    protected virtual float SpeedFactor => 1f;
     protected virtual Color HitTint => new(1.6f, 1.6f, 1.6f);
 
     private Color GetHitTint()
@@ -393,7 +394,7 @@ public partial class Enemy : CharacterBody2D
         var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
         _body.Position = _bodyRestPosition + Vector2.Up * (Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight + AirHeight);
         _body.Modulate = _flashTimeLeft > 0f ? GetHitTint() : _baseTint * GetStatusTint();
-        _body.SelfModulate = new Color(Colors.White, BodyOpacity);
+        _body.SelfModulate = BodyShade;
         _body.FlipH = facesLeft;
         _animator?.UpdateMovement(Velocity, Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }

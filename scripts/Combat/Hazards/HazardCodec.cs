@@ -22,7 +22,6 @@ public static class HazardCodec
         return message.Kind switch
         {
             HazardKind.Blast when Has(message, 1, 3) => new BlastHazard(points[0], numbers[0], numbers[1], numbers[2]),
-            HazardKind.Cataclysm when Has(message, 0, 3) => new CataclysmHazard(points, numbers[0], numbers[1], numbers[2]),
             HazardKind.Eclipse when Has(message, 1, 3) => new EclipseHazard(points, numbers[0], numbers[1], numbers[2]),
             HazardKind.GlacialGaze when Has(message, 1, 2) => new GlacialGazeHazard(layout, points[0], numbers[0], numbers[1]),
             HazardKind.ChargePath when Has(message, 2, 2) => new ChargePathHazard(points[0], points[1], numbers[0], numbers[1]),
@@ -68,6 +67,12 @@ public static class HazardCodec
             HazardKind.BitingCold when Has(message, 1, 4) =>
                 new BitingColdHazard(points, numbers[0], Math.Max(1f, numbers[1]), numbers[2], numbers[3]),
             HazardKind.Whiteout when Has(message, 0, 1) => new WhiteoutHazard(numbers[0]),
+            HazardKind.CoolingTanks when Has(message, 1, 2) =>
+                new CoolingTanksHazard(points, numbers[0], Math.Max(1f, numbers[1])),
+            HazardKind.ForgeChain when Has(message, 2, 3) =>
+                new ForgeChainHazard(points[0], points[1], numbers[0], numbers[1], numbers[2]),
+            HazardKind.FurnaceRing when Has(message, 1, 4) =>
+                new FurnaceRingHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3]),
             _ => null
         };
     }

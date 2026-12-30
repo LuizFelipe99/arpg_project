@@ -1,9 +1,9 @@
 
 namespace ArpgBase.Enemies.BossActions;
 
-public sealed class PursueAction(int phase) : IBossAction
+public sealed class PursueAction(float seconds) : IBossAction
 {
-    private float _remainingSeconds = 2.4f - 0.45f * phase;
+    private float _remainingSeconds = seconds;
 
     public bool Advance(Boss boss, IEnemyTarget target, float elapsedSeconds)
     {

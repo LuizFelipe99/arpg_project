@@ -16,6 +16,15 @@ public partial class Boss : Enemy
     private const float FurySpeedBonus = 0.1f;
     private const int MaximumFury = 4;
     private const float SubmergedOpacity = 0.1f;
+    private const float HeatSpeedBonus = 0.5f;
+    private const float MinimumCoolableHeat = 0.3f;
+    private const float CrackedArmorSeconds = 5f;
+    private const float HeatPrecision = 0.1f;
+    private const float MeltInterval = 0.4f;
+    private const float MeltRadius = 44f;
+    private const float MeltWarningSeconds = 0.5f;
+    private const float MeltSeconds = 4f;
+    private static readonly Color OverheatedShade = new(1.7f, 0.72f, 0.5f);
     private const int RippleCount = 3;
     private const float RippleSeconds = 1.1f;
 
@@ -39,6 +48,7 @@ public partial class Boss : Enemy
     private Func<Vector2, Enemy> _spawnMinion = null!;
     private int _rotationIndex;
     private int _fury;
+    private float _secondsUntilMelt;
     private bool _hasOpenedFight;
 
     public event Action<string>? Announced;
@@ -55,6 +65,8 @@ public partial class Boss : Enemy
     public bool IsShielded { get; set; }
     public bool IsVulnerable { get; set; }
     public bool IsSubmerged { get; set; }
+    public float Heat { get; private set; }
+    public bool IsHeating => Patterns[Traits.Pattern].FindSecondsToOverheat(Phase) is not null;
 
     public float FurySpeedMultiplier => 1f + _fury * FurySpeedBonus;
 
@@ -65,7 +77,10 @@ public partial class Boss : Enemy
     protected override float HealthGrowthPerLevel => 0.22f;
     protected override float HealthMultiplier => Difficulty.BossHealthMultiplier;
     protected override ProgressionStep ProgressionStep => DifficultyDefinition.InitialStep;
-    protected override float BodyOpacity => IsSubmerged ? SubmergedOpacity : 1f;
+    protected override float SpeedFactor => 1f + HeatSpeedBonus * Heat;
+    protected override Color BodyShade => IsSubmerged
+        ? new Color(Colors.White, SubmergedOpacity)
+        : Colors.White.Lerp(OverheatedShade, Heat);
     protected override Color HitTint => new(1.35f, 1.3f, 1.3f);
 
     private float NextPhaseThreshold => Phase >= FinalPhase ? 0f : 1f - Phase / (float)FinalPhase;
@@ -92,6 +107,7 @@ public partial class Boss : Enemy
 
     public override void Advance(IEnemyTarget target, EnemySteering steering, float elapsedSeconds)
     {
+        AdvanceHeat(elapsedSeconds);
         _currentAction ??= SelectNextAction();
         if (_currentAction.Advance(this, target, elapsedSeconds))
         {
@@ -155,6 +171,60 @@ public partial class Boss : Enemy
         _fury = 0;
     }
 
+    public bool TryCoolDown()
+    {
+        if (IsReplica)
+        {
+            return IsVulnerable || Heat >= MinimumCoolableHeat;
+        }
+
+        if (Heat < MinimumCoolableHeat)
+        {
+            return false;
+        }
+
+        Heat = 0f;
+        _plannedActions.Clear();
+        _currentAction = new StunnedAction(CrackedArmorSeconds, true);
+        Announce(Localize("A armadura rachou! Ataque agora!"));
+        return true;
+    }
+
+    private void AdvanceHeat(float elapsedSeconds)
+    {
+        if (IsVulnerable || Patterns[Traits.Pattern].FindSecondsToOverheat(Phase) is not { } secondsToOverheat)
+        {
+            return;
+        }
+
+        var wasOverheated = Heat >= 1f;
+        Heat = Mathf.Min(1f, Heat + elapsedSeconds / secondsToOverheat);
+        if (Heat < 1f)
+        {
+            return;
+        }
+
+        if (!wasOverheated)
+        {
+            Announce(Localize("Superaquecido! O chão derrete por onde ele passa!"));
+        }
+
+        MeltGround(elapsedSeconds);
+    }
+
+    private void MeltGround(float elapsedSeconds)
+    {
+        _secondsUntilMelt -= elapsedSeconds;
+        if (_secondsUntilMelt > 0f)
+        {
+            return;
+        }
+
+        _secondsUntilMelt = MeltInterval;
+        Unleash(new BurningGroundHazard(
+            [GlobalPosition], MeltRadius, MeltWarningSeconds, MeltSeconds, Traits.OrbDamage));
+    }
+
     public void Discard(Enemy minion)
     {
         minion.Collapse(new DamageHit(0f, false, Vector2.Zero, Hazards.LocalPlayer, Definition.AttackElement));
@@ -172,6 +242,7 @@ public partial class Boss : Enemy
         IsShielded = false;
         IsVulnerable = false;
         IsSubmerged = false;
+        Heat = 0f;
         IsAwake = false;
         Lift(0f);
         Hazards.Clear();
@@ -180,7 +251,7 @@ public partial class Boss : Enemy
 
     public BossFightState DescribeFight()
     {
-        return new BossFightState(Phase, IsShielded, IsVulnerable, IsSubmerged);
+        return new BossFightState(Phase, IsShielded, IsVulnerable, IsSubmerged, Mathf.Snapped(Heat, HeatPrecision));
     }
 
     public void MirrorFight(BossFightState fight)
@@ -189,6 +260,7 @@ public partial class Boss : Enemy
         IsShielded = fight.IsShielded;
         IsVulnerable = fight.IsVulnerable;
         IsSubmerged = fight.IsSubmerged;
+        Heat = fight.Heat;
         QueueRedraw();
     }
 
@@ -265,7 +337,7 @@ public partial class Boss : Enemy
         _rotationIndex++;
         if (_rotationIndex % 2 == 1)
         {
-            return new PursueAction(Phase);
+            return new PursueAction(Patterns[Traits.Pattern].FindPursuitSeconds(Phase));
         }
 
         var pattern = Patterns[Traits.Pattern];

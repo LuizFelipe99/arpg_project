@@ -142,22 +142,6 @@ def draw_ember_crystal():
     return canvas
 
 
-def draw_magma_core():
-    canvas = PixelCanvas(16, 16)
-    canvas.shadow(8, 14.5, 5.5, 1.2)
-    sphere_ellipse(canvas, 8, 7.5, 5.6, 5.6, LAVA, base=2.8, strength=1.8)
-    for x in range(2, 15):
-        canvas.put(x, 7, ramp(IRON, 3 if x < 8 else 2))
-    for y in range(2, 14):
-        canvas.put(8, y, ramp(IRON, 3 if y < 7 else 2))
-    for x, y in ((4, 3), (12, 3), (3, 11), (13, 11)):
-        canvas.put(x, y, ramp(BRASS, 3))
-    for x in range(5, 12):
-        canvas.put(x, 14, ramp(IRON, 2.4))
-    canvas.outline()
-    return canvas
-
-
 def draw_tide_mother():
     canvas = PixelCanvas(40, 40)
     canvas.shadow(20, 38.5, 17, 1.4)
@@ -563,7 +547,6 @@ SPRITES = {
     "ember_devourer": draw_devourer,
     "forge_heart": draw_forge_heart,
     "ember_crystal": draw_ember_crystal,
-    "magma_core": draw_magma_core,
     "tide_mother": draw_tide_mother,
     "tide_tentacle": draw_tentacle,
     "winter_queen": draw_winter_queen,

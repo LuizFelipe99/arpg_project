@@ -858,7 +858,15 @@ Cada chefe dos atos tem uma ideia própria, que muda a cada terço da vida. Os n
 - **Nevasca:** por 6,5 s o frio sobe 2,6 vezes mais rápido. No fim ela se cansa e fica 3 s tomando 50% a mais de dano.
 - **Olhar Glacial:** só quem está atrás de um pilar escapa. Depois dele, ela fica exposta por 1,4 s. **Lanças de gelo:** linhas que cruzam a arena onde o herói está.
 
-Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo, Reflexo de Gelo e Lanterna Sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
+**Vulkhar, o Coração da Forja** (ato 4), a máquina que superaquece:
+
+- **Calor:** enche em 22, 18 ou 14 s conforme a fase, aparece na barra do chefe e deixa Vulkhar até 50% mais rápido. Em 100% o chão derrete por onde ele passa.
+- **Tanques de água:** são quatro. Com 30% de calor ou mais, atrair Vulkhar para um tanque cheio zera o calor, interrompe o ataque e racha a armadura: 5 s tomando 50% a mais de dano. O tanque leva 18 s para encher de novo.
+- **Martelada:** abre rachaduras na direção do herói, que ficam pegando fogo por 4,5 s. Uma por golpe na fase 1, duas na 2 e três na 3. Mais quente, bate mais rápido.
+- **Corrente:** quem estiver na linha é puxado até ele, e logo depois vem uma explosão em volta.
+- **Fornalha aberta** (fases 2 e 3): o fogo sai em um anel, e o lugar seguro é colado nele. Na fase 3 alterna: colar, afastar e colar.
+
+Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e os lacaios Cristal de Brasa, Tentáculo, Reflexo de Gelo e Lanterna Sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 
 ## Sons e música
 

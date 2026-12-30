@@ -43,6 +43,13 @@ public partial class HazardField : Node2D
             enemy is not Boss && enemy.IsAlive && enemy.GlobalPosition.DistanceTo(position) <= reach);
     }
 
+    public bool TryCoolBossAt(Vector2 position, float reach)
+    {
+        return _horde.Boss is { IsAlive: true } boss
+            && boss.GlobalPosition.DistanceTo(position) <= reach
+            && boss.TryCoolDown();
+    }
+
     public void RegisterPlayer(Player player)
     {
         _players.Add(player);

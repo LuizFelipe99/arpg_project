@@ -10,5 +10,9 @@ public interface IBossPattern
 
     IBossAction? CreateFightOpening() => null;
 
+    float FindPursuitSeconds(int phase) => 2.4f - 0.45f * phase;
+
+    float? FindSecondsToOverheat(int phase) => null;
+
     IBossAction? CreateTormentAttack(int phase) => null;
 }
