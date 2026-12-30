@@ -10,11 +10,10 @@ public partial class LeftClickMenu : PanelContainer
     private const int ChoiceSpacing = 6;
     private const int ChoiceFontSize = 12;
     private const int IconSize = 40;
+    private const float CardMargin = 10f;
 
     private static readonly Vector2 ChoiceSize = new(76f, 76f);
-    private static readonly Color SelectedColor = InterfacePalette.Portal;
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.96f };
-    private static readonly Color BorderColor = InterfacePalette.Steel;
+    private static readonly Color SelectedColor = new("ffe2b4");
 
     private readonly Dictionary<LeftClickAction, Button> _choices = [];
 
@@ -25,7 +24,7 @@ public partial class LeftClickMenu : PanelContainer
         _slot = slot;
         TopLevel = true;
         Visible = false;
-        AddThemeStyleboxOverride("panel", CreateFrame(BackgroundColor, BorderColor, ChoiceSpacing));
+        AddThemeStyleboxOverride("panel", CryptStyles.CreateCard(Colors.Transparent, CardMargin));
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", ChoiceSpacing);
         row.AddChild(CreateChoice(LeftClickAction.Attack, Localize("Atacar")));
@@ -95,8 +94,8 @@ public partial class LeftClickMenu : PanelContainer
         };
         choice.AddThemeConstantOverride("icon_max_width", IconSize);
         choice.AddThemeFontSizeOverride("font_size", ChoiceFontSize);
-        choice.AddThemeStyleboxOverride("pressed", CreateFrame(BackgroundColor, SelectedColor, ChoiceSpacing));
-        choice.AddThemeStyleboxOverride("hover_pressed", CreateFrame(BackgroundColor, SelectedColor, ChoiceSpacing));
+        choice.AddThemeStyleboxOverride("pressed", CryptStyles.CreateActiveButton(ChoiceSpacing, ChoiceSpacing));
+        choice.AddThemeStyleboxOverride("hover_pressed", CryptStyles.CreateActiveButton(ChoiceSpacing, ChoiceSpacing));
         choice.AddThemeColorOverride("font_pressed_color", SelectedColor);
         choice.AddThemeColorOverride("font_hover_pressed_color", SelectedColor);
         choice.Pressed += () => Choose(action);
@@ -108,13 +107,5 @@ public partial class LeftClickMenu : PanelContainer
     {
         GameSettings.ChangeLeftClickAction(action);
         Hide();
-    }
-
-    private static StyleBoxFlat CreateFrame(Color background, Color border, int margin)
-    {
-        var frame = new StyleBoxFlat { BgColor = background, BorderColor = border };
-        frame.SetBorderWidthAll(2);
-        frame.SetContentMarginAll(margin);
-        return frame;
     }
 }

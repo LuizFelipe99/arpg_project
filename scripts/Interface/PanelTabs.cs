@@ -7,8 +7,8 @@ public partial class PanelTabs : HBoxContainer
 {
     private const int DefaultFontSize = 14;
 
-    private static readonly Color ActiveTitleColor = InterfacePalette.Portal;
-    private static readonly StyleBoxFlat ActiveStyle = CreateActiveStyle();
+    private static readonly Color ActiveTitleColor = new("ffe2b4");
+    private static readonly StyleBox ActiveStyle = CryptStyles.CreateActiveButton(12f, 6f);
 
     private readonly List<Button> _tabButtons = [];
 
@@ -35,23 +35,6 @@ public partial class PanelTabs : HBoxContainer
         }
 
         Select(activeIndex);
-    }
-
-    private static StyleBoxFlat CreateActiveStyle()
-    {
-        var style = new StyleBoxFlat
-        {
-            BgColor = InterfacePalette.Chosen,
-            BorderColor = InterfacePalette.Portal,
-            ContentMarginLeft = 12f,
-            ContentMarginRight = 12f,
-            ContentMarginTop = 4f,
-            ContentMarginBottom = 4f
-        };
-        style.SetBorderWidthAll(1);
-        style.SetCornerRadiusAll(7);
-        style.CornerDetail = 1;
-        return style;
     }
 
     public void Rename(int tabIndex, string title) => _tabButtons[tabIndex].Text = title;

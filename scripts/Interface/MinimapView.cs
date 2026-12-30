@@ -16,7 +16,6 @@ public partial class MinimapView : Control
     private const float ObjectiveRadius = 8f;
 
     private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.72f };
-    private static readonly Color BorderColor = InterfacePalette.Steel;
     private static readonly Color PlayerColor = new(1f, 1f, 1f);
     private static readonly Color EnemyColor = new(1f, 0.3f, 0.3f);
     private static readonly Color WaypointColor = new(0.3f, 0.85f, 1f);
@@ -32,6 +31,7 @@ public partial class MinimapView : Control
     [Export] private bool _isCenteredOnPlayer = true;
     [Export] private bool _isAreaMap;
 
+    private readonly CryptStyleBox _frame = CryptStyles.CreateFrame();
     private Player _player = null!;
     private EnemyHorde _horde = null!;
     private Zone? _zone;
@@ -112,7 +112,7 @@ public partial class MinimapView : Control
         DrawEnemies(_zone);
         DrawShape(ShapeTextures.Disc, ToView(_player.GlobalPosition), PixelsPerCell * 1.1f + 1.5f, Colors.Black);
         DrawShape(ShapeTextures.Disc, ToView(_player.GlobalPosition), PixelsPerCell * 1.1f, PlayerColor);
-        DrawRect(area, BorderColor, false, 2f);
+        DrawStyleBox(_frame, area);
         DrawObjective();
     }
 

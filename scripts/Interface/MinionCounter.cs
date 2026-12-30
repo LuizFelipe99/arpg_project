@@ -9,13 +9,10 @@ public partial class MinionCounter : PanelContainer
     private const float IconSize = 24f;
     private const int FontSize = 14;
     private const int IconGap = 3;
-    private const int BorderWidth = 2;
-    private const int CornerRadius = 4;
-    private const int TextMargin = 6;
+    private const int TextMargin = 9;
+    private const float FrameMargin = 5f;
 
     private static readonly Color CountColor = new("f4ece0");
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.88f };
-    private static readonly Color BorderColor = InterfacePalette.Steel;
     private static readonly Color RestingTint = new(1f, 1f, 1f, 0.6f);
 
     private readonly Label _countLabel = new();
@@ -48,12 +45,9 @@ public partial class MinionCounter : PanelContainer
         row.AddChild(_countLabel);
     }
 
-    private static StyleBoxFlat CreateBox()
+    private static CryptStyleBox CreateBox()
     {
-        var box = new StyleBoxFlat { BgColor = BackgroundColor, BorderColor = BorderColor };
-        box.SetBorderWidthAll(BorderWidth);
-        box.SetCornerRadiusAll(CornerRadius);
-        box.SetContentMarginAll(BorderWidth);
+        var box = CryptStyles.CreateCard(Colors.Transparent, FrameMargin);
         box.ContentMarginRight = TextMargin;
         return box;
     }

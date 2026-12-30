@@ -9,6 +9,8 @@ public partial class MarketFilterChip : PanelContainer
     private const int FontSize = 13;
     private const int MaximumDigits = 5;
     private const float NumberWidth = 58f;
+    private const float FrameMargin = 5f;
+    private const float TextMargin = 11f;
 
     private static readonly Color StatBorderColor = new(0.4f, 0.65f, 0.85f);
     private static readonly Color BaseBorderColor = new(0.75f, 0.6f, 0.3f);
@@ -57,19 +59,10 @@ public partial class MarketFilterChip : PanelContainer
         row.AddChild(unitLabel);
     }
 
-    private static StyleBoxFlat CreateStyle(Color borderColor)
+    private static CryptStyleBox CreateStyle(Color accentColor)
     {
-        var style = new StyleBoxFlat
-        {
-            BgColor = InterfacePalette.Raised,
-            BorderColor = borderColor,
-            ContentMarginLeft = 8f,
-            ContentMarginRight = 3f,
-            ContentMarginTop = 2f,
-            ContentMarginBottom = 2f
-        };
-        style.SetBorderWidthAll(1);
-        style.SetCornerRadiusAll(4);
+        var style = CryptStyles.CreateCard(accentColor, FrameMargin);
+        style.ContentMarginLeft = TextMargin;
         return style;
     }
 }

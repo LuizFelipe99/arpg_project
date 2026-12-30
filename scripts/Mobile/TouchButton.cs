@@ -8,15 +8,15 @@ public partial class TouchButton : Control
 {
     private const float DragDeadZone = 0.22f;
     private const float IconRatio = 1.15f;
-    private const float RimWidth = 2.5f;
+    private const float FaceRatio = 0.84f;
     private const int CaptionFontSize = 15;
 
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.62f };
-    private static readonly Color PressedColor = InterfacePalette.Chosen with { A = 0.78f };
-    private static readonly Color RimColor = InterfacePalette.Portal with { A = 0.75f };
+    private static readonly Color FrameTint = Colors.White with { A = 0.86f };
     private static readonly Color CooldownColor = new(0f, 0f, 0f, 0.62f);
     private static readonly Color UnavailableTint = new(0.42f, 0.42f, 0.5f, 0.8f);
 
+    private readonly Texture2D _restingFrame = CryptStyles.Load("round_button");
+    private readonly Texture2D _pressedFrame = CryptStyles.Load("round_button_pressed");
     private Func<ActionSlotState>? _readState;
     private ActionSlotState _state;
     private Texture2D? _icon;
@@ -108,10 +108,10 @@ public partial class TouchButton : Control
     public override void _Draw()
     {
         var center = Vector2.One * _radius;
-        DrawCircle(center, _radius, _touchIndex is null ? BackgroundColor : PressedColor, antialiased: true);
+        var area = new Rect2(Vector2.Zero, Size);
+        DrawTextureRect(_touchIndex is null ? _restingFrame : _pressedFrame, area, false, FrameTint);
         DrawIcon(center);
         DrawCooldown(center);
-        DrawArc(center, _radius - RimWidth / 2f, 0f, Mathf.Tau, 48, RimColor, RimWidth, true);
         DrawCaption(center);
     }
 
@@ -161,7 +161,7 @@ public partial class TouchButton : Control
         for (var step = 0; step <= stepCount; step++)
         {
             var angle = -Mathf.Pi / 2f - Mathf.Tau * _state.CooldownRatio * step / stepCount;
-            points.Add(center + Vector2.FromAngle(angle) * _radius);
+            points.Add(center + Vector2.FromAngle(angle) * _radius * FaceRatio);
         }
 
         DrawColoredPolygon([.. points], CooldownColor);

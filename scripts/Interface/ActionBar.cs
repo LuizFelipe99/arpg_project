@@ -16,7 +16,7 @@ public partial class ActionBar : HBoxContainer
     private const string WalkIconPath = "res://assets/sprites/footprints.svg";
     private const string PortalIconPath = "res://assets/sprites/portal.png";
     private static string EmptySlotDescription =>
-        Localize("Espaço vazio\n[color=#93aec4]Na árvore de magias (K), passe o mouse em uma magia aprendida e aperte a tecla.[/color]");
+        Localize("Espaço vazio\n[color=#b3a796]Na árvore de magias (K), passe o mouse em uma magia aprendida e aperte a tecla.[/color]");
 
     private Player _player = null!;
     private GameCatalog _catalog = null!;
@@ -111,7 +111,7 @@ public partial class ActionBar : HBoxContainer
         var description = WalksWithLeftClick
             ? Localize("Andar\nSegure para andar na direção do mouse. Shift + botão esquerdo ataca parado.")
             : _describer.DescribeAttack();
-        return description + Localize("\n[color=#93aec4]Clique: escolher entre atacar e andar.[/color]");
+        return description + Localize("\n[color=#b3a796]Clique: escolher entre atacar e andar.[/color]");
     }
 
     private void AddSkillSlot(int slotIndex)
@@ -159,7 +159,7 @@ public partial class ActionBar : HBoxContainer
 
         if (belt.FindInSlot(slotIndex) is not { } potion)
         {
-            return Localize("Espaço de poção vazio\n[color=#93aec4]Escolha as poções no inventário (I).[/color]");
+            return Localize("Espaço de poção vazio\n[color=#b3a796]Escolha as poções no inventário (I).[/color]");
         }
 
         var rules = belt.Rules;
@@ -169,7 +169,7 @@ public partial class ActionBar : HBoxContainer
             + $"{EffectPotionTexts.DescribeEffect(potion)} por {potion.Duration:0} s\n"
             + $"Cargas: {belt.CountCharges(potion)}/{rules.MaximumCharges} ({belt.CountUses(potion)} usos)")
             + activeLine
-            + $"\n[color=#93aec4]{EffectPotionTexts.DescribeCharging(rules)}[/color]";
+            + $"\n[color=#b3a796]{EffectPotionTexts.DescribeCharging(rules)}[/color]";
     }
 
     private void AddSlot(

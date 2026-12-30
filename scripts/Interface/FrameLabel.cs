@@ -11,7 +11,6 @@ public static class FrameLabel
         var label = new Label
         {
             Position = area.Position,
-            Size = area.Size,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             MouseFilter = Control.MouseFilterEnum.Ignore
@@ -20,6 +19,7 @@ public static class FrameLabel
         label.AddThemeColorOverride("font_color", color);
         label.AddThemeColorOverride("font_outline_color", Colors.Black);
         label.AddThemeConstantOverride("outline_size", OutlineSize);
+        label.Size = area.Size;
         return label;
     }
 

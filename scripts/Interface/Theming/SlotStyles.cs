@@ -4,12 +4,12 @@ namespace ArpgBase.Interface.Theming;
 
 public static class SlotStyles
 {
-    private const int BorderWidth = 2;
-    private const int CornerCut = 5;
+    private const float Corner = 24f;
 
-    private static readonly Dictionary<(Color Tint, bool IsHighlighted), StyleBoxFlat> KnownStyles = [];
+    private static readonly Color HighlightedFrame = new(1.5f, 1.4f, 1.3f);
+    private static readonly Dictionary<(Color Tint, bool IsHighlighted), CryptStyleBox> KnownStyles = [];
 
-    public static StyleBoxFlat Find(Color tint, bool isHighlighted)
+    public static CryptStyleBox Find(Color tint, bool isHighlighted)
     {
         if (KnownStyles.TryGetValue((tint, isHighlighted), out var knownStyle))
         {
@@ -19,17 +19,15 @@ public static class SlotStyles
         return KnownStyles[(tint, isHighlighted)] = Create(tint, isHighlighted);
     }
 
-    private static StyleBoxFlat Create(Color tint, bool isHighlighted)
+    private static CryptStyleBox Create(Color tint, bool isHighlighted)
     {
-        var fill = InterfacePalette.Night.Lerp(tint, isHighlighted ? 0.34f : 0.2f);
-        var style = new StyleBoxFlat
+        return new CryptStyleBox
         {
-            BgColor = fill with { A = 1f },
-            BorderColor = isHighlighted ? tint.Lightened(0.35f) : tint.Darkened(0.2f),
-            CornerDetail = 1
+            Frame = CryptStyles.Load("slot"),
+            Glow = CryptStyles.Load("slot_glow"),
+            Corner = Vector2.One * Corner,
+            FrameColor = isHighlighted ? HighlightedFrame : Colors.White,
+            GlowColor = isHighlighted ? tint.Lightened(0.35f) : tint
         };
-        style.SetBorderWidthAll(BorderWidth);
-        style.SetCornerRadiusAll(CornerCut);
-        return style;
     }
 }

@@ -141,6 +141,15 @@ public partial class Hud : CanvasLayer
         player.Character.Changed += new FrameRefresh(this, RefreshHints).Request;
         RefreshHints();
         player.Damaged += _ => FlashDamage();
+        ApplyTheme();
+    }
+
+    private void ApplyTheme()
+    {
+        foreach (var control in GetChildren().OfType<Control>())
+        {
+            control.Theme ??= _roomPanel.Theme;
+        }
     }
 
     public void AddTouchControls(TouchIntent intent)
@@ -148,6 +157,7 @@ public partial class Hud : CanvasLayer
         _actionBar.Visible = false;
         _controlsLabel.Visible = false;
         var touchControls = new TouchControls();
+        touchControls.Theme = _roomPanel.Theme;
         AddChild(touchControls);
         MoveChild(touchControls, _actionBar.GetIndex() + 1);
         touchControls.Initialize(

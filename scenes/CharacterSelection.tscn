@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/Interface/CharacterSelection.cs" id="1"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="3"]
 [ext_resource type="Script" path="res://scripts/Interface/PortalBackdrop.cs" id="4"]
+[ext_resource type="Texture2D" path="res://assets/brand/hall.jpg" id="hall"]
 
 [node name="CharacterSelection" type="Control" node_paths=PackedStringArray("_characterList", "_classRow", "_classDescriptionLabel", "_nameField", "_createButton", "_statusLabel")]
 anchors_preset = 15
@@ -23,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("4")
+Picture = ExtResource("hall")
 PortalPosition = 0.5
 Tint = Color(0.5, 0.55, 0.62, 1)
 

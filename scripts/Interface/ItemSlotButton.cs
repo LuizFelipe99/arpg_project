@@ -24,7 +24,7 @@ public partial class ItemSlotButton : Button
     private const string UnidentifiedMark = "?";
     private const float ShakeStepSeconds = 0.04f;
 
-    private static readonly Color EmptyTint = new(0.2f, 0.32f, 0.42f);
+    private static readonly Color EmptyTint = new(0.45f, 0.36f, 0.36f, 0.12f);
     private static readonly Color GhostTint = new(0f, 0f, 0f, 0.42f);
     private static readonly Color OccupiedTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
