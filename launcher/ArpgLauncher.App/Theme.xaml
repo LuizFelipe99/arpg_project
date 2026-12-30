@@ -3,29 +3,18 @@
                     xmlns:app="clr-namespace:ArpgLauncher.App"
                     xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework">
     <FontFamily x:Key="TitleFont">/ArpgLauncher;component/Assets/#Cinzel</FontFamily>
-    <SolidColorBrush x:Key="Frost" Color="#E4F1FA" />
-    <SolidColorBrush x:Key="Mist" Color="#93AEC4" />
-    <SolidColorBrush x:Key="Portal" Color="#7FDCFF" />
-    <LinearGradientBrush x:Key="SteelText" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0.15" Color="#FFFFFF" />
-        <GradientStop Offset="0.55" Color="#B7CBDB" />
-        <GradientStop Offset="0.9" Color="#5E7C95" />
+    <SolidColorBrush x:Key="Frost" Color="#F1E8D8" />
+    <SolidColorBrush x:Key="Mist" Color="#B3A796" />
+    <SolidColorBrush x:Key="Portal" Color="#E6B066" />
+    <LinearGradientBrush x:Key="GoldText" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0.15" Color="#FFF0CC" />
+        <GradientStop Offset="0.55" Color="#E6B066" />
+        <GradientStop Offset="0.9" Color="#B87A3A" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="FadingLine" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Offset="0" Color="#8C7FDCFF" />
-        <GradientStop Offset="1" Color="#007FDCFF" />
+        <GradientStop Offset="0" Color="#8CE6B066" />
+        <GradientStop Offset="1" Color="#00E6B066" />
     </LinearGradientBrush>
-    <LinearGradientBrush x:Key="ButtonFace" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#F0246C96" />
-        <GradientStop Offset="0.5" Color="#F0123F60" />
-        <GradientStop Offset="1" Color="#F00A2238" />
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="ButtonFaceHover" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#FF3A93C4" />
-        <GradientStop Offset="0.5" Color="#FF1C5B86" />
-        <GradientStop Offset="1" Color="#FF10334F" />
-    </LinearGradientBrush>
-
     <Style x:Key="WindowButtonSymbol" TargetType="Path">
         <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
         <Setter Property="StrokeThickness" Value="1.6" />
@@ -45,7 +34,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Face" Property="Background" Value="#407FDCFF" />
+                            <Setter TargetName="Face" Property="Background" Value="#40E6B066" />
                             <Setter Property="Foreground" Value="{StaticResource Frost}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -55,7 +44,7 @@
     </Style>
 
     <Style x:Key="PlayButton" TargetType="Button">
-        <Setter Property="Foreground" Value="#F4FBFF" />
+        <Setter Property="Foreground" Value="#FFE0A8" />
         <Setter Property="FontFamily" Value="{StaticResource TitleFont}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="22" />
@@ -65,31 +54,24 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Path x:Name="Face" Data="M 26,1 L 274,1 L 299,28 L 274,55 L 26,55 L 1,28 Z" Fill="{StaticResource ButtonFace}" Stroke="{StaticResource Portal}" StrokeThickness="1.5">
-                            <Path.Effect>
-                                <DropShadowEffect Color="#38B6FF" BlurRadius="24" ShadowDepth="0" Opacity="0.65" />
-                            </Path.Effect>
-                        </Path>
-                        <Path x:Name="Inlay" Data="M 29,6 L 271,6 L 291,28 L 271,50 L 29,50 L 9,28 Z" Stroke="#40BFEFFF" StrokeThickness="1" />
-                        <Viewbox StretchDirection="DownOnly" Margin="34,0">
+                        <Image x:Name="Face" Source="/ArpgLauncher;component/Assets/primary.png" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Viewbox StretchDirection="DownOnly" Margin="46,0">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Viewbox>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Face" Property="Fill" Value="{StaticResource ButtonFaceHover}" />
+                            <Setter TargetName="Face" Property="Source" Value="/ArpgLauncher;component/Assets/primary_hover.png" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Inlay" Property="Stroke" Value="#BFEFFF" />
+                            <Setter Property="Foreground" Value="#FFF4DC" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Face" Property="Fill" Value="#FF0C2C45" />
+                            <Setter TargetName="Face" Property="Source" Value="/ArpgLauncher;component/Assets/primary_disabled.png" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Face" Property="Fill" Value="#D9081420" />
-                            <Setter TargetName="Face" Property="Stroke" Value="#48637A" />
-                            <Setter TargetName="Face" Property="Effect" Value="{x:Null}" />
-                            <Setter Property="Foreground" Value="#7F98AC" />
+                            <Setter TargetName="Face" Property="Source" Value="/ArpgLauncher;component/Assets/primary_disabled.png" />
+                            <Setter Property="Foreground" Value="{StaticResource Mist}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -102,9 +84,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
                     <Grid>
-                        <app:ProgressArc x:Name="Arc" Percentage="{TemplateBinding Value}" Thickness="7" Fill="#B9F1FF" Track="#33749BB8">
+                        <app:ProgressArc x:Name="Arc" Percentage="{TemplateBinding Value}" Thickness="7" Fill="#FFCF86" Track="#33A8907C">
                             <app:ProgressArc.Effect>
-                                <DropShadowEffect Color="#2FB4FF" BlurRadius="20" ShadowDepth="0" Opacity="1" />
+                                <DropShadowEffect Color="#FF5A14" BlurRadius="20" ShadowDepth="0" Opacity="1" />
                             </app:ProgressArc.Effect>
                         </app:ProgressArc>
                     </Grid>
@@ -145,7 +127,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
-                    <Border Background="#307FDCFF" CornerRadius="2">
+                    <Border Background="#30E6B066" CornerRadius="2">
                         <Track x:Name="PART_Track" IsDirectionReversed="True">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Style="{StaticResource ScrollFiller}" Command="ScrollBar.PageUpCommand" />

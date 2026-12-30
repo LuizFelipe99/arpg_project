@@ -69,8 +69,8 @@ def add_glow(picture, radius, strength):
 def create_backdrop(size):
     smoke = value_noise(size, size, size // 4, 5)
     heat = radial(size, size, 0.5, 0.6, 0.62, 0.62) ** 1.3 * (0.45 + 0.8 * smoke)
-    base = np.array((6, 10, 18)) + 14 * smoke[..., None]
-    colors = base + heat[..., None] * np.array((24, 104, 178)) + (heat ** 3)[..., None] * np.array((90, 130, 90))
+    base = np.array((12, 8, 9)) + 14 * smoke[..., None]
+    colors = base + heat[..., None] * np.array((170, 42, 14)) + (heat ** 3)[..., None] * np.array((80, 110, 40))
     return to_image(colors)
 
 
@@ -103,7 +103,7 @@ def create_frame(size):
     slope_y, slope_x = np.gradient(height)
     light = np.clip(0.45 - 0.42 * slope_x - 0.62 * slope_y, 0.04, 1.5)[..., None]
     grain = value_noise(size, size, 64, 9)[..., None]
-    colors = np.array((120, 172, 206)) * light * (0.62 + 0.6 * grain)
+    colors = np.array((176, 162, 156)) * light * (0.62 + 0.6 * grain)
     ring_mask = np.asarray(rounded_mask(size, outer, corner), dtype=float) - np.asarray(
         rounded_mask(size, outer + thickness, corner - thickness), dtype=float)
     frame = to_image(colors)
@@ -170,15 +170,15 @@ def save_icons(helmet_render):
         layers[-1].save(path, sizes=[(size, size) for size in WINDOWS_SIZES], append_images=layers[:-1])
 
 
-def add_snow(picture, seed):
+def add_sparks(picture, seed):
     generator = np.random.default_rng(seed)
-    flakes = Image.new("RGBA", picture.size)
-    brush = ImageDraw.Draw(flakes)
+    sparks = Image.new("RGBA", picture.size)
+    brush = ImageDraw.Draw(sparks)
     for _ in range(170):
         x, y = generator.random() * picture.width, generator.random() * picture.height
         size = picture.height * (0.0006 + 0.0018 * generator.random() ** 3)
-        brush.ellipse((x - size, y - size, x + size, y + size), fill=(190, 220, 255, int(30 + 110 * generator.random())))
-    picture.alpha_composite(flakes.filter(ImageFilter.GaussianBlur(picture.height / 1100)))
+        brush.ellipse((x - size, y - size, x + size, y + size), fill=(255, 168, 84, int(30 + 110 * generator.random())))
+    picture.alpha_composite(sparks.filter(ImageFilter.GaussianBlur(picture.height / 1100)))
 
 
 def create_swirl(width, height):
@@ -203,16 +203,16 @@ def save_portal(render, output_path):
     clouds = value_noise(width, height, width // 5, 31)[..., None]
     y = (np.arange(height) / height)[:, None, None]
     strength, halo = create_swirl(width, height)
-    colors = np.array((5, 8, 16)) + clouds ** 2 * np.array((20, 38, 62)) * (1.1 - 0.5 * y)
-    colors = colors + (halo * (0.35 + clouds[..., 0]))[..., None] * np.array((20, 82, 140))
-    colors = colors + strength[..., None] * np.array((38, 128, 205)) + (strength ** 3)[..., None] * np.array((190, 200, 120))
+    colors = np.array((10, 7, 8)) + clouds ** 2 * np.array((44, 24, 27)) * (1.1 - 0.5 * y)
+    colors = colors + (halo * (0.35 + clouds[..., 0]))[..., None] * np.array((120, 36, 14))
+    colors = colors + strength[..., None] * np.array((206, 48, 16)) + (strength ** 3)[..., None] * np.array((80, 165, 70))
     picture = to_image(colors)
     picture.alpha_composite(add_glow(render, height / 60, 0.7))
     fog = value_noise(width, height, width // 7, 44) * np.exp(-((y[..., 0] - 0.92) / 0.17) ** 2)
-    mist = Image.new("RGBA", render.size, (58, 104, 150, 0))
+    mist = Image.new("RGBA", render.size, (104, 58, 44, 0))
     mist.putalpha(Image.fromarray((np.clip(fog, 0, 1) * 150).astype(np.uint8)))
     picture.alpha_composite(mist)
-    add_snow(picture, 12)
+    add_sparks(picture, 12)
     shade = 0.3 + 0.7 * np.clip(radial(width, height, 0.5, 0.44, 1.215 * height / width, 0.95) * 1.9, 0, 1)
     picture = to_image(np.asarray(picture.convert("RGB"), dtype=float) * shade[..., None])
     picture.convert("RGB").save(output_path, quality=88, optimize=True, progressive=True)
