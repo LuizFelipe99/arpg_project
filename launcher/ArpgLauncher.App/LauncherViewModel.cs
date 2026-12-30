@@ -37,7 +37,11 @@ public sealed class LauncherViewModel(
 
     public async Task<LauncherOutcome> InitializeAsync()
     {
-        launcherUpdater.TryRemoveReplacedExecutable();
+        if (launcherUpdater.TryRemoveReplacedExecutable())
+        {
+            ExecutableIcon.Refresh(Environment.ProcessPath!);
+        }
+
         installation.LoadInstalledManifest();
         ShowInstalledVersion();
         return await UpdateAsync();
