@@ -18,10 +18,6 @@ public static class ShapePainter
     private static readonly Vector2[] BladeShape = [new(-6f, -4f), new(20f, -4f), new(30f, 0f), new(20f, 4f), new(-6f, 4f)];
     private static readonly Vector2[] BladeLight = [new(-6f, -1.2f), new(20f, -1.2f), new(27f, 0f), new(-6f, 0.6f)];
     private static readonly Vector2[] Guard = [new(-9f, -9f), new(-5f, -9f), new(-5f, 9f), new(-9f, 9f)];
-    private static readonly Vector2[] Shard = [new(-16f, 0f), new(-4f, -7f), new(26f, 0f), new(-4f, 7f)];
-    private static readonly Vector2[] ShardLight = [new(-12f, -0.5f), new(-3f, -5f), new(22f, 0f)];
-    private static readonly Vector2[] Crystal = [new(-7f, 0f), new(-5f, -20f), new(0f, -34f), new(6f, -18f), new(7f, 0f)];
-    private static readonly Vector2[] CrystalLight = [new(-4f, -2f), new(-3f, -19f), new(0f, -30f), new(1f, -2f)];
     private static readonly Vector2[] HammerHead = [new(-17f, -11f), new(17f, -11f), new(17f, 9f), new(-17f, 9f)];
     private static readonly Vector2[] HammerLight = [new(-14f, -8f), new(14f, -8f), new(14f, -3f), new(-14f, -3f)];
     private static readonly Vector2[] TotemPost = [new(-13f, 14f), new(-15f, -56f), new(15f, -56f), new(13f, 14f)];
@@ -50,18 +46,6 @@ public static class ShapePainter
         canvas.DrawCircle(Vector2.Zero, 6f, Outline);
         canvas.DrawCircle(Vector2.Zero, 4.5f, Steel);
         canvas.DrawCircle(new Vector2(-1.3f, -1.3f), 1.8f, BrightSteel);
-    }
-
-    public static void PaintShard(CanvasItem canvas, ElementPalette palette)
-    {
-        PaintShape(canvas, Shard, palette.Main, palette.Edge);
-        Fill(canvas, ShardLight, palette.Core);
-    }
-
-    public static void PaintCrystal(CanvasItem canvas, ElementPalette palette)
-    {
-        PaintShape(canvas, Crystal, palette.Main, palette.Edge);
-        Fill(canvas, CrystalLight, palette.Core);
     }
 
     public static void PaintHammer(CanvasItem canvas, ElementPalette palette)

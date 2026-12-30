@@ -63,7 +63,7 @@ public sealed class SpellToolkit(
 
     public IReadOnlyList<Enemy> Explode(Vector2 position, float radius, SkillCast cast, HitPower power)
     {
-        effects.PlayImpact(position, radius, ImpactStyles.For(cast.Profile.Skill));
+        effects.PlayImpact(position, radius, ImpactStyles.For(cast.Profile.Skill), GetPalette(cast));
         return StrikeWithin(position, radius, cast, power);
     }
 

@@ -105,7 +105,7 @@ public sealed class ProjectileSpell(SpellToolkit toolkit, SecondaryStrikes secon
         var hasStruckEnemy = false;
         projectile.Impacted += (position, enemy) =>
         {
-            toolkit.Effects.PlayImpact(position, PierceImpactRadius, ImpactStyles.For(cast.Profile.Skill));
+            toolkit.Effects.PlayImpact(position, PierceImpactRadius, ImpactStyles.For(cast.Profile.Skill), SpellToolkit.GetPalette(cast));
             Pierce(position, enemy, cast, SpellToolkit.CreatePower(cast));
             if (enemy is null)
             {

@@ -4,6 +4,7 @@ namespace ArpgBase.Combat.Visuals;
 
 public sealed class HammerFallPainter : IEffectPainter
 {
+    private const int DustCount = 8;
     private const float FallShare = 0.3f;
     private const float FallHeight = 130f;
     private const float RaisedAngle = 1.3f;
@@ -20,6 +21,8 @@ public sealed class HammerFallPainter : IEffectPainter
         {
             var spread = EffectMoment.EaseOut((moment.Progress - FallShare) / (1f - FallShare));
             SoftMeshes.DrawRing(canvas, Vector2.Zero, moment.Radius * spread, new Color(moment.Palette.Main, 0.55f));
+            PuffPainter.PaintRing(canvas, moment.Radius, spread, DustCount, 0.7f);
+            EffectSheets.Sparks.PaintOnce(canvas, EffectSheet.Around(Vector2.Zero, moment.Radius), spread, moment.Palette);
         }
 
         moment.Place(canvas, Vector2.Up * (height + HeadHeight), RaisedAngle * (1f - fall * fall), Scale);

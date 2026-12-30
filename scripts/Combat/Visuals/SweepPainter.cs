@@ -24,7 +24,7 @@ public sealed class SweepPainter : IEffectPainter
             var angle = moment.Angle + (2f * wispIndex / (WispCount - 1) - 1f) * HalfAngle * sweep;
             var distance = moment.Radius * (0.55f + 0.3f * EffectMoment.Vary(wispIndex));
             var position = Vector2.FromAngle(angle) * distance + Vector2.Up * 22f * moment.Progress;
-            SoftMeshes.DrawGlow(canvas, position, 14f, new Color(moment.Palette.Main, 0.5f));
+            FlamePainter.PaintFlame(canvas, position, 0.42f * sweep, wispIndex, moment);
         }
     }
 }
