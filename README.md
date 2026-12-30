@@ -372,6 +372,8 @@ A ficha mostra as cinco na aba Defensivo; o Bestiário e a barra do chefe dizem 
 
 Elites (os monstros maiores, com o anel dourado) andam 25% mais rápido que o monstro comum, para correrem atrás do herói, mas nunca passam de 235 de velocidade antes da dificuldade e das regras da Fenda, abaixo dos 250 do herói mais lento. Monstros parados continuam parados. Elites também ganham uma habilidade, escrita acima deles antes de atacarem: **Veloz** (mais 35% de velocidade, somado ao bônus de elite e com o mesmo limite), **Blindado** (+15% de resistência a tudo) ou **Explosivo** (explode ao morrer, com o aviso no chão). A habilidade sai da posição em que o elite nasceu, então é a mesma para todos no co-op.
 
+**XP e nível do mapa.** Um herói até 3 níveis acima do mapa recebe todo o XP dos monstros. Daí em diante perde 6% por nível, até o mínimo de 30%. Os números ficam em `data/experience_gap.json`, e o mapa do mundo mostra a porcentagem quando ela cai. Missões não têm corte.
+
 ## Paragon
 
 O nível 100 continua sendo o máximo para atributos e pontos de magia. As janelas mostram os pontos livres e o total ganho (no máximo 100 de magia, 100 de aprimoramento e 400 de atributo). Um save acima do nível 100 abre no 100; se um personagem de qualquer nível tinha gasto mais pontos do que o nível permite, os pontos voltam para distribuir. Depois dele, toda a experiência vai para o **Paragon**, com níveis próprios: cada nível de Paragon dá 1 ponto (até o Paragon 100). A experiência do primeiro nível é parecida com a do nível 99 para o 100 e cresce 5% a cada nível. A subida de Paragon toca o som e enche vida e mana, como um nível normal. A experiência que sobra ao chegar no 100 já entra no Paragon.

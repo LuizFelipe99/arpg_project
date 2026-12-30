@@ -1,0 +1,5 @@
+{
+  "toleratedLevelGap": 3,
+  "penaltyPerLevel": 0.06,
+  "minimumRatio": 0.3
+}

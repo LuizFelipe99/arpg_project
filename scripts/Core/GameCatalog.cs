@@ -61,6 +61,7 @@ public sealed class GameCatalog
         _zonesById = Zones.ToDictionary(zone => zone.Id);
     }
 
+    public ExperienceGapRules ExperienceGap { get; } = Load<ExperienceGapRules>("experience_gap");
     public EconomyDefinition Economy { get; } = Load<EconomyDefinition>("economy");
     public IReadOnlyList<WeatherDefinition> Weathers { get; } = LoadTable<WeatherDefinition>("weathers");
     public GroupDefinition Group { get; } = Load<GroupDefinition>("group");
