@@ -18,9 +18,10 @@ using Godot;
 
 namespace ArpgBase.Core;
 
-public partial class Game : Node2D, ILiveAccount
+public partial class Game : Node2D, ILiveAccount, ILoadingScene
 {
     private const double RespawnDelaySeconds = 1.6d;
+    private const int FramesPerStage = 2;
 
     private static readonly Vector2 ReturnPortalOffset = new(0f, 190f);
     private static readonly Vector2 TownPortalOffset = new(0f, -30f);
@@ -31,6 +32,7 @@ public partial class Game : Node2D, ILiveAccount
 
     private readonly Random _random = new();
     private readonly TouchIntent _touchIntent = new();
+    private readonly TaskCompletionSource _loading = new();
 
     [Export] private ZoneNavigator _navigator = null!;
     [Export] private LootSpawner _lootSpawner = null!;
@@ -59,19 +61,73 @@ public partial class Game : Node2D, ILiveAccount
     private RiftDirector _rifts = null!;
     private RiftBossDirector _riftBosses = null!;
     private StoryTeller _story = null!;
+    private SoundBoard _soundBoard = null!;
+    private LootGenerator _lootGenerator = null!;
+    private bool _isLoaded;
+
+    public event Action<string, float>? LoadingAdvanced;
+
+    public Task Loading => _loading.Task;
 
     public override void _Ready()
     {
         GameSettings.Apply();
+        LoadInStages();
+    }
+
+    private async void LoadInStages()
+    {
+        ProcessMode = ProcessModeEnum.Disabled;
+        Visible = false;
+        _hud.Visible = false;
+        (string Status, Action Prepare)[] stages =
+        [
+            (Localize("Abrindo o portal..."), PrepareCatalog),
+            (Localize("Chamando o herói..."), PrepareHero),
+            (Localize("Separando os itens..."), PrepareInterface),
+            (Localize("Traçando os caminhos..."), PrepareJourney),
+            (Localize("Desenhando o mapa..."), EnterWorld)
+        ];
+        for (var stageIndex = 0; stageIndex < stages.Length; stageIndex++)
+        {
+            LoadingAdvanced?.Invoke(stages[stageIndex].Status, (stageIndex + 1f) / (stages.Length + 1f));
+            if (!await TryShowProgressAsync())
+            {
+                return;
+            }
+
+            stages[stageIndex].Prepare();
+        }
+
+        _isLoaded = true;
+        _loading.TrySetResult();
+    }
+
+    private async Task<bool> TryShowProgressAsync()
+    {
+        for (var frame = 0; frame < FramesPerStage && IsInsideTree(); frame++)
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+
+        return IsInsideTree();
+    }
+
+    private void PrepareCatalog()
+    {
         _catalog = new GameCatalog();
         _riftPlanner = new RiftPlanner(_catalog);
-        var soundBoard = CreateSoundBoard();
-        _combatDirector.Initialize(_catalog, _random, soundBoard);
+        _soundBoard = CreateSoundBoard();
+    }
+
+    private void PrepareHero()
+    {
+        _combatDirector.Initialize(_catalog, _random, _soundBoard);
         InitializePlayer();
-        var lootGenerator = new LootGenerator(_catalog, _random);
+        _lootGenerator = new LootGenerator(_catalog, _random);
         _wallet = new AccountWallet(GameSession.Saves);
         _autosave.Saving += _wallet.SavePendingChanges;
-        InitializeActions(lootGenerator);
+        InitializeActions(_lootGenerator);
         _lootSpawner.Initialize(_catalog, _actions, _wallet, _random, _player);
         _lootSpawner.ItemCollected += _autosave.SaveSoon;
         _mapMechanics = new MapMechanicDirector(
@@ -82,10 +138,14 @@ public partial class Game : Node2D, ILiveAccount
         AddChild(_companion);
         _player.Character.ItemDropped += DropNearPlayer;
         _player.Character.DropRequested += DropFromInventory;
+    }
+
+    private void PrepareInterface()
+    {
         _contracts = new ContractTracker(
             _catalog, _player.Character, contract => _actions.RunAsync(new CompleteContract(contract.Id)));
         _contracts.RefreshWeek();
-        _hud.Initialize(_player, _horde, _catalog, CreateHudServices(lootGenerator));
+        _hud.Initialize(_player, _horde, _catalog, CreateHudServices(_lootGenerator));
         if (MobilePlatform.IsActive)
         {
             _hud.AddTouchControls(_touchIntent);
@@ -99,6 +159,10 @@ public partial class Game : Node2D, ILiveAccount
             GameSession.OpenScene(GetTree(), GameSession.CharacterSelectionScenePath);
         _hud.QuitRequested += () => GameSession.Quit(GetTree());
         _hud.DifficultySelected += ChangeDifficulty;
+    }
+
+    private void PrepareJourney()
+    {
         _horde.EnemyDied += HandleEnemyDeath;
         _bossChargeTracker = new BossChargeTracker(_player.Character.PotionBelt);
         _horde.BossAnnounced += message => _hud.Announce(message, BossColor);
@@ -115,9 +179,16 @@ public partial class Game : Node2D, ILiveAccount
         ConnectWeather();
         _navigator.ZoneBuilt += ConnectZone;
         _navigator.ZoneEntered += HandleZoneEntered;
-        new AudioCues(soundBoard, CreateMusicPlayer()).Connect(_player, _lootSpawner, _navigator);
+        new AudioCues(_soundBoard, CreateMusicPlayer()).Connect(_player, _lootSpawner, _navigator);
         InitializeRifts();
         ConnectContracts();
+    }
+
+    private void EnterWorld()
+    {
+        Visible = true;
+        _hud.Visible = true;
+        ProcessMode = ProcessModeEnum.Inherit;
         _navigator.Enter(_catalog.GetTownOrDefault(_player.Character.World.HomeTownId), false);
     }
 
@@ -129,6 +200,7 @@ public partial class Game : Node2D, ILiveAccount
 
     public override void _ExitTree()
     {
+        _loading.TrySetResult();
         GameSession.Link?.Detach(this);
         GetTree().AutoAcceptQuit = !GameSession.IsOnline;
         GetTree().QuitOnGoBack = true;
@@ -136,6 +208,12 @@ public partial class Game : Node2D, ILiveAccount
 
     public override void _Notification(int what)
     {
+        if (!_isLoaded)
+        {
+            QuitWhileLoading(what);
+            return;
+        }
+
         switch ((long)what)
         {
             case NotificationWMCloseRequest:
@@ -147,6 +225,14 @@ public partial class Game : Node2D, ILiveAccount
             case NotificationApplicationPaused:
                 _autosave.SaveEverything();
                 return;
+        }
+    }
+
+    private void QuitWhileLoading(int what)
+    {
+        if (what == NotificationWMCloseRequest)
+        {
+            GameSession.Quit(GetTree());
         }
     }
 

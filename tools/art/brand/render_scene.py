@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from helmet import add_helmet, add_mesh, add_tube
 from materials import create_materials
 
+LAUNCHER_ASPECT = 1.6875
+PANORAMA_ASPECT = 3
 RING_CENTER = Vector((0, 1.3, 0))
 RING_BLOCKS = 20
 RING_INNER, RING_OUTER, RING_DEPTH = 2.32, 3.06, 0.62
@@ -19,6 +21,7 @@ RUNE_RADIUS = 2.84
 COLUMNS = [
     (-4.5, 2.6, 0.46, 5.2, 1.0), (4.6, 2.9, 0.46, 4.1, 5.0), (-6.9, 5.4, 0.55, 3.4, 9.0),
     (6.8, 5.0, 0.55, 6.0, 13.0), (-9.4, 8.5, 0.6, 6.4, 17.0), (9.8, 9.0, 0.6, 5.0, 21.0),
+    (-11.2, 5.8, 0.6, 4.6, 25.0), (11.6, 5.6, 0.6, 3.2, 29.0), (-15.0, 10.0, 0.7, 5.6, 33.0), (14.8, 10.5, 0.7, 6.8, 37.0),
 ]
 
 
@@ -95,10 +98,10 @@ def roughen(stone, seed, strength, scale):
 
 
 def add_ground(rock):
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=300, y_subdivisions=220, size=1)
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=520, y_subdivisions=220, size=1)
     ground = bpy.context.object
     for vertex in ground.data.vertices:
-        x, y = vertex.co.x * 34, vertex.co.y * 22 + 5
+        x, y = vertex.co.x * 60, vertex.co.y * 22 + 5
         rough = noise.fractal(Vector((x * 0.5, y * 0.5, 3.1)), 0.9, 2.1, 7)
         vertex.co = Vector((x, y, -3.05 + 0.2 * rough))
     ground.data.materials.append(rock)
@@ -195,7 +198,7 @@ def add_portal(materials):
     add_tube("Groove", groove, [0.045] * 241, materials["void"], 12)
 
 
-def build_banner():
+def build_portal(aspect):
     materials = create_materials()
     helmet = add_helmet(materials)
     helmet.location = (0, -0.35, -0.1)
@@ -212,16 +215,21 @@ def build_banner():
     add_light((-3.4, -5.6, 4.4), (0, 0, 0.1), 2.6, 420, (0.72, 0.84, 1.0))
     add_light((4.8, -3.6, 1.6), (0, 0, 0), 2.6, 260, (0.4, 0.55, 1.0))
     add_light((0, 9.0, 7.0), (0, 2, -3), 9.0, 900, (0.25, 0.5, 1.0))
-    add_camera((0, -13.0, 0), (0, 0, 0), 39)
-    bpy.context.scene.camera.data.shift_y = -0.042
+    narrowing = LAUNCHER_ASPECT / aspect
+    add_camera((0, -13.0, 0), (0, 0, 0), 39 * narrowing)
+    bpy.context.scene.camera.data.shift_y = -0.042 * narrowing
 
 
-SCENES = {"icon": (build_icon, 1, 1), "banner": (build_banner, 1.6875, 1)}
+SCENES = {
+    "icon": (build_icon, 1),
+    "banner": (lambda: build_portal(LAUNCHER_ASPECT), LAUNCHER_ASPECT),
+    "panorama": (lambda: build_portal(PANORAMA_ASPECT), PANORAMA_ASPECT),
+}
 
 
 def parse_arguments():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scene", choices=("icon", "banner"), required=True)
+    parser.add_argument("--scene", choices=tuple(SCENES), required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--size", type=int, default=1024)
     parser.add_argument("--samples", type=int, default=160)
@@ -230,8 +238,8 @@ def parse_arguments():
 
 def main():
     arguments = parse_arguments()
-    build, width, height = SCENES[arguments.scene]
-    scene = prepare_scene(int(arguments.size * width), int(arguments.size * height), arguments.samples)
+    build, aspect = SCENES[arguments.scene]
+    scene = prepare_scene(int(arguments.size * aspect), arguments.size, arguments.samples)
     build()
     scene.render.filepath = str(Path(arguments.output).resolve())
     bpy.ops.render.render(write_still=True)

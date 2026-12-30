@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -14,7 +15,7 @@ public partial class SkillTreeView : Control
 
     private static readonly Vector2 Spacing = new(82f, 72f);
     private static readonly Vector2 Margin = new(8f, 4f);
-    private static readonly Color InactiveLinkColor = new(0.25f, 0.22f, 0.3f);
+    private static readonly Color InactiveLinkColor = InterfacePalette.Groove;
 
     private readonly Dictionary<SkillTreeNode, RankButton> _buttonsByNode = [];
     private readonly Dictionary<SkillDefinition, Button> _augmentButtonsBySkill = [];

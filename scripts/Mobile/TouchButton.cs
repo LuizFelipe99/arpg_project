@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Interface;
 using Godot;
 
@@ -10,9 +11,9 @@ public partial class TouchButton : Control
     private const float RimWidth = 2.5f;
     private const int CaptionFontSize = 15;
 
-    private static readonly Color BackgroundColor = new(0.06f, 0.05f, 0.1f, 0.62f);
-    private static readonly Color PressedColor = new(0.35f, 0.28f, 0.12f, 0.78f);
-    private static readonly Color RimColor = new(0.85f, 0.68f, 0.38f, 0.75f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.62f };
+    private static readonly Color PressedColor = InterfacePalette.Chosen with { A = 0.78f };
+    private static readonly Color RimColor = InterfacePalette.Portal with { A = 0.75f };
     private static readonly Color CooldownColor = new(0f, 0f, 0f, 0.62f);
     private static readonly Color UnavailableTint = new(0.42f, 0.42f, 0.5f, 0.8f);
 

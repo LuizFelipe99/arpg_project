@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using Godot;
 
@@ -15,8 +16,8 @@ public partial class CosmeticPanel : PanelContainer
     private static readonly Vector2 CardSize = new(152f, 220f);
     private static readonly Vector2 StageSize = new(136f, 118f);
     private static readonly Vector2 FeetPosition = new(68f, 100f);
-    private static readonly Color WornColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly Color HintColor = new(0.75f, 0.73f, 0.8f);
+    private static readonly Color WornColor = InterfacePalette.Portal;
+    private static readonly Color HintColor = InterfacePalette.Muted;
 
     private readonly PanelTabs _tabs = new();
     private readonly List<GridContainer> _pages = [];

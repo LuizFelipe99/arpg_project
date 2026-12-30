@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -10,8 +11,8 @@ public partial class ResourceBar : Control
     private const float BorderWidth = 2f;
     private const int FontSize = 12;
 
-    private static readonly Color Background = new(0.08f, 0.06f, 0.06f, 0.85f);
-    private static readonly Color Border = new(0.02f, 0.01f, 0.01f);
+    private static readonly Color Background = InterfacePalette.Night with { A = 0.85f };
+    private static readonly Color Border = InterfacePalette.Night;
 
     private readonly Label _label = new();
     private Func<GaugeReading?>? _readGauge;

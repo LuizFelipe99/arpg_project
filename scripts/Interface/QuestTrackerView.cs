@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using ArpgBase.Players;
 using ArpgBase.Quests;
@@ -16,12 +17,12 @@ public partial class QuestTrackerView : PanelContainer
     private const float ProgressBarHeight = 4f;
     private const float TextWidth = 222f;
 
-    private static readonly Color BackgroundColor = new(0.05f, 0.04f, 0.08f, 0.62f);
-    private static readonly Color AccentColor = new(0.98f, 0.8f, 0.35f);
-    private static readonly Color CaptionColor = new(0.72f, 0.69f, 0.8f);
-    private static readonly Color AdviceColor = new(0.95f, 0.93f, 0.98f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.62f };
+    private static readonly Color AccentColor = InterfacePalette.Portal;
+    private static readonly Color CaptionColor = InterfacePalette.Muted;
+    private static readonly Color AdviceColor = InterfacePalette.Frost;
     private static readonly Color DoneColor = new(0.55f, 0.88f, 0.5f);
-    private static readonly Color TrackColor = new(0.2f, 0.18f, 0.26f, 0.9f);
+    private static readonly Color TrackColor = InterfacePalette.Groove with { A = 0.9f };
 
     private readonly HBoxContainer _titleRow = new() { MouseFilter = MouseFilterEnum.Ignore };
     private readonly Label _countLabel = CreateLabel(DetailFontSize, CaptionColor);

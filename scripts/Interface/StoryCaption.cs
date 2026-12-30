@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -23,12 +24,12 @@ public partial class StoryCaption : MarginContainer
     private const float LineWidth = 2f;
     private const float DiamondRadius = 6f;
 
-    private static readonly Color BandColor = new(0.04f, 0.03f, 0.07f, 0.8f);
-    private static readonly Color TextColor = new(0.97f, 0.94f, 0.87f);
+    private static readonly Color BandColor = InterfacePalette.Night with { A = 0.8f };
+    private static readonly Color TextColor = InterfacePalette.Frost;
 
     private static readonly Dictionary<StoryTone, Color> AccentColors = new()
     {
-        [StoryTone.Narration] = new Color(0.85f, 0.72f, 0.42f),
+        [StoryTone.Narration] = InterfacePalette.Portal,
         [StoryTone.Place] = new Color(0.55f, 0.78f, 0.85f),
         [StoryTone.Speech] = new Color(1f, 0.6f, 0.36f),
         [StoryTone.Quest] = new Color(1f, 0.85f, 0.4f)

@@ -4,19 +4,19 @@ namespace ArpgBase.Interface;
 
 public partial class PlayerFrameArt : Control
 {
-    private static readonly Color Outline = new("07050a");
-    private static readonly Color Metal = new("3c3045");
-    private static readonly Color MetalLight = new("6b5877");
-    private static readonly Color MetalDark = new("221a28");
-    private static readonly Color Hollow = new("120d16");
+    private static readonly Color Outline = new("040a12");
+    private static readonly Color Metal = new("2a4358");
+    private static readonly Color MetalLight = new("5f8aa8");
+    private static readonly Color MetalDark = new("142433");
+    private static readonly Color Hollow = new("07111c");
     private static readonly BarPalette HealthPalette =
         new(new Color("2e0b0e"), new Color("b8262b"), new Color("e0524a"), new Color("7a1419"));
     private static readonly BarPalette ManaPalette =
         new(new Color("0b1430"), new Color("2c5cc4"), new Color("5b8ff0"), new Color("1a3a85"));
     private static readonly BarPalette ExperiencePalette =
         new(new Color("1c1608"), new Color("d6a63c"), new Color("e8c464"), new Color("a07a24"));
-    private static readonly Color ShieldFace = new("4a1418");
-    private static readonly Color ShieldLight = new("8a2a2e");
+    private static readonly Color ShieldFace = new("123a56");
+    private static readonly Color ShieldLight = new("3a86b0");
     private static readonly Color ParagonFace = new("2d1846");
     private static readonly Color ParagonLight = new("6a45a0");
 

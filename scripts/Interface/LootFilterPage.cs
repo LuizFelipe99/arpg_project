@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -39,7 +40,7 @@ public partial class LootFilterPage : VBoxContainer
     private static Label CreateHint(string text)
     {
         var hint = new Label { Text = text };
-        hint.AddThemeColorOverride("font_color", new Color(0.72f, 0.72f, 0.78f));
+        hint.AddThemeColorOverride("font_color", InterfacePalette.Muted);
         return hint;
     }
 

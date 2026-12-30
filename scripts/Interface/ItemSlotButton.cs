@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Mobile;
 using Godot;
@@ -14,9 +15,7 @@ public enum ItemSearchState
 
 public partial class ItemSlotButton : Button
 {
-    private const string NormalTexturePath = "res://assets/ui/slot.png";
-    private const string HoverTexturePath = "res://assets/ui/slot_hover.png";
-    private const float TextureMargin = 6f;
+    private const float SlotBorder = 6f;
     private const float IconFillRatio = 0.84f;
     private const float GlowSeconds = 0.25f;
     private const float GlowFillOpacity = 0.22f;
@@ -25,7 +24,7 @@ public partial class ItemSlotButton : Button
     private const string UnidentifiedMark = "?";
     private const float ShakeStepSeconds = 0.04f;
 
-    private static readonly Color EmptyTint = new(0.36f, 0.34f, 0.46f);
+    private static readonly Color EmptyTint = new(0.2f, 0.32f, 0.42f);
     private static readonly Color GhostTint = new(0f, 0f, 0f, 0.42f);
     private static readonly Color OccupiedTint = new(1f, 1f, 1f, 0.32f);
     private static readonly Color ReservedTint = new(0.45f, 0.45f, 0.5f, 0.55f);
@@ -331,7 +330,7 @@ public partial class ItemSlotButton : Button
 
     private void DrawSearchState()
     {
-        var slotArea = new Rect2(Vector2.Zero, Size).Grow(-TextureMargin / 2f);
+        var slotArea = new Rect2(Vector2.Zero, Size).Grow(-SlotBorder / 2f);
         switch (_searchState)
         {
             case ItemSearchState.Match when Item is not null:
@@ -363,7 +362,7 @@ public partial class ItemSlotButton : Button
         DrawRect(GlowArea(), _glowColor with { A = GlowBorderOpacity * _glowStrength }, false, 2f);
     }
 
-    private Rect2 GlowArea() => new Rect2(Vector2.Zero, Size).Grow(-TextureMargin / 2f);
+    private Rect2 GlowArea() => new Rect2(Vector2.Zero, Size).Grow(-SlotBorder / 2f);
 
     private void ShowGlow(float strength)
     {
@@ -396,16 +395,9 @@ public partial class ItemSlotButton : Button
 
     private void ApplyTint(Color tint)
     {
-        AddThemeStyleboxOverride("normal", CreateStyle(NormalTexturePath, tint));
-        AddThemeStyleboxOverride("hover", CreateStyle(HoverTexturePath, tint));
-        AddThemeStyleboxOverride("pressed", CreateStyle(HoverTexturePath, tint));
-    }
-
-    private static StyleBoxTexture CreateStyle(string texturePath, Color tint)
-    {
-        var style = new StyleBoxTexture { Texture = GD.Load<Texture2D>(texturePath), ModulateColor = tint };
-        style.SetTextureMarginAll(TextureMargin);
-        return style;
+        AddThemeStyleboxOverride("normal", SlotStyles.Find(tint, false));
+        AddThemeStyleboxOverride("hover", SlotStyles.Find(tint, true));
+        AddThemeStyleboxOverride("pressed", SlotStyles.Find(tint, true));
     }
 
     private void HandleGuiInput(InputEvent inputEvent)

@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -9,7 +10,7 @@ public partial class MarketRow : HBoxContainer
     private const string GoldIconPath = "res://assets/sprites/gold.png";
 
     private static readonly Vector2 SlotSize = new(46f, 46f);
-    private static readonly Color DetailColor = new(0.7f, 0.68f, 0.78f);
+    private static readonly Color DetailColor = InterfacePalette.Muted;
     private static readonly Color PriceColor = new(1f, 0.83f, 0.4f);
 
     private readonly ItemSlotButton _slotButton = new();

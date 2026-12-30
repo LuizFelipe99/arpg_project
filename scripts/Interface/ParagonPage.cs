@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
 using ArpgBase.World;
@@ -15,13 +16,13 @@ public partial class ParagonPage : HBoxContainer
     private static string LockedText => Localize("Chegue ao nível {0} para liberar o Paragon. A partir dele, cada nível de Paragon dá 1 ponto.");
     private static string DescriptionText =>
         Localize("Monte a sua Constelação para fortalecer as mecânicas de mapa: chance de aparecer a mais, raridade, intensidade e tesouro.");
-    private const string MutedColor = "a8a3b8";
+    private const string MutedColor = InterfacePalette.MutedHex;
 
     private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
     private static readonly Color LockColor = new(0.85f, 0.55f, 0.45f);
-    private static readonly Color DescriptionColor = new(0.68f, 0.65f, 0.75f);
+    private static readonly Color DescriptionColor = InterfacePalette.Muted;
     private static readonly Color TitleColor = new(0.84f, 0.76f, 1f);
-    private static readonly Color SectionTitleColor = new(0.93f, 0.72f, 0.28f);
+    private static readonly Color SectionTitleColor = InterfacePalette.Portal;
 
     private readonly Label _pointsLabel = new() { AutowrapMode = TextServer.AutowrapMode.WordSmart };
     private readonly Label _lockLabel = new() { AutowrapMode = TextServer.AutowrapMode.WordSmart };

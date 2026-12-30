@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Rifts;
@@ -16,8 +17,8 @@ public partial class RiftPanel : PanelContainer
     private static readonly Vector2 SingleFightButtonSize = new(320f, 40f);
     private static readonly Vector2 SharedFightButtonSize = new(196f, 40f);
     private static readonly Color RecordColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly Color HintColor = new(0.7f, 0.68f, 0.78f);
-    private static readonly Color MechanicColor = new(0.92f, 0.86f, 0.78f);
+    private static readonly Color HintColor = InterfacePalette.Muted;
+    private static readonly Color MechanicColor = InterfacePalette.Frost;
     private static readonly Color InactiveTabTint = new(0.6f, 0.6f, 0.66f);
     private static readonly Color TormentColor = new(0.95f, 0.45f, 0.62f);
 

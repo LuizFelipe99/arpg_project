@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -12,8 +13,8 @@ public partial class ActiveEffectIcon : Control
     private const float TimeHeight = 14f;
     private const int TimeFontSize = 12;
 
-    private static readonly Color BackgroundColor = new(0.06f, 0.05f, 0.08f, 0.9f);
-    private static readonly Color OutlineColor = new(0.02f, 0.01f, 0.02f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.9f };
+    private static readonly Color OutlineColor = InterfacePalette.Night;
 
     private readonly Label _timeLabel = new();
     private Texture2D? _icon;

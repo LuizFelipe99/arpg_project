@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Enemies;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
@@ -14,8 +15,8 @@ public partial class MinimapView : Control
     private const float ObjectiveMargin = 12f;
     private const float ObjectiveRadius = 8f;
 
-    private static readonly Color BackgroundColor = new(0.04f, 0.04f, 0.07f, 0.72f);
-    private static readonly Color BorderColor = new(0.42f, 0.37f, 0.52f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.72f };
+    private static readonly Color BorderColor = InterfacePalette.Steel;
     private static readonly Color PlayerColor = new(1f, 1f, 1f);
     private static readonly Color EnemyColor = new(1f, 0.3f, 0.3f);
     private static readonly Color WaypointColor = new(0.3f, 0.85f, 1f);

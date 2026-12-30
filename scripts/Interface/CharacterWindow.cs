@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using ArpgBase.Skills;
 using Godot;
@@ -13,7 +14,7 @@ public partial class CharacterWindow : PanelContainer
     private const int ScrollBarGap = 14;
 
     private static readonly Color ExperienceColor = new(1f, 1f, 1f, 0.6f);
-    private static readonly Color SectionTitleColor = new(0.93f, 0.72f, 0.28f);
+    private static readonly Color SectionTitleColor = InterfacePalette.Portal;
     private static string[] PageTitles => [Localize("Personagem"), Localize("Paragon")];
 
     private readonly Label _titleLabel = new() { ThemeTypeVariation = "WindowTitle" };
@@ -80,7 +81,8 @@ public partial class CharacterWindow : PanelContainer
         _experienceLabel.VerticalAlignment = VerticalAlignment.Center;
         _experienceLabel.Modulate = ExperienceColor;
         _experienceLabel.AddThemeFontSizeOverride("font_size", 13);
-        var closeButton = CreateButton("X", () => Visible = false);
+        var closeButton = CreateButton(string.Empty, () => Visible = false);
+        closeButton.ThemeTypeVariation = "CloseButton";
         closeButton.CustomMinimumSize = new Vector2(34f, ButtonHeight);
         header.AddChild(_titleLabel);
         header.AddChild(_experienceLabel);

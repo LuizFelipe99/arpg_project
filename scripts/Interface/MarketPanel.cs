@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -11,7 +12,7 @@ public partial class MarketPanel : PanelContainer, IItemReceiver
         Localize("O mercado funciona no modo online.\nEntre com uma conta na tela de login para comprar e vender com outros jogadores.");
     private static string DefaultStatus => Localize("Clique em um item da mochila para anunciar.");
 
-    private static readonly Color StatusColor = new(0.7f, 0.68f, 0.78f);
+    private static readonly Color StatusColor = InterfacePalette.Muted;
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
 
     private readonly PanelTabs _pageTabs = new();

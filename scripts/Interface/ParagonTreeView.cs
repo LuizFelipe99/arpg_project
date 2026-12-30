@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using ArpgBase.Paragon;
 using ArpgBase.Players;
@@ -13,7 +14,7 @@ public partial class ParagonTreeView : Control
     private const float IconMargin = 3f;
     private const int PointsPerShiftClick = 5;
 
-    private const string MutedColor = "a8a3b8";
+    private const string MutedColor = InterfacePalette.MutedHex;
     private const string HighlightColor = "f2d48a";
     private const string NextRankColor = "8be39a";
     private const string WarningColor = "ff7a6b";
@@ -21,7 +22,7 @@ public partial class ParagonTreeView : Control
     private static readonly Vector2 Spacing = new(60f, 56f);
     private static readonly Vector2 Margin = new(10f, 6f);
     private static readonly Color OriginColor = new("d6c2ff");
-    private static readonly Color InactiveLinkColor = new(0.25f, 0.22f, 0.3f);
+    private static readonly Color InactiveLinkColor = InterfacePalette.Groove;
 
     private readonly Dictionary<ParagonNode, RankButton> _buttonsByNode = [];
     private readonly Dictionary<string, MapMechanicDefinition> _mechanicsById = [];

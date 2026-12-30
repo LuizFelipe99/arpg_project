@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using Godot;
 
@@ -9,7 +10,7 @@ public partial class SkillTooltip : TooltipCard
     private const float ScreenMargin = 8f;
     private const float BottomBarHeight = 40f;
 
-    private static readonly Color BorderColor = new(0.72f, 0.53f, 0.29f);
+    private static readonly Color BorderColor = InterfacePalette.Portal;
 
     private Control? _anchor;
     private Func<string>? _describe;

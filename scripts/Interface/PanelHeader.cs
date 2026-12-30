@@ -10,7 +10,8 @@ public partial class PanelHeader : HBoxContainer
     {
         var closeButton = new Button
         {
-            Text = "X",
+            ThemeTypeVariation = "CloseButton",
+            TooltipText = Localize("Fechar"),
             FocusMode = FocusModeEnum.None,
             CustomMinimumSize = CloseButtonSize
         };

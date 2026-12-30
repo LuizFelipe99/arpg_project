@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2o2fjq6phyb"
-path="res://.godot/imported/button_disabled.png-d7a8bf634ba2e9ccc93dac1790d254f8.ctex"
+uid="uid://beh3fiybr21jl"
+path="res://.godot/imported/check_on.svg-f861bdfeafa008db5300b26b27a3ad4e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/button_disabled.png"
-dest_files=["res://.godot/imported/button_disabled.png-d7a8bf634ba2e9ccc93dac1790d254f8.ctex"]
+source_file="res://assets/ui/check_on.svg"
+dest_files=["res://.godot/imported/check_on.svg-f861bdfeafa008db5300b26b27a3ad4e.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

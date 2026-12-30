@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
 using Godot;
@@ -11,9 +12,9 @@ public partial class CharacterCard : PanelContainer
     private static string DeleteText => Localize("Excluir");
     private static string ConfirmationText => Localize("Confirmar?");
 
-    private static readonly Color BackgroundColor = new(0.11f, 0.1f, 0.15f, 0.95f);
-    private static readonly Color BorderColor = new(0.45f, 0.34f, 0.2f);
-    private static readonly Color DetailColor = new(0.72f, 0.69f, 0.8f);
+    private static readonly Color BackgroundColor = InterfacePalette.Raised with { A = 0.95f };
+    private static readonly Color BorderColor = InterfacePalette.Steel;
+    private static readonly Color DetailColor = InterfacePalette.Muted;
 
     public event Action? PlayRequested;
     public event Action? DeletionConfirmed;

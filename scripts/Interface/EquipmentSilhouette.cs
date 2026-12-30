@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -6,7 +7,7 @@ public partial class EquipmentSilhouette : Control
 {
     private const float LimbWidth = 22f;
 
-    private static readonly Color SilhouetteColor = new(0.62f, 0.56f, 0.82f, 0.1f);
+    private static readonly Color SilhouetteColor = InterfacePalette.Steel with { A = 0.3f };
     private static readonly Vector2 HeadCenter = new(214f, 38f);
     private static readonly Vector2[] TorsoOutline =
     [

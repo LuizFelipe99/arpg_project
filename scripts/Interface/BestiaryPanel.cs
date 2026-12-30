@@ -2,6 +2,7 @@ using ArpgBase.Bestiary;
 using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using Godot;
 
@@ -17,9 +18,9 @@ public partial class BestiaryPanel : PanelContainer
     private const int DetailFontSize = 12;
 
     private static readonly Color MasteredColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly Color UnknownColor = new(0.55f, 0.53f, 0.6f);
-    private static readonly Color LoreColor = new(0.82f, 0.79f, 0.74f);
-    private static readonly Color DetailColor = new(0.7f, 0.68f, 0.78f);
+    private static readonly Color UnknownColor = InterfacePalette.Muted;
+    private static readonly Color LoreColor = InterfacePalette.Frost;
+    private static readonly Color DetailColor = InterfacePalette.Muted;
     private static readonly Color ResistedColor = new(0.62f, 0.7f, 0.85f);
     private static readonly Color AttackColor = new(0.95f, 0.66f, 0.5f);
     private static readonly Color WeakColor = new(0.55f, 0.85f, 0.5f);

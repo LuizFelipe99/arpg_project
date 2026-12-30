@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -10,8 +11,8 @@ public sealed class ActionBarPainter(IReadOnlyList<ActionSlot> slots)
     private const int CaptionFontSize = 14;
     private const int OutlineSize = 5;
 
-    private static readonly Color BackgroundColor = new(0.07f, 0.06f, 0.1f, 0.92f);
-    private static readonly Color BorderColor = new(0.42f, 0.37f, 0.52f);
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.92f };
+    private static readonly Color BorderColor = InterfacePalette.Steel;
     private static readonly Color CooldownColor = new(0f, 0f, 0f, 0.68f);
     private static readonly Color UnavailableTint = new(0.35f, 0.35f, 0.4f);
 

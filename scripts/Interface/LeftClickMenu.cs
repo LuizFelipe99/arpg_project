@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -11,9 +12,9 @@ public partial class LeftClickMenu : PanelContainer
     private const int IconSize = 40;
 
     private static readonly Vector2 ChoiceSize = new(76f, 76f);
-    private static readonly Color SelectedColor = new(1f, 0.85f, 0.45f);
-    private static readonly Color BackgroundColor = new(0.07f, 0.06f, 0.1f, 0.96f);
-    private static readonly Color BorderColor = new(0.42f, 0.37f, 0.52f);
+    private static readonly Color SelectedColor = InterfacePalette.Portal;
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.96f };
+    private static readonly Color BorderColor = InterfacePalette.Steel;
 
     private readonly Dictionary<LeftClickAction, Button> _choices = [];
 

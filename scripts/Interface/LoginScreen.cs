@@ -1,5 +1,6 @@
 using ArpgBase.Accounts;
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -7,11 +8,13 @@ namespace ArpgBase.Interface;
 public partial class LoginScreen : Control
 {
     private const int VersionLabelMargin = 12;
+    private const float SignInProgress = 0.35f;
+    private const float SavesProgress = 0.75f;
 
     private static readonly Color ErrorColor = new(1f, 0.6f, 0.45f);
     private static readonly Color AcceptedColor = new(0.55f, 0.9f, 0.58f);
-    private static readonly Color HintColor = new(0.72f, 0.7f, 0.78f);
-    private static readonly Color ProgressColor = new(0.85f, 0.85f, 0.95f);
+    private static readonly Color HintColor = InterfacePalette.Muted;
+    private static readonly Color ProgressColor = InterfacePalette.Frost;
 
     [Export] private LineEdit _nameField = null!;
     [Export] private LineEdit _passwordField = null!;
@@ -24,6 +27,7 @@ public partial class LoginScreen : Control
     [Export] private Button _quitButton = null!;
     [Export] private Label _statusLabel = null!;
     [Export] private Label _passwordHint = null!;
+    [Export] private PortalRing _ring = null!;
 
     private bool _isBusy;
 
@@ -98,7 +102,7 @@ public partial class LoginScreen : Control
             return;
         }
 
-        ShowProgress(progressText);
+        ShowProgress(progressText, SignInProgress);
         var result = await requestSession(api, credentials);
         if (result.Content is not { } session)
         {
@@ -121,14 +125,14 @@ public partial class LoginScreen : Control
             return;
         }
 
-        ShowProgress(Localize("Entrando..."));
+        ShowProgress(Localize("Entrando..."), SignInProgress);
         api.UseToken(token);
         await OpenAccountAsync(api, OnlineSettings.AccountName);
     }
 
     private async Task OpenAccountAsync(AccountApi api, string accountName)
     {
-        ShowProgress(Localize("Carregando os personagens..."));
+        ShowProgress(Localize("Carregando os personagens..."), SavesProgress);
         var result = await api.LoadSavesAsync();
         if (result.Content is not { } snapshot)
         {
@@ -208,13 +212,15 @@ public partial class LoginScreen : Control
         }
 
         ChangeBusy(false);
+        _ring.Progress = 1f;
         ShowContinueButton();
         ShowError(failure.Message);
     }
 
-    private void ShowProgress(string text)
+    private void ShowProgress(string text, float progress)
     {
         ChangeBusy(true);
+        _ring.Progress = progress;
         ShowText(_statusLabel, text, ProgressColor);
     }
 

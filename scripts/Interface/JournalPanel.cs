@@ -1,5 +1,6 @@
 using ArpgBase.Actions;
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using ArpgBase.Quests;
 using Godot;
@@ -14,9 +15,9 @@ public partial class JournalPanel : PanelContainer
     private const int DetailFontSize = 12;
     private static string OptionalNotice => Localize("As missões são opcionais: nenhum mapa, chefe ou Fenda depende delas.");
 
-    private static readonly Color ChapterColor = new(0.93f, 0.72f, 0.28f);
-    private static readonly Color StoryColor = new(0.82f, 0.79f, 0.74f);
-    private static readonly Color GiverColor = new(0.7f, 0.68f, 0.78f);
+    private static readonly Color ChapterColor = InterfacePalette.Portal;
+    private static readonly Color StoryColor = InterfacePalette.Frost;
+    private static readonly Color GiverColor = InterfacePalette.Muted;
     private static readonly Color DoneColor = new(0.55f, 0.85f, 0.5f);
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
 

@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Players;
 using ArpgBase.World;
 using Godot;
@@ -25,10 +26,10 @@ public partial class WorldMapView : Control
     private static string ObjectiveText => Localize("Missão");
 
     private static readonly Rect2 ClickableArea = new(-58f, -24f, 116f, 70f);
-    private static readonly Color OutlineColor = new(0.08f, 0.06f, 0.1f);
+    private static readonly Color OutlineColor = InterfacePalette.Night;
     private static readonly Color RevealedRouteColor = new(1f, 0.86f, 0.5f);
     private static readonly Color HiddenRouteColor = new(0.6f, 0.58f, 0.66f, 0.5f);
-    private static readonly Color HiddenLabelColor = new(0.68f, 0.66f, 0.74f);
+    private static readonly Color HiddenLabelColor = InterfacePalette.Muted;
 
     private static readonly Dictionary<MapZoneState, Color> MarkerColors = new()
     {

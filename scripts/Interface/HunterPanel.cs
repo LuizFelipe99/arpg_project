@@ -1,6 +1,7 @@
 using ArpgBase.Actions;
 using ArpgBase.Contracts;
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
 using Godot;
@@ -13,7 +14,7 @@ public partial class HunterPanel : PanelContainer
     private const float TextWidth = 400f;
 
     private static readonly Color MarksColor = new(0.95f, 0.8f, 0.45f);
-    private static readonly Color HintColor = new(0.7f, 0.68f, 0.78f);
+    private static readonly Color HintColor = InterfacePalette.Muted;
     private static readonly Color DoneColor = new(0.55f, 0.85f, 0.5f);
     private static readonly Color WarningColor = new(1f, 0.48f, 0.42f);
 

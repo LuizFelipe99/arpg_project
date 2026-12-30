@@ -1,22 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/Interface/LoginScreen.cs" id="1"]
-[ext_resource type="Texture2D" path="res://assets/ui/window.png" id="2"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="3"]
-[ext_resource type="Texture2D" path="res://assets/maps/world.png" id="4"]
+[ext_resource type="Script" path="res://scripts/Interface/PortalBackdrop.cs" id="4"]
+[ext_resource type="Script" path="res://scripts/Interface/PortalRing.cs" id="5"]
 
-[sub_resource type="StyleBoxTexture" id="panel"]
-content_margin_left = 20.0
-content_margin_top = 16.0
-content_margin_right = 20.0
-content_margin_bottom = 16.0
-texture = ExtResource("2")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
-
-[node name="Login" type="Control" node_paths=PackedStringArray("_nameField", "_passwordField", "_serverField", "_rememberBox", "_continueButton", "_signInButton", "_registerButton", "_offlineButton", "_quitButton", "_statusLabel", "_passwordHint")]
+[node name="Login" type="Control" node_paths=PackedStringArray("_nameField", "_passwordField", "_serverField", "_rememberBox", "_continueButton", "_signInButton", "_registerButton", "_offlineButton", "_quitButton", "_statusLabel", "_passwordHint", "_ring")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,25 +22,40 @@ _offlineButton = NodePath("Center/Panel/Content/OfflineButton")
 _quitButton = NodePath("Center/Panel/Content/QuitButton")
 _statusLabel = NodePath("Center/Panel/Content/StatusLabel")
 _passwordHint = NodePath("Center/Panel/Content/PasswordHint")
+_ring = NodePath("Background/Ring")
 
-[node name="Background" type="TextureRect" parent="."]
-modulate = Color(0.34, 0.31, 0.4, 1)
+[node name="Background" type="Control" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("4")
-expand_mode = 1
-stretch_mode = 6
+script = ExtResource("4")
+PortalPosition = 0.35
+Tint = Color(1, 1, 1, 1)
+
+[node name="Ring" type="Control" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="GameTitle" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 26.0
+theme_type_variation = &"GameTitle"
+text = "ARPG
+BASE"
 
 [node name="Center" type="CenterContainer" parent="."]
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 0.62
 anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(460, 0)
-theme_override_styles/panel = SubResource("panel")
+custom_minimum_size = Vector2(440, 0)
+theme_type_variation = &"GameWindow"
 
 [node name="Content" type="VBoxContainer" parent="Center/Panel"]
 theme_override_constants/separation = 12
@@ -64,7 +68,7 @@ horizontal_alignment = 1
 [node name="ContinueButton" type="Button" parent="Center/Panel/Content"]
 visible = false
 custom_minimum_size = Vector2(0, 48)
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"PrimaryButton"
 text = "Continuar"
 
 [node name="NameField" type="LineEdit" parent="Center/Panel/Content"]
@@ -90,7 +94,7 @@ theme_override_constants/separation = 10
 [node name="SignInButton" type="Button" parent="Center/Panel/Content/SessionButtons"]
 custom_minimum_size = Vector2(0, 46)
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"PrimaryButton"
 text = "Entrar"
 
 [node name="RegisterButton" type="Button" parent="Center/Panel/Content/SessionButtons"]
@@ -100,7 +104,7 @@ theme_override_font_sizes/font_size = 18
 text = "Criar conta"
 
 [node name="StatusLabel" type="Label" parent="Center/Panel/Content"]
-custom_minimum_size = Vector2(420, 44)
+custom_minimum_size = Vector2(390, 44)
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 vertical_alignment = 1

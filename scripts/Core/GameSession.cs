@@ -1,4 +1,5 @@
 using ArpgBase.Accounts;
+using ArpgBase.Interface;
 using ArpgBase.Persistence;
 using Godot;
 
@@ -26,7 +27,7 @@ public static class GameSession
     public static void OpenScene(SceneTree tree, string scenePath)
     {
         LanguageSwitcher.Apply();
-        tree.ChangeSceneToFile(scenePath);
+        LoadingScreen.Open(tree, scenePath);
     }
 
     public static void PlayOffline(SceneTree tree)

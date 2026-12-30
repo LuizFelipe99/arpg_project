@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using Godot;
 
@@ -60,7 +61,7 @@ public partial class MarketFilterChip : PanelContainer
     {
         var style = new StyleBoxFlat
         {
-            BgColor = new Color(0.12f, 0.11f, 0.18f),
+            BgColor = InterfacePalette.Raised,
             BorderColor = borderColor,
             ContentMarginLeft = 8f,
             ContentMarginRight = 3f,

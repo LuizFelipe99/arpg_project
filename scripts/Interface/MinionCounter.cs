@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Skills;
 using Godot;
 
@@ -13,8 +14,8 @@ public partial class MinionCounter : PanelContainer
     private const int TextMargin = 6;
 
     private static readonly Color CountColor = new("f4ece0");
-    private static readonly Color BackgroundColor = new(0.06f, 0.05f, 0.08f, 0.88f);
-    private static readonly Color BorderColor = new("4a4458");
+    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.88f };
+    private static readonly Color BorderColor = InterfacePalette.Steel;
     private static readonly Color RestingTint = new(1f, 1f, 1f, 0.6f);
 
     private readonly Label _countLabel = new();

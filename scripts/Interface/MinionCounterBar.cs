@@ -1,3 +1,4 @@
+using ArpgBase.Interface.Theming;
 using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Skills;
@@ -8,8 +9,8 @@ namespace ArpgBase.Interface;
 public partial class MinionCounterBar : HBoxContainer
 {
     private const int CounterSpacing = 4;
-    private const string TitleColorHex = "f2e6c8";
-    private const string MutedColorHex = "a8a3b8";
+    private const string TitleColorHex = InterfacePalette.TitleHex;
+    private const string MutedColorHex = InterfacePalette.MutedHex;
 
     private readonly List<MinionCounter> _counters = [];
     private Player _player = null!;

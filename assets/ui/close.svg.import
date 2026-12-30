@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk5j348ykqnui"
-path="res://.godot/imported/slot_hover.png-cab4a4820d20ade1f9ac8048e6edb55f.ctex"
+uid="uid://cs0xasmayta7o"
+path="res://.godot/imported/close.svg-48602a5fd3dfc407a0a61efbc721d36a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/slot_hover.png"
-dest_files=["res://.godot/imported/slot_hover.png-cab4a4820d20ade1f9ac8048e6edb55f.ctex"]
+source_file="res://assets/ui/close.svg"
+dest_files=["res://.godot/imported/close.svg-48602a5fd3dfc407a0a61efbc721d36a.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

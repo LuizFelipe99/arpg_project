@@ -7,7 +7,8 @@ public partial class BuildBar : HBoxContainer
 {
     private static string OutsideTownStatus => Localize("Troque de build na cidade.");
 
-    private static readonly Color ActiveColor = new(1f, 0.85f, 0.4f);
+    private static readonly Color ActiveColor = new(1.4f, 1.4f, 1.4f);
+    private static readonly Color PointsColor = new(1f, 0.85f, 0.4f);
     private static readonly Color InactiveColor = new(1f, 1f, 1f, 0.6f);
 
     private readonly List<Button> _buildButtons = [];
@@ -49,7 +50,7 @@ public partial class BuildBar : HBoxContainer
         AddChild(_nameEdit);
         AddChild(_copyButton);
         AddChild(_statusLabel);
-        _pointsLabel.AddThemeColorOverride("font_color", ActiveColor);
+        _pointsLabel.AddThemeColorOverride("font_color", PointsColor);
         _pointsLabel.AddThemeFontSizeOverride("font_size", 14);
         AddChild(_pointsLabel);
     }
