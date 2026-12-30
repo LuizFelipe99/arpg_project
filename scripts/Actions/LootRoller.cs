@@ -52,7 +52,7 @@ public sealed class LootRoller(GameCatalog catalog, LootGenerator lootGenerator,
     {
         var quality = kill.IsElite ? LootQuality.Elite : LootQuality.Normal;
         bundle.Experience = ExperienceRules.CalculateReward(enemy, site.Level, site.Difficulty, kill.IsElite)
-            * ExperienceScaling.CalculateRatio(characterLevel, site.Level);
+            * catalog.ExperienceGap.CalculateRatio(characterLevel, site.Level);
         if (kill.IsElite || random.NextSingle() < enemy.DropChance)
         {
             bundle.Items.Add(new LootItem(lootGenerator.Generate(

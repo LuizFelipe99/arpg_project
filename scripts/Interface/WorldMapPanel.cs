@@ -158,7 +158,7 @@ public partial class WorldMapPanel : PanelContainer
         return state switch
         {
             MapZoneState.Hidden => Localize("Área desconhecida. Ache a saída da área anterior para chegar até aqui."),
-            MapZoneState.Current => Localize($"{zone.Name}: você está aqui."),
+            MapZoneState.Current => Localize($"{zone.Name}: você está aqui.") + DescribeExperienceGap(zone),
             MapZoneState.BossLair => Localize($"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé.")
                 + DescribeBossUniques(zone)
                 + DescribeBossBuilds(zone),
@@ -193,10 +193,19 @@ public partial class WorldMapPanel : PanelContainer
 
         var enemyNames = zone.Enemies.Select(enemy => _catalog.GetEnemy(enemy.EnemyId).Name);
         return Localize($"{zone.Name}: nível {_progress.Difficulty.GetLevel(zone)} ({string.Join(", ", enemyNames)}).")
+            + DescribeExperienceGap(zone)
             + DescribeSpecialty(zone)
             + DescribeMechanics(zone)
             + DescribeBossUniques(zone)
             + DescribeBossBuilds(zone);
+    }
+
+    private string DescribeExperienceGap(ZoneDefinition zone)
+    {
+        var ratio = _catalog.ExperienceGap.CalculateRatio(_character.Level, _progress.Difficulty.GetLevel(zone));
+        return zone.IsTown || _character.IsAtMaximumLevel || ratio >= 1f
+            ? string.Empty
+            : Localize($" XP reduzido: {ratio:P0}.");
     }
 
     private string DescribeMechanics(ZoneDefinition zone)
