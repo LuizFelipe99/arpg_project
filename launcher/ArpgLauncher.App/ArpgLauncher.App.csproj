@@ -13,5 +13,12 @@
     <Resource Include="Assets\launcher.ico" />
     <Resource Include="Assets\background.jpg" />
     <Resource Include="Assets\Cinzel-Bold.ttf" />
+    <Resource Include="Assets\Philosopher-Bold.ttf" />
+    <Resource Include="..\..\assets\ui\crypt\window.png" Link="Assets\window.png" />
+    <Resource Include="..\..\assets\ui\crypt\body.png" Link="Assets\body.png" />
+    <Resource Include="..\..\assets\ui\crypt\title.png" Link="Assets\title.png" />
+    <Resource Include="..\..\assets\ui\crypt\primary.png" Link="Assets\primary.png" />
+    <Resource Include="..\..\assets\ui\crypt\primary_hover.png" Link="Assets\primary_hover.png" />
+    <Resource Include="..\..\assets\ui\crypt\primary_disabled.png" Link="Assets\primary_disabled.png" />
   </ItemGroup>
 </Project>

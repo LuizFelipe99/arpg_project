@@ -12,9 +12,9 @@ public partial class PortalRing : Control
     private const int PointsPerSegment = 4;
     private const float ChaseSpeed = 5f;
 
-    private static readonly Color LitColor = new(0.73f, 0.95f, 1f);
-    private static readonly Color GlowColor = new(0.18f, 0.7f, 1f, 0.16f);
-    private static readonly Color TrackColor = new(0.45f, 0.6f, 0.72f, 0.2f);
+    private static readonly Color LitColor = new(1f, 0.81f, 0.53f);
+    private static readonly Color GlowColor = new(1f, 0.35f, 0.08f, 0.16f);
+    private static readonly Color TrackColor = new(0.66f, 0.56f, 0.49f, 0.2f);
     private static readonly float[] GlowWidths = [2f, 3.4f];
 
     private PortalBackdrop _backdrop = null!;

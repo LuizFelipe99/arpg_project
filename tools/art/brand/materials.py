@@ -138,7 +138,7 @@ def create_materials():
         "gold": create_metal("Gold", (0.24, 0.115, 0.03), (0.66, 0.38, 0.12), (1.0, 0.72, 0.32), (0.2, 0.42), 0.2),
         "horn": create_horn(),
         "ember": create_light("Ember", (1.0, 0.17, 0.012), 2.6),
-        "rune": create_light("Rune", (0.05, 0.42, 1.0), 2.2),
+        "rune": create_light("Rune", (1.0, 0.3, 0.06), 2.2),
         "void": create_void(),
         "rock": create_rock(),
     }

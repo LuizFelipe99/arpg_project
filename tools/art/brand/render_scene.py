@@ -216,10 +216,10 @@ def build_portal(aspect, has_altar=True):
     add_slab(materials["rock"], 4.3, -3.2, -2.43, 0.9, 12.0)
     for column in COLUMNS:
         add_column(materials["rock"], *column)
-    add_light((0, 1.5, 0.1), (0, -6, 0.1), 3.6, 420, (0.22, 0.62, 1.0))
-    add_light((-3.4, -5.6, 4.4), (0, 0, 0.1), 2.6, 420, (0.72, 0.84, 1.0))
-    add_light((4.8, -3.6, 1.6), (0, 0, 0), 2.6, 260, (0.4, 0.55, 1.0))
-    add_light((0, 9.0, 7.0), (0, 2, -3), 9.0, 900, (0.25, 0.5, 1.0))
+    add_light((0, 1.5, 0.1), (0, -6, 0.1), 3.6, 420, (1.0, 0.36, 0.1))
+    add_light((-3.4, -5.6, 4.4), (0, 0, 0.1), 2.6, 420, (1.0, 0.92, 0.88))
+    add_light((4.8, -3.6, 1.6), (0, 0, 0), 2.6, 260, (1.0, 0.56, 0.36))
+    add_light((0, 9.0, 7.0), (0, 2, -3), 9.0, 900, (1.0, 0.34, 0.16))
     narrowing = LAUNCHER_ASPECT / aspect
     add_camera((0, -13.0, 0), (0, 0, 0), 39 * narrowing)
     bpy.context.scene.camera.data.shift_y = -0.042 * narrowing
