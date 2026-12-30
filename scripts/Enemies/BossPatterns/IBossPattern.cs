@@ -8,5 +8,7 @@ public interface IBossPattern
 
     IBossAction CreatePhaseOpening(int phase);
 
+    IBossAction? CreateFightOpening() => null;
+
     IBossAction? CreateTormentAttack(int phase) => null;
 }

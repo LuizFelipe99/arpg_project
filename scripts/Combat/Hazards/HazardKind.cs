@@ -3,7 +3,6 @@ namespace ArpgBase.Combat.Hazards;
 public enum HazardKind
 {
     Blast,
-    Blizzard,
     Cataclysm,
     GlacialGaze,
     ChargePath,
@@ -27,5 +26,7 @@ public enum HazardKind
     BurningGround,
     FireBreath,
     RisingTide,
-    TentacleGrab
+    TentacleGrab,
+    BitingCold,
+    Whiteout
 }

@@ -229,6 +229,7 @@ public partial class EnemyHorde : Node2D
 
     public override void _Ready()
     {
+        _hazards.Watch(this);
         _groundMarks.Display(_enemiesOnScreen);
         _healthBars.Display(_enemiesOnScreen);
     }

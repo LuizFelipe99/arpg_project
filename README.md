@@ -851,6 +851,13 @@ Cada chefe dos atos tem uma ideia própria, que muda a cada terço da vida. Os n
 - **Água subindo** (fases 2 e 3): a água entra por um lado e cobre 60% da arena, com o limite tracejado. Machuca e deixa lento. Na fase 3, depois sobe pelo lado oposto.
 - **Maré alta** (fases 1 e 3): paredes de água com uma abertura. **Redemoinho** (fase 2): puxa para o centro e explode.
 
+**Eiravel, a Rainha do Inverno** (ato 3), o frio que acumula:
+
+- **Frio:** a luta toda, um anel em volta do herói enche em 15 s longe do fogo. Cheio, congela por 1,8 s e machuca. Perto de uma das quatro fogueiras ele esvazia em 1,6 s.
+- **Prisão de Gelo** (`ice_mirror`): congela fogueiras, até uma, duas ou três conforme a fase. Quebrar o gelo acende de novo. Sempre sobra uma acesa.
+- **Nevasca:** por 6,5 s o frio sobe 2,6 vezes mais rápido. No fim ela se cansa e fica 3 s tomando 50% a mais de dano.
+- **Olhar Glacial:** só quem está atrás de um pilar escapa. Depois dele, ela fica exposta por 1,4 s. **Lanças de gelo:** linhas que cruzam a arena onde o herói está.
+
 Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo, Reflexo de Gelo e Lanterna Sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 
 ## Sons e música

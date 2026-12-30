@@ -39,6 +39,7 @@ public partial class Boss : Enemy
     private Func<Vector2, Enemy> _spawnMinion = null!;
     private int _rotationIndex;
     private int _fury;
+    private bool _hasOpenedFight;
 
     public event Action<string>? Announced;
     public event Action<Enemy>? MinionSummoned;
@@ -166,6 +167,7 @@ public partial class Boss : Enemy
         _rotationIndex = 0;
         _plannedActions.Clear();
         CalmDown();
+        _hasOpenedFight = false;
         _currentAction = null;
         IsShielded = false;
         IsVulnerable = false;
@@ -241,6 +243,15 @@ public partial class Boss : Enemy
 
     private IBossAction SelectNextAction()
     {
+        if (!_hasOpenedFight)
+        {
+            _hasOpenedFight = true;
+            if (Patterns[Traits.Pattern].CreateFightOpening() is { } fightOpening)
+            {
+                return fightOpening;
+            }
+        }
+
         if (_plannedActions.TryDequeue(out var plannedAction))
         {
             return plannedAction;
