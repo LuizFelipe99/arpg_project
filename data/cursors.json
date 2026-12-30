@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dagger",
+    "name": "Adaga de Ferro",
+    "texturePath": "res://assets/ui/cursors/dagger.png",
+    "brightTexturePath": "res://assets/ui/cursors/dagger_bright.png"
+  },
+  {
+    "id": "claw",
+    "name": "Garra Ancestral",
+    "texturePath": "res://assets/ui/cursors/claw.png",
+    "brightTexturePath": "res://assets/ui/cursors/claw_bright.png"
+  },
+  {
+    "id": "crystal",
+    "name": "Fragmento do Portal",
+    "texturePath": "res://assets/ui/cursors/crystal.png",
+    "brightTexturePath": "res://assets/ui/cursors/crystal_bright.png"
+  },
+  {
+    "id": "system",
+    "name": "Padrão do computador"
+  }
+]

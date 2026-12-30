@@ -34,7 +34,7 @@ public sealed class HeldCurrency
 
         _sourceButton.DisplayHeld(false);
         _sourceButton = null;
-        Input.SetCustomMouseCursor(null);
+        MouseCursor.Restore();
         Changed?.Invoke();
     }
 

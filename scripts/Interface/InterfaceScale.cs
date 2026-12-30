@@ -49,7 +49,7 @@ public static class InterfaceScale
         Changed?.Invoke();
     }
 
-    private static float FindStretch(Vector2 windowSize)
+    public static float FindStretch(Vector2 windowSize)
     {
         return Mathf.Min(windowSize.X / MinimumArea.X, windowSize.Y / MinimumArea.Y);
     }
