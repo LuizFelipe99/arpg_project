@@ -8,7 +8,8 @@ namespace ArpgBase.Interface;
 public partial class MarketBuyPage : VBoxContainer
 {
     private const double SearchDelaySeconds = 0.4d;
-    private const float RowHeight = 50f;
+    private const float RowHeight = 54f;
+    private const int ColumnCount = 2;
 
     private readonly MarketFilterPanel _filterPanel = new();
     private readonly Godot.Timer _searchTimer = new() { OneShot = true, WaitTime = SearchDelaySeconds };
@@ -34,6 +35,7 @@ public partial class MarketBuyPage : VBoxContainer
     public void Initialize(MarketServices services, ItemTooltip tooltip)
     {
         _services = services;
+        SizeFlagsVertical = SizeFlags.ExpandFill;
         AddThemeConstantOverride("separation", 6);
         AddChild(_searchTimer);
         _filterPanel.Initialize(services);
@@ -54,15 +56,22 @@ public partial class MarketBuyPage : VBoxContainer
         Open(0);
     }
 
-    private VBoxContainer CreateRows(ItemTooltip tooltip)
+    private GridContainer CreateRows(ItemTooltip tooltip)
     {
         var pageSize = _services.Catalog.Market.PageSize;
-        var list = new VBoxContainer { CustomMinimumSize = new Vector2(0f, pageSize * RowHeight) };
-        list.AddThemeConstantOverride("separation", 4);
+        var rowsPerColumn = Mathf.CeilToInt(pageSize / (float)ColumnCount);
+        var list = new GridContainer
+        {
+            Columns = ColumnCount,
+            CustomMinimumSize = new Vector2(0f, rowsPerColumn * RowHeight),
+            SizeFlagsVertical = SizeFlags.ExpandFill
+        };
+        list.AddThemeConstantOverride("h_separation", 20);
+        list.AddThemeConstantOverride("v_separation", 4);
         for (var rowIndex = 0; rowIndex < pageSize; rowIndex++)
         {
-            var row = new MarketRow { Visible = false };
-            row.Initialize(tooltip);
+            var row = new MarketRow { Visible = false, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            row.Initialize(tooltip, true);
             _rows.Add(row);
             list.AddChild(row);
         }

@@ -6,6 +6,7 @@ public sealed class WindowLayout
 {
     private const float ScreenMargin = 8f;
     private const float InventoryGap = 8f;
+    private const float MaximumFillWidth = 980f;
 
     private readonly Viewport _viewport;
     private readonly Control _inventoryPanel;
@@ -49,6 +50,12 @@ public sealed class WindowLayout
     private void Place(Control window)
     {
         var screenArea = _viewport.GetVisibleRect().Grow(-ScreenMargin);
+        var freeArea = FindFreeArea(screenArea);
+        if (_alignments[window] == WindowAlignment.Fill)
+        {
+            window.Size = new Vector2(Mathf.Min(freeArea.Size.X, MaximumFillWidth), screenArea.Size.Y);
+        }
+
         ShrinkToContent(window, screenArea.Size);
         var windowSize = window.Size;
         if (!window.IsVisibleInTree() || windowSize.X <= 0f || windowSize.Y <= 0f)
@@ -56,7 +63,6 @@ public sealed class WindowLayout
             return;
         }
 
-        var freeArea = FindFreeArea(screenArea);
         var preferredX = AlignHorizontally(freeArea, windowSize.X, _alignments[window]);
         var preferredY = screenArea.Position.Y + (screenArea.Size.Y - windowSize.Y) * 0.5f;
         window.Scale = Vector2.One;

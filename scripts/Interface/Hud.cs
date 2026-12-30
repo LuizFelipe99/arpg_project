@@ -574,6 +574,11 @@ public partial class Hud : CanvasLayer
 
     private WindowAlignment ChooseAlignment(Control window)
     {
+        if (window == _marketPanel)
+        {
+            return WindowAlignment.Fill;
+        }
+
         Control[] centeredWindows = [_characterWindow, _augmentPanel, _worldMapPanel, _cosmeticPanel];
         return centeredWindows.Contains(window) ? WindowAlignment.Center : WindowAlignment.Left;
     }

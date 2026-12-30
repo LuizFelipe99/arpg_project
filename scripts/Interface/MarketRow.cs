@@ -7,8 +7,11 @@ namespace ArpgBase.Interface;
 
 public partial class MarketRow : HBoxContainer
 {
+    private const int MaximumDetailLines = 2;
     private const string GoldIconPath = "res://assets/sprites/gold.png";
 
+    private static readonly Vector2 StackedButtonSize = new(96f, 28f);
+    private static readonly Vector2 StackedIconSize = new(20f, 20f);
     private static readonly Vector2 SlotSize = new(46f, 46f);
     private static readonly Color DetailColor = InterfacePalette.Muted;
     private static readonly Color PriceColor = new(1f, 0.83f, 0.4f);
@@ -41,12 +44,15 @@ public partial class MarketRow : HBoxContainer
 
     private Action? _act;
 
-    public void Initialize(ItemTooltip tooltip)
+    public void Initialize(ItemTooltip tooltip, bool stacksPrice = false)
     {
         AddThemeConstantOverride("separation", 8);
         _slotButton.Initialize(SlotSize);
         _slotButton.Hovered += tooltip.Track;
         _detailLabel.Modulate = DetailColor;
+        _detailLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _detailLabel.MaxLinesVisible = MaximumDetailLines;
+        _detailLabel.AddThemeConstantOverride("line_spacing", 0);
         _priceLabel.AddThemeFontSizeOverride("font_size", 14);
         _actionButton.AddThemeFontSizeOverride("font_size", 13);
         _actionButton.Pressed += () => _act?.Invoke();
@@ -60,9 +66,29 @@ public partial class MarketRow : HBoxContainer
         texts.AddChild(_detailLabel);
         AddChild(_slotButton);
         AddChild(texts);
+        if (stacksPrice)
+        {
+            AddChild(CreatePriceStack());
+            return;
+        }
+
         AddChild(_priceLabel);
         AddChild(_currencyIcon);
         AddChild(_actionButton);
+    }
+
+    private VBoxContainer CreatePriceStack()
+    {
+        _currencyIcon.CustomMinimumSize = StackedIconSize;
+        _actionButton.CustomMinimumSize = StackedButtonSize;
+        _priceLabel.CustomMinimumSize = Vector2.Zero;
+        _priceLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var priceRow = MarketControls.CreateRow(_priceLabel, _currencyIcon);
+        var stack = new VBoxContainer { Alignment = AlignmentMode.Center };
+        stack.AddThemeConstantOverride("separation", 2);
+        stack.AddChild(priceRow);
+        stack.AddChild(_actionButton);
+        return stack;
     }
 
     public void Display(ItemInstance item, string detail, GameCatalog catalog)

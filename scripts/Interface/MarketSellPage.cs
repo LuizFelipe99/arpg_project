@@ -46,6 +46,7 @@ public partial class MarketSellPage : VBoxContainer
         _tooltip = tooltip;
         _listButton = MarketControls.CreateButton(Localize("Anunciar"), ListItem, ButtonSize);
         _collectButton = MarketControls.CreateButton(string.Empty, CollectSales, ButtonSize);
+        SizeFlagsVertical = SizeFlags.ExpandFill;
         AddThemeConstantOverride("separation", 8);
         AddChild(CreateOfferRow());
         AddChild(CreateSummaryRow());
@@ -142,6 +143,7 @@ public partial class MarketSellPage : VBoxContainer
         var scroll = new ScrollContainer
         {
             CustomMinimumSize = ListingAreaSize,
+            SizeFlagsVertical = SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
         };
         scroll.AddChild(_listingList);
