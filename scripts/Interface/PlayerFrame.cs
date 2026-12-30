@@ -9,11 +9,11 @@ public partial class PlayerFrame : Control
 
     private static readonly Color NameColor = new("e0393e");
     private static readonly Color ValueColor = new("f4ece0");
-    private static readonly Color LevelColor = new("e4f1fa");
+    private static readonly Color LevelColor = new("ffe2b4");
     private static readonly Color ParagonColor = new("d6c2ff");
 
     private readonly PlayerFrameArt _art = new();
-    private readonly CharacterPortrait _portrait = new();
+    private readonly FramedPortrait _portrait = new();
     private readonly VBoxContainer _belowFrame = new();
     private Player _player = null!;
     private PlayerFrameLayout _layout = null!;
@@ -22,7 +22,6 @@ public partial class PlayerFrame : Control
     private Label _manaLabel = null!;
     private Label _levelLabel = null!;
     private Label _paragonLabel = null!;
-    private SkinDefinition? _shownSkin;
     private TitleDefinition? _shownTitle;
 
     public void Initialize(Player player, PlayerFrameLayout layout)
@@ -34,8 +33,9 @@ public partial class PlayerFrame : Control
         Size = layout.Size;
         _art.Initialize(layout);
         _art.Size = layout.Size;
-        AddChild(_art);
+        _portrait.Initialize(layout);
         AddChild(_portrait);
+        AddChild(_art);
         CreateLabels();
         var barsArea = layout.ToScreen(layout.BarsLeft, 0, layout.BarWidth, 0);
         _belowFrame.Position = new Vector2(barsArea.Position.X, layout.Size.Y + BelowFrameGap);
@@ -92,7 +92,7 @@ public partial class PlayerFrame : Control
 
         var character = _player.Character;
         var stats = character.Stats;
-        ShowPortrait(character.Skin);
+        _portrait.Display(character.Skin);
         ShowName(character);
         _healthLabel.Text = FrameLabel.DescribeResource(_player.Vitals.Health, stats.MaximumHealth);
         _manaLabel.Text = FrameLabel.DescribeResource(_player.Vitals.Mana, stats.MaximumMana);
@@ -118,22 +118,6 @@ public partial class PlayerFrame : Control
         _shownTitle = title;
         _nameLabel.Text = title.IsEmpty ? character.Class.Name : title.Name;
         _nameLabel.AddThemeColorOverride("font_color", title.IsEmpty ? NameColor : Color.FromHtml(title.Color));
-    }
-
-    private void ShowPortrait(SkinDefinition skin)
-    {
-        if (skin == _shownSkin)
-        {
-            return;
-        }
-
-        _shownSkin = skin;
-        var inset = _layout.PortraitInset;
-        var inner = _layout.PortraitSize - inset * 2;
-        var area = _layout.ToScreen(inset, inset, inner, inner);
-        _portrait.Display(skin, area.Size.X);
-        _portrait.Position = area.Position;
-        _portrait.Size = area.Size;
     }
 
     private void CreateLabels()

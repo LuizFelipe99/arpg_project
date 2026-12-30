@@ -24,20 +24,6 @@
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="19"]
 [ext_resource type="Texture2D" path="res://assets/ui/equipment_background.png" id="17"]
 
-[sub_resource type="StyleBoxFlat" id="bar_background"]
-bg_color = Color(0.02, 0.043, 0.075, 0.85)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="health_fill"]
-bg_color = Color(0.78, 0.17, 0.2, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("_playerFrame", "_zoneLabel", "_announcementLabel", "_damageFlash", "_transitionCover", "_actionBar", "_inventoryPanel", "_stashPanel", "_merchantPanel", "_roomPanel", "_gameMenu", "_itemTooltip", "_characterWindow", "_worldMapPanel", "_augmentPanel", "_skillTooltip", "_pointsHintLabel", "_controlsLabel", "_minimap", "_areaMap", "_bossBar")]
 script = ExtResource("1")
 _playerFrame = NodePath("PlayerFrame")
@@ -154,6 +140,7 @@ offset_top = 10.0
 offset_right = 230.0
 offset_bottom = 54.0
 mouse_filter = 2
+theme = ExtResource("19")
 script = ExtResource("8")
 _nameLabel = NodePath("NameLabel")
 _healthBar = NodePath("HealthBar")
@@ -164,10 +151,8 @@ theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
 [node name="HealthBar" type="ProgressBar" parent="BossBar"]
-custom_minimum_size = Vector2(460, 16)
+custom_minimum_size = Vector2(460, 20)
 mouse_filter = 2
-theme_override_styles/background = SubResource("bar_background")
-theme_override_styles/fill = SubResource("health_fill")
 max_value = 1.0
 step = 0.001
 value = 1.0
@@ -346,10 +331,11 @@ text = "Fechar"
 visible = false
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -472.0
-offset_top = 6.0
-offset_right = -4.0
-offset_bottom = 714.0
+anchor_bottom = 1.0
+offset_left = -486.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 theme = ExtResource("19")
 theme_type_variation = &"GameWindow"
 script = ExtResource("2")
@@ -457,7 +443,7 @@ script = ExtResource("42")
 [node name="RoomPanel" type="PanelContainer" parent="."]
 visible = false
 custom_minimum_size = Vector2(470, 0)
-offset_left = 14.0
+offset_left = 18.0
 offset_top = 130.0
 offset_right = 484.0
 offset_bottom = 330.0

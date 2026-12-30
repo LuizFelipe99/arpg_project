@@ -16,8 +16,9 @@ public partial class QuestTrackerView : PanelContainer
     private const int MaximumOtherQuests = 3;
     private const float ProgressBarHeight = 4f;
     private const float TextWidth = 222f;
+    private const float BackgroundMargin = 10f;
 
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.62f };
+    private static readonly Color BackgroundTint = Colors.White with { A = 0.72f };
     private static readonly Color AccentColor = InterfacePalette.Portal;
     private static readonly Color CaptionColor = InterfacePalette.Muted;
     private static readonly Color AdviceColor = InterfacePalette.Frost;
@@ -145,22 +146,11 @@ public partial class QuestTrackerView : PanelContainer
             : $"•  {quest.Title}";
     }
 
-    private static StyleBoxFlat CreateBackground()
+    private static CryptStyleBox CreateBackground()
     {
-        return new StyleBoxFlat
-        {
-            BgColor = BackgroundColor,
-            BorderColor = AccentColor,
-            BorderWidthLeft = 2,
-            CornerRadiusTopLeft = 4,
-            CornerRadiusBottomLeft = 4,
-            CornerRadiusTopRight = 4,
-            CornerRadiusBottomRight = 4,
-            ContentMarginLeft = 9f,
-            ContentMarginTop = 5f,
-            ContentMarginRight = 8f,
-            ContentMarginBottom = 6f
-        };
+        var background = CryptStyles.CreateCard(Colors.Transparent, BackgroundMargin);
+        background.BodyColor = BackgroundTint;
+        return background;
     }
 
     private static ProgressBar CreateProgressBar()

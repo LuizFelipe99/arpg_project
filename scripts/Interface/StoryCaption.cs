@@ -30,7 +30,7 @@ public partial class StoryCaption : MarginContainer
     private static readonly Dictionary<StoryTone, Color> AccentColors = new()
     {
         [StoryTone.Narration] = InterfacePalette.Portal,
-        [StoryTone.Place] = new Color(0.55f, 0.78f, 0.85f),
+        [StoryTone.Place] = InterfacePalette.Muted,
         [StoryTone.Speech] = new Color(1f, 0.6f, 0.36f),
         [StoryTone.Quest] = new Color(1f, 0.85f, 0.4f)
     };

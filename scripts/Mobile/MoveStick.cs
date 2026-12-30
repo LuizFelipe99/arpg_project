@@ -12,10 +12,11 @@ public partial class MoveStick : Control
     private const float ZoneHeightRatio = 0.68f;
 
     private static readonly Vector2 RestOffset = new(150f, -150f);
-    private static readonly Color BaseColor = InterfacePalette.Night with { A = 0.4f };
-    private static readonly Color RimColor = InterfacePalette.Portal with { A = 0.5f };
-    private static readonly Color KnobColor = InterfacePalette.Muted with { A = 0.6f };
+    private static readonly Color BaseTint = Colors.White with { A = 0.55f };
+    private static readonly Color KnobTint = Colors.White with { A = 0.85f };
 
+    private readonly Texture2D _base = CryptStyles.Load("round_button");
+    private readonly Texture2D _knob = CryptStyles.Load("round_button_pressed");
     private int? _touchIndex;
     private Vector2 _center;
     private Vector2 _pull;
@@ -26,6 +27,7 @@ public partial class MoveStick : Control
     {
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Ignore;
+        TextureFilter = TextureFilterEnum.LinearWithMipmaps;
         Resized += QueueRedraw;
     }
 
@@ -75,9 +77,14 @@ public partial class MoveStick : Control
     public override void _Draw()
     {
         var center = _touchIndex is null ? new Vector2(RestOffset.X, Size.Y + RestOffset.Y) : _center;
-        DrawCircle(center, Reach, BaseColor, antialiased: true);
-        DrawArc(center, Reach, 0f, Mathf.Tau, 48, RimColor, 2.5f, true);
-        DrawCircle(center + _pull * Reach, KnobRadius, KnobColor, antialiased: true);
+        DrawDisc(_base, center, Reach, BaseTint);
+        DrawDisc(_knob, center + _pull * Reach, KnobRadius, KnobTint);
+    }
+
+    private void DrawDisc(Texture2D texture, Vector2 center, float radius, Color tint)
+    {
+        var halfSize = Vector2.One * radius;
+        DrawTextureRect(texture, new Rect2(center - halfSize, halfSize * 2f), false, tint);
     }
 
     private bool IsInsideZone(Vector2 position)

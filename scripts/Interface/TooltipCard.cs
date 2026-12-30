@@ -6,8 +6,8 @@ namespace ArpgBase.Interface;
 public partial class TooltipCard : PanelContainer
 {
     private const float TextWidth = 212f;
+    private const float CardMargin = 14f;
 
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.97f };
     private static readonly Color HeadingColor = InterfacePalette.Portal;
 
     private readonly Label _headingLabel = new();
@@ -33,18 +33,11 @@ public partial class TooltipCard : PanelContainer
         AddChild(content);
     }
 
-    public void Display(string heading, string description, Color borderColor)
+    public void Display(string heading, string description, Color accentColor)
     {
         _headingLabel.Text = heading;
         _headingLabel.Visible = heading.Length > 0;
         _descriptionLabel.Text = description;
-
-        var style = new StyleBoxFlat { BgColor = BackgroundColor, BorderColor = borderColor };
-        style.SetBorderWidthAll(2);
-        style.BorderWidthTop = 4;
-        style.SetCornerRadiusAll(8);
-        style.CornerDetail = 1;
-        style.SetContentMarginAll(12f);
-        AddThemeStyleboxOverride("panel", style);
+        AddThemeStyleboxOverride("panel", CryptStyles.CreateCard(accentColor, CardMargin));
     }
 }

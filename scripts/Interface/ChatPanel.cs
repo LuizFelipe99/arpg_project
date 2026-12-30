@@ -20,15 +20,9 @@ public partial class ChatPanel : PanelContainer
 
     private static readonly ChatScope[] TabScopes = [ChatScope.Local, ChatScope.Global, ChatScope.Trade];
     private static readonly Vector2 MobilePosition = new(312f, 8f);
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.82f };
+    private static readonly Color OpenTint = Colors.White with { A = 0.88f };
 
-    private readonly StyleBoxFlat _background = new()
-    {
-        ContentMarginLeft = PanelReshaper.EdgeWidth,
-        ContentMarginTop = PanelReshaper.EdgeWidth,
-        ContentMarginRight = PanelReshaper.EdgeWidth,
-        ContentMarginBottom = PanelReshaper.EdgeWidth
-    };
+    private readonly CryptStyleBox _background = CryptStyles.CreateCard(Colors.Transparent, PanelReshaper.EdgeWidth);
 
     private readonly HBoxContainer _header = new() { MouseFilter = MouseFilterEnum.Ignore };
     private readonly PanelTabs _tabs = new();
@@ -325,7 +319,9 @@ public partial class ChatPanel : PanelContainer
         _heldGrip = PanelGrip.None;
         _header.Visible = isOpen;
         _inputRow.Visible = isOpen;
-        _background.BgColor = isOpen ? BackgroundColor : Colors.Transparent;
+        _background.BodyColor = isOpen ? OpenTint : Colors.Transparent;
+        _background.FrameColor = isOpen ? Colors.White : Colors.Transparent;
+        _background.EmitChanged();
         MouseFilter = isOpen ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
         _feed.MouseFilter = MouseFilter;
         _feed.ScrollActive = isOpen;

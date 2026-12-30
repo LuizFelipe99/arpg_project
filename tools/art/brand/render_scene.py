@@ -198,16 +198,21 @@ def add_portal(materials):
     add_tube("Groove", groove, [0.045] * 241, materials["void"], 12)
 
 
-def build_portal(aspect):
-    materials = create_materials()
+def add_altar(materials):
     helmet = add_helmet(materials)
     helmet.location = (0, -0.35, -0.1)
     helmet.scale = (0.92, 0.92, 0.92)
     helmet.rotation_euler = (math.radians(-3), 0, 0)
-    add_portal(materials)
-    add_ground(materials["rock"])
     add_slab(materials["rock"], 1.0, -2.0, -1.32, -0.35, 3.0)
     add_slab(materials["rock"], 1.4, -2.45, -2.0, -0.25, 8.0)
+
+
+def build_portal(aspect, has_altar=True):
+    materials = create_materials()
+    if has_altar:
+        add_altar(materials)
+    add_portal(materials)
+    add_ground(materials["rock"])
     add_slab(materials["rock"], 4.3, -3.2, -2.43, 0.9, 12.0)
     for column in COLUMNS:
         add_column(materials["rock"], *column)
@@ -224,6 +229,7 @@ SCENES = {
     "icon": (build_icon, 1),
     "banner": (lambda: build_portal(LAUNCHER_ASPECT), LAUNCHER_ASPECT),
     "panorama": (lambda: build_portal(PANORAMA_ASPECT), PANORAMA_ASPECT),
+    "hall": (lambda: build_portal(PANORAMA_ASPECT, has_altar=False), PANORAMA_ASPECT),
 }
 
 

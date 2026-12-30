@@ -223,6 +223,7 @@ def main():
     parser.add_argument("--icon", type=Path)
     parser.add_argument("--banner", type=Path)
     parser.add_argument("--panorama", type=Path)
+    parser.add_argument("--hall", type=Path)
     arguments = parser.parse_args()
     if arguments.icon:
         save_icons(Image.open(arguments.icon).convert("RGBA"))
@@ -230,6 +231,8 @@ def main():
         save_portal(Image.open(arguments.banner).convert("RGBA"), LAUNCHER_ASSETS / "background.jpg")
     if arguments.panorama:
         save_portal(Image.open(arguments.panorama).convert("RGBA"), GAME_ICONS / "portal.jpg")
+    if arguments.hall:
+        save_portal(Image.open(arguments.hall).convert("RGBA"), GAME_ICONS / "hall.jpg")
 
 
 if __name__ == "__main__":

@@ -11,8 +11,7 @@ public partial class PortalBackdrop : Control
     private const float RingCenterHeight = 0.43f;
     private const float RingRadiusShare = 0.329f;
 
-    private readonly Texture2D _texture = GD.Load<Texture2D>(TexturePath);
-
+    [Export] public Texture2D Picture { get; set; } = GD.Load<Texture2D>(TexturePath);
     [Export] public float PortalPosition { get; set; } = 0.5f;
     [Export] public Color Tint { get; set; } = Colors.White;
 
@@ -31,12 +30,12 @@ public partial class PortalBackdrop : Control
 
     public override void _Draw()
     {
-        DrawTextureRect(_texture, new Rect2(FindTextureLeft(), FindTextureTop(), FindTextureSize()), false, Tint);
+        DrawTextureRect(Picture, new Rect2(FindTextureLeft(), FindTextureTop(), FindTextureSize()), false, Tint);
     }
 
     private Vector2 FindTextureSize()
     {
-        var textureSize = _texture.GetSize();
+        var textureSize = Picture.GetSize();
         var scale = Mathf.Max(Size.Y / textureSize.Y, Size.X / textureSize.X);
         return textureSize * scale;
     }

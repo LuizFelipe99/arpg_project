@@ -6,6 +6,8 @@ namespace ArpgBase.Interface;
 
 public partial class RiftTracker : VBoxContainer
 {
+    private const float ProgressInset = 2.6f;
+
     private static readonly Color OverTimeColor = new(1f, 0.45f, 0.4f);
     private static readonly Color StatusColor = InterfacePalette.Frost;
     private static readonly Color RulesColor = new(1f, 0.78f, 0.55f);
@@ -14,7 +16,7 @@ public partial class RiftTracker : VBoxContainer
     private readonly Label _titleLabel = CreateLabel(15);
     private readonly ProgressBar _progressBar = new()
     {
-        CustomMinimumSize = new Vector2(222f, 10f),
+        CustomMinimumSize = new Vector2(222f, 13f),
         MaxValue = 1d,
         Step = 0.001d,
         ShowPercentage = false,
@@ -33,8 +35,7 @@ public partial class RiftTracker : VBoxContainer
         _titleLabel.Modulate = riftColor;
         _rulesLabel.Modulate = RulesColor;
         _remainingLabel.Modulate = RemainingColor;
-        _progressBar.AddThemeStyleboxOverride("background", CreateBox(InterfacePalette.Night with { A = 0.85f }));
-        _progressBar.AddThemeStyleboxOverride("fill", CreateBox(riftColor.Darkened(0.15f)));
+        _progressBar.AddThemeStyleboxOverride("fill", new GlossStyleBox { Color = riftColor.Darkened(0.15f), Inset = ProgressInset });
         AddChild(_titleLabel);
         AddChild(_progressBar);
         AddChild(_statusLabel);
@@ -83,17 +84,5 @@ public partial class RiftTracker : VBoxContainer
         label.AddThemeColorOverride("font_outline_color", Colors.Black);
         label.AddThemeConstantOverride("outline_size", 5);
         return label;
-    }
-
-    private static StyleBoxFlat CreateBox(Color color)
-    {
-        return new StyleBoxFlat
-        {
-            BgColor = color,
-            CornerRadiusTopLeft = 3,
-            CornerRadiusTopRight = 3,
-            CornerRadiusBottomLeft = 3,
-            CornerRadiusBottomRight = 3
-        };
     }
 }

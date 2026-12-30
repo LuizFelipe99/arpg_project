@@ -17,7 +17,7 @@ public partial class MarketSuggestionField : LineEdit
 
     private static readonly Color StatColor = new(0.62f, 0.85f, 1f);
     private static readonly Color BaseColor = new(0.96f, 0.9f, 0.78f);
-    private static readonly StyleBoxFlat ListStyle = CreateListStyle();
+    private static readonly StyleBox ListStyle = CryptStyles.CreateCard(Colors.Transparent, ListPadding / 2f);
 
     private readonly ItemList _list = new()
     {
@@ -124,21 +124,6 @@ public partial class MarketSuggestionField : LineEdit
     private void ScrollList(int rowCount)
     {
         _list.GetVScrollBar().Value += rowCount * RowHeight;
-    }
-
-    private static StyleBoxFlat CreateListStyle()
-    {
-        var style = new StyleBoxFlat
-        {
-            BgColor = InterfacePalette.Night with { A = 0.98f },
-            BorderColor = InterfacePalette.Portal,
-            ContentMarginLeft = 6f,
-            ContentMarginRight = 6f,
-            ContentMarginTop = 4f,
-            ContentMarginBottom = 4f
-        };
-        style.SetBorderWidthAll(1);
-        return style;
     }
 
     private void Suggest()

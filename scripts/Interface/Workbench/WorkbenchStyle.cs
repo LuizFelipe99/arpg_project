@@ -15,12 +15,6 @@ public static class WorkbenchStyle
 
     private const int ScrollGap = 6;
 
-    private static readonly Color CardColor = InterfacePalette.Raised with { A = 0.92f };
-    private static readonly Color CardBorderColor = InterfacePalette.Groove;
-    private static readonly Color HoverColor = InterfacePalette.Raised with { A = 0.96f };
-    private static readonly Color HoverBorderColor = InterfacePalette.Steel;
-    private static readonly Color ChosenColor = InterfacePalette.Chosen with { A = 0.98f };
-
     public static Label CreateLabel(int fontSize, Color color, string text = "")
     {
         var label = new Label { Text = text, MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -44,7 +38,12 @@ public static class WorkbenchStyle
         return label;
     }
 
-    public static Label CreateTitle(string text) => CreateLabel(14, InterfacePalette.Portal, text);
+    public static Label CreateTitle(string text)
+    {
+        var label = CreateLabel(14, InterfacePalette.Portal, text);
+        label.ThemeTypeVariation = "SectionTitle";
+        return label;
+    }
 
     public static TextureRect CreateIcon(float size)
     {
@@ -59,12 +58,12 @@ public static class WorkbenchStyle
         };
     }
 
-    public static StyleBoxFlat CreateCardStyle(int margin = 10) => CreateStyle(CardColor, CardBorderColor, margin);
+    public static StyleBox CreateCardStyle(int margin = 10) => CryptStyles.CreateCard(Colors.Transparent, margin);
 
     public static void ApplyButtonStyle(Button button, bool isChosen)
     {
-        var restingStyle = isChosen ? CreateStyle(ChosenColor, InterfacePalette.Portal, 0) : CreateCardStyle(0);
-        var hoverStyle = isChosen ? restingStyle : CreateStyle(HoverColor, HoverBorderColor, 0);
+        var restingStyle = isChosen ? CryptStyles.CreateActiveButton(0f, 0f) : CreateCardStyle(0);
+        var hoverStyle = isChosen ? restingStyle : CryptStyles.CreateCard(InterfacePalette.Portal, 0f);
         button.AddThemeStyleboxOverride("normal", restingStyle);
         button.AddThemeStyleboxOverride("disabled", restingStyle);
         button.AddThemeStyleboxOverride("hover", hoverStyle);
@@ -126,15 +125,5 @@ public static class WorkbenchStyle
         content.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         content.OffsetLeft = horizontalMargin;
         content.OffsetRight = -horizontalMargin;
-    }
-
-    private static StyleBoxFlat CreateStyle(Color background, Color border, int margin)
-    {
-        var style = new StyleBoxFlat { BgColor = background, BorderColor = border };
-        style.SetBorderWidthAll(1);
-        style.SetCornerRadiusAll(6);
-        style.CornerDetail = 1;
-        style.SetContentMarginAll(margin);
-        return style;
     }
 }

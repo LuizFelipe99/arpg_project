@@ -17,7 +17,10 @@ public partial class CharacterWindow : PanelContainer
     private static readonly Color SectionTitleColor = InterfacePalette.Portal;
     private static string[] PageTitles => [Localize("Personagem"), Localize("Paragon")];
 
-    private readonly Label _titleLabel = new() { ThemeTypeVariation = "WindowTitle" };
+    private readonly Label _titleLabel = new()
+    {
+        ThemeTypeVariation = "WindowTitle", HorizontalAlignment = HorizontalAlignment.Center
+    };
     private readonly Label _experienceLabel = new() { SizeFlagsHorizontal = SizeFlags.ExpandFill };
     private readonly CharacterAttributeList _attributeList = new();
     private readonly CharacterStatSheet _statSheet = new();
@@ -136,7 +139,10 @@ public partial class CharacterWindow : PanelContainer
 
     private static Label CreateSectionTitle(string text)
     {
-        var titleLabel = new Label { Text = text, Modulate = SectionTitleColor };
+        var titleLabel = new Label
+        {
+            Text = text, Modulate = SectionTitleColor, ThemeTypeVariation = "SectionTitle"
+        };
         titleLabel.AddThemeFontSizeOverride("font_size", 16);
         return titleLabel;
     }

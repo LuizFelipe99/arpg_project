@@ -7,13 +7,11 @@ namespace ArpgBase.Interface;
 public partial class ActiveEffectIcon : Control
 {
     private const float IconSize = 34f;
-    private const float BorderWidth = 2f;
-    private const float IconInset = 4f;
+    private const float IconInset = 5f;
     private const float BadgeSize = 9f;
     private const float TimeHeight = 14f;
     private const int TimeFontSize = 12;
 
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.9f };
     private static readonly Color OutlineColor = InterfacePalette.Night;
 
     private readonly Label _timeLabel = new();
@@ -49,9 +47,7 @@ public partial class ActiveEffectIcon : Control
     public override void _Draw()
     {
         var frame = new Rect2(Vector2.Zero, Vector2.One * IconSize);
-        DrawRect(frame, OutlineColor);
-        DrawRect(frame.Grow(-BorderWidth), _effectColor);
-        DrawRect(frame.Grow(-BorderWidth * 2f), BackgroundColor);
+        DrawStyleBox(SlotStyles.Find(_effectColor, false), frame);
         if (_icon is not null)
         {
             DrawTextureRect(_icon, frame.Grow(-IconInset), false);

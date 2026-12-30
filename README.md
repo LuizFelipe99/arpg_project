@@ -49,7 +49,8 @@ Quem só joga baixa o launcher uma vez: <https://github.com/LuizFelipe99/arpg_pr
 python tools/art/brand/render_scene.py --scene icon --output build/icon.png --size 1400 --samples 200
 python tools/art/brand/render_scene.py --scene banner --output build/banner.png --size 1300
 python tools/art/brand/render_scene.py --scene panorama --output build/panorama.png --size 1080 --samples 90
-python tools/art/brand/compose_brand.py --icon build/icon.png --banner build/banner.png --panorama build/panorama.png
+python tools/art/brand/render_scene.py --scene hall --output build/hall.png --size 1080 --samples 90
+python tools/art/brand/compose_brand.py --icon build/icon.png --banner build/banner.png --panorama build/panorama.png --hall build/hall.png
 ```
 
 - **Versão com problema:** apague a Release dela no GitHub. A anterior vira a mais recente e o launcher volta para ela.
@@ -198,7 +199,12 @@ A roda do mouse muda o zoom da câmera em passos de 10%, de 60% (mais afastado) 
 
 O botão Configurações do menu reúne volume, tela cheia e as barras sobre o herói: a de vida, ligada por padrão, e a de mana logo abaixo, desligada por padrão. As opções ficam em `user://settings.json`; saves antigos abrem com os valores padrão. No co-op, a barra de vida também aparece sobre os amigos que estão no mesmo lugar, com a mesma opção; a mana deles não aparece. A vida vai junto com o movimento, 20 vezes por segundo (`TownPresence`), então `ProtocolVersion` subiu para 18.
 
-**Visual da interface.** Janelas, botões, campos e barras seguem o launcher: azul-escuro, bordas de aço com cantos cortados e brilho do portal. Quase tudo sai de `assets/ui/theme.tres`; `FacetedStyleBox` desenha as janelas e os botões, então ficam nítidos em qualquer resolução, e `SlotStyles` desenha os espaços de item na cor da raridade. As cores usadas em código ficam em `InterfacePalette` (`scripts/Interface/Theming`). Uma janela nova usa a variação `GameWindow`, o botão principal da tela usa `PrimaryButton` e o de fechar usa `CloseButton`. Amarelo fica para ouro, pontos livres e missões. O fundo da bolsa sai de `tools/art/ui/generate_equipment_background.py`.
+**Visual da interface.** Janelas, botões, espaços de item, barras e quadros são peças de pedra, ferro, ouro e osso modeladas em 3D por código no Blender, com 3 pixels por ponto da tela, então ficam nítidos em qualquer resolução. As texturas ficam em `assets/ui/crypt` e quase tudo é montado em `assets/ui/theme.tres`. Em `scripts/Interface/Theming`: `CryptStyleBox` desenha a moldura sem esticar os cantos, `GlossStyleBox` pinta o enchimento das barras, `CryptStyles` entrega as peças prontas para o código (cartão, botão ativo, barra), `SlotStyles` desenha os espaços de item com o brilho da raridade e `InterfacePalette` guarda as cores. Uma janela nova usa a variação `GameWindow`, o botão principal da tela usa `PrimaryButton`, o de fechar usa `CloseButton` e os títulos de seção usam `SectionTitle`. Dourado fica para títulos e o que está ativo; vermelho, para o botão principal e a aba aberta. A tela de carregamento e o launcher continuam com o portal azul. Para gerar as peças de novo:
+
+```
+python tools/art/ui/crypt/render_crypt.py --output build/crypt --samples 110 --density 5
+python tools/art/ui/crypt/compose_crypt.py --renders build/crypt --helmet build/icon.png
+```
 
 **Tela de carregamento.** Toda troca de tela passa por `GameSession.OpenScene`, que abre a `LoadingScreen`: o elmo no portal, com o anel acendendo conforme carrega e o nome da etapa embaixo. O arquivo da cena carrega em segundo plano, e `Game` se monta em etapas (`LoadInStages`), parado e escondido até terminar. Uma cena que demora para montar implementa `ILoadingScene`.
 
@@ -566,7 +572,7 @@ Na descrição do item, a bolinha depois do atributo base (nos bônus, o tier oc
 
 O personagem tem dois conjuntos de arma e escudo. Os botões **1** e **2** em cima da arma e do escudo mostram o conjunto em uso, e clicar no outro (ou apertar X, com 0,5 s de recarga) troca na hora, inclusive em combate. Só o conjunto em uso conta nos status, no DPS e na aparência; o outro fica guardado fora da mochila, no save do personagem (`ReserveWeaponSet`), e não vai pela rede. Saves antigos abrem com o equipamento atual no conjunto 1 e o conjunto 2 vazio.
 
-O inventário mostra uma silhueta atrás dos espaços de equipamento, os 4 espaços de poção embaixo do boneco, o DPS do ataque básico no resumo, pela mesma conta das descrições de magia (`DamageEstimator`), e o ouro ao lado do botão Organizar. A contagem da mochila fica vermelha e avisa "quase cheia" a partir de 90%.
+O inventário vai até perto do fim da tela, com a mochila ocupando o que sobrar da altura. Ele mostra os espaços de equipamento sobre uma parede de pedra, os 4 espaços de poção embaixo do boneco, o DPS do ataque básico no resumo, pela mesma conta das descrições de magia (`DamageEstimator`), e o ouro ao lado do botão Organizar. A contagem da mochila fica vermelha e avisa "quase cheia" a partir de 90%.
 
 Ao equipar, trocar ou tirar um item, o ícone desliza entre a mochila e o equipamento, e o espaço que recebe o item brilha de leve na cor da raridade. Na troca, o item antigo volta para a mochila ao mesmo tempo, e uma arma de duas mãos leva junto o escudo. Os valores do painel que mudaram piscam em verde se subiram e em vermelho se caíram. Se o item não puder ser equipado ou tirado, o espaço dele balança junto com o aviso. A troca acontece na hora e o efeito é só visual, dura até 0,25 s e não segura os cliques.
 
@@ -954,6 +960,7 @@ Na revisão seguinte, com 220 monstros acordados e cada classe lançando as magi
 ## Créditos
 
 Fonte dos títulos: Cinzel, sob a SIL Open Font License (`assets/fonts/Cinzel-LICENSE.txt`).
+Fonte dos textos: Philosopher, sob a SIL Open Font License (`assets/fonts/Philosopher-LICENSE.txt`).
 
 Orcs e esqueletos do ato 1: adaptados do Pixel Crawler - Free Pack, de Anokolisa (https://anokolisa.itch.io), com cores ajustadas para cada mapa. Termos em `assets/pixel_crawler/LICENSE.txt`. O cenário, as casas e o chão de todos os atos são arte própria do projeto (`tools/art/illustrated`); só as cores de cada bioma foram tiradas dos desenhos antigos do pacote, guardados em `color_references`. A pasta `assets/pixel_crawler` manteve o nome.
 

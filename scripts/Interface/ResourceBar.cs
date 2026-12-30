@@ -7,13 +7,11 @@ public readonly record struct GaugeReading(string Name, float Current, float Max
 
 public partial class ResourceBar : Control
 {
-    private const float BarHeight = 16f;
-    private const float BorderWidth = 2f;
+    private const float BarHeight = 18f;
     private const int FontSize = 12;
 
-    private static readonly Color Background = InterfacePalette.Night with { A = 0.85f };
-    private static readonly Color Border = InterfacePalette.Night;
-
+    private readonly CryptStyleBox _frame = CryptStyles.CreateBarFrame();
+    private readonly GlossStyleBox _fill = CryptStyles.CreateBarFill(Colors.White);
     private readonly Label _label = new();
     private Func<GaugeReading?>? _readGauge;
 
@@ -23,13 +21,13 @@ public partial class ResourceBar : Control
         CustomMinimumSize = new Vector2(width, BarHeight);
         Size = CustomMinimumSize;
         MouseFilter = MouseFilterEnum.Ignore;
-        _label.Size = Size;
         _label.HorizontalAlignment = HorizontalAlignment.Center;
         _label.VerticalAlignment = VerticalAlignment.Center;
         _label.MouseFilter = MouseFilterEnum.Ignore;
         _label.AddThemeFontSizeOverride("font_size", FontSize);
         _label.AddThemeColorOverride("font_outline_color", Colors.Black);
         _label.AddThemeConstantOverride("outline_size", 4);
+        _label.Size = Size;
         AddChild(_label);
     }
 
@@ -53,9 +51,11 @@ public partial class ResourceBar : Control
             return;
         }
 
-        DrawRect(new Rect2(Vector2.Zero, Size), Border);
-        var inner = new Rect2(Vector2.One * BorderWidth, Size - Vector2.One * BorderWidth * 2f);
-        DrawRect(inner, Background);
-        DrawRect(new Rect2(inner.Position, new Vector2(inner.Size.X * gauge.Current / gauge.Maximum, inner.Size.Y)), gauge.Color);
+        var area = new Rect2(Vector2.Zero, Size);
+        var interior = CryptStyles.FindBarInterior(area);
+        var fillWidth = interior.Size.X * Mathf.Clamp(gauge.Current / gauge.Maximum, 0f, 1f);
+        _fill.Color = gauge.Color;
+        DrawStyleBox(_frame, area);
+        DrawStyleBox(_fill, interior with { Size = new Vector2(fillWidth, interior.Size.Y) });
     }
 }

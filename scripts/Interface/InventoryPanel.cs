@@ -117,7 +117,6 @@ public partial class InventoryPanel : PanelContainer
         _catalog = catalog;
         _wallet = wallet;
         _itemReceivers = itemReceivers;
-        CreateSilhouette();
         CreateEquipmentButtons(tooltip);
         CreateCurrencyPage();
         CreateInventoryButtons(tooltip);
@@ -172,13 +171,6 @@ public partial class InventoryPanel : PanelContainer
             _inventoryButtons.Add(inventoryButton);
             _inventoryGrid.AddChild(inventoryButton);
         }
-    }
-
-    private void CreateSilhouette()
-    {
-        var silhouette = new EquipmentSilhouette();
-        _equipmentArea.AddChild(silhouette);
-        _equipmentArea.MoveChild(silhouette, 0);
     }
 
     private static ScrollContainer CreateCurrencyScroll()

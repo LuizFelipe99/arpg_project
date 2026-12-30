@@ -9,11 +9,10 @@ namespace ArpgBase.Interface;
 public partial class CharacterCard : PanelContainer
 {
     private const float PortraitSize = 84f;
+    private const float CardMargin = 12f;
     private static string DeleteText => Localize("Excluir");
     private static string ConfirmationText => Localize("Confirmar?");
 
-    private static readonly Color BackgroundColor = InterfacePalette.Raised with { A = 0.95f };
-    private static readonly Color BorderColor = InterfacePalette.Steel;
     private static readonly Color DetailColor = InterfacePalette.Muted;
 
     public event Action? PlayRequested;
@@ -24,7 +23,7 @@ public partial class CharacterCard : PanelContainer
         var characterClass = catalog.GetClassOrDefault(save.ClassId);
         var difficulty = catalog.GetDifficultyOrDefault(save.DifficultyId);
         var town = catalog.GetTownOrDefault(save.HomeTownId);
-        AddThemeStyleboxOverride("panel", CreateStyle());
+        AddThemeStyleboxOverride("panel", CryptStyles.CreateCard(Colors.Transparent, CardMargin));
 
         var portrait = new CharacterPortrait();
         portrait.Display(catalog.GetSkinOrDefault(save.SkinId, characterClass), PortraitSize);
@@ -49,15 +48,6 @@ public partial class CharacterCard : PanelContainer
         row.AddChild(description);
         row.AddChild(CreateButtons());
         AddChild(row);
-    }
-
-    private static StyleBoxFlat CreateStyle()
-    {
-        var style = new StyleBoxFlat { BgColor = BackgroundColor, BorderColor = BorderColor };
-        style.SetBorderWidthAll(2);
-        style.SetCornerRadiusAll(4);
-        style.SetContentMarginAll(8f);
-        return style;
     }
 
     private static Label CreateLabel(string text, int fontSize, Color color)

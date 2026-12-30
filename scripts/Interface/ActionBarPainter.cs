@@ -7,12 +7,11 @@ public sealed class ActionBarPainter(IReadOnlyList<ActionSlot> slots)
 {
     private const float SlotSize = ActionSlot.SlotSize;
     private const float IconMargin = 7f;
-    private const float BorderWidth = 2f;
+    private const float FrameWidth = 3f;
     private const int CaptionFontSize = 14;
     private const int OutlineSize = 5;
 
-    private static readonly Color BackgroundColor = InterfacePalette.Night with { A = 0.92f };
-    private static readonly Color BorderColor = InterfacePalette.Steel;
+    private static readonly StyleBox SlotStyle = SlotStyles.Find(Colors.Transparent, false);
     private static readonly Color CooldownColor = new(0f, 0f, 0f, 0.68f);
     private static readonly Color UnavailableTint = new(0.35f, 0.35f, 0.4f);
 
@@ -22,7 +21,7 @@ public sealed class ActionBarPainter(IReadOnlyList<ActionSlot> slots)
     {
         foreach (var slot in slots)
         {
-            canvas.DrawRect(FindSlotArea(slot), BackgroundColor);
+            canvas.DrawStyleBox(SlotStyle, FindSlotArea(slot));
         }
 
         PaintIcons(canvas, usesSmoothIcon: false);
@@ -37,10 +36,9 @@ public sealed class ActionBarPainter(IReadOnlyList<ActionSlot> slots)
     {
         foreach (var slot in slots)
         {
-            var slotArea = FindSlotArea(slot);
-            var coveredHeight = SlotSize * slot.State.CooldownRatio;
-            canvas.DrawRect(new Rect2(slotArea.Position.X, slotArea.End.Y - coveredHeight, SlotSize, coveredHeight), CooldownColor);
-            PaintBorder(canvas, slotArea);
+            var slotArea = FindSlotArea(slot).Grow(-FrameWidth);
+            var coveredHeight = slotArea.Size.Y * slot.State.CooldownRatio;
+            canvas.DrawRect(new Rect2(slotArea.Position.X, slotArea.End.Y - coveredHeight, slotArea.Size.X, coveredHeight), CooldownColor);
         }
 
         foreach (var slot in slots)
@@ -67,16 +65,6 @@ public sealed class ActionBarPainter(IReadOnlyList<ActionSlot> slots)
         }
     }
 
-    private static void PaintBorder(CanvasItem canvas, Rect2 slotArea)
-    {
-        var horizontalSize = new Vector2(slotArea.Size.X, BorderWidth);
-        var verticalSize = new Vector2(BorderWidth, slotArea.Size.Y);
-        canvas.DrawRect(new Rect2(slotArea.Position, horizontalSize), BorderColor);
-        canvas.DrawRect(new Rect2(slotArea.Position + new Vector2(0f, slotArea.Size.Y - BorderWidth), horizontalSize), BorderColor);
-        canvas.DrawRect(new Rect2(slotArea.Position, verticalSize), BorderColor);
-        canvas.DrawRect(new Rect2(slotArea.Position + new Vector2(slotArea.Size.X - BorderWidth, 0f), verticalSize), BorderColor);
-    }
-
     private static void PaintCenteredText(CanvasItem canvas, string text, Vector2 position, int fontSize)
     {
         if (text.Length == 0)
@@ -84,7 +72,7 @@ public sealed class ActionBarPainter(IReadOnlyList<ActionSlot> slots)
             return;
         }
 
-        var font = ThemeDB.FallbackFont;
+        var font = InterfaceFonts.Text;
         canvas.DrawStringOutline(font, position, text, HorizontalAlignment.Center, SlotSize, fontSize, OutlineSize, Colors.Black);
         canvas.DrawString(font, position, text, HorizontalAlignment.Center, SlotSize, fontSize);
     }

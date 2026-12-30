@@ -55,7 +55,10 @@ public partial class CurrencyBoard : VBoxContainer
             return;
         }
 
-        var titleLabel = new Label { Text = group.Name, Modulate = GroupTitleColor };
+        var titleLabel = new Label
+        {
+            Text = group.Name, Modulate = GroupTitleColor, ThemeTypeVariation = "SectionTitle"
+        };
         titleLabel.AddThemeFontSizeOverride("font_size", TitleFontSize);
         AddChild(titleLabel);
         AddChild(CreateGroupGrid(group, currenciesByCell));
