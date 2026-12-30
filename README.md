@@ -210,6 +210,8 @@ python tools/art/ui/crypt/compose_crypt.py --renders build/crypt --helmet build/
 
 **Tamanho da interface.** O jogo é desenhado sobre uma área lógica de 1280x720 e esticado até o monitor, então em 1920x1080 tudo cresceria 50%. A opção **Tamanho da interface**, em Configurações, reduz isso: **Compacta** (80%, padrão), **Média** (90%) e **Grande** (100%). Vale na hora, para o HUD e todas as janelas, com o texto redesenhado no tamanho certo. O mundo não muda de tamanho: a `PlayerCamera` compensa a escala no zoom. Em janelas de 1280x720 não há o que reduzir, e a interface nunca fica menor que esse desenho original. A conta fica em `InterfaceScale`.
 
+**Tamanho das janelas.** Cada janela cresce até 30% para ocupar o espaço livre, com texto, ícones e botões juntos (`WindowLayout`). `WindowSpace` diz qual é esse espaço: a janela não cobre a barra de magias, e as centrais também deixam livres a vida, o minimapa e as missões. Se a tela for pequena demais para isso, a janela usa a tela toda. O tamanho é escolhido ao abrir e só diminui se o conteúdo crescer, para não mudar a cada clique. As letras são desenhadas já no tamanho ampliado (`InterfaceFonts.Sharpen`).
+
 **HUD enxuto.** Na tela ficam só o necessário para jogar: a missão atual em poucas linhas e a contagem dos contratos. Com o mapa da área aberto (**Tab**), o rastreador mostra o objetivo completo, as outras missões e os três contratos. A lista de teclas no canto aparece até o nível 10 e, depois, fica no menu (Esc).
 
 **Mostrar FPS no canto da tela** (desligado por padrão) mostra no canto de baixo à direita os quadros por segundo e o tempo de cada quadro, atualizados 4 vezes por segundo (`FrameRateCounter`). A cor é verde a partir de 55 FPS, amarela a partir de 30 e vermelha abaixo disso.

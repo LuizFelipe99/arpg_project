@@ -142,7 +142,8 @@ public partial class MarketSuggestionField : LineEdit
         }
 
         _list.Select(0);
-        _list.GlobalPosition = GlobalPosition + Vector2.Down * Size.Y;
+        _list.Scale = GetGlobalTransform().Scale;
+        _list.GlobalPosition = GetGlobalTransform() * (Vector2.Down * Size.Y);
         _list.Size = new Vector2(Size.X, Math.Min(_suggestions.Count, VisibleSuggestionCount) * RowHeight + ListPadding);
     }
 

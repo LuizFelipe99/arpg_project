@@ -1,6 +1,7 @@
 using ArpgBase.Core;
 using ArpgBase.Players;
 using ArpgBase.Rifts;
+using ArpgBase.Interface.Theming;
 using Godot;
 
 namespace ArpgBase.Interface;
@@ -212,7 +213,7 @@ public partial class RiftBossPathView : Control
 
     private void DrawCenteredText(string text, Vector2 position, int fontSize, Color color)
     {
-        var font = ThemeDB.FallbackFont;
+        var font = InterfaceFonts.Text;
         var textWidth = font.GetStringSize(text, fontSize: fontSize).X;
         var origin = position + Vector2.Left * textWidth / 2f;
         DrawStringOutline(font, origin, text, fontSize: fontSize, size: 6, modulate: OutlineColor);

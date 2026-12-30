@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Interface.Theming;
 using ArpgBase.Mobile;
 using Godot;
 
@@ -9,6 +10,7 @@ public static class InterfaceScale
     public const float Compact = 0.8f;
     public const float Medium = 0.9f;
     public const float Large = 1f;
+    public const float LargestWindowScale = 1.3f;
 
     private static readonly Vector2 MinimumArea = new(1280f, 720f);
 
@@ -37,6 +39,7 @@ public static class InterfaceScale
         }
 
         var factor = ChooseFactor(_window.Size, GameSettings.InterfaceSize);
+        InterfaceFonts.Sharpen(FindStretch(_window.Size) * factor * LargestWindowScale);
         if (Mathf.IsEqualApprox(factor, _window.ContentScaleFactor))
         {
             return;
@@ -46,6 +49,11 @@ public static class InterfaceScale
         Changed?.Invoke();
     }
 
+    private static float FindStretch(Vector2 windowSize)
+    {
+        return Mathf.Min(windowSize.X / MinimumArea.X, windowSize.Y / MinimumArea.Y);
+    }
+
     private static float ChooseFactor(Vector2 windowSize, float chosenSize)
     {
         if (MobilePlatform.IsActive)
@@ -53,7 +61,7 @@ public static class InterfaceScale
             return Large;
         }
 
-        var stretch = Mathf.Min(windowSize.X / MinimumArea.X, windowSize.Y / MinimumArea.Y);
+        var stretch = FindStretch(windowSize);
         return stretch <= 1f ? 1f : Mathf.Clamp(chosenSize, 1f / stretch, 1f);
     }
 }

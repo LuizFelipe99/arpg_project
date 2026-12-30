@@ -53,10 +53,9 @@ public partial class CharacterWindow : PanelContainer
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 8);
         content.AddChild(CreateHeader());
-        content.AddChild(_pageTabs);
+        content.AddChild(CreateNavigation());
         content.AddChild(_characterPage);
         content.AddChild(_paragonPage);
-        content.AddChild(CreateFooter());
         AddChild(content);
         character.Changed += new FrameRefresh(this, RefreshWhenVisible).Request;
         VisibilityChanged += RefreshWhenVisible;
@@ -122,19 +121,20 @@ public partial class CharacterWindow : PanelContainer
         return body;
     }
 
-    private HBoxContainer CreateFooter()
+    private HBoxContainer CreateNavigation()
     {
-        var footer = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-        footer.AddThemeConstantOverride("separation", 10);
-        _cosmeticButton.CustomMinimumSize = new Vector2(130f, ButtonHeight);
+        var navigation = new HBoxContainer();
+        navigation.AddThemeConstantOverride("separation", 8);
+        _pageTabs.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        navigation.AddChild(_pageTabs);
+        _cosmeticButton.CustomMinimumSize = new Vector2(110f, ButtonHeight);
         _cosmeticButton.FocusMode = FocusModeEnum.None;
         _cosmeticButton.Pressed += () => CosmeticsRequested?.Invoke();
-        footer.AddChild(_cosmeticButton);
-        footer.AddChild(CreateButton(Localize("Trocar personagem"), () => CharacterSwitchRequested?.Invoke()));
-        footer.AddChild(CreateButton(Localize("Redistribuir atributos"), _character.ResetAttributes));
-        footer.AddChild(CreateButton(Localize("Redistribuir magias"), _character.Skills.Reset));
-
-        return footer;
+        navigation.AddChild(_cosmeticButton);
+        navigation.AddChild(CreateButton(Localize("Trocar personagem"), () => CharacterSwitchRequested?.Invoke()));
+        navigation.AddChild(CreateButton(Localize("Redistribuir atributos"), _character.ResetAttributes));
+        navigation.AddChild(CreateButton(Localize("Redistribuir magias"), _character.Skills.Reset));
+        return navigation;
     }
 
     private static Label CreateSectionTitle(string text)

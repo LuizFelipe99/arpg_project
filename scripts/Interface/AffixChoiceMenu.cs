@@ -26,7 +26,7 @@ public partial class AffixChoiceMenu : PopupMenu
         }
 
         ResetSize();
-        Position = (Vector2I)(anchor.GlobalPosition + Vector2.Down * anchor.Size.Y);
+        Position = (Vector2I)(anchor.GetGlobalTransform() * (Vector2.Down * anchor.Size.Y));
         Popup();
     }
 
