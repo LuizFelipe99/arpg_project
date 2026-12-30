@@ -23,5 +23,7 @@ public enum HazardKind
     Rewind,
     ClockHands,
     Hourglass,
-    Eclipse
+    Eclipse,
+    BurningGround,
+    FireBreath
 }

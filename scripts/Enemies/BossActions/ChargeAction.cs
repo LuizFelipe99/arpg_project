@@ -5,7 +5,7 @@ using Godot;
 
 namespace ArpgBase.Enemies.BossActions;
 
-public sealed class ChargeAction : IBossAction
+public sealed class ChargeAction(int followingCharges = 0, bool leavesFire = false) : IBossAction
 {
     private const float WindupSeconds = 0.95f;
     private const float MaximumChargeSeconds = 1.8f;
@@ -15,7 +15,13 @@ public sealed class ChargeAction : IBossAction
     private const float HitRadius = 62f;
     private const float PillarStunSeconds = 3.2f;
     private const float WallStunSeconds = 0.8f;
+    private const float FireSpacing = 58f;
+    private const float FireRadius = 38f;
+    private const float FireWarningSeconds = 0.5f;
+    private const float FireSeconds = 6f;
+    private const int MaximumFireSpots = 24;
 
+    private Vector2 _origin;
     private Vector2 _direction;
     private float _elapsedSeconds;
     private bool _hasAimed;
@@ -34,20 +40,20 @@ public sealed class ChargeAction : IBossAction
             return false;
         }
 
-        var collision = boss.Move(_direction * boss.Traits.ChargeSpeed);
+        var collision = boss.Move(_direction * boss.Traits.ChargeSpeed * boss.FurySpeedMultiplier);
         StrikeTargetsInReach(boss);
         if (collision is null)
         {
-            return _elapsedSeconds >= WindupSeconds + MaximumChargeSeconds;
+            return _elapsedSeconds >= WindupSeconds + MaximumChargeSeconds && Finish(boss, false);
         }
 
-        Crash(boss, collision);
-        return true;
+        return Finish(boss, HasHitPillar(boss, collision));
     }
 
     private void Aim(Boss boss, IEnemyTarget target)
     {
         _hasAimed = true;
+        _origin = boss.GlobalPosition;
         _direction = boss.GlobalPosition.DirectionTo(target.GlobalPosition);
         var destination = boss.GlobalPosition;
         for (var distance = 0f; distance < PathLength; distance += PathStep)
@@ -61,6 +67,11 @@ public sealed class ChargeAction : IBossAction
             destination = nextPosition;
         }
 
+        if (boss.Phase == 1)
+        {
+            boss.Announce(Localize("Investida! Faça-o bater em um pilar!"));
+        }
+
         boss.Unleash(new ChargePathHazard(boss.GlobalPosition, destination, PathWidth, WindupSeconds));
     }
 
@@ -72,15 +83,42 @@ public sealed class ChargeAction : IBossAction
         }
     }
 
-    private static void Crash(Boss boss, KinematicCollision2D collision)
+    private bool Finish(Boss boss, bool hasHitPillar)
     {
-        var struckCell = ZoneLayout.ToCell(collision.GetPosition() - collision.GetNormal() * 8f);
-        var hasHitPillar = boss.Layout.PillarCells.Contains(struckCell);
+        if (leavesFire)
+        {
+            IgnitePath(boss);
+        }
+
         if (hasHitPillar)
         {
             boss.Announce(Localize("Atordoado! Ataque agora!"));
+            boss.PlanAction(new StunnedAction(PillarStunSeconds, true));
+            return true;
         }
 
-        boss.PlanAction(new StunnedAction(hasHitPillar ? PillarStunSeconds : WallStunSeconds, hasHitPillar));
+        boss.PlanAction(followingCharges > 0
+            ? new ChargeAction(followingCharges - 1, leavesFire)
+            : new StunnedAction(WallStunSeconds, false));
+        return true;
+    }
+
+    private void IgnitePath(Boss boss)
+    {
+        var length = _origin.DistanceTo(boss.GlobalPosition);
+        var spotCount = Math.Min(MaximumFireSpots, (int)(length / FireSpacing));
+        if (spotCount == 0)
+        {
+            return;
+        }
+
+        var spots = Enumerable.Range(0, spotCount).Select(spotIndex => _origin + _direction * FireSpacing * spotIndex).ToList();
+        boss.Unleash(new BurningGroundHazard(spots, FireRadius, FireWarningSeconds, FireSeconds, boss.Traits.OrbDamage));
+    }
+
+    private static bool HasHitPillar(Boss boss, KinematicCollision2D collision)
+    {
+        var struckCell = ZoneLayout.ToCell(collision.GetPosition() - collision.GetNormal() * 8f);
+        return boss.Layout.PillarCells.Contains(struckCell);
     }
 }

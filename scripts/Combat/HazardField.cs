@@ -26,6 +26,7 @@ public partial class HazardField : Node2D
     public Element StrikingElement { get; private set; } = Element.Physical;
     public ZoneLayout Layout { get; private set; } = null!;
     public IReadOnlyList<HazardRock> Rocks => _rocks;
+    public Player LocalPlayer => _players[0];
 
     public void RegisterPlayer(Player player)
     {

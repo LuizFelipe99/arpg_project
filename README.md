@@ -834,6 +834,16 @@ São desenhadas por código (`AuraSprite`), em duas camadas: uma atrás e outra 
 
 Cada chefe combina ações de `scripts/Enemies/BossActions` em um padrão de `scripts/Enemies/BossPatterns`. Os perigos de arena ficam em `scripts/Combat/Hazards`.
 
+### Chefes dos atos
+
+Cada chefe dos atos tem uma ideia própria, que muda a cada terço da vida. Os números ficam em `data/bosses.json`.
+
+**Ignaroth, o Devorador de Brasas** (ato 1), a fera faminta:
+
+- **Investida:** marca o caminho no chão e corre. Se bater em um pilar, fica atordoado por 3,2 s, tomando 50% a mais de dano. Da fase 2 em diante faz duas ou três seguidas e deixa fogo por onde passa, por 6 s.
+- **Baforada:** varre um arco com fogo por 2,1 s. O pilar bloqueia o fogo. Na fase 3 varre duas vezes, indo e voltando.
+- **Fome:** vai para o centro e puxa de 3 a 5 Brasas Vivas (`ember_crystal`), junto com os heróis. Cada brasa que ele come cura 4% da vida, sem voltar de fase, e deixa a investida 10% mais rápida (até 40%). Se todas forem apagadas antes, ele perde esse bônus e fica 4,5 s exposto.
+
 Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e os lacaios Cristal de Brasa, Núcleo de Magma (`magma_core.png`), Tentáculo, Reflexo de Gelo e Lanterna Sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 
 ## Sons e música

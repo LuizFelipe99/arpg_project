@@ -17,7 +17,7 @@ public sealed class WhirlpoolAction : IBossAction
             boss.Announce(Localize("Redemoinho! Fuja do centro!"));
             boss.Unleash(new BlastHazard(
                 boss.GlobalPosition, BlastRadius, DurationSeconds, boss.Traits.BlastDamage * 1.4f));
-            boss.Unleash(new WhirlpoolHazard(boss.GlobalPosition, DurationSeconds, PullSpeed));
+            boss.Unleash(new WhirlpoolHazard(boss.GlobalPosition, DurationSeconds, PullSpeed, boss.SignatureColor));
         }
 
         _elapsedSeconds += elapsedSeconds;

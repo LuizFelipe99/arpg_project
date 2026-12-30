@@ -13,6 +13,8 @@ public partial class Boss : Enemy
     public const int FinalPhase = 3;
 
     private const float VulnerableDamageMultiplier = 1.5f;
+    private const float FurySpeedBonus = 0.1f;
+    private const int MaximumFury = 4;
 
     private static readonly Dictionary<BossPatternKind, IBossPattern> Patterns = new()
     {
@@ -33,6 +35,7 @@ public partial class Boss : Enemy
     private IBossAction? _currentAction;
     private Func<Vector2, Enemy> _spawnMinion = null!;
     private int _rotationIndex;
+    private int _fury;
 
     public event Action<string>? Announced;
     public event Action<Enemy>? MinionSummoned;
@@ -47,6 +50,8 @@ public partial class Boss : Enemy
     public int Phase { get; private set; } = 1;
     public bool IsShielded { get; set; }
     public bool IsVulnerable { get; set; }
+
+    public float FurySpeedMultiplier => 1f + _fury * FurySpeedBonus;
 
     public override bool IgnoresDecoys => true;
 
@@ -116,12 +121,37 @@ public partial class Boss : Enemy
 
     public List<Enemy> SummonMinions()
     {
-        var minions = Layout.CrystalCells
-            .Take(Traits.MinionCount)
-            .Select(cell => _spawnMinion(ZoneLayout.ToPosition(cell)))
-            .ToList();
+        return SummonMinionsAt(Layout.CrystalCells.Take(Traits.MinionCount).Select(ZoneLayout.ToPosition));
+    }
+
+    public List<Enemy> SummonMinionsAt(IEnumerable<Vector2> positions)
+    {
+        var minions = positions.Select(_spawnMinion).ToList();
         minions.ForEach(minion => MinionSummoned?.Invoke(minion));
         return minions;
+    }
+
+    public static bool IsStanding(Enemy minion)
+    {
+        return IsInstanceValid(minion) && minion.IsAlive && !minion.IsQueuedForDeletion();
+    }
+
+    public void Absorb(Enemy minion, float healedHealthShare)
+    {
+        var phaseCeiling = MaximumHealth * (1f - (Phase - 1) / (float)FinalPhase);
+        Heal(MaximumHealth * healedHealthShare, phaseCeiling);
+        _fury = Math.Min(MaximumFury, _fury + 1);
+        Discard(minion);
+    }
+
+    public void CalmDown()
+    {
+        _fury = 0;
+    }
+
+    public void Discard(Enemy minion)
+    {
+        minion.Collapse(new DamageHit(0f, false, Vector2.Zero, Hazards.LocalPlayer, Definition.AttackElement));
     }
 
     public void ResetFight()
@@ -130,6 +160,7 @@ public partial class Boss : Enemy
         Phase = 1;
         _rotationIndex = 0;
         _plannedActions.Clear();
+        CalmDown();
         _currentAction = null;
         IsShielded = false;
         IsVulnerable = false;

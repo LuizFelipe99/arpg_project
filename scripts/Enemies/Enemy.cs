@@ -343,6 +343,12 @@ public partial class Enemy : CharacterBody2D
         QueueRedraw();
     }
 
+    protected void Heal(float amount, float limit)
+    {
+        Health = Mathf.Max(Health, Mathf.Min(Health + amount, limit));
+        QueueRedraw();
+    }
+
     protected virtual void LoseHealth(float amount)
     {
         Health -= amount;

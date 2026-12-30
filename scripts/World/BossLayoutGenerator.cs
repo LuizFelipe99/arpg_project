@@ -4,8 +4,8 @@ namespace ArpgBase.World;
 
 public static class BossLayoutGenerator
 {
-    private const float HorizontalRadius = 16f;
-    private const float VerticalRadius = 12f;
+    public const float HorizontalRadius = 16f;
+    public const float VerticalRadius = 12f;
     private const int TorchSpacing = 5;
     private const float LiquidRimStart = 0.84f;
     private const int RimGapHalfWidth = 2;

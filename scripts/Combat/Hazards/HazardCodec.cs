@@ -32,7 +32,8 @@ public static class HazardCodec
             HazardKind.Orb when Has(message, 2, 2) => new OrbHazard(points[0], points[1], numbers[0], numbers[1], message.Tint),
             HazardKind.TidalWave when Has(message, 2, 2) =>
                 new TidalWaveHazard(new Rect2(points[0], points[1]), message.Flag, numbers[0], numbers[1]),
-            HazardKind.Whirlpool when Has(message, 1, 2) => new WhirlpoolHazard(points[0], numbers[0], numbers[1]),
+            HazardKind.Whirlpool when Has(message, 1, 2) =>
+                new WhirlpoolHazard(points[0], numbers[0], numbers[1], message.Tint),
             HazardKind.SeismicLeap when Has(message, 1, 5) =>
                 new SeismicLeapHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
             HazardKind.Stalactite when Has(message, 1, 4) =>
@@ -57,6 +58,10 @@ public static class HazardCodec
                 new ClockHandsHazard(points[0], numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]),
             HazardKind.Hourglass when Has(message, 1, 4) =>
                 new HourglassHazard(points[0], Math.Clamp((int)numbers[0], 1, 12), numbers[1], numbers[2], numbers[3]),
+            HazardKind.BurningGround when Has(message, 1, 4) =>
+                new BurningGroundHazard(points, numbers[0], numbers[1], numbers[2], numbers[3]),
+            HazardKind.FireBreath when Has(message, 1, 5) =>
+                new FireBreathHazard(points[0], numbers[0], numbers[1], numbers[2], Math.Max(0.1f, numbers[3]), numbers[4]),
             _ => null
         };
     }
