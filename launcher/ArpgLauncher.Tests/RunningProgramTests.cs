@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using ArpgLauncher.Core;
 using Xunit;
@@ -7,6 +8,8 @@ namespace ArpgLauncher.Tests;
 public sealed class RunningProgramTests : IDisposable
 {
     private static readonly string ExecutableName = OperatingSystem.IsWindows() ? "ARPG Base.exe" : "ARPG Base";
+    private static readonly TimeSpan OpeningTimeout = TimeSpan.FromSeconds(20);
+
     private readonly string _rootDirectory = Directory.CreateTempSubdirectory("launcher-tests").FullName;
     private readonly string _gamePath;
     private readonly string _renamedLauncherPath;
@@ -51,6 +54,20 @@ public sealed class RunningProgramTests : IDisposable
         Directory.CreateDirectory(Path.GetDirectoryName(executablePath)!);
         File.Copy(sourcePath, executablePath);
         var start = new ProcessStartInfo(executablePath, arguments) { CreateNoWindow = true };
-        _process = Process.Start(start);
+        _process = Process.Start(start)!;
+        Assert.True(SpinWait.SpinUntil(() => HasOpened(_process), OpeningTimeout));
+    }
+
+    private static bool HasOpened(Process process)
+    {
+        try
+        {
+            process.Refresh();
+            return process.MainModule?.FileName is not null;
+        }
+        catch (Win32Exception)
+        {
+            return false;
+        }
     }
 }
