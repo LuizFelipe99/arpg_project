@@ -21,7 +21,7 @@ public sealed class HeldCurrency
         _sourceButton?.DisplayHeld(false);
         _sourceButton = sourceButton;
         sourceButton.DisplayHeld(true);
-        Input.SetCustomMouseCursor(FindCursor(sourceButton), Input.CursorShape.Arrow, CursorHotspot);
+        MouseCursor.Replace(FindCursor(sourceButton), CursorHotspot);
         Changed?.Invoke();
     }
 

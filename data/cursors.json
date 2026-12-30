@@ -3,19 +3,25 @@
     "id": "dagger",
     "name": "Adaga de Ferro",
     "texturePath": "res://assets/ui/cursors/dagger.png",
-    "brightTexturePath": "res://assets/ui/cursors/dagger_bright.png"
+    "brightTexturePath": "res://assets/ui/cursors/dagger_bright.png",
+    "pressedTexturePath": "res://assets/ui/cursors/dagger_pressed.png",
+    "clickColorHex": "ff9a3c"
   },
   {
     "id": "claw",
     "name": "Garra Ancestral",
     "texturePath": "res://assets/ui/cursors/claw.png",
-    "brightTexturePath": "res://assets/ui/cursors/claw_bright.png"
+    "brightTexturePath": "res://assets/ui/cursors/claw_bright.png",
+    "pressedTexturePath": "res://assets/ui/cursors/claw_pressed.png",
+    "clickColorHex": "ffd06a"
   },
   {
     "id": "crystal",
     "name": "Fragmento do Portal",
     "texturePath": "res://assets/ui/cursors/crystal.png",
-    "brightTexturePath": "res://assets/ui/cursors/crystal_bright.png"
+    "brightTexturePath": "res://assets/ui/cursors/crystal_bright.png",
+    "pressedTexturePath": "res://assets/ui/cursors/crystal_pressed.png",
+    "clickColorHex": "6cc4ff"
   },
   {
     "id": "system",
