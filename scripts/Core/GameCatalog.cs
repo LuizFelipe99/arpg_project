@@ -305,7 +305,7 @@ public sealed class GameCatalog
         return _itemsById.ContainsKey(item.DefinitionId) && _raritiesById.ContainsKey(item.RarityId);
     }
 
-    private static List<TDefinition> LoadTable<TDefinition>(string tableName)
+    public static List<TDefinition> LoadTable<TDefinition>(string tableName)
     {
         return Load<List<TDefinition>>(tableName);
     }

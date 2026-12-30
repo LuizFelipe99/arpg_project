@@ -35,6 +35,7 @@ public static class GameSettings
     public static float CameraZoom => Current.CameraZoom;
     public static LeftClickAction LeftClickAction => Current.LeftClickAction;
     public static float InterfaceSize => Current.InterfaceSize;
+    public static string? CursorId => Current.CursorId;
     public static ChatPlacement? ChatPlacement => Current.ChatPlacement;
     public static float AreaMapOpacity => Current.AreaMapOpacity;
     public static float MinimapZoom => Current.MinimapZoom;
@@ -50,6 +51,7 @@ public static class GameSettings
         LanguageSwitcher.Apply();
         ApplyVolume();
         InterfaceScale.Attach(((SceneTree)Engine.GetMainLoop()).Root);
+        MouseCursor.Attach(((SceneTree)Engine.GetMainLoop()).Root);
         Callable.From(ApplyWindowMode).CallDeferred();
     }
 
@@ -156,6 +158,13 @@ public static class GameSettings
         Save();
     }
 
+    public static void ChangeCursor(string cursorId)
+    {
+        _current = Current with { CursorId = cursorId };
+        MouseCursor.Restore();
+        Save();
+    }
+
     public static void ChangeChatPlacement(ChatPlacement? chatPlacement)
     {
         _current = Current with { ChatPlacement = chatPlacement };
@@ -246,5 +255,6 @@ public static class GameSettings
         bool ShowsQuests = true,
         GameLanguage Language = GameLanguage.Portuguese,
         bool AbbreviatesDamage = true,
-        ChatPlacement? ChatPlacement = null);
+        ChatPlacement? ChatPlacement = null,
+        string? CursorId = null);
 }

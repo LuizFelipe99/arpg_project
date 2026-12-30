@@ -1,5 +1,6 @@
 using ArpgBase.Core;
 using ArpgBase.Interface.Theming;
+using ArpgBase.Mobile;
 using ArpgBase.Players;
 using Godot;
 
@@ -36,7 +37,7 @@ public partial class CosmeticPanel : PanelContainer
         var header = new PanelHeader();
         header.Initialize(Localize("Cosméticos"), Hide);
         content.AddChild(header);
-        _tabs.Initialize([Localize("Aparências"), Localize("Auras"), catalog.Companion.Name, Localize("Títulos")], 0);
+        _tabs.Initialize(ListTabs(catalog), 0);
         _tabs.TabSelected += ShowPage;
         content.AddChild(_tabs);
         content.AddChild(CreateText(Localize("Só enfeite: nada aqui muda dano, defesa ou drop."), HintColor));
@@ -45,6 +46,11 @@ public partial class CosmeticPanel : PanelContainer
         _companionPage = CreatePage(character.CompanionOutfits, AddCompanionModel);
         content.AddChild(_companionPage);
         content.AddChild(CreatePage(character.Titles, AddTitledHero));
+        if (!MobilePlatform.IsActive)
+        {
+            content.AddChild(CreateCursorPage());
+        }
+
         AddChild(content);
         ShowPage(0);
         character.Changed += new FrameRefresh(this, RefreshWhenVisible).Request;
@@ -64,24 +70,48 @@ public partial class CosmeticPanel : PanelContainer
         }
     }
 
+    private static string[] ListTabs(GameCatalog catalog)
+    {
+        string[] tabs = [Localize("Aparências"), Localize("Auras"), catalog.Companion.Name, Localize("Títulos")];
+        return MobilePlatform.IsActive ? tabs : [.. tabs, Localize("Mouse")];
+    }
+
     private GridContainer CreatePage<TCosmetic>(Wardrobe<TCosmetic> wardrobe, Action<Control, TCosmetic> addModel)
         where TCosmetic : class, ICosmetic
+    {
+        return CreatePage(wardrobe.Options.Select(cosmetic => CreateCard(
+            cosmetic.Name,
+            () => wardrobe.Wear(cosmetic),
+            stage => addModel(stage, cosmetic),
+            () => new CosmeticCardState(
+                wardrobe.IsUnlocked(cosmetic), wardrobe.Worn == cosmetic, wardrobe.DescribeUnlock(cosmetic)))));
+    }
+
+    private GridContainer CreateCursorPage()
+    {
+        return CreatePage(MouseCursor.Options.Select(cursor => CreateCard(
+            cursor.Name,
+            () => WearCursor(cursor),
+            stage => AddCursorModel(stage, cursor),
+            () => new CosmeticCardState(true, MouseCursor.Worn == cursor, string.Empty))));
+    }
+
+    private GridContainer CreatePage(IEnumerable<Button> cards)
     {
         var page = new GridContainer { Columns = ColumnCount };
         page.AddThemeConstantOverride("h_separation", 8);
         page.AddThemeConstantOverride("v_separation", 8);
-        foreach (var cosmetic in wardrobe.Options)
+        foreach (var card in cards)
         {
-            page.AddChild(CreateCard(wardrobe, cosmetic, addModel));
+            page.AddChild(card);
         }
 
         _pages.Add(page);
         return page;
     }
 
-    private Button CreateCard<TCosmetic>(
-        Wardrobe<TCosmetic> wardrobe, TCosmetic cosmetic, Action<Control, TCosmetic> addModel)
-        where TCosmetic : class, ICosmetic
+    private Button CreateCard(
+        string name, Action wear, Action<Control> addModel, Func<CosmeticCardState> readState)
     {
         var button = new Button
         {
@@ -89,13 +119,13 @@ public partial class CosmeticPanel : PanelContainer
             FocusMode = FocusModeEnum.None,
             ClipContents = true
         };
-        button.Pressed += () => wardrobe.Wear(cosmetic);
+        button.Pressed += wear;
         var body = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         body.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect, LayoutPresetMode.Minsize, 8);
         var stage = new Control { CustomMinimumSize = StageSize, MouseFilter = MouseFilterEnum.Ignore };
-        addModel(stage, cosmetic);
+        addModel(stage);
         body.AddChild(stage);
-        var nameLabel = CreateText(cosmetic.Name, Colors.White);
+        var nameLabel = CreateText(name, Colors.White);
         var stateLabel = CreateText(string.Empty, HintColor);
         stateLabel.AddThemeFontSizeOverride("font_size", DetailFontSize);
         body.AddChild(nameLabel);
@@ -103,14 +133,48 @@ public partial class CosmeticPanel : PanelContainer
         button.AddChild(body);
         _cardRefreshes.Add(() =>
         {
-            var isUnlocked = wardrobe.IsUnlocked(cosmetic);
-            var isWorn = wardrobe.Worn == cosmetic;
-            button.Disabled = !isUnlocked;
-            stage.Modulate = new Color(Colors.White, isUnlocked ? 1f : LockedOpacity);
-            nameLabel.Modulate = isWorn ? WornColor : Colors.White;
-            stateLabel.Text = isWorn ? Localize("Em uso") : isUnlocked ? Localize("Clique para usar") : wardrobe.DescribeUnlock(cosmetic);
+            var state = readState();
+            button.Disabled = !state.IsUnlocked;
+            stage.Modulate = new Color(Colors.White, state.IsUnlocked ? 1f : LockedOpacity);
+            nameLabel.Modulate = state.IsWorn ? WornColor : Colors.White;
+            stateLabel.Text = DescribeState(state);
         });
         return button;
+    }
+
+    private static string DescribeState(CosmeticCardState state)
+    {
+        if (state.IsWorn)
+        {
+            return Localize("Em uso");
+        }
+
+        return state.IsUnlocked ? Localize("Clique para usar") : state.UnlockText;
+    }
+
+    private void WearCursor(CursorDefinition cursor)
+    {
+        GameSettings.ChangeCursor(cursor.Id);
+        RefreshWhenVisible();
+    }
+
+    private static void AddCursorModel(Control stage, CursorDefinition cursor)
+    {
+        if (cursor.TexturePath is null)
+        {
+            return;
+        }
+
+        var picture = new TextureRect
+        {
+            Texture = GD.Load<Texture2D>(cursor.TexturePath),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            TextureFilter = TextureFilterEnum.LinearWithMipmaps,
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        stage.AddChild(picture);
+        picture.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect, LayoutPresetMode.Minsize, 6);
     }
 
     private static void AddSkinModel(Control stage, SkinDefinition skin)
@@ -223,4 +287,6 @@ public partial class CosmeticPanel : PanelContainer
             MouseFilter = MouseFilterEnum.Ignore
         };
     }
+
+    private readonly record struct CosmeticCardState(bool IsUnlocked, bool IsWorn, string UnlockText);
 }

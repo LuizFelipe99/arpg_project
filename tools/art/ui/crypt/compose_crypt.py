@@ -13,6 +13,9 @@ ASSETS = Path(__file__).resolve().parents[4] / "assets" / "ui"
 CRYPT = ASSETS / "crypt"
 DENSITY = 3
 BUTTONS = ("button", "button_hover", "button_pressed", "button_active", "button_disabled")
+CURSORS = {"dagger": (255, 150, 60), "claw": (255, 190, 110), "crystal": (90, 170, 255)}
+CURSOR_SIZE = 256
+CURSOR_MARGIN = 5
 PLAQUES = ("title", "primary", "primary_hover", "primary_disabled")
 EQUIPMENT_SIZE = (1284, 840)
 
@@ -141,18 +144,54 @@ def save_helmet(path):
     add_shadow(add_glow(canvas, 22, 0.9), 16, 0.7, 6).save(CRYPT / "helmet.png")
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--renders", type=Path, required=True)
-    parser.add_argument("--helmet", type=Path)
-    arguments = parser.parse_args()
-    CRYPT.mkdir(parents=True, exist_ok=True)
+def outline(picture, width):
+    edge = picture.getchannel("A").filter(ImageFilter.MaxFilter(width * 2 + 1)).filter(ImageFilter.GaussianBlur(1.2))
+    dark = Image.new("RGBA", picture.size, (8, 5, 8, 255))
+    dark.putalpha(edge)
+    dark.alpha_composite(picture)
+    return dark
+
+
+def add_halo(picture, color):
+    halo = Image.new("RGBA", picture.size, (*color, 255))
+    halo.putalpha(picture.getchannel("A").filter(ImageFilter.GaussianBlur(9)).point(lambda value: int(value * 0.7)))
+    halo.alpha_composite(shade_down(picture, 1.3, 1.3))
+    return halo
+
+
+def save_cursors(renders):
+    folder = ASSETS / "cursors"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, color in CURSORS.items():
+        render = Image.open(renders / f"cursor_{name}.png").convert("RGBA")
+        render.thumbnail((CURSOR_SIZE - 2 * CURSOR_MARGIN,) * 2, Image.LANCZOS)
+        picture = Image.new("RGBA", (CURSOR_SIZE,) * 2)
+        picture.paste(render, (CURSOR_MARGIN,) * 2)
+        cursor = outline(shade_down(picture, 1.25, 1.1), 4)
+        cursor.save(folder / f"{name}.png")
+        add_halo(cursor, color).save(folder / f"{name}_bright.png")
+
+
+def save_interface(renders):
     save_walls()
     for save in (
             save_window, save_buttons, save_slot, save_plaques, save_card, save_portrait, save_controls, save_equipment):
-        save(arguments.renders)
+        save(renders)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--renders", type=Path)
+    parser.add_argument("--helmet", type=Path)
+    parser.add_argument("--cursors", type=Path)
+    arguments = parser.parse_args()
+    CRYPT.mkdir(parents=True, exist_ok=True)
+    if arguments.renders:
+        save_interface(arguments.renders)
     if arguments.helmet:
         save_helmet(arguments.helmet)
+    if arguments.cursors:
+        save_cursors(arguments.cursors)
 
 
 if __name__ == "__main__":
