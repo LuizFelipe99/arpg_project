@@ -15,7 +15,12 @@ public sealed record SaveLimits(
     int UnsuspiciousItemsPerMinute,
     long UnsuspiciousGoldPerMinute,
     int MaximumKillsPerMinute,
-    int MaximumRewardsPerMinute)
+    int MaximumRewardsPerMinute,
+    HourlyLimits Hourly,
+    int ContractProofStartWeek,
+    int MaximumContractPaymentsPerWeek,
+    int MaximumCharactersCreatedPerDay,
+    int MerchantRestockSeconds)
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 

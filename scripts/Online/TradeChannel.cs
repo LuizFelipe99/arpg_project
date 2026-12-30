@@ -157,7 +157,7 @@ public partial class TradeChannel : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveSettlement(string agreement)
     {
-        if (FindSenderSession() is not { } session)
+        if (GameSession.IsOnline || FindSenderSession() is not { IsSettling: false } session)
         {
             RpcId(SenderId, MethodName.ReceiveSettlementResult, false);
             return;
@@ -172,7 +172,7 @@ public partial class TradeChannel : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveSettlementResult(bool isSettled)
     {
-        if (FindSenderSession() is not { IsSettling: true } session)
+        if (GameSession.IsOnline || FindSenderSession() is not { IsSettling: true } session)
         {
             return;
         }

@@ -66,7 +66,8 @@ public sealed class ActionExecutor
             SellItems sale => Sell(sale),
             BuyItem purchase => Buy(purchase),
             RemoveGems removal => RemoveItemGems(removal),
-            BuyPotion purchase => ActionOutcome.From(_merchant.BuyPotion(_catalog.GetPotion(purchase.Type))),
+            BuyPotion purchase when Enum.IsDefined(purchase.Type) =>
+                ActionOutcome.From(_merchant.BuyPotion(_catalog.GetPotion(purchase.Type))),
             BuyEffectPotion purchase => BuyEffect(purchase),
             ExchangeFragments exchange => ActionOutcome.From(_merchant.ExchangeFragments(exchange.BossEnemyId)),
             BuyHunterOffer purchase => BuyFromHunter(purchase),
@@ -228,17 +229,18 @@ public sealed class ActionExecutor
     private ActionOutcome BuyFromHunter(BuyHunterOffer purchase)
     {
         var offer = _catalog.Contracts.Offers.FirstOrDefault(candidate => candidate.Id == purchase.OfferId);
-        if (offer is null || (offer.Kind == HunterOfferKind.TormentKey && _catalog.FindRiftBoss(purchase.BossId) is null))
+        if (offer is null || !Enum.IsDefined(purchase.Slot) || (offer.Kind == HunterOfferKind.TormentKey && _catalog.FindRiftBoss(purchase.BossId) is null))
         {
             return ActionOutcome.Fail(Localize("A Caçadora não tem mais essa oferta."));
         }
 
-        if (_hunterShop.FindRejection(offer) is { } rejection)
+        var choice = new HunterChoice(purchase.Slot, purchase.BossId);
+        if (_hunterShop.FindRejection(offer, choice) is { } rejection)
         {
             return ActionOutcome.Fail(rejection);
         }
 
-        var item = _hunterShop.Buy(offer, new HunterChoice(purchase.Slot, purchase.BossId));
+        var item = _hunterShop.Buy(offer, choice);
         _saveCharacter();
         return ActionOutcome.Complete(item);
     }

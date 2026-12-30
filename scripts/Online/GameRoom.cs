@@ -1,3 +1,4 @@
+using ArpgBase.Chat;
 using ArpgBase.Core;
 using ArpgBase.Players;
 using Godot;
@@ -8,8 +9,10 @@ public partial class GameRoom : Node
 {
     private const int Port = 24545;
     private const int ProtocolVersion = 39;
+    private const int LeaderId = 1;
     private const int MaximumGuestCount = 3;
     private const int MaximumNameLength = 16;
+    private const double IntroductionSeconds = 10d;
 
     private readonly Dictionary<int, string> _memberNames = [];
 
@@ -131,20 +134,31 @@ public partial class GameRoom : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveIntroduction(string memberName, int protocolVersion, bool isOnline)
     {
-        if (protocolVersion != ProtocolVersion)
+        var memberId = Multiplayer.GetRemoteSenderId();
+        if (_memberNames.ContainsKey(memberId))
         {
-            Notify(Localize("Um jogador da sala está com outra versão do jogo."));
             return;
         }
 
-        var memberId = Multiplayer.GetRemoteSenderId();
+        var isCompatible = protocolVersion == ProtocolVersion && isOnline == GameSession.IsOnline;
+        if (!isCompatible && !IsHost && memberId != LeaderId)
+        {
+            return;
+        }
+
+        if (protocolVersion != ProtocolVersion)
+        {
+            RefuseVersion(memberId);
+            return;
+        }
+
         if (isOnline != GameSession.IsOnline)
         {
             RefuseMode(memberId, isOnline);
             return;
         }
 
-        _memberNames[memberId] = memberName.Left(MaximumNameLength);
+        _memberNames[memberId] = CleanName(memberName);
         MemberJoined?.Invoke(memberId);
         Notify(Localize($"{_memberNames[memberId]} está na sala."));
     }
@@ -152,6 +166,37 @@ public partial class GameRoom : Node
     private void GreetMember(long memberId)
     {
         RpcId(memberId, MethodName.ReceiveIntroduction, _character.Name, ProtocolVersion, GameSession.IsOnline);
+        if (Multiplayer.IsServer())
+        {
+            GetTree().CreateTimer(IntroductionSeconds).Timeout += () => DismissStranger((int)memberId);
+        }
+    }
+
+    private static string CleanName(string memberName)
+    {
+        return ChatText.Clean(memberName) is { } cleanName ? cleanName.Left(MaximumNameLength) : Localize("Jogador");
+    }
+
+    private void DismissStranger(int memberId)
+    {
+        if (!IsInstanceValid(this) || !IsHost || _memberNames.ContainsKey(memberId) || !Multiplayer.GetPeers().Contains(memberId))
+        {
+            return;
+        }
+
+        Multiplayer.MultiplayerPeer.DisconnectPeer(memberId);
+    }
+
+    private void RefuseVersion(int memberId)
+    {
+        if (!Multiplayer.IsServer())
+        {
+            Close(Localize("Um jogador da sala está com outra versão do jogo."));
+            return;
+        }
+
+        Multiplayer.MultiplayerPeer.DisconnectPeer(memberId);
+        Notify(Localize("Um jogador da sala está com outra versão do jogo."));
     }
 
     private void RefuseMode(int memberId, bool isOnline)

@@ -1,4 +1,6 @@
 using System.Text.Json;
+using ArpgBase.Actions;
+using ArpgBase.Authority;
 using ArpgBase.Persistence;
 
 namespace Arpg.Api.Saves;
@@ -28,11 +30,15 @@ public static class SaveDocuments
         return content is null ? null : Read<TContent>(content);
     }
 
-    public static TContent Receive<TContent>(JsonElement content)
+    public static TContent Receive<TContent>(JsonElement content) => Read<TContent>(ReceiveText(content));
+
+    public static GameAction ReceiveAction(JsonElement content) => ActionDocument.Read(ReceiveText(content));
+
+    private static string ReceiveText(JsonElement content)
     {
         var text = content.GetRawText();
         return text.Contains(UnsupportedCharacter, StringComparison.Ordinal)
             ? throw new JsonException("Caractere não aceito.")
-            : Read<TContent>(text);
+            : text;
     }
 }

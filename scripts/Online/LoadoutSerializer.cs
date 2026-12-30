@@ -1,5 +1,6 @@
 using System.Text.Json;
 using ArpgBase.Core;
+using ArpgBase.Items;
 using ArpgBase.Persistence;
 using ArpgBase.Players;
 
@@ -8,6 +9,8 @@ namespace ArpgBase.Online;
 public sealed class LoadoutSerializer(GameCatalog catalog)
 {
     private const int MaximumLength = 64_000;
+
+    private readonly ItemIntegrity _integrity = new(catalog);
 
     public string Serialize(Character character)
     {
@@ -60,8 +63,7 @@ public sealed class LoadoutSerializer(GameCatalog catalog)
     private CharacterSave KeepRecognizedEquipment(CharacterSave loadout)
     {
         var recognizedEquipment = (loadout.Equipment ?? [])
-            .Where(entry => entry.Value is { Stats: not null, DefinitionId: not null, RarityId: not null })
-            .Where(entry => catalog.Recognizes(entry.Value))
+            .Where(entry => _integrity.IsWellFormed(entry.Value))
             .ToDictionary(entry => entry.Key, entry => entry.Value);
         return loadout with
         {

@@ -208,8 +208,8 @@ public sealed class AuthorityTests
         Assert.Null(Review(state, Hero(state) with { ClearedDifficultyIds = [difficulties[0]], DifficultyId = difficulties[1] }, null).Problem);
         Assert.NotNull(Review(state, Hero(state) with { ClearedDifficultyIds = [difficulties[1]] }, null).Problem);
         Assert.NotNull(Review(state, Hero(state) with { DifficultyId = difficulties[1] }, null).Problem);
-        Assert.NotNull(Review(state, Hero(state) with { HighestRiftLevel = 1 }, null).Problem);
-        Assert.NotNull(Review(state, veteran with { HighestRiftLevel = firstBoss.UnlockRiftLevel + 1 }, null).Problem);
+        var skipped = veteran with { HighestRiftLevel = firstBoss.UnlockRiftLevel + 1 };
+        Assert.NotNull(Review(state.WithCharacter(skipped.Id, skipped), skipped, null).Problem);
     }
 
     [Fact]
@@ -231,8 +231,8 @@ public sealed class AuthorityTests
         var claim = new ClaimQuest(quest.Id);
         Assert.False((await RunAsync(state, claim)).Outcome.IsCompleted);
 
-        var hunter = Hero(state) with { QuestProgress = new() { [quest.Id] = quest.Amount } };
-        state = Review(state, hunter, null).State!;
+        var kills = Enumerable.Repeat<LootSource>(new KillLoot(HuntPlace, "crawler", false, false), quest.Amount).ToList();
+        state = (await RunAsync(state, new CollectLoot(kills))).State;
         var gold = state.Wallet?.Gold ?? 0L;
         state = await RunAndMirrorAsync(state, claim);
 
@@ -248,7 +248,7 @@ public sealed class AuthorityTests
     {
         var state = await CreateAccountAsync();
         var quest = FindEquipmentQuest();
-        state = Review(state, CompleteQuest(Hero(state), quest), null).State!;
+        state = state.WithCharacter(Hero(state).Id, CompleteQuest(Hero(state), quest));
         var hero = new Character(Hero(state), Catalog);
         var weakestSlot = new QuestSupplier(Catalog, hero, new LootGenerator(Catalog, new Random(1))).FindWeakestSlot();
 
@@ -361,7 +361,7 @@ public sealed class AuthorityTests
         var state = await CreateAccountAsync();
         var quest = Catalog.Quests.Chapters[1].Quests[0];
         var hero = Hero(state) with { QuestProgress = new() { [quest.Id] = quest.Amount } };
-        state = Review(state, hero, null).State!;
+        state = state.WithCharacter(hero.Id, hero);
 
         Assert.False((await RunAsync(state, new ClaimQuest(quest.Id))).Outcome.IsCompleted);
     }

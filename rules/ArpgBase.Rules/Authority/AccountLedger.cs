@@ -13,4 +13,8 @@ public sealed record AccountLedger
     public MerchantSave Merchant { get; init; } = new();
     public List<string> RewardedContracts { get; init; } = [];
     public PaceWindow? Pace { get; init; }
+    public RewardHour? RewardHour { get; init; }
+    public Dictionary<string, int> ContractDeeds { get; init; } = [];
+    public List<DateTimeOffset> CharacterCreations { get; init; } = [];
+    public DateTimeOffset? MerchantRestockedAt { get; init; }
 }

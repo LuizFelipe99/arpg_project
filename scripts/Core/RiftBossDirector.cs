@@ -35,7 +35,7 @@ public sealed class RiftBossDirector(
 
     public void Begin(string bossId, RiftFightMode mode)
     {
-        if (FindRequestedBoss(bossId, mode) is not { } boss || FindBlockReason(boss, mode) is not null)
+        if (player.IsTraveling || FindRequestedBoss(bossId, mode) is not { } boss || FindBlockReason(boss, mode) is not null)
         {
             return;
         }
