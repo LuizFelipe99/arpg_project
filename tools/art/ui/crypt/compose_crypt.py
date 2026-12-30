@@ -16,6 +16,9 @@ BUTTONS = ("button", "button_hover", "button_pressed", "button_active", "button_
 CURSORS = {"dagger": (255, 150, 60), "claw": (255, 190, 110), "crystal": (90, 170, 255)}
 CURSOR_SIZE = 256
 CURSOR_MARGIN = 5
+CURSOR_TIP = 22
+PRESSED_SCALE = 0.84
+PRESSED_TURN = 9
 PLAQUES = ("title", "primary", "primary_hover", "primary_disabled")
 EQUIPMENT_SIZE = (1284, 840)
 
@@ -159,6 +162,13 @@ def add_halo(picture, color):
     return halo
 
 
+def press(picture):
+    shift = CURSOR_TIP * (1 - 1 / PRESSED_SCALE)
+    matrix = (1 / PRESSED_SCALE, 0, shift, 0, 1 / PRESSED_SCALE, shift)
+    smaller = picture.transform(picture.size, Image.AFFINE, matrix, Image.BICUBIC)
+    return shade_down(smaller.rotate(PRESSED_TURN, Image.BICUBIC, center=(CURSOR_TIP,) * 2), 1.05, 1.05)
+
+
 def save_cursors(renders):
     folder = ASSETS / "cursors"
     folder.mkdir(parents=True, exist_ok=True)
@@ -169,7 +179,9 @@ def save_cursors(renders):
         picture.paste(render, (CURSOR_MARGIN,) * 2)
         cursor = outline(shade_down(picture, 1.25, 1.1), 4)
         cursor.save(folder / f"{name}.png")
-        add_halo(cursor, color).save(folder / f"{name}_bright.png")
+        bright = add_halo(cursor, color)
+        bright.save(folder / f"{name}_bright.png")
+        press(bright).save(folder / f"{name}_pressed.png")
 
 
 def save_interface(renders):

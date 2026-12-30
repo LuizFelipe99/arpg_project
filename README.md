@@ -811,7 +811,7 @@ Enfeites que não mudam dano, defesa nem drop. O botão **Cosméticos** da janel
 
 **Roupas do Bolsinho** (`data/companion_outfits.json`): Couro (a de sempre), Do Bosque, Marujo, Agasalhado, Fagulha e Noturno (chefes dos atos 1 a 5), Diabrete (vencer o Inferno) e Real (Paragon 25). Cada uma troca as cores e tem um acessório próprio, desenhado por código em `CompanionSprite`. Os amigos não veem o seu Bolsinho, como antes.
 
-**Ponteiros do mouse** (`data/cursors.json`): Adaga de Ferro (a inicial), Garra Ancestral, Fragmento do Portal e o padrão do computador. Todos liberados. A escolha fica nas configurações do computador, então vale para todos os personagens e já aparece no login. `MouseCursor` ajusta o tamanho à janela e usa a versão brilhante sobre o que dá para clicar. Para criar outro, some um modelo em `render_cursors.py`, uma cor em `compose_crypt.py` e uma linha na tabela, com a ponta no mesmo lugar:
+**Ponteiros do mouse** (`data/cursors.json`): Adaga de Ferro (a inicial), Garra Ancestral, Fragmento do Portal e o padrão do computador. Todos liberados. A escolha fica nas configurações do computador, então vale para todos os personagens e já aparece no login. `MouseCursor` ajusta o tamanho à janela e usa a versão brilhante sobre o que dá para clicar. Ao clicar, o ponteiro aperta enquanto o botão estiver pressionado e solta uma faísca curta na cor dele (`ClickEffect` e `ClickSpark`). Para criar outro, some um modelo em `render_cursors.py`, uma cor em `compose_crypt.py` e uma linha na tabela, com a ponta no mesmo lugar:
 
 ```
 python tools/art/ui/crypt/render_cursors.py --output build/cursors
