@@ -11,6 +11,7 @@ public sealed class LootClerk(GameCatalog catalog, SaveLimits limits)
     private static readonly TimeSpan PaceDuration = TimeSpan.FromMinutes(1);
 
     private readonly RiftPlanner _riftPlanner = new(catalog);
+    private readonly HourlyLootPace _hourlyPace = new(catalog, limits);
 
     public CollectLoot? Correct(CollectLoot loot)
     {
@@ -28,7 +29,8 @@ public sealed class LootClerk(GameCatalog catalog, SaveLimits limits)
         var pace = FindPace(ledger, now);
         var killCount = CountKills(loot);
         return pace.Kills + killCount <= limits.MaximumKillsPerMinute
-            && pace.Rewards + loot.Sources.Count - killCount <= limits.MaximumRewardsPerMinute;
+            && pace.Rewards + loot.Sources.Count - killCount <= limits.MaximumRewardsPerMinute
+            && _hourlyPace.Accepts(ledger, loot, now);
     }
 
     public (AccountLedger Ledger, string? Warning) Register(AccountLedger ledger, CollectLoot loot, ActionOutcome outcome, DateTimeOffset now)
@@ -56,7 +58,8 @@ public sealed class LootClerk(GameCatalog catalog, SaveLimits limits)
             LooseItems = ledger.LooseItems.Concat(items).TakeLast(limits.LooseItemCapacity).ToList(),
             LooseCurrencies = currencies,
             LooseGold = ledger.LooseGold + gold,
-            Pace = pace with { IsReported = pace.IsReported || warning is not null }
+            Pace = pace with { IsReported = pace.IsReported || warning is not null },
+            RewardHour = _hourlyPace.Advance(ledger, loot, now)
         };
         return (updatedLedger, warning);
     }

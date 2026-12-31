@@ -10,5 +10,17 @@
   "unsuspiciousItemsPerMinute": 200,
   "unsuspiciousGoldPerMinute": 500000,
   "maximumKillsPerMinute": 6000,
-  "maximumRewardsPerMinute": 300
+  "maximumRewardsPerMinute": 300,
+  "hourly": {
+    "kills": 40000,
+    "bosses": 600,
+    "treasures": 1500,
+    "riftCompletions": 120,
+    "riftBosses": 240,
+    "tormentedBosses": 120
+  },
+  "contractProofStartWeek": 202701,
+  "maximumContractPaymentsPerWeek": 12,
+  "maximumCharactersCreatedPerDay": 20,
+  "merchantRestockSeconds": 5
 }

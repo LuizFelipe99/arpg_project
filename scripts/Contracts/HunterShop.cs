@@ -39,9 +39,16 @@ public sealed class HunterShop(GameCatalog catalog, Character character, Account
         };
     }
 
+    public string? FindRejection(HunterOffer offer, HunterChoice choice)
+    {
+        var hasNoKeyRoom = offer.Kind == HunterOfferKind.TormentKey
+            && character.TormentKeys.CountRoom(TormentRules.FindKeyId(choice.BossId)) < offer.Amount;
+        return hasNoKeyRoom ? Localize("Você já carrega o máximo desta chave.") : FindRejection(offer);
+    }
+
     public ItemInstance? Buy(HunterOffer offer, HunterChoice choice)
     {
-        if (FindRejection(offer) is not null || !wallet.TrySpendHunterMarks(offer.Price))
+        if (FindRejection(offer, choice) is not null || !wallet.TrySpendHunterMarks(offer.Price))
         {
             return null;
         }

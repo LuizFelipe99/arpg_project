@@ -7,6 +7,8 @@ namespace ArpgBase.Online;
 
 public partial class BossFightChannel : Node
 {
+    private const int MaximumAnnouncementLength = 200;
+
     private GameRoom _room = null!;
     private HazardField _hazards = null!;
     private EnemyHorde _horde = null!;
@@ -90,7 +92,7 @@ public partial class BossFightChannel : Node
             return;
         }
 
-        boss.Announce(message);
+        boss.Announce(message.Left(MaximumAnnouncementLength));
     }
 
     private void ShareHazard(IHazard hazard, Element element)

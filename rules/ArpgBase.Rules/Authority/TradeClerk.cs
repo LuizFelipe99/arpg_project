@@ -1,6 +1,7 @@
 using ArpgBase.Actions;
 using ArpgBase.Items;
 using ArpgBase.Persistence;
+using ArpgBase.Players;
 
 namespace ArpgBase.Authority;
 
@@ -12,6 +13,8 @@ public sealed class TradeClerk
 {
     private const int MaximumOfferSize = 8;
     private const int MaximumFingerprintLength = 16_384;
+    private const int GroundCapacityMargin = 8;
+    private const string FullInventoryReason = "Sua mochila está cheia.";
     private const string MissingItemReason = "Um dos itens não está mais na mochila.";
     private const string MismatchReason = "A oferta mudou. Confiram os itens e confirmem de novo.";
 
@@ -28,6 +31,11 @@ public sealed class TradeClerk
 
     public async Task<ExchangeResult> PickUpAsync(CharacterSave save, PickUpItem pickUp, IItemExchange exchange)
     {
+        if (save.Inventory.Count >= Character.InventoryCapacity + GroundCapacityMargin)
+        {
+            return Refuse(save, FullInventoryReason);
+        }
+
         return await exchange.TakeFromGroundAsync(pickUp.ItemId) is { } item
             ? new ExchangeResult(GiveItems(save, [item]), ActionOutcome.Complete(item))
             : Refuse(save, "Este item não está mais no chão.");
@@ -45,10 +53,15 @@ public sealed class TradeClerk
             return Refuse(save, MissingItemReason);
         }
 
+        if (taken.Save.Inventory.Count + offer.ExpectedItems!.Count > Character.InventoryCapacity)
+        {
+            return Refuse(save, FullInventoryReason);
+        }
+
         if (await exchange.LockTradeAsync(offer.TradeId) is not { } partnerOffer)
         {
             await exchange.StoreTradeAsync(new TradeEscrow(
-                offer.TradeId, party.AccountId, party.CharacterId, taken.Items, [.. offer.ExpectedItems!]));
+                offer.TradeId, party.AccountId, party.CharacterId, taken.Items, [.. offer.ExpectedItems]));
             return new ExchangeResult(taken.Save, ActionOutcome.Complete() with { IsWaitingForPartner = true });
         }
 

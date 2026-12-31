@@ -46,7 +46,8 @@ public partial class OnlineLink : Node
     public bool IsDisconnected { get; private set; }
     public bool WouldLoseChanges => IsDisconnected && HasUnsentWork;
     public bool IsBusy => _current?.IsRequestedByPlayer == true || _playerRequests.Count > 0;
-    public bool HasUnsentWork => _current is not null || _playerRequests.Count > 0 || Saves.HasUnsentChanges;
+    public bool HasUnsentWork =>
+        _current is not null || _playerRequests.Count > 0 || _pendingLoot.Count > 0 || Saves.HasUnsentChanges;
 
     public override void _Ready()
     {
@@ -138,6 +139,7 @@ public partial class OnlineLink : Node
         while (!IsDisconnected && !_isClosed && HasUnsentWork)
         {
             _saveCountdown = 0d;
+            _lootCountdown = 0d;
             _sending = SendNextAsync();
             await _sending;
         }
@@ -180,6 +182,11 @@ public partial class OnlineLink : Node
 
     private PendingRequest? PrepareNext()
     {
+        if (MustProveDeedsFirst())
+        {
+            return CreateRequest(TakeLoot(), false);
+        }
+
         if (_playerRequests.TryDequeue(out var playerRequest))
         {
             _liveAccount?.SaveEverything();
@@ -187,7 +194,6 @@ public partial class OnlineLink : Node
             return CreateRequest(playerRequest);
         }
 
-        _pendingLoot.RemoveAll(loot => loot.Owner != _liveAccount);
         var isSaveDue = _saveCountdown <= 0d && Saves.HasUnsentChanges;
         var isLootDue = _lootCountdown <= 0d && _pendingLoot.Count > 0;
         if (!isSaveDue && !isLootDue)
@@ -209,6 +215,13 @@ public partial class OnlineLink : Node
         return CreateRequest(TakeLoot(), isSaveDue);
     }
 
+    private bool MustProveDeedsFirst()
+    {
+        return _pendingLoot.Count > 0
+            && _playerRequests.TryPeek(out var nextRequest)
+            && nextRequest.Action is CompleteContract or ClaimQuest;
+    }
+
     private PendingRequest CreateRequest(PendingRequest pending, bool includesChanges = true)
     {
         return pending with { Request = Saves.TakeRequest(pending.CharacterId, pending.Action, includesChanges) };
@@ -216,11 +229,15 @@ public partial class OnlineLink : Node
 
     private PendingRequest TakeLoot()
     {
-        var loot = _pendingLoot.Take(LootSourcesPerRequest).ToList();
+        var (characterId, _, _, owner) = _pendingLoot[0];
+        var loot = _pendingLoot
+            .Take(LootSourcesPerRequest)
+            .TakeWhile(entry => entry.CharacterId == characterId && entry.Owner == owner)
+            .ToList();
         _pendingLoot.RemoveRange(0, loot.Count);
         return new PendingRequest(
-            _liveAccount,
-            loot[0].CharacterId,
+            owner,
+            characterId,
             new CollectLoot(loot.Select(entry => entry.Source).ToList()),
             outcome =>
             {
@@ -306,7 +323,7 @@ public partial class OnlineLink : Node
 
     private void SendFinalChanges()
     {
-        if (_current is { IsRequestedByPlayer: true } or { Action: CollectLoot })
+        if (_pendingLoot.Count > 0 || _current is { IsRequestedByPlayer: true } or { Action: CollectLoot })
         {
             _catalog ??= new GameCatalog();
         }
@@ -332,6 +349,11 @@ public partial class OnlineLink : Node
 
     private PendingRequest? TakeRemaining()
     {
+        if (_pendingLoot.Count > 0)
+        {
+            return CreateRequest(TakeLoot());
+        }
+
         return Saves.HasUnsentChanges ? CreateRequest(new PendingRequest(null, null, null, _ => { })) : null;
     }
 

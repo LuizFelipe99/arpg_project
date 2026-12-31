@@ -8,8 +8,9 @@ namespace ArpgBase.Online;
 public partial class MapMechanicChannel : Node
 {
     private const int LeaderId = 1;
-    private const int MaximumTreasureRolls = 100;
-    private const float MaximumGoldMultiplier = 1000f;
+    private const int MaximumTreasureRolls = 20;
+    private const float MaximumGoldMultiplier = 100f;
+    private const float MaximumExtraRarityBonus = 5f;
 
     private readonly Dictionary<int, GuardedChest> _trackedChests = [];
     private readonly Dictionary<int, GuardedChest> _mirroredChests = [];
@@ -158,7 +159,7 @@ public partial class MapMechanicChannel : Node
             Mathf.Clamp(goldMultiplier, 0f, MaximumGoldMultiplier),
             Math.Clamp(essenceRolls, 0, MaximumTreasureRolls))
         {
-            ExtraRarityBonus = Mathf.Max(0f, extraRarityBonus)
+            ExtraRarityBonus = Mathf.Clamp(extraRarityBonus, 0f, MaximumExtraRarityBonus)
         };
         _lootSpawner.DropTreasure(position, treasure);
     }

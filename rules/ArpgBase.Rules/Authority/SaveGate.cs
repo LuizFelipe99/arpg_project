@@ -73,7 +73,11 @@ public sealed class SaveGate(GameCatalog catalog, SaveLimits limits)
             Experience = accepted.Experience,
             ParagonLevel = accepted.ParagonLevel,
             ParagonExperience = accepted.ParagonExperience,
-            ClaimedQuestIds = accepted.ClaimedQuestIds
+            ClaimedQuestIds = accepted.ClaimedQuestIds,
+            QuestProgress = accepted.QuestProgress,
+            HighestRiftLevel = accepted.HighestRiftLevel,
+            DefeatedRiftBossIds = accepted.DefeatedRiftBossIds,
+            TormentVictoryIds = accepted.TormentVictoryIds
         };
     }
 
@@ -84,7 +88,8 @@ public sealed class SaveGate(GameCatalog catalog, SaveLimits limits)
             var save = received.Characters[characterId];
             var problem = _characterInspector.FindProblem(save)
                 ?? _progressInspector.FindProblem(save)
-                ?? FindPotionProblem(accepted.Characters[characterId], save);
+                ?? FindPotionProblem(accepted.Characters[characterId], save)
+                ?? FindInventoryProblem(accepted.Characters[characterId], save);
             if (problem is not null)
             {
                 return $"{save.Name}: {problem}";
@@ -99,6 +104,13 @@ public sealed class SaveGate(GameCatalog catalog, SaveLimits limits)
         var ownedIds = new Character(accepted, catalog).PotionBelt.OwnedEffectIds;
         var unknownId = received.OwnedEffectPotionIds.FirstOrDefault(potionId => !ownedIds.Contains(potionId));
         return unknownId is null ? null : $"poção {unknownId} sem compra";
+    }
+
+    private static string? FindInventoryProblem(CharacterSave accepted, CharacterSave received)
+    {
+        return received.Inventory.Count > Math.Max(Character.InventoryCapacity, accepted.Inventory.Count)
+            ? "mochila maior do que o permitido"
+            : null;
     }
 
     private string? FindStashProblem(StashSave? accepted, StashSave? received)

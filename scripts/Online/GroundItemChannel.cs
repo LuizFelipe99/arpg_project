@@ -11,10 +11,14 @@ public partial class GroundItemChannel : Node
     private const int LeaderId = 1;
     private const ulong LifetimeMs = 600_000;
     private const double CleanupIntervalSeconds = 1d;
+    private const int MaximumItemsPerMember = 200;
 
     private readonly Dictionary<int, GroundItem> _groundItems = [];
     private readonly Dictionary<int, GroundItem> _pendingReleases = [];
     private readonly Dictionary<int, LootDrop> _visibleDrops = [];
+    private readonly Dictionary<int, Guid> _visibleItemIds = [];
+    private readonly HashSet<Guid> _offeredItemIds = [];
+    private readonly HashSet<Guid> _requestedItemIds = [];
 
     private GameRoom _room = null!;
     private LootSpawner _lootSpawner = null!;
@@ -62,6 +66,7 @@ public partial class GroundItemChannel : Node
             return;
         }
 
+        _offeredItemIds.Add(item.Id);
         RpcId(LeaderId, MethodName.ReceiveOffer, OwnPlaceKey, serializedItem, position);
     }
 
@@ -75,6 +80,7 @@ public partial class GroundItemChannel : Node
 
         _cleanupCountdown = CleanupIntervalSeconds;
         var now = Time.GetTicksMsec();
+        ForgetExpiredReleases(now);
         var abandonedIds = _groundItems.Values
             .Where(groundItem => groundItem.ExpiresAtMs <= now || !IsAnyoneAt(groundItem.PlaceKey))
             .Select(groundItem => groundItem.Id)
@@ -99,7 +105,8 @@ public partial class GroundItemChannel : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveReleaseRequest(int groundItemId, string serializedItem)
     {
-        if (SenderId != LeaderId)
+        var offeredItem = _serializer.Deserialize(serializedItem).FirstOrDefault();
+        if (SenderId != LeaderId || offeredItem is null || !_offeredItemIds.Remove(offeredItem.Id))
         {
             return;
         }
@@ -110,7 +117,8 @@ public partial class GroundItemChannel : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceiveReleased(int groundItemId)
     {
-        if (!_room.IsHost)
+        var isOwner = _pendingReleases.TryGetValue(groundItemId, out var groundItem) && groundItem.OwnerId == SenderId;
+        if (!_room.IsHost || !isOwner)
         {
             return;
         }
@@ -126,7 +134,7 @@ public partial class GroundItemChannel : Node
             return;
         }
 
-        Show(new GroundItem(groundItemId, placeKey, serializedItem, position, 0));
+        Show(new GroundItem(groundItemId, LeaderId, placeKey, serializedItem, position, 0));
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
@@ -154,7 +162,8 @@ public partial class GroundItemChannel : Node
     [Rpc(MultiplayerApi.RpcMode.AnyPeer)]
     private void ReceivePickupGrant(string serializedItem)
     {
-        if (SenderId != LeaderId)
+        var grantedItem = _serializer.Deserialize(serializedItem).FirstOrDefault();
+        if (SenderId != LeaderId || grantedItem is null || !_requestedItemIds.Remove(grantedItem.Id))
         {
             return;
         }
@@ -179,13 +188,13 @@ public partial class GroundItemChannel : Node
     private void AcceptOffer(int ownerId, string placeKey, string serializedItem, Vector2 position)
     {
         var isPlaceValid = placeKey.Length > 0 && (ownerId == OwnId ? placeKey == OwnPlaceKey : IsMemberAt(ownerId, placeKey));
-        if (!isPlaceValid || !position.IsFinite() || _serializer.Deserialize(serializedItem).Count != 1)
+        if (!isPlaceValid || CountItemsOf(ownerId) >= MaximumItemsPerMember || !position.IsFinite() || _serializer.Deserialize(serializedItem).Count != 1)
         {
             return;
         }
 
         var groundItem = new GroundItem(
-            ++_lastGroundItemId, placeKey, serializedItem, position, Time.GetTicksMsec() + LifetimeMs);
+            ++_lastGroundItemId, ownerId, placeKey, serializedItem, position, Time.GetTicksMsec() + LifetimeMs);
         _pendingReleases[groundItem.Id] = groundItem;
         if (ownerId == OwnId)
         {
@@ -272,6 +281,12 @@ public partial class GroundItemChannel : Node
             return;
         }
 
+        if (!_visibleItemIds.TryGetValue(groundItemId, out var itemId))
+        {
+            return;
+        }
+
+        _requestedItemIds.Add(itemId);
         RpcId(LeaderId, MethodName.ReceivePickupRequest, groundItemId);
     }
 
@@ -328,7 +343,7 @@ public partial class GroundItemChannel : Node
 
         if (!Character.TryCollect(item))
         {
-            Offer(item);
+            _lootSpawner.DropNear(_player, item);
             return;
         }
 
@@ -357,11 +372,13 @@ public partial class GroundItemChannel : Node
             return;
         }
 
+        _visibleItemIds[groundItem.Id] = item.Id;
         _visibleDrops[groundItem.Id] = _lootSpawner.PlaceSharedItem(groundItem.Id, item, groundItem.Position);
     }
 
     private void Hide(int groundItemId)
     {
+        _visibleItemIds.Remove(groundItemId);
         if (!_visibleDrops.Remove(groundItemId, out var lootDrop) || !IsInstanceValid(lootDrop))
         {
             return;
@@ -394,6 +411,20 @@ public partial class GroundItemChannel : Node
         }
     }
 
+    private int CountItemsOf(int ownerId)
+    {
+        return _groundItems.Values.Concat(_pendingReleases.Values).Count(groundItem => groundItem.OwnerId == ownerId);
+    }
+
+    private void ForgetExpiredReleases(ulong now)
+    {
+        var expiredIds = _pendingReleases.Values
+            .Where(groundItem => groundItem.ExpiresAtMs <= now)
+            .Select(groundItem => groundItem.Id)
+            .ToList();
+        expiredIds.ForEach(groundItemId => _pendingReleases.Remove(groundItemId));
+    }
+
     private bool IsAnyoneAt(string placeKey) => placeKey == OwnPlaceKey || _room.Presence.FindMembersAt(placeKey).Any();
 
     private bool IsMemberAt(int memberId, string placeKey) => _room.Presence.FindMembersAt(placeKey).Contains(memberId);
@@ -402,6 +433,8 @@ public partial class GroundItemChannel : Node
     {
         _groundItems.Clear();
         _pendingReleases.Clear();
+        _offeredItemIds.Clear();
+        _requestedItemIds.Clear();
         foreach (var groundItemId in _visibleDrops.Keys.ToList())
         {
             Hide(groundItemId);

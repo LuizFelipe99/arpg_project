@@ -13,9 +13,13 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
     public const int MaximumCharacterCount = 12;
     public const int MaximumNameLength = 16;
 
+    private static readonly TimeSpan CreationWindow = TimeSpan.FromDays(1);
+
     private readonly LootClerk _lootClerk = new(catalog, limits);
     private readonly TradeClerk _tradeClerk = new();
     private readonly MarketClerk _marketClerk = new(catalog);
+    private readonly ContractWitness _contractWitness = new(catalog, limits);
+    private readonly ProgressClerk _progressClerk = new(catalog);
 
     public async Task<ActionResult> RunAsync(
         AccountState state,
@@ -27,7 +31,7 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
     {
         if (action is CreateCharacter creation)
         {
-            return Create(state, creation);
+            return Create(state, creation, now);
         }
 
         if (characterId is not { } knownId || !state.Characters.TryGetValue(knownId, out var save))
@@ -42,6 +46,7 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
             MarketAction marketAction => await _marketClerk.RunAsync(state, knownId, marketAction, market, now),
             CompleteContract completion => RewardContract(state, knownId, save, completion, now),
             CollectLoot loot => Collect(state, knownId, save, loot, now),
+            RestockMerchant restock => Restock(state, knownId, save, restock, now),
             _ => Execute(state, knownId, save, action)
         };
     }
@@ -50,7 +55,14 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
     {
         var openedState = state with
         {
-            Ledger = new AccountLedger { RewardedContracts = state.Ledger.RewardedContracts, Pace = state.Ledger.Pace }
+            Ledger = state.Ledger with
+            {
+                LooseItems = [],
+                LooseCurrencies = [],
+                LooseGold = 0L,
+                MerchantCustomerId = null,
+                Merchant = new MerchantSave()
+            }
         };
         foreach (var trade in await exchange.ListTradesAsync(state.AccountId))
         {
@@ -81,7 +93,7 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
 
     private static ActionResult Refuse(AccountState state, string reason) => new(state, ActionOutcome.Fail(reason));
 
-    private ActionResult Create(AccountState state, CreateCharacter creation)
+    private ActionResult Create(AccountState state, CreateCharacter creation, DateTimeOffset now)
     {
         var name = creation.Name?.Trim() ?? string.Empty;
         if (name.Length is 0 or > MaximumNameLength || name.Any(char.IsControl))
@@ -99,20 +111,45 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
             return Refuse(state, "Classe desconhecida.");
         }
 
+        var recentCreations = state.Ledger.CharacterCreations
+            .Where(createdAt => now - createdAt < CreationWindow)
+            .ToList();
+        if (recentCreations.Count >= limits.MaximumCharactersCreatedPerDay)
+        {
+            return Refuse(state, "Personagens demais criados hoje. Tente de novo amanhã.");
+        }
+
         var save = new CharacterFactory(catalog, Random.Shared).Create(name, characterClass);
         return new ActionResult(
-            state.WithCharacter(save.Id, save),
+            state.WithCharacter(save.Id, save) with
+            {
+                Ledger = state.Ledger with { CharacterCreations = [.. recentCreations, now] }
+            },
             ActionOutcome.Complete() with { CreatedCharacterId = save.Id });
     }
 
     private ActionResult RewardContract(
         AccountState state, Guid characterId, CharacterSave save, CompleteContract completion, DateTimeOffset now)
     {
-        var weekPrefix = $"{ContractWeek.FindKey(now.UtcDateTime)}:";
-        var rewardKey = $"{weekPrefix}{characterId:N}:{completion.ContractId}";
+        var weekKey = ContractWeek.FindKey(now.UtcDateTime);
+        var weekPrefix = ContractWitness.CreateWeekPrefix(weekKey);
+        var rewardKey = ContractWitness.CreateKey(weekKey, characterId, completion.ContractId);
         if (state.Ledger.RewardedContracts.Contains(rewardKey))
         {
             return Refuse(state, "Este contrato já foi pago.");
+        }
+
+        var paymentCount = state.Ledger.RewardedContracts.Count(key =>
+            key.StartsWith(weekPrefix, StringComparison.Ordinal)
+            && key.EndsWith($":{completion.ContractId}", StringComparison.Ordinal));
+        if (paymentCount >= limits.MaximumContractPaymentsPerWeek)
+        {
+            return Refuse(state, "A conta já recebeu este contrato vezes demais nesta semana.");
+        }
+
+        if (!_contractWitness.HasProof(state.Ledger, characterId, completion.ContractId, now))
+        {
+            return Refuse(state, "O servidor ainda não viu este contrato ser cumprido.");
         }
 
         var result = Execute(state, characterId, save, completion);
@@ -141,12 +178,34 @@ public sealed class AccountAuthority(GameCatalog catalog, SaveLimits limits)
 
         if (!_lootClerk.IsWithinPace(state.Ledger, correctedLoot, now))
         {
-            return Refuse(state, "Recompensas demais em um minuto.") with { PaceWarning = "loot recusado por excesso" };
+            return Refuse(state, "Recompensas demais em pouco tempo.") with { PaceWarning = "loot recusado por excesso" };
         }
 
         var result = Execute(state, characterId, save, correctedLoot);
         var (ledger, warning) = _lootClerk.Register(result.State.Ledger, correctedLoot, result.Outcome, now);
-        return result with { State = result.State with { Ledger = ledger }, PaceWarning = warning };
+        var recordedState = result.State.WithCharacter(
+            characterId, _progressClerk.Record(result.State.Characters[characterId], correctedLoot));
+        return result with
+        {
+            State = recordedState with { Ledger = _contractWitness.Record(ledger, characterId, correctedLoot, now) },
+            PaceWarning = warning
+        };
+    }
+
+    private ActionResult Restock(
+        AccountState state, Guid characterId, CharacterSave save, RestockMerchant restock, DateTimeOffset now)
+    {
+        var restockInterval = TimeSpan.FromSeconds(limits.MerchantRestockSeconds);
+        if (state.Ledger.MerchantRestockedAt is { } restockedAt && now - restockedAt < restockInterval)
+        {
+            return Refuse(state, "A mercadora ainda está arrumando a banca.");
+        }
+
+        var result = Execute(state, characterId, save, restock);
+        return result with
+        {
+            State = result.State with { Ledger = result.State.Ledger with { MerchantRestockedAt = now } }
+        };
     }
 
     private ActionResult Execute(AccountState state, Guid characterId, CharacterSave save, GameAction action)

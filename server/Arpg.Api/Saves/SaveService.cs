@@ -119,7 +119,7 @@ public sealed class SaveService(
                 changes = Receive(batch);
             }
 
-            action = request.Action is { } content ? SaveDocuments.Receive<GameAction>(content) : null;
+            action = request.Action is { } content ? SaveDocuments.ReceiveAction(content) : null;
             return true;
         }
         catch (Exception exception) when (exception is JsonException or NotSupportedException or ArgumentException)
