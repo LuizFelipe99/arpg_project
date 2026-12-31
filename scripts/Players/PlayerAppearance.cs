@@ -3,6 +3,7 @@ using ArpgBase.Core;
 using ArpgBase.Items;
 using ArpgBase.Players.Motions;
 using ArpgBase.Skills;
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.Players;
@@ -34,6 +35,12 @@ public sealed class PlayerAppearance
     private const float CombatStanceSeconds = 0.35f;
     private const float EngageSpeed = 18f;
     private const float RelaxSpeed = 5f;
+    private const float StrideStretch = 0.012f;
+    private const float BreathStretch = 0.008f;
+    private const float MaximumBounce = 0.09f;
+    private const float StartBounce = 0.9f;
+    private const float StopBounce = -1.1f;
+    private const float LandingBounce = -2.2f;
 
     private static readonly Color PaleSteel = new(0.86f, 0.89f, 0.94f);
 
@@ -68,6 +75,10 @@ public sealed class PlayerAppearance
     private int _frameIndex;
     private bool _isShieldSkill;
     private int _attackIndex;
+    private bool _isAirborne;
+    private float _bounceStretch = 1f;
+    private Spring _leanSpring = new(150f, 15f);
+    private Spring _bounceSpring = new(320f, 20f);
 
     public PlayerAppearance(Sprite2D body, Sprite2D weapon, PlayerLook look, GameCatalog catalog)
     {
@@ -99,6 +110,12 @@ public sealed class PlayerAppearance
 
     public void Lift(float heightRatio)
     {
+        if (_isAirborne && heightRatio <= 0f)
+        {
+            _bounceSpring.Push(LandingBounce);
+        }
+
+        _isAirborne = heightRatio > 0f;
         var lift = Vector2.Up * LeapHeight * heightRatio * _playback.LeapHeight;
         _body.Position += lift;
         _weapon.Position += lift;
@@ -167,7 +184,7 @@ public sealed class PlayerAppearance
             aimDirection * pose.Forward + Vector2.Up * pose.Lift,
             Mathf.DegToRad(pose.Lean * side + _runLean),
             Mathf.DegToRad(pose.Roll * side),
-            pose.Stretch);
+            pose.Stretch * _bounceStretch);
         PlaceBody(stance);
         ShowBodyFrame(pose, side);
         _body.Modulate = new Color(tint * _skin.Brightness, tint.A);
@@ -231,7 +248,7 @@ public sealed class PlayerAppearance
 
     private void AddEffect(CanvasItem effect)
     {
-        new SpellVisuals(_catalog.SpellBrightness).Register(effect);
+        new SpellVisuals(_catalog.SpellBrightness, _catalog.Visuals).Register(effect);
         _body.GetParent().AddChild(effect);
     }
 
@@ -252,10 +269,32 @@ public sealed class PlayerAppearance
     {
         var isWalking = velocity.LengthSquared() > WalkingSpeedSquared;
         var step = isWalking ? elapsedSeconds * FindWalkPace(velocity) : elapsedSeconds;
+        if (isWalking != _isWalking)
+        {
+            _bounceSpring.Push(isWalking ? StartBounce : StopBounce);
+        }
+
         _animationSeconds = isWalking == _isWalking ? _animationSeconds + step : 0f;
         _isWalking = isWalking;
         var targetLean = Mathf.Clamp(velocity.X * RunLeanPerSpeed, -MaximumRunLean, MaximumRunLean);
-        _runLean = Mathf.MoveToward(_runLean, targetLean, RunLeanSpeed * elapsedSeconds);
+        if (!VisualQuality.IsEnhanced)
+        {
+            _runLean = Mathf.MoveToward(_runLean, targetLean, RunLeanSpeed * elapsedSeconds);
+            _bounceStretch = 1f;
+            return;
+        }
+
+        AdvanceSprings(targetLean, elapsedSeconds);
+    }
+
+    private void AdvanceSprings(float targetLean, float elapsedSeconds)
+    {
+        _leanSpring.Advance(targetLean, elapsedSeconds);
+        _bounceSpring.Advance(0f, elapsedSeconds);
+        _runLean = _leanSpring.Value;
+        var stride = _isWalking ? Mathf.Cos(_animationSeconds * BobSpeed * 2f) * StrideStretch : 0f;
+        var breath = _isWalking ? 0f : Mathf.Sin(_animationSeconds * IdleSwaySpeed) * BreathStretch;
+        _bounceStretch = 1f + Mathf.Clamp(_bounceSpring.Value, -MaximumBounce, MaximumBounce) - stride + breath;
     }
 
     private float FindWalkPace(Vector2 velocity)

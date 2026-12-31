@@ -190,6 +190,13 @@ use_skill_4={
 2d/default_gravity=0.0
 common/physics_interpolation=true
 
+[shader_globals]
+
+emission={
+"type": "float",
+"value": 1.0
+}
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=2

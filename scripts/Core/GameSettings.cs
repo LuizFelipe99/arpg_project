@@ -17,6 +17,7 @@ public static class GameSettings
     public static event Action? LootFilterChanged;
     public static event Action? SpellBrightnessChanged;
     public static event Action? QuestDisplayChanged;
+    public static event Action? VisualsChanged;
 
     public static float Volume => Current.Volume;
     public static float MusicVolume => Current.MusicVolume;
@@ -26,6 +27,7 @@ public static class GameSettings
     public static bool ShowsManaBar => Current.ShowsManaBar;
     public static bool ShowsWeather => Current.ShowsWeather;
     public static bool ReducesFlashes => Current.ReducesFlashes;
+    public static bool EnhancesVisuals => Current.EnhancesVisuals;
     public static float SpellBrightness => Current.SpellBrightness;
     public static bool ShowsFrameRate => Current.ShowsFrameRate;
     public static bool AbbreviatesDamage => Current.AbbreviatesDamage;
@@ -106,6 +108,14 @@ public static class GameSettings
     {
         _current = Current with { ReducesFlashes = reducesFlashes };
         Save();
+        VisualsChanged?.Invoke();
+    }
+
+    public static void ChangeVisuals(bool enhancesVisuals)
+    {
+        _current = Current with { EnhancesVisuals = enhancesVisuals };
+        Save();
+        VisualsChanged?.Invoke();
     }
 
     public static void ChangeSpellBrightness(float spellBrightness)
@@ -256,5 +266,6 @@ public static class GameSettings
         GameLanguage Language = GameLanguage.Portuguese,
         bool AbbreviatesDamage = true,
         ChatPlacement? ChatPlacement = null,
-        string? CursorId = null);
+        string? CursorId = null,
+        bool EnhancesVisuals = true);
 }

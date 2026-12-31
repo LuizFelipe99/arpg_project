@@ -10,6 +10,7 @@ uniform sampler2D border_noise : repeat_enable, filter_linear_mipmap;
 uniform sampler2D liquid_tones : repeat_enable, filter_linear_mipmap;
 uniform vec4 liquid_colors[3] : source_color;
 uniform vec4 crust_color : source_color;
+global uniform float emission;
 
 void fragment() {
     vec2 world = area_origin + UV * area_size;
@@ -24,5 +25,7 @@ void fragment() {
     vec3 crust = mix(crust_color.rgb * 0.35, crust_color.rgb, smoothstep(0.42, 0.5, depth) * (1.0 - smoothstep(0.52, 0.59, depth)));
     float softness = max(fwidth(depth), 0.004);
     COLOR.rgb = mix(crust, flow, smoothstep(0.59 - softness, 0.59 + softness, depth));
+    float heat = max(flow.r - flow.b, 0.0) * smoothstep(0.59, 0.72, depth);
+    COLOR.rgb *= 1.0 + (emission - 1.0) * heat;
     COLOR.a = smoothstep(0.41 - softness, 0.41 + softness, depth);
 }

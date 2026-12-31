@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.Items;
@@ -56,6 +57,7 @@ public partial class LootDrop : Pickup
     public override void _EnterTree()
     {
         base._EnterTree();
+        Emissive.Register(this);
         GameSettings.LootFilterChanged += ApplyLootFilter;
         ApplyLootFilter();
     }

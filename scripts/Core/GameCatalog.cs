@@ -11,6 +11,7 @@ using ArpgBase.Players;
 using ArpgBase.Players.Motions;
 using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
+using ArpgBase.Visuals;
 using ArpgBase.World;
 
 namespace ArpgBase.Core;
@@ -72,6 +73,7 @@ public sealed class GameCatalog
     public StatLimits StatLimits { get; } = Load<StatLimits>("stat_limits");
     public TownPortalRules TownPortal { get; } = Load<TownPortalRules>("town_portal");
     public SpellBrightnessRules SpellBrightness { get; } = Load<SpellBrightnessRules>("spell_brightness");
+    public VisualRules Visuals { get; } = Load<VisualRules>("visuals");
     public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");

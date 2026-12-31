@@ -12,4 +12,9 @@ public sealed record EnemyAnimation(
     AnimationTrack Death,
     string? EliteTexturePath = null,
     AnimationTrack? RunDown = null,
-    AnimationTrack? RunUp = null);
+    AnimationTrack? RunUp = null,
+    string? SheetPath = null,
+    float Density = EnemyAnimation.StandardDensity)
+{
+    public const float StandardDensity = 4f;
+}

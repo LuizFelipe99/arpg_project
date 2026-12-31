@@ -101,6 +101,7 @@ public partial class Boss : Enemy
 
     public void Unleash(IHazard hazard)
     {
+        ShowStrike(Center.DirectionTo(Hazards.LocalPlayer.GlobalPosition));
         Hazards.Add(hazard, Definition.AttackElement);
     }
 
@@ -220,8 +221,9 @@ public partial class Boss : Enemy
         }
 
         _secondsUntilMelt = MeltInterval;
-        Unleash(new BurningGroundHazard(
-            [GlobalPosition], MeltRadius, MeltWarningSeconds, MeltSeconds, Traits.OrbDamage));
+        var meltedGround = new BurningGroundHazard(
+            [GlobalPosition], MeltRadius, MeltWarningSeconds, MeltSeconds, Traits.OrbDamage);
+        Hazards.Add(meltedGround, Definition.AttackElement);
     }
 
     public void Discard(Enemy minion)

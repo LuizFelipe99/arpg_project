@@ -48,9 +48,9 @@ public sealed class FireBreathHazard(
             return;
         }
 
-        DrawFan(field, CurrentAngle - HalfWidth, HalfWidth * 2f, 1f, new Color(BurningGroundHazard.FlameColor, 0.45f));
-        DrawFan(field, CurrentAngle - HalfWidth * 0.6f, HalfWidth * 1.2f, 0.85f, new Color(BurningGroundHazard.FlameColor.Lightened(0.35f), 0.5f));
-        DrawFan(field, CurrentAngle - HalfWidth * 0.28f, HalfWidth * 0.56f, 0.6f, new Color(1f, 0.92f, 0.62f, 0.55f));
+        DrawFan(field, CurrentAngle - HalfWidth, HalfWidth * 2f, 1f, new Color(BurningGroundHazard.FlameColor, 0.28f));
+        var clearReach = origin.DistanceTo(FindRayEnd(field.Layout, CurrentAngle, reach));
+        HazardPaint.DrawFlameJet(field, origin, CurrentAngle, clearReach, HalfWidth, _elapsedSeconds);
     }
 
     public HazardMessage Describe() =>

@@ -7,7 +7,6 @@ public sealed class BurningGroundHazard(
 {
     private const float TickSeconds = 0.5f;
     private const float FadeSeconds = 0.8f;
-    private const float FlickerSpeed = 7f;
 
     public static readonly Color FlameColor = new(1f, 0.42f, 0.1f);
     private static readonly Color CharColor = new(0.16f, 0.05f, 0.03f);
@@ -44,14 +43,12 @@ public sealed class BurningGroundHazard(
         {
             if (isWarning)
             {
-                field.DrawCircle(spots[spotIndex], radius, new Color(HazardField.WarningColor, 0.22f));
+                HazardPaint.DrawWarning(field, spots[spotIndex], radius, _elapsedSeconds / warningSeconds);
                 continue;
             }
 
-            var flicker = 0.85f + 0.15f * Mathf.Sin(_elapsedSeconds * FlickerSpeed + spotIndex * 1.7f);
             field.DrawCircle(spots[spotIndex], radius, new Color(CharColor, 0.6f * fade));
-            field.DrawCircle(spots[spotIndex], radius * 0.78f * flicker, new Color(FlameColor, 0.5f * fade));
-            field.DrawCircle(spots[spotIndex], radius * 0.38f * flicker, new Color(FlameColor.Lightened(0.5f), 0.55f * fade));
+            HazardPaint.DrawFlames(field, spots[spotIndex], radius, _elapsedSeconds, spotIndex, fade);
         }
     }
 

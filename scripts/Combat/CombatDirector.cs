@@ -6,6 +6,7 @@ using ArpgBase.Items;
 using ArpgBase.Players;
 using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.Combat;
@@ -17,6 +18,11 @@ public partial class CombatDirector : Node2D
     private const float ShotSpreadRadians = 0.14f;
     private const int AttackChainCount = 1;
     private const float SwingHalfAngle = 0.95f;
+    private const float ContactLightening = 0.35f;
+    private const int ContactSparkCount = 5;
+    private const int CriticalSparkCount = 12;
+    private const float ContactSparkSpeed = 300f;
+    private const float CriticalSparkSpeed = 460f;
 
     private static readonly Color CriticalColor = new(1f, 0.82f, 0.25f);
     private static readonly Color DangerColor = new(1f, 0.35f, 0.35f);
@@ -46,19 +52,21 @@ public partial class CombatDirector : Node2D
     public void Initialize(GameCatalog catalog, Random random, SoundBoard soundBoard)
     {
         _sounds = new CombatSounds(soundBoard);
-        _spellVisuals = new SpellVisuals(catalog.SpellBrightness);
-        _spellEffects = CreateSpellEffects();
+        _spellVisuals = new SpellVisuals(catalog.SpellBrightness, catalog.Visuals);
+        _spellEffects = CreateSpellEffects(catalog.Visuals);
         _damageDealer = new DamageDealer(catalog, _horde, _spellEffects, random);
         _spellCaster = new SpellCaster(new SpellToolkit(
             _damageDealer, _horde, _spellEffects, random, LaunchProjectile, AddArea));
         _horde.EnemyDamaged += ShowEnemyDamage;
         _horde.EnemyDied += HandleEnemyDeath;
         GameSettings.SpellBrightnessChanged += RefreshSpellVisuals;
+        GameSettings.VisualsChanged += RefreshSpellVisuals;
     }
 
     public override void _ExitTree()
     {
         GameSettings.SpellBrightnessChanged -= RefreshSpellVisuals;
+        GameSettings.VisualsChanged -= RefreshSpellVisuals;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -108,9 +116,12 @@ public partial class CombatDirector : Node2D
         }
     }
 
-    private CombatEffects CreateSpellEffects()
+    private CombatEffects CreateSpellEffects(VisualRules visualRules)
     {
-        var spellEffects = new CombatEffects { UseParentMaterial = true, ShowBehindParent = true };
+        var lights = new SpellLights();
+        lights.Initialize(visualRules);
+        _effects.CallDeferred(Node.MethodName.AddChild, lights);
+        var spellEffects = new CombatEffects { UseParentMaterial = true, ShowBehindParent = true, Lights = lights };
         _spellVisuals.Register(spellEffects);
         _effects.CallDeferred(Node.MethodName.AddChild, spellEffects);
         return spellEffects;
@@ -237,6 +248,7 @@ public partial class CombatDirector : Node2D
 
         var position = enemy.Center + Vector2.Up * 30f;
         var elementColor = hit.Source.Character.GetPalette(hit.Element).Main;
+        ShowContact(enemy, hit, elementColor);
         if (hit.Amount < 0.5f)
         {
             _effects.ShowText(position, Localize("Imune"), ImmuneColor, 13);
@@ -260,7 +272,27 @@ public partial class CombatDirector : Node2D
         }
 
         var text = resistance < 0f ? Localize($"{amount} fraco!") : amount;
-        _effects.ShowText(position, text, resistance < 0f ? WeakColor : color, resistance < 0f ? fontSize + 2 : fontSize);
+        _effects.ShowText(
+            position,
+            text,
+            resistance < 0f ? WeakColor : color,
+            resistance < 0f ? fontSize + 2 : fontSize,
+            hit.IsCritical);
+    }
+
+    private void ShowContact(Enemy enemy, DamageHit hit, Color color)
+    {
+        if (!VisualQuality.IsEnhanced || hit.IsPeriodic || hit.Amount < 0.5f)
+        {
+            return;
+        }
+
+        _spellEffects.EmitSpray(
+            enemy.Center,
+            hit.Direction,
+            color.Lightened(ContactLightening),
+            hit.IsCritical ? CriticalSparkCount : ContactSparkCount,
+            hit.IsCritical ? CriticalSparkSpeed : ContactSparkSpeed);
     }
 
     private void HandleEnemyDeath(Enemy enemy, DamageHit hit)
