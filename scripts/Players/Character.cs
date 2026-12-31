@@ -314,10 +314,14 @@ public sealed class Character
     public IEnumerable<UniqueEffect> FindEquipmentEffects(SkillDefinition skill)
     {
         return ListEquippedDefinitions()
-            .Select(definition => definition.Unique?.Effect)
-            .OfType<UniqueEffect>()
+            .SelectMany(definition => definition.Unique?.Effects ?? [])
             .Concat(EquippedSets.ListSkillEffects())
             .Where(effect => effect.SkillId == skill.Id);
+    }
+
+    public IEnumerable<UniquePower> ListEquippedPowers()
+    {
+        return ListEquippedDefinitions().SelectMany(definition => definition.Unique?.GrantedPowers ?? []);
     }
 
     private IEnumerable<ItemDefinition> ListEquippedDefinitions()

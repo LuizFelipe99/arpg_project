@@ -7,7 +7,8 @@ public enum LootHighlight
     None,
     Unique,
     Build,
-    Profane
+    Profane,
+    Heroic
 }
 
 public sealed record LootItem(

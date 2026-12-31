@@ -161,6 +161,7 @@ public partial class WorldMapPanel : PanelContainer
             MapZoneState.Current => Localize($"{zone.Name}: você está aqui.") + DescribeExperienceGap(zone),
             MapZoneState.BossLair => Localize($"{zone.Name}: covil do chefe do Ato {zone.Act}. Só se chega a pé.")
                 + DescribeBossUniques(zone)
+                + DescribeBossHeroics(zone)
                 + DescribeBossBuilds(zone),
             _ => $"{DescribeAvailableZone(zone)} {(IsTravelAllowed ? ZoneTravelHint : ZoneViewOnlyHint)}"
         };
@@ -168,11 +169,26 @@ public partial class WorldMapPanel : PanelContainer
 
     private string DescribeBossUniques(ZoneDefinition zone)
     {
-        var uniqueNames = zone.Enemies
-            .SelectMany(enemy => _catalog.FindBossUniques(enemy.EnemyId))
-            .Select(unique => _character.FoundUniqueIds.Contains(unique.Id) ? unique.Name : Localize("??? (ainda não encontrado)"))
+        var uniques = zone.Enemies.SelectMany(enemy => _catalog.FindBossUniques(enemy.EnemyId)).ToList();
+        return uniques.Count == 0 ? string.Empty : Localize($" Únicos: {DescribeDiscoveries(uniques)}.");
+    }
+
+    private string DescribeBossHeroics(ZoneDefinition zone)
+    {
+        var heroics = zone.Enemies.SelectMany(enemy => _catalog.FindBossHeroics(enemy.EnemyId)).ToList();
+        return heroics.Count == 0
+            ? string.Empty
+            : Localize($" Heroicos (a partir do Pesadelo): {DescribeDiscoveries(heroics)}.");
+    }
+
+    private string DescribeDiscoveries(IReadOnlyList<ItemDefinition> definitions)
+    {
+        var foundNames = definitions
+            .Where(definition => _character.FoundUniqueIds.Contains(definition.Id))
+            .Select(definition => definition.Name)
             .ToList();
-        return uniqueNames.Count == 0 ? string.Empty : Localize($" Únicos: {string.Join(", ", uniqueNames)}.");
+        var missingCount = definitions.Count - foundNames.Count;
+        return string.Join(", ", missingCount == 0 ? foundNames : foundNames.Append(Localize($"{missingCount} por descobrir")));
     }
 
     private string DescribeBossBuilds(ZoneDefinition zone)

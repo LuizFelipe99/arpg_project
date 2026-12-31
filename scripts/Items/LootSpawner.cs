@@ -148,6 +148,11 @@ public partial class LootSpawner : Node2D
                 SpawnItem(item, position);
                 _effects.ShowText(position + Vector2.Up * 60f, Localize("Item único!"), rarityColor, 24);
                 return;
+            case LootHighlight.Heroic:
+                var heroicPosition = position + Vector2.Up * ScatterDistance;
+                SpawnItem(item, heroicPosition);
+                _effects.ShowText(heroicPosition + Vector2.Up * 60f, Localize("Item heroico!"), rarityColor, 28);
+                return;
             case LootHighlight.Profane:
                 SpawnItem(item, position);
                 _effects.ShowText(position + Vector2.Up * 90f, Localize("Item profano!"), rarityColor, 24);

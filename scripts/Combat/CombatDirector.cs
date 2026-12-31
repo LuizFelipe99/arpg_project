@@ -278,7 +278,7 @@ public partial class CombatDirector : Node2D
         }
 
         hit.Source.Vitals.Heal(character.Stats.LifeOnKill);
-        hit.Source.Style.RecordKill(DamageDealer.MeasureTarget(enemy, hit.Source));
+        hit.Source.RecordKill(DamageDealer.MeasureTarget(enemy, hit.Source));
         if (!hit.IsDeathEffect)
         {
             _damageDealer.TriggerDeathEffects(enemy, hit.Source);

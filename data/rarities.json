@@ -84,5 +84,22 @@
     "isAnnouncedToEveryone": true,
     "maximumSockets": 2,
     "isUnique": true
+  },
+  {
+    "id": "heroic",
+    "name": "Heroico",
+    "colorHex": "d77bff",
+    "weight": 0,
+    "affixCount": 5,
+    "powerMultiplier": 1.8,
+    "saleValue": 1200,
+    "stockWeight": 0,
+    "isSoldInBulk": false,
+    "isAlwaysShownOnGround": true,
+    "isAnnouncedToEveryone": true,
+    "maximumSockets": 3,
+    "isUnique": true,
+    "minimumRoll": 0.6,
+    "description": "5 bônus altos, 2 efeitos e 2 atributos únicos"
   }
 ]

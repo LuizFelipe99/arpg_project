@@ -17,6 +17,9 @@ namespace ArpgBase.Core;
 
 public sealed class GameCatalog
 {
+    private const string UniqueRarityId = "unique";
+    private const string HeroicRarityId = "heroic";
+
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web)
     {
         Converters = { new JsonStringEnumConverter() }
@@ -49,6 +52,7 @@ public sealed class GameCatalog
             Name = unique.Name,
             ClassId = unique.ClassId,
             AffixClassId = GetClassOrDefault(unique.ClassId).LootClassId,
+            FamilyId = null,
             Unique = unique
         });
         var buildItems = BuildRules.Builds.SelectMany(build => build.BaseItemIds.Select(baseItemId =>
@@ -74,6 +78,7 @@ public sealed class GameCatalog
     public SpellBrightnessRules SpellBrightness { get; } = Load<SpellBrightnessRules>("spell_brightness");
     public MapMechanicRules MapMechanics { get; } = Load<MapMechanicRules>("map_mechanics");
     public EffectPotionRules EffectPotions { get; } = Load<EffectPotionRules>("effect_potions");
+    public IReadOnlyList<ItemPowerDefinition> ItemPowers { get; } = LoadTable<ItemPowerDefinition>("item_powers");
     public UniqueRules UniqueRules { get; } = Load<UniqueRules>("uniques");
     public SlotAffinityRules SlotAffinities { get; } = Load<SlotAffinityRules>("slot_affinities");
     public BuildRules BuildRules { get; } = Load<BuildRules>("builds");
@@ -245,11 +250,20 @@ public sealed class GameCatalog
 
     public ItemDefinition? FindItem(string itemId) => _itemsById.GetValueOrDefault(itemId);
 
-    public RarityDefinition UniqueRarity => Rarities.First(rarity => rarity.IsUnique);
+    public RarityDefinition UniqueRarity => GetRarity(UniqueRarityId);
+
+    public RarityDefinition HeroicRarity => GetRarity(HeroicRarityId);
+
+    public ItemPowerDefinition GetItemPower(ItemPowerKind kind) => ItemPowers.Single(power => power.Kind == kind);
 
     public IReadOnlyList<ItemDefinition> FindBossUniques(string bossEnemyId)
     {
-        return Items.Where(item => item.Unique?.BossEnemyId == bossEnemyId).ToList();
+        return Items.Where(item => item.Unique is { IsHeroic: false } unique && unique.BossEnemyId == bossEnemyId).ToList();
+    }
+
+    public IReadOnlyList<ItemDefinition> FindBossHeroics(string bossEnemyId)
+    {
+        return Items.Where(item => item.Unique is { IsHeroic: true } heroic && heroic.BossEnemyId == bossEnemyId).ToList();
     }
 
     public IReadOnlyList<ItemDefinition> FindBossBuildItems(string bossEnemyId)

@@ -18,6 +18,7 @@
     <Compile Include="$(Scripts)Rifts/*.cs" LinkBase="Rifts" />
     <Compile Include="$(Scripts)Skills/*.cs" LinkBase="Skills" />
     <Compile Include="$(Scripts)Persistence/*.cs" LinkBase="Persistence" />
+    <Compile Include="$(Scripts)Players/Powers/*.cs" LinkBase="Players/Powers" />
     <Compile Include="$(Scripts)Players/Styles/*.cs" LinkBase="Players/Styles" />
   </ItemGroup>
   <ItemGroup>
@@ -65,6 +66,8 @@
     <Compile Include="$(Scripts)Players/Motions/Hero*.cs" LinkBase="Players/Motions" />
     <Compile Include="$(Scripts)Players/ICosmetic.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PlayerLook.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/PlayerVitals.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Players/ResourcePool.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBelt.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/PotionBeltSave.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/SkinDefinition.cs" LinkBase="Players" />

@@ -20,6 +20,81 @@ Referência para criar e equilibrar itens. Os números valem o que está em `dat
 
 Nyxhar, o chefe final das Fendas, solta itens de todas as builds.
 
+## Atributos únicos
+
+Só Únicos e Heroicos têm. O valor é fixo, não é sorteado, e fica em `powers` de `data/uniques.json`; as regras de cada tipo ficam em `data/item_powers.json`. Atributos iguais em duas peças não somam: vale o maior.
+
+| Atributo | O que faz | Únicos | Heroicos |
+|---|---|---|---|
+| Carrasco | +X% de dano em inimigos com 35% da vida ou menos. | 20% a 22% | 35% a 40% |
+| Primeiro Sangue | +X% de dano em inimigos com 80% da vida ou mais. | 25% | 40% a 45% |
+| Ferida Aberta | +X% de dano em inimigos queimando, sangrando, envenenados, lentos de frio, atordoados ou amaldiçoados. | 12% | 22% |
+| Última Fúria | Quanto menos vida você tem, mais dano causa: até +X%. | 35% a 40% | 50% a 55% |
+| Transbordo | +X% de dano enquanto sua mana está em 80% ou mais. | 15% | 20% a 22% |
+| Revide | Ao ser atingido, causa +X% de dano por 3 s. | 25% a 28% | 45% a 50% |
+| Impulso | Depois da esquiva, causa +X% de dano por 3 s. | 25% a 28% | 35% a 40% |
+| Frenesi | Cada abate dá +X% de dano por 5 s, até 6 vezes. | 4% a 4,5% | 5% a 6% |
+| Olhar Fixo | Cada acerto sem crítico dá +X% de chance crítica, até 10 vezes. O crítico zera. | 3% | 5% a 6% |
+| Crescendo | Depois de 3 magias, a próxima causa +X% de dano. Invocações não contam. | 60% a 70% | 100% |
+| Colheita do Tempo | Cada abate adianta em X s a recarga de todas as magias, no máximo uma vez a cada 0,25 s. | 0,15 s | 0,3 s |
+| Pacto de Sangue | Magias de mana custam 2% da vida máxima em vez de mana e causam +X% de dano. Invocações não mudam. | - | 30% a 35% |
+
+| Único | Especialização | Chefe | Atributo |
+|---|---|---|---|
+| Cajado de Ignaroth | Elementalista | Ignaroth | Ferida Aberta 12% |
+| Machado da Brasa Eterna | Viking | Ignaroth | Frenesi 4% |
+| Tridente de Morvanna | Elementalista | Morvanna | Transbordo 15% |
+| Escudo da Maré Viva | Viking | Morvanna | Revide 25% |
+| Varinha do Inverno Eterno | Elementalista | Eiravel | Transbordo 15% |
+| Elmo da Rainha Gélida | Viking | Eiravel | Última Fúria 35% |
+| Coração Forjado | Elementalista | Vulkhar | Crescendo 60% |
+| Martelo de Vulkhar | Viking | Vulkhar | Carrasco 20% |
+| Sabre da Brasa Eterna | Duelista | Ignaroth | Frenesi 4% |
+| Rapieira da Maré Viva | Duelista | Morvanna | Olhar Fixo 3% |
+| Capuz da Rainha Gélida | Duelista | Eiravel | Impulso 25% |
+| Lâmina de Vulkhar | Duelista | Vulkhar | Primeiro Sangue 25% |
+| Cajado do Abalo | Ceifador | Gorrak | Primeiro Sangue 25% |
+| Elmo de Gorrak | Guardião | Gorrak | Revide 25% |
+| Arco Sísmico | Saraivada | Gorrak | Ferida Aberta 12% |
+| Varinha da Tecelã | Ceifador | Vexara | Colheita do Tempo 0,15 s |
+| Rapieira do Vazio | Duelista | Vexara | Impulso 25% |
+| Arco das Cópias | Atirador de Elite | Vexara | Olhar Fixo 3% |
+| Cajado do Arauto | Necromante | Morvhal | Ferida Aberta 12% |
+| Machado da Peste | Viking | Morvhal | Frenesi 4% |
+| Arco Pestilento | Peçonha | Morvhal | Carrasco 20% |
+| Amuleto das Engrenagens | Necromante | Kael'thar | Colheita do Tempo 0,15 s |
+| Espada do Segundo Tique | Viking | Kael'thar | Última Fúria 35% |
+| Arco do Relojoeiro | Atirador de Elite | Kael'thar | Crescendo 60% |
+| Coração Partido das Fendas | Elementalista | Nyxhar | Crescendo 70% |
+| Elmo dos Quatro Selos | Guardião | Nyxhar | Última Fúria 40% |
+| Arco da Convergência | Peçonha | Nyxhar | Frenesi 4,5% |
+| Cajado do Eclipse | Ceifador | Umbrael | Carrasco 22% |
+| Égide sem Luz | Guardião | Umbrael | Revide 28% |
+| Arco da Noite Eterna | Saraivada | Umbrael | Impulso 28% |
+
+## Heroicos
+
+| Heroico | Especialização | Peça | Chefe | Efeitos | Atributos |
+|---|---|---|---|---|---|
+| Manto das Três Tormentas | Elementalista | Armadura | Nyxhar | Bola de Fogo se parte em 4 explosões menores e causa 15% mais dano. Tempestade em Cadeia se divide a cada salto, com 4 alvos a mais, e causa 15% mais dano. | Crescendo 100%, Transbordo 20% |
+| Pacto de Cinzas | Elementalista | Anel | Ignaroth | Manto Ígneo dispara 3 fagulhas contra os inimigos próximos a cada pulso e causa 15% mais dano. Cada meteoro da Chuva de Meteoros deixa o chão em chamas e causa 15% mais dano. | Pacto de Sangue 35%, Última Fúria 50% |
+| Foice do Último Suspiro | Ceifador | Arma | Umbrael | Colheita ceifa em volta de você, em círculo completo, e causa 15% mais dano. Passo Sombrio golpeia outra vez onde você chega e causa 15% mais dano. | Carrasco 40%, Impulso 35% |
+| Coroa das Almas Famintas | Ceifador | Capacete | Vexara | Abismo dispara 4 almas contra os inimigos próximos a cada pulso e causa 15% mais dano. Chuva de Almas amaldiçoa os inimigos atingidos e causa 15% mais dano. | Frenesi 6%, Colheita do Tempo 0,3 s |
+| Tomo da Legião | Necromante | Escudo | Morvhal | Erguer Esqueletos chama 2 esqueletos a mais, e todos causam 10% mais dano. Explosão Pútrida estoura duas vezes e causa 15% mais dano. | Ferida Aberta 22%, Última Fúria 50% |
+| Anel da Praga Viva | Necromante | Anel | Kael'thar | Praga faz os inimigos atingidos explodirem e causa 15% mais dano. Chuva Tóxica deixa poças de veneno onde cai e causa 15% mais dano. | Colheita do Tempo 0,3 s, Frenesi 5% |
+| Cinturão do Ragnarök | Viking | Cinto | Vulkhar | Redemoinho de Machados puxa os inimigos para dentro dele e causa 15% mais dano. Ragnarök termina em uma grande explosão e causa 15% mais dano. | Frenesi 6%, Última Fúria 55% |
+| Presa do Urso Ancião | Viking | Amuleto | Eiravel | Chuva de Machados cai em volta de você, te acompanha, solta 2 machados a mais e causa 15% mais dano. Golpe Brutal acerta em volta de você, em círculo completo, e causa 15% mais dano. | Revide 45%, Carrasco 35% |
+| Bastião do Juramento | Guardião | Escudo | Gorrak | Escudo Arremessado volta para a sua mão, ferindo de novo no caminho, e causa 15% mais dano. Muralha de Escudos lança 3 estilhaços contra os inimigos próximos a cada pulso e causa 15% mais dano. | Revide 50%, Última Fúria 50% |
+| Couraça dos Ancestrais | Guardião | Armadura | Nyxhar | Juízo dos Ancestrais cai de novo duas vezes logo depois e causa 15% mais dano. Retaliação explode duas vezes e causa 15% mais dano. | Crescendo 100%, Primeiro Sangue 40% |
+| Valsa das Lâminas | Duelista | Anel | Vexara | Dança das Lâminas lança 3 lâminas contra os inimigos próximos a cada pulso e causa 15% mais dano. Investida corta uma segunda vez logo depois e causa 15% mais dano. | Impulso 40%, Olhar Fixo 5% |
+| Veredito do Duelo | Duelista | Arma | Umbrael | Mil Cortes se concentra em um único alvo, com 3 golpes a mais, e causa 15% mais dano. Estocada faz os inimigos atingidos explodirem e causa 15% mais dano. | Primeiro Sangue 45%, Carrasco 35% |
+| Aljava do Dilúvio | Saraivada | Cinto | Morvanna | As flechas do Tiro Múltiplo se partem em 4 ao acertar e causam 15% mais dano. As flechas da Tempestade de Aço quicam e caem de novo mais adiante, e causam 15% mais dano. | Crescendo 100%, Frenesi 5% |
+| Passos da Tempestade | Saraivada | Botas | Eiravel | Rolamento solta 10 flechas em volta de você e causa 15% mais dano. Flecha Explosiva dispara 2 flechas a mais, sem perder dano. | Impulso 40%, Colheita do Tempo 0,3 s |
+| Presa da Víbora Rainha | Peçonha | Amuleto | Morvanna | Flecha Envenenada deixa um rastro de veneno no chão e causa 15% mais dano. Ferroada salta para mais 2 inimigos e causa 15% mais dano. | Ferida Aberta 22%, Carrasco 35% |
+| Manto do Miasma | Peçonha | Armadura | Morvhal | Nuvem Tóxica persegue os inimigos sozinha, dura 30% mais e causa 15% mais dano. Toxina Letal puxa os inimigos próximos para o centro e causa 15% mais dano. | Transbordo 22%, Frenesi 5% |
+| Olho do Horizonte | Atirador de Elite | Capacete | Gorrak | Tiro Preciso ricocheteia em mais 3 inimigos e causa 15% mais dano. Tiro Pesado se concentra em um único alvo, com 3 disparos a mais, e causa 15% mais dano. | Olhar Fixo 6%, Primeiro Sangue 40% |
+| Arco do Juramento Final | Atirador de Elite | Arma | Kael'thar | Rajada Marcada dispara de novo duas vezes logo depois e causa 15% mais dano. Disparo Final faz os inimigos atingidos explodirem e causa 15% mais dano. | Pacto de Sangue 30%, Carrasco 35% |
+
 ## Conjuntos
 
 Os itens de build são também as peças dos **conjuntos**: usar peças da mesma build ao mesmo tempo dá bônus com 2, 4 e 6. Cada conjunto cobre todas as peças do corpo (o escudo só no da Muralha), então com 6 sobram pelo menos 2 espaços para itens únicos. Os bônus somam com os aprimoramentos e os únicos da mesma magia. Ficam em `tiers` de `data/builds.json`.

@@ -45,6 +45,7 @@ public sealed class StatusEffects
     public bool IsImmobilized => IsFrozen || IsStunned;
     public bool IsChilled => IsImmobilized || _chillTimeLeft > 0f;
     public bool IsCursed => _curseTimeLeft > 0f;
+    public bool IsAfflicted => IsBurning || IsPoisoned || IsBleeding || IsChilled || IsCursed;
     public float SpeedMultiplier => IsImmobilized ? 0f : IsChilled ? 1f - _slow : 1f;
     public float DamageTakenMultiplier => IsCursed ? 1f + _curseBonus : 1f;
 

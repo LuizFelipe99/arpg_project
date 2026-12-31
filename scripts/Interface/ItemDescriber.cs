@@ -125,9 +125,24 @@ public sealed class ItemDescriber(GameCatalog catalog, Character character)
         }
 
         var bossName = catalog.GetEnemy(unique.BossEnemyId).Name;
-        return Localize($"\n\n[color=#3fe0b0]Efeito único:[/color] {unique.Effect.Description}"
-            + $"\n[color=#{MutedColorHex}]Exclusivo de {bossName}[/color]"
-            + $"\n\n[color=#{LoreColorHex}]“{unique.Lore}”[/color]");
+        var effectLines = unique.Effects.Select(effect => DescribeEffect(effect, unique.IsHeroic));
+        var powerLines = unique.GrantedPowers.Select(DescribePower);
+        return $"\n\n{string.Join("\n", effectLines.Concat(powerLines))}"
+            + Localize($"\n[color=#{MutedColorHex}]Exclusivo de {bossName}[/color]"
+                + $"\n\n[color=#{LoreColorHex}]“{unique.Lore}”[/color]");
+    }
+
+    private string DescribeEffect(UniqueEffect effect, bool isHeroic)
+    {
+        return isHeroic
+            ? Localize($"[color=#{catalog.HeroicRarity.ColorHex}]Efeito heroico:[/color] {effect.Description}")
+            : Localize($"[color=#{catalog.UniqueRarity.ColorHex}]Efeito único:[/color] {effect.Description}");
+    }
+
+    private string DescribePower(UniquePower power)
+    {
+        var definition = catalog.GetItemPower(power.Kind);
+        return $"[color=#{definition.ColorHex}]{definition.Name}:[/color] {definition.Describe(power.Value)}";
     }
 
     private string DescribeSockets(ItemInstance item)
