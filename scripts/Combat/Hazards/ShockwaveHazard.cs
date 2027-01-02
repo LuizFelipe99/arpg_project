@@ -63,8 +63,7 @@ public sealed class ShockwaveHazard(Vector2 origin, float windupSeconds, float d
 
         DrawShelters(field, 0.22f);
         var radius = WaveRadius;
-        field.DrawArc(origin, radius, 0f, Mathf.Tau, 96, new Color(WaveColor, 0.85f), WaveThickness);
-        field.DrawArc(origin, Mathf.Max(0f, radius - WaveThickness), 0f, Mathf.Tau, 96, new Color(WaveColor, 0.3f), WaveThickness);
+        HazardPaint.DrawWave(field, origin, radius, WaveThickness, WaveColor);
     }
 
     private void DrawWindup(HazardField field, float progress)

@@ -227,6 +227,15 @@ No canto superior esquerdo fica a moldura do herói (`PlayerFrame`): retrato num
 
 O controle **Brilho das magias**, de 0% a 100% (padrão 100%), é o meio-termo: em vez de esconder efeitos, ele deixa mais fracos e mais escuros todos os efeitos de ataques e magias do jogador: projéteis, explosões, ondas e impactos, áreas que ficam no chão (fogo, auras, círculos, chuvas), raios, cortes, rastros, o brilho e o círculo mágico do herói e faíscas. A mudança vale na hora, sem reiniciar. Com 0%, as magias continuam aparecendo de leve (20% de opacidade e 55% do brilho), para o jogador saber onde estão. Como a cor também escurece, efeitos que somam luz somam menos, e fogo empilhado não estoura a tela de branco. Os avisos dos perigos dos chefes, os inimigos, os lacaios invocados, os itens no chão, os números de dano, as barras de vida e a interface nunca mudam. No co-op, cada jogador usa a própria configuração para as magias de todos na tela dele. Funciona junto com **Sem clarões nem efeitos de área**. O valor fica em `GameSettings` e em `user://settings.json`; configurações antigas abrem em 100%. Os mínimos ficam em `data/spell_brightness.json`, a conta em `SpellBrightnessRules`, e `SpellVisuals` aplica a cor aos efeitos (um `CombatEffects` só para magias e o grupo `spell_visuals`).
 
+**Visual aprimorado.** A chave **Visual aprimorado (luz, impacto e movimento)**, nas Configurações, vem ligada e pode ser desligada na hora. Ela controla:
+
+- **Luz em HDR (só no PC):** `SceneGrade` liga o HDR 2D e uma curva de tons única para todos os mapas, com sombras levemente frias e luzes quentes. Só o que brilha de verdade (magias, lava, tochas, portais, itens no chão e ataques de chefe) ganha halo. A interface fica de fora. Os números estão em `data/visuals.json`.
+- **Luz das magias:** os impactos iluminam o chão e os personagens por um instante (`SpellLights`), até 6 luzes no PC e 2 no celular.
+- **Impacto:** faíscas na direção do golpe, recuo do corpo atingido, corpo empurrado ao morrer e número do crítico com um salto curto. Sem tremor de câmera.
+- **Movimento:** `BodyMotion` dá a monstros, chefes e invocações inclinação ao correr, respiração, virada suave e avanço no ataque. O herói ganha inclinação e pouso com mola (`Spring`).
+
+Com **Sem clarões** ligado, halo e luzes caem para os valores `calm`. Item que deve brilhar se registra em `Emissive`.
+
 **Dano abreviado.** **Abreviar o dano na tela**, em Configurações, vem ligado: a partir de 10.000, os números que sobem dos monstros aparecem como 10k, 12,5k, 250k, 1M e 2,5M (`DamageText`), arredondados para baixo. Muda só o texto, nunca o dano. O DPS da ficha, a descrição das magias e o boneco de treino continuam com o valor completo.
 
 ## Celular
@@ -437,7 +446,7 @@ A janela das Fendas tem duas abas: **Níveis** e **Chefes**. A aba Chefes mostra
 
 Os chefes ficam em `data/rift_bosses.json` (nível, arena, piso, cenário, cores, mecânicas mostradas na aba e recompensa). O monstro fica em `data/enemies.json` e os números das mecânicas em `data/bosses.json`.
 
-**Gorrak, o Abalo da Terra** (Fenda 5) é um colosso de pedra (`tools/art/generate_bosses.py`), com 2,5 vezes a vida base de Vulkhar:
+**Gorrak, o Abalo da Terra** (Fenda 5) é um colosso de pedra, com 2,5 vezes a vida base de Vulkhar:
 
 - **Salto Sísmico:** marca o lugar onde vai cair (círculo vermelho no centro e anel tracejado de tremor em volta) e cai 1,25 s depois. O centro causa dano alto e **paralisa** por 1,6 s. O anel causa 30% do dano e paralisa por 1 s. O dash desvia. Ao cair, o chão racha e sobe poeira; a câmera não treme.
 - **Chuva de Estalactites:** marca de 4 a 6 pontos, sendo até 2 perto do herói. As pedras caem depois de 1,6 s, causam dano e ficam no chão como rochas (no máximo 8; a mais antiga se desfaz).
@@ -479,7 +488,7 @@ O topo do endgame. Regras em `data/torment.json`:
   As quatro usam explosões, raios e esporos que já existiam (`HazardSequenceAction`), então o co-op já mostra tudo igual para todos. O dano e o raio de cada uma ficam em `tormentDamage` e `tormentRadius`, em `data/bosses.json`.
 - **Drops do Tormento:** o baú do Tormento (`reward`), chance de item Profano (35%), +30% de chance do único do chefe e 1 Essência da Ascensão.
 - **Selos:** a primeira vitória no Tormento de cada chefe dá um Selo (`TormentVictoryIds` no save, marcado com um ponto rosa no caminho). Saves antigos abrem sem Selos e sem chaves.
-- **Chefe final:** com os quatro Selos, abre-se **Nyxhar, o Coração da Fenda**, o quinto ponto do caminho. Não gasta chave e tem a força de uma Fenda 30 (`finalFightRiftLevel`). Mistura as mecânicas dos quatro (`ConvergencePattern`): na fase 1, Salto Sísmico, Poças do Vazio e Estalactites; na fase 2, Nuvem da Peste, Ponteiros, Esporos e Cópias do Vazio; na fase 3, as quatro mecânicas do Tormento, dois Saltos e o Colapso. Sempre solta um item Profano e 1 Essência da Ascensão, além dos três únicos exclusivos dele (Coração Partido das Fendas, Elmo dos Quatro Selos e Arco da Convergência), que também saem pelos fragmentos na mercadora. A arte é própria, em `tools/art/generate_bosses.py`: `python tools/art/generate_bosses.py 0 nyxhar` gera só ele.
+- **Chefe final:** com os quatro Selos, abre-se **Nyxhar, o Coração da Fenda**, o quinto ponto do caminho. Não gasta chave e tem a força de uma Fenda 30 (`finalFightRiftLevel`). Mistura as mecânicas dos quatro (`ConvergencePattern`): na fase 1, Salto Sísmico, Poças do Vazio e Estalactites; na fase 2, Nuvem da Peste, Ponteiros, Esporos e Cópias do Vazio; na fase 3, as quatro mecânicas do Tormento, dois Saltos e o Colapso. Sempre solta um item Profano e 1 Essência da Ascensão, além dos três únicos exclusivos dele (Coração Partido das Fendas, Elmo dos Quatro Selos e Arco da Convergência), que também saem pelos fragmentos na mercadora.
 - **Co-op:** quem abre a sala usa a chave, e os amigos entram com Ir até o grupo, que mostra "chefe da Fenda nível 5 no Tormento" ou "chefe final das Fendas". O modo da luta vai junto com a expedição, então `ProtocolVersion` subiu para 17. Cada jogador ganha o próprio Selo.
 
 ### Contratos da semana e Caçadora
@@ -879,6 +888,8 @@ Cada chefe dos atos tem uma ideia própria, que muda a cada terço da vida. Os n
 - **Passo sombrio:** ele some, aparece de um lado do herói e corta em linha até o outro lado. São 3, 4 ou 5 cortes conforme a fase.
 - **Espiral de sombras:** quatro braços de círculos nascem no chefe e giram para fora. Na fase 3 são duas seguidas, a segunda para o outro lado.
 - **Eclipse** (abre as fases 2 e 3): a arena escurece e três círculos de luz aparecem. Quem estiver fora da luz no fim do aviso leva um golpe muito forte. As luzes mudam de lugar a cada onda: duas na fase 2 e três na fase 3. O primeiro aviso dura 3,4 s e os outros, 2,2 s.
+
+Os dez chefes, os cristais, os espelhos de gelo e os esporos são desenhados por `tools/art/illustrated/generate_bosses.py`, com a mesma caneta vetorial dos moradores (`pen.py`): `cd tools/art/illustrated` e `python generate_bosses.py gorrak` (sem nome gera todos; precisa de `cairocffi`). Cada chefe tem quatro animações de 8 quadros (parado, andando, atacando e caindo), definidas pela pose em `boss_pose.py`. As folhas ficam em `assets/bosses` (`sheetPath` e `density` em `data/enemies.json`) e a figura parada, em `assets/sprites`. O gerador antigo, abaixo, só vale para o tentáculo e a lanterna.
 
 Os chefes e lacaios de arte própria são gerados por `tools/art/generate_bosses.py`, com cada parte do corpo sombreada como volume iluminado do alto à esquerda (`tools/art/shaded_shapes.py`): Ignaroth (obsidiana com veios de lava, chifres e boca em brasa), Vulkhar (golem de ferro e latão com fornalha no peito, agora com arte própria em `forge_heart.png`, sem o tom vermelho emprestado do Ignaroth), Morvanna (cabeça de espinhos de coral, olhos dourados e tentáculos com ventosas), Eiravel (coroa de gelo, cabelo escuro, vestido com pregas e geada), Umbrael (manto escuro, rosto vazio e coroa dourada) e as peças das lutas: cristal da Brasa Viva, tentáculo, reflexo de gelo e lanterna sombria. As feras próprias (`assets/pixel_crawler/beasts`) ganham volume com `tools/art/shade_beasts.py`, que sombreia cada quadro pela distância até a borda, com luz puxada para o amarelo e sombra para o roxo, sem mudar a silhueta nem a animação; as folhas originais ficam em `tools/art/beast_references`.
 

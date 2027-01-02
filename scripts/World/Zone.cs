@@ -1,4 +1,5 @@
 using ArpgBase.Core;
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.World;
@@ -191,6 +192,7 @@ public partial class Zone : Node2D
         {
             var torch = PlaceScene<Node2D>(_torchScene, this, ZoneLayout.ToPosition(torchCell));
             torch.GetNode<PointLight2D>("Light").Color = lightColor;
+            Emissive.Register(torch.GetNode<Sprite2D>("Body"));
         }
     }
 

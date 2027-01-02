@@ -1,3 +1,4 @@
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.World;
@@ -15,6 +16,12 @@ public partial class Portal : Interactable
     public void Paint(Color color)
     {
         _portalColor = color;
+    }
+
+    public override void _EnterTree()
+    {
+        base._EnterTree();
+        Emissive.Register(this);
     }
 
     public override void _Draw()

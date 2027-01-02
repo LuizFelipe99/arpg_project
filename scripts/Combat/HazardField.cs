@@ -1,6 +1,7 @@
 using ArpgBase.Combat.Hazards;
 using ArpgBase.Enemies;
 using ArpgBase.Players;
+using ArpgBase.Visuals;
 using ArpgBase.World;
 using Godot;
 
@@ -33,6 +34,11 @@ public partial class HazardField : Node2D
     public bool HasLivingBoss => _horde.Boss is { IsAlive: true };
 
     public bool IsBossVulnerable => _horde.Boss is { IsAlive: true, IsVulnerable: true };
+
+    public override void _Ready()
+    {
+        Emissive.Register(this);
+    }
 
     public void Watch(EnemyHorde horde)
     {

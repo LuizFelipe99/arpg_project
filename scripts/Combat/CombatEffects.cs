@@ -1,6 +1,7 @@
 using ArpgBase.Combat.Visuals;
 using ArpgBase.Core;
 using ArpgBase.Skills;
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.Combat;
@@ -35,6 +36,11 @@ public partial class CombatEffects : Node2D
     private const float WaveMergeRatio = 0.6f;
     private const float ReducedWaveOpacity = 0.65f;
     private const float LinkSeconds = 0.34f;
+    private const float SpraySpread = 0.75f;
+    private const float ImpactLightSeconds = 0.34f;
+    private const float BoltLightRadius = 90f;
+    private const float PopSeconds = 0.13f;
+    private const float PopScale = 0.55f;
 
     private readonly List<Particle> _particles = [];
     private readonly List<FloatingText> _floatingTexts = [];
@@ -47,6 +53,8 @@ public partial class CombatEffects : Node2D
     private readonly FlashLimiter _flashLimiter = new();
 
     private int _impactCount;
+
+    public SpellLights? Lights { get; init; }
 
     private int ActiveFlashCount => _explosions.Count + _slashes.Count;
 
@@ -74,7 +82,28 @@ public partial class CombatEffects : Node2D
         }
     }
 
-    public void ShowText(Vector2 position, string text, Color color, int fontSize)
+    public void EmitSpray(Vector2 position, Vector2 direction, Color color, int particleCount, float speed)
+    {
+        var requestedCount = GameSettings.ReducesFlashes ? (particleCount + 1) / 2 : particleCount;
+        var particleLimit = GameSettings.ReducesFlashes ? ReducedMaximumParticles : MaximumParticles;
+        var allowedCount = Math.Min(requestedCount, particleLimit - _particles.Count);
+        var spread = direction == Vector2.Zero ? Mathf.Pi : SpraySpread;
+        var centerAngle = direction.Angle();
+        for (var particleIndex = 0; particleIndex < allowedCount; particleIndex++)
+        {
+            var heading = Vector2.FromAngle(centerAngle + _random.RandfRange(-spread, spread));
+            var lifetime = _random.RandfRange(0.14f, 0.34f);
+            _particles.Add(new Particle(
+                position,
+                heading * speed * _random.RandfRange(0.45f, 1f),
+                color,
+                _random.RandfRange(2.5f, 5f),
+                lifetime,
+                lifetime));
+        }
+    }
+
+    public void ShowText(Vector2 position, string text, Color color, int fontSize, bool isEmphasized = false)
     {
         const float lifetime = 0.7f;
         var jitter = new Vector2(_random.RandfRange(-14f, 14f), _random.RandfRange(-6f, 6f));
@@ -84,7 +113,7 @@ public partial class CombatEffects : Node2D
         }
 
         var width = ThemeDB.FallbackFont.GetStringSize(text, fontSize: fontSize).X;
-        _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, width, lifetime, lifetime));
+        _floatingTexts.Add(new FloatingText(position + jitter, text, color, fontSize, width, lifetime, lifetime, isEmphasized));
     }
 
     public void PlayImpact(Vector2 position, float radius, EffectSheet sheet, ElementPalette palette)
@@ -99,6 +128,7 @@ public partial class CombatEffects : Node2D
         impact.TreeExited += () => _impactCount--;
         _impactCount++;
         AddChild(impact);
+        Lights?.Shine(position, radius, palette.Main, ImpactLightSeconds);
     }
 
     public bool ShowExplosion(Vector2 position, float radius, ElementPalette palette, bool isWarning = false)
@@ -132,6 +162,7 @@ public partial class CombatEffects : Node2D
 
     public void ShowBolt(Vector2 origin, Vector2 destination, ElementPalette palette)
     {
+        Lights?.Shine(destination, BoltLightRadius, palette.Main, BoltSeconds);
         _bolts.Add(new Bolt(LightningShape.Create(origin, destination, _random), palette, BoltSeconds));
     }
 
@@ -176,6 +207,7 @@ public partial class CombatEffects : Node2D
         spellEffect.Initialize(spec);
         AddChild(spellEffect);
         _spellEffects.Add(spellEffect);
+        Lights?.Shine(spec.Position, spec.Radius, spec.Palette.Main, spec.Seconds);
         return spellEffect;
     }
 
@@ -186,6 +218,7 @@ public partial class CombatEffects : Node2D
         _particles.Clear();
         _floatingTexts.Clear();
         _explosions.Clear();
+        Lights?.Clear();
         ClearSpellEffects();
         QueueRedraw();
     }
@@ -339,12 +372,26 @@ public partial class CombatEffects : Node2D
         foreach (var text in _floatingTexts)
         {
             var opacity = Mathf.Min(1f, text.RemainingSeconds / text.LifetimeSeconds * 2f);
-            var textPosition = text.Position + Vector2.Left * text.Width / 2f;
+            var textPosition = Vector2.Left * text.Width / 2f;
+            DrawSetTransform(text.Position, 0f, Vector2.One * FindTextScale(text));
             DrawStringOutline(font, textPosition, text.Content, fontSize: text.FontSize, size: TextOutlineSize,
                 modulate: new Color(0f, 0f, 0f, opacity));
             DrawString(font, textPosition, text.Content, fontSize: text.FontSize,
                 modulate: new Color(text.Color, opacity));
         }
+
+        DrawSetTransform(Vector2.Zero);
+    }
+
+    private static float FindTextScale(FloatingText text)
+    {
+        if (!text.IsEmphasized || !VisualQuality.IsEnhanced)
+        {
+            return 1f;
+        }
+
+        var popRatio = Mathf.Max(0f, 1f - (text.LifetimeSeconds - text.RemainingSeconds) / PopSeconds);
+        return 1f + PopScale * popRatio * popRatio;
     }
 
     private void AdvanceParticles(float elapsedSeconds)
@@ -450,5 +497,6 @@ public partial class CombatEffects : Node2D
         int FontSize,
         float Width,
         float RemainingSeconds,
-        float LifetimeSeconds);
+        float LifetimeSeconds,
+        bool IsEmphasized);
 }

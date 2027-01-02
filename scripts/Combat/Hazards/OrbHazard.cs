@@ -8,10 +8,14 @@ public sealed class OrbHazard(Vector2 origin, Vector2 velocity, float damage, fl
     private const float OrbRadius = 11f;
     private const float PlayerRadius = 14f;
 
+    private readonly ElementPalette _palette = HazardPaint.CreatePalette(color);
+
     private Vector2 _position = origin;
+    private float _elapsedSeconds;
 
     public bool Advance(HazardField field, float elapsedSeconds)
     {
+        _elapsedSeconds += elapsedSeconds;
         _position += velocity * elapsedSeconds;
         var hasHitPlayer = field.HitPlayersWithin(_position, OrbRadius + PlayerRadius, damage, slow);
         return hasHitPlayer || !field.Layout.IsWalkable(ZoneLayout.ToCell(_position));
@@ -19,10 +23,7 @@ public sealed class OrbHazard(Vector2 origin, Vector2 velocity, float damage, fl
 
     public void Draw(HazardField field)
     {
-        field.DrawCircle(_position, OrbRadius * 1.9f, new Color(color, 0.25f));
-        field.DrawCircle(_position, OrbRadius + 2f, color.Darkened(0.65f));
-        field.DrawCircle(_position, OrbRadius, color);
-        field.DrawCircle(_position, OrbRadius * 0.5f, color.Lightened(0.7f));
+        HazardPaint.DrawOrb(field, _position, OrbRadius, velocity, _elapsedSeconds, _palette);
     }
 
     public HazardMessage Describe() => HazardMessage.Of(HazardKind.Orb, [_position, velocity], damage, slow) with { Tint = color };

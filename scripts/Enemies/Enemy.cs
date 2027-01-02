@@ -1,6 +1,7 @@
 using ArpgBase.Combat;
 using ArpgBase.Core;
 using ArpgBase.Players;
+using ArpgBase.Visuals;
 using ArpgBase.World;
 using Godot;
 
@@ -43,6 +44,9 @@ public partial class Enemy : CharacterBody2D
     private EnemyAnimator? _animator;
     private Color _baseTint = Colors.White;
     private Vector2 _bodyRestPosition;
+    private Vector2 _bodyScale;
+    private BodyMotion _motion = null!;
+    private Vector2 _lastHitDirection;
     private Vector2 _knockback;
     private float _damage;
     private float _groupHealthMultiplier = 1f;
@@ -236,6 +240,33 @@ public partial class Enemy : CharacterBody2D
     public void Animate(float elapsedSeconds)
     {
         _animator?.Advance(elapsedSeconds);
+        if (!VisualQuality.IsEnhanced)
+        {
+            PlaceBodyPlainly();
+            return;
+        }
+
+        var visualSeconds = Status.IsFrozen ? 0f : elapsedSeconds * Status.SpeedMultiplier;
+        var pose = _motion.Advance(IsAwake ? Velocity : Vector2.Zero, _facesLeft, visualSeconds);
+        _body.Position = pose.Place(_bodyRestPosition) + Vector2.Up * AirHeight;
+        _body.Rotation = pose.Lean;
+        _body.Scale = _bodyScale * pose.Stretch;
+        _body.FlipH = _motion.FacesLeft;
+    }
+
+    private void PlaceBodyPlainly()
+    {
+        var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
+        _body.Position = _bodyRestPosition + Vector2.Up * (Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight + AirHeight);
+        _body.Rotation = 0f;
+        _body.Scale = _bodyScale;
+        _body.FlipH = _facesLeft;
+    }
+
+    protected void ShowStrike(Vector2 direction)
+    {
+        _animator?.PlayAttack();
+        _motion.Strike(direction);
     }
 
     public void Collapse(DamageHit hit)
@@ -273,7 +304,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         AttackCount = state.AttackCount;
-        _animator?.PlayAttack();
+        ShowStrike(_facesLeft ? Vector2.Left : Vector2.Right);
     }
 
     public void SettleMirroredAttacks(int attackCount)
@@ -316,7 +347,7 @@ public partial class Enemy : CharacterBody2D
     public FallenBody? CreateFallenBody()
     {
         return Definition.Animation is { } animation
-            ? FallenBody.Create(Position, _body, animation.Death)
+            ? FallenBody.Create(Position, _body, animation.Death, VisualQuality.IsEnhanced ? _lastHitDirection : Vector2.Zero)
             : null;
     }
 
@@ -391,11 +422,9 @@ public partial class Enemy : CharacterBody2D
     {
         _hopTime += elapsedSeconds * HopSpeed * Status.SpeedMultiplier;
         _flashTimeLeft = Mathf.Max(0f, _flashTimeLeft - elapsedSeconds);
-        var hopHeight = Definition.Speed > 0f && _animator is null ? HopHeight : 0f;
-        _body.Position = _bodyRestPosition + Vector2.Up * (Mathf.Abs(Mathf.Sin(_hopTime)) * hopHeight + AirHeight);
+        _facesLeft = facesLeft;
         _body.Modulate = _flashTimeLeft > 0f ? GetHitTint() : _baseTint * GetStatusTint();
         _body.SelfModulate = BodyShade;
-        _body.FlipH = facesLeft;
         _animator?.UpdateMovement(Velocity, Velocity.Length() > MinimumRunningSpeed, Status.SpeedMultiplier);
     }
 
@@ -473,6 +502,8 @@ public partial class Enemy : CharacterBody2D
         }
 
         _flashTimeLeft = FlashDuration;
+        _lastHitDirection = hit.Direction;
+        _motion.Recoil(hit.Direction);
         _knockback = hit.Direction * KnockbackSpeed * Definition.KnockbackFactor / _scaleMultiplier;
     }
 
@@ -480,16 +511,22 @@ public partial class Enemy : CharacterBody2D
     {
         var visualScale = Definition.Scale * _scaleMultiplier;
         var texture = TextureCache.Load(
-            HasEliteTexture ? Definition.Animation!.EliteTexturePath! : Definition.TexturePath);
+            HasEliteTexture
+                ? Definition.Animation!.EliteTexturePath!
+                : Definition.Animation?.SheetPath ?? Definition.TexturePath);
+        var density = Definition.Animation?.Density ?? ArtResolution.SpriteDensity;
         var bodyHeight = Definition.Animation?.BodyHeight ?? Mathf.RoundToInt(texture.GetHeight() / ArtResolution.SpriteDensity);
         _halfSize = bodyHeight / 2f * visualScale;
         _body = GetNode<Sprite2D>("Body");
         _body.Texture = texture;
-        _body.Scale = Vector2.One * visualScale / ArtResolution.SpriteDensity;
+        _bodyScale = Vector2.One * visualScale / density;
+        _body.Scale = _bodyScale;
+        _body.PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
         _body.Modulate = _baseTint;
         _bodyRestPosition = Vector2.Up * _halfSize * BodyLift;
         _body.Position = _bodyRestPosition;
         ConfigureAnimation(bodyHeight);
+        _motion = new BodyMotion(_halfSize, visualScale, _animator is not null);
         ShowEliteTrait();
 
         HurtRadius = _halfSize * 0.85f;
@@ -540,7 +577,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         var frameHeight = _body.Texture.GetHeight() / animation.RowCount;
-        _body.Offset = Vector2.Up * (frameHeight - bodyHeight * ArtResolution.SpriteDensity * BodyLift) / 2f;
+        _body.Offset = Vector2.Up * (frameHeight - bodyHeight * animation.Density * BodyLift) / 2f;
         _animator = new EnemyAnimator();
         _animator.Initialize(_body, animation);
     }
@@ -594,7 +631,7 @@ public partial class Enemy : CharacterBody2D
 
         _attackCooldown = Definition.AttackInterval;
         AttackCount++;
-        _animator?.PlayAttack();
+        ShowStrike(Center.DirectionTo(steering.TargetPosition));
         if (Definition.IsRanged)
         {
             ShotFired?.Invoke(this, Center.DirectionTo(steering.TargetPosition));

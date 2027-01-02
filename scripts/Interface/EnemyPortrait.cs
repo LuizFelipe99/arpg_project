@@ -43,7 +43,7 @@ public partial class EnemyPortrait : Control
 
     private void Paint(Texture2D texture, EnemyDefinition enemy, bool isDiscovered)
     {
-        var animation = enemy.Animation;
+        var animation = enemy.Animation is { SheetPath: null } sheet ? sheet : null;
         var frameHeight = texture.GetHeight() / (float)(animation?.RowCount ?? 1);
         var frameWidth = texture.GetWidth() / (float)(animation?.ColumnCount ?? 1);
         var bodyHeight = animation?.BodyHeight * ArtResolution.SpriteDensity ?? frameHeight;

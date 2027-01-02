@@ -1,0 +1,20 @@
+{
+  "exposure": 1.5,
+  "whitePoint": 2.4,
+  "contrast": 1.04,
+  "saturation": 1.06,
+  "shadowColorHex": "07070f",
+  "middleColorHex": "82807c",
+  "highlightColorHex": "fffaf0",
+  "vignetteOpacity": 0.3,
+  "glowIntensity": 0.85,
+  "glowStrength": 1.0,
+  "glowThreshold": 1.02,
+  "emission": 1.55,
+  "calmGlowIntensity": 0.65,
+  "calmEmission": 1.35,
+  "spellLightEnergy": 0.95,
+  "calmSpellLightEnergy": 0.45,
+  "maximumSpellLights": 6,
+  "maximumMobileSpellLights": 2
+}

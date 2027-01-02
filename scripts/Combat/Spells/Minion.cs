@@ -2,6 +2,7 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Players;
 using ArpgBase.Skills;
+using ArpgBase.Visuals;
 using Godot;
 
 namespace ArpgBase.Combat.Spells;
@@ -17,6 +18,7 @@ public partial class Minion : Node2D, IDecoy
     private const float RecallDistance = 900f;
     private const float SlotTolerance = 14f;
     private const float FadeSeconds = 0.4f;
+    private const float BodyHalfSize = 30f;
     private const float BurstRadius = 110f;
 
     private static readonly AnimationRow Idle = new(0, 4, 6f);
@@ -24,6 +26,7 @@ public partial class Minion : Node2D, IDecoy
     private static readonly AnimationRow Strike = new(2, 5, 14f);
 
     private readonly Sprite2D _sprite = new();
+    private readonly BodyMotion _motion = new(BodyHalfSize, 1f, true);
 
     private MinionOrders _orders = null!;
     private SpellToolkit _toolkit = null!;
@@ -35,6 +38,8 @@ public partial class Minion : Node2D, IDecoy
     private float _attackCooldown;
     private float _windupLeft;
     private float _frameClock;
+    private bool _facesLeft;
+    private Vector2 _previousPosition;
     private AnimationRow _row = Idle;
 
     private SkillCast Cast => _orders.Cast;
@@ -54,6 +59,7 @@ public partial class Minion : Node2D, IDecoy
         Key = new MinionKey(orders.Squad.Definition.Id, index);
         Follow(orders);
         GlobalPosition = Summoner.GlobalPosition + _slotOffset;
+        _previousPosition = GlobalPosition;
         DressSprite(orders.Squad.Definition);
     }
 
@@ -219,7 +225,7 @@ public partial class Minion : Node2D, IDecoy
             return;
         }
 
-        _sprite.FlipH = target.Center.X < GlobalPosition.X;
+        _facesLeft = target.Center.X < GlobalPosition.X;
         if (_attackCooldown > 0f)
         {
             return;
@@ -235,6 +241,7 @@ public partial class Minion : Node2D, IDecoy
         _windupLeft = _orders.Squad.Definition.WindupSeconds;
         _aimedEnemy = target;
         Play(Strike, true);
+        _motion.Strike(GlobalPosition.DirectionTo(target.Center));
         FinishAttack(0f);
     }
 
@@ -258,7 +265,7 @@ public partial class Minion : Node2D, IDecoy
     {
         var step = GlobalPosition.DirectionTo(destination) * MoveSpeed * seconds;
         GlobalPosition += step.LimitLength(GlobalPosition.DistanceTo(destination));
-        _sprite.FlipH = step.X < 0f;
+        _facesLeft = step.X < 0f;
         if (_row != Strike)
         {
             Play(Run);
@@ -287,6 +294,27 @@ public partial class Minion : Node2D, IDecoy
         }
 
         _sprite.Frame = _row.Row * FrameColumns + frame % _row.FrameCount;
+        PlaceSprite(seconds);
+    }
+
+    private void PlaceSprite(float seconds)
+    {
+        var velocity = seconds > 0f ? (GlobalPosition - _previousPosition) / seconds : Vector2.Zero;
+        _previousPosition = GlobalPosition;
+        if (!VisualQuality.IsEnhanced)
+        {
+            _sprite.Position = Vector2.Zero;
+            _sprite.Rotation = 0f;
+            _sprite.Scale = Vector2.One * SpriteScale;
+            _sprite.FlipH = _facesLeft;
+            return;
+        }
+
+        var pose = _motion.Advance(velocity.LimitLength(MoveSpeed), _facesLeft, seconds);
+        _sprite.Position = pose.Place(Vector2.Zero);
+        _sprite.Rotation = pose.Lean;
+        _sprite.Scale = Vector2.One * SpriteScale * pose.Stretch;
+        _sprite.FlipH = _motion.FacesLeft;
     }
 
     private readonly record struct AnimationRow(int Row, int FrameCount, float FramesPerSecond);

@@ -76,6 +76,7 @@
     <Compile Include="$(Scripts)Players/TitleDefinition.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/Wardrobe.cs" LinkBase="Players" />
     <Compile Include="$(Scripts)Players/WorldProgress.cs" LinkBase="Players" />
+    <Compile Include="$(Scripts)Visuals/VisualRules.cs" LinkBase="Visuals" />
     <Compile Include="$(Scripts)World/DifficultyDefinition.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/LiquidFeature.cs" LinkBase="World" />
     <Compile Include="$(Scripts)World/LootSpecialty.cs" LinkBase="World" />

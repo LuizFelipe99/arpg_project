@@ -13,6 +13,7 @@ using ArpgBase.Persistence;
 using ArpgBase.Players;
 using ArpgBase.Quests;
 using ArpgBase.Rifts;
+using ArpgBase.Visuals;
 using ArpgBase.World;
 using Godot;
 
@@ -176,6 +177,7 @@ public partial class Game : Node2D, ILiveAccount, ILoadingScene
             Travel,
             message => _hud.Announce(message, RewardColor));
         _groupTravel.Initialize();
+        ConnectVisuals();
         ConnectWeather();
         _navigator.ZoneBuilt += ConnectZone;
         _navigator.ZoneEntered += HandleZoneEntered;
@@ -498,6 +500,13 @@ public partial class Game : Node2D, ILiveAccount, ILoadingScene
             changeZone();
             _player.IsTraveling = false;
         });
+    }
+
+    private void ConnectVisuals()
+    {
+        var sceneGrade = new SceneGrade();
+        AddChild(sceneGrade);
+        sceneGrade.Initialize(_catalog.Visuals);
     }
 
     private void ConnectWeather()

@@ -36,6 +36,8 @@ public partial class SettingsPage : VBoxContainer
         AddChild(CreateToggle(
             Localize("Barra de vida sobre o personagem"), GameSettings.ShowsHealthBar, GameSettings.ChangeHealthBar));
         AddChild(CreateToggle(Localize("Barra de mana abaixo da vida"), GameSettings.ShowsManaBar, GameSettings.ChangeManaBar));
+        AddChild(CreateToggle(
+            Localize("Visual aprimorado (luz, impacto e movimento)"), GameSettings.EnhancesVisuals, GameSettings.ChangeVisuals));
         AddChild(CreateToggle(Localize("Clima nos mapas (folhas, neve, cinzas)"), GameSettings.ShowsWeather, GameSettings.ChangeWeather));
         AddChild(CreateToggle(
             Localize("Sem clarões nem efeitos de área (recomendado)"), GameSettings.ReducesFlashes, GameSettings.ChangeFlashReduction));

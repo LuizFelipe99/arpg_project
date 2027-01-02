@@ -7,7 +7,8 @@ public sealed class VoidCloneHazard(IReadOnlyList<Vector2> positions, float dela
     : IHazard
 {
     private const string CloneTexturePath = "res://assets/sprites/vexara.png";
-    private const float BodyLiftRatio = 0.85f;
+    private const float CloneDensity = 7.4f;
+    private const float BodyLiftRatio = 0.96f;
     private const float FlickerSpeed = 9f;
 
     private static Texture2D? _cloneTexture;
@@ -37,7 +38,7 @@ public sealed class VoidCloneHazard(IReadOnlyList<Vector2> positions, float dela
     {
         var progress = Mathf.Clamp(_elapsedSeconds / delay, 0f, 1f);
         var texture = CloneTexture;
-        var size = texture.GetSize() * scale / ArtResolution.SpriteDensity;
+        var size = texture.GetSize() * scale / CloneDensity;
         var flicker = 0.78f + 0.12f * Mathf.Sin(_elapsedSeconds * FlickerSpeed);
         foreach (var position in positions)
         {
