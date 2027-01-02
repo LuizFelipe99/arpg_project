@@ -2,6 +2,7 @@ using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
 using ArpgBase.Players;
+using ArpgBase.Players.Powers;
 using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
 using Godot;
@@ -29,9 +30,11 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
         }
 
         var target = MeasureTarget(enemy, source);
-        var power = source.Style.Sharpen(basePower, target);
+        var power = source.Powers.Sharpen(source.Style.Sharpen(basePower, target), CapturePowerMoment(enemy, source));
         source.Style.RecordStrike(target);
-        enemy.TakeDamage(RollHit(enemy, source, direction, power));
+        var hit = RollHit(enemy, source, direction, power);
+        source.Powers.RecordHit(hit.IsCritical);
+        enemy.TakeDamage(hit);
         source.Vitals.Resource?.Gain(power.ResourceGain);
         var stats = source.Character.Stats;
         source.Vitals.Heal(stats.MaximumHealth * power.HealingFraction + stats.LifeOnHit);
@@ -48,6 +51,12 @@ public sealed class DamageDealer(GameCatalog catalog, EnemyHorde horde, CombatEf
 
         Immobilize(enemy, power);
         ApplyEffect(enemy, source, power);
+    }
+
+    private static PowerMoment CapturePowerMoment(Enemy enemy, Player source)
+    {
+        return new PowerMoment(
+            enemy.HealthRatio, enemy.Status.IsAfflicted, source.Vitals.HealthRatio, source.Vitals.ManaRatio);
     }
 
     public static StrikeTarget MeasureTarget(Enemy enemy, Player source)

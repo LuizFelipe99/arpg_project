@@ -6,6 +6,7 @@ namespace ArpgBase.Interface;
 public partial class PlayerFrame : Control
 {
     private const float BelowFrameGap = 6f;
+    private const int PowerGaugeCount = 3;
 
     private static readonly Color NameColor = new("e0393e");
     private static readonly Color ValueColor = new("f4ece0");
@@ -44,6 +45,11 @@ public partial class PlayerFrame : Control
         AddChild(_belowFrame);
         AttachGauge(ReadResource, barsArea.Size.X);
         AttachGauge(ReadStyle, barsArea.Size.X);
+        for (var gaugeIndex = 0; gaugeIndex < PowerGaugeCount; gaugeIndex++)
+        {
+            var powerIndex = gaugeIndex;
+            AttachGauge(() => ReadPower(powerIndex), barsArea.Size.X);
+        }
     }
 
     private void AttachGauge(Func<GaugeReading?> readGauge, float width)
@@ -69,6 +75,14 @@ public partial class PlayerFrame : Control
         var style = _player.Style;
         return new GaugeReading(
             style.Definition.Name, style.Charge, style.Definition.MaximumCharge, new Color(style.Definition.ColorHex));
+    }
+
+    private GaugeReading? ReadPower(int powerIndex)
+    {
+        return _player.Powers.Charged.ElementAtOrDefault(powerIndex) is { } power
+            ? new GaugeReading(
+                power.Definition.Name, power.Charge, power.MaximumCharge, new Color(power.Definition.ColorHex))
+            : null;
     }
 
     public void ShowMinions(SkillTooltip tooltip)

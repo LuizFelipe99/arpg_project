@@ -3,6 +3,7 @@ using ArpgBase.Combat.Spells;
 using ArpgBase.Core;
 using ArpgBase.Enemies;
 using ArpgBase.Items;
+using ArpgBase.Players.Powers;
 using ArpgBase.Players.Styles;
 using ArpgBase.Skills;
 using Godot;
@@ -82,6 +83,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
     public Character Character { get; private set; } = null!;
     public PlayerVitals Vitals { get; private set; } = null!;
     public CombatStyle Style { get; private set; } = null!;
+    public ItemPowers Powers { get; private set; } = null!;
     public MinionRoster Minions { get; } = new();
     public PlayerCamera Camera { get; private set; } = null!;
     public Sprite2D BodySprite { get; private set; } = null!;
@@ -110,6 +112,8 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         Character = character;
         Vitals = new PlayerVitals(character);
         Style = CombatStyle.Create(catalog.GetCombatStyle(character.Class));
+        Powers = new ItemPowers(catalog);
+        EquipPowers();
         Camera = GetNode<PlayerCamera>("Camera");
         _catalog = catalog;
         _commandSource = commandSource;
@@ -121,12 +125,15 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         AddOverheadBars();
         _auraLayers = AuraSprite.Attach(this, character.Look.Aura);
         character.Changed += () => Wear(character.Look);
+        character.Changed += EquipPowers;
         character.PotionBelt.EffectsChanged += QueueRedraw;
         foreach (var skill in catalog.Skills)
         {
             _skillCooldowns[skill.Id] = new Cooldown();
         }
     }
+
+    private void EquipPowers() => Powers.Equip(Character.ListEquippedPowers());
 
     private void Wear(PlayerLook look)
     {
@@ -188,6 +195,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         Character.PotionBelt.Advance(elapsedSeconds);
         Vitals.Regenerate(elapsedSeconds);
         Style.Advance(new StyleMoment(elapsedSeconds, IsOnTheMove(command)));
+        Powers.Advance(elapsedSeconds);
         if (IsParalyzed && _leapDuration.IsReady)
         {
             StayParalyzed(command, aimDirection, elapsedSeconds);
@@ -319,6 +327,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
         _damageImmunity.Start(DamageImmunityDuration);
         Style.RecordWound(amount / Character.Stats.MaximumHealth * PercentScale);
+        Powers.RecordWound();
         if (GD.Randf() < Math.Min(MaximumBlockChance, Character.Stats.BlockChance + Style.BlockChanceBonus))
         {
             Style.RecordBlock();
@@ -501,6 +510,39 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         MessageRaised?.Invoke(message);
     }
 
+    public void RecordKill(StrikeTarget target)
+    {
+        Style.RecordKill(target);
+        HastenSkills(Powers.RecordKill());
+    }
+
+    private void HastenSkills(float seconds)
+    {
+        if (seconds <= 0f)
+        {
+            return;
+        }
+
+        foreach (var skillCooldown in _skillCooldowns.Values)
+        {
+            skillCooldown.Advance(seconds);
+        }
+    }
+
+    public bool CanPayFor(SkillProfile profile)
+    {
+        return Powers.IsFedByLife(profile)
+            ? Vitals.HealthRatio > Powers.LifeCostFraction
+            : Vitals.Mana >= profile.ManaCost;
+    }
+
+    private bool TryPayFor(SkillProfile profile)
+    {
+        return Powers.IsFedByLife(profile)
+            ? Vitals.TrySacrifice(Powers.LifeCostFraction)
+            : Vitals.TrySpendFor(profile);
+    }
+
     private void AdvanceTimers(float elapsedSeconds)
     {
         _attackCooldown.Advance(elapsedSeconds);
@@ -579,6 +621,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         _dashDuration.Start(DashDuration);
         _damageImmunity.Start(DashDuration);
         DashCooldown.Start(DashCooldownSeconds);
+        Powers.RecordDash();
     }
 
     private void UsePotions(PlayerCommand command)
@@ -694,7 +737,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
             return;
         }
 
-        if (!IsInTown && !Vitals.TrySpendFor(profile))
+        if (!IsInTown && !TryPayFor(profile))
         {
             RaiseMessage(DescribeMissingCost(profile));
             return;
@@ -703,7 +746,7 @@ public partial class Player : CharacterBody2D, IEnemyTarget
         skillCooldown.Start(profile.Skill.IsQuick ? profile.Cooldown / Style.AttackSpeedMultiplier : profile.Cooldown);
         ShowAttack();
         Vitals.Resource?.Gain(profile.Skill.ResourceOnCast);
-        var empoweredProfile = Style.Empower(EmpowerWithResource(profile));
+        var empoweredProfile = Powers.Empower(Style.Empower(EmpowerWithResource(profile)));
         SkillCast?.Invoke(
             new SkillCast(this, empoweredProfile, ToGlobal(HandPosition), aimDirection, aimPosition));
     }
@@ -745,19 +788,27 @@ public partial class Player : CharacterBody2D, IEnemyTarget
 
     private void CastSustainedSkill(SkillProfile profile)
     {
-        if (!IsInTown && !Vitals.TrySpendFor(profile))
+        if (!IsInTown && !TryPayFor(profile))
         {
             _sustainedSkills.Stop(profile.Skill.Id);
-            RaiseMessage(Localize($"Sem mana: {profile.Skill.Name} desligado"));
+            RaiseMessage(Powers.IsFedByLife(profile)
+                ? Localize($"Sem vida: {profile.Skill.Name} desligado")
+                : Localize($"Sem mana: {profile.Skill.Name} desligado"));
             return;
         }
 
         _sustainedSkills.Schedule(profile.Skill, profile.Duration);
-        SkillCast?.Invoke(new SkillCast(this, profile, ToGlobal(HandPosition), Vector2.Right, GlobalPosition));
+        SkillCast?.Invoke(new SkillCast(
+            this, Powers.Fortify(profile), ToGlobal(HandPosition), Vector2.Right, GlobalPosition));
     }
 
     private string DescribeMissingCost(SkillProfile profile)
     {
+        if (Powers.IsFedByLife(profile))
+        {
+            return Localize("Vida insuficiente");
+        }
+
         return profile.Skill.ResourceCost > 0f && Vitals.Resource is { } resource
             ? Localize($"{resource.Definition.Name} insuficiente")
             : Localize("Mana insuficiente");

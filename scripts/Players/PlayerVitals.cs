@@ -85,6 +85,18 @@ public sealed class PlayerVitals
         return true;
     }
 
+    public bool TrySacrifice(float lifeFraction)
+    {
+        var amount = _character.Stats.MaximumHealth * lifeFraction;
+        if (Health <= amount)
+        {
+            return false;
+        }
+
+        Health -= amount;
+        return true;
+    }
+
     public void Regenerate(float elapsedSeconds)
     {
         RefreshResource();

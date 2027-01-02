@@ -1,5 +1,11 @@
 {
   "dropChance": 0.22,
+  "heroicDropChances": [
+    0,
+    0.03,
+    0.06
+  ],
+  "heroicBonusRatio": 0.25,
   "fragmentsPerKill": [
     1,
     2,
@@ -32,7 +38,13 @@
           }
         ],
         "description": "Bola de Fogo deixa o chão em chamas por onde passa e causa 12% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Affliction",
+          "value": 0.12
+        }
+      ]
     },
     {
       "id": "unique_ignaroth_axe",
@@ -55,7 +67,13 @@
           }
         ],
         "description": "Fender faz os inimigos atingidos explodirem e causa 12% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Frenzy",
+          "value": 0.04
+        }
+      ]
     },
     {
       "id": "unique_morvanna_trident",
@@ -78,7 +96,13 @@
           }
         ],
         "description": "Lança de Gelo volta como a maré, acertando de novo no caminho, e causa 10% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Overflow",
+          "value": 0.15
+        }
+      ]
     },
     {
       "id": "unique_morvanna_shield",
@@ -105,7 +129,13 @@
           }
         ],
         "description": "Arremesso de Escudo ricocheteia entre os inimigos e causa 12% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Revenge",
+          "value": 0.25
+        }
+      ]
     },
     {
       "id": "unique_eiravel_wand",
@@ -132,7 +162,13 @@
           }
         ],
         "description": "Nova de Gelo explode duas vezes e tem 15% mais alcance."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Overflow",
+          "value": 0.15
+        }
+      ]
     },
     {
       "id": "unique_eiravel_helmet",
@@ -159,7 +195,13 @@
           }
         ],
         "description": "Ruptura lança estilhaços para todos os lados e causa 10% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "LastStand",
+          "value": 0.35
+        }
+      ]
     },
     {
       "id": "unique_vulkhar_heart",
@@ -182,7 +224,13 @@
           }
         ],
         "description": "Chuva de Meteoros vira um único meteoro colossal e causa 15% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Crescendo",
+          "value": 0.6
+        }
+      ]
     },
     {
       "id": "unique_vulkhar_hammer",
@@ -209,7 +257,13 @@
           }
         ],
         "description": "Julgamento Ancestral salta de inimigo em inimigo e causa 15% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Executioner",
+          "value": 0.2
+        }
+      ]
     },
     {
       "id": "unique_ignaroth_saber",
@@ -236,7 +290,13 @@
           }
         ],
         "description": "Golpe Cintilante lança lâminas em todas as direções e causa 12% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Frenzy",
+          "value": 0.04
+        }
+      ]
     },
     {
       "id": "unique_morvanna_rapier",
@@ -263,7 +323,13 @@
           }
         ],
         "description": "Adaga Arremessada ricocheteia entre os inimigos e causa 12% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Precision",
+          "value": 0.03
+        }
+      ]
     },
     {
       "id": "unique_eiravel_hood",
@@ -290,7 +356,13 @@
           }
         ],
         "description": "Redemoinho de Aço gira duas vezes e causa 10% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Acrobat",
+          "value": 0.25
+        }
+      ]
     },
     {
       "id": "unique_vulkhar_blade",
@@ -317,7 +389,13 @@
           }
         ],
         "description": "Mil Cortes salta de inimigo em inimigo e causa 15% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "FirstStrike",
+          "value": 0.25
+        }
+      ]
     },
     {
       "id": "unique_gorrak_staff",
@@ -340,7 +418,13 @@
           }
         ],
         "description": "Chuva de Almas vira uma única alma colossal que esmaga o chão e causa 15% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "FirstStrike",
+          "value": 0.25
+        }
+      ]
     },
     {
       "id": "unique_gorrak_helm",
@@ -367,7 +451,13 @@
           }
         ],
         "description": "Investida do Escudo lança estilhaços de pedra para todos os lados e causa 15% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Revenge",
+          "value": 0.25
+        }
+      ]
     },
     {
       "id": "unique_gorrak_bow",
@@ -390,7 +480,13 @@
           }
         ],
         "description": "Armadilha de Estacas atordoa os inimigos atingidos e causa 15% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Affliction",
+          "value": 0.12
+        }
+      ]
     },
     {
       "id": "unique_vexara_wand",
@@ -413,7 +509,13 @@
           }
         ],
         "description": "Abismo puxa os inimigos próximos para o centro e causa 16% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "TimeHarvest",
+          "value": 0.15
+        }
+      ]
     },
     {
       "id": "unique_vexara_rapier",
@@ -440,7 +542,13 @@
           }
         ],
         "description": "Investida corta uma segunda vez logo depois e causa 16% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Acrobat",
+          "value": 0.25
+        }
+      ]
     },
     {
       "id": "unique_vexara_bow",
@@ -463,7 +571,13 @@
           }
         ],
         "description": "Flecha Perfurante volta até você e fere de novo quem estiver no caminho, e causa 16% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Precision",
+          "value": 0.03
+        }
+      ]
     },
     {
       "id": "unique_morvhal_staff",
@@ -486,7 +600,13 @@
           }
         ],
         "description": "Nuvem Pestilenta persegue os inimigos sozinha e causa 18% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Affliction",
+          "value": 0.12
+        }
+      ]
     },
     {
       "id": "unique_morvhal_axe",
@@ -513,7 +633,13 @@
           }
         ],
         "description": "Redemoinho de Machados dispara machados contra os inimigos próximos a cada giro e causa 18% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Frenzy",
+          "value": 0.04
+        }
+      ]
     },
     {
       "id": "unique_morvhal_bow",
@@ -536,7 +662,13 @@
           }
         ],
         "description": "Veneno Saltitante se divide em dois a cada salto e causa 18% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Executioner",
+          "value": 0.2
+        }
+      ]
     },
     {
       "id": "unique_kaelthar_amulet",
@@ -559,7 +691,13 @@
           }
         ],
         "description": "Os esqueletos de Erguer Esqueletos atacam muito mais rápido e causam 20% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "TimeHarvest",
+          "value": 0.15
+        }
+      ]
     },
     {
       "id": "unique_kaelthar_sword",
@@ -586,7 +724,13 @@
           }
         ],
         "description": "Salto Esmagador repete o impacto logo depois e causa 20% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "LastStand",
+          "value": 0.35
+        }
+      ]
     },
     {
       "id": "unique_kaelthar_bow",
@@ -613,7 +757,13 @@
           }
         ],
         "description": "Disparo Final dispara de novo duas vezes logo depois e causa 20% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Crescendo",
+          "value": 0.6
+        }
+      ]
     },
     {
       "id": "unique_nyxhar_amulet",
@@ -640,7 +790,13 @@
           }
         ],
         "description": "Nova de Gelo explode de novo duas vezes logo depois e causa 25% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Crescendo",
+          "value": 0.7
+        }
+      ]
     },
     {
       "id": "unique_nyxhar_helm",
@@ -667,7 +823,13 @@
           }
         ],
         "description": "Investida com Escudo solta 14 estilhaços em volta no fim e causa 25% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "LastStand",
+          "value": 0.4
+        }
+      ]
     },
     {
       "id": "unique_nyxhar_bow",
@@ -690,7 +852,13 @@
           }
         ],
         "description": "Veneno Saltitante se divide em 8 ao atingir e causa 25% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Frenzy",
+          "value": 0.045
+        }
+      ]
     },
     {
       "id": "unique_umbrael_staff",
@@ -713,7 +881,13 @@
           }
         ],
         "description": "Colheita faz os inimigos atingidos explodirem em sombras e causa 16% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Executioner",
+          "value": 0.22
+        }
+      ]
     },
     {
       "id": "unique_umbrael_shield",
@@ -740,7 +914,13 @@
           }
         ],
         "description": "Retaliação lança 12 estilhaços para todos os lados e causa 16% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Revenge",
+          "value": 0.28
+        }
+      ]
     },
     {
       "id": "unique_umbrael_bow",
@@ -767,7 +947,971 @@
           }
         ],
         "description": "As flechas de Chuva de Flechas quicam e caem de novo mais adiante, e causam 16% mais dano."
-      }
+      },
+      "powers": [
+        {
+          "kind": "Acrobat",
+          "value": 0.28
+        }
+      ]
+    },
+    {
+      "id": "heroic_three_storms",
+      "name": "Manto das Três Tormentas",
+      "bossEnemyId": "nyxhar",
+      "classId": "arcanist",
+      "baseItemId": "star_mantle",
+      "lore": "Fogo, gelo e raio discutem dentro do forro. Nenhum deles cede.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "fireball",
+        "transformation": "Cluster",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 4
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.5
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Bola de Fogo se parte em 4 explosões menores e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "chain_lightning",
+        "transformation": "Fork",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 4
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Tempestade em Cadeia se divide a cada salto, com 4 alvos a mais, e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Crescendo",
+          "value": 1.0
+        },
+        {
+          "kind": "Overflow",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "heroic_ash_pact",
+      "name": "Pacto de Cinzas",
+      "bossEnemyId": "ember_devourer",
+      "classId": "arcanist",
+      "baseItemId": "conjurer_ring",
+      "lore": "Ele não pede ouro. Pede que você continue sangrando.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "flame_mantle",
+        "transformation": "HuntingSparks",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 3
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Manto Ígneo dispara 3 fagulhas contra os inimigos próximos a cada pulso e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "meteor_rain",
+        "transformation": "ScorchedGround",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 5
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.12
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Cada meteoro da Chuva de Meteoros deixa o chão em chamas e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "BloodPact",
+          "value": 0.35
+        },
+        {
+          "kind": "LastStand",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "heroic_last_breath",
+      "name": "Foice do Último Suspiro",
+      "bossEnemyId": "umbrael",
+      "classId": "reaper",
+      "baseItemId": "death_staff",
+      "lore": "Quem ouviu o som da lâmina não ouviu mais nada.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "harvest",
+        "transformation": "FullCircle",
+        "modifiers": [
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Colheita ceifa em volta de você, em círculo completo, e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "shadow_step",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Passo Sombrio golpeia outra vez onde você chega e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Executioner",
+          "value": 0.4
+        },
+        {
+          "kind": "Acrobat",
+          "value": 0.35
+        }
+      ]
+    },
+    {
+      "id": "heroic_hungry_souls",
+      "name": "Coroa das Almas Famintas",
+      "bossEnemyId": "vexara",
+      "classId": "reaper",
+      "baseItemId": "arcane_hood",
+      "lore": "Doze vozes sussurram. Só uma delas é a sua.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "void_orb",
+        "transformation": "HuntingSparks",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 4
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Abismo dispara 4 almas contra os inimigos próximos a cada pulso e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "soul_rain",
+        "transformation": "Cursing",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Chuva de Almas amaldiçoa os inimigos atingidos e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Frenzy",
+          "value": 0.06
+        },
+        {
+          "kind": "TimeHarvest",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "heroic_legion_tome",
+      "name": "Tomo da Legião",
+      "bossEnemyId": "morvhal",
+      "classId": "necromancer",
+      "baseItemId": "arcane_aegis",
+      "lore": "Cada página é um nome. Todos atendem quando chamados.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "raise_skeletons",
+        "transformation": "Horde",
+        "modifiers": [
+          {
+            "modifier": "Count",
+            "value": 2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.1
+          }
+        ],
+        "description": "Erguer Esqueletos chama 2 esqueletos a mais, e todos causam 10% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "corpse_burst",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.5
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Explosão Pútrida estoura duas vezes e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Affliction",
+          "value": 0.22
+        },
+        {
+          "kind": "LastStand",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "heroic_living_plague",
+      "name": "Anel da Praga Viva",
+      "bossEnemyId": "kaelthar",
+      "classId": "necromancer",
+      "baseItemId": "conjurer_ring",
+      "lore": "Bate como um coração. É melhor não perguntar de quem.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "plague",
+        "transformation": "BurstingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Praga faz os inimigos atingidos explodirem e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "toxic_rain",
+        "transformation": "ScorchedGround",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 5
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.12
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Chuva Tóxica deixa poças de veneno onde cai e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "TimeHarvest",
+          "value": 0.3
+        },
+        {
+          "kind": "Frenzy",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "heroic_ragnarok_heart",
+      "name": "Cinturão do Ragnarök",
+      "bossEnemyId": "forge_heart",
+      "classId": "viking",
+      "baseItemId": "battle_belt",
+      "lore": "Foi forjado para a última batalha. Ele ainda acha que é hoje.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "whirlwind",
+        "transformation": "Pulling",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 1.2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Redemoinho de Machados puxa os inimigos para dentro dele e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "ragnarok",
+        "transformation": "FinalEruption",
+        "modifiers": [
+          {
+            "modifier": "FinalBlast",
+            "value": 5
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Ragnarök termina em uma grande explosão e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Frenzy",
+          "value": 0.06
+        },
+        {
+          "kind": "LastStand",
+          "value": 0.55
+        }
+      ]
+    },
+    {
+      "id": "heroic_elder_fang",
+      "name": "Presa do Urso Ancião",
+      "bossEnemyId": "winter_queen",
+      "classId": "viking",
+      "baseItemId": "bear_tooth",
+      "lore": "O urso perdeu a presa. O inverno inteiro ouviu.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "axe_storm",
+        "transformation": "AroundCaster",
+        "modifiers": [
+          {
+            "modifier": "Duration",
+            "value": 0.8
+          },
+          {
+            "modifier": "Count",
+            "value": 2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Chuva de Machados cai em volta de você, te acompanha, solta 2 machados a mais e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "cleave",
+        "transformation": "FullCircle",
+        "modifiers": [
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Golpe Brutal acerta em volta de você, em círculo completo, e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Revenge",
+          "value": 0.45
+        },
+        {
+          "kind": "Executioner",
+          "value": 0.35
+        }
+      ]
+    },
+    {
+      "id": "heroic_oath_bastion",
+      "name": "Bastião do Juramento",
+      "bossEnemyId": "gorrak",
+      "classId": "guardian",
+      "baseItemId": "oath_shield",
+      "lore": "A rachadura no meio é de quem tentou passar.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "shield_throw",
+        "transformation": "Returning",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Escudo Arremessado volta para a sua mão, ferindo de novo no caminho, e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "shield_wall",
+        "transformation": "HuntingSparks",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 3
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Muralha de Escudos lança 3 estilhaços contra os inimigos próximos a cada pulso e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Revenge",
+          "value": 0.5
+        },
+        {
+          "kind": "LastStand",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "heroic_ancestor_plate",
+      "name": "Couraça dos Ancestrais",
+      "bossEnemyId": "nyxhar",
+      "classId": "guardian",
+      "baseItemId": "jarl_breastplate",
+      "lore": "Todos que a vestiram antes ainda seguram o escudo com você.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "ancestor_judgement",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.25
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Juízo dos Ancestrais cai de novo duas vezes logo depois e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "retaliation",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.5
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Retaliação explode duas vezes e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Crescendo",
+          "value": 1.0
+        },
+        {
+          "kind": "FirstStrike",
+          "value": 0.4
+        }
+      ]
+    },
+    {
+      "id": "heroic_blade_waltz",
+      "name": "Valsa das Lâminas",
+      "bossEnemyId": "vexara",
+      "classId": "duelist",
+      "baseItemId": "blood_ring",
+      "lore": "Três passos, um giro, e o salão fica vazio.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "blade_dance",
+        "transformation": "HuntingSparks",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 3
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Dança das Lâminas lança 3 lâminas contra os inimigos próximos a cada pulso e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "lunge",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Investida corta uma segunda vez logo depois e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Acrobat",
+          "value": 0.4
+        },
+        {
+          "kind": "Precision",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "heroic_duel_verdict",
+      "name": "Veredito do Duelo",
+      "bossEnemyId": "umbrael",
+      "classId": "duelist",
+      "baseItemId": "duelist_rapier",
+      "lore": "A sentença vem escrita no fio. A defesa nunca foi lida.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "thousand_cuts",
+        "transformation": "SingleTarget",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 3
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.4
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Mil Cortes se concentra em um único alvo, com 3 golpes a mais, e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "thrust",
+        "transformation": "BurstingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Estocada faz os inimigos atingidos explodirem e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "FirstStrike",
+          "value": 0.45
+        },
+        {
+          "kind": "Executioner",
+          "value": 0.35
+        }
+      ]
+    },
+    {
+      "id": "heroic_deluge_quiver",
+      "name": "Aljava do Dilúvio",
+      "bossEnemyId": "tide_mother",
+      "classId": "volley",
+      "baseItemId": "quiver_belt",
+      "lore": "Por mais que se atire, ela continua pingando flechas.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "multishot",
+        "transformation": "Cluster",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 4
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.45
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "As flechas do Tiro Múltiplo se partem em 4 ao acertar e causam 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "steel_storm",
+        "transformation": "BouncingImpact",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 1
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "As flechas da Tempestade de Aço quicam e caem de novo mais adiante, e causam 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Crescendo",
+          "value": 1.0
+        },
+        {
+          "kind": "Frenzy",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "heroic_storm_steps",
+      "name": "Passos da Tempestade",
+      "bossEnemyId": "winter_queen",
+      "classId": "volley",
+      "baseItemId": "silent_boots",
+      "lore": "As pegadas aparecem na neve antes de quem as fez.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "tumble",
+        "transformation": "RadialShards",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 10
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.6
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Rolamento solta 10 flechas em volta de você e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "explosive_arrow",
+        "transformation": "Barrage",
+        "modifiers": [
+          {
+            "modifier": "Count",
+            "value": 2
+          }
+        ],
+        "description": "Flecha Explosiva dispara 2 flechas a mais, sem perder dano."
+      },
+      "powers": [
+        {
+          "kind": "Acrobat",
+          "value": 0.4
+        },
+        {
+          "kind": "TimeHarvest",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "heroic_viper_fang",
+      "name": "Presa da Víbora Rainha",
+      "bossEnemyId": "tide_mother",
+      "classId": "venom",
+      "baseItemId": "falcon_eye",
+      "lore": "Ela solta o veneno sozinha. Basta olhar para alguém.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "poison_arrow",
+        "transformation": "ScorchedGround",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 6
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.08
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Flecha Envenenada deixa um rastro de veneno no chão e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "sting",
+        "transformation": "ChainingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.25
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Ferroada salta para mais 2 inimigos e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Affliction",
+          "value": 0.22
+        },
+        {
+          "kind": "Executioner",
+          "value": 0.35
+        }
+      ]
+    },
+    {
+      "id": "heroic_miasma_mantle",
+      "name": "Manto do Miasma",
+      "bossEnemyId": "morvhal",
+      "classId": "venom",
+      "baseItemId": "ranger_jerkin",
+      "lore": "O couro respira. O que ele solta, ninguém mais respira.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "toxic_cloud",
+        "transformation": "Seeking",
+        "modifiers": [
+          {
+            "modifier": "Duration",
+            "value": 0.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Nuvem Tóxica persegue os inimigos sozinha, dura 30% mais e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "lethal_toxin",
+        "transformation": "Pulling",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 1.2
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Toxina Letal puxa os inimigos próximos para o centro e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Overflow",
+          "value": 0.22
+        },
+        {
+          "kind": "Frenzy",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "heroic_horizon_eye",
+      "name": "Olho do Horizonte",
+      "bossEnemyId": "gorrak",
+      "classId": "marksman",
+      "baseItemId": "hunter_helmet",
+      "lore": "De dentro dele, todo alvo parece perto.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "aimed_shot",
+        "transformation": "Ricochet",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 3
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.7
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Tiro Preciso ricocheteia em mais 3 inimigos e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "heavy_shot",
+        "transformation": "SingleTarget",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 3
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.4
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Tiro Pesado se concentra em um único alvo, com 3 disparos a mais, e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "Precision",
+          "value": 0.06
+        },
+        {
+          "kind": "FirstStrike",
+          "value": 0.4
+        }
+      ]
+    },
+    {
+      "id": "heroic_final_oath",
+      "name": "Arco do Juramento Final",
+      "bossEnemyId": "kaelthar",
+      "classId": "marksman",
+      "baseItemId": "long_bow",
+      "lore": "A corda foi trançada com uma promessa. Ela só arrebenta com o dono.",
+      "isHeroic": true,
+      "effect": {
+        "skillId": "mark_volley",
+        "transformation": "Echo",
+        "modifiers": [
+          {
+            "modifier": "TransformationCount",
+            "value": 2
+          },
+          {
+            "modifier": "TransformationPower",
+            "value": 0.25
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Rajada Marcada dispara de novo duas vezes logo depois e causa 15% mais dano."
+      },
+      "secondEffect": {
+        "skillId": "final_shot",
+        "transformation": "BurstingTargets",
+        "modifiers": [
+          {
+            "modifier": "TransformationPower",
+            "value": 0.3
+          },
+          {
+            "modifier": "Damage",
+            "value": 0.15
+          }
+        ],
+        "description": "Disparo Final faz os inimigos atingidos explodirem e causa 15% mais dano."
+      },
+      "powers": [
+        {
+          "kind": "BloodPact",
+          "value": 0.3
+        },
+        {
+          "kind": "Executioner",
+          "value": 0.35
+        }
+      ]
     }
   ]
 }

@@ -220,6 +220,16 @@
       "randomPitch": 1.0
     },
     {
+      "id": "drop_heroic",
+      "paths": [
+        "res://assets/audio/effects/drop_profane_1.ogg"
+      ],
+      "volumeDb": -4,
+      "maximumVoices": 1,
+      "minimumIntervalSeconds": 0.5,
+      "randomPitch": 1.0
+    },
+    {
       "id": "potion",
       "paths": [
         "res://assets/audio/effects/potion_1.ogg",

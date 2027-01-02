@@ -359,7 +359,16 @@ public partial class RiftPanel : PanelContainer
 
         var lines = uniques.Select(DescribeExclusiveDrop);
         return Localize($"\n\nDrops exclusivos (também pelos fragmentos na mercadora):\n{string.Join("\n", lines)}")
+            + DescribeHeroicDrops(boss)
             + DescribeBuildDrops(boss);
+    }
+
+    private string DescribeHeroicDrops(RiftBossDefinition boss)
+    {
+        var heroics = _catalog.FindBossHeroics(boss.EnemyId);
+        return heroics.Count == 0
+            ? string.Empty
+            : Localize($"\nHeroicos, só na luta:\n{string.Join("\n", heroics.Select(DescribeExclusiveDrop))}");
     }
 
     private string DescribeBuildDrops(RiftBossDefinition boss)
@@ -372,7 +381,7 @@ public partial class RiftPanel : PanelContainer
     {
         var familyName = _catalog.GetFamily(_catalog.GetClassOrDefault(unique.ClassId)).Name;
         return _character.FoundUniqueIds.Contains(unique.Id)
-            ? $"• {unique.Name} ({familyName}): {unique.Unique!.Effect.Description}"
+            ? $"• {unique.Name} ({familyName}): {string.Join(" ", unique.Unique!.Effects.Select(effect => effect.Description))}"
             : Localize($"• ??? ({familyName}, ainda não encontrado)");
     }
 

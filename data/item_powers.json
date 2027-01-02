@@ -1,0 +1,85 @@
+[
+  {
+    "kind": "Executioner",
+    "name": "Carrasco",
+    "description": "+{percent} de dano em inimigos com {threshold} da vida ou menos.",
+    "colorHex": "f07070",
+    "threshold": 0.35
+  },
+  {
+    "kind": "FirstStrike",
+    "name": "Primeiro Sangue",
+    "description": "+{percent} de dano em inimigos com {threshold} da vida ou mais.",
+    "colorHex": "f0a35a",
+    "threshold": 0.8
+  },
+  {
+    "kind": "Affliction",
+    "name": "Ferida Aberta",
+    "description": "+{percent} de dano em inimigos queimando, sangrando, envenenados, lentos de frio, atordoados ou amaldiçoados.",
+    "colorHex": "8fcf6a"
+  },
+  {
+    "kind": "LastStand",
+    "name": "Última Fúria",
+    "description": "Quanto menos vida você tem, mais dano causa: até +{percent}.",
+    "colorHex": "ff8a5c"
+  },
+  {
+    "kind": "Overflow",
+    "name": "Transbordo",
+    "description": "+{percent} de dano enquanto sua mana está em {threshold} ou mais.",
+    "colorHex": "6f9bf0",
+    "threshold": 0.8
+  },
+  {
+    "kind": "Revenge",
+    "name": "Revide",
+    "description": "Ao ser atingido, causa +{percent} de dano por {seconds} s.",
+    "colorHex": "e07a3b",
+    "holdSeconds": 3
+  },
+  {
+    "kind": "Acrobat",
+    "name": "Impulso",
+    "description": "Depois da esquiva, causa +{percent} de dano por {seconds} s.",
+    "colorHex": "7fd6e8",
+    "holdSeconds": 3
+  },
+  {
+    "kind": "Frenzy",
+    "name": "Frenesi",
+    "description": "Cada abate dá +{percent} de dano por {seconds} s, até {charges} vezes.",
+    "colorHex": "f05a5a",
+    "maximumCharge": 6,
+    "holdSeconds": 5
+  },
+  {
+    "kind": "Precision",
+    "name": "Olhar Fixo",
+    "description": "Cada acerto sem crítico dá +{percent} de chance crítica, até {charges} vezes. O crítico zera.",
+    "colorHex": "ffd36b",
+    "maximumCharge": 10
+  },
+  {
+    "kind": "Crescendo",
+    "name": "Crescendo",
+    "description": "Depois de {charges} magias, a próxima causa +{percent} de dano. Invocações não contam.",
+    "colorHex": "c48bff",
+    "maximumCharge": 3
+  },
+  {
+    "kind": "TimeHarvest",
+    "name": "Colheita do Tempo",
+    "description": "Cada abate adianta em {value} s a recarga de todas as magias, no máximo uma vez a cada {seconds} s.",
+    "colorHex": "e8c56a",
+    "holdSeconds": 0.25
+  },
+  {
+    "kind": "BloodPact",
+    "name": "Pacto de Sangue",
+    "description": "Magias de mana custam {threshold} da vida máxima em vez de mana e causam +{percent} de dano. Invocações não mudam.",
+    "colorHex": "f0606a",
+    "threshold": 0.02
+  }
+]

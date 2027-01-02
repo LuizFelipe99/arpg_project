@@ -94,6 +94,7 @@ public sealed class LootRoller(GameCatalog catalog, LootGenerator lootGenerator,
         RollEssences(bundle, LootQuality.Boss);
         RollGem(bundle, LootQuality.Boss);
         RollUnique(bundle, site, boss.EnemyId);
+        RollHeroic(bundle, site, boss.EnemyId);
         if (lootGenerator.GenerateBossBuildItem(boss.EnemyId, site.Level, site.Difficulty.RarityBonus) is { } buildItem)
         {
             bundle.Items.Add(new LootItem(buildItem, LootHighlight.Build));
@@ -116,6 +117,27 @@ public sealed class LootRoller(GameCatalog catalog, LootGenerator lootGenerator,
             LootGenerator.CreateUnidentified(definition, catalog.UniqueRarity, site.Level), LootHighlight.Unique));
     }
 
+    private void RollHeroic(LootBundle bundle, LootSite site, string bossEnemyId)
+    {
+        var bossHeroics = catalog.FindBossHeroics(bossEnemyId);
+        var dropChance = catalog.UniqueRules.FindHeroicDropChance(
+            FindDifficultyIndex(site.Difficulty), FindUniqueChanceBonus(site.Place));
+        if (bossHeroics.Count == 0 || random.NextSingle() >= dropChance)
+        {
+            return;
+        }
+
+        var definition = bossHeroics[random.Next(bossHeroics.Count)];
+        bundle.Items.Add(new LootItem(
+            LootGenerator.CreateUnidentified(definition, catalog.HeroicRarity, site.Level), LootHighlight.Heroic));
+    }
+
+    private int FindDifficultyIndex(DifficultyDefinition difficulty)
+    {
+        var index = catalog.Difficulties.ToList().FindIndex(candidate => candidate.Id == difficulty.Id);
+        return index < 0 ? catalog.Difficulties.Count - 1 : index;
+    }
+
     private float FindUniqueChanceBonus(LootPlace place)
     {
         if (place.ZoneId is RiftZones.MapId or RiftZones.ArenaId)
@@ -135,10 +157,8 @@ public sealed class LootRoller(GameCatalog catalog, LootGenerator lootGenerator,
             return;
         }
 
-        var difficultyIndex = catalog.Difficulties.ToList().FindIndex(difficulty => difficulty.Id == site.Difficulty.Id);
         bundle.FragmentBossId = bossEnemyId;
-        bundle.FragmentCount = catalog.UniqueRules.CountFragments(
-            difficultyIndex < 0 ? catalog.Difficulties.Count - 1 : difficultyIndex);
+        bundle.FragmentCount = catalog.UniqueRules.CountFragments(FindDifficultyIndex(site.Difficulty));
     }
 
     private void RollTreasure(LootBundle bundle, LootSite site, TreasureLoot treasure)
